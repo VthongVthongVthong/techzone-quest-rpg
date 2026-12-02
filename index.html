@@ -878,6 +878,62 @@
     .peer-chip.clickable { cursor: pointer; transition: transform 0.1s, border-color 0.12s; }
     .peer-chip.clickable:hover { border-color: #facc15; background: #334155; transform: translateY(-1px); }
 
+    /* ========== 16-BIT PIXEL PIZZA RADIAL WHEEL (CENTER OF #gameCanvas) ========== */
+    .ig-radial-wheel {
+      position: absolute; inset: 0; z-index: 25;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      background: rgba(2, 6, 23, 0.38);
+      backdrop-filter: blur(1.5px);
+      gap: 6px;
+    }
+    .ig-radial-wheel.open { display: flex; animation: popIn 0.12s ease; }
+    .rw-tabs {
+      display: inline-flex; gap: 6px; padding: 4px;
+      background: rgba(15, 23, 42, 0.94); border: 2.5px solid #facc15;
+      border-radius: 11px; box-shadow: 0 3px 0 #020617;
+    }
+    .rw-tab {
+      background: #1e293b; color: #cbd5e1; border: 2px solid transparent;
+      border-radius: 8px; padding: 4px 10px; font-family: inherit;
+      font-size: 0.74rem; font-weight: 900; cursor: pointer;
+    }
+    .rw-tab.active { background: #facc15; color: #17152e; border-color: #020617; }
+    .rw-wheel-wrap { position: relative; width: 272px; height: 272px; display: flex; align-items: center; justify-content: center; }
+    #rw-svg { overflow: visible; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.65)); cursor: pointer; }
+    .rw-slice-g { transition: transform 0.08s ease; cursor: pointer; }
+    .rw-slice-path {
+      fill: rgba(15, 23, 42, 0.92);
+      stroke: #475569; stroke-width: 2.5;
+      transition: fill 0.08s, stroke 0.08s;
+    }
+    .rw-slice-g.current-pose .rw-slice-path {
+      fill: rgba(22, 101, 52, 0.92);
+      stroke: #4ade80;
+    }
+    .rw-slice-g.active .rw-slice-path {
+      fill: rgba(37, 99, 235, 0.96);
+      stroke: #facc15; stroke-width: 3.5;
+    }
+    .rw-slice-txt {
+      fill: #e2e8f0; font-size: 8.8px; font-weight: 900;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    .rw-slice-g.active .rw-slice-txt { fill: #fef08a; }
+    .rw-hub-hit { cursor: pointer; transition: fill 0.1s; }
+    .rw-hub-hit:hover { fill: #1e293b; }
+    .rw-hub-label {
+      position: absolute; inset: 0; margin: auto; width: 74px; height: 74px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; pointer-events: none;
+    }
+    .rw-hint {
+      background: rgba(15, 23, 42, 0.92); color: #e2e8f0;
+      border: 2px solid #475569; border-radius: 999px;
+      padding: 3px 12px; font-size: 0.7rem; font-weight: 700;
+      box-shadow: 0 2px 0 #020617;
+    }
+    .rw-hint strong { color: #fef08a; }
+
     /* Settings Gear Modal Grid */
     .settings-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -1077,20 +1133,13 @@
       </div>
     </div>
 
-    <!-- FLOATING 16-BIT EMOTE QUICK-STRIP (PHÍM 1-6) -->
-    <div class="ig-emote-bar" id="ig-emote-bar" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
-      <button type="button" class="ig-emote-btn" onclick="triggerEmote(0)">1 👋 Chào</button>
-      <button type="button" class="ig-emote-btn" onclick="triggerEmote(1)">2 🔥 Cố lên</button>
-      <button type="button" class="ig-emote-btn" onclick="triggerEmote(2)">3 ❓ Hỏi bài</button>
-      <button type="button" class="ig-emote-btn" onclick="triggerEmote(3)">4 🎉 Đỉnh</button>
-      <button type="button" class="ig-emote-btn" onclick="triggerEmote(4)">5 ⚔️ Solo</button>
-      <button type="button" class="ig-emote-btn" onclick="triggerEmote(5)">6 🥖 Bánh mì</button>
-    </div>
+    <!-- 16-BIT PIXEL PIZZA RADIAL WHEEL (CENTER OF #gameCanvas: G = Emote, V = Pose) -->
+    <div class="ig-radial-wheel" id="ig-radial-wheel" onclick="closeRadialWheel(false)"></div>
 
     <!-- IN-GAME BOTTOM-RIGHT 16-BIT PIXEL ICON DOCK -->
     <div class="ig-dock" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
-      <!-- Pixel Emote Smile: Biểu cảm 1-6 -->
-      <button type="button" class="px-icon-btn" id="btn-emote-toggle" onclick="document.getElementById('ig-emote-bar').classList.toggle('open')" title="Thả Biểu Cảm Nhanh (Phím 1–6)">
+      <!-- Pixel Emote Wheel (G) -->
+      <button type="button" class="px-icon-btn" id="btn-emote-toggle" onclick="openRadialWheel('emote', null)" title="Vòng Tròn Biểu Cảm (Giữ / Nhấn phím G)">
         <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="4" y="2" width="8" height="12" fill="#facc15"/>
           <rect x="2" y="4" width="12" height="8" fill="#facc15"/>
@@ -1101,7 +1150,22 @@
           <rect x="4" y="9" width="1" height="1" fill="#17152e"/>
           <rect x="11" y="9" width="1" height="1" fill="#17152e"/>
         </svg>
-        <span class="px-icon-lbl">Biểu Cảm (1-6)</span>
+        <span class="px-icon-lbl">Biểu Cảm [G]</span>
+      </button>
+
+      <!-- Pixel Pose Wheel (V) -->
+      <button type="button" class="px-icon-btn" id="btn-pose-toggle" onclick="openRadialWheel('pose', null)" title="Vòng Tròn Tư Thế Nhân Vật (Giữ / Nhấn phím V)">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="6" y="1" width="4" height="4" fill="#fde0c4"/>
+          <rect x="6" y="1" width="4" height="1" fill="#1e3a8a"/>
+          <rect x="5" y="5" width="6" height="5" fill="#38bdf8"/>
+          <rect x="2" y="4" width="3" height="2" fill="#fde0c4"/>
+          <rect x="11" y="3" width="3" height="2" fill="#fde0c4"/>
+          <rect x="5" y="10" width="2" height="4" fill="#1e293b"/>
+          <rect x="9" y="10" width="3" height="3" fill="#1e293b"/>
+          <rect x="11" y="12" width="2" height="2" fill="#facc15"/>
+        </svg>
+        <span class="px-icon-lbl">Tư Thế [V]</span>
       </button>
       <!-- Pixel Notebook: Sổ Tay Kiến Thức & Database -->
       <button type="button" class="px-icon-btn" id="btn-pokedex" title="Sổ Tay Kiến Thức &amp; Database">
@@ -5160,6 +5224,7 @@ function startStep(dir) {
     return;
   }
   if (!isSolid(nx, ny)) {
+    if (typeof clearMyPoseOnMove === 'function') clearMyPoseOnMove();
     const running = Boolean(keysHeld['ShiftLeft'] || keysHeld['ShiftRight'] || autoPath.steps.length > 0);
     const stepMs = running ? 95 : 140;
     moveAnim = { active: true, fromX: save.px, fromY: save.py, toX: nx, toY: ny, t: 0, dur: stepMs, stepIdx: (moveAnim.stepIdx + 1) % 4 };
@@ -5360,6 +5425,10 @@ document.addEventListener('keydown', e => {
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) {
     clearAutoPath();
     if (typeof followTargetHandle !== 'undefined') followTargetHandle = null;
+    if (typeof radialWheel !== 'undefined' && radialWheel.open) closeRadialWheel(false);
+  }
+  if (!dialogueOpen && typeof handleRadialKeyDown === 'function' && handleRadialKeyDown(e)) {
+    return;
   }
   if (!dialogueOpen && /^Digit[1-6]$/.test(e.code) && typeof triggerEmote === 'function') {
     triggerEmote(Number(e.code.slice(5)) - 1);
@@ -5369,7 +5438,10 @@ document.addEventListener('keydown', e => {
   if (e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyE') interactFront();
   else if (e.code === 'Escape' && dialogueOpen) closeDialogue();
 });
-document.addEventListener('keyup', e => { keysHeld[e.code] = false; });
+document.addEventListener('keyup', e => {
+  keysHeld[e.code] = false;
+  if (typeof handleRadialKeyUp === 'function') handleRadialKeyUp(e);
+});
 document.querySelectorAll('.dp-btn').forEach(b => b.addEventListener('click', () => startStep(b.dataset.dir)));
 document.getElementById('btn-pad-a').addEventListener('click', interactFront);
 document.getElementById('btn-pad-b').addEventListener('click', closeDialogue);
@@ -5795,8 +5867,13 @@ function drawWorld(dt60 = 1) {
       drawNameplate(sx + 16, sy - 32 + floatY, done ? `✅ ${b.name}` : (m.ready ? `⚔️ ${b.name}` : `🔒 ${b.name}`), done ? 'rgba(22,163,74,0.92)' : (m.ready ? 'rgba(220,38,38,0.92)' : 'rgba(71,85,105,0.92)'), '#fff');
     } else if (ent.type === 'peer') {
       const rp = ent.obj, sx = Math.round(rp.rx * TILE - ox), sy = Math.round(rp.ry * TILE - oy);
-      const pf = getFramesForAvatar(rp.avatarCfg, rp.preset)[rp.dir || 'down'][rp.stepIdx || 0];
-      ctx.drawImage(pf, sx - 4, sy - 18, 40, 48);
+      const pFrames = getFramesForAvatar(rp.avatarCfg, rp.preset);
+      const isPeerMoving = Math.abs(rp.px - rp.rx) + Math.abs(rp.py - rp.ry) > 0.08;
+      if (typeof drawCharacterWithPose === 'function') {
+        drawCharacterWithPose(ctx, pFrames, rp.dir || 'down', rp.stepIdx || 0, isPeerMoving ? 'idle' : (rp.pose || 'idle'), sx, sy, tick);
+      } else {
+        ctx.drawImage(pFrames[rp.dir || 'down'][rp.stepIdx || 0], sx - 4, sy - 18, 40, 48);
+      }
       const stIcon = rp.status === 'boss' ? '⚔️ ' : (rp.status === 'wild' ? '🌿 ' : (rp.status === 'code' ? '📚 ' : ''));
       if (rp.breadUntil && rp.breadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') drawBreadSplatOnFace(ctx, sx, sy, rp.breadUntil, tick);
       drawNameplate(sx + 16, sy - 17, stIcon + rp.displayName.split(' ').slice(-1)[0], 'rgba(16,185,129,0.92)', '#fff');
@@ -5804,7 +5881,11 @@ function drawWorld(dt60 = 1) {
       if (rp.emote && typeof drawEmoteBubble === 'function') drawEmoteBubble(ctx, sx + 16, sy - 18, rp.emote, tick);
     } else {
       const sx = Math.round(rx * TILE - ox), sy = Math.round(ry * TILE - oy);
-      ctx.drawImage(getMyHeroFrames()[save.dir][frame], sx - 4, sy - 18, 40, 48);
+      if (typeof drawCharacterWithPose === 'function') {
+        drawCharacterWithPose(ctx, getMyHeroFrames(), save.dir, frame, moveAnim.active ? 'idle' : (typeof myPose !== 'undefined' ? myPose : 'idle'), sx, sy, tick);
+      } else {
+        ctx.drawImage(getMyHeroFrames()[save.dir][frame], sx - 4, sy - 18, 40, 48);
+      }
       if (!z.isIndoor) {
         const T = ZONE_TILES[z.id], cx = Math.round(rx), cy = Math.round(ry);
         if (cy >= 0 && cy < rows && cx >= 0 && cx < cols && z.map[cy][cx] === '"') ctx.drawImage(T.tallFront[anim3], cx * TILE - ox, cy * TILE - oy, TILE, TILE);
@@ -7431,7 +7512,8 @@ function spawnSocialBurst(wx, wy, cols, count = 16) {
 
 function getSocialExtraState() {
   return {
-    breadUntil: myBreadUntil > Date.now() ? myBreadUntil : 0
+    breadUntil: myBreadUntil > Date.now() ? myBreadUntil : 0,
+    pose: typeof myPose !== 'undefined' ? myPose : 'idle'
   };
 }
 
@@ -8145,6 +8227,481 @@ function drawSocialProjectiles(ctx, ox, oy, dt60) {
     ctx.fillRect(Math.round(pt.x - ox), Math.round(pt.y - oy), pt.sz, pt.sz);
   }
   ctx.globalAlpha = 1;
+}
+
+// =========================================================================
+// 16-BIT PIXEL RADIAL PIZZA WHEEL (EMOTES [G] + POSES [V]) & 8 POSE RENDERERS
+// Shared cleanly between Online (Realtime synced!) and Offline builds!
+// Supports BOTH:
+//   - Tap hotkey (G / V) or Dock icon -> stays open, click any pizza slice!
+//   - Hold hotkey (>= 210ms) + move mouse -> release key to trigger slice!
+// =========================================================================
+
+const RADIAL_EMOTES = [
+  { id: 'wave_em', key: '1', icon: '👋', label: 'Chào!' },
+  { id: 'fire_em', key: '2', icon: '🔥', label: 'Cố lên!' },
+  { id: 'ask_em',  key: '3', icon: '❓', label: 'Hỏi bài' },
+  { id: 'gg_em',   key: '4', icon: '🎉', label: 'Đỉnh quá!' },
+  { id: 'pvp_em',  key: '5', icon: '⚔️', label: 'Solo đi!' },
+  { id: 'brd_em',  key: '6', icon: '🥖', label: 'Bánh mì!' }
+];
+
+const RADIAL_POSES = [
+  { id: 'sit',      icon: '🪑', label: 'Ngồi Nghỉ' },
+  { id: 'coding',   icon: '💻', label: 'Code Laptop' },
+  { id: 'sip',      icon: '🧋', label: 'Uống Trà Sữa' },
+  { id: 'wave',     icon: '👋', label: 'Vẫy Tay' },
+  { id: 'cheer',    icon: '🙌', label: 'Ăn Mừng' },
+  { id: 'sleep',    icon: '😴', label: 'Ngủ Zzz' },
+  { id: 'meditate', icon: '🧘', label: 'Thiền DB' },
+  { id: 'dance',    icon: '💃', label: 'Nhảy Điệu' }
+];
+
+let myPose = 'idle'; // 'idle' | 'sit' | 'coding' | 'sip' | 'wave' | 'cheer' | 'sleep' | 'meditate' | 'dance'
+let localOfflineEmote = null; // fallback emote state for Offline build
+
+// Track cursor position globally so Hold-Key + Release works instantly even before moving
+const _rwMouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+  window.addEventListener('mousemove', e => {
+    _rwMouse.x = e.clientX;
+    _rwMouse.y = e.clientY;
+    if (radialWheel.open) updateRadialHoverFromMouse();
+  }, { passive: true });
+}
+
+const radialWheel = {
+  open: false,
+  mode: 'emote',     // 'emote' | 'pose'
+  hoverIdx: -1,      // -1 = center/cancel, 0..N-1 = slice index
+  heldKey: null,     // 'KeyG' | 'KeyV' | null
+  openedAt: 0,
+  movedDuringHold: false
+};
+
+// Pre-bake crisp 16-bit Pixel Props for Poses (Laptop & Boba Milk Tea)
+const POSE_LAPTOP_SPRITE = (() => {
+  if (typeof document === 'undefined' || !document.createElement) return null;
+  const cv = document.createElement('canvas');
+  cv.width = 20; cv.height = 14;
+  const g = cv.getContext('2d');
+  // Screen back & frame
+  g.fillStyle = '#0f172a'; g.fillRect(3, 1, 14, 9);
+  g.fillStyle = '#38bdf8'; g.fillRect(4, 2, 12, 7);
+  // Tiny pixel code lines on screen
+  g.fillStyle = '#fef08a'; g.fillRect(5, 3, 5, 1);
+  g.fillStyle = '#4ade80'; g.fillRect(5, 5, 8, 1);
+  g.fillStyle = '#e0f2fe'; g.fillRect(5, 7, 6, 1);
+  // Silver keyboard base
+  g.fillStyle = '#475569'; g.fillRect(1, 10, 18, 3);
+  g.fillStyle = '#cbd5e1'; g.fillRect(2, 10, 16, 2);
+  g.fillStyle = '#1e293b'; g.fillRect(4, 11, 12, 1);
+  return cv;
+})();
+
+const POSE_BOBA_SPRITE = (() => {
+  if (typeof document === 'undefined' || !document.createElement) return null;
+  const cv = document.createElement('canvas');
+  cv.width = 12; cv.height = 16;
+  const g = cv.getContext('2d');
+  // Straw
+  g.fillStyle = '#f43f5e'; g.fillRect(6, 0, 2, 5);
+  // Lid
+  g.fillStyle = '#1e293b'; g.fillRect(2, 4, 8, 2);
+  // Cup body (creamy milk tea)
+  g.fillStyle = '#78350f'; g.fillRect(2, 6, 8, 9);
+  g.fillStyle = '#fde68a'; g.fillRect(3, 6, 6, 8);
+  g.fillStyle = '#f59e0b'; g.fillRect(3, 9, 6, 5);
+  // Tapioca pearls!
+  g.fillStyle = '#17152e';
+  g.fillRect(4, 12, 1, 1); g.fillRect(6, 12, 1, 1); g.fillRect(7, 11, 1, 1); g.fillRect(5, 11, 1, 1);
+  return cv;
+})();
+
+// =========================================================================
+// 1. POSE CONTROLLER & REALTIME SYNC
+// =========================================================================
+function setMyPose(poseId, silent = false) {
+  const next = poseId || 'idle';
+  if (myPose === next && next === 'idle') return;
+  myPose = next;
+  if (!silent) {
+    if (next === 'idle') {
+      if (typeof SFX !== 'undefined') SFX.click();
+    } else {
+      if (typeof SFX !== 'undefined') SFX.learn();
+      const pObj = RADIAL_POSES.find(p => p.id === next);
+      if (pObj && typeof showZoneToast === 'function') {
+        showZoneToast(`${pObj.icon} Tư thế: ${pObj.label} (Di chuyển hoặc bấm V để đổi)`);
+      }
+    }
+  }
+  if (typeof broadcastMyState === 'function') broadcastMyState();
+}
+
+function clearMyPoseOnMove() {
+  if (myPose !== 'idle') {
+    myPose = 'idle';
+    // broadcastMyState is already called inside startStep()
+  }
+}
+
+function fireRadialEmote(idx) {
+  if (typeof triggerEmote === 'function') {
+    triggerEmote(idx);
+    return;
+  }
+  // Offline fallback
+  const em = RADIAL_EMOTES[idx];
+  if (!em) return;
+  localOfflineEmote = { icon: em.icon, text: em.label, until: Date.now() + 4200 };
+  if (typeof SFX !== 'undefined') SFX.coin();
+}
+
+// =========================================================================
+// 2. PIZZA RADIAL WHEEL UI (CENTER OF #gameCanvas STAGE)
+// =========================================================================
+function getRadialItems(mode) {
+  return mode === 'pose' ? RADIAL_POSES : RADIAL_EMOTES;
+}
+
+function openRadialWheel(mode = 'emote', heldKey = null) {
+  const host = document.getElementById('ig-radial-wheel');
+  if (!host) return;
+  radialWheel.open = true;
+  radialWheel.mode = mode;
+  radialWheel.heldKey = heldKey;
+  radialWheel.openedAt = performance.now();
+  radialWheel.hoverIdx = -1;
+  radialWheel.movedDuringHold = false;
+  if (typeof SFX !== 'undefined') SFX.click();
+  renderRadialWheelDom();
+  host.classList.add('open');
+  updateRadialHoverFromMouse();
+}
+
+function closeRadialWheel(commit = false) {
+  const host = document.getElementById('ig-radial-wheel');
+  if (!radialWheel.open) return;
+  const pickIdx = radialWheel.hoverIdx;
+  const mode = radialWheel.mode;
+  radialWheel.open = false;
+  radialWheel.heldKey = null;
+  if (host) host.classList.remove('open');
+
+  if (commit && pickIdx >= 0) {
+    if (mode === 'emote') fireRadialEmote(pickIdx);
+    else {
+      const p = RADIAL_POSES[pickIdx];
+      if (p) setMyPose(myPose === p.id ? 'idle' : p.id);
+    }
+  }
+}
+
+function switchRadialMode(mode) {
+  if (!radialWheel.open) { openRadialWheel(mode, null); return; }
+  radialWheel.mode = mode;
+  radialWheel.hoverIdx = -1;
+  if (typeof SFX !== 'undefined') SFX.click();
+  renderRadialWheelDom();
+  updateRadialHoverFromMouse();
+}
+
+function updateRadialHoverFromMouse() {
+  if (!radialWheel.open) return;
+  const svg = document.getElementById('rw-svg');
+  if (!svg) return;
+  const rect = svg.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const dx = _rwMouse.x - cx;
+  const dy = _rwMouse.y - cy;
+  const dist = Math.hypot(dx, dy);
+  const deadZone = rect.width * 0.145; // Center hub cancel zone
+
+  const items = getRadialItems(radialWheel.mode);
+  let newIdx = -1;
+  if (dist >= deadZone) {
+    // 0 deg at 12 o'clock (-PI/2), going clockwise
+    let ang = Math.atan2(dy, dx) + Math.PI / 2;
+    if (ang < 0) ang += Math.PI * 2;
+    const step = (Math.PI * 2) / items.length;
+    newIdx = Math.floor(((ang + step / 2) % (Math.PI * 2)) / step);
+    if (newIdx >= items.length) newIdx = 0;
+  }
+
+  if (newIdx !== radialWheel.hoverIdx) {
+    radialWheel.hoverIdx = newIdx;
+    if (newIdx >= 0 && typeof SFX !== 'undefined') SFX.blip(580 + newIdx * 36);
+    paintRadialSelection();
+  }
+}
+
+function paintRadialSelection() {
+  const items = getRadialItems(radialWheel.mode);
+  const idx = radialWheel.hoverIdx;
+  const slices = document.querySelectorAll('#rw-svg .rw-slice-g');
+  slices.forEach((g, i) => {
+    const active = i === idx;
+    g.classList.toggle('active', active);
+    if (active) {
+      const midAng = (i * (Math.PI * 2) / items.length) - Math.PI / 2;
+      g.setAttribute('transform', `translate(${(Math.cos(midAng) * 6).toFixed(1)}, ${(Math.sin(midAng) * 6).toFixed(1)})`);
+    } else {
+      g.setAttribute('transform', 'translate(0, 0)');
+    }
+  });
+  const ptr = document.getElementById('rw-pointer');
+  if (ptr) {
+    if (idx >= 0) {
+      const midDeg = idx * (360 / items.length);
+      ptr.style.display = 'block';
+      ptr.setAttribute('transform', `rotate(${midDeg} 140 140)`);
+    } else {
+      ptr.style.display = 'none';
+    }
+  }
+  const hubIcon = document.getElementById('rw-hub-icon');
+  const hubText = document.getElementById('rw-hub-text');
+  if (hubIcon && hubText) {
+    if (idx >= 0 && items[idx]) {
+      hubIcon.textContent = items[idx].icon;
+      hubText.textContent = items[idx].label;
+    } else if (radialWheel.mode === 'pose' && myPose !== 'idle') {
+      hubIcon.textContent = '🧍';
+      hubText.textContent = 'Đứng thẳng';
+    } else {
+      hubIcon.textContent = radialWheel.mode === 'pose' ? '🕺' : '🎭';
+      hubText.textContent = 'Hủy / Đóng';
+    }
+  }
+}
+
+function renderRadialWheelDom() {
+  const host = document.getElementById('ig-radial-wheel');
+  if (!host) return;
+  const items = getRadialItems(radialWheel.mode);
+  const n = items.length;
+  const cx = 140, cy = 140, rOut = 122, rIn = 44;
+  const step = (Math.PI * 2) / n;
+
+  const slicesSvg = items.map((it, i) => {
+    const a0 = i * step - Math.PI / 2 - step / 2 + 0.025;
+    const a1 = i * step - Math.PI / 2 + step / 2 - 0.025;
+    const mid = i * step - Math.PI / 2;
+    const x0 = cx + Math.cos(a0) * rOut, y0 = cy + Math.sin(a0) * rOut;
+    const x1 = cx + Math.cos(a1) * rOut, y1 = cy + Math.sin(a1) * rOut;
+    const ix1 = cx + Math.cos(a1) * rIn, iy1 = cy + Math.sin(a1) * rIn;
+    const ix0 = cx + Math.cos(a0) * rIn, iy0 = cy + Math.sin(a0) * rIn;
+    const pathD = `M ${ix0.toFixed(1)} ${iy0.toFixed(1)} L ${x0.toFixed(1)} ${y0.toFixed(1)} A ${rOut} ${rOut} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} L ${ix1.toFixed(1)} ${iy1.toFixed(1)} A ${rIn} ${rIn} 0 0 0 ${ix0.toFixed(1)} ${iy0.toFixed(1)} Z`;
+
+    const lx = cx + Math.cos(mid) * 84;
+    const ly = cy + Math.sin(mid) * 84;
+    const isCurrentPose = radialWheel.mode === 'pose' && myPose === it.id;
+
+    return `
+      <g class="rw-slice-g${isCurrentPose ? ' current-pose' : ''}" data-idx="${i}">
+        <path class="rw-slice-path" d="${pathD}" />
+        <text x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" text-anchor="middle" font-size="20" style="pointer-events:none;">${it.icon}</text>
+        <text x="${lx.toFixed(1)}" y="${(ly + 13).toFixed(1)}" text-anchor="middle" class="rw-slice-txt" style="pointer-events:none;">${it.label}</text>
+      </g>`;
+  }).join('');
+
+  host.innerHTML = `
+    <div class="rw-tabs" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+      <button type="button" class="rw-tab${radialWheel.mode === 'emote' ? ' active' : ''}" onclick="switchRadialMode('emote')">🎭 Biểu Cảm [G]</button>
+      <button type="button" class="rw-tab${radialWheel.mode === 'pose' ? ' active' : ''}" onclick="switchRadialMode('pose')">🕺 Tư Thế [V]</button>
+    </div>
+    <div class="rw-wheel-wrap" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+      <svg id="rw-svg" viewBox="0 0 280 280" width="272" height="272">
+        <circle cx="140" cy="140" r="128" fill="rgba(2,6,23,0.72)" stroke="#facc15" stroke-width="3" stroke-dasharray="6,3" />
+        ${slicesSvg}
+        <g id="rw-pointer" style="display:none;pointer-events:none;">
+          <polygon points="140,86 134,98 146,98" fill="#fef08a" stroke="#020617" stroke-width="2"/>
+        </g>
+        <circle cx="140" cy="140" r="40" fill="#0f172a" stroke="#facc15" stroke-width="3" class="rw-hub-hit" />
+      </svg>
+      <div class="rw-hub-label">
+        <div id="rw-hub-icon" style="font-size:1.35rem;line-height:1;">${radialWheel.mode === 'pose' ? '🕺' : '🎭'}</div>
+        <div id="rw-hub-text" style="font-size:0.66rem;font-weight:900;color:#fef08a;margin-top:2px;line-height:1.15;">Chọn hướng</div>
+      </div>
+    </div>
+    <div class="rw-hint">Giữ <strong>G / V</strong> + trỏ chuột rồi <strong>nhả phím</strong> để chọn nhanh • Hoặc <strong>Click</strong> lát pizza</div>`;
+
+  // Bind click on slices & center hub
+  const svgEl = document.getElementById('rw-svg');
+  svgEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    updateRadialHoverFromMouse();
+    if (radialWheel.hoverIdx >= 0) {
+      closeRadialWheel(true);
+    } else {
+      if (radialWheel.mode === 'pose' && myPose !== 'idle') setMyPose('idle');
+      closeRadialWheel(false);
+    }
+  });
+}
+
+function handleRadialKeyDown(e) {
+  if (e.repeat) return false;
+  if (e.code !== 'KeyG' && e.code !== 'KeyV' && e.code !== 'Escape') return false;
+  if (e.code === 'Escape' && radialWheel.open) {
+    closeRadialWheel(false);
+    return true;
+  }
+  if (e.code === 'KeyG' || e.code === 'KeyV') {
+    const mode = e.code === 'KeyG' ? 'emote' : 'pose';
+    if (radialWheel.open && radialWheel.mode === mode && !radialWheel.heldKey) {
+      closeRadialWheel(false);
+      return true;
+    }
+    openRadialWheel(mode, e.code);
+    return true;
+  }
+  return false;
+}
+
+function handleRadialKeyUp(e) {
+  if (!radialWheel.open || !radialWheel.heldKey) return;
+  if (e.code !== radialWheel.heldKey) return;
+  const heldMs = performance.now() - radialWheel.openedAt;
+  radialWheel.heldKey = null;
+  // Held >= 210ms -> Hold-and-Release instant trigger along cursor direction!
+  // Tapped < 210ms -> Keep radial pizza wheel open for comfortable click selection!
+  if (heldMs >= 210) {
+    updateRadialHoverFromMouse();
+    closeRadialWheel(radialWheel.hoverIdx >= 0);
+  }
+}
+
+// =========================================================================
+// 3. 16-BIT PIXEL CHARACTER POSE RENDERER (8 POSES FOR HERO & PEERS!)
+// =========================================================================
+function drawCharacterWithPose(ctx, frames, dir, frameIdx, pose, sx, sy, tickNow) {
+  const sprite = frames[dir || 'down'][frameIdx || 0];
+  if (!pose || pose === 'idle') {
+    ctx.drawImage(sprite, sx - 4, sy - 18, 40, 48);
+    return;
+  }
+
+  if (pose === 'sit') {
+    // Cozy seated crouch (lowered torso + folded legs shadow)
+    ctx.fillStyle = 'rgba(15,23,42,0.34)';
+    ctx.beginPath(); ctx.ellipse(sx + 16, sy + 27, 13, 5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.drawImage(sprite, 0, 0, sprite.width, Math.floor(sprite.height * 0.8), sx - 4, sy - 10, 40, 38);
+    // Tucked pixel shoes sticking out neatly
+    ctx.fillStyle = '#334155'; ctx.fillRect(sx + 7, sy + 24, 7, 4); ctx.fillRect(sx + 18, sy + 24, 7, 4);
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 8, sy + 25, 4, 2); ctx.fillRect(sx + 19, sy + 25, 4, 2);
+    return;
+  }
+
+  if (pose === 'coding') {
+    // Seated + glowing 16-bit Laptop in front + animated typing bob + floating code bits!
+    const tap = Math.floor(tickNow / 6) % 2;
+    ctx.fillStyle = 'rgba(15,23,42,0.34)';
+    ctx.beginPath(); ctx.ellipse(sx + 16, sy + 27, 15, 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.drawImage(sprite, 0, 0, sprite.width, Math.floor(sprite.height * 0.8), sx - 4, sy - 11 + tap, 40, 38);
+    if (POSE_LAPTOP_SPRITE) {
+      ctx.drawImage(POSE_LAPTOP_SPRITE, sx + 6, sy + 14, 22, 15);
+    }
+    // Soft blue screen glow + rising code bits
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+    ctx.fillRect(sx + 7, sy + 4, 18, 12);
+    const bitY = (tickNow * 0.45) % 18;
+    ctx.fillStyle = '#4ade80'; ctx.font = 'bold 9px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText(Math.floor(tickNow / 18) % 2 === 0 ? '</>' : '01', sx + 26, sy + 6 - bitY);
+    return;
+  }
+
+  if (pose === 'sip') {
+    // Holding & sipping a 16-bit Boba Milk Tea cup!
+    const sipLift = Math.sin(tickNow * 0.1) > 0.2 ? -4 : 0;
+    ctx.drawImage(sprite, sx - 4, sy - 18, 40, 48);
+    if (POSE_BOBA_SPRITE) {
+      ctx.drawImage(POSE_BOBA_SPRITE, sx + 21, sy + 2 + sipLift, 12, 16);
+    }
+    if (Math.sin(tickNow * 0.1) > 0.6) {
+      ctx.fillStyle = '#fef08a'; ctx.font = '10px Segoe UI'; ctx.textAlign = 'center';
+      ctx.fillText('✨', sx + 28, sy - 4);
+    }
+    return;
+  }
+
+  if (pose === 'wave') {
+    // Friendly waving bounce + animated pixel waving hand!
+    const hop = Math.round(Math.abs(Math.sin(tickNow * 0.12)) * 2);
+    const swing = Math.sin(tickNow * 0.32) * 0.45;
+    ctx.drawImage(sprite, sx - 4, sy - 18 - hop, 40, 48);
+    ctx.save();
+    ctx.translate(sx + 27, sy + 3 - hop);
+    ctx.rotate(swing);
+    ctx.fillStyle = '#17152e'; ctx.fillRect(-3, -10, 7, 11);
+    ctx.fillStyle = '#fde0c4'; ctx.fillRect(-2, -9, 5, 9);
+    ctx.restore();
+    return;
+  }
+
+  if (pose === 'cheer') {
+    // Celebratory hopping + raised victory arms + sparkling stars!
+    const jump = Math.round(Math.abs(Math.sin(tickNow * 0.22)) * 9);
+    ctx.fillStyle = 'rgba(15,23,42,0.28)';
+    ctx.beginPath(); ctx.ellipse(sx + 16, sy + 27, Math.max(6, 12 - jump * 0.4), 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.drawImage(sprite, sx - 4, sy - 18 - jump, 40, 48);
+    // Two raised cheering pixel hands!
+    ctx.fillStyle = '#17152e'; ctx.fillRect(sx + 1, sy - 10 - jump, 6, 10); ctx.fillRect(sx + 25, sy - 10 - jump, 6, 10);
+    ctx.fillStyle = '#fde0c4'; ctx.fillRect(sx + 2, sy - 9 - jump, 4, 8); ctx.fillRect(sx + 26, sy - 9 - jump, 4, 8);
+    const starY = (tickNow * 0.5) % 16;
+    ctx.fillStyle = '#facc15'; ctx.font = '11px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText('★', sx + 4, sy - 12 - starY);
+    ctx.fillText('★', sx + 28, sy - 8 - ((starY + 8) % 16));
+    return;
+  }
+
+  if (pose === 'sleep') {
+    // Cozy sleeping on a pixel pillow + drifting Zzz!
+    ctx.fillStyle = '#e0f2fe'; ctx.fillRect(sx - 2, sy + 12, 11, 10);
+    ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 1.5; ctx.strokeRect(sx - 2, sy + 12, 11, 10);
+    ctx.save();
+    ctx.translate(sx + 16, sy + 18);
+    ctx.rotate(-Math.PI / 2);
+    ctx.drawImage(sprite, -20, -24, 40, 48);
+    ctx.restore();
+    const zFloat = (tickNow * 0.35) % 20;
+    ctx.fillStyle = '#93c5fd'; ctx.font = '900 10px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText('Z', sx + 8, sy + 2 - zFloat);
+    ctx.fillStyle = '#e0f2fe'; ctx.font = '900 8px Segoe UI';
+    ctx.fillText('z', sx + 15, sy + 6 - ((zFloat + 10) % 20));
+    return;
+  }
+
+  if (pose === 'meditate') {
+    // Levitating Zen meditation with glowing cyan/gold aura ring!
+    const floatY = 4 + Math.sin(tickNow * 0.1) * 3;
+    const pulse = 0.35 + 0.25 * Math.sin(tickNow * 0.14);
+    ctx.fillStyle = `rgba(56, 189, 248, ${pulse.toFixed(2)})`;
+    ctx.beginPath(); ctx.ellipse(sx + 16, sy + 27, 17, 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(sx + 16, sy + 27, 15 + Math.sin(tickNow * 0.1) * 2, 5, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.drawImage(sprite, 0, 0, sprite.width, Math.floor(sprite.height * 0.8), sx - 4, sy - 13 - floatY, 40, 38);
+    return;
+  }
+
+  if (pose === 'dance') {
+    // Grooving side-to-side to the 16-bit BGM with floating music notes!
+    const stepFrame = Math.floor(tickNow / 10) % 2 === 0 ? 1 : 3;
+    const swayX = Math.round(Math.sin(tickNow * 0.24) * 3);
+    const bounceY = Math.round(Math.abs(Math.cos(tickNow * 0.24)) * 4);
+    const danceSprite = frames[dir || 'down'][stepFrame];
+    ctx.drawImage(danceSprite, sx - 4 + swayX, sy - 18 - bounceY, 40, 48);
+    const nY = (tickNow * 0.5) % 18;
+    ctx.fillStyle = '#f472b6'; ctx.font = 'bold 11px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText('♪', sx + 2, sy - 6 - nY);
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillText('♫', sx + 30, sy - 10 - ((nY + 9) % 18));
+    return;
+  }
+
+  ctx.drawImage(sprite, sx - 4, sy - 18, 40, 48);
 }
 
 </script>
