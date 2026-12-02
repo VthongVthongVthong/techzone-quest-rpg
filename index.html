@@ -531,6 +531,57 @@
       pointer-events: none; z-index: 300; animation: cfall 1s ease-out forwards;
     }
     @keyframes cfall { 0%{opacity:1;transform:translate(0,0) rotate(0)} 100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(380deg)} }
+
+    /* Fullscreen Mode (Maximizes play viewport while keeping Modals & HUD accessible!) */
+    body.fs-mode {
+      padding: 6px;
+      height: 100vh;
+      overflow: hidden;
+    }
+    body.fs-mode .hud {
+      max-width: 100%;
+      margin-bottom: 6px;
+      padding: 6px 12px;
+    }
+    body.fs-mode .shell {
+      max-width: 100%;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+    body.fs-mode .side-col { display: none; }
+    body.fs-mode .console-bezel {
+      max-width: 100%;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 10px;
+    }
+    body.fs-mode .canvas-stage {
+      flex: 1;
+      min-height: 0;
+      aspect-ratio: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #020617;
+    }
+    body.fs-mode canvas#gameCanvas {
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      aspect-ratio: 768 / 480;
+      object-fit: contain;
+    }
+    body.fs-mode .online-bar {
+      margin-top: 6px;
+      padding: 6px 9px;
+    }
+    body.fs-mode .chat-log { height: 38px; }
   
     .online-bar {
       margin-top: 8px; background: #0f172a; border: 3px solid #334155; border-radius: 12px;
@@ -600,7 +651,8 @@
   <div class="console-bezel">
     <div class="zone-strip">
       <span class="zone-banner-pill" id="zone-label">NHÀ RIÊNG</span>
-      <span style="font-size:0.74rem;color:#cbd5e1;">🎮 <strong style="color:#fff;">WASD / Mũi tên</strong> đi (<strong style="color:#7dd3fc;">Shift</strong> chạy) • <strong style="color:#fde047;">Space/E/Click</strong> tương tác • <strong style="color:#fda4af;">Gia Sư 1-1 (3 ❤️)</strong></span>
+      <span style="font-size:0.73rem;color:#cbd5e1;">🎮 <strong style="color:#fff;">WASD / Click đi tới đích</strong> (<strong style="color:#7dd3fc;">Shift</strong> chạy) • <strong style="color:#fde047;">Space/E</strong> tương tác • <strong style="color:#fda4af;">Gia Sư 1-1 (3 ❤️)</strong></span>
+      <button class="c-btn sm white" id="btn-fullscreen" title="Phóng to toàn màn hình (Phím F)">⛶ Toàn Màn Hình</button>
     </div>
 
     <div class="canvas-stage">
@@ -2227,6 +2279,81 @@ let ambientParticles = Array.from({ length: 28 }, () => ({
   sz: 2 + Math.floor(Math.random() * 3), ph: Math.random() * 6.28
 }));
 let stepParticles = [];
+let autoPath = { steps: [], goal: null, color: '#38bdf8', onArrive: null };
+let clickRipples = [];
+
+function clearAutoPath() {
+  autoPath = { steps: [], goal: null, color: '#38bdf8', onArrive: null };
+}
+
+function addClickRipple(gx, gy, color = '#38bdf8') {
+  clickRipples.push({ gx, gy, color, t: 0, maxT: 28 });
+}
+
+function findBfsPath(sx, sy, gx, gy, acceptAdjacent = false) {
+  const z = getZone(), { cols, rows } = getZoneDims(z);
+  const isGoal = (x, y) => acceptAdjacent ? (Math.abs(x - gx) + Math.abs(y - gy) === 1) : (x === gx && y === gy);
+  if (isGoal(sx, sy)) return [];
+  const vis = new Set([sx + ',' + sy]);
+  const parent = new Map();
+  const q = [[sx, sy]];
+  const dirs = [[0, -1, 'up'], [0, 1, 'down'], [-1, 0, 'left'], [1, 0, 'right']];
+  let foundKey = null;
+
+  while (q.length) {
+    const [x, y] = q.shift();
+    for (const [dx, dy, dname] of dirs) {
+      const nx = x + dx, ny = y + dy, k = nx + ',' + ny;
+      if (nx < 0 || nx >= cols || ny < 0 || ny >= rows || vis.has(k)) continue;
+      // Allow stepping directly onto clicked warp/unlocked-portal tile as final step
+      const isWarpGoal = !acceptAdjacent && nx === gx && ny === gy && ((z.warps && z.warps.some(w => w.x === nx && w.y === ny)) || (z.portal && z.portal.x === nx && z.portal.y === ny && save.badges[z.id]));
+      if (!isWarpGoal && isSolid(nx, ny)) continue;
+      vis.add(k);
+      parent.set(k, { px: x, py: y, x: nx, y: ny, dir: dname });
+      if (isGoal(nx, ny)) { foundKey = k; break; }
+      q.push([nx, ny]);
+    }
+    if (foundKey) break;
+  }
+  if (!foundKey) return null;
+  const steps = [];
+  let cur = foundKey;
+  while (parent.has(cur)) {
+    const node = parent.get(cur);
+    steps.push({ x: node.x, y: node.y, dir: node.dir });
+    cur = node.px + ',' + node.py;
+  }
+  return steps.reverse();
+}
+
+function toggleFullscreen() {
+  const isFs = Boolean(document.fullscreenElement) || document.body.classList.contains('fs-mode');
+  if (!isFs) {
+    document.body.classList.add('fs-mode');
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  } else {
+    document.body.classList.remove('fs-mode');
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+  syncFullscreenBtn();
+}
+
+function syncFullscreenBtn() {
+  const b = document.getElementById('btn-fullscreen');
+  if (!b) return;
+  const active = Boolean(document.fullscreenElement) || document.body.classList.contains('fs-mode');
+  b.textContent = active ? '🗗 Thu Nhỏ' : '⛶ Toàn Màn Hình';
+}
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement) document.body.classList.remove('fs-mode');
+  else document.body.classList.add('fs-mode');
+  syncFullscreenBtn();
+});
+document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
 
 function spawnStepParticles(wx, wy, isTallGrass, theme) {
   const count = isTallGrass ? 8 : 3;
@@ -2244,7 +2371,7 @@ function spawnStepParticles(wx, wy, isTallGrass, theme) {
 function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true) {
   const target = getZones().find(x => x.id === zoneId);
   if (!target || (!target.isIndoor && zoneId > save.unlockedZone) || warping) return;
-  warping = true; closeDialogue();
+  warping = true; closeDialogue(); clearAutoPath();
   if (playDoorSfx) SFX.door();
   const fade = document.getElementById('fade-overlay');
   fade.classList.add('active');
@@ -2384,6 +2511,7 @@ function onStepFinished() {
 
 function triggerWildEncounter(zone) {
   if (battleOpen || dialogueOpen || warping) return;
+  clearAutoPath();
   battleOpen = true; myActivity = 'wild'; broadcastMyState();
   SFX.wildEncounter();
   const fl = document.getElementById('flash-overlay');
@@ -2451,28 +2579,55 @@ cv.addEventListener('click', e => {
   const z = getZone(), { cols, rows } = getZoneDims(z);
   if (gx < 0 || gx >= cols || gy < 0 || gy >= rows) return;
 
+  const faceTarget = (tx, ty) => {
+    const dx = tx - save.px, dy = ty - save.py;
+    if (Math.abs(dx) >= Math.abs(dy)) save.dir = dx >= 0 ? 'right' : 'left';
+    else save.dir = dy >= 0 ? 'down' : 'up';
+  };
+
+  // Detect interactive target clicked (NPC, Boss, Indoor Furniture, Sign, Portal)
+  let onArrive = null, acceptAdj = false, col = '#38bdf8';
   const npc = z.npcs.find(n => n.x === gx && n.y === gy);
-  if (npc) { talkToNpc(npc); return; }
-  if (z.boss && z.boss.x === gx && z.boss.y === gy) { triggerBossEncounter(z); return; }
-  if (z.isIndoor && interactIndoorTile(z.map[gy][gx])) return;
-  if (!z.isIndoor && z.map[gy][gx] === 'T') { openSimpleDialogue('Bảng Chỉ Dẫn Gỗ', z.signText, ZONE_TILES[z.id].sign); return; }
-  if (z.warps) {
-    const wp = z.warps.find(w => w.x === gx && w.y === gy);
-    if (wp && Math.abs(gx - save.px) + Math.abs(gy - save.py) <= 2) { warpToZone(wp.toZone, wp.toX, wp.toY, wp.toDir); return; }
+  if (npc) {
+    acceptAdj = true; col = '#facc15';
+    onArrive = () => { faceTarget(npc.x, npc.y); talkToNpc(npc); };
+  } else if (z.boss && z.boss.x === gx && z.boss.y === gy) {
+    acceptAdj = true; col = '#ef4444';
+    onArrive = () => { faceTarget(z.boss.x, z.boss.y); triggerBossEncounter(z); };
+  } else if (z.isIndoor && ['K', 'S', 'B', 'V'].includes(z.map[gy][gx])) {
+    acceptAdj = true; col = '#facc15';
+    const ch = z.map[gy][gx];
+    onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
+  } else if (!z.isIndoor && z.map[gy][gx] === 'T') {
+    acceptAdj = true; col = '#facc15';
+    onArrive = () => { faceTarget(gx, gy); openSimpleDialogue('Bảng Chỉ Dẫn Gỗ', z.signText, ZONE_TILES[z.id].sign); };
+  } else if (z.portal && z.portal.x === gx && z.portal.y === gy && !save.badges[z.id]) {
+    acceptAdj = true; col = '#facc15';
+    onArrive = () => { faceTarget(gx, gy); openSimpleDialogue('Cổng Khóa 🔒', `Hãy đánh bại <strong>${z.boss.name}</strong> trước khi đi tiếp!`, getHeroFrames(profile.preset).down[0]); };
   }
-  if (z.portal && z.portal.x === gx && z.portal.y === gy && save.badges[z.id]) {
-    const nextZ = getZones().find(x => x.id === z.id + 1);
-    if (nextZ) { warpToZone(nextZ.id, nextZ.spawn.x, nextZ.spawn.y, 'right'); return; }
+
+  addClickRipple(gx, gy, col);
+  const path = findBfsPath(save.px, save.py, gx, gy, acceptAdj);
+  if (path === null) {
+    SFX.wrong();
+    addClickRipple(gx, gy, '#fb7185');
+    return;
   }
-  const ddx = gx - save.px, ddy = gy - save.py;
-  if (Math.abs(ddx) >= Math.abs(ddy) && ddx !== 0) startStep(ddx > 0 ? 'right' : 'left');
-  else if (ddy !== 0) startStep(ddy > 0 ? 'down' : 'up');
+  if (path.length === 0) {
+    clearAutoPath();
+    if (onArrive) onArrive();
+    return;
+  }
+  SFX.step();
+  autoPath = { steps: path, goal: { x: gx, y: gy }, color: col, onArrive };
 });
 
 document.addEventListener('keydown', e => {
   if (document.activeElement && (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT')) return;
+  if (e.code === 'KeyF' && !battleOpen && !dialogueOpen) { toggleFullscreen(); return; }
   if (battleOpen) return;
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) clearAutoPath();
   keysHeld[e.code] = true;
   if (e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyE') interactFront();
   else if (e.code === 'Escape' && dialogueOpen) closeDialogue();
@@ -2726,6 +2881,49 @@ function drawWorld() {
     }
   }
 
+  // Layer 3.5: Click-to-Walk Planned Route Highlight + Target Zone Frame + Click Ripple!
+  if (autoPath.steps.length > 0 && autoPath.goal) {
+    const col = autoPath.color || '#38bdf8';
+    const pulse = 0.55 + 0.35 * Math.sin(tick * 0.2);
+    // Highlight planned walking tiles + glowing breadcrumb dots
+    autoPath.steps.forEach((st, idx) => {
+      const sx = st.x * TILE - ox, sy = st.y * TILE - oy;
+      ctx.fillStyle = col === '#ef4444' ? 'rgba(239,68,68,0.18)' : (col === '#facc15' ? 'rgba(250,204,21,0.2)' : 'rgba(56,189,248,0.2)');
+      ctx.fillRect(sx + 2, sy + 2, TILE - 4, TILE - 4);
+      // Animated marching pixel dot in tile center
+      const wave = ((idx - Math.floor(tick / 6)) % 4 + 4) % 4 === 0 ? 6 : 4;
+      ctx.fillStyle = '#17152e';
+      ctx.fillRect(sx + 16 - wave / 2 - 1, sy + 16 - wave / 2 - 1, wave + 2, wave + 2);
+      ctx.fillStyle = col;
+      ctx.fillRect(sx + 16 - wave / 2, sy + 16 - wave / 2, wave, wave);
+    });
+    // Crisp pulsing pixel corner brackets on the destination tile
+    const gx = autoPath.goal.x * TILE - ox, gy = autoPath.goal.y * TILE - oy;
+    ctx.globalAlpha = pulse;
+    ctx.fillStyle = col;
+    ctx.fillRect(gx + 1, gy + 1, 9, 3); ctx.fillRect(gx + 1, gy + 1, 3, 9);
+    ctx.fillRect(gx + TILE - 10, gy + 1, 9, 3); ctx.fillRect(gx + TILE - 4, gy + 1, 3, 9);
+    ctx.fillRect(gx + 1, gy + TILE - 4, 9, 3); ctx.fillRect(gx + 1, gy + TILE - 10, 3, 9);
+    ctx.fillRect(gx + TILE - 10, gy + TILE - 4, 9, 3); ctx.fillRect(gx + TILE - 4, gy + TILE - 10, 3, 9);
+    ctx.globalAlpha = 1;
+  }
+  for (let i = clickRipples.length - 1; i >= 0; i--) {
+    const rp = clickRipples[i];
+    rp.t++;
+    if (rp.t >= rp.maxT) { clickRipples.splice(i, 1); continue; }
+    const p = rp.t / rp.maxT;
+    const cx = rp.gx * TILE + 16 - ox, cy = rp.gy * TILE + 16 - oy;
+    ctx.save();
+    ctx.globalAlpha = 1 - p;
+    ctx.strokeStyle = rp.color;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx, cy, 4 + p * 18, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, 2 + p * 11, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
   // Smoothly interpolate remote multiplayer friends & collect Y-sorted entities
   const entities = [];
   z.npcs.forEach(n => entities.push({ type: 'npc', y: n.y, obj: n }));
@@ -2828,10 +3026,18 @@ function gameLoop() {
   tick++;
   if (moveAnim.active) { moveAnim.t++; if (moveAnim.t >= moveAnim.dur) { moveAnim.active = false; onStepFinished(); } }
   if (!moveAnim.active && !dialogueOpen && !battleOpen && !warping) {
-    if (keysHeld['ArrowUp'] || keysHeld['KeyW']) startStep('up');
-    else if (keysHeld['ArrowDown'] || keysHeld['KeyS']) startStep('down');
-    else if (keysHeld['ArrowLeft'] || keysHeld['KeyA']) startStep('left');
-    else if (keysHeld['ArrowRight'] || keysHeld['KeyD']) startStep('right');
+    if (keysHeld['ArrowUp'] || keysHeld['KeyW']) { clearAutoPath(); startStep('up'); }
+    else if (keysHeld['ArrowDown'] || keysHeld['KeyS']) { clearAutoPath(); startStep('down'); }
+    else if (keysHeld['ArrowLeft'] || keysHeld['KeyA']) { clearAutoPath(); startStep('left'); }
+    else if (keysHeld['ArrowRight'] || keysHeld['KeyD']) { clearAutoPath(); startStep('right'); }
+    else if (autoPath.steps.length > 0) {
+      const nxt = autoPath.steps.shift();
+      startStep(nxt.dir);
+    } else if (autoPath.onArrive) {
+      const cb = autoPath.onArrive;
+      clearAutoPath();
+      cb();
+    }
   }
   drawWorld();
   requestAnimationFrame(gameLoop);
