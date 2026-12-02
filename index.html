@@ -8,10 +8,10 @@
   <meta http-equiv="Expires" content="0" />
   <title>TechZone Quest</title>
   <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="./manifest.json?v=0.3.2-mx6aaop8" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.2-mx6aaop8" />
+  <link rel="manifest" href="./manifest.json?v=0.3.3-mx6av68v" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.3-mx6av68v" />
   <script>
-    window.APP_BUILD_ID = "0.3.2-mx6aaop8";
+    window.APP_BUILD_ID = "0.3.3-mx6av68v";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -867,30 +867,92 @@
       content: attr(data-placeholder);
       color: #64748b; pointer-events: none;
     }
-    /* 🎯 FULL-FILE CODE LOCATE (TÔ ĐEN CODE THẬT) VIEWER */
+    /* 🎯 FULL-FILE CODE LOCATE (TÔ ĐEN CODE THẬT) VIEWER & EXPAND/ZOOM CONTROLS */
     .loc-wrap {
       border: 3px solid var(--ink); border-radius: 10px; overflow: hidden;
       background: #0f172a; box-shadow: 0 3px 0 var(--ink);
+      display: flex; flex-direction: column;
     }
+    .loc-wrap.loc-fullscreen {
+      position: fixed; inset: 12px; z-index: 420;
+      border: 4px solid #facc15; border-radius: 14px;
+      box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.82), 0 18px 48px rgba(0, 0, 0, 0.75);
+      background: #0b1120;
+    }
+    .loc-wrap.loc-fullscreen .loc-scroller {
+      flex: 1; min-height: 0; max-height: none !important;
+    }
+    .loc-fs-prompt {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 8px 12px; background: #fffbeb; color: #17152e;
+      border-bottom: 3px solid #facc15; font-size: 0.86rem; font-weight: 800; line-height: 1.4;
+    }
+    .loc-fs-fb {
+      padding: 8px 12px; font-size: 0.82rem; font-weight: 800;
+      border-top: 2.5px solid #334155;
+    }
+    .loc-fs-fb.ok { background: #dcfce7; color: #14532d; border-top-color: #16a34a; }
+    .loc-fs-fb.bad { background: #ffe4e6; color: #881337; border-top-color: #e11d48; }
     .loc-bar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
       padding: 6px 10px; background: #1e293b; border-bottom: 2px solid #334155;
-      font-size: 0.76rem; color: #e2e8f0;
+      font-size: 0.76rem; color: #e2e8f0; flex: none;
     }
+    .loc-foot {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      padding: 7px 10px; background: #1e293b; border-top: 2px solid #334155; flex: none;
+    }
+    .loc-tool-btn {
+      padding: 3px 8px; border-radius: 7px; border: 1.5px solid #64748b;
+      background: #334155; color: #f8fafc; font-family: inherit;
+      font-size: 0.71rem; font-weight: 800; cursor: pointer;
+    }
+    .loc-tool-btn:hover { background: #475569; border-color: #93c5fd; }
+    .loc-tool-btn.accent {
+      background: #1d4ed8; border-color: #93c5fd; color: #fef08a;
+    }
+    .loc-tool-btn.accent:hover { background: #2563eb; }
     .loc-sel-pill {
-      padding: 2px 8px; border-radius: 6px; background: #1e293b; color: #cbd5e1;
-      border: 1.5px solid #475569; font-weight: 800; font-size: 0.73rem;
+      padding: 2px 8px; border-radius: 6px; background: #0f172a; color: #cbd5e1;
+      border: 1.5px solid #475569; font-weight: 800; font-size: 0.72rem;
     }
     .loc-hint-banner {
       padding: 6px 10px; background: #fefce8; color: #854d0e;
-      border-bottom: 2px solid #eab308; font-size: 0.78rem; font-weight: 700;
+      border-bottom: 2px solid #eab308; font-size: 0.78rem; font-weight: 700; flex: none;
     }
     .loc-scroller {
       overflow: auto; background: #0b1120; color: #e2e8f0;
       font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
-      font-size: 0.75rem; line-height: 1.48; padding: 6px 0;
+      font-size: 13px; line-height: 1.5; padding: 6px 0;
       user-select: text; -webkit-user-select: text;
       scrollbar-width: thin; scrollbar-color: #facc15 #0b1120;
+    }
+    .inspector-modal.insp-zoomed {
+      max-width: 98vw !important; width: 98vw !important; height: 95vh !important;
+    }
+    .inspector-modal.insp-zoomed .insp-body {
+      grid-template-columns: 1fr !important;
+    }
+    .inspector-modal.insp-zoomed .insp-sidebar { display: none !important; }
+    .inspector-modal.insp-zoomed .insp-pre { min-height: 62vh; }
+    .btl-timer-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 9px; border-radius: 999px; border: 2px solid var(--ink);
+      background: #fef08a; color: #854d0e; font-size: 0.75rem; font-weight: 900;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+    .btl-timer-pill.urgent {
+      background: #e11d48; color: #fff; animation: shake 0.45s infinite;
+    }
+    .boss-tier-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; border: 2px solid var(--ink);
+      background: #1e1b4b; color: #fef08a; font-size: 0.72rem; font-weight: 900;
+    }
+    .boss-phase2-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 9px; border-radius: 999px; border: 2px solid #facc15;
+      background: #991b1b; color: #fef08a; font-size: 0.73rem; font-weight: 900;
     }
     .loc-line {
       display: flex; align-items: flex-start; padding: 0 8px 0 0;
@@ -1807,11 +1869,11 @@
 
 <!-- ==================== 🎯 LUYỆN TÔ ĐEN CODE THẬT (FULL-FILE LOCATE PRACTICE) ==================== -->
 <div class="modal-bg" id="modal-locate-practice">
-  <div class="battle-modal" style="max-width:860px;max-height:93vh;overflow-y:auto;">
+  <div class="battle-modal" style="max-width:980px;max-height:94vh;overflow-y:auto;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
       <div>
-        <h2 style="margin:0;font-size:1.1rem;color:#b91c1c;">🎯 Luyện Tô Đen Code Thật (File .py Full Từ Đồ Án)</h2>
-        <div style="font-size:0.75rem;color:#475569;font-weight:700;">Mô phỏng cô mở nguyên file thật hỏi "chỗ nào em viết chức năng này?" — kéo chuột bôi đen hoặc click chọn dòng!</div>
+        <h2 style="margin:0;font-size:1.1rem;color:#b91c1c;">🎯 Luyện Tô Đen Code Thật (109 Bài / 29 File .py LIVE Đúng Phân Công)</h2>
+        <div style="font-size:0.75rem;color:#475569;font-weight:700;">Mô phỏng cô mở nguyên file thật hỏi "chỗ nào em viết chức năng này?" — kéo chuột bôi đen, click chọn dòng hoặc bấm <strong>⛶ Phóng to ô code</strong>!</div>
       </div>
       <button class="c-btn sm coral" onclick="closeModal('modal-locate-practice')">✕</button>
     </div>
@@ -1936,16 +1998,16 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.3.2-mx6aaop8 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.3.3-mx6av68v so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.3.2-mx6aaop8"></script>
-<script src="./courses_data.js?v=0.3.2-mx6aaop8"></script>
-<script src="./exam_bank.js?v=0.3.2-mx6aaop8"></script>
-<script src="./member_db_guides.js?v=0.3.2-mx6aaop8"></script>
-<script src="./code_previews.js?v=0.3.2-mx6aaop8"></script>
-<script src="./changelog_data.js?v=0.3.2-mx6aaop8"></script>
-<script src="./world_map_ui.js?v=0.3.2-mx6aaop8"></script>
-<script src="./locate_files.js?v=0.3.2-mx6aaop8"></script>
+<script src="./config.js?v=0.3.3-mx6av68v"></script>
+<script src="./courses_data.js?v=0.3.3-mx6av68v"></script>
+<script src="./exam_bank.js?v=0.3.3-mx6av68v"></script>
+<script src="./member_db_guides.js?v=0.3.3-mx6av68v"></script>
+<script src="./code_previews.js?v=0.3.3-mx6av68v"></script>
+<script src="./changelog_data.js?v=0.3.3-mx6av68v"></script>
+<script src="./world_map_ui.js?v=0.3.3-mx6av68v"></script>
+<script src="./locate_files.js?v=0.3.3-mx6av68v"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -4987,16 +5049,31 @@ function recordWildWin(zoneId) {
   return active.length;
 }
 
+const ZONE_BOSS_TIERS = {
+  1: { stars: '★☆☆☆☆☆', label: 'Tầng 1 • Khởi Đầu',      wildReq: 3, bossQ: 3, locateInBoss: 0, typingMin: 0.70, timerSec: 0,  phase2: false, phase2Dmg: 1, reqPrevBadges: false },
+  2: { stars: '★★☆☆☆☆', label: 'Tầng 2 • Cơ Bản',        wildReq: 4, bossQ: 4, locateInBoss: 1, typingMin: 0.75, timerSec: 0,  phase2: false, phase2Dmg: 1, reqPrevBadges: false },
+  3: { stars: '★★★☆☆☆', label: 'Tầng 3 • Trung Cấp',     wildReq: 5, bossQ: 5, locateInBoss: 1, typingMin: 0.80, timerSec: 75, phase2: false, phase2Dmg: 1, reqPrevBadges: false },
+  4: { stars: '★★★★☆☆', label: 'Tầng 4 • Nâng Cao',      wildReq: 6, bossQ: 6, locateInBoss: 2, typingMin: 0.80, timerSec: 65, phase2: false, phase2Dmg: 1, reqPrevBadges: false },
+  5: { stars: '★★★★★☆', label: 'Tầng 5 • Chuyên Sâu',    wildReq: 7, bossQ: 7, locateInBoss: 2, typingMin: 0.85, timerSec: 55, phase2: true,  phase2Dmg: 1, reqPrevBadges: false },
+  6: { stars: '★★★★★★', label: 'Tầng 6 • HỘI ĐỒNG T15',  wildReq: 8, bossQ: 8, locateInBoss: 3, typingMin: 0.85, timerSec: 50, phase2: true,  phase2Dmg: 2, reqPrevBadges: true  }
+};
+
+function getZoneDifficulty(zoneId) {
+  return ZONE_BOSS_TIERS[zoneId] || ZONE_BOSS_TIERS[3];
+}
+
 function getZoneMastery(z) {
-  if (!z || z.isIndoor) return { mentorsTotal: 0, mentorsDone: 0, missingMentors: [], wildDone: 0, wildReq: 0, nextExpireMs: null, ready: false };
+  if (!z || z.isIndoor) return { mentorsTotal: 0, mentorsDone: 0, missingMentors: [], wildDone: 0, wildReq: 0, missingPrevBadges: [], diff: ZONE_BOSS_TIERS[1], nextExpireMs: null, ready: false };
+  const diff = getZoneDifficulty(z.id);
   const mentors = z.npcs.filter(n => !n.isShop);
   const missingMentors = mentors.filter(n => !save.talkedNpcs[n.id]);
   const mentorsDone = mentors.length - missingMentors.length;
   const activeTs = getActiveWildTimestamps(z.id);
   const wildDone = activeTs.length;
   const nextExpireMs = activeTs.length > 0 ? Math.max(0, WILD_ENERGY_TTL_MS - (Date.now() - activeTs[0])) : null;
-  const ready = Boolean(save.badges[z.id]) || (mentorsDone >= mentors.length && wildDone >= REQUIRED_WILD_WINS);
-  return { mentorsTotal: mentors.length, mentorsDone, missingMentors, wildDone, wildReq: REQUIRED_WILD_WINS, nextExpireMs, ready };
+  const missingPrevBadges = diff.reqPrevBadges ? [1, 2, 3, 4, 5].filter(id => !save.badges[id]) : [];
+  const ready = Boolean(save.badges[z.id]) || (mentorsDone >= mentors.length && wildDone >= diff.wildReq && missingPrevBadges.length === 0);
+  return { mentorsTotal: mentors.length, mentorsDone, missingMentors, wildDone, wildReq: diff.wildReq, missingPrevBadges, diff, nextExpireMs, ready };
 }
 
 function persistSave(syncCloud = true) {
@@ -5671,12 +5748,13 @@ function updateHUD() {
     ql.innerHTML = `
       ${storyBox}
       <div style="display:flex;justify-content:space-between;font-size:0.77rem;font-weight:800;color:#1e3a8a;">
-        <span>Tích lũy mở khóa Boss</span><span>${pct}%</span>
+        <span>${m.diff.stars} ${m.diff.label}</span><span>${pct}%</span>
       </div>
       <div class="mastery-bar"><div class="mastery-fill" style="width:${pct}%"></div></div>
       <div>${m.mentorsDone >= m.mentorsTotal ? '✅' : '💬'} Học NPC Mentor: <strong>${m.mentorsDone}/${m.mentorsTotal}</strong>${m.missingMentors.length ? ` <span style="color:#dc2626;">(Chưa gặp: ${m.missingMentors.map(n => esc(n.name)).join(', ')})</span>` : ''}</div>
       <div>${m.wildDone >= m.wildReq ? '✅' : '🌿'} Săn Quái Bụi Cỏ: <strong>${m.wildDone}/${m.wildReq} ⚡</strong> <span style="color:#64748b;font-size:0.74rem;">${m.nextExpireMs !== null ? `(⏳ còn ${formatEnergyTtl(m.nextExpireMs)} • hiệu lực 8g)` : '(hiệu lực 8g/⚡)'}</span></div>
-      <div>${bossDone ? '✅' : (m.ready ? '🔥' : '🔒')} Boss: <strong>${z.boss.name}</strong> ${!bossDone && m.ready ? '<span style="color:#16a34a;font-weight:900;">(SẴN SÀNG!)</span>' : ''}</div>
+      ${m.missingPrevBadges.length ? `<div style="color:#b91c1c;">🏅 Cần đủ 5 Huy hiệu Z1–Z5 trước (Thiếu: ${m.missingPrevBadges.map(id => 'Z' + id).join(', ')})</div>` : ''}
+      <div>${bossDone ? '✅' : (m.ready ? '🔥' : '🔒')} Boss (${m.diff.bossQ} câu${m.diff.timerSec ? ` • ⏱️${m.diff.timerSec}s` : ''}): <strong>${z.boss.name}</strong> ${!bossDone && m.ready ? '<span style="color:#16a34a;font-weight:900;">(SẴN SÀNG!)</span>' : ''}</div>
       ${z.portal ? `<div>${bossDone ? '🌀 Cổng dịch chuyển bên phải ĐÃ MỞ!' : '🔒 Hạ Boss để mở sang ' + (nextZone ? nextZone.name : '')}</div>` : '<div>👑 Hội trường Chung Kết Tuần 15!</div>'}
       ${docsStrip}
     `;
@@ -5849,13 +5927,14 @@ function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true) {
 function openZoneStoryBriefing(zone) {
   if (!zone || !zone.story) return;
   const st = zone.story;
+  const diff = getZoneDifficulty(zone.id);
   const portrait = zone.boss ? BOSS_SPRITES[zone.boss.sprite] : getMyHeroFrames().down[0];
   openCutscenePages([{
-    speaker: `📖 ${st.chapter}`,
+    speaker: `📖 ${st.chapter} (${diff.stars})`,
     portrait,
     text: st.crisis,
-    kbTitle: `Mục Tiêu & Lý Do Chiến Đấu Tại ${zone.name}`,
-    kbHtml: `• <strong>🌿 Tại sao phải xử lý đủ 5/5 Bụi Cỏ?</strong> ${st.whyWild}<br>• <strong>⚔️ Tại sao bắt buộc phải hạ Boss?</strong> ${st.whyBoss}<br>• <strong>👨‍🏫 Chế độ Gia Sư 1 Kèm 1:</strong> Chỉ có <strong>${MAX_HERO_HP} ❤️</strong> mỗi trận — sai câu nào sẽ bị sửa lỗi bản chất ngay!`
+    kbTitle: `Mục Tiêu & Độ Khó ${diff.label} — ${zone.name}`,
+    kbHtml: `• <strong>🌿 Điều kiện mở Cổng Boss:</strong> Đủ Mentor + <strong>${diff.wildReq} ⚡ Bụi Cỏ</strong>${diff.reqPrevBadges ? ' + <strong>Đủ 5 Huy hiệu Z1–Z5</strong>' : ''} — ${st.whyWild}<br>• <strong>⚔️ Độ khó Boss (${diff.stars}):</strong> <strong>${diff.bossQ} câu</strong>${diff.locateInBoss ? ` (gồm ${diff.locateInBoss} câu 🎯 Tô Đen Code Thật)` : ''} • Gõ code ≥ <strong>${Math.round(diff.typingMin * 100)}%</strong>${diff.timerSec ? ` • ⏱️ Áp lực <strong>${diff.timerSec}s/câu</strong>` : ''}${diff.phase2Dmg > 1 ? ' • 🔥 Phase 2 sai mất <strong>2 ❤️</strong>!' : ''}<br>• <strong>📖 Lý do phải hạ Boss:</strong> ${st.whyBoss}`
   }]);
 }
 
@@ -5980,7 +6059,10 @@ function triggerWildEncounter(zone) {
   const unseen = spList.filter(s => !save.seenWildSpecies[s.sprite]);
   const spPool = (unseen.length > 0 && Math.random() < 0.65) ? unseen : spList;
   const species = spPool[Math.floor(Math.random() * spPool.length)];
-  const pool = zone.wild.pool;
+  const extraLocate = (typeof getMemberLocateChallenges === 'function')
+    ? getMemberLocateChallenges(getCourse().slug, zone.id)
+    : [];
+  const pool = [...zone.wild.pool, ...extraLocate];
   const fresh = pool.filter(q => !save.answeredWildIds[q.id]);
   const pickFrom = fresh.length > 0 ? fresh : pool;
   const challenge = pickFrom[Math.floor(Math.random() * pickFrom.length)];
@@ -6282,24 +6364,28 @@ function closeDialogue() {
 
 function triggerBossEncounter(zone) {
   const m = getZoneMastery(zone);
+  const diff = m.diff || getZoneDifficulty(zone.id);
   cutsceneQueue = null; cutsceneOnDone = null; dialogueOpen = true; SFX.talk();
   setPortrait(BOSS_SPRITES[zone.boss.sprite]);
-  document.getElementById('dlg-speaker').textContent = `👹 ${zone.boss.name}`;
+  document.getElementById('dlg-speaker').textContent = `👹 ${zone.boss.name} (${diff.stars})`;
   const kb = document.getElementById('dlg-knowledge');
   if (!m.ready) {
     const needNpc = Math.max(0, m.mentorsTotal - m.mentorsDone);
     const needWild = Math.max(0, m.wildReq - m.wildDone);
     const missNames = m.missingMentors.map(n => `<strong>${esc(n.name)}</strong>`).join(', ');
-    runTypewriter(`Hừm! Ngươi chưa đủ bản lĩnh để đấu với ta đâu! Hãy nói chuyện lĩnh hội đủ bài học từ các Mentor và xử lý trọn 5/5 sự cố trong bụi cỏ trước đã!`, false);
+    runTypewriter(`Hừm! Ngươi chưa đủ bản lĩnh để đấu với Boss ${diff.label} đâu! Hãy hoàn thành đủ Mentor và trọn ${m.wildReq}/${m.wildReq} ⚡ sự cố bụi cỏ${m.missingPrevBadges.length ? ' cùng đủ 5 Huy hiệu Z1–Z5' : ''} trước đã!`, false);
     kb.style.display = 'block';
     kb.innerHTML = `
-      <div style="font-weight:900;color:#b91c1c;margin-bottom:4px;">🔒 CHƯA ĐỦ ĐIỀU KIỆN MỞ CỔNG BOSS:</div>
+      <div style="font-weight:900;color:#b91c1c;margin-bottom:4px;">🔒 CHƯA ĐỦ ĐIỀU KIỆN MỞ CỔNG BOSS (${diff.stars} • ${diff.label}):</div>
       ${needNpc > 0 ? `• Còn <strong>${needNpc} NPC Mentor</strong> chưa nói chuyện nhận bài học: ${missNames}.<br>` : '• ✅ Đã học đủ toàn bộ NPC Mentor!<br>'}
       ${needWild > 0 ? `• Cần vào <strong>bụi cỏ cao 🌿</strong> giải quyết thêm <strong>${needWild} thử thách</strong> (Hiện còn hạn: <strong>${m.wildDone}/${m.wildReq} ⚡</strong> — mỗi ⚡ có hiệu lực <strong>8 tiếng</strong> để tránh quên kiến thức!).<br>` : `• ✅ Đã đủ ${m.wildDone}/${m.wildReq} ⚡ Năng Lượng!<br>`}
+      ${m.missingPrevBadges.length ? `• 🏅 Cần chinh phục đủ <strong>5 Huy hiệu Zone 1–5</strong> trước khi vào Hội đồng Tuần 15 (Còn thiếu: <strong>${m.missingPrevBadges.map(id => 'Zone ' + id).join(', ')}</strong>).<br>` : ''}
       ${zone.story ? `<div style="margin-top:5px;color:#1e3a8a;"><strong>📖 Lý do phải hạ Boss:</strong> ${zone.story.whyBoss}</div>` : ''}
     `;
     const firstMiss = m.missingMentors[0];
-    document.getElementById('dlg-reward').textContent = firstMiss ? `💡 Bạn chỉ cần nói chuyện thêm với ${firstMiss.name} là mở Boss ngay!` : '💡 Đi vào bụi cỏ cao 🌿 luyện đủ 5/5 ⚡ rồi quay lại!';
+    document.getElementById('dlg-reward').textContent = firstMiss
+      ? `💡 Bạn chỉ cần nói chuyện thêm với ${firstMiss.name} là tiến gần cổng Boss!`
+      : (m.missingPrevBadges.length ? `💡 Hãy quay lại hoàn thành Huy hiệu ${m.missingPrevBadges.map(id => 'Z' + id).join(', ')} trước nhé!` : `💡 Đi vào bụi cỏ cao 🌿 luyện đủ ${m.wildReq}/${m.wildReq} ⚡ rồi quay lại!`);
     document.getElementById('dlg-buttons').innerHTML = firstMiss
       ? `<button class="c-btn sm mint" id="btn-goto-miss-npc">📍 Tự Chạy Tới ${esc(firstMiss.name)}</button><button class="c-btn sm white" onclick="closeDialogue()">Đóng</button>`
       : `<button class="c-btn sm blue" onclick="closeDialogue()">Đi Luyện Thêm! 🌿</button>`;
@@ -6317,7 +6403,14 @@ function triggerBossEncounter(zone) {
   } else {
     runTypewriter(`"${zone.boss.taunt}"`, false);
     kb.style.display = 'block';
-    kb.innerHTML = `🔥 <strong>ĐỦ ĐIỀU KIỆN KHIÊU CHIẾN!</strong><br>${zone.story ? `<strong>📖 Mục đích:</strong> ${zone.story.whyBoss}<br>` : ''}⚠️ <strong>Luật nghiêm khắc:</strong> <strong>${MAX_HERO_HP} ❤️ HP</strong> • Gõ code phải đạt <strong>≥ 80%</strong>!`;
+    const rulesList = [
+      `<strong>${diff.bossQ} câu hỏi</strong>${diff.locateInBoss ? ` (gồm <strong>${diff.locateInBoss} bài 🎯 Tô Đen Code Thật</strong>)` : ''}`,
+      `<strong>${MAX_HERO_HP} ❤️ HP</strong>`,
+      `Gõ code đạt <strong>≥ ${Math.round(diff.typingMin * 100)}%</strong>`,
+      diff.timerSec ? `⏱️ Áp lực <strong>${diff.timerSec} giây/câu</strong>` : `⏱️ Không giới hạn thời gian`,
+      diff.phase2 ? (diff.phase2Dmg > 1 ? `🔥 <strong>Phase 2 (≤50% HP): Sai mất 2 ❤️!</strong>` : `🔥 <strong>Phase 2 Enrage khi còn ≤50% HP</strong>`) : ''
+    ].filter(Boolean).join(' • ');
+    kb.innerHTML = `🔥 <strong>ĐỦ ĐIỀU KIỆN KHIÊU CHIẾN (${diff.stars} • ${diff.label})!</strong><br>${zone.story ? `<strong>📖 Mục đích:</strong> ${zone.story.whyBoss}<br>` : ''}⚠️ <strong>Luật Tầng ${zone.id}:</strong> ${rulesList}`;
     document.getElementById('dlg-reward').textContent = `Thưởng: 🪙+${zone.boss.rewardCoins} Xu • ✨+${zone.boss.rewardXp} XP`;
     document.getElementById('dlg-buttons').innerHTML = `<button class="c-btn sm white" onclick="closeDialogue()">Ôn thêm</button><button class="c-btn sm coral" id="btn-go-boss">⚔️ KHIÊU CHIẾN BOSS!</button>`;
     document.getElementById('btn-go-boss').addEventListener('click', () => {
@@ -6874,6 +6967,94 @@ function gameLoop(ts) {
 // BATTLE ARENA (3 HP STRICT 1-ON-1 TUTOR + SHUFFLED A/B/C/D + 80% TYPING)
 // =========================================================================
 let btl = null;
+let _btlTimerId = null;
+
+function stopBattleTimer() {
+  if (_btlTimerId) { clearInterval(_btlTimerId); _btlTimerId = null; }
+}
+
+function startBattleTimer(seconds) {
+  stopBattleTimer();
+  const tag = document.getElementById('btl-tag');
+  if (!btl || btl.isWild || !seconds || seconds <= 0) return;
+  btl.timeLeft = seconds;
+  const renderPill = () => {
+    let pill = document.getElementById('btl-timer-pill');
+    if (!pill && tag) {
+      pill = document.createElement('span');
+      pill.id = 'btl-timer-pill';
+      pill.className = 'btl-timer-pill';
+      tag.appendChild(document.createTextNode(' '));
+      tag.appendChild(pill);
+    }
+    if (pill) {
+      pill.textContent = `⏱️ ${btl.timeLeft}s`;
+      pill.className = 'btl-timer-pill' + (btl.timeLeft <= 12 ? ' urgent' : '');
+    }
+  };
+  renderPill();
+  _btlTimerId = setInterval(() => {
+    if (!btl || !battleOpen || btl.answered) { stopBattleTimer(); return; }
+    btl.timeLeft--;
+    renderPill();
+    if (btl.timeLeft <= 0) {
+      stopBattleTimer();
+      battleLoseTurn('⏱️ Hết giờ trả lời câu phản biện của Boss! Hãy nắm chắc kiến thức để phản xạ nhanh hơn trước Hội đồng!', false);
+    }
+  }, 1000);
+}
+
+function buildProgressiveBossDeck(zone) {
+  const diff = getZoneDifficulty(zone.id);
+  const deck = [...(zone.boss.encounters || [])];
+  const usedIds = new Set(deck.map(q => q.id || q.q));
+  const shuffle = arr => {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+
+  // 1. Inject real full-file "🎯 Tô Đen Code Thật" challenges owned by THIS member!
+  if (diff.locateInBoss > 0 && typeof getMemberLocateChallenges === 'function') {
+    const slug = getCourse().slug;
+    const sameZoneLoc = shuffle(getMemberLocateChallenges(slug, zone.id));
+    const otherZoneLoc = shuffle(getMemberLocateChallenges(slug).filter(q => q.zoneId !== zone.id));
+    const locPool = zone.id === 6 ? shuffle([...sameZoneLoc, ...otherZoneLoc]) : [...sameZoneLoc, ...otherZoneLoc];
+    let addedLoc = 0;
+    for (const lq of locPool) {
+      if (addedLoc >= diff.locateInBoss) break;
+      if (usedIds.has(lq.id)) continue;
+      usedIds.add(lq.id);
+      deck.push(lq);
+      addedLoc++;
+    }
+  }
+
+  // 2. Fill up to diff.bossQ (3 -> 8 progressive questions) using rich zone wild/cross-zone questions
+  if (deck.length < diff.bossQ) {
+    const sameWild = shuffle((zone.wild && zone.wild.pool) || []);
+    for (const wq of sameWild) {
+      if (deck.length >= diff.bossQ) break;
+      if (usedIds.has(wq.id || wq.q)) continue;
+      usedIds.add(wq.id || wq.q);
+      deck.push(wq);
+    }
+  }
+  if (deck.length < diff.bossQ) {
+    const otherZones = getZones().filter(z => !z.isIndoor && z.id !== zone.id && z.id <= zone.id);
+    const crossPool = shuffle(otherZones.flatMap(z => [...(z.boss?.encounters || []), ...(z.wild?.pool || [])]));
+    for (const cq of crossPool) {
+      if (deck.length >= diff.bossQ) break;
+      if (usedIds.has(cq.id || cq.q)) continue;
+      usedIds.add(cq.id || cq.q);
+      deck.push(cq);
+    }
+  }
+  return deck.slice(0, Math.max(diff.bossQ, (zone.boss.encounters || []).length));
+}
 
 function drawBattleArenaBg(th, isWild) {
   const bc = document.getElementById('battleBgCanvas'), g = bc.getContext('2d');
@@ -6935,8 +7116,11 @@ function startWildBattle(zone, challenge, species) {
 
 function startBossBattle(zone) {
   battleOpen = true;
-  btl = { isWild: false, zone, encounters: zone.boss.encounters, enemyName: zone.boss.name, idx: 0, heroHp: MAX_HERO_HP, bossHp: zone.boss.encounters.length, bossMax: zone.boss.encounters.length, combo: 0, shield: false, answered: false, correctIdx: -1 };
-  document.getElementById('btl-title').textContent = `⚔️ GYM BOSS BATTLE — ${zone.boss.name.toUpperCase()}`;
+  stopBattleTimer();
+  const diff = getZoneDifficulty(zone.id);
+  const encounters = buildProgressiveBossDeck(zone);
+  btl = { isWild: false, zone, diff, encounters, enemyName: zone.boss.name, idx: 0, heroHp: MAX_HERO_HP, bossHp: encounters.length, bossMax: encounters.length, combo: 0, shield: false, answered: false, correctIdx: -1, phase2Active: false };
+  document.getElementById('btl-title').textContent = `⚔️ ${diff.stars} BOSS TẦNG ${zone.id} — ${zone.boss.name.toUpperCase()}`;
   document.getElementById('btl-boss-name').textContent = zone.boss.name;
   document.getElementById('btl-hero-label').textContent = profile.displayName;
   document.getElementById('btl-enemy-plate').className = 'pkmn-plate boss';
@@ -6976,6 +7160,8 @@ function animBattle(who) {
 }
 
 function battleWinTurn(exp, bonus = 0) {
+  stopBattleTimer();
+  if (typeof _activeLocateCtrl !== 'undefined' && _activeLocateCtrl && _activeLocateCtrl.exitFullscreen) _activeLocateCtrl.exitFullscreen();
   btl.answered = true; btl.combo++; btl.bossHp = Math.max(0, btl.bossHp - 1);
   save.correctCount = (save.correctCount || 0) + 1;
   SFX.hit(); animBattle('boss');
@@ -6983,8 +7169,13 @@ function battleWinTurn(exp, bonus = 0) {
   if (typeof window.mountCodePreviewControl === 'function' && encNow && (encNow.type === 'cloze' || encNow.type === 'typing')) {
     window.mountCodePreviewControl(document.getElementById('btl-preview-slot'), encNow, getCourse(), {});
   }
+  const justPhase2 = !btl.isWild && btl.diff && btl.diff.phase2 && !btl.phase2Active && btl.bossHp > 0 && btl.bossHp <= Math.ceil(btl.bossMax / 2);
+  if (justPhase2) btl.phase2Active = true;
+  const phase2Alert = justPhase2
+    ? `<div style="margin-top:6px;padding:6px 9px;background:#7f1d1d;color:#fef08a;border:2px solid #facc15;border-radius:8px;font-weight:900;">🔥 CẢNH BÁO PHASE 2: ${esc(btl.enemyName)} KÍCH HOẠT PHẢN BIỆN GAY GẮT!${btl.diff.phase2Dmg > 1 ? ' (Từ đây trả lời sai mất 2 ❤️ nếu không bật Khiên 🛡️!)' : ' (Thời gian suy nghĩ rút ngắn!)'}</div>`
+    : '';
   const fb = document.getElementById('btl-fb'); fb.className = 'fb-box ok';
-  fb.innerHTML = `💥 <strong>CHIÊU THỨC TRÚNG ĐÍCH!</strong> ${bonus ? `(+${bonus} Xu Hardcore!) ` : ''}<br>${exp}`;
+  fb.innerHTML = `💥 <strong>CHIÊU THỨC TRÚNG ĐÍCH!</strong> ${bonus ? `(+${bonus} Xu Hardcore!) ` : ''}<br>${exp}${phase2Alert}`;
   linkifyCodeChips(fb); renderBattleHud();
   const isLast = btl.idx >= btl.encounters.length - 1;
   document.getElementById('btl-next-wrap').innerHTML = `<button class="c-btn mint" id="btl-go-next">${btl.isWild ? '⚡ Thu Thập +1 Năng Lượng!' : (isLast ? '🏆 Nhận Huy Hiệu & Qua Vòng!' : 'Đòn Tiếp Theo →')}</button>`;
@@ -6995,6 +7186,7 @@ function battleWinTurn(exp, bonus = 0) {
 }
 
 function battleLoseTurn(wrongSummary, canRetry) {
+  stopBattleTimer();
   const fb = document.getElementById('btl-fb'), enc = btl.encounters[btl.idx];
   save.wrongCount = (save.wrongCount || 0) + 1;
   const coachNote = enc.coach || `${enc.exp} Hãy mở lại <strong>📚 Kho Code &amp; DB</strong> để đối chiếu code thật trước khi làm lại!`;
@@ -7004,9 +7196,12 @@ function battleLoseTurn(wrongSummary, canRetry) {
     linkifyCodeChips(fb); renderBattleHud();
     if (!canRetry) showRetryBtn(); return;
   }
-  btl.combo = 0; btl.heroHp = Math.max(0, btl.heroHp - 1);
-  SFX.wrong(); animBattle('hero'); fb.className = 'fb-box bad';
-  fb.innerHTML = `<div class="coach-head">👨‍🏫 GIA SƯ 1 KÈM 1 — CHỈNH LỖI NGAY (MẤT 1 ❤️)</div><div>❌ <strong>Lỗi vừa gặp:</strong> ${wrongSummary}</div><div class="coach-tip"><strong>✅ Cách hiểu &amp; trả lời chuẩn trước mặt cô:</strong><br>${coachNote}</div>`;
+  const dmg = (!btl.isWild && btl.phase2Active && btl.diff && btl.diff.phase2Dmg > 1) ? btl.diff.phase2Dmg : 1;
+  btl.combo = 0; btl.heroHp = Math.max(0, btl.heroHp - dmg);
+  SFX.wrong(); animBattle('hero');
+  if (dmg > 1) spawnDmgFloat('hero', `-${dmg} ❤️ CRIT!`);
+  fb.className = 'fb-box bad';
+  fb.innerHTML = `<div class="coach-head">👨‍🏫 GIA SƯ 1 KÈM 1 — CHỈNH LỖI NGAY (MẤT ${dmg} ❤️${dmg > 1 ? ' • PHASE 2!' : ''})</div><div>❌ <strong>Lỗi vừa gặp:</strong> ${wrongSummary}</div><div class="coach-tip"><strong>✅ Cách hiểu &amp; trả lời chuẩn trước mặt cô:</strong><br>${coachNote}</div>`;
   linkifyCodeChips(fb); renderBattleHud();
   if (btl.heroHp <= 0) {
     btl.answered = true; renderBattleHud();
@@ -7099,28 +7294,43 @@ function renderBattleEncounter() {
       const rTok = (isSql ? enc.code.toUpperCase() : enc.code).match(/[A-Za-z_0-9:]+/g) || [];
       const uSet = new Set(u.match(/[A-Za-z_0-9:]+/g) || []);
       const ratio = rTok.filter(t => uSet.has(t)).length / Math.max(rTok.length, 1);
-      if (miss.length === 0 && ratio >= 0.80) {
+      const minRatio = (!btl.isWild && btl.diff && btl.diff.typingMin) ? btl.diff.typingMin : 0.80;
+      const minPct = Math.round(minRatio * 100);
+      if (miss.length === 0 && ratio >= minRatio) {
         let bonus = 0; if (hardcore) { bonus = 40; save.coins += 40; persistSave(); }
         battleWinTurn(enc.exp, bonus);
       } else {
-        const m = miss.length ? `Thiếu từ khóa bắt buộc: ${miss.map(x => `<code>${esc(x)}</code>`).join(', ')}` : `Mới khớp ${Math.round(ratio * 100)}% (cần ≥ 80%!). Gợi ý: ${enc.hint}`;
+        const m = miss.length ? `Thiếu từ khóa bắt buộc: ${miss.map(x => `<code>${esc(x)}</code>`).join(', ')}` : `Mới khớp ${Math.round(ratio * 100)}% (Tầng ${btl.zone.id} cần ≥ ${minPct}%!). Gợi ý: ${enc.hint}`;
         battleLoseTurn(m, true);
       }
     });
   } else if (enc.type === 'locate') {
-    tag.innerHTML = `<span class="pill" style="background:#fef08a;color:#854d0e;">🎯 TÔ ĐEN CODE THẬT (${esc(enc.fileKey)})</span>`;
+    tag.innerHTML = `<span class="pill" style="background:#fef08a;color:#854d0e;">🎯 TÔ ĐEN CODE THẬT (${esc(enc.fileKey)})${btl.isWild ? '' : ` • (${btl.idx + 1}/${btl.bossMax})`}</span>`;
     if (typeof mountLocateChallenge === 'function') {
       mountLocateChallenge(body, enc, {
-        maxHeight: 260,
+        maxHeight: 280,
         showHintBtn: false,
         onWin: exp => battleWinTurn(exp),
         onLose: (msg, canRetry) => battleLoseTurn(msg, canRetry)
       });
     }
   }
+  // Boss Tier & Phase 2 badges + Progressive Timer (Zones 3..6)!
+  if (!btl.isWild && btl.diff) {
+    if (btl.phase2Active) {
+      tag.insertAdjacentHTML('beforeend', ` <span class="boss-phase2-badge">🔥 PHASE 2${btl.diff.phase2Dmg > 1 ? ' (-2❤️)' : ''}</span>`);
+    }
+    if (btl.diff.timerSec > 0) {
+      const baseSec = enc.type === 'locate' ? btl.diff.timerSec + 25 : (enc.type === 'typing' ? btl.diff.timerSec + 20 : btl.diff.timerSec);
+      const effSec = btl.phase2Active ? Math.max(30, baseSec - 10) : baseSec;
+      startBattleTimer(effSec);
+    }
+  }
 }
 
 function concludeBattle(won) {
+  stopBattleTimer();
+  if (typeof _activeLocateCtrl !== 'undefined' && _activeLocateCtrl && _activeLocateCtrl.exitFullscreen) _activeLocateCtrl.exitFullscreen();
   const z = btl.zone, isWild = btl.isWild, enc0 = btl.encounters[0];
   closeModal('modal-battle'); battleOpen = false; myActivity = 'idle'; broadcastMyState();
   if (typeof BGM !== 'undefined') BGM.syncContext({ z: getZone(), battleOpen: false, btl: null, examModalOpen, dn: getDayNightState() });
@@ -7156,7 +7366,7 @@ function concludeBattle(won) {
   }
 }
 
-document.getElementById('btn-flee').addEventListener('click', () => { closeModal('modal-battle'); battleOpen = false; myActivity = 'idle'; broadcastMyState(); });
+document.getElementById('btn-flee').addEventListener('click', () => { stopBattleTimer(); if (typeof _activeLocateCtrl !== 'undefined' && _activeLocateCtrl && _activeLocateCtrl.exitFullscreen) _activeLocateCtrl.exitFullscreen(); closeModal('modal-battle'); battleOpen = false; myActivity = 'idle'; broadcastMyState(); });
 document.getElementById('btl-heal').addEventListener('click', () => { if (!btl || save.items.heal <= 0 || btl.heroHp >= MAX_HERO_HP) return; save.items.heal--; btl.heroHp++; SFX.coin(); persistSave(); renderBattleHud(); });
 document.getElementById('btl-shield-btn').addEventListener('click', () => { if (!btl || save.items.shield <= 0 || btl.shield) return; save.items.shield--; btl.shield = true; SFX.coin(); persistSave(); renderBattleHud(); });
 document.getElementById('btl-hint').addEventListener('click', () => {
@@ -7260,12 +7470,26 @@ function renderInspectorContent() {
     return;
   }
   if (doc.isDb) {
-    el.innerHTML = `<h2 style="margin:0 0 6px;font-size:1.15rem;color:#1e3a8a;">${doc.title} <span class="pill" style="font-size:0.72rem;background:#fef08a;">ZONE ${zReq}</span></h2><div class="insp-path">📍 ${esc(doc.path)}</div><div class="insp-explain">${doc.explain}</div><div style="font-weight:900;font-size:0.9rem;margin-bottom:6px;">🖼️ Sơ Đồ ERD (Offline 100%):</div><div class="erd-svg-wrap">${SVG_ERD_DIAGRAM}</div><div class="insp-code-wrap"><div class="insp-code-bar"><span>🧜‍♀️ Mã Mermaid ERD</span><button class="c-btn sm mint" id="btn-copy-doc">📋 Copy Mermaid</button></div><pre class="insp-pre">${esc(doc.mermaid || MERMAID_ERD_CODE)}</pre></div>`;
+    el.innerHTML = `<h2 style="margin:0 0 6px;font-size:1.15rem;color:#1e3a8a;">${doc.title} <span class="pill" style="font-size:0.72rem;background:#fef08a;">ZONE ${zReq}</span></h2><div class="insp-path">📍 ${esc(doc.path)}</div><div class="insp-explain">${doc.explain}</div><div style="font-weight:900;font-size:0.9rem;margin-bottom:6px;">🖼️ Sơ Đồ ERD (Offline 100%):</div><div class="erd-svg-wrap">${SVG_ERD_DIAGRAM}</div><div class="insp-code-wrap"><div class="insp-code-bar"><span>🧜‍♀️ Mã Mermaid ERD</span><div style="display:flex;gap:5px;align-items:center;"><button type="button" class="loc-tool-btn accent" id="btn-zoom-insp">⛶ Phóng to ô code</button><button class="c-btn sm mint" id="btn-copy-doc">📋 Copy Mermaid</button></div></div><pre class="insp-pre" id="insp-pre-el">${esc(doc.mermaid || MERMAID_ERD_CODE)}</pre></div>`;
     document.getElementById('btn-copy-doc').addEventListener('click', () => { try { navigator.clipboard.writeText(doc.mermaid || MERMAID_ERD_CODE); } catch {} SFX.coin(); document.getElementById('btn-copy-doc').textContent = '✅ Đã Copy!'; });
   } else {
-    el.innerHTML = `<h2 style="margin:0 0 6px;font-size:1.15rem;color:#1e3a8a;">📄 ${esc(doc.title)} <span class="pill" style="font-size:0.72rem;background:#fef08a;">ZONE ${zReq}</span></h2><div class="insp-path">📍 ${esc(doc.path)}</div><div class="insp-explain">${doc.explain}</div><div class="insp-code-wrap"><div class="insp-code-bar"><span>💻 Mã nguồn LIVE trích trực tiếp từ dự án TechZone HRM</span><button class="c-btn sm mint" id="btn-copy-doc">📋 Copy Code</button></div><pre class="insp-pre">${esc(doc.code || '')}</pre></div>`;
+    el.innerHTML = `<h2 style="margin:0 0 6px;font-size:1.15rem;color:#1e3a8a;">📄 ${esc(doc.title)} <span class="pill" style="font-size:0.72rem;background:#fef08a;">ZONE ${zReq}</span></h2><div class="insp-path">📍 ${esc(doc.path)}</div><div class="insp-explain">${doc.explain}</div><div class="insp-code-wrap"><div class="insp-code-bar"><span>💻 Mã nguồn LIVE trích trực tiếp từ dự án TechZone HRM</span><div style="display:flex;gap:5px;align-items:center;"><button type="button" class="loc-tool-btn" id="btn-insp-fdec">A-</button><button type="button" class="loc-tool-btn" id="btn-insp-finc">A+</button><button type="button" class="loc-tool-btn accent" id="btn-zoom-insp">⛶ Phóng to ô code</button><button class="c-btn sm mint" id="btn-copy-doc">📋 Copy Code</button></div></div><pre class="insp-pre" id="insp-pre-el">${esc(doc.code || '')}</pre></div>`;
     document.getElementById('btn-copy-doc').addEventListener('click', () => { try { navigator.clipboard.writeText(doc.code || ''); } catch {} SFX.coin(); document.getElementById('btn-copy-doc').textContent = '✅ Đã Copy!'; });
   }
+  const zoomBtn = document.getElementById('btn-zoom-insp');
+  const preEl = document.getElementById('insp-pre-el');
+  const modalBox = document.querySelector('#modal-inspector .inspector-modal');
+  if (preEl && typeof getSavedCodeFontPx === 'function') preEl.style.fontSize = getSavedCodeFontPx() + 'px';
+  if (zoomBtn && modalBox) {
+    zoomBtn.textContent = modalBox.classList.contains('insp-zoomed') ? '🗗 Thu nhỏ' : '⛶ Phóng to ô code';
+    zoomBtn.addEventListener('click', () => {
+      modalBox.classList.toggle('insp-zoomed');
+      zoomBtn.textContent = modalBox.classList.contains('insp-zoomed') ? '🗗 Thu nhỏ' : '⛶ Phóng to ô code';
+    });
+  }
+  const fDec = document.getElementById('btn-insp-fdec'), fInc = document.getElementById('btn-insp-finc');
+  if (fDec && preEl && typeof setSavedCodeFontPx === 'function') fDec.addEventListener('click', () => { preEl.style.fontSize = setSavedCodeFontPx(getSavedCodeFontPx() - 1) + 'px'; });
+  if (fInc && preEl && typeof setSavedCodeFontPx === 'function') fInc.addEventListener('click', () => { preEl.style.fontSize = setSavedCodeFontPx(getSavedCodeFontPx() + 1) + 'px'; });
   linkifyCodeChips(el.querySelector('.insp-explain'));
 }
 
@@ -7325,7 +7549,7 @@ document.getElementById('btn-pokedex').addEventListener('click', () => {
       const zm = getZoneMastery(z);
       const ttlTxt = zm.nextExpireMs !== null ? ` • ⏳ còn ${formatEnergyTtl(zm.nextExpireMs)}` : ' • hiệu lực 8g/⚡';
       const spHtml = z.wild.species.map(sp => `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border:1.5px solid #17152e;border-radius:8px;background:${save.seenWildSpecies[sp.sprite] ? '#dcfce7' : '#e2e8f0'};font-size:0.75rem;font-weight:800;">${save.seenWildSpecies[sp.sprite] ? '🐾 ' + esc(sp.name) : '❓ Chưa gặp'}</span>`).join(' ');
-      inner.push(`<div class="dex-entry" style="background:#f0fdf4;border-color:#16a34a;margin-bottom:0;"><div style="font-weight:900;font-size:0.83rem;color:#15803d;margin-bottom:5px;">🌿 Bụi Cỏ (${z.wild.species.length} loài) — Năng lượng còn hạn: <strong>${zm.wildDone}/${REQUIRED_WILD_WINS} ⚡</strong><span style="font-size:0.74rem;font-weight:700;color:#475569;">${ttlTxt}</span></div><div style="display:flex;flex-wrap:wrap;gap:5px;">${spHtml}</div></div>`);
+      inner.push(`<div class="dex-entry" style="background:#f0fdf4;border-color:#16a34a;margin-bottom:0;"><div style="font-weight:900;font-size:0.83rem;color:#15803d;margin-bottom:5px;">🌿 Bụi Cỏ (${z.wild.species.length} loài) — Năng lượng còn hạn: <strong>${zm.wildDone}/${zm.wildReq} ⚡</strong><span style="font-size:0.74rem;font-weight:700;color:#475569;">${ttlTxt}</span></div><div style="display:flex;flex-wrap:wrap;gap:5px;">${spHtml}</div></div>`);
     }
     const headTag = isCurrent ? `<span style="background:#1d4ed8;color:#fff;padding:2px 8px;border-radius:999px;font-size:0.72rem;margin-left:6px;">🎯 CẦN HỌC ĐỂ QUA VÒNG NÀY</span>` : (z.isIndoor ? '' : `<span style="background:#16a34a;color:#fff;padding:2px 8px;border-radius:999px;font-size:0.72rem;margin-left:6px;">✅ Đã mở</span>`);
     return `<div class="dex-zone-group ${isCurrent ? 'current' : ''}"><div style="font-weight:900;font-size:0.92rem;color:#0f172a;margin-bottom:7px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;"><span>${z.isIndoor ? '🏠' : '🗺️'} [${z.code}] ${esc(z.name)}</span>${headTag}</div>${inner.join('')}</div>`;
@@ -11056,18 +11280,37 @@ function drawPetShopInteriorRoom(ctx, z, cols, rows, ox, oy, tickNow) {
 // =========================================================================
 // TECHZONE QUEST — "🎯 TÔ ĐEN CODE THẬT" (FULL-FILE CODE LOCATE ENGINE)
 // Supports BOTH mouse drag text highlighting (window.getSelection) AND
-// clicking / Shift-clicking line numbers inside real full .py files!
+// clicking / Shift-clicking line numbers inside 29 real full .py files!
+// Includes: ↕ Cao hơn, ⛶ Phóng to toàn màn hình, A-/A+ Font Zoom!
 // =========================================================================
 
 let _activeLocateCtrl = null;
 let _locatePracticeFilter = 'all';
+let _locatePracticeFileFilter = 'all';
 let _locatePracticeIdx = 0;
+
+function getSavedCodeFontPx() {
+  try {
+    const v = Number(localStorage.getItem('tz_code_font_px') || 13);
+    return Math.max(11, Math.min(19, isNaN(v) ? 13 : v));
+  } catch { return 13; }
+}
+function setSavedCodeFontPx(px) {
+  const clamped = Math.max(11, Math.min(19, px));
+  try { localStorage.setItem('tz_code_font_px', String(clamped)); } catch {}
+  return clamped;
+}
 
 function escLocateHtml(s) {
   return String(s || '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
+}
+
+function getMemberLocateChallenges(courseSlug, zoneId = null) {
+  const bank = (typeof window !== 'undefined' && Array.isArray(window.LOCATE_BANK)) ? window.LOCATE_BANK : [];
+  return bank.filter(q => q.course === courseSlug && (zoneId === null || q.zoneId === zoneId));
 }
 
 function mountLocateChallenge(containerEl, enc, opts = {}) {
@@ -11081,7 +11324,10 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
 
   const lines = fileObj.content.split('\n');
   const viewerId = 'loc-viewer-' + Math.random().toString(36).slice(2, 7);
-  const maxH = opts.maxHeight || 275;
+  const baseH = opts.maxHeight || 290;
+  let fontPx = getSavedCodeFontPx();
+  let tallMode = false;
+  let fullMode = false;
   let selStart = null, selEnd = null, anchorLine = null, locked = false;
 
   const linesHtml = lines.map((txt, idx) => {
@@ -11090,19 +11336,28 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
   }).join('');
 
   containerEl.innerHTML = `
-    <div class="loc-wrap">
+    <div class="loc-wrap" id="${viewerId}-wrap">
+      <div class="loc-fs-prompt" id="${viewerId}-fsprompt" style="display:none;">
+        <span>👩‍🏫 <strong>Đề bài:</strong> ${escLocateHtml(enc.q)}</span>
+        <button type="button" class="c-btn sm coral" style="padding:2px 8px;font-size:0.72rem;flex:none;" id="${viewerId}-fsclose">✕ Thu nhỏ (Esc)</button>
+      </div>
       <div class="loc-bar">
         <span style="font-weight:900;color:#fef08a;">📄 ${escLocateHtml(fileObj.title)} <span style="color:#94a3b8;font-weight:700;">(${lines.length} dòng)</span></span>
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <span class="loc-sel-pill" id="${viewerId}-pill">💡 Kéo chuột tô đen đoạn code hoặc click chọn dòng!</span>
-          <button type="button" class="c-btn sm white" style="padding:2px 7px;font-size:0.7rem;" id="${viewerId}-clear">🧹 Bỏ chọn</button>
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+          <span class="loc-sel-pill" id="${viewerId}-pill">💡 Kéo chuột tô đen hoặc click chọn dòng!</span>
+          <button type="button" class="loc-tool-btn" id="${viewerId}-fdec" title="Thu nhỏ cỡ chữ">A-</button>
+          <button type="button" class="loc-tool-btn" id="${viewerId}-finc" title="Phóng to cỡ chữ">A+</button>
+          <button type="button" class="loc-tool-btn" id="${viewerId}-tall" title="Làm ô code cao hơn ngay tại chỗ">↕ Cao hơn</button>
+          <button type="button" class="loc-tool-btn accent" id="${viewerId}-full" title="Phóng to ô code toàn màn hình">⛶ Phóng to ô code</button>
+          <button type="button" class="loc-tool-btn" id="${viewerId}-clear" title="Bỏ vùng đang chọn">🧹 Bỏ chọn</button>
         </div>
       </div>
       <div class="loc-hint-banner" id="${viewerId}-hint" style="display:none;"></div>
-      <div class="loc-scroller" id="${viewerId}" style="max-height:${maxH}px;">${linesHtml}</div>
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;">
-        <span style="font-size:0.76rem;color:#475569;font-weight:700;">🖱️ Kéo bôi đen trực tiếp chữ code HOẶC click dòng đầu + Shift-click dòng cuối</span>
-        <div style="display:flex;gap:7px;">
+      <div class="loc-scroller" id="${viewerId}" style="max-height:${baseH}px;font-size:${fontPx}px;">${linesHtml}</div>
+      <div class="loc-fs-fb" id="${viewerId}-fsfb" style="display:none;"></div>
+      <div class="loc-foot">
+        <span style="font-size:0.75rem;color:#cbd5e1;font-weight:700;">🖱️ Kéo bôi đen chữ code HOẶC click dòng đầu + Shift-click dòng cuối</span>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
           ${opts.showHintBtn ? `<button type="button" class="c-btn sm blue" id="${viewerId}-hintbtn">🔎 Gợi Ý Vùng</button>` : ''}
           <button type="button" class="c-btn mint" id="${viewerId}-submit">🎯 Chỉ Đoạn Này Cho Cô Xem!</button>
         </div>
@@ -11110,10 +11365,69 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
     </div>
   `;
 
+  const wrap = document.getElementById(viewerId + '-wrap');
   const scroller = document.getElementById(viewerId);
   const pill = document.getElementById(viewerId + '-pill');
   const hintBox = document.getElementById(viewerId + '-hint');
+  const fsPrompt = document.getElementById(viewerId + '-fsprompt');
+  const fsFb = document.getElementById(viewerId + '-fsfb');
+  const tallBtn = document.getElementById(viewerId + '-tall');
+  const fullBtn = document.getElementById(viewerId + '-full');
   const lineEls = scroller ? Array.from(scroller.querySelectorAll('.loc-line')) : [];
+
+  function applyLayout() {
+    if (!scroller || !wrap) return;
+    scroller.style.fontSize = fontPx + 'px';
+    if (fullMode) {
+      wrap.classList.add('loc-fullscreen');
+      scroller.style.maxHeight = 'none';
+      if (fsPrompt) fsPrompt.style.display = 'flex';
+      if (fullBtn) fullBtn.textContent = '🗗 Thu nhỏ';
+      if (tallBtn) tallBtn.style.display = 'none';
+    } else {
+      wrap.classList.remove('loc-fullscreen');
+      scroller.style.maxHeight = tallMode ? '64vh' : (baseH + 'px');
+      if (fsPrompt) fsPrompt.style.display = 'none';
+      if (fsFb) fsFb.style.display = 'none';
+      if (fullBtn) fullBtn.textContent = '⛶ Phóng to ô code';
+      if (tallBtn) {
+        tallBtn.style.display = '';
+        tallBtn.textContent = tallMode ? '↕ Thu gọn' : '↕ Cao hơn';
+      }
+    }
+  }
+
+  function exitFullscreen() {
+    if (!fullMode) return;
+    fullMode = false;
+    applyLayout();
+  }
+
+  const onEscKey = (e) => {
+    if (e.key === 'Escape' && fullMode) {
+      e.stopPropagation();
+      exitFullscreen();
+    }
+  };
+  window.addEventListener('keydown', onEscKey);
+
+  document.getElementById(viewerId + '-fdec').addEventListener('click', () => {
+    fontPx = setSavedCodeFontPx(fontPx - 1);
+    applyLayout();
+  });
+  document.getElementById(viewerId + '-finc').addEventListener('click', () => {
+    fontPx = setSavedCodeFontPx(fontPx + 1);
+    applyLayout();
+  });
+  tallBtn.addEventListener('click', () => {
+    tallMode = !tallMode;
+    applyLayout();
+  });
+  fullBtn.addEventListener('click', () => {
+    fullMode = !fullMode;
+    applyLayout();
+  });
+  document.getElementById(viewerId + '-fsclose').addEventListener('click', exitFullscreen);
 
   function paintSelection(mode = 'sel') {
     lineEls.forEach(el => {
@@ -11130,7 +11444,7 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
         pill.style.background = '#fef08a';
         pill.style.color = '#17152e';
       } else {
-        pill.textContent = '💡 Kéo chuột tô đen đoạn code hoặc click chọn dòng!';
+        pill.textContent = '💡 Kéo chuột tô đen hoặc click chọn dòng!';
         pill.style.background = '#1e293b';
         pill.style.color = '#cbd5e1';
       }
@@ -11167,6 +11481,15 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
     scrollToLine(Math.max(1, enc.targetStart - 8));
   }
 
+  function showFsFeedback(ok, text) {
+    if (!fullMode || !fsFb) return;
+    fsFb.style.display = 'block';
+    fsFb.className = 'loc-fs-fb ' + (ok ? 'ok' : 'bad');
+    fsFb.innerHTML = ok
+      ? `🎯 <strong>CHUẨN XÁC! (Dòng ${enc.targetStart}–${enc.targetEnd})</strong> ${escLocateHtml(text)} <button type="button" class="c-btn sm mint" style="margin-left:8px;padding:2px 8px;font-size:0.72rem;" onclick="document.getElementById('${viewerId}-fsclose').click()">Tiếp tục →</button>`
+      : `❌ <strong>Chưa trúng đoạn!</strong> ${escLocateHtml(text)}`;
+  }
+
   function getLineFromNode(node) {
     let cur = node;
     while (cur && cur !== scroller) {
@@ -11176,7 +11499,7 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
     return null;
   }
 
-  // Method 1: Native mouse drag text highlighting (bôi đen trực tiếp!)
+  // Method 1: Native mouse drag text highlighting
   scroller.addEventListener('mouseup', () => {
     if (locked) return;
     const sel = window.getSelection ? window.getSelection() : null;
@@ -11191,7 +11514,7 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
     }
   });
 
-  // Method 2: Click / Shift-click line numbers or lines (tiện cho laptop touchpad & điện thoại!)
+  // Method 2: Click / Shift-click line numbers or lines
   scroller.addEventListener('click', e => {
     if (locked) return;
     const sel = window.getSelection ? window.getSelection() : null;
@@ -11234,10 +11557,11 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
     const maxAllowed = Math.max(100, Math.min(Math.floor(lines.length * 0.45), targetLen * 3 + 25));
     if (selLen > maxAllowed) {
       paintSelection('wrong');
-      if (opts.onLose) opts.onLose(`Bạn tô quá rộng (${selLen} dòng)! Khi bảo vệ trước mặt cô chỉ tô gọn đúng hàm/đoạn xử lý chức năng đề hỏi thôi nhé!`, true);
+      const m = `Bạn tô quá rộng (${selLen} dòng)! Khi bảo vệ trước mặt cô chỉ tô gọn đúng hàm/đoạn xử lý chức năng đề hỏi thôi nhé!`;
+      showFsFeedback(false, m);
+      if (opts.onLose) opts.onLose(m, true);
       return;
     }
-    // Check overlap with [enc.targetStart, enc.targetEnd]
     const ovStart = Math.max(selStart, enc.targetStart);
     const ovEnd = Math.min(selEnd, enc.targetEnd);
     const overlap = Math.max(0, ovEnd - ovStart + 1);
@@ -11252,32 +11576,45 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
 
     if (passed) {
       revealCorrect();
+      showFsFeedback(true, enc.exp);
       if (opts.onWin) opts.onWin(enc.exp);
     } else {
       paintSelection('wrong');
       const dirHint = selEnd < enc.targetStart
         ? 'Đoạn bạn vừa tô nằm PHÍA TRÊN so với hàm cần tìm — kéo xuống dưới nhé!'
         : (selStart > enc.targetEnd ? 'Đoạn bạn vừa tô nằm PHÍA DƯỚI so với hàm cần tìm — kéo lên trên nhé!' : 'Tô hơi lệch phạm vi — hãy tô trúng phần khai báo/thân hàm nhé!');
-      if (opts.onLose) opts.onLose(`Bạn vừa chọn Dòng ${selStart}–${selEnd} chưa trúng chức năng đề hỏi. 💡 ${dirHint}`, true);
+      const m = `Bạn vừa chọn Dòng ${selStart}–${selEnd} chưa trúng chức năng đề hỏi. 💡 ${dirHint}`;
+      showFsFeedback(false, m);
+      if (opts.onLose) opts.onLose(m, true);
     }
   });
 
-  const ctrl = { showRegionHint, revealCorrect };
+  const ctrl = { showRegionHint, revealCorrect, exitFullscreen };
   _activeLocateCtrl = ctrl;
   return ctrl;
 }
 
 // =========================================================================
-// DEDICATED PRACTICE MODAL: 🎯 LUYỆN TÔ ĐEN CODE THẬT (ALL 16 FULL-FILE CHALLENGES!)
+// DEDICATED PRACTICE MODAL: 🎯 LUYỆN TÔ ĐEN CODE THẬT (109 BÀI / 29 FILE .py LIVE!)
 // =========================================================================
 function getFilteredLocateBank() {
   const bank = (typeof window !== 'undefined' && Array.isArray(window.LOCATE_BANK)) ? window.LOCATE_BANK : [];
-  if (_locatePracticeFilter === 'all') return bank;
-  return bank.filter(q => q.course === _locatePracticeFilter);
+  return bank.filter(q => {
+    if (_locatePracticeFilter !== 'all' && q.course !== _locatePracticeFilter) return false;
+    if (_locatePracticeFileFilter !== 'all' && q.fileKey !== _locatePracticeFileFilter) return false;
+    return true;
+  });
 }
 
 function setLocatePracticeFilter(slug) {
   _locatePracticeFilter = slug;
+  _locatePracticeFileFilter = 'all';
+  _locatePracticeIdx = 0;
+  renderLocatePracticeModal();
+}
+
+function setLocatePracticeFileFilter(fk) {
+  _locatePracticeFileFilter = fk || 'all';
   _locatePracticeIdx = 0;
   renderLocatePracticeModal();
 }
@@ -11287,6 +11624,7 @@ function openLocatePracticeModal(initialFilter = null) {
   if (initialFilter) _locatePracticeFilter = initialFilter;
   else if (typeof getCourse === 'function') _locatePracticeFilter = getCourse().slug;
   else _locatePracticeFilter = 'all';
+  _locatePracticeFileFilter = 'all';
   _locatePracticeIdx = 0;
   renderLocatePracticeModal();
   if (typeof openModal === 'function') openModal('modal-locate-practice');
@@ -11298,28 +11636,46 @@ function renderLocatePracticeModal() {
   if (typeof save !== 'undefined' && save && !save.solvedLocateIds) save.solvedLocateIds = {};
   const allBank = (typeof window !== 'undefined' && Array.isArray(window.LOCATE_BANK)) ? window.LOCATE_BANK : [];
   const solvedTotal = Object.keys((typeof save !== 'undefined' && save?.solvedLocateIds) || {}).length;
+  const cntOf = slug => allBank.filter(q => q.course === slug).length;
+
+  const memberBank = _locatePracticeFilter === 'all' ? allBank : allBank.filter(q => q.course === _locatePracticeFilter);
+  const availableFiles = [...new Set(memberBank.map(q => q.fileKey))];
+
   const list = getFilteredLocateBank();
   if (_locatePracticeIdx >= list.length) _locatePracticeIdx = 0;
   const cur = list[_locatePracticeIdx];
 
   const tabs = [
     { slug: 'all', lbl: `🌐 Tất Cả (${allBank.length})` },
-    { slug: 'thong_hrm', lbl: '📘 Thông (deps/auth/users)' },
-    { slug: 'hai_hrm', lbl: '📗 Hải (employees.py)' },
-    { slug: 'bao_hrm', lbl: '📙 Bảo (attendances.py)' },
-    { slug: 'kien_hrm', lbl: '📕 Kiên (reports.py)' }
+    { slug: 'thong_hrm', lbl: `📘 Thông (${cntOf('thong_hrm')} • DB/RBAC/Users/Reports)` },
+    { slug: 'hai_hrm', lbl: `📗 Hải (${cntOf('hai_hrm')} • Emp/HĐ/Promo/Resign/AI)` },
+    { slug: 'bao_hrm', lbl: `📙 Bảo (${cntOf('bao_hrm')} • Payroll/Import/Leave/OT)` },
+    { slug: 'kien_hrm', lbl: `📕 Kiên (${cntOf('kien_hrm')} • Attend/Ops/OT-Recon/Store)` }
   ];
 
   body.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
-        ${tabs.map(t => `<button type="button" class="c-btn sm ${_locatePracticeFilter === t.slug ? 'blue' : 'white'}" style="padding:4px 9px;font-size:0.74rem;" onclick="setLocatePracticeFilter('${t.slug}')">${t.lbl}</button>`).join('')}
+        ${tabs.map(t => `<button type="button" class="c-btn sm ${_locatePracticeFilter === t.slug ? 'blue' : 'white'}" style="padding:4px 8px;font-size:0.72rem;" onclick="setLocatePracticeFilter('${t.slug}')">${t.lbl}</button>`).join('')}
       </div>
-      <span class="pill gold" style="font-size:0.76rem;">✅ Đã vượt qua: ${solvedTotal}/${allBank.length} bài (+20 Xu/bài mới)</span>
+      <span class="pill gold" style="font-size:0.75rem;">✅ Đã qua: ${solvedTotal}/${allBank.length} bài (+20 Xu/bài mới)</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding:6px 9px;background:#f1f5f9;border:2px solid var(--ink);border-radius:10px;">
+      <label style="font-size:0.76rem;font-weight:900;color:#1e3a8a;">📂 Lọc file .py:</label>
+      <select onchange="setLocatePracticeFileFilter(this.value)" style="padding:4px 8px;border:2px solid var(--ink);border-radius:8px;font-weight:800;font-size:0.76rem;background:#fff;">
+        <option value="all"${_locatePracticeFileFilter === 'all' ? ' selected' : ''}>Tất cả tệp (${memberBank.length} câu)</option>
+        ${availableFiles.map(fk => `<option value="${escLocateHtml(fk)}"${_locatePracticeFileFilter === fk ? ' selected' : ''}>${escLocateHtml(fk)} (${memberBank.filter(x => x.fileKey === fk).length} câu)</option>`).join('')}
+      </select>
+      ${list.length > 0 ? `
+        <label style="font-size:0.76rem;font-weight:900;color:#1e3a8a;margin-left:auto;">🎯 Nhảy tới câu:</label>
+        <select onchange="_locatePracticeIdx=Number(this.value);renderLocatePracticeModal();" style="padding:4px 8px;border:2px solid var(--ink);border-radius:8px;font-weight:800;font-size:0.75rem;max-width:250px;background:#fff;">
+          ${list.map((q, i) => `<option value="${i}"${i === _locatePracticeIdx ? ' selected' : ''}>${(save?.solvedLocateIds?.[q.id]) ? '✅ ' : ''}#${i + 1} [Z${q.zoneId}] ${escLocateHtml(q.fileKey)} — ${escLocateHtml(q.q.slice(0, 42))}...</option>`).join('')}
+        </select>
+      ` : ''}
     </div>
     ${!cur ? '<div style="padding:18px;text-align:center;font-weight:800;">Chưa có câu hỏi trong mục này.</div>' : `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-        <span class="pill" style="background:#dbeafe;color:#1e3a8a;font-size:0.76rem;">🎯 Câu ${_locatePracticeIdx + 1}/${list.length} ${(save?.solvedLocateIds?.[cur.id]) ? '• ✅ Đã hoàn thành' : '• 🪙 +20 Xu lần đầu'}</span>
+        <span class="pill" style="background:#dbeafe;color:#1e3a8a;font-size:0.76rem;">🎯 Câu ${_locatePracticeIdx + 1}/${list.length} • Zone ${cur.zoneId} ${(save?.solvedLocateIds?.[cur.id]) ? '• ✅ Đã hoàn thành' : '• 🪙 +20 Xu lần đầu'}</span>
         <div style="display:flex;gap:5px;">
           <button type="button" class="c-btn sm white" style="padding:3px 9px;font-size:0.74rem;" onclick="_locatePracticeIdx=(_locatePracticeIdx-1+${list.length})%${list.length};renderLocatePracticeModal();">◀ Trước</button>
           <button type="button" class="c-btn sm white" style="padding:3px 9px;font-size:0.74rem;" onclick="_locatePracticeIdx=(_locatePracticeIdx+1)%${list.length};renderLocatePracticeModal();">Sau ▶</button>
@@ -11337,7 +11693,7 @@ function renderLocatePracticeModal() {
     const slot = document.getElementById('loc-practice-slot');
     const fb = document.getElementById('loc-practice-fb');
     mountLocateChallenge(slot, cur, {
-      maxHeight: 310,
+      maxHeight: 330,
       showHintBtn: true,
       onWin: (exp) => {
         const first = !(save && save.solvedLocateIds && save.solvedLocateIds[cur.id]);

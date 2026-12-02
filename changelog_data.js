@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.3.2';
+  const APP_VERSION = '0.3.3';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.3.3',
+      date: '02/12/2026',
+      title: '🎯 109 Bài Tô Đen Code Thật Đúng Phần Từng Người + Boss Tăng Độ Khó Theo Tầng + Phóng To Ô Code!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: 'Chuẩn hóa lại 100% quyền sở hữu code cho từng thành viên theo tài liệu đồ án + lịch sử git mới nhất (commit 9feaa5d): Thông (28 bài: database/security/deps/auth/users/audit/reports/excel/vn_num), Hải (26 bài: employees/contracts/promotions/resignations/admin/AI LangGraph RAG), Bảo (29 bài: payrolls/payroll_import/leaves/overtime_requests/storage), Kiên (26 bài: attendances/operations HR chấm công ngược/ot_reconciliation/stores/mobile/schedules)!' },
+        { tag: 'MỚI', text: 'Mở rộng kho 🎯 Tô Đen Code Thật từ 16 lên 109 câu chi tiết trên 29 file .py FULL thực tế, tích hợp thẳng vào bụi cỏ cao và trận Boss từng Zone kèm bộ lọc theo file .py và chọn nhanh từng câu!' },
+        { tag: 'MỚI', text: 'Boss 6 tầng nay tăng dần độ khó & điều kiện mở khóa: Tầng 1 (3⚡, 3 câu, gõ ≥70%) → Tầng 2 (4⚡, 4 câu + 1 Tô Đen, ≥75%) → Tầng 3 (5⚡, 5 câu, ⏱️75s/câu, ≥80%) → Tầng 4 (6⚡, 6 câu + 2 Tô Đen, ⏱️65s) → Tầng 5 (7⚡, 7 câu, ⏱️55s, ≥85%, Phase 2) → Tầng 6 Hội Đồng Tuần 15 (8⚡ + đủ 5 Huy hiệu Z1–Z5, 8 câu + 3 Tô Đen, ⏱️50s, Phase 2 sai mất 2❤️)!' },
+        { tag: 'MỚI', text: 'Thêm bộ nút [↕ Cao hơn], [⛶ Phóng to ô code] toàn màn hình và [A- / A+] chỉnh cỡ chữ cho TẤT CẢ ô đọc code (Tô Đen Code Thật, Preview Code, và Bách Khoa Kho Code)!' }
+      ]
+    },
     {
       version: '0.3.2',
       date: '02/12/2026',
       title: '💩 Quăng Poop Tương Tác + Hiệu Ứng POV Dính Màn Hình 5 Giây Rồi Mờ Dần!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Thêm nút [💩 Quăng Poop! (POV)] ngay cạnh Quăng Bánh Mì trong bảng tương tác đồng đội: cục poop 16-bit xoay bay cầu vồng trúng mặt đồng đội (dính mặt + bốc khói xanh + ruồi pixel bay vo ve trong 30 giây, đồng bộ Realtime cho cả phòng thấy)!' },
         { tag: 'MỚI', text: 'Hiệu ứng góc nhìn thứ nhất (POV Screen Splat) dành riêng cho người bị quăng: màn hình rung nhẹ khi trúng đòn, vết bẹp pixel & vệt chảy nhỏ giọt đè kín ống kính cùng khói bốc mùi/ruồi bay trong ~5 giây rồi tự mờ dần siêu mượt (hỗ trợ cả Poop lẫn Bánh Mì)!' },

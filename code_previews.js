@@ -1120,14 +1120,14 @@ await record_audit_log(db=db, user_id=current_user["user_id"], action="DATABASE_
     el.className = 'modal-bg';
     el.style.zIndex = '1200';
     el.innerHTML = `
-      <div class="modal-card" style="width:min(860px,96vw);max-height:88vh;">
+      <div class="modal-card" style="width:min(1160px,96vw);max-height:94vh;">
         <div class="modal-hd" style="background:#0f172a;color:#fde047;">
           <span id="cpz-title" style="font-size:0.95rem;">👁️ Preview Code</span>
           <button class="c-btn sm white" id="cpz-close">✕ Đóng</button>
         </div>
         <div class="modal-bd" style="background:#0b1220;padding:12px;">
           <div id="cpz-meta" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;font-size:0.78rem;color:#93c5fd;font-weight:700;"></div>
-          <div id="cpz-code" class="cp-code-body" style="max-height:66vh;"></div>
+          <div id="cpz-code" class="cp-code-body" style="max-height:76vh;font-size:0.86rem;"></div>
         </div>
       </div>`;
     document.body.appendChild(el);
@@ -1179,7 +1179,8 @@ await record_audit_log(db=db, user_id=current_user["user_id"], action="DATABASE_
           <div style="display:flex;gap:5px;align-items:center;">
             ${isMasked ? '<span class="cp-badge-mask">🔒 Che từ khóa</span>' : ''}
             <span class="cp-badge-lang">${escHtml(preview.lang || 'Code')}</span>
-            <button type="button" class="cp-mini-btn cp-zoom-btn" title="Mở lớn để dễ đọc">🔍 Phóng to</button>
+            <button type="button" class="cp-mini-btn cp-tall-btn" title="Làm ô code cao hơn">↕ Cao hơn</button>
+            <button type="button" class="cp-mini-btn cp-zoom-btn" title="Phóng to ô code toàn màn hình">⛶ Phóng to ô code</button>
           </div>
         </div>
         <div class="cp-code-body">${formatPreviewCodeLines(preview.code, preview.highlight, isMasked ? options.maskTokens : null)}</div>
@@ -1187,15 +1188,25 @@ await record_audit_log(db=db, user_id=current_user["user_id"], action="DATABASE_
 
     const toggleBtn = wrap.querySelector('.cp-toggle-btn');
     const drawer = wrap.querySelector('.cp-drawer');
+    const codeBody = wrap.querySelector('.cp-code-body');
+    const tallBtn = wrap.querySelector('.cp-tall-btn');
     const zoomBtn = wrap.querySelector('.cp-zoom-btn');
 
     let isOpen = false;
+    let isTall = false;
     toggleBtn.addEventListener('click', () => {
       isOpen = !isOpen;
       drawer.style.display = isOpen ? 'block' : 'none';
       toggleBtn.textContent = isOpen ? btnLabelOpen : btnLabelClosed;
       toggleBtn.classList.toggle('active', isOpen);
     });
+    if (tallBtn && codeBody) {
+      tallBtn.addEventListener('click', () => {
+        isTall = !isTall;
+        codeBody.style.maxHeight = isTall ? '62vh' : '235px';
+        tallBtn.textContent = isTall ? '↕ Thu gọn' : '↕ Cao hơn';
+      });
+    }
     zoomBtn.addEventListener('click', () => {
       openCodePreviewZoom(preview, isMasked ? options.maskTokens : null);
     });
