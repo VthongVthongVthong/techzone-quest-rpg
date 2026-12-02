@@ -8,10 +8,10 @@
   <meta http-equiv="Expires" content="0" />
   <title>TechZone Quest</title>
   <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="./manifest.json?v=0.3.3-mx6av68v" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.3-mx6av68v" />
+  <link rel="manifest" href="./manifest.json?v=0.3.4-mx6ddljl" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.4-mx6ddljl" />
   <script>
-    window.APP_BUILD_ID = "0.3.3-mx6av68v";
+    window.APP_BUILD_ID = "0.3.4-mx6ddljl";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1998,16 +1998,16 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.3.3-mx6av68v so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.3.4-mx6ddljl so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.3.3-mx6av68v"></script>
-<script src="./courses_data.js?v=0.3.3-mx6av68v"></script>
-<script src="./exam_bank.js?v=0.3.3-mx6av68v"></script>
-<script src="./member_db_guides.js?v=0.3.3-mx6av68v"></script>
-<script src="./code_previews.js?v=0.3.3-mx6av68v"></script>
-<script src="./changelog_data.js?v=0.3.3-mx6av68v"></script>
-<script src="./world_map_ui.js?v=0.3.3-mx6av68v"></script>
-<script src="./locate_files.js?v=0.3.3-mx6av68v"></script>
+<script src="./config.js?v=0.3.4-mx6ddljl"></script>
+<script src="./courses_data.js?v=0.3.4-mx6ddljl"></script>
+<script src="./exam_bank.js?v=0.3.4-mx6ddljl"></script>
+<script src="./member_db_guides.js?v=0.3.4-mx6ddljl"></script>
+<script src="./code_previews.js?v=0.3.4-mx6ddljl"></script>
+<script src="./changelog_data.js?v=0.3.4-mx6ddljl"></script>
+<script src="./world_map_ui.js?v=0.3.4-mx6ddljl"></script>
+<script src="./locate_files.js?v=0.3.4-mx6ddljl"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -8525,10 +8525,17 @@ if (chatInpEl) {
 }
 
 // =========================================================================
-// INIT (RESTORE REMEMBERED ACCOUNT SESSION WITH SINGLE-SESSION CLAIM OR LOGIN)
+// INIT (DEFERRED SO ALL CONCATENATED ENGINES FINISH INITIALIZING — NO TDZ!)
 // =========================================================================
-updateTimePill();
-(async () => {
+function _rpcWithTimeout(promise, ms = 3500) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error('RPC timeout')), ms))
+  ]);
+}
+
+setTimeout(async () => {
+  try { updateTimePill(); } catch {}
   try {
     const rawSess = localStorage.getItem(SESSION_KEY);
     if (rawSess) {
@@ -8547,15 +8554,14 @@ updateTimePill();
         if (sess.roomCode) profile.roomCode = sess.roomCode;
         saveProfile();
 
-        // Check if this remembered session was already kicked by another device while closed;
-        // if another device logged in more recently, require fresh login instead of stealing their session!
+        // Check if this remembered session was already kicked by another device while closed
         const cli = ensureSbClient();
         if (cli && sess.sessionToken) {
           try {
-            const { data: chk } = await cli.rpc('fn_check_session', { p_handle: acc.handle, p_session_token: sess.sessionToken });
+            const { data: chk } = await _rpcWithTimeout(cli.rpc('fn_check_session', { p_handle: acc.handle, p_session_token: sess.sessionToken }), 3500);
             if (chk && chk.kicked) {
               localStorage.removeItem(SESSION_KEY);
-              persistSave(false);
+              try { persistSave(false); } catch {}
               openAuthModal();
               setAuthError(`Tài khoản "${acc.username}" vừa đăng nhập trên ${chk.new_device || 'thiết bị khác'}. Vui lòng đăng nhập lại nếu bạn muốn chuyển phiên sang máy này!`);
               return;
@@ -8563,11 +8569,11 @@ updateTimePill();
           } catch {}
         }
 
-        // Claim a fresh single-session token for this tab so any duplicate tab in this browser is immediately kicked!
+        // Claim a fresh single-session token for this tab
         let freshToken = generateUuid();
         if (cli) {
           try {
-            const { data: clm } = await cli.rpc('fn_claim_session', { p_handle: acc.handle, p_device_label: getDeviceLabel() });
+            const { data: clm } = await _rpcWithTimeout(cli.rpc('fn_claim_session', { p_handle: acc.handle, p_device_label: getDeviceLabel() }), 3500);
             if (clm && clm.ok && clm.session_token) freshToken = clm.session_token;
           } catch {}
         }
@@ -8575,7 +8581,7 @@ updateTimePill();
 
         save = readCourseSave(profile.handle, profile.courseSlug) || defaultCourseSave();
         isLoggedIn = true;
-        persistSave(false);
+        try { persistSave(false); } catch (e) { console.error('Boot persistSave error:', e); }
         startSessionGuard(profile.handle, freshToken, true);
         pullCloudAccountState(profile.handle, true);
         if (profile.supabaseUrl && profile.supabaseKey) connectMultiplayer();
@@ -8584,10 +8590,12 @@ updateTimePill();
         return;
       }
     }
-  } catch {}
-  persistSave(false);
+  } catch (e) {
+    console.error('Boot session restore error:', e);
+  }
+  try { persistSave(false); } catch (e) { console.error('Boot HUD init error:', e); }
   openAuthModal();
-})();
+}, 0);
 requestAnimationFrame(gameLoop);
 
 // =========================================================================

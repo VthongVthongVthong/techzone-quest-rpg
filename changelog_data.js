@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.3.3';
+  const APP_VERSION = '0.3.4';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.3.4',
+      date: '02/12/2026',
+      title: 'Sửa Triệt Để Lỗi Treo Màn Hình Khởi Động Khi Chưa Đăng Nhập (TDZ Pet Catalog)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: 'Khắc phục hoàn toàn lỗi ReferenceError (PET_CATALOG chưa khởi tạo khi boot trước pet_engine) khiến người dùng mới vào trang không hiện bảng Đăng Nhập và bị đứng hình ở màn hình mặc định!' },
+        { tag: 'CẢI TIẾN', text: 'Thêm cơ chế hẹn giờ timeout 3.5 giây cho khôi phục phiên Supabase khi mở trang, đảm bảo bảng Đăng Nhập luôn hiện tức thì kể cả khi mạng chập chờn.' }
+      ]
+    },
     {
       version: '0.3.3',
       date: '02/12/2026',
       title: '🎯 109 Bài Tô Đen Code Thật Đúng Phần Từng Người + Boss Tăng Độ Khó Theo Tầng + Phóng To Ô Code!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: 'Chuẩn hóa lại 100% quyền sở hữu code cho từng thành viên theo tài liệu đồ án + lịch sử git mới nhất (commit 9feaa5d): Thông (28 bài: database/security/deps/auth/users/audit/reports/excel/vn_num), Hải (26 bài: employees/contracts/promotions/resignations/admin/AI LangGraph RAG), Bảo (29 bài: payrolls/payroll_import/leaves/overtime_requests/storage), Kiên (26 bài: attendances/operations HR chấm công ngược/ot_reconciliation/stores/mobile/schedules)!' },
         { tag: 'MỚI', text: 'Mở rộng kho 🎯 Tô Đen Code Thật từ 16 lên 109 câu chi tiết trên 29 file .py FULL thực tế, tích hợp thẳng vào bụi cỏ cao và trận Boss từng Zone kèm bộ lọc theo file .py và chọn nhanh từng câu!' },
