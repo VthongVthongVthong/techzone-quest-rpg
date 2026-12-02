@@ -3520,6 +3520,8 @@ function getNpcSprite(npcId) {
   return NPC_SPRITES[getCourse().slug + ':' + npcId] || getHeroFrames('thong').down[0];
 }
 
+const WILD_ENERGY_TTL_MS = 8 * 60 * 60 * 1000; // Năng lượng săn quái có hiệu lực 8 tiếng (chống quên kiến thức!)
+
 function defaultCourseSave() {
   return {
     zoneId: 0, px: 6, py: 6, dir: 'down',
@@ -3528,7 +3530,7 @@ function defaultCourseSave() {
     coins: 120, xp: 0, unlockedZone: 1,
     correctCount: 0, wrongCount: 0,
     badges: {}, talkedNpcs: {},
-    zoneWildWins: {}, answeredWildIds: {}, seenWildSpecies: {},
+    zoneWildWins: {}, zoneWildWinsAt: {}, answeredWildIds: {}, seenWildSpecies: {},
     items: { heal: 1, hint: 1, shield: 1 },
     updatedAt: new Date().toLocaleString('vi-VN')
   };
@@ -3547,7 +3549,8 @@ function readCourseSave(handle, courseSlug) {
       ...defaultCourseSave(), ...p,
       seenZoneStory: p.seenZoneStory || {},
       badges: p.badges || {}, talkedNpcs: p.talkedNpcs || {},
-      zoneWildWins: p.zoneWildWins || {}, answeredWildIds: p.answeredWildIds || {},
+      zoneWildWins: p.zoneWildWins || {}, zoneWildWinsAt: p.zoneWildWinsAt || {},
+      answeredWildIds: p.answeredWildIds || {},
       seenWildSpecies: p.seenWildSpecies || {},
       items: { heal: 1, hint: 1, shield: 1, ...(p.items || {}) }
     };
@@ -3561,13 +3564,48 @@ function getZone() { return getZones().find(z => z.id === save.zoneId) || getZon
 function getZoneDims(z) { return { cols: z.map[0].length, rows: z.map.length }; }
 function getCodeLibrary() { return getCourse().docs; }
 
+function formatEnergyTtl(ms) {
+  const sec = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  if (h > 0) return `${h}g ${String(m).padStart(2, '0')}p`;
+  if (m > 0) return `${m}p`;
+  return '<1p';
+}
+
+function getActiveWildTimestamps(zoneId) {
+  if (!save.zoneWildWinsAt) save.zoneWildWinsAt = {};
+  const now = Date.now();
+  // Legacy migration: hydrate existing saves that only had numeric zoneWildWins
+  if (!Array.isArray(save.zoneWildWinsAt[zoneId])) {
+    const oldCnt = Math.max(0, Number(save.zoneWildWins?.[zoneId] || 0));
+    save.zoneWildWinsAt[zoneId] = Array.from({ length: oldCnt }, () => now);
+  }
+  const active = save.zoneWildWinsAt[zoneId]
+    .filter(ts => typeof ts === 'number' && (now - ts) < WILD_ENERGY_TTL_MS)
+    .sort((a, b) => a - b);
+  save.zoneWildWinsAt[zoneId] = active;
+  save.zoneWildWins[zoneId] = active.length;
+  return active;
+}
+
+function recordWildWin(zoneId) {
+  const active = getActiveWildTimestamps(zoneId);
+  active.push(Date.now());
+  save.zoneWildWinsAt[zoneId] = active;
+  save.zoneWildWins[zoneId] = active.length;
+  return active.length;
+}
+
 function getZoneMastery(z) {
-  if (!z || z.isIndoor) return { mentorsTotal: 0, mentorsDone: 0, wildDone: 0, wildReq: 0, ready: false };
+  if (!z || z.isIndoor) return { mentorsTotal: 0, mentorsDone: 0, wildDone: 0, wildReq: 0, nextExpireMs: null, ready: false };
   const mentors = z.npcs.filter(n => !n.isShop);
   const mentorsDone = mentors.filter(n => save.talkedNpcs[n.id]).length;
-  const wildDone = save.zoneWildWins[z.id] || 0;
+  const activeTs = getActiveWildTimestamps(z.id);
+  const wildDone = activeTs.length;
+  const nextExpireMs = activeTs.length > 0 ? Math.max(0, WILD_ENERGY_TTL_MS - (Date.now() - activeTs[0])) : null;
   const ready = Boolean(save.badges[z.id]) || (mentorsDone >= mentors.length && wildDone >= REQUIRED_WILD_WINS);
-  return { mentorsTotal: mentors.length, mentorsDone, wildDone, wildReq: REQUIRED_WILD_WINS, ready };
+  return { mentorsTotal: mentors.length, mentorsDone, wildDone, wildReq: REQUIRED_WILD_WINS, nextExpireMs, ready };
 }
 
 function persistSave(syncCloud = true) {
@@ -4032,7 +4070,9 @@ function updateHUD() {
   document.getElementById('zone-label').textContent = `[${c.memberPreset.toUpperCase()}] ${z.code} • ${z.name.toUpperCase()}`;
 
   const energyPill = document.getElementById('hud-energy');
-  energyPill.textContent = z.isClassroom ? '🏫 Phòng Thi Thử' : (z.isIndoor ? '🏠 Trong Nhà' : `⚡ ${Math.min(m.wildDone, m.wildReq)}/${m.wildReq} Bụi Cỏ`);
+  const ttlSuffix = (!z.isIndoor && m.nextExpireMs !== null) ? ` (⏳ ${formatEnergyTtl(m.nextExpireMs)})` : '';
+  energyPill.textContent = z.isClassroom ? '🏫 Phòng Thi Thử' : (z.isIndoor ? '🏠 Trong Nhà' : `⚡ ${Math.min(m.wildDone, m.wildReq)}/${m.wildReq} Bụi Cỏ${ttlSuffix}`);
+  energyPill.title = 'Mỗi ⚡ năng lượng bụi cỏ có hiệu lực 8 tiếng kể từ lúc săn để giúp bạn ôn lại kiến thức chống quên!';
 
   const ql = document.getElementById('quest-log');
   const storyBox = z.story
@@ -4076,7 +4116,7 @@ function updateHUD() {
       </div>
       <div class="mastery-bar"><div class="mastery-fill" style="width:${pct}%"></div></div>
       <div>${m.mentorsDone >= m.mentorsTotal ? '✅' : '💬'} Học NPC Mentor: <strong>${m.mentorsDone}/${m.mentorsTotal}</strong></div>
-      <div>${m.wildDone >= m.wildReq ? '✅' : '🌿'} Săn Quái Bụi Cỏ: <strong>${m.wildDone}/${m.wildReq} ⚡</strong> <span style="color:#64748b;font-size:0.75rem;">(3 loài)</span></div>
+      <div>${m.wildDone >= m.wildReq ? '✅' : '🌿'} Săn Quái Bụi Cỏ: <strong>${m.wildDone}/${m.wildReq} ⚡</strong> <span style="color:#64748b;font-size:0.74rem;">${m.nextExpireMs !== null ? `(⏳ còn ${formatEnergyTtl(m.nextExpireMs)} • hiệu lực 8g)` : '(hiệu lực 8g/⚡)'}</span></div>
       <div>${bossDone ? '✅' : (m.ready ? '🔥' : '🔒')} Boss: <strong>${z.boss.name}</strong> ${!bossDone && m.ready ? '<span style="color:#16a34a;font-weight:900;">(SẴN SÀNG!)</span>' : ''}</div>
       ${z.portal ? `<div>${bossDone ? '🌀 Cổng dịch chuyển bên phải ĐÃ MỞ!' : '🔒 Hạ Boss để mở sang ' + (nextZone ? nextZone.name : '')}</div>` : '<div>👑 Hội trường Chung Kết Tuần 15!</div>'}
       ${docsStrip}
@@ -4600,7 +4640,7 @@ function triggerBossEncounter(zone) {
     kb.innerHTML = `
       <div style="font-weight:900;color:#b91c1c;margin-bottom:4px;">🔒 CHƯA ĐỦ ĐIỀU KIỆN MỞ CỔNG BOSS:</div>
       ${needNpc > 0 ? `• Còn <strong>${needNpc} NPC Mentor</strong> chưa gặp.<br>` : '• ✅ Đã học đủ toàn bộ NPC Mentor!<br>'}
-      ${needWild > 0 ? `• Cần vào <strong>bụi cỏ cao 🌿</strong> giải quyết thêm <strong>${needWild} thử thách</strong> (Hiện tại: <strong>${m.wildDone}/${m.wildReq} ⚡</strong>).<br>` : `• ✅ Đã đủ ${m.wildReq}/${m.wildReq} ⚡ Năng Lượng!<br>`}
+      ${needWild > 0 ? `• Cần vào <strong>bụi cỏ cao 🌿</strong> giải quyết thêm <strong>${needWild} thử thách</strong> (Hiện còn hạn: <strong>${m.wildDone}/${m.wildReq} ⚡</strong> — mỗi ⚡ có hiệu lực <strong>8 tiếng</strong> để tránh quên kiến thức!).<br>` : `• ✅ Đã đủ ${m.wildReq}/${m.wildReq} ⚡ Năng Lượng!<br>`}
       ${zone.story ? `<div style="margin-top:5px;color:#1e3a8a;"><strong>📖 Lý do phải hạ Boss:</strong> ${zone.story.whyBoss}</div>` : ''}
     `;
     document.getElementById('dlg-reward').textContent = '💡 Đi vào bụi cỏ cao 🌿 luyện đủ 5/5 ⚡ rồi quay lại!';
@@ -4948,6 +4988,7 @@ if (timePillBtn) {
 function gameLoop() {
   tick++;
   if (tick % 30 === 1) updateTimePill();
+  if (tick % 1800 === 0 && isLoggedIn) updateHUD(); // Auto-refresh 8h wild energy countdown & expiry!
   if (skinModalOpen) renderSkinPreviewFrame();
   if (moveAnim.active) { moveAnim.t++; if (moveAnim.t >= moveAnim.dur) { moveAnim.active = false; onStepFinished(); } }
   if (isLoggedIn && !skinModalOpen && !examModalOpen && !moveAnim.active && !dialogueOpen && !battleOpen && !warping) {
@@ -5204,14 +5245,14 @@ function concludeBattle(won) {
   if (isWild) {
     if (won) {
       SFX.learn(); const prevReady = getZoneMastery(z).ready;
-      save.zoneWildWins[z.id] = (save.zoneWildWins[z.id] || 0) + 1;
+      recordWildWin(z.id);
       if (enc0 && enc0.id) save.answeredWildIds[enc0.id] = true;
       save.coins += 25; save.xp += 35; persistSave();
       const nowM = getZoneMastery(z), spName = btl.species ? btl.species.name : z.wild.name;
       if (!prevReady && nowM.ready) {
         SFX.win(); burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 32);
-        openSimpleDialogue('🔥 CỔNG BOSS ĐÃ MỞ KHÓA!', `Bạn đã hạ <strong>${spName}</strong> (+25 Xu, +35 XP, ⚡ ${nowM.wildDone}/${nowM.wildReq}) và tích lũy đủ điều kiện!<br>⚔️ Hãy tiến tới <strong>Đấu Trường Boss</strong> khiêu chiến <strong>${z.boss.name}</strong>!`, getMyHeroFrames().down[0]);
-      } else showZoneToast(`⚡ Hạ ${spName}! (+25 Xu, +35 XP • Bụi cỏ ${nowM.wildDone}/${nowM.wildReq})`);
+        openSimpleDialogue('🔥 CỔNG BOSS ĐÃ MỞ KHÓA!', `Bạn đã hạ <strong>${spName}</strong> (+25 Xu, +35 XP, ⚡ ${nowM.wildDone}/${nowM.wildReq} • hiệu lực 8 tiếng) và tích lũy đủ điều kiện!<br>⚔️ Hãy tiến tới <strong>Đấu Trường Boss</strong> khiêu chiến <strong>${z.boss.name}</strong>!`, getMyHeroFrames().down[0]);
+      } else showZoneToast(`⚡ Hạ ${spName}! (+25 Xu, +35 XP • Bụi cỏ ${nowM.wildDone}/${nowM.wildReq} • Hiệu lực 8g)`);
     } else { save.coins += 5; persistSave(); showZoneToast('😵 Rút lui khỏi bụi cỏ (+5 Xu an ủi)'); }
     return;
   }
@@ -5380,9 +5421,10 @@ document.getElementById('btn-pokedex').addEventListener('click', () => {
       inner.push(`<div class="dex-entry" style="${ok ? '' : 'opacity:0.65;background:#f8fafc;border-style:dashed;'}"><div style="font-weight:900;font-size:0.86rem;color:#1e3a8a;">${ok ? '✅' : '💬'} ${esc(n.name)} — ${ok ? esc(n.knowledgeTitle) : 'Chưa gặp (Đi nói chuyện NPC này trong vùng!)'}</div>${ok ? `<div style="font-size:0.81rem;margin-top:5px;line-height:1.5;">${n.knowledgeHtml}</div>` : ''}</div>`);
     });
     if (z.wild) {
-      const wWins = save.zoneWildWins[z.id] || 0;
+      const zm = getZoneMastery(z);
+      const ttlTxt = zm.nextExpireMs !== null ? ` • ⏳ còn ${formatEnergyTtl(zm.nextExpireMs)}` : ' • hiệu lực 8g/⚡';
       const spHtml = z.wild.species.map(sp => `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border:1.5px solid #17152e;border-radius:8px;background:${save.seenWildSpecies[sp.sprite] ? '#dcfce7' : '#e2e8f0'};font-size:0.75rem;font-weight:800;">${save.seenWildSpecies[sp.sprite] ? '🐾 ' + esc(sp.name) : '❓ Chưa gặp'}</span>`).join(' ');
-      inner.push(`<div class="dex-entry" style="background:#f0fdf4;border-color:#16a34a;margin-bottom:0;"><div style="font-weight:900;font-size:0.83rem;color:#15803d;margin-bottom:5px;">🌿 Bụi Cỏ (${z.wild.species.length} loài) — Đã thắng <strong>${wWins}/${REQUIRED_WILD_WINS} ⚡</strong></div><div style="display:flex;flex-wrap:wrap;gap:5px;">${spHtml}</div></div>`);
+      inner.push(`<div class="dex-entry" style="background:#f0fdf4;border-color:#16a34a;margin-bottom:0;"><div style="font-weight:900;font-size:0.83rem;color:#15803d;margin-bottom:5px;">🌿 Bụi Cỏ (${z.wild.species.length} loài) — Năng lượng còn hạn: <strong>${zm.wildDone}/${REQUIRED_WILD_WINS} ⚡</strong><span style="font-size:0.74rem;font-weight:700;color:#475569;">${ttlTxt}</span></div><div style="display:flex;flex-wrap:wrap;gap:5px;">${spHtml}</div></div>`);
     }
     const headTag = isCurrent ? `<span style="background:#1d4ed8;color:#fff;padding:2px 8px;border-radius:999px;font-size:0.72rem;margin-left:6px;">🎯 CẦN HỌC ĐỂ QUA VÒNG NÀY</span>` : (z.isIndoor ? '' : `<span style="background:#16a34a;color:#fff;padding:2px 8px;border-radius:999px;font-size:0.72rem;margin-left:6px;">✅ Đã mở</span>`);
     return `<div class="dex-zone-group ${isCurrent ? 'current' : ''}"><div style="font-weight:900;font-size:0.92rem;color:#0f172a;margin-bottom:7px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;"><span>${z.isIndoor ? '🏠' : '🗺️'} [${z.code}] ${esc(z.name)}</span>${headTag}</div>${inner.join('')}</div>`;
