@@ -966,14 +966,19 @@
   </div>
 </div>
 
-<!-- ==================== POKÉDEX MODAL ==================== -->
+<!-- ==================== POKÉDEX MODAL (ZONE NOTES + MY LIVE DATABASE!) ==================== -->
 <div class="modal-bg" id="modal-pokedex">
-  <div class="battle-modal small-modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h2 style="margin:0;font-size:1.1rem;">📘 Sổ Kiến Thức Theo Vùng</h2>
+  <div class="battle-modal" style="max-width:860px;max-height:90vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+      <h2 style="margin:0;font-size:1.1rem;">📘 Sổ Kiến Thức &amp; Database Phần Của Tôi</h2>
       <button class="c-btn sm coral" onclick="closeModal('modal-pokedex')">✕</button>
     </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;border-bottom:2.5px solid #cbd5e1;padding-bottom:8px;">
+      <button type="button" class="c-btn sm blue" id="dex-tab-zones" onclick="switchPokedexTab('zones')">📘 Kiến Thức Theo Vùng</button>
+      <button type="button" class="c-btn sm white" id="dex-tab-db" onclick="switchPokedexTab('db')">🗄️ Database Phần Của Tôi (LIVE 2026)</button>
+    </div>
     <div id="pokedex-list"></div>
+    <div id="pokedex-db-panel" style="display:none;"></div>
   </div>
 </div>
 
@@ -1064,6 +1069,7 @@
 <script src="./config.js"></script>
 <script src="./courses_data.js"></script>
 <script src="./exam_bank.js"></script>
+<script src="./member_db_guides.js"></script>
 <script>
 // =========================================================================
 // 1. CHIPTUNE WEB AUDIO SFX (POKÉMON GEN 5 STYLE)
@@ -5398,6 +5404,24 @@ function openInspector(docId) {
 document.getElementById('btn-inspector').addEventListener('click', () => openInspector());
 document.getElementById('insp-search').addEventListener('input', e => renderInspectorNav(e.target.value));
 
+function switchPokedexTab(tab) {
+  const isDb = tab === 'db';
+  const zEl = document.getElementById('pokedex-list');
+  const dEl = document.getElementById('pokedex-db-panel');
+  const bZ = document.getElementById('dex-tab-zones');
+  const bD = document.getElementById('dex-tab-db');
+  if (zEl) zEl.style.display = isDb ? 'none' : 'block';
+  if (dEl) {
+    dEl.style.display = isDb ? 'block' : 'none';
+    if (isDb && typeof window.renderMyDatabasePanelHtml === 'function') {
+      dEl.innerHTML = window.renderMyDatabasePanelHtml(getCourse().slug);
+      linkifyCodeChips(dEl);
+    }
+  }
+  if (bZ) bZ.className = 'c-btn sm ' + (isDb ? 'white' : 'blue');
+  if (bD) bD.className = 'c-btn sm ' + (isDb ? 'mint' : 'white');
+}
+
 document.getElementById('btn-pokedex').addEventListener('click', () => {
   const curStudyZ = getCurrentStudyZone(), zones = getZones(), docs = getCodeLibrary();
   const ordered = [
@@ -5431,6 +5455,7 @@ document.getElementById('btn-pokedex').addEventListener('click', () => {
   });
   document.getElementById('pokedex-list').innerHTML = blocks.join('');
   linkifyCodeChips(document.getElementById('pokedex-list'));
+  switchPokedexTab('zones');
   openModal('modal-pokedex');
 });
 
