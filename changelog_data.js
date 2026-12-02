@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.2.0';
+  const APP_VERSION = '0.2.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.2.1',
+      date: '02/12/2026',
+      title: 'Tự Động Cập Nhật Không Cần Ctrl+F5 (Web & App .exe)',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Hệ thống kiểm tra phiên bản tự động (version.json + mã build ?v=... cho mọi file JS): từ giờ mở game hoặc TechZoneQuest.exe sẽ tự tải bản mới nhất mà không cần nhấn Ctrl+F5!' },
+        { tag: 'MỚI', text: 'Nếu đang chơi mà có bản vá mới, thanh thông báo 🚀 Có bản mới + nút [🔄 Cập Nhật Ngay] tự hiện ở giữa trên cùng (tự lưu tiến độ lên DB rồi tải lại an toàn).' }
+      ]
+    },
     {
       version: '0.2.0',
       date: '02/12/2026',
       title: 'Bản Đồ Thế Giới Pixel 16-Bit Tương Tác & Dịch Chuyển Trực Tiếp',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Click vào Mini-Map (hoặc icon 🗺️ trên dock) sẽ mở ngay Bản Đồ Lục Địa TechZone vẽ hoàn toàn bằng Pixel 16-bit (Nhà riêng, Phòng Thi Thử và 6 Zone với địa hình riêng từng vùng).' },
         { tag: 'MỚI', text: 'Khu vực chưa mở khóa hiển thị ổ khóa pixel 🔒 cùng gợi ý Boss cần hạ; khu vực đã mở khóa chỉ cần click trực tiếp trên bản đồ để dịch chuyển tức thì!' },

@@ -3,10 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>TechZone Quest</title>
   <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json?v=0.2.1-mx65e236" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.2.1-mx65e236" />
+  <script>
+    window.APP_BUILD_ID = "0.2.1-mx65e236";
+    // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
+    (function () {
+      try {
+        var u = new URL(window.location.href);
+        if (u.searchParams.has('v') || u.searchParams.has('launch')) {
+          u.searchParams.delete('v');
+          u.searchParams.delete('launch');
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        }
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+              if (!d || !d.build || d.build === window.APP_BUILD_ID) return;
+              var guardKey = 'tz_auto_reloaded_' + d.build;
+              if (sessionStorage.getItem(guardKey)) return;
+              sessionStorage.setItem(guardKey, '1');
+              window.location.replace(window.location.pathname + '?v=' + encodeURIComponent(d.build));
+            })
+            .catch(function () {});
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='2' y='1' width='12' height='14' fill='%230f172a'/%3E%3Crect x='1' y='2' width='14' height='10' fill='%230f172a'/%3E%3Crect x='3' y='2' width='10' height='11' fill='%231d4ed8'/%3E%3Crect x='2' y='3' width='12' height='8' fill='%232563eb'/%3E%3Crect x='3' y='2' width='10' height='2' fill='%2338bdf8'/%3E%3Crect x='8' y='3' width='3' height='2' fill='%23fde047'/%3E%3Crect x='6' y='5' width='4' height='2' fill='%23facc15'/%3E%3Crect x='5' y='7' width='6' height='2' fill='%23fde047'/%3E%3Crect x='7' y='9' width='3' height='2' fill='%23facc15'/%3E%3Crect x='6' y='11' width='2' height='2' fill='%23eab308'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -1087,7 +1116,11 @@
 <div class="game-viewport">
   <div class="canvas-stage">
     <canvas id="gameCanvas" width="768" height="480"></canvas>
-    <div class="zone-toast" id="zone-toast">Chào mừng tới TechZone Quest Online!</div>
+    <div id="ig-update-banner" style="display:none;position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:28;background:linear-gradient(90deg,#1e3a8a,#1d4ed8);border:2.5px solid #facc15;border-radius:999px;padding:4px 10px 4px 13px;color:#fef08a;font-size:0.75rem;font-weight:900;align-items:center;gap:8px;box-shadow:0 4px 0 #020617;" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+      <span id="ig-update-text">🚀 Có bản cập nhật mới!</span>
+      <button type="button" class="c-btn sm mint" style="padding:2px 9px;font-size:0.72rem;" onclick="applyLiveGameUpdate()">🔄 Cập Nhật Ngay</button>
+    </div>
+    <div class="zone-toast" id="zone-toast">Chào mừng tới TechZone Quest!</div>
     <div class="fade-overlay" id="fade-overlay"></div>
     <div class="flash-overlay" id="flash-overlay"></div>
 
@@ -1681,15 +1714,15 @@
   </div>
 </div>
 
-<!-- External Scripts: Supabase JS (optional for Online) + Config + 4 Live Courses + Mock Exam Bank -->
+<!-- External Scripts (auto cache-busted with ?v=0.2.1-mx65e236 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js"></script>
-<script src="./courses_data.js"></script>
-<script src="./exam_bank.js"></script>
-<script src="./member_db_guides.js"></script>
-<script src="./code_previews.js"></script>
-<script src="./changelog_data.js"></script>
-<script src="./world_map_ui.js"></script>
+<script src="./config.js?v=0.2.1-mx65e236"></script>
+<script src="./courses_data.js?v=0.2.1-mx65e236"></script>
+<script src="./exam_bank.js?v=0.2.1-mx65e236"></script>
+<script src="./member_db_guides.js?v=0.2.1-mx65e236"></script>
+<script src="./code_previews.js?v=0.2.1-mx65e236"></script>
+<script src="./changelog_data.js?v=0.2.1-mx65e236"></script>
+<script src="./world_map_ui.js?v=0.2.1-mx65e236"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -4947,7 +4980,35 @@ async function pullCloudAccountState(handle, silent = true) {
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden' && isLoggedIn) pushCloudSaveNow();
+  else if (document.visibilityState === 'visible') checkLiveGameUpdate();
 });
+
+let _pendingUpdateBuild = null;
+async function checkLiveGameUpdate() {
+  if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return;
+  if (!window.APP_BUILD_ID) return;
+  try {
+    const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return;
+    const d = await res.json();
+    if (!d || !d.build || d.build === window.APP_BUILD_ID) return;
+    _pendingUpdateBuild = d.build;
+    const banner = document.getElementById('ig-update-banner');
+    const txt = document.getElementById('ig-update-text');
+    if (txt) txt.textContent = `🚀 Đã có bản mới v${d.version || ''}!`;
+    if (banner) banner.style.display = 'inline-flex';
+  } catch {}
+}
+
+window.applyLiveGameUpdate = async function () {
+  if (isLoggedIn) {
+    try { await pushCloudSaveNow(); } catch {}
+  }
+  const b = _pendingUpdateBuild || String(Date.now());
+  window.location.replace(window.location.pathname + '?v=' + encodeURIComponent(b));
+};
+
+setInterval(checkLiveGameUpdate, 90000);
 
 function sendGroupChat() {
   const inp = document.getElementById('chat-input');
