@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.3.1';
+  const APP_VERSION = '0.3.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.3.2',
+      date: '02/12/2026',
+      title: '💩 Quăng Poop Tương Tác + Hiệu Ứng POV Dính Màn Hình 5 Giây Rồi Mờ Dần!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Thêm nút [💩 Quăng Poop! (POV)] ngay cạnh Quăng Bánh Mì trong bảng tương tác đồng đội: cục poop 16-bit xoay bay cầu vồng trúng mặt đồng đội (dính mặt + bốc khói xanh + ruồi pixel bay vo ve trong 30 giây, đồng bộ Realtime cho cả phòng thấy)!' },
+        { tag: 'MỚI', text: 'Hiệu ứng góc nhìn thứ nhất (POV Screen Splat) dành riêng cho người bị quăng: màn hình rung nhẹ khi trúng đòn, vết bẹp pixel & vệt chảy nhỏ giọt đè kín ống kính cùng khói bốc mùi/ruồi bay trong ~5 giây rồi tự mờ dần siêu mượt (hỗ trợ cả Poop lẫn Bánh Mì)!' },
+        { tag: 'CẢI TIẾN', text: 'Bảng Người Chơi Online & cảnh PvP 1v1 ngồi bàn máy tính cũng hiển thị trạng thái [💩 Bốc mùi] theo thời gian thực!' }
+      ]
+    },
     {
       version: '0.3.1',
       date: '02/12/2026',
       title: 'Avatar Người Chơi Trên Mini-Map & Bản Đồ Rộng + Dịch Chuyển Tới Đồng Đội 1 Click!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Mini-Map góc trên phải nay hiển thị trực tiếp avatar khuôn mặt pixel mini của BẠN (viền vàng) và từng đồng đội Online cùng Zone (viền xanh ngọc) thay vì chấm vuông đơn điệu!' },
         { tag: 'MỚI', text: 'Bản Đồ Thế Giới Rộng hiển thị avatar pixel nhấp nhô của bạn và tất cả đồng đội đang ở từng khu vực, kèm thanh [🌀 Bay tới đồng đội] bấm 1 phát dịch chuyển thẳng tới chỗ bạn bè!' },

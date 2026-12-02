@@ -8,10 +8,10 @@
   <meta http-equiv="Expires" content="0" />
   <title>TechZone Quest</title>
   <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="./manifest.json?v=0.3.1-mx6a3iw6" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.1-mx6a3iw6" />
+  <link rel="manifest" href="./manifest.json?v=0.3.2-mx6aaop8" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.2-mx6aaop8" />
   <script>
-    window.APP_BUILD_ID = "0.3.1-mx6a3iw6";
+    window.APP_BUILD_ID = "0.3.2-mx6aaop8";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1936,16 +1936,16 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.3.1-mx6a3iw6 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.3.2-mx6aaop8 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.3.1-mx6a3iw6"></script>
-<script src="./courses_data.js?v=0.3.1-mx6a3iw6"></script>
-<script src="./exam_bank.js?v=0.3.1-mx6a3iw6"></script>
-<script src="./member_db_guides.js?v=0.3.1-mx6a3iw6"></script>
-<script src="./code_previews.js?v=0.3.1-mx6a3iw6"></script>
-<script src="./changelog_data.js?v=0.3.1-mx6a3iw6"></script>
-<script src="./world_map_ui.js?v=0.3.1-mx6a3iw6"></script>
-<script src="./locate_files.js?v=0.3.1-mx6a3iw6"></script>
+<script src="./config.js?v=0.3.2-mx6aaop8"></script>
+<script src="./courses_data.js?v=0.3.2-mx6aaop8"></script>
+<script src="./exam_bank.js?v=0.3.2-mx6aaop8"></script>
+<script src="./member_db_guides.js?v=0.3.2-mx6aaop8"></script>
+<script src="./code_previews.js?v=0.3.2-mx6aaop8"></script>
+<script src="./changelog_data.js?v=0.3.2-mx6aaop8"></script>
+<script src="./world_map_ui.js?v=0.3.2-mx6aaop8"></script>
+<script src="./locate_files.js?v=0.3.2-mx6aaop8"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -5098,7 +5098,8 @@ function renderOnlineRosterModal() {
       avatarCfg: profile.avatarCfg,
       preset: profile.preset,
       activePet: save.activePet || null,
-      breadUntil: typeof myBreadUntil !== 'undefined' ? myBreadUntil : 0
+      breadUntil: typeof myBreadUntil !== 'undefined' ? myBreadUntil : 0,
+      poopUntil: typeof myPoopUntil !== 'undefined' ? myPoopUntil : 0
     },
     ...peers.map(p => ({ ...p, isMe: false }))
   ];
@@ -5123,6 +5124,7 @@ function renderOnlineRosterModal() {
     const zLbl = p.zoneId === 0 ? 'Nhà riêng' : (p.zoneId === 99 ? 'Phòng Thi' : (p.zoneId === 98 ? 'Pet Shop' : `Zone ${p.zoneId}`));
     const petDef = (typeof getPetDef === 'function' && p.activePet) ? getPetDef(p.activePet) : null;
     const breadTag = (p.breadUntil && p.breadUntil > Date.now()) ? ' <span style="color:#fde047;">🥖 Dính bánh mì</span>' : '';
+    const poopTag = (p.poopUntil && p.poopUntil > Date.now()) ? ' <span style="color:#a3e635;">💩 Bốc mùi</span>' : '';
     const petTag = petDef ? ` • ${petDef.icon}` : '';
     const actBtn = p.isMe
       ? `<span style="font-size:0.72rem;font-weight:900;color:#7dd3fc;padding:3px 8px;border:1.5px solid #38bdf8;">BẠN</span>`
@@ -5132,7 +5134,7 @@ function renderOnlineRosterModal() {
       <div class="roster-row ${p.isMe ? 'me' : (sameZ ? 'same-zone' : '')}">
         <canvas id="roster-av-${idx}" width="32" height="32" style="width:32px;height:32px;image-rendering:pixelated;background:#1e293b;border:2px solid #facc15;flex-shrink:0;"></canvas>
         <div style="flex:1;min-width:0;">
-          <div style="font-weight:900;color:${p.isMe ? '#fef08a' : '#fff'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(p.displayName)}${petTag}${breadTag}</div>
+          <div style="font-weight:900;color:${p.isMe ? '#fef08a' : '#fff'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(p.displayName)}${petTag}${breadTag}${poopTag}</div>
           <div style="font-size:0.73rem;color:#94a3b8;font-weight:700;">📍 ${zLbl}${sameZ ? ' <span style="color:#4ade80;">(Cùng map!)</span>' : ''} • ${stText} • 🏅 ${p.badges || 0}</div>
         </div>
         <div style="flex:none;">${actBtn}</div>
@@ -6582,6 +6584,7 @@ function drawWorld(dt60 = 1) {
     isMe: true, handle: profile.handle, displayName: profile.displayName,
     rx, ry, status: myActivity, avatarCfg: profile.avatarCfg, preset: profile.preset,
     breadUntil: typeof myBreadUntil !== 'undefined' ? myBreadUntil : 0,
+    poopUntil: typeof myPoopUntil !== 'undefined' ? myPoopUntil : 0,
     pvpOpp: meInPvp ? pvpState.oppHandle : null,
     pvpSide: meInPvp ? (pvpState.isHost ? 'left' : 'right') : null,
     pvpDeskX: meInPvp ? pvpState.deskX : null,
@@ -6698,6 +6701,7 @@ function drawWorld(dt60 = 1) {
       const stIcon = rp.status === 'boss' ? '⚔️ ' : (rp.status === 'wild' ? '🌿 ' : (rp.status === 'code' ? '📚 ' : ''));
       if (typeof drawPerchedBirdOnOwner === 'function') drawPerchedBirdOnOwner(ctx, 'peer_' + rp.handle, sx, sy + battleBob, rp.dir || 'down', tick, peerSwim);
       if (rp.breadUntil && rp.breadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') drawBreadSplatOnFace(ctx, sx, sy + yOff + battleBob, rp.breadUntil, tick);
+      if (rp.poopUntil && rp.poopUntil > Date.now() && typeof drawPoopSplatOnFace === 'function') drawPoopSplatOnFace(ctx, sx, sy + yOff + battleBob, rp.poopUntil, tick);
       drawNameplate(sx + 16, sy - 17 + yOff, stIcon + rp.displayName.split(' ').slice(-1)[0], 'rgba(16,185,129,0.92)', '#fff');
       if (peerInBattle && typeof drawInBattleBadgeOver === 'function') drawInBattleBadgeOver(ctx, sx, sy, rp.status, tick, yOff);
       if (rp.chatText && Date.now() < rp.chatUntil) drawChatBubble(sx + 16, sy - 18 + yOff - (peerInBattle ? 16 : 0), rp.chatText);
@@ -6726,6 +6730,7 @@ function drawWorld(dt60 = 1) {
         if (cy >= 0 && cy < rows && cx >= 0 && cx < cols && z.map[cy][cx] === '"') ctx.drawImage(T.tallFront[anim3], cx * TILE - ox, cy * TILE - oy, TILE, TILE);
       }
       if (typeof myBreadUntil !== 'undefined' && myBreadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') drawBreadSplatOnFace(ctx, sx, sy + yOff + battleBob, myBreadUntil, tick);
+      if (typeof myPoopUntil !== 'undefined' && myPoopUntil > Date.now() && typeof drawPoopSplatOnFace === 'function') drawPoopSplatOnFace(ctx, sx, sy + yOff + battleBob, myPoopUntil, tick);
       drawNameplate(sx + 16, sy - 17 + yOff, profile.displayName.split(' ').slice(-1)[0], 'rgba(29,78,216,0.9)', '#fef08a');
       if (heroInBattle && typeof drawInBattleBadgeOver === 'function') drawInBattleBadgeOver(ctx, sx, sy, myActivity, tick, yOff);
       if (myChatText && Date.now() < myChatUntil) drawChatBubble(sx + 16, sy - 18 + yOff, myChatText);
@@ -6791,6 +6796,9 @@ function drawWorld(dt60 = 1) {
     ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Segoe UI'; ctx.textAlign = 'center';
     ctx.fillText(`🗺️ MAP (CLICK)`, mx + mw / 2, my + mh + 11);
   }
+
+  // First-person POV screen splat overlay (Poop / Bánh Mì ~5s fade-out) drawn on top of everything!
+  if (typeof drawPovSplatOverlay === 'function') drawPovSplatOverlay(ctx, VIEW_W, VIEW_H, tick);
 }
 
 function updateTimePill() {
@@ -8378,11 +8386,16 @@ const SOCIAL_EMOTES = [
 ];
 
 const BREAD_SPLAT_DURATION_MS = 30000; // Dính bánh mì lên mặt đúng 30 giây!
+const POOP_SPLAT_DURATION_MS = 30000;  // Dính poop + ruồi bay 30 giây!
+const POV_SPLAT_DURATION_MS = 5200;    // Hiệu ứng POV trước mặt nạn nhân ~5s rồi mờ dần!
 const BREAD_COOLDOWN_MS = 4000;
 
 let myBreadUntil = 0;
+let myPoopUntil = 0;
+let myPovSplat = null; // { kind: 'poop'|'bread', fromName, startedAt, durationMs, blobs }
 let myEmote = null; // { icon, text, until }
 let lastBreadThrowAt = 0;
+let lastPoopThrowAt = 0;
 let followTargetHandle = null;
 let lastFollowStepAt = 0;
 let socialProjectiles = []; // { kind:'bread'|'gift', fx, fy, tx, ty, targetHandle, fromName, targetName, zoneId, t, dur, icon }
@@ -8419,6 +8432,36 @@ const BREAD_SPRITE = (() => {
   return cv;
 })();
 
+// Pre-bake a hilarious 16-bit Pixel Cartoon Poop sprite (20x18)
+const POOP_SPRITE = (() => {
+  const cv = document.createElement('canvas');
+  cv.width = 20; cv.height = 18;
+  const g = cv.getContext('2d');
+  // Dark brown outline
+  g.fillStyle = '#271206';
+  g.fillRect(8, 1, 4, 3);
+  g.fillRect(6, 3, 8, 4);
+  g.fillRect(3, 6, 14, 5);
+  g.fillRect(1, 10, 18, 7);
+  // Rich chocolate brown coiled tiers
+  g.fillStyle = '#78350f';
+  g.fillRect(9, 2, 2, 2);
+  g.fillRect(7, 4, 6, 3);
+  g.fillRect(4, 7, 12, 4);
+  g.fillRect(2, 11, 16, 5);
+  // Warm swirl highlights
+  g.fillStyle = '#a16207';
+  g.fillRect(8, 4, 3, 2);
+  g.fillRect(5, 7, 5, 2);
+  g.fillRect(4, 11, 6, 2);
+  // Goofy pixel eyes so it stays cute & funny!
+  g.fillStyle = '#ffffff';
+  g.fillRect(6, 11, 3, 3); g.fillRect(11, 11, 3, 3);
+  g.fillStyle = '#0f172a';
+  g.fillRect(7, 12, 2, 2); g.fillRect(12, 12, 2, 2);
+  return cv;
+})();
+
 function spawnSocialBurst(wx, wy, cols, count = 16) {
   for (let i = 0; i < count; i++) {
     const ang = Math.random() * Math.PI * 2;
@@ -8439,11 +8482,35 @@ function getSocialExtraState() {
   const inPvp = Boolean(pvpState && pvpState.status === 'playing');
   return {
     breadUntil: myBreadUntil > Date.now() ? myBreadUntil : 0,
+    poopUntil: myPoopUntil > Date.now() ? myPoopUntil : 0,
     pose: typeof myPose !== 'undefined' ? myPose : 'idle',
     pvpOpp: inPvp ? pvpState.oppHandle : null,
     pvpSide: inPvp ? (pvpState.isHost ? 'left' : 'right') : null,
     pvpDeskX: (inPvp && typeof pvpState.deskX === 'number') ? pvpState.deskX : null,
     pvpDeskY: (inPvp && typeof pvpState.deskY === 'number') ? pvpState.deskY : null
+  };
+}
+
+function triggerPovSplat(kind, fromName) {
+  const blobs = [
+    { x: 0.48, y: 0.44, r: 46, dripSpeed: 1.15, seed: 1 },
+    { x: 0.24, y: 0.30, r: 34, dripSpeed: 0.9,  seed: 2 },
+    { x: 0.74, y: 0.28, r: 38, dripSpeed: 1.3,  seed: 3 },
+    { x: 0.32, y: 0.68, r: 30, dripSpeed: 0.85, seed: 4 },
+    { x: 0.70, y: 0.66, r: 36, dripSpeed: 1.1,  seed: 5 },
+    { x: 0.14, y: 0.54, r: 22, dripSpeed: 0.7,  seed: 6 },
+    { x: 0.86, y: 0.52, r: 24, dripSpeed: 1.0,  seed: 7 }
+  ].map(b => ({
+    ...b,
+    x: b.x + (Math.random() - 0.5) * 0.08,
+    y: b.y + (Math.random() - 0.5) * 0.08
+  }));
+  myPovSplat = {
+    kind,
+    fromName: fromName || 'Đồng đội',
+    startedAt: Date.now(),
+    durationMs: POV_SPLAT_DURATION_MS,
+    blobs
   };
 }
 
@@ -8492,10 +8559,88 @@ function applyBreadSplat(targetHandle, fromName, targetName, wx, wy) {
 
   if (targetHandle === profile.handle) {
     myBreadUntil = until;
+    triggerPovSplat('bread', fromName);
     showZoneToast(`🥖 BỐP! ${fromName} vừa quăng nguyên ổ bánh mì vào mặt bạn! (Dính mặt 30 giây 😆)`);
     broadcastMyState();
   } else if (remotePlayers[targetHandle]) {
     remotePlayers[targetHandle].breadUntil = until;
+  }
+}
+
+// =========================================================================
+// 2B. QUĂNG POOP VÀO MẶT (PARABOLIC FLIGHT + POV 5s MỜ DẦN + DÍNH 30s!)
+// =========================================================================
+function launchPoopProjectile(fromX, fromY, targetHandle, fromName, targetName, zoneId) {
+  const isMeTarget = targetHandle === profile.handle;
+  const rp = isMeTarget ? null : remotePlayers[targetHandle];
+  const tx = isMeTarget ? save.px : (rp ? rp.rx : fromX + 2);
+  const ty = isMeTarget ? save.py : (rp ? rp.ry : fromY);
+  socialProjectiles.push({
+    kind: 'poop',
+    fx: fromX, fy: fromY,
+    tx, ty,
+    targetHandle, fromName, targetName, zoneId,
+    t: 0, dur: 28
+  });
+  SFX.door();
+}
+
+function applyPoopSplat(targetHandle, fromName, targetName, wx, wy) {
+  const until = Date.now() + POOP_SPLAT_DURATION_MS;
+  if (typeof SFX.splat === 'function') SFX.splat();
+  else SFX.hit();
+  if (typeof tone === 'function') {
+    tone(130, 0.14, 'sawtooth', 0.22, 0.04, 600);
+    tone(88, 0.20, 'triangle', 0.24, 0.10, 480);
+  }
+  spawnSocialBurst(wx, wy, ['#78350f', '#451a03', '#a16207', '#84cc16', '#4d7c0f'], 26);
+
+  if (targetHandle === profile.handle) {
+    myPoopUntil = until;
+    triggerPovSplat('poop', fromName);
+    showZoneToast(`💩 BẸP!! ${fromName} vừa quăng POOP trúng phóc mặt bạn! (POV 5s • Bốc mùi 30s 😂)`);
+    broadcastMyState();
+  } else if (remotePlayers[targetHandle]) {
+    remotePlayers[targetHandle].poopUntil = until;
+  }
+}
+
+function throwPoopAtPeer(targetHandle) {
+  const rp = remotePlayers[targetHandle];
+  if (!rp) { showZoneToast('⚠️ Không tìm thấy đồng đội này trên mạng!'); return; }
+  if (rp.zoneId !== save.zoneId) {
+    showZoneToast(`⚠️ ${rp.displayName} đang ở Zone khác — sang cùng Zone mới quăng poop trúng được nhé!`);
+    return;
+  }
+  const now = Date.now();
+  if (now - lastPoopThrowAt < BREAD_COOLDOWN_MS) {
+    const wait = Math.ceil((BREAD_COOLDOWN_MS - (now - lastPoopThrowAt)) / 1000);
+    showZoneToast(`💩 Đang nặn cục poop mới... đợi ${wait}s nhé!`);
+    return;
+  }
+  lastPoopThrowAt = now;
+  closeModal('modal-peer-action');
+  launchPoopProjectile(save.px, save.py, rp.handle, profile.displayName, rp.displayName, save.zoneId);
+
+  if (rtChannel && onlineConnected) {
+    rtChannel.send({
+      type: 'broadcast',
+      event: 'poop_throw',
+      payload: {
+        fromHandle: profile.handle,
+        fromName: profile.displayName,
+        fromX: save.px,
+        fromY: save.py,
+        targetHandle: rp.handle,
+        targetName: rp.displayName,
+        zoneId: save.zoneId
+      }
+    });
+    const shortFrom = profile.displayName.split(' ').slice(-1)[0];
+    const shortTo = rp.displayName.split(' ').slice(-1)[0];
+    const msg = `${shortFrom} vừa quăng cục POOP 💩 trúng thẳng mặt ${shortTo}! (Dính màn hình POV 5s 😂)`;
+    appendChatLog('💩 POOP ATTACK', msg, true);
+    rtChannel.send({ type: 'broadcast', event: 'chat_msg', payload: { handle: profile.handle, displayName: '💩 POOP ATTACK', text: msg } });
   }
 }
 
@@ -8631,6 +8776,7 @@ function openPeerActionModal(rp) {
   const sameZone = rp.zoneId === save.zoneId;
   const isFollowing = followTargetHandle === rp.handle;
   const breadSec = rp.breadUntil && rp.breadUntil > Date.now() ? Math.ceil((rp.breadUntil - Date.now()) / 1000) : 0;
+  const poopSec = rp.poopUntil && rp.poopUntil > Date.now() ? Math.ceil((rp.poopUntil - Date.now()) / 1000) : 0;
   const cObj = COURSES.find(x => x.slug === rp.courseSlug);
   const cTitle = cObj ? cObj.shortTitle : (rp.courseSlug || 'SGU HRM');
   const statusTxt = rp.status === 'boss' ? '⚔️ Đang đấu Boss' : (rp.status === 'wild' ? '🌿 Đang săn bụi cỏ' : (rp.status === 'code' ? '📚 Đang soi Code' : '🚶 Đang khám phá map'));
@@ -8642,6 +8788,7 @@ function openPeerActionModal(rp) {
       <div style="position:relative;flex:none;">
         ${avUrl ? `<img src="${avUrl}" style="width:54px;height:54px;image-rendering:pixelated;border:2.5px solid #facc15;border-radius:10px;background:linear-gradient(180deg,#bae6fd,#e0f2fe);padding:2px;" />` : ''}
         ${breadSec > 0 ? `<span style="position:absolute;bottom:-6px;right:-6px;background:#d97706;color:#fff;border:2px solid #0f172a;border-radius:999px;font-size:0.65rem;font-weight:900;padding:1px 5px;">🥖 ${breadSec}s</span>` : ''}
+        ${poopSec > 0 ? `<span style="position:absolute;top:-6px;right:-6px;background:#451a03;color:#bef264;border:2px solid #a3e635;border-radius:999px;font-size:0.65rem;font-weight:900;padding:1px 5px;">💩 ${poopSec}s</span>` : ''}
       </div>
       <div style="min-width:0;flex:1;">
         <div style="font-size:1rem;font-weight:900;color:#fef08a;">${esc(rp.displayName)}</div>
@@ -8654,11 +8801,16 @@ function openPeerActionModal(rp) {
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
       <button type="button" class="c-btn" style="background:#f59e0b;color:#17152e;justify-content:center;" onclick="throwBreadAtPeer('${esc(rp.handle)}')">
-        🥖 Quăng Bánh Mì! (30s)
+        🥖 Quăng Bánh Mì!
       </button>
-      <button type="button" class="c-btn ${isFollowing ? 'coral' : 'mint'}" style="justify-content:center;" onclick="toggleFollowPeer('${esc(rp.handle)}')">
+      <button type="button" class="c-btn" style="background:#78350f;color:#fef08a;justify-content:center;" onclick="throwPoopAtPeer('${esc(rp.handle)}')">
+        💩 Quăng Poop! (POV)
+      </button>
+    </div>
+    <div style="margin-bottom:10px;">
+      <button type="button" class="c-btn ${isFollowing ? 'coral' : 'mint'}" style="width:100%;justify-content:center;" onclick="toggleFollowPeer('${esc(rp.handle)}')">
         ${isFollowing ? '✋ Dừng Đi Theo' : '👣 Đi Theo Bạn Này'}
       </button>
     </div>
@@ -9020,6 +9172,14 @@ function registerSocialChannelEvents(ch) {
         applyBreadSplat(profile.handle, payload.fromName, profile.displayName, save.px * TILE + 16, save.py * TILE);
       }
     })
+    .on('broadcast', { event: 'poop_throw' }, ({ payload }) => {
+      if (!payload || payload.fromHandle === profile.handle) return;
+      if (payload.zoneId === save.zoneId) {
+        launchPoopProjectile(payload.fromX, payload.fromY, payload.targetHandle, payload.fromName, payload.targetName, payload.zoneId);
+      } else if (payload.targetHandle === profile.handle) {
+        applyPoopSplat(profile.handle, payload.fromName, profile.displayName, save.px * TILE + 16, save.py * TILE);
+      }
+    })
     .on('broadcast', { event: 'peer_gift' }, ({ payload }) => {
       if (!payload || payload.targetHandle !== profile.handle) return;
       if (payload.giftType === 'coins') save.coins = (save.coins || 0) + 20;
@@ -9148,6 +9308,12 @@ function drawSocialProjectiles(ctx, ox, oy, dt60) {
         ctx.rotate(pr.t * 0.42);
         ctx.drawImage(BREAD_SPRITE, -14, -9, 28, 18);
         ctx.restore();
+      } else if (pr.kind === 'poop') {
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(pr.t * 0.36);
+        ctx.drawImage(POOP_SPRITE, -13, -12, 26, 24);
+        ctx.restore();
       } else {
         ctx.font = '18px Segoe UI'; ctx.textAlign = 'center';
         ctx.fillText(pr.icon || '💝', sx, sy + 6);
@@ -9157,6 +9323,8 @@ function drawSocialProjectiles(ctx, ox, oy, dt60) {
     if (p >= 1) {
       if (pr.kind === 'bread') {
         applyBreadSplat(pr.targetHandle, pr.fromName, pr.targetName, pr.tx * TILE + 16, pr.ty * TILE);
+      } else if (pr.kind === 'poop') {
+        applyPoopSplat(pr.targetHandle, pr.fromName, pr.targetName, pr.tx * TILE + 16, pr.ty * TILE);
       } else {
         spawnSocialBurst(pr.tx * TILE + 16, pr.ty * TILE, ['#f43f5e', '#facc15', '#4ade80', '#38bdf8'], 16);
       }
@@ -9289,6 +9457,9 @@ function drawPvpDeskPair(ctx, leftP, rightP, deskWx, deskWy, ox, oy, tickNow) {
     if (p.breadUntil && p.breadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') {
       drawBreadSplatOnFace(ctx, px - 16, py - 6 + tap, p.breadUntil, tickNow);
     }
+    if (p.poopUntil && p.poopUntil > Date.now() && typeof drawPoopSplatOnFace === 'function') {
+      drawPoopSplatOnFace(ctx, px - 16, py - 6 + tap, p.poopUntil, tickNow);
+    }
     const shortName = (p.displayName || 'Player').split(' ').slice(-1)[0];
     drawNameplate(px, py - 28, shortName, p.isMe ? 'rgba(29,78,216,0.92)' : 'rgba(16,185,129,0.92)', p.isMe ? '#fef08a' : '#fff');
   };
@@ -9349,6 +9520,164 @@ function drawPvpSoloDesk(ctx, p, sx, sy, tickNow) {
   const shortName = (p.displayName || 'Player').split(' ').slice(-1)[0];
   drawNameplate(sx + 16, sy - 17, '⚡ ' + shortName, p.isMe ? 'rgba(29,78,216,0.92)' : 'rgba(16,185,129,0.92)', p.isMe ? '#fef08a' : '#fff');
   drawInBattleBadgeOver(ctx, sx, sy, 'pvp', tickNow, 0);
+}
+
+// =========================================================================
+// 9. POOP SPLAT ON FACE (30s) & FIRST-PERSON POV SCREEN SPLAT OVERLAY (5s!)
+// =========================================================================
+function drawPoopSplatOnFace(ctx, sx, sy, poopUntil, tickNow) {
+  const rem = Math.ceil((poopUntil - Date.now()) / 1000);
+  if (rem <= 0) return;
+  const wobble = Math.sin(tickNow * 0.25) * 1.2;
+  ctx.save();
+  // Pixel poop stuck on face/head
+  ctx.drawImage(POOP_SPRITE, Math.round(sx + 6 + wobble), Math.round(sy - 13), 20, 18);
+  // Wavy green stink fumes rising up!
+  for (let i = 0; i < 3; i++) {
+    const p = ((tickNow * 0.65 + i * 18) % 54) / 54;
+    const fx = Math.round(sx + 9 + i * 6 + Math.sin(p * 6 + i) * 3);
+    const fy = Math.round(sy - 14 - p * 22);
+    ctx.fillStyle = `rgba(132, 204, 22, ${(Math.sin(p * Math.PI) * 0.85).toFixed(2)})`;
+    ctx.fillRect(fx, fy, 3, 4);
+  }
+  // Two tiny buzzing pixel flies orbiting head
+  for (let f = 0; f < 2; f++) {
+    const ang = tickNow * (f === 0 ? 0.16 : -0.19) + f * 3.1;
+    const fx = Math.round(sx + 16 + Math.cos(ang) * (15 + f * 4));
+    const fy = Math.round(sy - 10 + Math.sin(ang * 1.6) * 7);
+    ctx.fillStyle = '#020617'; ctx.fillRect(fx, fy, 3, 2);
+    ctx.fillStyle = '#e0f2fe'; ctx.fillRect(fx, fy - 2 + (Math.floor(tickNow / 2) % 2), 2, 1);
+  }
+  // Countdown badge under feet
+  ctx.fillStyle = 'rgba(69, 26, 3, 0.92)';
+  ctx.fillRect(sx + 2, sy + 26, 28, 12);
+  ctx.strokeStyle = '#a3e635'; ctx.lineWidth = 1;
+  ctx.strokeRect(sx + 2, sy + 26, 28, 12);
+  ctx.fillStyle = '#bef264'; ctx.font = 'bold 8px Consolas, monospace'; ctx.textAlign = 'center';
+  ctx.fillText(`💩${rem}s`, sx + 16, sy + 35);
+  ctx.restore();
+}
+
+function drawPixelSplatBlob(ctx, cx, cy, r, dripLen, cOut, cMid, cHi, seed) {
+  const x = Math.round(cx), y = Math.round(cy);
+  const s = Math.round(r);
+  // Chunky 16-bit stepped splat silhouette
+  const drawShape = (ox, oy, rad, col) => {
+    ctx.fillStyle = col;
+    ctx.fillRect(ox - rad, oy - Math.round(rad * 0.55), rad * 2, Math.round(rad * 1.1));
+    ctx.fillRect(ox - Math.round(rad * 0.65), oy - rad, Math.round(rad * 1.3), rad * 2);
+    // Splatter satellite droplets
+    ctx.fillRect(ox - Math.round(rad * 1.28), oy - Math.round(rad * 0.2), Math.round(rad * 0.35), Math.round(rad * 0.35));
+    ctx.fillRect(ox + Math.round(rad * 0.95), oy + Math.round(rad * 0.35), Math.round(rad * 0.32), Math.round(rad * 0.32));
+    // Slow vertical gravity drip oozing down the lens!
+    if (dripLen > 4) {
+      const dw = Math.max(6, Math.round(rad * 0.32));
+      const dx = ox + (seed % 2 === 0 ? -Math.round(rad * 0.22) : Math.round(rad * 0.16));
+      ctx.fillRect(dx, oy + Math.round(rad * 0.5), dw, Math.round(dripLen));
+      ctx.fillRect(dx - 1, oy + Math.round(rad * 0.5 + dripLen - 3), dw + 2, 5);
+    }
+  };
+  drawShape(x, y, s + 3, cOut);
+  drawShape(x, y, s, cMid);
+  // Specular wet pixel highlight
+  ctx.fillStyle = cHi;
+  ctx.fillRect(x - Math.round(s * 0.48), y - Math.round(s * 0.45), Math.max(5, Math.round(s * 0.36)), Math.max(4, Math.round(s * 0.22)));
+}
+
+function drawPovSplatOverlay(ctx, VIEW_W, VIEW_H, tickNow) {
+  if (!myPovSplat) return;
+  const elapsed = Date.now() - myPovSplat.startedAt;
+  const p = elapsed / myPovSplat.durationMs;
+  if (p >= 1) { myPovSplat = null; return; }
+
+  // Hold full impact for ~3.2s, then fade smoothly over the last ~2.0s!
+  const alpha = p < 0.62 ? 1.0 : Math.max(0, 1 - (p - 0.62) / 0.38);
+  const popScale = p < 0.04 ? (0.65 + (p / 0.04) * 0.35) : 1.0;
+  const shake = elapsed < 240 ? Math.round(Math.sin(elapsed * 0.09) * 5 * (1 - elapsed / 240)) : 0;
+  const isPoop = myPovSplat.kind === 'poop';
+  const slideY = Math.pow(p, 1.35) * 46;
+
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(shake, 0);
+
+  // 1. Subtle tinted edge vignette on the victim's screen
+  const vg = ctx.createRadialGradient(VIEW_W / 2, VIEW_H / 2, VIEW_H * 0.22, VIEW_W / 2, VIEW_H / 2, VIEW_W * 0.68);
+  if (isPoop) {
+    vg.addColorStop(0, 'rgba(101, 163, 13, 0.05)');
+    vg.addColorStop(1, 'rgba(69, 26, 3, 0.56)');
+  } else {
+    vg.addColorStop(0, 'rgba(251, 191, 36, 0.04)');
+    vg.addColorStop(1, 'rgba(180, 83, 9, 0.44)');
+  }
+  ctx.fillStyle = vg;
+  ctx.fillRect(-10, -10, VIEW_W + 20, VIEW_H + 20);
+
+  // 2. Chunky 16-bit splat blobs slowly dripping down the camera lens!
+  for (const b of myPovSplat.blobs) {
+    const bx = b.x * VIEW_W;
+    const by = b.y * VIEW_H + slideY * b.dripSpeed * 0.45;
+    const r = b.r * popScale;
+    const drip = slideY * b.dripSpeed * 1.15;
+    if (isPoop) {
+      drawPixelSplatBlob(ctx, bx, by, r, drip, '#271206', '#78350f', '#b45309', b.seed);
+    } else {
+      // Bread crumbs + chili sauce + cilantro splashes!
+      const isChili = b.seed % 3 === 0;
+      const isHerb = b.seed % 3 === 1;
+      drawPixelSplatBlob(
+        ctx, bx, by, r * 0.72, drip * 0.85,
+        isChili ? '#7f1d1d' : (isHerb ? '#14532d' : '#78350f'),
+        isChili ? '#ef4444' : (isHerb ? '#22c55e' : '#d97706'),
+        isChili ? '#fca5a5' : (isHerb ? '#86efac' : '#fde68a'),
+        b.seed
+      );
+    }
+  }
+
+  // 3. Centerpiece Smacked 16-Bit Sprite right on the lens!
+  const cx = Math.round(VIEW_W * 0.52), cy = Math.round(VIEW_H * 0.46 + slideY * 0.55);
+  if (isPoop) {
+    ctx.drawImage(POOP_SPRITE, cx - 44, cy - 40, 88, 79);
+    // Wavy green stink fumes rising across the screen!
+    for (let i = 0; i < 7; i++) {
+      const sp = ((tickNow * 0.55 + i * 11) % 60) / 60;
+      const sx = Math.round(VIEW_W * (0.18 + i * 0.11) + Math.sin(sp * 7 + i) * 14);
+      const sy = Math.round(VIEW_H * 0.75 - sp * 220);
+      ctx.fillStyle = `rgba(163, 230, 53, ${(Math.sin(sp * Math.PI) * 0.55 * alpha).toFixed(2)})`;
+      ctx.fillRect(sx, sy, 10, 14);
+    }
+    // 3 tiny buzzing pixel flies zooming across your POV!
+    for (let f = 0; f < 3; f++) {
+      const t = tickNow * (0.07 + f * 0.025) + f * 2.3;
+      const fx = Math.round(VIEW_W * 0.5 + Math.cos(t * 1.4) * (150 + f * 55));
+      const fy = Math.round(VIEW_H * 0.45 + Math.sin(t * 2.1) * (95 + f * 25));
+      ctx.fillStyle = '#020617'; ctx.fillRect(fx, fy, 6, 4);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(fx + 1, fy - 3 + (Math.floor(tickNow / 2) % 2) * 2, 4, 2);
+    }
+  } else {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-0.18 + p * 0.08);
+    ctx.drawImage(BREAD_SPRITE, -66, -42, 132, 84);
+    ctx.restore();
+  }
+
+  // 4. Crisp 16-bit top-center POV Alert Banner
+  const remSec = Math.max(0.1, (myPovSplat.durationMs - elapsed) / 1000).toFixed(1);
+  const shortFrom = (myPovSplat.fromName || 'Bạn bè').split(' ').slice(-1)[0];
+  const msg = isPoop
+    ? `💩 BẸP!! ${shortFrom.toUpperCase()} QUĂNG POOP TRÚNG MẶT BẠN! (${remSec}s)`
+    : `🥖 BỐP!! ${shortFrom.toUpperCase()} QUĂNG BÁNH MÌ TRÚNG MẶT BẠN! (${remSec}s)`;
+  ctx.font = '900 12px Consolas, monospace';
+  const bw = Math.ceil(ctx.measureText(msg).width) + 22;
+  const bx = Math.round((VIEW_W - bw) / 2), by = 52;
+  ctx.fillStyle = '#020617'; ctx.fillRect(bx - 3, by - 3, bw + 6, 28);
+  ctx.fillStyle = isPoop ? '#451a03' : '#92400e'; ctx.fillRect(bx, by, bw, 22);
+  ctx.strokeStyle = isPoop ? '#a3e635' : '#facc15'; ctx.lineWidth = 2; ctx.strokeRect(bx, by, bw, 22);
+  ctx.fillStyle = '#fef9c3'; ctx.textAlign = 'center';
+  ctx.fillText(msg, Math.round(VIEW_W / 2), by + 15);
+  ctx.restore();
 }
 
 // =========================================================================
