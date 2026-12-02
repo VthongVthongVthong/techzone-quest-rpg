@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechZone Quest Online — Pokémon 16-Bit Pixel RPG (4 Tuyến Thành Viên + Multiplayer 0đ)</title>
+  <title>TechZone Quest Online — Pokémon 16-Bit Pixel RPG (4 Tài Khoản • Ngày/Đêm Thực • Skin Studio)</title>
   <style>
     :root {
       --ink: #17152e;
@@ -582,6 +582,15 @@
       padding: 6px 9px;
     }
     body.fs-mode .chat-log { height: 38px; }
+    .time-pill-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      border: 2.5px solid var(--ink); font-family: inherit;
+      font-weight: 900; font-size: 0.77rem; cursor: pointer;
+      box-shadow: 0 2px 0 var(--ink); transition: transform 0.1s;
+    }
+    .time-pill-btn:hover { transform: translateY(-1px); }
+    .time-pill-btn:active { transform: translateY(1px); box-shadow: none; }
   
     .online-bar {
       margin-top: 8px; background: #0f172a; border: 3px solid #334155; border-radius: 12px;
@@ -619,13 +628,61 @@
       width: 100%; padding: 7px 10px; border: 2.5px solid var(--ink); border-radius: 9px;
       font-family: inherit; font-size: 0.82rem; font-weight: 700; background: #fff;
     }
+    .auth-overlay {
+      background: radial-gradient(circle at 50% 25%, rgba(30, 58, 138, 0.92), rgba(15, 23, 42, 0.97)) !important;
+      z-index: 60 !important;
+    }
+    .auth-banner {
+      background: linear-gradient(135deg, #1d4ed8, #4f46e5);
+      color: #fff; border: 3px solid var(--ink); border-radius: 14px;
+      padding: 12px 14px; margin-bottom: 12px;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+    .auth-err {
+      display: none; background: #ffe4e6; border: 2.5px solid #e11d48;
+      color: #9f1239; border-radius: 10px; padding: 8px 10px;
+      font-size: 0.82rem; font-weight: 800; margin-bottom: 10px;
+    }
+    .skin-layout {
+      display: grid; grid-template-columns: 210px 1fr; gap: 14px; align-items: start;
+    }
+    @media (max-width: 720px) { .skin-layout { grid-template-columns: 1fr; } }
+    .skin-preview-box {
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 62%, #86efac 62%, #4ade80 100%);
+      border: 3.5px solid var(--ink); border-radius: 14px; padding: 12px;
+      text-align: center; box-shadow: 0 4px 0 var(--ink);
+    }
+    .skin-preview-box canvas {
+      image-rendering: pixelated; width: 120px; height: 144px;
+      filter: drop-shadow(0 6px 0 rgba(15, 23, 42, 0.3));
+    }
+    .skin-group { margin-bottom: 9px; }
+    .skin-label { font-size: 0.76rem; font-weight: 900; color: #1e293b; margin-bottom: 4px; display: block; }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .swatch {
+      width: 26px; height: 26px; border-radius: 8px; border: 2.5px solid var(--ink);
+      cursor: pointer; padding: 0; position: relative; box-shadow: 0 2px 0 var(--ink);
+      transition: transform 0.1s;
+    }
+    .swatch:hover { transform: scale(1.1); }
+    .swatch.active { outline: 3px solid #2563eb; outline-offset: 1px; transform: scale(1.12); }
+    .swatch.none-sw {
+      width: auto; padding: 0 8px; background: #f1f5f9; font-size: 0.72rem;
+      font-weight: 900; color: #475569; font-family: inherit;
+    }
+    .toggle-pill {
+      padding: 4px 10px; border-radius: 9px; border: 2.5px solid var(--ink);
+      background: #f8fafc; font-family: inherit; font-size: 0.76rem; font-weight: 800;
+      cursor: pointer; box-shadow: 0 2px 0 var(--ink);
+    }
+    .toggle-pill.active { background: #fef08a; border-color: #1d4ed8; color: #1e3a8a; }
 </style>
 </head>
 <body>
 
 <header class="hud c-box">
   <div class="hud-left">
-    <canvas id="hudHeroIcon" width="48" height="48" style="image-rendering:pixelated;border:3px solid var(--ink);border-radius:12px;background:linear-gradient(180deg,#bae6fd,#e0f2fe);"></canvas>
+    <canvas id="hudHeroIcon" width="48" height="48" style="image-rendering:pixelated;border:3px solid var(--ink);border-radius:12px;background:linear-gradient(180deg,#bae6fd,#e0f2fe);cursor:pointer;" title="Bấm để tùy chỉnh Skin nhân vật"></canvas>
     <div>
       <div class="hud-title" id="hud-name">Hiệp Sĩ — Lv.1</div>
       <div class="hud-sub" id="hud-rank">TechZone Quest Online</div>
@@ -633,16 +690,19 @@
     </div>
   </div>
   <div class="hud-right">
+    <button class="time-pill-btn" id="time-pill" title="Thời gian thực (Bấm để xem thử: Bình minh / Sáng / Hoàng hôn / Đêm / Giờ thực)">☀️ 12:00 • Sáng</button>
     <span class="pill" id="online-pill">💻 Offline</span>
     <span class="pill gold" id="hud-coins">🪙 120 Xu</span>
     <span class="pill energy-pill" id="hud-energy">⚡ 0/5 Bụi Cỏ</span>
     <span class="pill badge-pill" id="hud-badges">🏅 0/6 Huy Hiệu</span>
-    <button class="c-btn sm" id="btn-lobby">👥 Đội Nhóm &amp; Khóa Học</button>
+    <button class="c-btn sm" id="btn-skin">🎨 Skin</button>
+    <button class="c-btn sm" id="btn-lobby">📘 Khóa Học &amp; Phòng</button>
     <button class="c-btn sm blue" id="btn-leaderboard">🏆 Xếp Hạng</button>
     <button class="c-btn sm purple" id="btn-inspector">📚 Kho Code &amp; DB</button>
     <button class="c-btn sm blue" id="btn-pokedex">📘 Sổ Kiến Thức (<span id="dex-count">0</span>)</button>
     <button class="c-btn sm mint" id="btn-shop">🛒 Shop</button>
     <button class="c-btn sm white" id="btn-save">💾 Save</button>
+    <button class="c-btn sm coral" id="btn-logout" title="Đăng xuất & đổi tài khoản">🚪 Thoát</button>
     <button class="c-btn sm white" id="btn-sfx">🔊</button>
   </div>
 </header>
@@ -721,36 +781,143 @@
   </div>
 </div>
 
-<!-- ==================== LOBBY: CHARACTER + 4 COURSES + MULTIPLAYER ==================== -->
+<!-- ==================== ACCOUNT LOGIN MODAL (4 MEMBERS) ==================== -->
+<div class="modal-bg auth-overlay" id="modal-auth">
+  <div class="battle-modal" style="max-width:600px;">
+    <div class="auth-banner">
+      <div style="font-size:1.18rem;font-weight:900;">🔐 TechZone Quest Online — Đăng Nhập Tài Khoản</div>
+      <div style="font-size:0.8rem;opacity:0.92;margin-top:3px;">Đăng nhập đúng tài khoản thành viên của bạn để lưu tiến độ 4 khóa học, tùy chỉnh Skin lần đầu và chơi chung Online trên bản đồ!</div>
+    </div>
+
+    <div style="font-weight:900;font-size:0.82rem;margin-bottom:6px;">⚡ Chọn nhanh tài khoản thành viên (tự điền tên đăng nhập):</div>
+    <div class="preset-grid" id="auth-member-cards" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px;"></div>
+
+    <div class="auth-err" id="auth-error"></div>
+
+    <form id="auth-form" autocomplete="on">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+        <div>
+          <label style="font-size:0.75rem;font-weight:900;display:block;margin-bottom:3px;">👤 Tên đăng nhập hoặc MSSV:</label>
+          <input class="lb-inp" id="auth-username" placeholder="thong / hai / bao / kien" required />
+        </div>
+        <div>
+          <label style="font-size:0.75rem;font-weight:900;display:block;margin-bottom:3px;">🔑 Mật khẩu:</label>
+          <div style="display:flex;gap:4px;">
+            <input class="lb-inp" id="auth-password" type="password" placeholder="Nhập mật khẩu..." required style="flex:1;" />
+            <button type="button" class="c-btn sm white" id="btn-toggle-pw" title="Hiện/Ẩn mật khẩu">👁️</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-bottom:10px;">
+        <div>
+          <label style="font-size:0.75rem;font-weight:900;display:block;margin-bottom:3px;">🌐 Mã Phòng Chơi Chung:</label>
+          <input class="lb-inp" id="auth-room" value="SGU-TEAM15" placeholder="SGU-TEAM15" />
+        </div>
+        <label style="display:flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:800;cursor:pointer;margin-top:16px;">
+          <input type="checkbox" id="auth-remember" checked style="width:16px;height:16px;" />
+          Ghi nhớ đăng nhập trên máy này
+        </label>
+      </div>
+
+      <details style="background:#f8fafc;border:2px dashed #64748b;border-radius:10px;padding:7px 10px;margin-bottom:12px;font-size:0.77rem;">
+        <summary style="font-weight:900;cursor:pointer;color:#1e3a8a;">📋 Danh sách 4 tài khoản mặc định nhóm SGU TechZone</summary>
+        <div style="margin-top:6px;line-height:1.65;color:#334155;">
+          • <strong>Huỳnh Viễn Thông:</strong> <code>thong</code> (hoặc <code>3123411287</code>) — MK: <code>thong123</code><br>
+          • <strong>Lê Phan Nguyên Hải:</strong> <code>hai</code> (hoặc <code>3121411081</code>) — MK: <code>hai123</code><br>
+          • <strong>Võ Hoàng Bảo:</strong> <code>bao</code> (hoặc <code>3123411030</code>) — MK: <code>bao123</code><br>
+          • <strong>Đoàn Trung Kiên:</strong> <code>kien</code> (hoặc <code>3123411166</code>) — MK: <code>kien123</code><br>
+          <span style="color:#059669;font-weight:700;">💡 Đăng nhập lần đầu sẽ tự mở phòng tùy chỉnh Skin nhân vật! Sau khi vào game bạn có thể đổi mật khẩu riêng bất kỳ lúc nào.</span>
+        </div>
+      </details>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="submit" class="c-btn mint" id="btn-auth-submit" style="width:100%;font-size:0.95rem;padding:10px;">🚀 Đăng Nhập &amp; Bắt Đầu Hành Trình!</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== FIRST-LOGIN & ANYTIME SKIN CUSTOMIZER MODAL ==================== -->
+<div class="modal-bg" id="modal-skin" style="z-index:55;">
+  <div class="battle-modal" style="max-width:760px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+      <div>
+        <h2 style="margin:0;font-size:1.12rem;" id="skin-modal-title">🎨 Tùy Chỉnh Skin Nhân Vật</h2>
+        <div style="font-size:0.78rem;color:#475569;font-weight:700;" id="skin-modal-sub">Tạo phong cách 16-bit riêng của bạn — bạn bè trong phòng Online sẽ thấy đúng Skin này!</div>
+      </div>
+      <button class="c-btn sm coral" id="btn-skin-close">✕</button>
+    </div>
+
+    <div class="skin-layout">
+      <div>
+        <div class="skin-preview-box">
+          <canvas id="skinPreviewCanvas" width="120" height="144"></canvas>
+          <div style="margin-top:8px;display:flex;justify-content:center;gap:6px;">
+            <button type="button" class="c-btn sm white" id="btn-skin-rot-l" title="Xoay trái">◀ Xoay</button>
+            <button type="button" class="c-btn sm white" id="btn-skin-rot-r" title="Xoay phải">Xoay ▶</button>
+          </div>
+          <div style="margin-top:6px;display:flex;justify-content:center;gap:6px;">
+            <button type="button" class="c-btn sm blue" id="btn-skin-rand">🎲 Ngẫu Nhiên</button>
+            <button type="button" class="c-btn sm white" id="btn-skin-reset">↺ Mặc Định</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <label class="skin-label">🏷️ Tên hiển thị trong game:</label>
+          <input class="lb-inp" id="skin-display-name" maxlength="40" />
+        </div>
+      </div>
+
+      <div id="skin-controls" style="max-height:360px;overflow-y:auto;padding-right:4px;"></div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap;">
+      <button type="button" class="c-btn white" id="btn-skin-skip" style="display:none;">Giữ Mặc Định &amp; Vào Game</button>
+      <button type="button" class="c-btn mint" id="btn-skin-save" style="font-size:0.9rem;">✅ Lưu Skin &amp; Vào Bản Đồ!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LOBBY: 4 COURSES, ROOM, ACCOUNT & PASSWORD ==================== -->
 <div class="modal-bg" id="modal-lobby">
   <div class="battle-modal" style="max-width:740px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h2 style="margin:0;font-size:1.12rem;">👥 Chọn Nhân Vật, Khóa Học &amp; Phòng Online 0đ</h2>
+      <h2 style="margin:0;font-size:1.12rem;">📘 Khóa Học, Phòng Online &amp; Tài Khoản</h2>
       <button class="c-btn sm coral" onclick="closeModal('modal-lobby')">✕</button>
     </div>
 
-    <div style="font-weight:900;font-size:0.85rem;margin-bottom:6px;">1️⃣ Chọn Nhân Vật Đội Hình SGU TechZone:</div>
-    <div class="preset-grid" id="lb-presets"></div>
-    <div style="display:grid;grid-template-columns:1fr 180px;gap:8px;margin-bottom:12px;">
+    <div id="lb-account-bar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#eff6ff;border:2.5px solid #1d4ed8;border-radius:12px;padding:8px 12px;margin-bottom:10px;"></div>
+
+    <div style="display:grid;grid-template-columns:1fr 190px;gap:8px;margin-bottom:10px;">
       <div><label style="font-size:0.75rem;font-weight:800;">Tên hiển thị:</label><input class="lb-inp" id="lb-name" /></div>
       <div><label style="font-size:0.75rem;font-weight:800;">Mã Phòng Chơi Chung:</label><input class="lb-inp" id="lb-room" placeholder="SGU-TEAM15" /></div>
     </div>
 
-    <div style="font-weight:900;font-size:0.85rem;margin-bottom:6px;">2️⃣ Chọn Khóa Học / Bộ Đề Muốn Luyện (Mỗi khóa có tiến độ riêng — đổi chéo thoải mái để cover Gói 100%!):</div>
-    <div id="lb-courses" style="max-height:220px;overflow-y:auto;padding-right:4px;margin-bottom:12px;"></div>
+    <div style="font-weight:900;font-size:0.85rem;margin-bottom:6px;">📚 Chọn Khóa Học / Bộ Đề Muốn Luyện (Mỗi khóa có tiến độ riêng — đổi chéo thoải mái để cover Gói 100%!):</div>
+    <div id="lb-courses" style="max-height:210px;overflow-y:auto;padding-right:4px;margin-bottom:10px;"></div>
+
+    <details style="background:#fefce8;border:2px solid var(--ink);border-radius:11px;padding:8px 10px;margin-bottom:10px;">
+      <summary style="font-weight:900;font-size:0.82rem;cursor:pointer;">🔐 Đổi Mật Khẩu Tài Khoản Hiện Tại</summary>
+      <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center;">
+        <input class="lb-inp" id="pw-old" type="password" placeholder="Mật khẩu cũ..." />
+        <input class="lb-inp" id="pw-new" type="password" placeholder="Mật khẩu mới (≥4 ký tự)..." />
+        <button type="button" class="c-btn sm blue" id="btn-change-pw">Cập nhật MK</button>
+      </div>
+      <div id="pw-msg" style="font-size:0.76rem;font-weight:800;margin-top:5px;"></div>
+    </details>
 
     <details style="background:#f1f5f9;border:2px solid var(--ink);border-radius:11px;padding:8px 10px;margin-bottom:12px;">
-      <summary style="font-weight:900;font-size:0.83rem;cursor:pointer;">🌐 Cấu Hình Supabase Free (0đ) Cho Multiplayer &amp; Bảng Xếp Hạng</summary>
+      <summary style="font-weight:900;font-size:0.82rem;cursor:pointer;">🌐 Cấu Hình Supabase Free (0đ) Cho Multiplayer &amp; Cloud Save</summary>
       <div style="margin-top:8px;display:grid;gap:6px;font-size:0.76rem;">
-        <div style="color:#475569;font-weight:700;">Dán Project URL &amp; Anon Public Key từ 1 project Supabase Free RIÊNG cho game (hoặc cấu hình sẵn trong <code>config.js</code>).</div>
+        <div style="color:#475569;font-weight:700;">Đã cấu hình sẵn từ <code>config.js</code> — chỉ sửa nếu muốn trỏ sang project Supabase khác.</div>
         <input class="lb-inp" id="lb-sb-url" placeholder="https://xxxxxxxxxxxx.supabase.co" />
-        <input class="lb-inp" id="lb-sb-key" placeholder="Supabase anon public key (eyJ...)" />
+        <input class="lb-inp" id="lb-sb-key" placeholder="Supabase publishable key (sb_publishable_...)" />
       </div>
     </details>
 
     <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
-      <button class="c-btn white" id="btn-lb-offline">💻 Chơi Offline Ngay</button>
-      <button class="c-btn mint" id="btn-lb-online">🌐 Vào Phòng Online Multiplayer!</button>
+      <button class="c-btn white" id="btn-lb-offline">💻 Chơi Offline</button>
+      <button class="c-btn mint" id="btn-lb-online">🌐 Áp Dụng &amp; Vào Phòng Online!</button>
     </div>
   </div>
 </div>
@@ -1800,6 +1967,244 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
   }
 }
 
+// --- 2G. REAL-TIME DAY/NIGHT ATMOSPHERE ENGINE (Đêm → Bình Minh → Sáng → Hoàng Hôn → Đêm) ---
+const DAY_NIGHT_KEYFRAMES = [
+  { h: 0.0,  r: 10,  g: 16,  b: 50,  a: 0.56, dark: 1.00, glow: 1.00 },
+  { h: 4.5,  r: 16,  g: 22,  b: 64,  a: 0.52, dark: 0.92, glow: 0.95 },
+  { h: 5.5,  r: 251, g: 138, b: 104, a: 0.24, dark: 0.28, glow: 0.48 },
+  { h: 6.8,  r: 254, g: 215, b: 140, a: 0.10, dark: 0.06, glow: 0.12 },
+  { h: 8.0,  r: 255, g: 255, b: 255, a: 0.00, dark: 0.00, glow: 0.00 },
+  { h: 15.5, r: 255, g: 230, b: 175, a: 0.06, dark: 0.02, glow: 0.05 },
+  { h: 17.3, r: 249, g: 115, b: 22,  a: 0.27, dark: 0.24, glow: 0.58 },
+  { h: 18.5, r: 96,  g: 36,  b: 118, a: 0.40, dark: 0.66, glow: 0.90 },
+  { h: 19.8, r: 12,  g: 20,  b: 56,  a: 0.54, dark: 0.96, glow: 1.00 },
+  { h: 24.0, r: 10,  g: 16,  b: 50,  a: 0.56, dark: 1.00, glow: 1.00 }
+];
+
+const TIME_OVERRIDE_MODES = [
+  { id: 'auto',  label: 'Giờ thực', hour: null },
+  { id: 'dawn',  label: 'Thử Bình Minh', hour: 5.6 },
+  { id: 'day',   label: 'Thử Sáng', hour: 11.0 },
+  { id: 'dusk',  label: 'Thử Hoàng Hôn', hour: 17.6 },
+  { id: 'night', label: 'Thử Đêm', hour: 22.0 }
+];
+let dayNightModeIdx = 0;
+
+function cycleDayNightMode() {
+  dayNightModeIdx = (dayNightModeIdx + 1) % TIME_OVERRIDE_MODES.length;
+  return TIME_OVERRIDE_MODES[dayNightModeIdx];
+}
+
+function getDayNightState() {
+  const mode = TIME_OVERRIDE_MODES[dayNightModeIdx] || TIME_OVERRIDE_MODES[0];
+  const now = new Date();
+  let hFloat, hh, mm;
+  if (mode.hour === null) {
+    hh = now.getHours();
+    mm = now.getMinutes();
+    hFloat = hh + mm / 60 + now.getSeconds() / 3600;
+  } else {
+    hFloat = mode.hour;
+    hh = Math.floor(hFloat);
+    mm = Math.round((hFloat - hh) * 60);
+  }
+  const pad = n => String(n).padStart(2, '0');
+  const clockStr = `${pad(hh)}:${pad(mm)}`;
+
+  let k0 = DAY_NIGHT_KEYFRAMES[0], k1 = DAY_NIGHT_KEYFRAMES[DAY_NIGHT_KEYFRAMES.length - 1];
+  for (let i = 0; i < DAY_NIGHT_KEYFRAMES.length - 1; i++) {
+    if (hFloat >= DAY_NIGHT_KEYFRAMES[i].h && hFloat <= DAY_NIGHT_KEYFRAMES[i + 1].h) {
+      k0 = DAY_NIGHT_KEYFRAMES[i];
+      k1 = DAY_NIGHT_KEYFRAMES[i + 1];
+      break;
+    }
+  }
+  const span = Math.max(0.001, k1.h - k0.h);
+  const t = (hFloat - k0.h) / span;
+  const lerp = (a, b) => a + (b - a) * t;
+
+  let phase = 'Ban Ngày', icon = '☀️', pillBg = '#fef9c3', pillFg = '#854d0e';
+  if (hFloat < 5.0 || hFloat >= 19.5) {
+    phase = 'Đêm'; icon = '🌙'; pillBg = '#1e1b4b'; pillFg = '#e0e7ff';
+  } else if (hFloat < 7.0) {
+    phase = 'Bình Minh'; icon = '🌅'; pillBg = '#ffedd5'; pillFg = '#9a3412';
+  } else if (hFloat < 17.0) {
+    phase = 'Sáng'; icon = '☀️'; pillBg = '#fef9c3'; pillFg = '#854d0e';
+  } else {
+    phase = 'Hoàng Hôn'; icon = '🌇'; pillBg = '#fed7aa'; pillFg = '#9a3412';
+  }
+
+  return {
+    modeId: mode.id,
+    isAuto: mode.hour === null,
+    clockStr,
+    phase,
+    icon,
+    pillBg,
+    pillFg,
+    r: Math.round(lerp(k0.r, k1.r)),
+    g: Math.round(lerp(k0.g, k1.g)),
+    b: Math.round(lerp(k0.b, k1.b)),
+    a: lerp(k0.a, k1.a),
+    dark: lerp(k0.dark, k1.dark),
+    glow: lerp(k0.glow, k1.glow)
+  };
+}
+
+let _dnLightCv = null, _dnLightCtx = null;
+const _dnFireflies = Array.from({ length: 18 }, (_, i) => ({
+  x: (i * 53) % 768,
+  y: (i * 37) % 480,
+  ph: i * 0.77,
+  sp: 0.35 + (i % 4) * 0.14
+}));
+
+function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VIEW_H, TILE, extraLights = []) {
+  const dn = getDayNightState();
+  if (dn.a <= 0.005 && dn.glow <= 0.01) return dn;
+
+  // Indoor room: cozy lighting + real-time sky light coming through the 2 windows!
+  if (z.isIndoor) {
+    // Window glass tint
+    const winCol = dn.dark > 0.55
+      ? `rgba(15, 23, 72, ${0.45 + dn.dark * 0.35})`
+      : (dn.phase === 'Bình Minh' ? 'rgba(251, 146, 60, 0.32)' : (dn.phase === 'Hoàng Hôn' ? 'rgba(234, 88, 12, 0.38)' : 'rgba(254, 240, 138, 0.12)'));
+    ctx.fillStyle = winCol;
+    ctx.fillRect(2 * TILE - ox + 4, 0 * TILE - oy + 4, 2 * TILE - 8, TILE - 8);
+    ctx.fillRect(9 * TILE - ox + 4, 0 * TILE - oy + 4, 2 * TILE - 8, TILE - 8);
+
+    // Light shaft on floor from windows (moonlight at night, warm sunset at dusk, sunrise at dawn)
+    const shaftCol = dn.dark > 0.55
+      ? `rgba(147, 197, 253, ${0.09 * dn.dark})`
+      : `rgba(${dn.r}, ${dn.g}, ${dn.b}, ${Math.min(0.18, dn.a * 0.65)})`;
+    ctx.fillStyle = shaftCol;
+    ctx.fillRect(2 * TILE - ox, 1 * TILE - oy, 2 * TILE, 3 * TILE);
+    ctx.fillRect(9 * TILE - ox, 1 * TILE - oy, 2 * TILE, 3 * TILE);
+
+    // Gentle cozy indoor night shading + warm desk/room lamp glow
+    if (dn.dark > 0.25) {
+      ctx.fillStyle = `rgba(12, 18, 46, ${dn.dark * 0.18})`;
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+      const lx = 5.5 * TILE - ox, ly = 2.5 * TILE - oy;
+      const gr = ctx.createRadialGradient(lx, ly, 8, lx, ly, 120);
+      gr.addColorStop(0, `rgba(254, 240, 138, ${0.18 * dn.dark})`);
+      gr.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      ctx.fillStyle = gr;
+      ctx.fillRect(lx - 120, ly - 120, 240, 240);
+    }
+    return dn;
+  }
+
+  // Outdoor: build dynamic lighting mask on offscreen canvas
+  if (!_dnLightCv || _dnLightCv.width !== VIEW_W || _dnLightCv.height !== VIEW_H) {
+    _dnLightCv = document.createElement('canvas');
+    _dnLightCv.width = VIEW_W;
+    _dnLightCv.height = VIEW_H;
+    _dnLightCtx = _dnLightCv.getContext('2d');
+  }
+
+  const lctx = _dnLightCtx;
+  lctx.globalCompositeOperation = 'source-over';
+  lctx.clearRect(0, 0, VIEW_W, VIEW_H);
+  lctx.fillStyle = `rgba(${dn.r}, ${dn.g}, ${dn.b}, ${dn.a.toFixed(3)})`;
+  lctx.fillRect(0, 0, VIEW_W, VIEW_H);
+
+  // Collect light sources when twilight/night deepens
+  const lights = [];
+  if (dn.glow > 0.08) {
+    // Player warm lantern halo
+    lights.push({ x: heroRx * TILE + 16 - ox, y: heroRy * TILE + 12 - oy, rad: 82, col: '254,240,138', str: 0.72 });
+    // Remote friends lantern halos
+    for (const el of extraLights) {
+      lights.push({ x: el.x - ox, y: el.y - oy, rad: 66, col: '134,239,172', str: 0.58 });
+    }
+    // Street lamps ('L') & Zone Portal ('G') in visible bounds
+    const rows = z.map.length, cols = z.map[0].length;
+    const sc = Math.max(0, Math.floor(ox / TILE) - 2), ec = Math.min(cols - 1, Math.ceil((ox + VIEW_W) / TILE) + 2);
+    const sr = Math.max(0, Math.floor(oy / TILE) - 2), er = Math.min(rows - 1, Math.ceil((oy + VIEW_H) / TILE) + 2);
+    for (let r = sr; r <= er; r++) {
+      for (let c = sc; c <= ec; c++) {
+        const ch = z.map[r][c];
+        if (ch === 'L') {
+          lights.push({ x: c * TILE + 16 - ox, y: r * TILE - 2 - oy, rad: 96, col: '253,224,71', str: 0.92 });
+        } else if (ch === 'G') {
+          lights.push({ x: c * TILE + 16 - ox, y: r * TILE + 16 - oy, rad: 78, col: '56,189,248', str: 0.85 });
+        }
+      }
+    }
+    // Building windows, doors & Gym fire braziers
+    if (z.structures) {
+      z.structures.forEach(st => {
+        const sx = st.x * TILE - ox, sy = st.y * TILE - oy;
+        if (st.kind === 'hero_house') {
+          lights.push({ x: sx + 34, y: sy + 92, rad: 62, col: '254,215,102', str: 0.82 });
+          lights.push({ x: sx + 122, y: sy + 92, rad: 62, col: '254,215,102', str: 0.82 });
+        } else if (st.kind === 'prof_lab') {
+          lights.push({ x: sx + 39, y: sy + 88, rad: 68, col: '125,211,252', str: 0.82 });
+          lights.push({ x: sx + 151, y: sy + 88, rad: 68, col: '125,211,252', str: 0.82 });
+          lights.push({ x: sx + 96, y: sy + 104, rad: 72, col: '56,189,248', str: 0.72 });
+        } else if (st.kind === 'shop_boba') {
+          lights.push({ x: sx + 38, y: sy + 92, rad: 70, col: '253,186,116', str: 0.85 });
+          lights.push({ x: sx + 90, y: sy + 102, rad: 56, col: '254,240,138', str: 0.72 });
+        } else if (st.kind === 'gym_arch') {
+          const w = 5 * TILE;
+          lights.push({ x: sx + 21, y: sy, rad: 74, col: '251,146,60', str: 0.92 });
+          lights.push({ x: sx + w - 21, y: sy, rad: 74, col: '251,146,60', str: 0.92 });
+        }
+      });
+    }
+    if (z.boss) {
+      lights.push({ x: z.boss.x * TILE + 16 - ox, y: z.boss.y * TILE + 10 - oy, rad: 72, col: '248,113,113', str: 0.62 });
+    }
+
+    // Punch soft cutouts in the darkness layer
+    lctx.globalCompositeOperation = 'destination-out';
+    for (const L of lights) {
+      if (L.x < -L.rad || L.x > VIEW_W + L.rad || L.y < -L.rad || L.y > VIEW_H + L.rad) continue;
+      const rg = lctx.createRadialGradient(L.x, L.y, 4, L.x, L.y, L.rad);
+      rg.addColorStop(0, `rgba(0,0,0,${(L.str * dn.glow).toFixed(3)})`);
+      rg.addColorStop(0.55, `rgba(0,0,0,${(L.str * dn.glow * 0.45).toFixed(3)})`);
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      lctx.fillStyle = rg;
+      lctx.beginPath(); lctx.arc(L.x, L.y, L.rad, 0, Math.PI * 2); lctx.fill();
+    }
+  }
+
+  // Composite darkness/sunset/dawn overlay onto world canvas
+  ctx.drawImage(_dnLightCv, 0, 0);
+
+  // Additive warm halos around lamps/windows/hero during dusk & night
+  if (dn.glow > 0.12) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const L of lights) {
+      if (L.x < -L.rad || L.x > VIEW_W + L.rad || L.y < -L.rad || L.y > VIEW_H + L.rad) continue;
+      const rg = ctx.createRadialGradient(L.x, L.y, 2, L.x, L.y, L.rad * 0.85);
+      rg.addColorStop(0, `rgba(${L.col},${(0.24 * dn.glow * L.str).toFixed(3)})`);
+      rg.addColorStop(1, `rgba(${L.col},0)`);
+      ctx.fillStyle = rg;
+      ctx.beginPath(); ctx.arc(L.x, L.y, L.rad * 0.85, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Night fireflies + twinkling twilight stars along top rim
+  if (dn.dark > 0.45) {
+    const nightAlpha = Math.min(1, (dn.dark - 0.45) / 0.55);
+    for (let i = 0; i < _dnFireflies.length; i++) {
+      const f = _dnFireflies[i];
+      const fx = (f.x + Math.sin(tick * 0.015 * f.sp + f.ph) * 26 + VIEW_W) % VIEW_W;
+      const fy = (f.y + Math.cos(tick * 0.018 * f.sp + f.ph) * 18 + VIEW_H) % VIEW_H;
+      const blink = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(tick * 0.09 + f.ph * 2));
+      ctx.fillStyle = `rgba(254, 240, 138, ${(0.85 * nightAlpha * blink).toFixed(3)})`;
+      ctx.fillRect(Math.round(fx), Math.round(fy), 3, 3);
+      ctx.fillStyle = `rgba(250, 204, 21, ${(0.25 * nightAlpha * blink).toFixed(3)})`;
+      ctx.fillRect(Math.round(fx) - 2, Math.round(fy) - 2, 7, 7);
+    }
+  }
+  return dn;
+}
+
 // =========================================================================
 // ONLINE MULTIPLAYER + 4-COURSE ENGINE FOR local/rpg_online/index.html
 // Supports:
@@ -1851,33 +2256,107 @@ const RANKS = [
 ];
 
 // =========================================================================
-// PROFILE, COURSE SWITCHING & MULTI-COURSE SAVE SYSTEM
+// ACCOUNTS (4 MEMBERS), CUSTOM SKIN CACHE & MULTI-COURSE SAVE SYSTEM
 // =========================================================================
-const PROFILE_KEY = 'tz_online_profile_v1';
+const PROFILE_KEY = 'tz_online_profile_v2';
+const SESSION_KEY = 'tz_online_session_v2';
+const ACCOUNT_META_PREFIX = 'tz_online_acc_v2_';
 const COURSE_SAVE_PREFIX = 'tz_online_save_v1_';
+
+const BUILTIN_ACCOUNTS = [
+  { handle: 'thong', username: 'thong', mssv: '3123411287', displayName: 'Huỳnh Viễn Thông', preset: 'thong', defaultCourse: 'thong_hrm', defaultPass: 'thong123' },
+  { handle: 'hai',   username: 'hai',   mssv: '3121411081', displayName: 'Lê Phan Nguyên Hải', preset: 'hai', defaultCourse: 'hai_hrm', defaultPass: 'hai123' },
+  { handle: 'bao',   username: 'bao',   mssv: '3123411030', displayName: 'Võ Hoàng Bảo', preset: 'bao', defaultCourse: 'bao_hrm', defaultPass: 'bao123' },
+  { handle: 'kien',  username: 'kien',  mssv: '3123411166', displayName: 'Đoàn Trung Kiên', preset: 'kien', defaultCourse: 'kien_hrm', defaultPass: 'kien123' }
+];
+
+function getDefaultHeroCfg(preset) {
+  const c = COURSES.find(x => x.memberPreset === preset) || COURSES[0];
+  return {
+    skin: '#fde0c4', skinSh: '#e7b992', longHair: false, apron: false,
+    ...(c.heroCfg || {})
+  };
+}
+
+const CUSTOM_FRAMES_CACHE = {};
+function getFramesForAvatar(avatarCfg, fallbackPreset = 'thong') {
+  if (!avatarCfg || typeof avatarCfg !== 'object' || !avatarCfg.coat) {
+    return PRESET_HERO_FRAMES[fallbackPreset] || PRESET_HERO_FRAMES.thong;
+  }
+  const key = JSON.stringify(avatarCfg);
+  if (CUSTOM_FRAMES_CACHE[key]) return CUSTOM_FRAMES_CACHE[key];
+  const merged = { ...getDefaultHeroCfg(fallbackPreset), ...avatarCfg };
+  const frames = {};
+  ['down', 'up', 'left', 'right'].forEach(d => {
+    frames[d] = [0, 1, 2, 3].map(s => buildChibiSprite(merged, d, s));
+  });
+  // Bound cache size cleanly
+  const keys = Object.keys(CUSTOM_FRAMES_CACHE);
+  if (keys.length > 40) delete CUSTOM_FRAMES_CACHE[keys[0]];
+  CUSTOM_FRAMES_CACHE[key] = frames;
+  return frames;
+}
+
+function readAccountMeta(handle) {
+  const acc = BUILTIN_ACCOUNTS.find(a => a.handle === handle) || BUILTIN_ACCOUNTS[0];
+  const def = {
+    handle: acc.handle,
+    username: acc.username,
+    mssv: acc.mssv,
+    displayName: acc.displayName,
+    preset: acc.preset,
+    courseSlug: acc.defaultCourse,
+    avatarCfg: getDefaultHeroCfg(acc.preset),
+    firstLoginDone: false,
+    localPass: null
+  };
+  try {
+    const raw = localStorage.getItem(ACCOUNT_META_PREFIX + acc.handle);
+    if (!raw) return def;
+    const parsed = JSON.parse(raw);
+    return {
+      ...def, ...parsed,
+      avatarCfg: { ...def.avatarCfg, ...(parsed.avatarCfg || {}) }
+    };
+  } catch { return def; }
+}
+
+function saveAccountMeta(handle, patch) {
+  const cur = readAccountMeta(handle);
+  const next = { ...cur, ...patch };
+  if (patch.avatarCfg) next.avatarCfg = { ...cur.avatarCfg, ...patch.avatarCfg };
+  localStorage.setItem(ACCOUNT_META_PREFIX + handle, JSON.stringify(next));
+  return next;
+}
 
 function defaultProfile() {
   const cfg = window.RPG_ONLINE_CONFIG || {};
   return {
     handle: 'thong',
+    username: 'thong',
+    mssv: '3123411287',
     displayName: 'Huỳnh Viễn Thông',
     preset: 'thong',
     courseSlug: 'thong_hrm',
+    avatarCfg: getDefaultHeroCfg('thong'),
+    firstLoginDone: false,
     roomCode: cfg.DEFAULT_ROOM || 'SGU-TEAM15',
     supabaseUrl: cfg.SUPABASE_URL || '',
-    supabaseKey: cfg.SUPABASE_ANON_KEY || '',
-    configured: false
+    supabaseKey: cfg.SUPABASE_ANON_KEY || ''
   };
 }
 
+let isLoggedIn = false;
+let skinModalOpen = false;
 let profile = (() => {
   try {
-    const raw = localStorage.getItem(PROFILE_KEY);
-    if (!raw) return defaultProfile();
-    const p = JSON.parse(raw);
     const def = defaultProfile();
+    const raw = localStorage.getItem(PROFILE_KEY);
+    if (!raw) return def;
+    const p = JSON.parse(raw);
     return {
       ...def, ...p,
+      avatarCfg: { ...getDefaultHeroCfg(p.preset || 'thong'), ...(p.avatarCfg || {}) },
       supabaseUrl: p.supabaseUrl || def.supabaseUrl,
       supabaseKey: p.supabaseKey || def.supabaseKey
     };
@@ -1893,6 +2372,9 @@ function getCourse() {
 }
 function getHeroFrames(preset) {
   return PRESET_HERO_FRAMES[preset] || PRESET_HERO_FRAMES.thong;
+}
+function getMyHeroFrames() {
+  return getFramesForAvatar(profile.avatarCfg, profile.preset);
 }
 function getNpcSprite(npcId) {
   return NPC_SPRITES[getCourse().slug + ':' + npcId] || getHeroFrames('thong').down[0];
@@ -2021,6 +2503,7 @@ function broadcastMyState(extra = {}) {
     handle: profile.handle,
     displayName: profile.displayName,
     preset: profile.preset,
+    avatarCfg: profile.avatarCfg,
     courseSlug: profile.courseSlug,
     zoneId: save.zoneId,
     px: save.px, py: save.py, dir: save.dir,
@@ -2032,6 +2515,20 @@ function broadcastMyState(extra = {}) {
   try {
     rtChannel.send({ type: 'broadcast', event: 'player_state', payload });
   } catch {}
+}
+
+function ensureSbClient() {
+  const url = (profile.supabaseUrl || '').trim();
+  const key = (profile.supabaseKey || '').trim();
+  if (!url || !key || !window.supabase || !window.supabase.createClient) return null;
+  if (!sbClient || sbClient._tzUrl !== url || sbClient._tzKey !== key) {
+    sbClient = window.supabase.createClient(url, key, {
+      realtime: { params: { eventsPerSecond: 12 } }
+    });
+    sbClient._tzUrl = url;
+    sbClient._tzKey = key;
+  }
+  return sbClient;
 }
 
 function disconnectMultiplayer() {
@@ -2061,9 +2558,7 @@ async function connectMultiplayer() {
   }
   try {
     setOnlineBadge('🔄 Đang kết nối...', false);
-    sbClient = window.supabase.createClient(url, key, {
-      realtime: { params: { eventsPerSecond: 12 } }
-    });
+    ensureSbClient();
     const roomName = 'tz_room_' + (profile.roomCode || 'SGU-TEAM15').replace(/[^A-Za-z0-9_-]/g, '').toUpperCase();
     rtChannel = sbClient.channel(roomName, { config: { broadcast: { self: false }, presence: { key: profile.handle } } });
 
@@ -2112,6 +2607,7 @@ async function connectMultiplayer() {
             handle: profile.handle,
             displayName: profile.displayName,
             preset: profile.preset,
+            avatarCfg: profile.avatarCfg,
             courseSlug: profile.courseSlug,
             zoneId: save.zoneId,
             px: save.px, py: save.py, dir: save.dir,
@@ -2133,7 +2629,7 @@ async function connectMultiplayer() {
 }
 
 function queueCloudSync() {
-  if (!sbClient || !onlineConnected) return;
+  if (!isLoggedIn || !sbClient || !onlineConnected) return;
   clearTimeout(cloudSyncTimer);
   cloudSyncTimer = setTimeout(async () => {
     try {
@@ -2143,7 +2639,7 @@ function queueCloudSync() {
         p_display_name: profile.displayName,
         p_member_preset: profile.preset,
         p_course_slug: profile.courseSlug,
-        p_avatar_cfg: getCourse().heroCfg,
+        p_avatar_cfg: profile.avatarCfg || getDefaultHeroCfg(profile.preset),
         p_unlocked_zone: save.unlockedZone,
         p_current_zone: save.zoneId,
         p_course_xp: save.xp,
@@ -2187,7 +2683,7 @@ function updateHUD() {
   const badgeCnt = Object.values(save.badges).filter(Boolean).length;
   const dexCnt = Object.keys(save.talkedNpcs).length;
 
-  drawScaledSprite('hudHeroIcon', getHeroFrames(profile.preset).down[0]);
+  drawScaledSprite('hudHeroIcon', getMyHeroFrames().down[0]);
   document.getElementById('hud-name').textContent = `${profile.displayName} — Lv.${lv}`;
   document.getElementById('hud-rank').textContent = `${c.shortTitle} • ${RANKS[lv - 1]}`;
   document.getElementById('hud-xp').style.width = xpPct + '%';
@@ -2402,7 +2898,7 @@ function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true) {
 function openZoneStoryBriefing(zone) {
   if (!zone || !zone.story) return;
   const st = zone.story;
-  const portrait = zone.boss ? BOSS_SPRITES[zone.boss.sprite] : getHeroFrames(profile.preset).down[0];
+  const portrait = zone.boss ? BOSS_SPRITES[zone.boss.sprite] : getMyHeroFrames().down[0];
   openCutscenePages([{
     speaker: `📖 ${st.chapter}`,
     portrait,
@@ -2481,7 +2977,7 @@ function startStep(dir) {
   if (z.portal && nx === z.portal.x && ny === z.portal.y) {
     const nextZ = getZones().find(x => x.id === z.id + 1);
     if (save.badges[z.id] && nextZ) { warpToZone(nextZ.id, nextZ.spawn.x, nextZ.spawn.y, 'right'); return; }
-    openSimpleDialogue('Cổng Dịch Chuyển 🔒', `Bạn cần đánh bại <strong>${z.boss.name}</strong> để mở cổng sang vòng tiếp theo!`, getHeroFrames(profile.preset).down[0]);
+    openSimpleDialogue('Cổng Dịch Chuyển 🔒', `Bạn cần đánh bại <strong>${z.boss.name}</strong> để mở cổng sang vòng tiếp theo!`, getMyHeroFrames().down[0]);
     return;
   }
   if (!isSolid(nx, ny)) {
@@ -2564,7 +3060,7 @@ function interactFront() {
       if (z.portal && z.portal.x === cx && z.portal.y === cy) {
         const nextZ = getZones().find(x => x.id === z.id + 1);
         if (save.badges[z.id] && nextZ) warpToZone(nextZ.id, nextZ.spawn.x, nextZ.spawn.y, 'right');
-        else openSimpleDialogue('Cổng Khóa 🔒', `Hãy đánh bại <strong>${z.boss.name}</strong> trước khi đi tiếp!`, getHeroFrames(profile.preset).down[0]);
+        else openSimpleDialogue('Cổng Khóa 🔒', `Hãy đánh bại <strong>${z.boss.name}</strong> trước khi đi tiếp!`, getMyHeroFrames().down[0]);
         return;
       }
     }
@@ -2572,7 +3068,7 @@ function interactFront() {
 }
 
 cv.addEventListener('click', e => {
-  if (dialogueOpen || battleOpen || warping) return;
+  if (!isLoggedIn || skinModalOpen || dialogueOpen || battleOpen || warping) return;
   const r = cv.getBoundingClientRect();
   const gx = Math.floor((((e.clientX - r.left) / r.width) * VIEW_W + cam.x) / TILE);
   const gy = Math.floor((((e.clientY - r.top) / r.height) * VIEW_H + cam.y) / TILE);
@@ -2603,7 +3099,7 @@ cv.addEventListener('click', e => {
     onArrive = () => { faceTarget(gx, gy); openSimpleDialogue('Bảng Chỉ Dẫn Gỗ', z.signText, ZONE_TILES[z.id].sign); };
   } else if (z.portal && z.portal.x === gx && z.portal.y === gy && !save.badges[z.id]) {
     acceptAdj = true; col = '#facc15';
-    onArrive = () => { faceTarget(gx, gy); openSimpleDialogue('Cổng Khóa 🔒', `Hãy đánh bại <strong>${z.boss.name}</strong> trước khi đi tiếp!`, getHeroFrames(profile.preset).down[0]); };
+    onArrive = () => { faceTarget(gx, gy); openSimpleDialogue('Cổng Khóa 🔒', `Hãy đánh bại <strong>${z.boss.name}</strong> trước khi đi tiếp!`, getMyHeroFrames().down[0]); };
   }
 
   addClickRipple(gx, gy, col);
@@ -2623,6 +3119,7 @@ cv.addEventListener('click', e => {
 });
 
 document.addEventListener('keydown', e => {
+  if (!isLoggedIn || skinModalOpen) return;
   if (document.activeElement && (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT')) return;
   if (e.code === 'KeyF' && !battleOpen && !dialogueOpen) { toggleFullscreen(); return; }
   if (battleOpen) return;
@@ -2963,14 +3460,14 @@ function drawWorld() {
       drawNameplate(sx + 16, sy - 32 + floatY, done ? `✅ ${b.name}` : (m.ready ? `⚔️ ${b.name}` : `🔒 ${b.name}`), done ? 'rgba(22,163,74,0.92)' : (m.ready ? 'rgba(220,38,38,0.92)' : 'rgba(71,85,105,0.92)'), '#fff');
     } else if (ent.type === 'peer') {
       const rp = ent.obj, sx = Math.round(rp.rx * TILE - ox), sy = Math.round(rp.ry * TILE - oy);
-      const pf = getHeroFrames(rp.preset)[rp.dir || 'down'][rp.stepIdx || 0];
+      const pf = getFramesForAvatar(rp.avatarCfg, rp.preset)[rp.dir || 'down'][rp.stepIdx || 0];
       ctx.drawImage(pf, sx - 4, sy - 18, 40, 48);
       const stIcon = rp.status === 'boss' ? '⚔️ ' : (rp.status === 'wild' ? '🌿 ' : (rp.status === 'code' ? '📚 ' : ''));
       drawNameplate(sx + 16, sy - 17, stIcon + rp.displayName.split(' ').slice(-1)[0], 'rgba(16,185,129,0.92)', '#fff');
       if (rp.chatText && Date.now() < rp.chatUntil) drawChatBubble(sx + 16, sy - 18, rp.chatText);
     } else {
       const sx = Math.round(rx * TILE - ox), sy = Math.round(ry * TILE - oy);
-      ctx.drawImage(getHeroFrames(profile.preset)[save.dir][frame], sx - 4, sy - 18, 40, 48);
+      ctx.drawImage(getMyHeroFrames()[save.dir][frame], sx - 4, sy - 18, 40, 48);
       if (!z.isIndoor) {
         const T = ZONE_TILES[z.id], cx = Math.round(rx), cy = Math.round(ry);
         if (cy >= 0 && cy < rows && cx >= 0 && cx < cols && z.map[cy][cx] === '"') ctx.drawImage(T.tallFront[anim3], cx * TILE - ox, cy * TILE - oy, TILE, TILE);
@@ -2998,6 +3495,15 @@ function drawWorld() {
     });
   }
 
+  // Real-Time Day/Night Atmosphere & Dynamic Lantern/Window Lights (before Mini-Map so HUD stays crisp!)
+  const peerLights = [];
+  Object.values(remotePlayers).forEach(rp => {
+    if (rp.zoneId === save.zoneId && Date.now() - rp.lastSeen < 45000) {
+      peerLights.push({ x: rp.rx * TILE + 16, y: rp.ry * TILE + 12 });
+    }
+  });
+  drawDayNightAtmosphere(ctx, z, ox, oy, rx, ry, tick, VIEW_W, VIEW_H, TILE, peerLights);
+
   // Mini-Map (also shows online friends!)
   if (!z.isIndoor) {
     const ms = 3, mw = cols * ms, mh = rows * ms, mx = VIEW_W - mw - 12, my = 10;
@@ -3022,10 +3528,33 @@ function drawWorld() {
   }
 }
 
+function updateTimePill() {
+  const pill = document.getElementById('time-pill');
+  if (!pill) return;
+  const dn = getDayNightState();
+  pill.textContent = dn.isAuto
+    ? `${dn.icon} ${dn.clockStr} • ${dn.phase}`
+    : `${dn.icon} ${dn.clockStr} • ${dn.phase} (Thử)`;
+  pill.style.background = dn.pillBg;
+  pill.style.color = dn.pillFg;
+}
+
+const timePillBtn = document.getElementById('time-pill');
+if (timePillBtn) {
+  timePillBtn.addEventListener('click', () => {
+    const mode = cycleDayNightMode();
+    updateTimePill();
+    SFX.talk();
+    showZoneToast(mode.hour === null ? '🕒 Đã quay về thời gian thực tế!' : `🌤️ Xem thử bầu trời: ${mode.label} (bấm nữa để đổi)`);
+  });
+}
+
 function gameLoop() {
   tick++;
+  if (tick % 30 === 1) updateTimePill();
+  if (skinModalOpen) renderSkinPreviewFrame();
   if (moveAnim.active) { moveAnim.t++; if (moveAnim.t >= moveAnim.dur) { moveAnim.active = false; onStepFinished(); } }
-  if (!moveAnim.active && !dialogueOpen && !battleOpen && !warping) {
+  if (isLoggedIn && !skinModalOpen && !moveAnim.active && !dialogueOpen && !battleOpen && !warping) {
     if (keysHeld['ArrowUp'] || keysHeld['KeyW']) { clearAutoPath(); startStep('up'); }
     else if (keysHeld['ArrowDown'] || keysHeld['KeyS']) { clearAutoPath(); startStep('down'); }
     else if (keysHeld['ArrowLeft'] || keysHeld['KeyA']) { clearAutoPath(); startStep('left'); }
@@ -3051,9 +3580,15 @@ let btl = null;
 function drawBattleArenaBg(th, isWild) {
   const bc = document.getElementById('battleBgCanvas'), g = bc.getContext('2d');
   g.imageSmoothingEnabled = false;
+  const dn = getDayNightState();
   const sky = g.createLinearGradient(0, 0, 0, 108);
-  sky.addColorStop(0, th.skyTop); sky.addColorStop(1, th.skyBot);
+  sky.addColorStop(0, dn.dark > 0.6 ? '#0f172a' : (dn.phase === 'Hoàng Hôn' ? '#9a3412' : (dn.phase === 'Bình Minh' ? '#fb7185' : th.skyTop)));
+  sky.addColorStop(1, dn.dark > 0.6 ? '#1e3a8a' : (dn.phase === 'Hoàng Hôn' ? '#f97316' : (dn.phase === 'Bình Minh' ? '#fde68a' : th.skyBot)));
   g.fillStyle = sky; g.fillRect(0, 0, 830, 108);
+  if (dn.dark > 0.55) {
+    g.fillStyle = '#fef08a';
+    [[45,18],[120,34],[210,14],[340,28],[470,16],[610,32],[740,18],[790,42]].forEach(([sx,sy]) => g.fillRect(sx, sy, 3, 3));
+  }
   g.fillStyle = 'rgba(15,23,42,0.16)';
   [[0, 74, 180, 34], [150, 62, 220, 46], [340, 72, 190, 36], [510, 56, 230, 52], [700, 70, 140, 38]].forEach(([x, y, w, h]) => g.fillRect(x, y, w, h));
   g.fillStyle = 'rgba(255,255,255,0.78)';
@@ -3094,7 +3629,7 @@ function startWildBattle(zone, challenge, species) {
   document.getElementById('btl-hero-label').textContent = profile.displayName;
   document.getElementById('btl-enemy-plate').className = 'pkmn-plate wild';
   drawBattleArenaBg(zone.theme, true);
-  drawScaledSprite('btlHeroCanvas', getHeroFrames(profile.preset).right[0]);
+  drawScaledSprite('btlHeroCanvas', getMyHeroFrames().right[0]);
   drawScaledSprite('btlBossCanvas', WILD_SPRITES[sp.sprite]);
   openModal('modal-battle'); renderBattleHud(); renderBattleEncounter();
 }
@@ -3107,7 +3642,7 @@ function startBossBattle(zone) {
   document.getElementById('btl-hero-label').textContent = profile.displayName;
   document.getElementById('btl-enemy-plate').className = 'pkmn-plate boss';
   drawBattleArenaBg(zone.theme, false);
-  drawScaledSprite('btlHeroCanvas', getHeroFrames(profile.preset).right[0]);
+  drawScaledSprite('btlHeroCanvas', getMyHeroFrames().right[0]);
   drawScaledSprite('btlBossCanvas', BOSS_SPRITES[zone.boss.sprite]);
   openModal('modal-battle'); renderBattleHud(); renderBattleEncounter();
 }
@@ -3279,7 +3814,7 @@ function concludeBattle(won) {
       const nowM = getZoneMastery(z), spName = btl.species ? btl.species.name : z.wild.name;
       if (!prevReady && nowM.ready) {
         SFX.win(); burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 32);
-        openSimpleDialogue('🔥 CỔNG BOSS ĐÃ MỞ KHÓA!', `Bạn đã hạ <strong>${spName}</strong> (+25 Xu, +35 XP, ⚡ ${nowM.wildDone}/${nowM.wildReq}) và tích lũy đủ điều kiện!<br>⚔️ Hãy tiến tới <strong>Đấu Trường Boss</strong> khiêu chiến <strong>${z.boss.name}</strong>!`, getHeroFrames(profile.preset).down[0]);
+        openSimpleDialogue('🔥 CỔNG BOSS ĐÃ MỞ KHÓA!', `Bạn đã hạ <strong>${spName}</strong> (+25 Xu, +35 XP, ⚡ ${nowM.wildDone}/${nowM.wildReq}) và tích lũy đủ điều kiện!<br>⚔️ Hãy tiến tới <strong>Đấu Trường Boss</strong> khiêu chiến <strong>${z.boss.name}</strong>!`, getMyHeroFrames().down[0]);
       } else showZoneToast(`⚡ Hạ ${spName}! (+25 Xu, +35 XP • Bụi cỏ ${nowM.wildDone}/${nowM.wildReq})`);
     } else { save.coins += 5; persistSave(); showZoneToast('😵 Rút lui khỏi bụi cỏ (+5 Xu an ủi)'); }
     return;
@@ -3295,10 +3830,10 @@ function concludeBattle(won) {
     if (rtChannel && onlineConnected) {
       rtChannel.send({ type: 'broadcast', event: 'chat_msg', payload: { handle: profile.handle, displayName: '🏆 HỆ THỐNG', text: `${profile.displayName} vừa hạ gục ${z.boss.name} (${getCourse().shortTitle})!` } });
     }
-    openSimpleDialogue(`🏆 CHIẾN THẮNG ${z.boss.name.toUpperCase()}!`, `Nhận Huy Hiệu <strong>${z.badgeName}</strong> (+${c} Xu, +${xp} XP)! ${nextZ ? `<br>🌀 Đã mở sang <strong>${nextZ.name}</strong> &amp; mở khóa <strong>Sổ Kiến Thức + Kho Code ${nextZ.code}</strong>!` : '<br>👑 Chúc mừng bạn đã phá đảo tuyến này và mở khóa 100% tài liệu Tuần 15!'}`, getHeroFrames(profile.preset).down[0]);
+    openSimpleDialogue(`🏆 CHIẾN THẮNG ${z.boss.name.toUpperCase()}!`, `Nhận Huy Hiệu <strong>${z.badgeName}</strong> (+${c} Xu, +${xp} XP)! ${nextZ ? `<br>🌀 Đã mở sang <strong>${nextZ.name}</strong> &amp; mở khóa <strong>Sổ Kiến Thức + Kho Code ${nextZ.code}</strong>!` : '<br>👑 Chúc mừng bạn đã phá đảo tuyến này và mở khóa 100% tài liệu Tuần 15!'}`, getMyHeroFrames().down[0]);
   } else {
     save.coins += 15; persistSave();
-    openSimpleDialogue('😵 Hết 3 ❤️ Rồi!', `Nhận +15 Xu an ủi. Hãy mở 📘 Sổ Kiến Thức / 📚 Kho Code ôn lại lỗi vừa gặp rồi phục thù nhé!`, getHeroFrames(profile.preset).down[0]);
+    openSimpleDialogue('😵 Hết 3 ❤️ Rồi!', `Nhận +15 Xu an ủi. Hãy mở 📘 Sổ Kiến Thức / 📚 Kho Code ôn lại lỗi vừa gặp rồi phục thù nhé!`, getMyHeroFrames().down[0]);
   }
 }
 
@@ -3466,49 +4001,513 @@ function buyItem(k, p) {
   if (btl) renderBattleHud();
 }
 
-// LOBBY: CHOOSE CHARACTER (4 PRESETS), COURSE (4 COURSES) & SUPABASE ONLINE!
-let lobbyPreset = profile.preset;
+// =========================================================================
+// ACCOUNT LOGIN SYSTEM (4 MEMBERS — SUPABASE RPC + OFFLINE FALLBACK)
+// =========================================================================
+function setAuthError(msg) {
+  const box = document.getElementById('auth-error');
+  if (!box) return;
+  if (!msg) { box.style.display = 'none'; box.textContent = ''; }
+  else { box.style.display = 'block'; box.textContent = '⚠️ ' + msg; }
+}
+
+function renderAuthMemberCards(selectedHandle = '') {
+  const wrap = document.getElementById('auth-member-cards');
+  if (!wrap) return;
+  wrap.innerHTML = BUILTIN_ACCOUNTS.map(acc => {
+    const meta = readAccountMeta(acc.handle);
+    return `
+      <button type="button" class="preset-card ${selectedHandle === acc.handle ? 'active' : ''}" data-acc="${acc.handle}">
+        <canvas width="44" height="44" id="auth-cv-${acc.handle}" style="image-rendering:pixelated;"></canvas>
+        <div>
+          <strong>${esc(acc.displayName.split(' ').slice(-2).join(' '))}</strong>
+          <div style="font-size:0.71rem;color:#475569;">User: <code>${acc.username}</code> • ${acc.mssv}</div>
+        </div>
+      </button>
+    `;
+  }).join('');
+  BUILTIN_ACCOUNTS.forEach(acc => {
+    const meta = readAccountMeta(acc.handle);
+    drawScaledSprite('auth-cv-' + acc.handle, getFramesForAvatar(meta.avatarCfg, acc.preset).down[0]);
+  });
+  wrap.querySelectorAll('.preset-card').forEach(btn => btn.addEventListener('click', () => {
+    const h = btn.dataset.acc;
+    document.getElementById('auth-username').value = h;
+    document.getElementById('auth-password').focus();
+    renderAuthMemberCards(h);
+    setAuthError('');
+  }));
+}
+
+function openAuthModal(prefillHandle = '') {
+  isLoggedIn = false;
+  clearAutoPath();
+  disconnectMultiplayer();
+  setAuthError('');
+  document.getElementById('auth-username').value = prefillHandle || profile.username || '';
+  document.getElementById('auth-password').value = '';
+  document.getElementById('auth-room').value = profile.roomCode || 'SGU-TEAM15';
+  renderAuthMemberCards(prefillHandle || profile.handle || '');
+  openModal('modal-auth');
+}
+
+function hydrateCloudEnrollments(handle, enrollments) {
+  if (!Array.isArray(enrollments)) return;
+  enrollments.forEach(en => {
+    if (!en || !en.course_slug || !en.state_json || typeof en.state_json.zoneId !== 'number') return;
+    const localSave = readCourseSave(handle, en.course_slug);
+    const localScore = localSave ? (Object.values(localSave.badges || {}).filter(Boolean).length * 10000 + (localSave.xp || 0)) : -1;
+    const cloudScore = (en.badges_count || 0) * 10000 + (en.course_xp || 0);
+    if (!localSave || cloudScore >= localScore) {
+      localStorage.setItem(courseSaveKey(handle, en.course_slug), JSON.stringify({
+        ...defaultCourseSave(),
+        ...en.state_json
+      }));
+    }
+  });
+}
+
+async function performLogin(usernameRaw, password, roomCode, remember) {
+  const ident = String(usernameRaw || '').trim().toLowerCase();
+  if (!ident || !password) {
+    setAuthError('Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu!');
+    SFX.wrong();
+    return;
+  }
+  const btn = document.getElementById('btn-auth-submit');
+  btn.disabled = true;
+  btn.textContent = '🔄 Đang xác thực tài khoản...';
+  setAuthError('');
+
+  let authedPlayer = null;
+  let cloudEnrolls = [];
+  let usedCloudRpc = false;
+
+  // 1. Try Supabase Cloud RPC fn_login_player first (bcrypt verified server-side!)
+  const cli = ensureSbClient();
+  if (cli) {
+    try {
+      const { data, error } = await cli.rpc('fn_login_player', {
+        p_username: ident,
+        p_password: password
+      });
+      if (!error && data && typeof data.ok === 'boolean') {
+        usedCloudRpc = true;
+        if (!data.ok) {
+          setAuthError(data.error || 'Sai tên đăng nhập hoặc mật khẩu!');
+          SFX.wrong();
+          btn.disabled = false;
+          btn.textContent = '🚀 Đăng Nhập & Bắt Đầu Hành Trình!';
+          return;
+        }
+        authedPlayer = data.player;
+        cloudEnrolls = data.enrollments || [];
+      }
+    } catch (e) {
+      console.warn('Cloud login RPC fallback to local:', e);
+    }
+  }
+
+  // 2. Graceful Local / Pre-Migration Fallback for the 4 built-in member accounts
+  if (!usedCloudRpc) {
+    const acc = BUILTIN_ACCOUNTS.find(a =>
+      a.username.toLowerCase() === ident ||
+      a.handle.toLowerCase() === ident ||
+      a.mssv === ident
+    );
+    if (!acc) {
+      setAuthError('Tài khoản không tồn tại! Dùng: thong, hai, bao, kien (hoặc MSSV).');
+      SFX.wrong();
+      btn.disabled = false;
+      btn.textContent = '🚀 Đăng Nhập & Bắt Đầu Hành Trình!';
+      return;
+    }
+    const localMeta = readAccountMeta(acc.handle);
+    const expectedPass = localMeta.localPass || acc.defaultPass;
+    if (password !== expectedPass) {
+      setAuthError('Sai mật khẩu! Bấm "Danh sách 4 tài khoản mặc định" bên dưới nếu quên.');
+      SFX.wrong();
+      btn.disabled = false;
+      btn.textContent = '🚀 Đăng Nhập & Bắt Đầu Hành Trình!';
+      return;
+    }
+    authedPlayer = {
+      handle: acc.handle,
+      username: acc.username,
+      display_name: localMeta.displayName || acc.displayName,
+      mssv: acc.mssv,
+      member_preset: acc.preset,
+      default_course_slug: localMeta.courseSlug || acc.defaultCourse,
+      avatar_cfg: localMeta.avatarCfg,
+      first_login_done: Boolean(localMeta.firstLoginDone)
+    };
+  }
+
+  // Merge cloud & local account metadata safely
+  const localMeta = readAccountMeta(authedPlayer.handle);
+  const effectiveSkin = (authedPlayer.avatar_cfg && authedPlayer.avatar_cfg.coat)
+    ? { ...getDefaultHeroCfg(authedPlayer.member_preset), ...authedPlayer.avatar_cfg }
+    : localMeta.avatarCfg;
+  const firstLoginDone = Boolean(authedPlayer.first_login_done || localMeta.firstLoginDone);
+
+  profile.handle = authedPlayer.handle;
+  profile.username = authedPlayer.username || authedPlayer.handle;
+  profile.mssv = authedPlayer.mssv || localMeta.mssv || '';
+  profile.displayName = authedPlayer.display_name || localMeta.displayName;
+  profile.preset = authedPlayer.member_preset || authedPlayer.handle;
+  profile.courseSlug = localMeta.courseSlug || authedPlayer.default_course_slug || (profile.preset + '_hrm');
+  profile.avatarCfg = effectiveSkin;
+  profile.firstLoginDone = firstLoginDone;
+  profile.roomCode = (roomCode || profile.roomCode || 'SGU-TEAM15').trim().toUpperCase();
+  saveProfile();
+  saveAccountMeta(profile.handle, {
+    displayName: profile.displayName,
+    avatarCfg: profile.avatarCfg,
+    firstLoginDone: profile.firstLoginDone,
+    courseSlug: profile.courseSlug
+  });
+
+  if (remember) {
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ handle: profile.handle, roomCode: profile.roomCode, at: Date.now() }));
+  } else {
+    localStorage.removeItem(SESSION_KEY);
+  }
+
+  hydrateCloudEnrollments(profile.handle, cloudEnrolls);
+  save = readCourseSave(profile.handle, profile.courseSlug) || defaultCourseSave();
+  moveAnim.active = false;
+  cam.snap = true;
+  isLoggedIn = true;
+
+  btn.disabled = false;
+  btn.textContent = '🚀 Đăng Nhập & Bắt Đầu Hành Trình!';
+  closeModal('modal-auth');
+  persistSave(false);
+  SFX.win();
+
+  if (profile.supabaseUrl && profile.supabaseKey) {
+    connectMultiplayer();
+  }
+
+  // First-time login? Open Character Skin Studio automatically!
+  if (!firstLoginDone) {
+    openSkinModal(true);
+  } else {
+    showZoneToast(`Chào mừng trở lại, ${profile.displayName}! (${getCourse().shortTitle})`);
+  }
+}
+
+function logoutAccount() {
+  if (!confirm(`Đăng xuất tài khoản "${profile.displayName}" để chuyển sang tài khoản khác?`)) return;
+  localStorage.removeItem(SESSION_KEY);
+  closeModal('modal-lobby');
+  closeModal('modal-skin');
+  openAuthModal(profile.handle);
+}
+
+document.getElementById('auth-form').addEventListener('submit', e => {
+  e.preventDefault();
+  performLogin(
+    document.getElementById('auth-username').value,
+    document.getElementById('auth-password').value,
+    document.getElementById('auth-room').value,
+    document.getElementById('auth-remember').checked
+  );
+});
+document.getElementById('btn-toggle-pw').addEventListener('click', () => {
+  const inp = document.getElementById('auth-password');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+});
+document.getElementById('btn-logout').addEventListener('click', logoutAccount);
+
+// =========================================================================
+// FIRST-LOGIN & ANYTIME CHARACTER SKIN CUSTOMIZER STUDIO
+// =========================================================================
+const SKIN_PALETTES = {
+  skinTones: [
+    { label: 'Sáng hồng', skin: '#ffe4d0', skinSh: '#eebfa0' },
+    { label: 'Tự nhiên',  skin: '#fde0c4', skinSh: '#e7b992' },
+    { label: 'Nắng nhẹ',  skin: '#f3c59c', skinSh: '#d49a6a' },
+    { label: 'Nâu ấm',    skin: '#c68652', skinSh: '#9b6032' }
+  ],
+  hairColors: [
+    { label: 'Đen mực',    hair: '#17152e', hairHi: '#475569' },
+    { label: 'Nâu hạt dẻ', hair: '#451a03', hairHi: '#b45309' },
+    { label: 'Xanh Navy',  hair: '#1e1b4b', hairHi: '#6366f1' },
+    { label: 'Xanh Rêu',   hair: '#064e3b', hairHi: '#34d399' },
+    { label: 'Đỏ Rượu',    hair: '#7f1d1d', hairHi: '#f87171' },
+    { label: 'Vàng Kim',   hair: '#b45309', hairHi: '#fde047' },
+    { label: 'Tím Pastel', hair: '#581c87', hairHi: '#c084fc' },
+    { label: 'Bạch Kim',   hair: '#cbd5e1', hairHi: '#ffffff' }
+  ],
+  coatColors: [
+    { label: 'Cobalt',   coat: '#2563eb', coatSh: '#1e40af', coatHi: '#60a5fa' },
+    { label: 'Lục Bảo',  coat: '#10b981', coatSh: '#047857', coatHi: '#6ee7b7' },
+    { label: 'Tím Đế',   coat: '#7c3aed', coatSh: '#5b21b6', coatHi: '#a78bfa' },
+    { label: 'Cam Cháy', coat: '#ea580c', coatSh: '#9a3412', coatHi: '#fb923c' },
+    { label: 'Đỏ Hồng',  coat: '#e11d48', coatSh: '#9f1239', coatHi: '#fb7185' },
+    { label: 'Đen Cyber',coat: '#1e293b', coatSh: '#0f172a', coatHi: '#64748b' },
+    { label: 'Vàng Nắng',coat: '#eab308', coatSh: '#a16207', coatHi: '#fef08a' },
+    { label: 'Trắng Lab',coat: '#f1f5f9', coatSh: '#cbd5e1', coatHi: '#ffffff' }
+  ],
+  pantsColors: ['#1e293b', '#1d4ed8', '#475569', '#78350f', '#312e81'],
+  capColors:   [null, '#2563eb', '#e11d48', '#10b981', '#7c3aed', '#ea580c', '#0f172a'],
+  scarfColors: [null, '#facc15', '#38bdf8', '#fb7185', '#4ade80', '#f97316', '#ffffff'],
+  packColors:  [null, '#e11d48', '#f59e0b', '#0284c7', '#16a34a', '#7c3aed']
+};
+
+const SKIN_DIRS = ['down', 'right', 'up', 'left'];
+let skinDraft = null;
+let skinDirIdx = 0;
+let skinIsFirstLogin = false;
+
+function renderSkinPreviewFrame() {
+  if (!skinDraft) return;
+  const pv = document.getElementById('skinPreviewCanvas');
+  if (!pv) return;
+  const g = pv.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  g.clearRect(0, 0, pv.width, pv.height);
+  const dir = SKIN_DIRS[skinDirIdx];
+  const step = Math.floor(tick / 14) % 4;
+  const sp = buildChibiSprite(skinDraft, dir, step);
+  g.drawImage(sp, 0, 0, 120, 144);
+}
+
+function renderSkinControls() {
+  const wrap = document.getElementById('skin-controls');
+  if (!wrap || !skinDraft) return;
+
+  const mkSwatches = (items, currentVal, key, isObj = false, valProp = '') => items.map((it, idx) => {
+    const val = isObj ? it[valProp] : it;
+    const isAct = val === currentVal;
+    if (val === null) {
+      return `<button type="button" class="swatch none-sw ${isAct ? 'active' : ''}" data-sk="${key}" data-idx="${idx}">Không</button>`;
+    }
+    return `<button type="button" class="swatch ${isAct ? 'active' : ''}" style="background:${val};" title="${isObj ? it.label : val}" data-sk="${key}" data-idx="${idx}"></button>`;
+  }).join('');
+
+  wrap.innerHTML = `
+    <div class="skin-group">
+      <span class="skin-label">🧑 Tông Da:</span>
+      <div class="swatch-row">${mkSwatches(SKIN_PALETTES.skinTones, skinDraft.skin || '#fde0c4', 'skin', true, 'skin')}</div>
+    </div>
+    <div class="skin-group">
+      <span class="skin-label">💇 Màu Tóc &amp; Kiểu Tóc:</span>
+      <div class="swatch-row">
+        ${mkSwatches(SKIN_PALETTES.hairColors, skinDraft.hair, 'hair', true, 'hair')}
+        <button type="button" class="toggle-pill ${!skinDraft.longHair ? 'active' : ''}" data-toggle="shortHair">Tóc Ngắn</button>
+        <button type="button" class="toggle-pill ${skinDraft.longHair ? 'active' : ''}" data-toggle="longHair">Tóc Dài</button>
+      </div>
+    </div>
+    <div class="skin-group">
+      <span class="skin-label">🧥 Màu Áo Khoác / Đồng Phục:</span>
+      <div class="swatch-row">${mkSwatches(SKIN_PALETTES.coatColors, skinDraft.coat, 'coat', true, 'coat')}</div>
+    </div>
+    <div class="skin-group">
+      <span class="skin-label">👖 Màu Quần:</span>
+      <div class="swatch-row">${mkSwatches(SKIN_PALETTES.pantsColors, skinDraft.pants, 'pants')}</div>
+    </div>
+    <div class="skin-group">
+      <span class="skin-label">🧢 Mũ Lưỡi Trai:</span>
+      <div class="swatch-row">${mkSwatches(SKIN_PALETTES.capColors, skinDraft.cap || null, 'cap')}</div>
+    </div>
+    <div class="skin-group">
+      <span class="skin-label">🧣 Khăn Choàng Cổ:</span>
+      <div class="swatch-row">${mkSwatches(SKIN_PALETTES.scarfColors, skinDraft.scarf || null, 'scarf')}</div>
+    </div>
+    <div class="skin-group">
+      <span class="skin-label">🎒 Balo Sau Lưng:</span>
+      <div class="swatch-row">${mkSwatches(SKIN_PALETTES.packColors, skinDraft.backpack || null, 'backpack')}</div>
+    </div>
+    <div class="skin-group">
+      <span class="skin-label">✨ Phụ Kiện Thêm:</span>
+      <div class="swatch-row">
+        <button type="button" class="toggle-pill ${skinDraft.glasses ? 'active' : ''}" data-toggle="glasses">👓 Kính Cận: ${skinDraft.glasses ? 'Bật' : 'Tắt'}</button>
+        <button type="button" class="toggle-pill ${skinDraft.apron ? 'active' : ''}" data-toggle="apron">🦺 Áo Gile/Tạp Dề: ${skinDraft.apron ? 'Bật' : 'Tắt'}</button>
+      </div>
+    </div>
+  `;
+
+  wrap.querySelectorAll('[data-sk]').forEach(btn => btn.addEventListener('click', () => {
+    const k = btn.dataset.sk, idx = Number(btn.dataset.idx);
+    if (k === 'skin') { const o = SKIN_PALETTES.skinTones[idx]; skinDraft.skin = o.skin; skinDraft.skinSh = o.skinSh; }
+    else if (k === 'hair') { const o = SKIN_PALETTES.hairColors[idx]; skinDraft.hair = o.hair; skinDraft.hairHi = o.hairHi; }
+    else if (k === 'coat') { const o = SKIN_PALETTES.coatColors[idx]; skinDraft.coat = o.coat; skinDraft.coatSh = o.coatSh; skinDraft.coatHi = o.coatHi; }
+    else if (k === 'pants') skinDraft.pants = SKIN_PALETTES.pantsColors[idx];
+    else if (k === 'cap') skinDraft.cap = SKIN_PALETTES.capColors[idx];
+    else if (k === 'scarf') skinDraft.scarf = SKIN_PALETTES.scarfColors[idx];
+    else if (k === 'backpack') skinDraft.backpack = SKIN_PALETTES.packColors[idx];
+    SFX.step();
+    renderSkinControls();
+    renderSkinPreviewFrame();
+  }));
+
+  wrap.querySelectorAll('[data-toggle]').forEach(btn => btn.addEventListener('click', () => {
+    const t = btn.dataset.toggle;
+    if (t === 'shortHair') skinDraft.longHair = false;
+    else if (t === 'longHair') skinDraft.longHair = true;
+    else if (t === 'glasses') skinDraft.glasses = !skinDraft.glasses;
+    else if (t === 'apron') skinDraft.apron = !skinDraft.apron;
+    SFX.step();
+    renderSkinControls();
+    renderSkinPreviewFrame();
+  }));
+}
+
+function openSkinModal(isFirstLogin = false) {
+  skinIsFirstLogin = isFirstLogin;
+  skinModalOpen = true;
+  skinDirIdx = 0;
+  skinDraft = { ...getDefaultHeroCfg(profile.preset), ...(profile.avatarCfg || {}) };
+  document.getElementById('skin-display-name').value = profile.displayName;
+  document.getElementById('skin-modal-title').textContent = isFirstLogin
+    ? `🎉 Chào Mừng Lần Đầu Đăng Nhập, ${profile.displayName}!`
+    : '🎨 Phòng Tùy Chỉnh Skin Nhân Vật 16-Bit';
+  document.getElementById('skin-modal-sub').textContent = isFirstLogin
+    ? 'Hãy thiết kế ngoại hình nhân vật của bạn trước khi bước vào thế giới TechZone Quest! (Có thể đổi lại bất kỳ lúc nào)'
+    : 'Tùy chỉnh tóc, áo, mũ, khăn choàng, kính, balo — bạn bè Online thấy đổi ngay tức thì!';
+  document.getElementById('btn-skin-close').style.display = isFirstLogin ? 'none' : 'inline-flex';
+  document.getElementById('btn-skin-skip').style.display = isFirstLogin ? 'inline-flex' : 'none';
+  renderSkinControls();
+  renderSkinPreviewFrame();
+  openModal('modal-skin');
+}
+
+function closeSkinModal() {
+  skinModalOpen = false;
+  closeModal('modal-skin');
+}
+
+async function commitSkinSelection() {
+  const newName = (document.getElementById('skin-display-name').value || '').trim() || profile.displayName;
+  profile.displayName = newName;
+  profile.avatarCfg = { ...skinDraft };
+  profile.firstLoginDone = true;
+  saveProfile();
+  saveAccountMeta(profile.handle, {
+    displayName: profile.displayName,
+    avatarCfg: profile.avatarCfg,
+    firstLoginDone: true
+  });
+
+  // Sync custom skin to Supabase Cloud if configured
+  const cli = ensureSbClient();
+  if (cli) {
+    try {
+      await cli.rpc('fn_save_player_skin', {
+        p_handle: profile.handle,
+        p_display_name: profile.displayName,
+        p_avatar_cfg: profile.avatarCfg,
+        p_mark_first_login: true
+      });
+    } catch {}
+  }
+
+  closeSkinModal();
+  updateHUD();
+  broadcastMyState();
+  if (rtChannel && onlineConnected) {
+    try {
+      await rtChannel.track({
+        handle: profile.handle,
+        displayName: profile.displayName,
+        preset: profile.preset,
+        avatarCfg: profile.avatarCfg,
+        courseSlug: profile.courseSlug,
+        zoneId: save.zoneId,
+        px: save.px, py: save.py, dir: save.dir,
+        status: myActivity,
+        badges: Object.values(save.badges).filter(Boolean).length
+      });
+    } catch {}
+  }
+  queueCloudSync();
+  SFX.win();
+  showZoneToast(`🎨 Đã lưu Skin mới của ${profile.displayName}!`);
+}
+
+document.getElementById('btn-skin').addEventListener('click', () => openSkinModal(false));
+document.getElementById('hudHeroIcon').addEventListener('click', () => openSkinModal(false));
+document.getElementById('btn-skin-close').addEventListener('click', closeSkinModal);
+document.getElementById('btn-skin-skip').addEventListener('click', () => {
+  skinDraft = getDefaultHeroCfg(profile.preset);
+  commitSkinSelection();
+});
+document.getElementById('btn-skin-save').addEventListener('click', commitSkinSelection);
+document.getElementById('btn-skin-rot-l').addEventListener('click', () => { skinDirIdx = (skinDirIdx + 3) % 4; SFX.step(); renderSkinPreviewFrame(); });
+document.getElementById('btn-skin-rot-r').addEventListener('click', () => { skinDirIdx = (skinDirIdx + 1) % 4; SFX.step(); renderSkinPreviewFrame(); });
+document.getElementById('btn-skin-reset').addEventListener('click', () => {
+  skinDraft = getDefaultHeroCfg(profile.preset);
+  SFX.coin();
+  renderSkinControls();
+  renderSkinPreviewFrame();
+});
+document.getElementById('btn-skin-rand').addEventListener('click', () => {
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const sk = pick(SKIN_PALETTES.skinTones);
+  const hr = pick(SKIN_PALETTES.hairColors);
+  const ct = pick(SKIN_PALETTES.coatColors);
+  skinDraft = {
+    ...skinDraft,
+    skin: sk.skin, skinSh: sk.skinSh,
+    hair: hr.hair, hairHi: hr.hairHi,
+    longHair: Math.random() < 0.35,
+    coat: ct.coat, coatSh: ct.coatSh, coatHi: ct.coatHi,
+    pants: pick(SKIN_PALETTES.pantsColors),
+    cap: pick(SKIN_PALETTES.capColors),
+    scarf: pick(SKIN_PALETTES.scarfColors),
+    backpack: pick(SKIN_PALETTES.packColors),
+    glasses: Math.random() < 0.45,
+    apron: Math.random() < 0.2
+  };
+  SFX.coin();
+  renderSkinControls();
+  renderSkinPreviewFrame();
+});
+
+// =========================================================================
+// LOBBY: SWITCH 4 COURSES, ROOM CODE, CHANGE PASSWORD & SUPABASE SETTINGS
+// =========================================================================
 let lobbyCourse = profile.courseSlug;
 
 function openLobbyModal() {
-  lobbyPreset = profile.preset;
   lobbyCourse = profile.courseSlug;
   document.getElementById('lb-name').value = profile.displayName;
   document.getElementById('lb-room').value = profile.roomCode || 'SGU-TEAM15';
   document.getElementById('lb-sb-url').value = profile.supabaseUrl || '';
   document.getElementById('lb-sb-key').value = profile.supabaseKey || '';
-  renderLobbyCards();
+  document.getElementById('pw-old').value = '';
+  document.getElementById('pw-new').value = '';
+  document.getElementById('pw-msg').textContent = '';
+
+  const bar = document.getElementById('lb-account-bar');
+  bar.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;">
+      <canvas width="44" height="44" id="lb-acc-cv" style="image-rendering:pixelated;border:2px solid #17152e;border-radius:10px;background:#fff;"></canvas>
+      <div>
+        <div style="font-weight:900;color:#1e3a8a;font-size:0.9rem;">👤 ${esc(profile.displayName)}</div>
+        <div style="font-size:0.75rem;color:#475569;font-weight:700;">Tài khoản: <code>${esc(profile.username)}</code> • MSSV: <code>${esc(profile.mssv || 'N/A')}</code></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button type="button" class="c-btn sm mint" onclick="closeModal('modal-lobby');openSkinModal(false)">🎨 Đổi Skin</button>
+      <button type="button" class="c-btn sm coral" onclick="logoutAccount()">🚪 Đổi Tài Khoản</button>
+    </div>
+  `;
+  drawScaledSprite('lb-acc-cv', getMyHeroFrames().down[0]);
+  renderLobbyCourses();
   openModal('modal-lobby');
 }
 
-function renderLobbyCards() {
-  const pw = document.getElementById('lb-presets');
-  pw.innerHTML = COURSES.map(c => `
-    <button class="preset-card ${lobbyPreset === c.memberPreset ? 'active' : ''}" data-preset="${c.memberPreset}">
-      <canvas width="44" height="44" id="pre-cv-${c.memberPreset}" style="image-rendering:pixelated;"></canvas>
-      <div><strong>${esc(c.memberName.split(' ').slice(-2).join(' '))}</strong><div style="font-size:0.71rem;color:#475569;">MSSV ${c.mssv}</div></div>
-    </button>
-  `).join('');
-  COURSES.forEach(c => drawScaledSprite('pre-cv-' + c.memberPreset, getHeroFrames(c.memberPreset).down[0]));
-  pw.querySelectorAll('.preset-card').forEach(btn => btn.addEventListener('click', () => {
-    const pre = btn.dataset.preset;
-    const cObj = COURSES.find(x => x.memberPreset === pre);
-    lobbyPreset = pre;
-    if (cObj) {
-      document.getElementById('lb-name').value = cObj.memberName;
-      lobbyCourse = cObj.slug; // Smart default to that member's own course (user can still pick any other course below!)
-    }
-    renderLobbyCards();
-  }));
-
+function renderLobbyCourses() {
   const cw = document.getElementById('lb-courses');
-  const tmpHandle = slugifyHandle(document.getElementById('lb-name').value || lobbyPreset);
   cw.innerHTML = COURSES.map(c => {
-    const cs = readCourseSave(tmpHandle, c.slug);
+    const cs = readCourseSave(profile.handle, c.slug);
     const bCnt = cs ? Object.values(cs.badges || {}).filter(Boolean).length : 0;
     const qCnt = c.zones.filter(z => !z.isIndoor).reduce((acc, z) => acc + (z.wild?.pool?.length || 0) + (z.boss?.encounters?.length || 0), 0);
     return `
-      <button class="course-card ${lobbyCourse === c.slug ? 'active' : ''}" data-course="${c.slug}">
+      <button type="button" class="course-card ${lobbyCourse === c.slug ? 'active' : ''}" data-course="${c.slug}">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
           <strong>📘 ${esc(c.title)}</strong>
           <span class="pill" style="font-size:0.72rem;background:${bCnt === 6 ? '#bbf7d0' : '#fef08a'};">🏅 ${bCnt}/6</span>
@@ -3520,27 +4519,20 @@ function renderLobbyCards() {
   }).join('');
   cw.querySelectorAll('.course-card').forEach(btn => btn.addEventListener('click', () => {
     lobbyCourse = btn.dataset.course;
-    renderLobbyCards();
+    renderLobbyCourses();
   }));
 }
 
-function slugifyHandle(name) {
-  return String(name || 'player').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 32) || 'player';
-}
-
 async function applyLobbyAndStart(goOnline) {
-  const disp = (document.getElementById('lb-name').value || '').trim() || 'Hiệp Sĩ SGU';
+  const disp = (document.getElementById('lb-name').value || '').trim() || profile.displayName;
   profile.displayName = disp;
-  profile.handle = slugifyHandle(disp);
-  profile.preset = lobbyPreset;
   profile.courseSlug = lobbyCourse;
   profile.roomCode = (document.getElementById('lb-room').value || 'SGU-TEAM15').trim().toUpperCase();
   profile.supabaseUrl = (document.getElementById('lb-sb-url').value || '').trim();
   profile.supabaseKey = (document.getElementById('lb-sb-key').value || '').trim();
-  profile.configured = true;
   saveProfile();
+  saveAccountMeta(profile.handle, { displayName: profile.displayName, courseSlug: profile.courseSlug });
 
-  // Load independent save for (handle, courseSlug)
   save = readCourseSave(profile.handle, profile.courseSlug) || defaultCourseSave();
   moveAnim.active = false; cam.snap = true;
   closeModal('modal-lobby');
@@ -3555,10 +4547,58 @@ async function applyLobbyAndStart(goOnline) {
   }
 }
 
+document.getElementById('btn-change-pw').addEventListener('click', async () => {
+  const oldPw = document.getElementById('pw-old').value;
+  const newPw = document.getElementById('pw-new').value;
+  const msgEl = document.getElementById('pw-msg');
+  if (!oldPw || newPw.length < 4) {
+    msgEl.style.color = '#be123c';
+    msgEl.textContent = '⚠️ Nhập mật khẩu cũ và mật khẩu mới (tối thiểu 4 ký tự)!';
+    SFX.wrong();
+    return;
+  }
+  const cli = ensureSbClient();
+  let cloudHandled = false;
+  if (cli) {
+    try {
+      const { data, error } = await cli.rpc('fn_change_password', {
+        p_username: profile.username,
+        p_old_password: oldPw,
+        p_new_password: newPw
+      });
+      if (!error && data && typeof data.ok === 'boolean') {
+        cloudHandled = true;
+        if (!data.ok) {
+          msgEl.style.color = '#be123c';
+          msgEl.textContent = '⚠️ ' + (data.error || 'Đổi mật khẩu thất bại!');
+          SFX.wrong();
+          return;
+        }
+      }
+    } catch {}
+  }
+  if (!cloudHandled) {
+    const acc = BUILTIN_ACCOUNTS.find(a => a.handle === profile.handle);
+    const meta = readAccountMeta(profile.handle);
+    if (oldPw !== (meta.localPass || acc.defaultPass)) {
+      msgEl.style.color = '#be123c';
+      msgEl.textContent = '⚠️ Mật khẩu hiện tại không đúng!';
+      SFX.wrong();
+      return;
+    }
+  }
+  saveAccountMeta(profile.handle, { localPass: newPw });
+  document.getElementById('pw-old').value = '';
+  document.getElementById('pw-new').value = '';
+  msgEl.style.color = '#15803d';
+  msgEl.textContent = '✅ Đổi mật khẩu thành công!';
+  SFX.win();
+});
+
 document.getElementById('btn-lobby').addEventListener('click', openLobbyModal);
 document.getElementById('btn-lb-online').addEventListener('click', () => {
   if (!document.getElementById('lb-sb-url').value.trim() || !document.getElementById('lb-sb-key').value.trim()) {
-    alert('Để bật Online Multiplayer, hãy dán Supabase Project URL & Anon Key (0đ — xem file HUONG_DAN_DEPLOY_0_DONG.md), hoặc bấm "💻 Chơi Offline Ngay"!');
+    alert('Để bật Online Multiplayer, hãy dán Supabase Project URL & Publishable Key, hoặc bấm "💻 Chơi Offline"!');
     return;
   }
   applyLobbyAndStart(true);
@@ -3579,7 +4619,6 @@ async function openLeaderboard() {
       }
     } catch {}
   }
-  // Local multi-course progress summary fallback
   const rows = COURSES.map(c => {
     const cs = readCourseSave(profile.handle, c.slug);
     const bCnt = cs ? Object.values(cs.badges || {}).filter(Boolean).length : 0;
@@ -3595,12 +4634,12 @@ document.getElementById('btn-leaderboard').addEventListener('click', openLeaderb
 
 // SAVE / EXPORT / IMPORT JSON
 document.getElementById('btn-save').addEventListener('click', () => {
-  document.getElementById('save-info').innerHTML = `Nhân vật: <strong>${esc(profile.displayName)}</strong> • Khóa: <strong>${esc(getCourse().shortTitle)}</strong> • Lưu tự động tại: <code>${save.updatedAt}</code>`;
+  document.getElementById('save-info').innerHTML = `Tài khoản: <strong>${esc(profile.username)}</strong> (${esc(profile.displayName)}) • Khóa: <strong>${esc(getCourse().shortTitle)}</strong> • Lưu tự động tại: <code>${save.updatedAt}</code>`;
   document.getElementById('save-json').value = '';
   openModal('modal-save');
 });
 document.getElementById('btn-exp').addEventListener('click', () => {
-  const s = JSON.stringify({ profile: { handle: profile.handle, displayName: profile.displayName, preset: profile.preset, courseSlug: profile.courseSlug }, save });
+  const s = JSON.stringify({ profile: { handle: profile.handle, displayName: profile.displayName, preset: profile.preset, courseSlug: profile.courseSlug, avatarCfg: profile.avatarCfg }, save });
   const b = document.getElementById('save-json'); b.value = s; b.select();
   try { navigator.clipboard.writeText(s); } catch {}
   SFX.coin(); alert('Đã xuất & copy mã Save!');
@@ -3623,12 +4662,40 @@ document.getElementById('btn-chat-send').addEventListener('click', sendGroupChat
 document.getElementById('chat-input').addEventListener('keydown', e => { if (e.key === 'Enter') sendGroupChat(); });
 
 // =========================================================================
-// INIT
+// INIT (RESTORE REMEMBERED ACCOUNT SESSION OR OPEN LOGIN SCREEN)
 // =========================================================================
-persistSave(false);
-showZoneToast(`${getCourse().shortTitle} • ${getZone().name}`);
-if (profile.supabaseUrl && profile.supabaseKey) connectMultiplayer();
-if (!profile.configured) openLobbyModal();
+updateTimePill();
+(() => {
+  try {
+    const rawSess = localStorage.getItem(SESSION_KEY);
+    if (rawSess) {
+      const sess = JSON.parse(rawSess);
+      const acc = BUILTIN_ACCOUNTS.find(a => a.handle === sess.handle);
+      if (acc) {
+        const meta = readAccountMeta(acc.handle);
+        profile.handle = acc.handle;
+        profile.username = acc.username;
+        profile.mssv = acc.mssv;
+        profile.displayName = meta.displayName || acc.displayName;
+        profile.preset = acc.preset;
+        profile.courseSlug = meta.courseSlug || acc.defaultCourse;
+        profile.avatarCfg = meta.avatarCfg;
+        profile.firstLoginDone = Boolean(meta.firstLoginDone);
+        if (sess.roomCode) profile.roomCode = sess.roomCode;
+        saveProfile();
+        save = readCourseSave(profile.handle, profile.courseSlug) || defaultCourseSave();
+        isLoggedIn = true;
+        persistSave(false);
+        if (profile.supabaseUrl && profile.supabaseKey) connectMultiplayer();
+        if (!profile.firstLoginDone) openSkinModal(true);
+        else showZoneToast(`Chào mừng trở lại, ${profile.displayName}! (${getCourse().shortTitle})`);
+        return;
+      }
+    }
+  } catch {}
+  persistSave(false);
+  openAuthModal();
+})();
 requestAnimationFrame(gameLoop);
 
 </script>
