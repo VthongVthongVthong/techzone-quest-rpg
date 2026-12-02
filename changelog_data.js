@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.2.4';
+  const APP_VERSION = '0.2.5';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.2.5',
+      date: '02/12/2026',
+      title: 'Vào Trong Nội Thất Pet Shop, Quầy Trà Sữa Ngoài Trời & 🎒 Túi Đồ Bật/Tắt Pet!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Bước thẳng qua cửa 🐾 Pet Shop SGU ở Zone 2 để vào hẳn không gian nội thất 16-bit bên trong: có Cô Chủ Pet Shop đứng quầy lễ tân, chuồng Mèo Trắng/Mèo Đen, đệm Chó Trắng/Chó Đen và cành đậu Chim Vàng Anh sống động!' },
+        { tag: 'MỚI', text: 'Thiết kế lại Trà Sữa Mart (Zone 1 & Zone 4) thành 🧋 Quầy Trà Sữa ngoài trời siêu xinh có mái bạt sọc hồng-kem, dây đèn nhấp nháy, logo ly trà sữa trân châu, kệ topping và quầy gỗ phục vụ trực tiếp!' },
+        { tag: 'MỚI', text: 'Thêm nút 🎒 Túi Đồ (phím tắt B) ngay trên thanh công cụ pixel: cho phép bật/tắt nhanh thú cưng, đổi qua lại giữa các bé Pet đã mua ở bất kỳ đâu và kiểm tra toàn bộ vật phẩm chiến đấu trong túi!' }
+      ]
+    },
     {
       version: '0.2.4',
       date: '02/12/2026',
       title: 'Cửa Hàng Thú Cưng (Pet Shop) Tại Zone 2 — 5 Bé Pet 16-Bit & Chim Đậu Vai!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Khai trương 🐾 Cửa Hàng Pet Shop SGU ngay tại Zone 2 (cạnh trục đường vàng phía Đông Bắc) với NPC Cô Chủ Pet Shop và tòa nhà pixel 16-bit có mái dấu chân vàng!' },
         { tag: 'MỚI', text: '5 thú cưng đồng giá 500 Xu/bé: 🐱 Mèo Trắng (Bông), 🐈‍⬛ Mèo Đen (Mực), 🐶 Chó Trắng (Cún Sữa), 🐕 Chó Đen (Milo) và 🐦 Chim Vàng Anh (Chíp).' },

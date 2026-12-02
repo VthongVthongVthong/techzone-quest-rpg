@@ -8,10 +8,10 @@
   <meta http-equiv="Expires" content="0" />
   <title>TechZone Quest</title>
   <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="./manifest.json?v=0.2.4-mx669xel" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.2.4-mx669xel" />
+  <link rel="manifest" href="./manifest.json?v=0.2.5-mx66o9ku" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.2.5-mx66o9ku" />
   <script>
-    window.APP_BUILD_ID = "0.2.4-mx669xel";
+    window.APP_BUILD_ID = "0.2.5-mx66o9ku";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1280,6 +1280,22 @@
         </svg>
         <span class="px-icon-lbl">Tư Thế [V]</span>
       </button>
+      <!-- Pixel Backpack: Túi Đồ & Bật/Tắt Pet [B] -->
+      <button type="button" class="px-icon-btn" id="btn-bag" title="Túi Đồ &amp; Bật/Tắt Thú Cưng (Phím B)">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="5" y="1" width="6" height="2" fill="#78350f"/>
+          <rect x="3" y="3" width="10" height="11" fill="#92400e"/>
+          <rect x="4" y="4" width="8" height="9" fill="#d97706"/>
+          <rect x="4" y="4" width="8" height="3" fill="#f59e0b"/>
+          <rect x="5" y="8" width="6" height="4" fill="#b45309"/>
+          <rect x="7" y="7" width="2" height="2" fill="#fef08a"/>
+          <rect x="2" y="6" width="2" height="6" fill="#78350f"/>
+          <rect x="12" y="6" width="2" height="6" fill="#78350f"/>
+        </svg>
+        <span class="px-badge" id="bag-count">0</span>
+        <span class="px-icon-lbl">Túi Đồ [B]</span>
+      </button>
+
       <!-- Pixel Notebook: Sổ Tay Kiến Thức & Database -->
       <button type="button" class="px-icon-btn" id="btn-pokedex" title="Sổ Tay Kiến Thức &amp; Database">
         <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
@@ -1652,13 +1668,32 @@
 <div class="modal-bg" id="modal-shop">
   <div class="battle-modal small-modal">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h2 style="margin:0;font-size:1.1rem;">🛒 Tiệm Trà Sữa &amp; Vật Phẩm SGU</h2>
+      <h2 style="margin:0;font-size:1.1rem;">🧋 Quầy Trà Sữa &amp; Vật Phẩm SGU</h2>
       <button class="c-btn sm coral" onclick="closeModal('modal-shop')">✕</button>
     </div>
     <p style="margin:0 0 10px;font-weight:800;">Ví hiện có: <span id="shop-coins" style="color:#b45309;">0 Xu</span></p>
     <div class="shop-row"><div><strong>🧃 Trà Sữa Full Topping</strong><div style="font-size:0.8rem;color:#475569;">Hồi ngay +1 ❤️ HP trong trận chiến.</div></div><button class="c-btn sm mint" onclick="buyItem('heal',40)">🪙 40 Xu</button></div>
     <div class="shop-row"><div><strong>🔎 Kính Lúp Soi Code</strong><div style="font-size:0.8rem;color:#475569;">Loại 2 đáp án sai / Hiện gợi ý từ khóa khi gõ code!</div></div><button class="c-btn sm blue" onclick="buyItem('hint',50)">🪙 50 Xu</button></div>
     <div class="shop-row"><div><strong>🛡️ Khiên Chống Trừ Điểm</strong><div style="font-size:0.8rem;color:#475569;">Miễn nhiễm 1 lần sai không mất ❤️!</div></div><button class="c-btn sm purple" onclick="buyItem('shield',60)">🪙 60 Xu</button></div>
+  </div>
+</div>
+
+<!-- ==================== BAG / INVENTORY & PET TOGGLE MODAL ==================== -->
+<div class="modal-bg" id="modal-bag">
+  <div class="battle-modal" style="max-width:580px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h2 style="margin:0;font-size:1.12rem;color:#92400e;">🎒 Túi Đồ &amp; Thú Cưng Của Bạn</h2>
+      <button class="c-btn sm coral" onclick="closeModal('modal-bag')">✕</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding:7px 10px;background:#fefce8;border:2.5px solid var(--ink);border-radius:10px;">
+      <div style="font-weight:900;font-size:0.88rem;">💰 Ví hiện có: <span id="bag-coins" style="color:#b45309;">0 Xu</span></div>
+      <div style="font-size:0.76rem;color:#475569;font-weight:800;">Phím tắt: <code>B</code> • Bật / Tắt Pet mọi lúc mọi nơi!</div>
+    </div>
+    <div style="font-weight:900;font-size:0.86rem;color:#065f46;margin:6px 0 5px;">🐾 Thú Cưng (Bật / Tắt / Đổi Pet)</div>
+    <div id="bag-pet-status" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;padding:6px 10px;background:#ecfdf5;border:2px solid #10b981;border-radius:9px;font-size:0.81rem;font-weight:800;"></div>
+    <div id="bag-pet-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;"></div>
+    <div style="font-weight:900;font-size:0.86rem;color:#1e3a8a;margin:4px 0 5px;">🧃 Vật Phẩm Chiến Đấu Trong Túi</div>
+    <div id="bag-item-list" style="display:flex;flex-direction:column;gap:6px;"></div>
   </div>
 </div>
 
@@ -1779,15 +1814,15 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.2.4-mx669xel so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.2.5-mx66o9ku so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.2.4-mx669xel"></script>
-<script src="./courses_data.js?v=0.2.4-mx669xel"></script>
-<script src="./exam_bank.js?v=0.2.4-mx669xel"></script>
-<script src="./member_db_guides.js?v=0.2.4-mx669xel"></script>
-<script src="./code_previews.js?v=0.2.4-mx669xel"></script>
-<script src="./changelog_data.js?v=0.2.4-mx669xel"></script>
-<script src="./world_map_ui.js?v=0.2.4-mx669xel"></script>
+<script src="./config.js?v=0.2.5-mx66o9ku"></script>
+<script src="./courses_data.js?v=0.2.5-mx66o9ku"></script>
+<script src="./exam_bank.js?v=0.2.5-mx66o9ku"></script>
+<script src="./member_db_guides.js?v=0.2.5-mx66o9ku"></script>
+<script src="./code_previews.js?v=0.2.5-mx66o9ku"></script>
+<script src="./changelog_data.js?v=0.2.5-mx66o9ku"></script>
+<script src="./world_map_ui.js?v=0.2.5-mx66o9ku"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -3179,36 +3214,79 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     ctx.fillStyle = O; ctx.fillRect(sx + 76, sy + 82, 40, 46);
     ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 79, sy + 85, 16, 42); ctx.fillRect(sx + 97, sy + 85, 16, 42);
   } else if (st.kind === 'shop_boba') {
-    // 4x4 tiles = 128x128 px Boba Milk Tea PokéMart!
+    // 4x4 tiles = 128x128 px Open-Air 16-Bit Boba Street Stall (Quầy Trà Sữa)!
     const w = 4 * S, h = 4 * S;
-    ctx.fillStyle = 'rgba(23,21,46,0.28)'; ctx.fillRect(sx + 4, sy + h - 8, w - 4, 12);
-    // Roof
-    ctx.fillStyle = O; ctx.fillRect(sx - 2, sy + 8, w + 4, 44);
-    ctx.fillStyle = '#be123c'; ctx.fillRect(sx + 2, sy + 12, w - 4, 36);
-    ctx.fillStyle = '#fb7185'; ctx.fillRect(sx + 6, sy + 15, w - 12, 10);
-    // Café Wall
-    ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 52, w - 8, h - 52);
-    ctx.fillStyle = '#fff1f2'; ctx.fillRect(sx + 8, sy + 54, w - 16, h - 58);
-    // Striped Awning
+    // Soft ground shadow under stall
+    ctx.fillStyle = 'rgba(23,21,46,0.26)'; ctx.fillRect(sx + 6, sy + h - 8, w - 10, 12);
+    // Cute giant Pixel Boba Cup emblem sitting atop the stall canopy!
+    ctx.fillStyle = O; ctx.fillRect(sx + 53, sy + 6, 22, 24);
+    ctx.fillStyle = '#fef3c7'; ctx.fillRect(sx + 56, sy + 9, 16, 18);
+    ctx.fillStyle = '#f59e0b'; ctx.fillRect(sx + 56, sy + 16, 16, 11); // milk tea
+    // Tapioca pearls inside cup logo
+    ctx.fillStyle = '#1e1b4b';
+    ctx.fillRect(sx + 58, sy + 23, 3, 3); ctx.fillRect(sx + 63, sy + 24, 3, 3); ctx.fillRect(sx + 68, sy + 23, 3, 3);
+    // Lid & angled pink straw
+    ctx.fillStyle = O; ctx.fillRect(sx + 51, sy + 6, 26, 5);
+    ctx.fillStyle = '#fb7185'; ctx.fillRect(sx + 53, sy + 7, 22, 3);
+    ctx.fillStyle = O; ctx.fillRect(sx + 65, sy - 2, 5, 9);
+    ctx.fillStyle = '#ec4899'; ctx.fillRect(sx + 66, sy - 1, 3, 8);
+    // Open-air wooden back panel & menu shelves (between corner posts)
+    ctx.fillStyle = O; ctx.fillRect(sx + 10, sy + 52, w - 20, 44);
+    ctx.fillStyle = '#fff7ed'; ctx.fillRect(sx + 13, sy + 55, w - 26, 38);
+    ctx.fillStyle = '#fed7aa'; ctx.fillRect(sx + 13, sy + 55, w - 26, 10);
+    // Little wooden menu chalkboard + syrup/topping bottles on back shelf
+    ctx.fillStyle = O; ctx.fillRect(sx + 18, sy + 60, 34, 24);
+    ctx.fillStyle = '#064e3b'; ctx.fillRect(sx + 20, sy + 62, 30, 20);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 23, sy + 65, 22, 2);
+    ctx.fillStyle = '#fda4af'; ctx.fillRect(sx + 23, sy + 70, 18, 2);
+    ctx.fillStyle = '#86efac'; ctx.fillRect(sx + 23, sy + 75, 20, 2);
+    // Colorful topping & syrup jars on right shelf
+    ctx.fillStyle = '#92400e'; ctx.fillRect(sx + 58, sy + 75, 48, 3);
+    ctx.fillStyle = '#f59e0b'; ctx.fillRect(sx + 62, sy + 65, 8, 10);
+    ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 74, sy + 65, 8, 10);
+    ctx.fillStyle = '#fb7185'; ctx.fillRect(sx + 86, sy + 65, 8, 10);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 97, sy + 67, 7, 8);
+    // Sturdy Left & Right Wooden Corner Posts supporting the canopy
+    ctx.fillStyle = O; ctx.fillRect(sx + 8, sy + 48, 10, 74); ctx.fillRect(sx + w - 18, sy + 48, 10, 74);
+    ctx.fillStyle = '#b45309'; ctx.fillRect(sx + 10, sy + 50, 6, 70); ctx.fillRect(sx + w - 16, sy + 50, 6, 70);
+    ctx.fillStyle = '#f59e0b'; ctx.fillRect(sx + 11, sy + 50, 2, 70); ctx.fillRect(sx + w - 15, sy + 50, 2, 70);
+    // Striped Rose-Pink & Cream Canopy Awning
+    ctx.fillStyle = O; ctx.fillRect(sx + 2, sy + 28, w - 4, 28);
     for (let i = 0; i < 8; i++) {
-      ctx.fillStyle = i % 2 === 0 ? '#e11d48' : '#ffffff';
-      ctx.fillRect(sx + 4 + i * 15, sy + 50, 15, 16);
+      ctx.fillStyle = i % 2 === 0 ? '#e11d48' : '#fff1f2';
+      ctx.fillRect(sx + 4 + i * 15, sy + 30, 15, 22);
+      // Scalloped valance drops
+      ctx.fillStyle = i % 2 === 0 ? '#be123c' : '#fecdd3';
+      ctx.fillRect(sx + 5 + i * 15, sy + 52, 13, 5);
     }
-    ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 66, w - 8, 3);
-    // Sign
-    ctx.fillStyle = O; ctx.fillRect(sx + 22, sy + 24, 84, 18);
-    ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 24, sy + 26, 80, 14);
-    ctx.fillStyle = O; ctx.font = 'bold 9px Segoe UI, sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('🧋 TRÀ SỮA MART', sx + 64, sy + 36);
-    // Shop Window + Door
-    ctx.fillStyle = O; ctx.fillRect(sx + 16, sy + 76, 44, 30);
-    ctx.fillStyle = '#bae6fd'; ctx.fillRect(sx + 19, sy + 79, 38, 24);
-    // Little boba cups on display
-    ctx.fillStyle = '#f59e0b'; ctx.fillRect(sx + 24, sy + 90, 9, 11);
-    ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 38, sy + 90, 9, 11);
-    ctx.fillStyle = O; ctx.fillRect(sx + 74, sy + 78, 32, 50);
-    ctx.fillStyle = '#9f1239'; ctx.fillRect(sx + 77, sy + 81, 26, 46);
-    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 97, sy + 102, 4, 4);
+    // Twinkling Warm String Fairy Lights under Awning!
+    const bulbPhase = Math.floor(tick / 16) % 2;
+    for (let i = 0; i < 5; i++) {
+      const bx = sx + 18 + i * 22, by = sy + 57;
+      ctx.fillStyle = (i + bulbPhase) % 2 === 0 ? '#fef08a' : '#f97316';
+      ctx.fillRect(bx, by, 4, 4);
+    }
+    // Signboard on Awning: "🧋 QUẦY TRÀ SỮA"
+    ctx.fillStyle = O; ctx.fillRect(sx + 16, sy + 33, 96, 16);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 18, sy + 35, 92, 12);
+    ctx.fillStyle = '#881337'; ctx.font = 'bold 9px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('🧋 QUẦY TRÀ SỮA', sx + 64, sy + 44);
+    // Wide Wooden Serving Counter (Open-Air Front Bar!)
+    ctx.fillStyle = O; ctx.fillRect(sx + 6, sy + 88, w - 12, 36);
+    ctx.fillStyle = '#fde68a'; ctx.fillRect(sx + 8, sy + 90, w - 16, 7); // counter tabletop
+    ctx.fillStyle = '#d97706'; ctx.fillRect(sx + 9, sy + 97, w - 18, 25); // wood front panels
+    ctx.fillStyle = '#b45309';
+    for (let px = sx + 18; px < sx + w - 16; px += 14) ctx.fillRect(px, sy + 99, 2, 21);
+    // Decorative pink banner on front of counter
+    ctx.fillStyle = '#fb7185'; ctx.fillRect(sx + 26, sy + 104, 76, 12);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 8px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('BOBA • 40 XU', sx + 64, sy + 113);
+    // 3 Fresh Pixel Boba Cups ready on the counter!
+    [[sx + 22, '#f59e0b'], [sx + 58, '#4ade80'], [sx + 94, '#fb7185']].forEach(([cx, col]) => {
+      ctx.fillStyle = O; ctx.fillRect(cx, sy + 81, 10, 11);
+      ctx.fillStyle = col; ctx.fillRect(cx + 1, sy + 83, 8, 8);
+      ctx.fillStyle = '#17152e'; ctx.fillRect(cx + 4, sy + 76, 2, 6);
+    });
   } else if (st.kind === 'shop_pet') {
     // 4x4 tiles = 128x128 px Cozy 16-Bit Pixel Pet Shop (Cửa Hàng Thú Cưng)!
     const w = 4 * S, h = 4 * S;
@@ -5005,7 +5083,7 @@ function forceKickLogout(reasonMsg) {
   clearAutoPath();
   if (typeof stopExamSpeech === 'function') stopExamSpeech();
   closeDialogue();
-  ['modal-battle', 'modal-exam', 'modal-skin', 'modal-lobby', 'modal-inspector', 'modal-pokedex', 'modal-shop', 'modal-petshop', 'modal-save', 'modal-leaderboard'].forEach(id => {
+  ['modal-battle', 'modal-exam', 'modal-skin', 'modal-lobby', 'modal-inspector', 'modal-pokedex', 'modal-shop', 'modal-petshop', 'modal-bag', 'modal-save', 'modal-leaderboard'].forEach(id => {
     try { closeModal(id); } catch {}
   });
   battleOpen = false;
@@ -5244,6 +5322,7 @@ function updateHUD() {
   document.getElementById('hud-badges').textContent = `🏅 ${badgeCnt}/6 Huy Hiệu`;
   document.getElementById('dex-count').textContent = dexCnt;
   document.getElementById('shop-coins').textContent = `${save.coins} Xu`;
+  if (typeof updateBagDockBadge === 'function') updateBagDockBadge();
 
   const z = getZone();
   const m = getZoneMastery(z);
@@ -5251,7 +5330,7 @@ function updateHUD() {
 
   const energyPill = document.getElementById('hud-energy');
   const ttlSuffix = (!z.isIndoor && m.nextExpireMs !== null) ? ` (⏳ ${formatEnergyTtl(m.nextExpireMs)})` : '';
-  energyPill.textContent = z.isClassroom ? '🏫 Phòng Thi Thử' : (z.isIndoor ? '🏠 Trong Nhà' : `⚡ ${Math.min(m.wildDone, m.wildReq)}/${m.wildReq} Bụi Cỏ${ttlSuffix}`);
+  energyPill.textContent = z.isClassroom ? '🏫 Phòng Thi Thử' : (z.isPetShopRoom ? '🐾 Cửa Hàng Pet' : (z.isIndoor ? '🏠 Trong Nhà' : `⚡ ${Math.min(m.wildDone, m.wildReq)}/${m.wildReq} Bụi Cỏ${ttlSuffix}`));
   energyPill.title = 'Mỗi ⚡ năng lượng bụi cỏ có hiệu lực 8 tiếng kể từ lúc săn để giúp bạn ôn lại kiến thức chống quên!';
 
   const ql = document.getElementById('quest-log');
@@ -5269,6 +5348,13 @@ function updateHUD() {
       <div>💻 Có thể đi ngồi vào <strong>4 bàn laptop hàng ngang</strong> cùng bạn bè!</div>
       <div>🚪 Bước xuống <strong>Thảm Xanh</strong> phía dưới để ra <strong>ZONE 1</strong>.</div>
       ${bestHtml}
+    `;
+  } else if (z.isPetShopRoom) {
+    ql.innerHTML = `
+      ${storyBox}
+      <div>🐾 Nói chuyện với <strong>Cô Chủ Pet Shop</strong> (hoặc bấm vào Quầy lễ tân / chuồng thú cưng) để nhận nuôi Pet (<strong>500 Xu/bé</strong>)!</div>
+      <div>🎒 Bấm nút <strong>Túi Đồ (phím B)</strong> để bật/tắt hoặc đổi Pet bất cứ lúc nào!</div>
+      <div>🚪 Bước xuống <strong>Thảm Xanh Ngọc</strong> phía dưới để quay ra <strong>ZONE 2</strong>.</div>
     `;
   } else if (z.isIndoor) {
     const momId = z.npcs[0].id;
@@ -5312,10 +5398,10 @@ function updateHUD() {
   getZones().forEach(zn => {
     const b = document.createElement('button');
     b.className = 'zj-btn' + (zn.id === save.zoneId ? ' active' : '');
-    const locked = !zn.isIndoor && zn.id > save.unlockedZone;
+    const locked = zn.isPetShopRoom ? (save.unlockedZone < 2) : (!zn.isIndoor && zn.id > save.unlockedZone);
     b.disabled = locked;
-    b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isIndoor ? '🏠 Phòng Riêng' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' '));
-    b.addEventListener('click', () => { closeModal('modal-questmap'); warpToZone(zn.id, zn.spawn.x, zn.spawn.y, zn.isClassroom ? 'up' : (zn.isIndoor ? 'down' : 'right')); });
+    b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isPetShopRoom ? (locked ? '🔒 🐾 Pet Shop (Z2)' : '🐾 Pet Shop (Z2)') : (zn.isIndoor ? '🏠 Phòng Riêng' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' ')));
+    b.addEventListener('click', () => { closeModal('modal-questmap'); warpToZone(zn.id, zn.spawn.x, zn.spawn.y, (zn.isClassroom || zn.isPetShopRoom) ? 'up' : (zn.isIndoor ? 'down' : 'right')); });
     zjl.appendChild(b);
   });
 
@@ -5531,6 +5617,7 @@ function isSolid(x, y) {
   if (x < 0 || x >= cols || y < 0 || y >= rows) return true;
   const ch = z.map[y][x];
   if (z.isClassroom) { if (['W', 'I', 'C', 'M', 'D', 'P', 'S'].includes(ch)) return true; }
+  else if (z.isPetShopRoom) { if (['W', 'I', 'M', 'P', 'A', 'B', 'T', 'G'].includes(ch)) return true; }
   else if (z.isIndoor) { if (['W', 'I', 'B', 'K', 'S', 'V', 'P'].includes(ch)) return true; }
   else {
     if (['#', '-', 'L', 'T'].includes(ch)) return true;
@@ -5609,6 +5696,13 @@ function triggerWildEncounter(zone) {
 
 function interactIndoorTile(ch) {
   const z = getZone();
+  if (z.isPetShopRoom) {
+    if (['M', 'A', 'B', 'T', 'G'].includes(ch)) {
+      if (typeof openPetShopModal === 'function') openPetShopModal();
+      return true;
+    }
+    return false;
+  }
   if (z.isClassroom) {
     if (ch === 'S') { showExamRulesBoard(); return true; }
     if (ch === 'D') { SFX.coin(); openInspector(); return true; }
@@ -5724,11 +5818,15 @@ cv.addEventListener('click', e => {
     if (bossPath === null) { SFX.wrong(); return; }
     if (bossPath.length === 0) { clearAutoPath(); onArrive(); return; }
     SFX.step(); autoPath = { steps: bossPath, goal: { x: z.boss.x, y: z.boss.y }, color: col, onArrive }; return;
+  } else if (z.isPetShopRoom && ['M', 'A', 'B', 'T', 'G'].includes(z.map[gy][gx])) {
+    acceptAdj = true; col = '#10b981';
+    const ch = z.map[gy][gx];
+    onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
   } else if (z.isClassroom && ['S', 'D', 'M'].includes(z.map[gy][gx])) {
     acceptAdj = true; col = '#facc15';
     const ch = z.map[gy][gx];
     onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
-  } else if (z.isIndoor && !z.isClassroom && ['K', 'S', 'B', 'V'].includes(z.map[gy][gx])) {
+  } else if (z.isIndoor && !z.isClassroom && !z.isPetShopRoom && ['K', 'S', 'B', 'V'].includes(z.map[gy][gx])) {
     acceptAdj = true; col = '#facc15';
     const ch = z.map[gy][gx];
     onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
@@ -5760,6 +5858,12 @@ document.addEventListener('keydown', e => {
   if (!isLoggedIn || skinModalOpen || examModalOpen) return;
   if (document.activeElement && (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT')) return;
   if (e.code === 'KeyF' && !battleOpen && !dialogueOpen) { toggleFullscreen(); return; }
+  if (e.code === 'KeyB' && !battleOpen && !dialogueOpen) {
+    const bm = document.getElementById('modal-bag');
+    if (bm && bm.classList.contains('open')) closeModal('modal-bag');
+    else if (typeof openBagModal === 'function') openBagModal();
+    return;
+  }
   if (battleOpen) return;
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) {
@@ -6001,7 +6105,9 @@ function drawWorld(dt60 = 1) {
   const startC = Math.max(0, Math.floor(ox / TILE) - 1), endC = Math.min(cols - 1, Math.ceil((ox + VIEW_W) / TILE) + 1);
   const startR = Math.max(0, Math.floor(oy / TILE) - 1), endR = Math.min(rows - 1, Math.ceil((oy + VIEW_H) / TILE) + 1);
 
-  if (z.isClassroom) {
+  if (z.isPetShopRoom) {
+    if (typeof drawPetShopInteriorRoom === 'function') drawPetShopInteriorRoom(ctx, z, cols, rows, ox, oy, tick);
+  } else if (z.isClassroom) {
     const rx0 = -ox, ry0 = -oy, rw = cols * TILE, rh = rows * TILE;
     ctx.fillStyle = '#0f172a'; ctx.fillRect(rx0 - 8, ry0 - 8, rw + 16, rh + 16);
     ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 4; ctx.strokeRect(rx0 - 4, ry0 - 4, rw + 8, rh + 8);
@@ -6850,8 +6956,10 @@ document.getElementById('btn-pokedex').addEventListener('click', () => {
   openModal('modal-pokedex');
 });
 
-// SHOP
+// SHOP & BAG
 document.getElementById('btn-shop').addEventListener('click', () => { updateHUD(); openModal('modal-shop'); });
+const btnBagEl = document.getElementById('btn-bag');
+if (btnBagEl) btnBagEl.addEventListener('click', () => { if (typeof openBagModal === 'function') openBagModal(); });
 function buyItem(k, p) {
   if (save.coins < p) { SFX.wrong(); alert('Chưa đủ Xu! Săn Quái bụi cỏ, nói chuyện NPC hoặc đánh Boss để kiếm Xu nhé.'); return; }
   save.coins -= p; save.items[k] = (save.items[k] || 0) + 1; SFX.coin(); persistSave();
@@ -9737,6 +9845,7 @@ function buyPet(petId) {
   if (typeof broadcastMyState === 'function') broadcastMyState();
   if (typeof showZoneToast === 'function') showZoneToast(`🐾 Đã nhận nuôi ${pet.name}! Bé đang đi cùng bạn rồi!`);
   renderPetShopModal();
+  if (typeof updateBagDockBadge === 'function') updateBagDockBadge();
 }
 
 function equipPet(petId) {
@@ -9749,6 +9858,7 @@ function equipPet(petId) {
   if (typeof broadcastMyState === 'function') broadcastMyState();
   if (typeof showZoneToast === 'function') showZoneToast(`🐾 Đã gọi ${pet.name} đồng hành!`);
   renderPetShopModal();
+  if (typeof updateBagDockBadge === 'function') updateBagDockBadge();
 }
 
 function unequipPet() {
@@ -9760,6 +9870,279 @@ function unequipPet() {
   if (typeof broadcastMyState === 'function') broadcastMyState();
   if (typeof showZoneToast === 'function') showZoneToast('🐾 Đã cất thú cưng về nhà nghỉ ngơi.');
   renderPetShopModal();
+  renderBagModal();
+}
+
+// =========================================================================
+// COZY 16-BIT PET SHOP INTERIOR TILES (ZONE 98)
+// =========================================================================
+let PETSHOP_TILES = null;
+function ensurePetShopTiles() {
+  if (PETSHOP_TILES || typeof document === 'undefined') return PETSHOP_TILES;
+  const mk = (w, h, fn) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+    fn((x, y, rw, rh, col) => { g.fillStyle = col; g.fillRect(x, y, rw, rh); });
+    return c;
+  };
+  const O = '#17152e';
+  PETSHOP_TILES = {
+    floor: mk(16, 16, p => {
+      p(0, 0, 16, 16, '#fef3c7');
+      p(0, 0, 8, 8, '#fde68a'); p(8, 8, 8, 8, '#fde68a');
+      p(0, 7, 16, 1, 'rgba(180,83,9,0.12)'); p(0, 15, 16, 1, 'rgba(180,83,9,0.12)');
+    }),
+    wall: mk(16, 16, p => {
+      p(0, 0, 16, 16, '#ccfbf1');
+      p(0, 0, 16, 3, '#0f766e');
+      p(0, 10, 16, 6, '#14b8a6');
+      p(0, 10, 16, 1, '#0f766e');
+      p(0, 15, 16, 1, O);
+      // Little wallpaper paw dot
+      p(7, 5, 2, 2, '#99f6e4'); p(6, 4, 1, 1, '#5eead4'); p(9, 4, 1, 1, '#5eead4');
+    }),
+    window: mk(16, 16, p => {
+      p(0, 0, 16, 16, '#ccfbf1'); p(0, 0, 16, 3, '#0f766e'); p(0, 15, 16, 1, O);
+      p(2, 3, 12, 10, O); p(3, 4, 10, 8, '#7dd3fc'); p(4, 5, 4, 3, '#e0f2fe');
+      p(7, 4, 2, 8, '#ffffff'); p(3, 7, 10, 2, '#ffffff');
+    }),
+    rug: mk(16, 16, p => {
+      p(0, 0, 16, 16, '#10b981');
+      p(1, 1, 14, 14, '#34d399');
+      p(2, 2, 12, 12, '#6ee7b7');
+      // Subtle gold paw dot in center
+      p(6, 7, 4, 3, '#fef08a'); p(5, 5, 2, 2, '#fef08a'); p(9, 5, 2, 2, '#fef08a');
+    }),
+    exitMat: mk(16, 16, p => {
+      p(0, 0, 16, 16, '#fef3c7');
+      p(1, 3, 14, 11, O); p(2, 4, 12, 9, '#0d9488'); p(3, 5, 10, 7, '#2dd4bf');
+      p(6, 7, 4, 3, '#fef08a');
+    }),
+    counter: mk(16, 16, p => {
+      p(0, 1, 16, 15, O);
+      p(0, 2, 16, 5, '#fef3c7'); p(0, 2, 16, 2, '#ffffff');
+      p(0, 7, 16, 8, '#0d9488'); p(1, 8, 14, 6, '#14b8a6');
+      p(2, 10, 12, 2, '#fef08a');
+    }),
+    penCat: mk(16, 16, p => {
+      p(0, 0, 16, 16, '#fef3c7');
+      p(1, 2, 14, 13, O); p(2, 3, 12, 11, '#fbcfe8'); p(3, 4, 10, 9, '#f472b6');
+      p(4, 5, 8, 7, '#fce7f3');
+    }),
+    penDog: mk(16, 16, p => {
+      p(0, 0, 16, 16, '#fef3c7');
+      p(1, 2, 14, 13, O); p(2, 3, 12, 11, '#bae6fd'); p(3, 4, 10, 9, '#38bdf8');
+      p(4, 5, 8, 7, '#e0f2fe');
+    }),
+    birdStand: mk(16, 16, p => {
+      p(0, 0, 16, 16, '#fef3c7');
+      p(3, 12, 10, 3, O); p(4, 13, 8, 1, '#92400e');
+      p(7, 4, 2, 9, O); p(7, 5, 2, 7, '#b45309');
+      p(2, 4, 12, 3, O); p(3, 5, 10, 1, '#d97706');
+    }),
+    toyShelf: mk(16, 16, p => {
+      p(1, 0, 14, 16, O); p(2, 1, 12, 14, '#b45309');
+      p(3, 2, 10, 5, '#78350f'); p(3, 9, 10, 5, '#78350f');
+      // Colorful pet food bags & balls!
+      p(4, 3, 3, 4, '#fb7185'); p(8, 3, 4, 4, '#38bdf8');
+      p(4, 10, 3, 4, '#facc15'); p(9, 10, 3, 4, '#4ade80');
+    })
+  };
+  return PETSHOP_TILES;
+}
+
+// =========================================================================
+// 🎒 TÚI ĐỒ (INVENTORY & PET TOGGLE BACKPACK MODAL)
+// =========================================================================
+function updateBagDockBadge() {
+  ensureSavePetFields();
+  const b = document.getElementById('bag-count');
+  if (!b || typeof save === 'undefined' || !save) return;
+  const activeDef = getPetDef(save.activePet);
+  if (activeDef) {
+    b.textContent = activeDef.icon;
+  } else {
+    const total = (save.items?.heal || 0) + (save.items?.hint || 0) + (save.items?.shield || 0);
+    b.textContent = String(total);
+  }
+}
+
+function renderBagModal() {
+  ensureSavePetFields();
+  updateBagDockBadge();
+  const coinsEl = document.getElementById('bag-coins');
+  const petStatusEl = document.getElementById('bag-pet-status');
+  const petGridEl = document.getElementById('bag-pet-list');
+  const itemListEl = document.getElementById('bag-item-list');
+  if (!petGridEl || !itemListEl) return;
+
+  if (coinsEl) coinsEl.textContent = `${save.coins || 0} Xu`;
+  const curDef = getPetDef(save.activePet);
+  const ownedCount = save.ownedPets.length;
+
+  if (petStatusEl) {
+    if (curDef) {
+      petStatusEl.innerHTML = `
+        <span>🐾 Đang bật: <strong style="color:#065f46;">${curDef.icon} ${curDef.name}</strong></span>
+        <button class="c-btn sm coral" style="padding:4px 10px;font-size:0.76rem;" onclick="togglePetFromBag('${curDef.id}')">😴 Tắt Pet</button>
+      `;
+    } else if (ownedCount > 0) {
+      const firstId = save.ownedPets[0];
+      const firstDef = getPetDef(firstId);
+      petStatusEl.innerHTML = `
+        <span style="color:#475569;">🐾 Pet đang tắt (Sở hữu ${ownedCount}/${PET_CATALOG.length} bé)</span>
+        <button class="c-btn sm mint" style="padding:4px 10px;font-size:0.76rem;" onclick="togglePetFromBag('${firstId}')">🐾 Bật ${firstDef ? firstDef.icon : 'Pet'}</button>
+      `;
+    } else {
+      const z2Unlocked = (save.unlockedZone || 1) >= 2;
+      petStatusEl.innerHTML = `
+        <span style="color:#475569;">🐾 Chưa có thú cưng — ghé <strong>Pet Shop Zone 2</strong> nhận nuôi (500 Xu/bé)!</span>
+        ${z2Unlocked ? `<button class="c-btn sm blue" style="padding:4px 10px;font-size:0.75rem;" onclick="closeModal('modal-bag');warpToZone(2,26,7,'up')">🗺️ Tới Pet Shop Z2</button>` : ''}
+      `;
+    }
+  }
+
+  const sprites = ensurePetSprites();
+  petGridEl.innerHTML = PET_CATALOG.map(pet => {
+    const owned = save.ownedPets.includes(pet.id);
+    const active = save.activePet === pet.id;
+    const actionBtn = active
+      ? `<button class="c-btn sm coral" style="padding:4px 10px;font-size:0.74rem;" onclick="togglePetFromBag('${pet.id}')">😴 Tắt</button>`
+      : owned
+        ? `<button class="c-btn sm mint" style="padding:4px 10px;font-size:0.74rem;" onclick="togglePetFromBag('${pet.id}')">🐾 Bật</button>`
+        : `<span style="font-size:0.72rem;font-weight:900;color:#64748b;padding:3px 7px;background:#e2e8f0;border:1.5px solid #94a3b8;border-radius:8px;">🔒 500 Xu (Z2)</span>`;
+
+    return `
+      <div class="shop-row" style="align-items:center;gap:9px;padding:7px 9px;${active ? 'background:#ecfdf5;border-color:#10b981;' : (!owned ? 'opacity:0.65;background:#f8fafc;' : '')}">
+        <canvas id="bag-pet-prev-${pet.id}" width="40" height="40" style="width:40px;height:40px;image-rendering:pixelated;background:${owned ? 'linear-gradient(180deg,#e0f2fe,#dcfce7)' : '#e2e8f0'};border:2px solid #17152e;border-radius:8px;flex-shrink:0;"></canvas>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:900;font-size:0.84rem;">${pet.icon} ${pet.name} ${active ? '<span style="color:#059669;font-size:0.72rem;">• ĐANG BẬT</span>' : ''}</div>
+          <div style="font-size:0.74rem;color:#475569;">${pet.id === 'bird' ? 'Bay theo & tự đậu lên vai khi đứng yên!' : 'Chạy theo sát chủ & biết bơi qua hồ!'}</div>
+        </div>
+        <div style="flex-shrink:0;">${actionBtn}</div>
+      </div>
+    `;
+  }).join('');
+
+  if (sprites) {
+    PET_CATALOG.forEach(pet => {
+      const cv = document.getElementById('bag-pet-prev-' + pet.id);
+      if (!cv || !sprites[pet.id]) return;
+      const g = cv.getContext('2d');
+      g.imageSmoothingEnabled = false;
+      g.clearRect(0, 0, 40, 40);
+      const src = pet.id === 'bird' ? sprites.bird.perch : sprites[pet.id].sit;
+      if (src) g.drawImage(src, 4, 4, 32, 32);
+    });
+  }
+
+  const items = [
+    { icon: '🧃', name: 'Trà Sữa Full Topping', count: save.items?.heal || 0, desc: 'Hồi ngay +1 ❤️ HP trong trận chiến.' },
+    { icon: '🔎', name: 'Kính Lúp Soi Code', count: save.items?.hint || 0, desc: 'Loại 2 đáp án sai / hiện gợi ý từ khóa code.' },
+    { icon: '🛡️', name: 'Khiên Chống Trừ Điểm', count: save.items?.shield || 0, desc: 'Miễn nhiễm 1 lần trả lời sai không mất ❤️.' }
+  ];
+  itemListEl.innerHTML = items.map(it => `
+    <div class="shop-row" style="padding:7px 10px;align-items:center;">
+      <div>
+        <strong style="font-size:0.86rem;">${it.icon} ${it.name}</strong>
+        <div style="font-size:0.74rem;color:#475569;">${it.desc}</div>
+      </div>
+      <span style="font-weight:900;font-size:0.88rem;padding:3px 10px;border-radius:999px;background:#fef08a;border:2px solid #17152e;color:#17152e;">x${it.count}</span>
+    </div>
+  `).join('');
+}
+
+function togglePetFromBag(petId) {
+  ensureSavePetFields();
+  if (save.activePet === petId) {
+    unequipPet();
+  } else if (save.ownedPets.includes(petId)) {
+    equipPet(petId);
+  }
+  renderBagModal();
+}
+
+function openBagModal() {
+  ensureSavePetFields();
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  renderBagModal();
+  if (typeof openModal === 'function') openModal('modal-bag');
+}
+
+function drawPetShopInteriorRoom(ctx, z, cols, rows, ox, oy, tickNow) {
+  const PT = ensurePetShopTiles();
+  if (!PT) return;
+  const TILE = 32;
+  const rx0 = -ox, ry0 = -oy, rw = cols * TILE, rh = rows * TILE;
+  ctx.fillStyle = '#042f2e'; ctx.fillRect(rx0 - 8, ry0 - 8, rw + 16, rh + 16);
+  ctx.strokeStyle = '#14b8a6'; ctx.lineWidth = 4; ctx.strokeRect(rx0 - 4, ry0 - 4, rw + 8, rh + 8);
+
+  // Floor, Walls, Windows, Rug, Exit Mat
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
+    if (ch === 'W') ctx.drawImage(PT.wall, sx, sy, TILE, TILE);
+    else if (ch === 'I') ctx.drawImage(PT.window, sx, sy, TILE, TILE);
+    else if (ch === 'C') ctx.drawImage(PT.rug, sx, sy, TILE, TILE);
+    else if (ch === 'E') {
+      ctx.drawImage(PT.exitMat, sx, sy, TILE, TILE);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Segoe UI'; ctx.textAlign = 'center';
+      ctx.fillText('▼', sx + 16, sy + 20 + Math.sin(tickNow * 0.14) * 3);
+    } else ctx.drawImage(PT.floor, sx, sy, TILE, TILE);
+  }
+  // Warm sunlit shafts from top windows
+  ctx.fillStyle = 'rgba(254, 240, 138, 0.14)';
+  ctx.fillRect(2 * TILE - ox, 1 * TILE - oy, 2 * TILE, 2.5 * TILE);
+  ctx.fillRect(10 * TILE - ox, 1 * TILE - oy, 2 * TILE, 2.5 * TILE);
+
+  // Banner on top wall
+  ctx.fillStyle = '#0f172a'; ctx.fillRect(4 * TILE - ox + 6, 0 * TILE - oy + 5, 6 * TILE - 12, 18);
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(4 * TILE - ox + 6, 0 * TILE - oy + 5, 6 * TILE - 12, 18);
+  ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px Consolas, monospace'; ctx.textAlign = 'center';
+  ctx.fillText('🐾 PET SHOP SGU • 500 XU', 7 * TILE - ox, 0 * TILE - oy + 18);
+
+  // Furniture & LIVE Animated Display Pets in their Playpens & Bird Stand!
+  const sprites = ensurePetSprites();
+  const hopA = Math.floor(tickNow / 24) % 2;
+  const hopB = Math.floor((tickNow + 12) / 24) % 2;
+  let catIdx = 0, dogIdx = 0;
+
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
+    if (ch === 'M') {
+      ctx.drawImage(PT.counter, sx, sy, TILE, TILE);
+    } else if (ch === 'P' && typeof INDOOR_TILES !== 'undefined') {
+      ctx.drawImage(INDOOR_TILES.plant, sx, sy - 8, 32, 40);
+    } else if (ch === 'G') {
+      ctx.drawImage(PT.toyShelf, sx, sy - 4, 32, 36);
+    } else if (ch === 'A') {
+      ctx.drawImage(PT.penCat, sx, sy, TILE, TILE);
+      if (sprites) {
+        const isBlack = (catIdx++ % 2) === 1;
+        const catSp = isBlack ? sprites.cat_black : sprites.cat_white;
+        const img = (isBlack ? hopB : hopA) ? catSp.walk0 : catSp.sit;
+        drawPetSpriteFlipped(ctx, img, sx + 16, sy + 12 - (isBlack ? hopB : hopA), 26, isBlack ? -1 : 1);
+      }
+    } else if (ch === 'B') {
+      ctx.drawImage(PT.penDog, sx, sy, TILE, TILE);
+      if (sprites) {
+        const isBlack = (dogIdx++ % 2) === 1;
+        const dogSp = isBlack ? sprites.dog_black : sprites.dog_white;
+        const img = (isBlack ? hopA : hopB) ? dogSp.walk1 : dogSp.sit;
+        drawPetSpriteFlipped(ctx, img, sx + 16, sy + 12 - (isBlack ? hopA : hopB), 26, isBlack ? -1 : 1);
+      }
+    } else if (ch === 'T') {
+      ctx.drawImage(PT.birdStand, sx, sy, TILE, TILE);
+      if (sprites && sprites.bird) {
+        const flap = Math.floor(tickNow / 14) % 4 === 0;
+        const img = flap ? sprites.bird.fly0 : sprites.bird.perch;
+        drawPetSpriteFlipped(ctx, img, sx + 16, sy + 4 - (flap ? 3 : 0), 24, 1);
+      }
+    }
+  }
+  if (typeof drawNameplate === 'function') {
+    drawNameplate(7 * TILE - ox, 2 * TILE - oy + 4, '🐾 Quầy Nhận Nuôi Pet (500 Xu)', 'rgba(13,148,136,0.94)', '#fef08a');
+    drawNameplate(7 * TILE - ox, 9 * TILE - oy - 4, '🚪 Ra Zone 2', 'rgba(29,78,216,0.9)', '#fff');
+  }
 }
 
 </script>
