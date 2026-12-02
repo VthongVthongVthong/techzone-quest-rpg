@@ -4180,14 +4180,15 @@ function recordWildWin(zoneId) {
 }
 
 function getZoneMastery(z) {
-  if (!z || z.isIndoor) return { mentorsTotal: 0, mentorsDone: 0, wildDone: 0, wildReq: 0, nextExpireMs: null, ready: false };
+  if (!z || z.isIndoor) return { mentorsTotal: 0, mentorsDone: 0, missingMentors: [], wildDone: 0, wildReq: 0, nextExpireMs: null, ready: false };
   const mentors = z.npcs.filter(n => !n.isShop);
-  const mentorsDone = mentors.filter(n => save.talkedNpcs[n.id]).length;
+  const missingMentors = mentors.filter(n => !save.talkedNpcs[n.id]);
+  const mentorsDone = mentors.length - missingMentors.length;
   const activeTs = getActiveWildTimestamps(z.id);
   const wildDone = activeTs.length;
   const nextExpireMs = activeTs.length > 0 ? Math.max(0, WILD_ENERGY_TTL_MS - (Date.now() - activeTs[0])) : null;
   const ready = Boolean(save.badges[z.id]) || (mentorsDone >= mentors.length && wildDone >= REQUIRED_WILD_WINS);
-  return { mentorsTotal: mentors.length, mentorsDone, wildDone, wildReq: REQUIRED_WILD_WINS, nextExpireMs, ready };
+  return { mentorsTotal: mentors.length, mentorsDone, missingMentors, wildDone, wildReq: REQUIRED_WILD_WINS, nextExpireMs, ready };
 }
 
 function persistSave(syncCloud = true) {
@@ -4697,7 +4698,7 @@ function updateHUD() {
         <span>Tích lũy mở khóa Boss</span><span>${pct}%</span>
       </div>
       <div class="mastery-bar"><div class="mastery-fill" style="width:${pct}%"></div></div>
-      <div>${m.mentorsDone >= m.mentorsTotal ? '✅' : '💬'} Học NPC Mentor: <strong>${m.mentorsDone}/${m.mentorsTotal}</strong></div>
+      <div>${m.mentorsDone >= m.mentorsTotal ? '✅' : '💬'} Học NPC Mentor: <strong>${m.mentorsDone}/${m.mentorsTotal}</strong>${m.missingMentors.length ? ` <span style="color:#dc2626;">(Chưa gặp: ${m.missingMentors.map(n => esc(n.name)).join(', ')})</span>` : ''}</div>
       <div>${m.wildDone >= m.wildReq ? '✅' : '🌿'} Săn Quái Bụi Cỏ: <strong>${m.wildDone}/${m.wildReq} ⚡</strong> <span style="color:#64748b;font-size:0.74rem;">${m.nextExpireMs !== null ? `(⏳ còn ${formatEnergyTtl(m.nextExpireMs)} • hiệu lực 8g)` : '(hiệu lực 8g/⚡)'}</span></div>
       <div>${bossDone ? '✅' : (m.ready ? '🔥' : '🔒')} Boss: <strong>${z.boss.name}</strong> ${!bossDone && m.ready ? '<span style="color:#16a34a;font-weight:900;">(SẴN SÀNG!)</span>' : ''}</div>
       ${z.portal ? `<div>${bossDone ? '🌀 Cổng dịch chuyển bên phải ĐÃ MỞ!' : '🔒 Hạ Boss để mở sang ' + (nextZone ? nextZone.name : '')}</div>` : '<div>👑 Hội trường Chung Kết Tuần 15!</div>'}
@@ -5063,15 +5064,26 @@ cv.addEventListener('click', e => {
     else save.dir = dy >= 0 ? 'down' : 'up';
   };
 
-  // Detect interactive target clicked (NPC, Boss, Indoor/Classroom Furniture, Sign, Portal)
+  // Detect interactive target clicked (NPC + head hitbox, Boss 64x64 visual hitbox, Furniture, Sign, Portal)
   let onArrive = null, acceptAdj = false, col = '#38bdf8';
-  const npc = z.npcs.find(n => n.x === gx && n.y === gy);
+  const npc = z.npcs.find(n => n.x === gx && n.y === gy) || z.npcs.find(n => n.x === gx && n.y - 1 === gy);
+  const hitBoss = z.boss && Math.abs(gx - z.boss.x) <= 1 && (gy === z.boss.y || gy === z.boss.y - 1);
   if (npc) {
     acceptAdj = true; col = '#facc15';
     onArrive = () => { faceTarget(npc.x, npc.y); talkToNpc(npc); };
-  } else if (z.boss && z.boss.x === gx && z.boss.y === gy) {
+    const npcPath = findBfsPath(save.px, save.py, npc.x, npc.y, true);
+    addClickRipple(npc.x, npc.y, col);
+    if (npcPath === null) { SFX.wrong(); return; }
+    if (npcPath.length === 0) { clearAutoPath(); onArrive(); return; }
+    SFX.step(); autoPath = { steps: npcPath, goal: { x: npc.x, y: npc.y }, color: col, onArrive }; return;
+  } else if (hitBoss) {
     acceptAdj = true; col = '#ef4444';
     onArrive = () => { faceTarget(z.boss.x, z.boss.y); triggerBossEncounter(z); };
+    const bossPath = findBfsPath(save.px, save.py, z.boss.x, z.boss.y, true);
+    addClickRipple(z.boss.x, z.boss.y, col);
+    if (bossPath === null) { SFX.wrong(); return; }
+    if (bossPath.length === 0) { clearAutoPath(); onArrive(); return; }
+    SFX.step(); autoPath = { steps: bossPath, goal: { x: z.boss.x, y: z.boss.y }, color: col, onArrive }; return;
   } else if (z.isClassroom && ['S', 'D', 'M'].includes(z.map[gy][gx])) {
     acceptAdj = true; col = '#facc15';
     const ch = z.map[gy][gx];
@@ -5225,16 +5237,31 @@ function triggerBossEncounter(zone) {
   if (!m.ready) {
     const needNpc = Math.max(0, m.mentorsTotal - m.mentorsDone);
     const needWild = Math.max(0, m.wildReq - m.wildDone);
-    runTypewriter(`Hừm! Ngươi chưa đủ bản lĩnh để đấu với ta đâu! Hãy học đủ Mentor và xử lý trọn 5/5 sự cố trong bụi cỏ trước đã!`, false);
+    const missNames = m.missingMentors.map(n => `<strong>${esc(n.name)}</strong>`).join(', ');
+    runTypewriter(`Hừm! Ngươi chưa đủ bản lĩnh để đấu với ta đâu! Hãy nói chuyện lĩnh hội đủ bài học từ các Mentor và xử lý trọn 5/5 sự cố trong bụi cỏ trước đã!`, false);
     kb.style.display = 'block';
     kb.innerHTML = `
       <div style="font-weight:900;color:#b91c1c;margin-bottom:4px;">🔒 CHƯA ĐỦ ĐIỀU KIỆN MỞ CỔNG BOSS:</div>
-      ${needNpc > 0 ? `• Còn <strong>${needNpc} NPC Mentor</strong> chưa gặp.<br>` : '• ✅ Đã học đủ toàn bộ NPC Mentor!<br>'}
-      ${needWild > 0 ? `• Cần vào <strong>bụi cỏ cao 🌿</strong> giải quyết thêm <strong>${needWild} thử thách</strong> (Hiện còn hạn: <strong>${m.wildDone}/${m.wildReq} ⚡</strong> — mỗi ⚡ có hiệu lực <strong>8 tiếng</strong> để tránh quên kiến thức!).<br>` : `• ✅ Đã đủ ${m.wildReq}/${m.wildReq} ⚡ Năng Lượng!<br>`}
+      ${needNpc > 0 ? `• Còn <strong>${needNpc} NPC Mentor</strong> chưa nói chuyện nhận bài học: ${missNames}.<br>` : '• ✅ Đã học đủ toàn bộ NPC Mentor!<br>'}
+      ${needWild > 0 ? `• Cần vào <strong>bụi cỏ cao 🌿</strong> giải quyết thêm <strong>${needWild} thử thách</strong> (Hiện còn hạn: <strong>${m.wildDone}/${m.wildReq} ⚡</strong> — mỗi ⚡ có hiệu lực <strong>8 tiếng</strong> để tránh quên kiến thức!).<br>` : `• ✅ Đã đủ ${m.wildDone}/${m.wildReq} ⚡ Năng Lượng!<br>`}
       ${zone.story ? `<div style="margin-top:5px;color:#1e3a8a;"><strong>📖 Lý do phải hạ Boss:</strong> ${zone.story.whyBoss}</div>` : ''}
     `;
-    document.getElementById('dlg-reward').textContent = '💡 Đi vào bụi cỏ cao 🌿 luyện đủ 5/5 ⚡ rồi quay lại!';
-    document.getElementById('dlg-buttons').innerHTML = `<button class="c-btn sm blue" onclick="closeDialogue()">Đi Luyện Thêm! 🌿</button>`;
+    const firstMiss = m.missingMentors[0];
+    document.getElementById('dlg-reward').textContent = firstMiss ? `💡 Bạn chỉ cần nói chuyện thêm với ${firstMiss.name} là mở Boss ngay!` : '💡 Đi vào bụi cỏ cao 🌿 luyện đủ 5/5 ⚡ rồi quay lại!';
+    document.getElementById('dlg-buttons').innerHTML = firstMiss
+      ? `<button class="c-btn sm mint" id="btn-goto-miss-npc">📍 Tự Chạy Tới ${esc(firstMiss.name)}</button><button class="c-btn sm white" onclick="closeDialogue()">Đóng</button>`
+      : `<button class="c-btn sm blue" onclick="closeDialogue()">Đi Luyện Thêm! 🌿</button>`;
+    const gotoBtn = document.getElementById('btn-goto-miss-npc');
+    if (gotoBtn && firstMiss) {
+      gotoBtn.addEventListener('click', () => {
+        closeDialogue();
+        const path = findBfsPath(save.px, save.py, firstMiss.x, firstMiss.y, true);
+        if (path && path.length > 0) {
+          addClickRipple(firstMiss.x, firstMiss.y, '#facc15');
+          autoPath = { steps: path, goal: { x: firstMiss.x, y: firstMiss.y }, color: '#facc15', onArrive: () => talkToNpc(firstMiss) };
+        } else talkToNpc(firstMiss);
+      });
+    }
   } else {
     runTypewriter(`"${zone.boss.taunt}"`, false);
     kb.style.display = 'block';
