@@ -998,10 +998,12 @@
       <h2 style="margin:0;font-size:1.1rem;">💾 Save / Xuất / Nạp Tiến Độ</h2>
       <button class="c-btn sm coral" onclick="closeModal('modal-save')">✕</button>
     </div>
-    <div id="save-info" style="font-size:0.84rem;margin-bottom:10px;font-weight:700;"></div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
-      <button class="c-btn sm blue" id="btn-exp">📋 Copy Mã Save</button>
-      <button class="c-btn sm mint" id="btn-imp">📥 Nạp Mã Save</button>
+    <div id="save-info" style="font-size:0.84rem;margin-bottom:8px;font-weight:700;line-height:1.55;"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+      <button class="c-btn sm mint" id="btn-cloud-push">☁️ Lưu Lên DB Ngay</button>
+      <button class="c-btn sm blue" id="btn-cloud-pull">⬇️ Tải Dữ Liệu Từ DB</button>
+      <button class="c-btn sm white" id="btn-exp">📋 Copy Mã Save</button>
+      <button class="c-btn sm white" id="btn-imp">📥 Nạp Mã Save</button>
       <button class="c-btn sm coral" id="btn-rst">🗑️ Reset Khóa Hiện Tại</button>
     </div>
     <textarea id="save-json" style="width:100%;height:70px;border:2.5px solid var(--ink);border-radius:9px;padding:6px;font-family:Consolas,monospace;font-size:0.75rem;" placeholder="Xuất hoặc dán mã JSON Save vào đây..."></textarea>
@@ -3425,9 +3427,10 @@ function getZoneMastery(z) {
 
 function persistSave(syncCloud = true) {
   save.updatedAt = new Date().toLocaleString('vi-VN');
+  save.updatedAtMs = Date.now();
   localStorage.setItem(courseSaveKey(profile.handle, profile.courseSlug), JSON.stringify(save));
   updateHUD();
-  if (syncCloud) queueCloudSync();
+  if (syncCloud) queueCloudSync(false);
 }
 
 function showZoneToast(text) {
@@ -3621,32 +3624,83 @@ async function connectMultiplayer() {
   }
 }
 
-function queueCloudSync() {
-  if (!isLoggedIn || !sbClient || !onlineConnected) return;
-  clearTimeout(cloudSyncTimer);
-  cloudSyncTimer = setTimeout(async () => {
-    try {
-      const bCnt = Object.values(save.badges).filter(Boolean).length;
-      const { data } = await sbClient.rpc('fn_sync_cloud_save', {
-        p_handle: profile.handle,
-        p_display_name: profile.displayName,
-        p_member_preset: profile.preset,
-        p_course_slug: profile.courseSlug,
-        p_avatar_cfg: profile.avatarCfg || getDefaultHeroCfg(profile.preset),
-        p_unlocked_zone: save.unlockedZone,
-        p_current_zone: save.zoneId,
-        p_course_xp: save.xp,
-        p_badges_count: bCnt,
-        p_correct_count: save.correctCount || 0,
-        p_wrong_count: save.wrongCount || 0,
-        p_state_json: save
-      });
-      if (data && data.enrollment_id) cloudEnrollmentId = data.enrollment_id;
-    } catch (err) {
-      // Schema not seeded yet is fine — Realtime presence & chat still work!
+let lastCloudSyncAt = '';
+let lastCloudSyncErr = '';
+
+async function pushCloudSaveNow() {
+  const cli = ensureSbClient();
+  if (!isLoggedIn || !cli) return false;
+  try {
+    const bCnt = Object.values(save.badges).filter(Boolean).length;
+    const { data, error } = await cli.rpc('fn_sync_cloud_save', {
+      p_handle: profile.handle,
+      p_display_name: profile.displayName,
+      p_member_preset: profile.preset,
+      p_course_slug: profile.courseSlug,
+      p_avatar_cfg: profile.avatarCfg || getDefaultHeroCfg(profile.preset),
+      p_unlocked_zone: save.unlockedZone,
+      p_current_zone: save.zoneId,
+      p_course_xp: save.xp,
+      p_badges_count: bCnt,
+      p_correct_count: save.correctCount || 0,
+      p_wrong_count: save.wrongCount || 0,
+      p_state_json: save
+    });
+    if (error) {
+      lastCloudSyncErr = error.message || 'Lỗi đồng bộ DB';
+      return false;
     }
-  }, 900);
+    if (data && data.enrollment_id) cloudEnrollmentId = data.enrollment_id;
+    lastCloudSyncAt = new Date().toLocaleTimeString('vi-VN');
+    lastCloudSyncErr = '';
+    return true;
+  } catch (err) {
+    lastCloudSyncErr = String(err?.message || err);
+    return false;
+  }
 }
+
+function queueCloudSync(immediate = false) {
+  if (!isLoggedIn || !ensureSbClient()) return;
+  clearTimeout(cloudSyncTimer);
+  if (immediate) { pushCloudSaveNow(); return; }
+  cloudSyncTimer = setTimeout(() => { pushCloudSaveNow(); }, 700);
+}
+
+async function pullCloudAccountState(handle, silent = true) {
+  const cli = ensureSbClient();
+  if (!cli || !handle) return false;
+  try {
+    const { data, error } = await cli.rpc('fn_load_player_cloud', { p_handle: handle });
+    if (error || !data || !data.ok || !data.player) return false;
+    const pl = data.player;
+    if (pl.display_name) profile.displayName = pl.display_name;
+    if (pl.avatar_cfg && pl.avatar_cfg.coat) {
+      profile.avatarCfg = { ...getDefaultHeroCfg(pl.member_preset || profile.preset), ...pl.avatar_cfg };
+    }
+    if (pl.first_login_done) profile.firstLoginDone = true;
+    saveProfile();
+    saveAccountMeta(profile.handle, {
+      displayName: profile.displayName,
+      avatarCfg: profile.avatarCfg,
+      firstLoginDone: profile.firstLoginDone
+    });
+    hydrateCloudEnrollments(profile.handle, data.enrollments || []);
+    save = readCourseSave(profile.handle, profile.courseSlug) || defaultCourseSave();
+    moveAnim.active = false; cam.snap = true;
+    updateHUD();
+    lastCloudSyncAt = new Date().toLocaleTimeString('vi-VN');
+    lastCloudSyncErr = '';
+    if (!silent) { SFX.win(); showZoneToast('☁️ Đã tải dữ liệu mới nhất từ Supabase DB!'); }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && isLoggedIn) pushCloudSaveNow();
+});
 
 function sendGroupChat() {
   const inp = document.getElementById('chat-input');
@@ -5084,12 +5138,15 @@ function hydrateCloudEnrollments(handle, enrollments) {
   enrollments.forEach(en => {
     if (!en || !en.course_slug || !en.state_json || typeof en.state_json.zoneId !== 'number') return;
     const localSave = readCourseSave(handle, en.course_slug);
+    const localMs = localSave ? (localSave.updatedAtMs || 0) : 0;
+    const cloudMs = en.state_json.updatedAtMs || (en.last_played_at ? Date.parse(en.last_played_at) : 0) || 0;
     const localScore = localSave ? (Object.values(localSave.badges || {}).filter(Boolean).length * 10000 + (localSave.xp || 0)) : -1;
     const cloudScore = (en.badges_count || 0) * 10000 + (en.course_xp || 0);
-    if (!localSave || cloudScore >= localScore) {
+    if (!localSave || cloudMs >= localMs || cloudScore > localScore) {
       localStorage.setItem(courseSaveKey(handle, en.course_slug), JSON.stringify({
         ...defaultCourseSave(),
-        ...en.state_json
+        ...en.state_json,
+        updatedAtMs: Math.max(cloudMs, localMs)
       }));
     }
   });
@@ -5638,9 +5695,10 @@ async function openLeaderboard() {
   openModal('modal-leaderboard');
   const box = document.getElementById('leaderboard-body');
   box.innerHTML = '<div style="padding:12px;font-weight:700;">⏳ Đang tải Bảng Xếp Hạng...</div>';
-  if (sbClient && onlineConnected) {
+  const cli = ensureSbClient();
+  if (cli) {
     try {
-      const { data, error } = await sbClient.rpc('fn_get_leaderboard', { p_course_slug: null });
+      const { data, error } = await cli.rpc('fn_get_leaderboard', { p_course_slug: null });
       if (!error && data && data.length > 0) {
         box.innerHTML = `<table class="db-ref-table"><thead><tr><th>#</th><th>Thành viên</th><th>Khóa học</th><th>Huy Hiệu</th><th>XP</th><th>Độ Chính Xác</th></tr></thead><tbody>${data.map((r, i) => `<tr><td><strong>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</strong></td><td><strong>${esc(r.display_name)}</strong></td><td>${esc(r.course_slug)}</td><td>🏅 ${r.badges_count}/6</td><td>✨ ${r.course_xp}</td><td>🎯 ${r.accuracy_pct}%</td></tr>`).join('')}</tbody></table>`;
         return;
@@ -5660,11 +5718,30 @@ async function openLeaderboard() {
 
 document.getElementById('btn-leaderboard').addEventListener('click', openLeaderboard);
 
-// SAVE / EXPORT / IMPORT JSON
+// SAVE / CLOUD SYNC / EXPORT / IMPORT JSON
+function renderSaveInfoBox() {
+  const cloudTxt = lastCloudSyncAt
+    ? `<span style="color:#15803d;">✅ Đã lưu lên Supabase DB lúc ${esc(lastCloudSyncAt)}</span>`
+    : (lastCloudSyncErr
+        ? `<span style="color:#be123c;">⚠️ Lỗi đồng bộ DB: ${esc(lastCloudSyncErr)}</span>`
+        : `<span style="color:#1d4ed8;">☁️ Sẵn sàng đồng bộ tự động lên Supabase DB</span>`);
+  document.getElementById('save-info').innerHTML = `Tài khoản: <strong>${esc(profile.username)}</strong> (${esc(profile.displayName)}) • Khóa: <strong>${esc(getCourse().shortTitle)}</strong><br>Lưu cục bộ: <code>${save.updatedAt}</code> • Cloud DB: ${cloudTxt}`;
+}
 document.getElementById('btn-save').addEventListener('click', () => {
-  document.getElementById('save-info').innerHTML = `Tài khoản: <strong>${esc(profile.username)}</strong> (${esc(profile.displayName)}) • Khóa: <strong>${esc(getCourse().shortTitle)}</strong> • Lưu tự động tại: <code>${save.updatedAt}</code>`;
+  renderSaveInfoBox();
   document.getElementById('save-json').value = '';
   openModal('modal-save');
+});
+document.getElementById('btn-cloud-push').addEventListener('click', async () => {
+  const ok = await pushCloudSaveNow();
+  renderSaveInfoBox();
+  if (ok) { SFX.win(); showZoneToast('☁️ Đã lưu toàn bộ tiến độ tài khoản lên Supabase DB!'); }
+  else { SFX.wrong(); alert('Không thể lưu lên Supabase DB lúc này: ' + (lastCloudSyncErr || 'Kiểm tra kết nối mạng hoặc SQL schema')); }
+});
+document.getElementById('btn-cloud-pull').addEventListener('click', async () => {
+  const ok = await pullCloudAccountState(profile.handle, false);
+  renderSaveInfoBox();
+  if (!ok) { SFX.wrong(); alert('Chưa tải được từ DB (hãy chắc chắn đã chạy file SQL 03_accounts_and_skins.sql trên Supabase!).'); }
 });
 document.getElementById('btn-exp').addEventListener('click', () => {
   const s = JSON.stringify({ profile: { handle: profile.handle, displayName: profile.displayName, preset: profile.preset, courseSlug: profile.courseSlug, avatarCfg: profile.avatarCfg }, save });
@@ -5714,6 +5791,7 @@ updateTimePill();
         save = readCourseSave(profile.handle, profile.courseSlug) || defaultCourseSave();
         isLoggedIn = true;
         persistSave(false);
+        pullCloudAccountState(profile.handle, true);
         if (profile.supabaseUrl && profile.supabaseKey) connectMultiplayer();
         if (!profile.firstLoginDone) openSkinModal(true);
         else showZoneToast(`Chào mừng trở lại, ${profile.displayName}! (${getCourse().shortTitle})`);

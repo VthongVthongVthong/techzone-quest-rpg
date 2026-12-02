@@ -207,7 +207,62 @@ BEGIN
 END;
 $fn_pw$;
 
+-- 6. Load Latest Cloud Profile + All 4 Course Enrollments (for Session Restore & Cross-Device Sync)
+CREATE OR REPLACE FUNCTION fn_load_player_cloud(
+    p_handle TEXT
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $fn_load$
+DECLARE
+    v_ident   TEXT := LOWER(TRIM(COALESCE(p_handle, '')));
+    v_player  players%ROWTYPE;
+    v_enrolls JSONB;
+BEGIN
+    SELECT * INTO v_player
+    FROM players
+    WHERE LOWER(handle) = v_ident OR LOWER(username) = v_ident
+    LIMIT 1;
+
+    IF NOT FOUND THEN
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'Không tìm thấy tài khoản.');
+    END IF;
+
+    SELECT COALESCE(jsonb_agg(jsonb_build_object(
+        'course_slug', c.slug,
+        'unlocked_zone_order', e.unlocked_zone_order,
+        'current_zone_order', e.current_zone_order,
+        'course_xp', e.course_xp,
+        'badges_count', e.badges_count,
+        'state_json', e.state_json,
+        'last_played_at', e.last_played_at
+    )), '[]'::jsonb)
+    INTO v_enrolls
+    FROM enrollments e
+    JOIN courses c ON e.course_id = c.course_id
+    WHERE e.player_id = v_player.player_id;
+
+    RETURN jsonb_build_object(
+        'ok', TRUE,
+        'player', jsonb_build_object(
+            'player_id', v_player.player_id,
+            'handle', v_player.handle,
+            'username', v_player.username,
+            'display_name', v_player.display_name,
+            'mssv', v_player.mssv,
+            'member_preset', v_player.member_preset,
+            'default_course_slug', COALESCE(v_player.default_course_slug, v_player.member_preset || '_hrm'),
+            'avatar_cfg', v_player.avatar_cfg,
+            'first_login_done', v_player.first_login_done
+        ),
+        'enrollments', v_enrolls
+    );
+END;
+$fn_load$;
+
 -- Grant RPC execution to public game clients (players table remains RLS-protected!)
 GRANT EXECUTE ON FUNCTION fn_login_player(TEXT, TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION fn_save_player_skin(TEXT, TEXT, JSONB, BOOLEAN) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION fn_change_password(TEXT, TEXT, TEXT) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION fn_load_player_cloud(TEXT) TO anon, authenticated;
