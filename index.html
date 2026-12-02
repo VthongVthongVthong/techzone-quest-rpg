@@ -1,0 +1,3430 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechZone Quest Online — Pokémon 16-Bit Pixel RPG (4 Tuyến Thành Viên + Multiplayer 0đ)</title>
+  <style>
+    :root {
+      --ink: #17152e;
+      --panel: #fdfbf2;
+      --yellow: #facc15;
+      --blue: #38bdf8;
+      --mint: #4ade80;
+      --coral: #fb7185;
+      --purple: #c084fc;
+    }
+
+    * { box-sizing: border-box; user-select: none; }
+    input, textarea, pre, code { user-select: text; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Trebuchet MS', system-ui, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.22), transparent 40%),
+        radial-gradient(circle at 84% 18%, rgba(168, 85, 247, 0.2), transparent 42%),
+        linear-gradient(180deg, #0b1120 0%, #1e1b4b 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 12px 32px;
+    }
+
+    .c-box {
+      background: var(--panel);
+      border: 3.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 0 5px 0 var(--ink);
+    }
+
+    .c-btn {
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 8px 13px;
+      border: 3px solid var(--ink);
+      border-radius: 11px;
+      background: var(--yellow);
+      color: var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.07s, box-shadow 0.07s;
+    }
+    .c-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); }
+    .c-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+    .c-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .c-btn.blue { background: var(--blue); }
+    .c-btn.mint { background: var(--mint); }
+    .c-btn.coral { background: var(--coral); color: #fff; }
+    .c-btn.purple { background: var(--purple); color: #fff; }
+    .c-btn.white { background: #fff; }
+    .c-btn.sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 9px; }
+
+    /* Top HUD */
+    .hud {
+      width: 100%;
+      max-width: 1140px;
+      padding: 9px 15px;
+      margin-bottom: 11px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #fffdf5 0%, #fef3c7 100%);
+    }
+    .hud-left { display: flex; align-items: center; gap: 11px; }
+    .hud-title { font-weight: 900; font-size: 1.02rem; }
+    .hud-sub { font-size: 0.77rem; font-weight: 800; color: #6d28d9; }
+    .xp-track {
+      width: 150px; height: 10px; background: #e2e8f0;
+      border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; margin-top: 3px;
+    }
+    .xp-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #8b5cf6); transition: width 0.3s; }
+
+    .hud-right { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .pill {
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 999px;
+      padding: 4px 10px; font-weight: 800; font-size: 0.8rem; box-shadow: 0 2px 0 var(--ink);
+    }
+    .pill.gold { background: #fef08a; }
+    .pill.badge-pill { background: #dcfce7; }
+    .pill.energy-pill { background: #e0f2fe; color: #0369a1; }
+
+    /* Main Layout Shell */
+    .shell {
+      width: 100%;
+      max-width: 1140px;
+      display: grid;
+      grid-template-columns: 794px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 1120px) {
+      .shell { grid-template-columns: 1fr; justify-items: center; }
+    }
+
+    /* Nintendo DS / Gen 5 Console Bezel */
+    .console-bezel {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border: 4px solid #334155;
+      border-radius: 22px;
+      padding: 11px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.58), inset 0 2px 0 rgba(255,255,255,0.14);
+      width: 100%;
+      max-width: 794px;
+    }
+    .zone-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #f8fafc;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0 4px 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .zone-banner-pill {
+      background: linear-gradient(90deg, #0284c7, #1d4ed8);
+      border: 2px solid #7dd3fc;
+      color: #fff;
+      padding: 3px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.4px;
+      text-shadow: 0 1px 0 #0f172a;
+    }
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 768 / 480;
+      border: 4px solid #020617;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0b1120;
+    }
+    canvas#gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      cursor: pointer;
+    }
+
+    /* Gen 5 Zone Entry Banner */
+    .zone-toast {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 58, 138, 0.9) 100%);
+      border: 3px solid #facc15;
+      border-left: 8px solid #38bdf8;
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.87rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(-18px);
+      transition: all 0.3s ease;
+      z-index: 15;
+    }
+    .zone-toast.show { opacity: 1; transform: translateX(0); }
+
+    /* Door / Map Transition Fade Overlay */
+    .fade-overlay {
+      position: absolute;
+      inset: 0;
+      background: #020617;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 30;
+    }
+    .fade-overlay.active { opacity: 1; }
+
+    /* Encounter Flash Overlay */
+    .flash-overlay { position: absolute; inset: 0; opacity: 0; pointer-events: none; z-index: 35; }
+    .flash-overlay.flash { animation: pkmnFlash 0.65s ease; }
+    @keyframes pkmnFlash {
+      0%, 100% { opacity: 0; }
+      14%, 44%, 74% { opacity: 0.95; background: #fff; }
+      29%, 59% { opacity: 0.92; background: #020617; }
+    }
+
+    /* Gen 5 Dialogue Box with Pixel Portrait */
+    .pkmn-dialogue {
+      position: absolute;
+      left: 10px; right: 10px; bottom: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 4px solid var(--ink);
+      border-radius: 14px;
+      padding: 11px 13px;
+      box-shadow: 0 5px 0 var(--ink), inset 0 0 0 2px #cbd5e1;
+      display: none;
+      z-index: 25;
+    }
+    .pkmn-dialogue.open { display: block; animation: slideUp 0.16s ease; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    .dlg-top-row { display: flex; gap: 11px; align-items: flex-start; }
+    .dlg-portrait-wrap {
+      width: 60px; height: 60px; flex-shrink: 0;
+      border: 3px solid var(--ink); border-radius: 11px;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 100%);
+      display: grid; place-items: center;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+    canvas#dlgPortrait { width: 52px; height: 52px; image-rendering: pixelated; }
+
+    .dlg-main { flex: 1; min-width: 0; }
+    .dlg-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px;
+    }
+    .dlg-speaker {
+      background: linear-gradient(90deg, #1d4ed8, #2563eb);
+      color: #fff; border: 2px solid var(--ink); border-radius: 7px;
+      padding: 1px 9px; font-weight: 900; font-size: 0.8rem;
+    }
+    .dlg-text { font-size: 0.89rem; font-weight: 700; line-height: 1.45; min-height: 36px; }
+    .blink-tri { display: inline-block; color: #e11d48; animation: blink 0.8s infinite; margin-left: 4px; }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+
+    .dlg-knowledge {
+      margin-top: 8px; padding: 9px 11px;
+      background: #eff6ff; border: 2.5px solid #1d4ed8; border-radius: 10px;
+      font-size: 0.82rem; line-height: 1.5; max-height: 152px; overflow-y: auto;
+    }
+    .dlg-knowledge pre {
+      margin: 5px 0 0; background: #0f172a; color: #e2e8f0; padding: 7px 9px;
+      border-radius: 7px; font-family: Consolas, monospace; font-size: 0.75rem;
+      overflow-x: auto; white-space: pre-wrap;
+    }
+    .dlg-actions {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px;
+    }
+
+    /* Sidebar */
+    .side-col { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .side-card { padding: 12px 13px; }
+    .side-card h3 { margin: 0 0 8px; font-size: 0.9rem; display: flex; align-items: center; gap: 6px; }
+
+    .mastery-bar {
+      width: 100%; height: 11px; background: #e2e8f0; border: 2px solid var(--ink);
+      border-radius: 999px; overflow: hidden; margin: 5px 0 7px;
+    }
+    .mastery-fill {
+      height: 100%; background: linear-gradient(90deg, #22c55e, #facc15); transition: width 0.35s;
+    }
+
+    .badge-case { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .gym-badge {
+      padding: 6px 4px; border: 2.5px solid var(--ink); border-radius: 10px;
+      text-align: center; font-size: 0.71rem; font-weight: 800; background: #e2e8f0; color: #64748b;
+    }
+    .gym-badge.earned {
+      background: linear-gradient(135deg, #fef08a, #facc15); color: var(--ink); box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .zone-jump-list { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .zj-btn {
+      padding: 5px 7px; border: 2px solid var(--ink); border-radius: 9px;
+      background: #fff; font-weight: 800; font-size: 0.73rem; cursor: pointer; text-align: left;
+    }
+    .zj-btn.active { background: #bae6fd; }
+    .zj-btn:disabled { opacity: 0.45; cursor: not-allowed; background: #e2e8f0; }
+
+    .dpad-wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+    .dpad { display: grid; grid-template-columns: repeat(3, 35px); grid-template-rows: repeat(3, 35px); gap: 3px; }
+    .dp-btn {
+      border: 2.5px solid var(--ink); border-radius: 8px; background: #334155; color: #fff;
+      font-weight: 900; font-size: 0.88rem; cursor: pointer; box-shadow: 0 2px 0 #020617;
+    }
+    .dp-btn:active { transform: translateY(2px); background: #38bdf8; color: var(--ink); }
+    .ab-pad { display: flex; gap: 8px; }
+    .ab-btn {
+      width: 46px; height: 46px; border-radius: 50%; border: 3px solid var(--ink);
+      font-weight: 900; font-size: 0.86rem; cursor: pointer; box-shadow: 0 3px 0 var(--ink);
+    }
+    .ab-btn.a { background: #4ade80; color: var(--ink); }
+    .ab-btn.b { background: #fb7185; color: #fff; }
+    .ab-btn:active { transform: translateY(2px); }
+
+    /* ==================== GEN 5 POKÉMON BATTLE MODAL ==================== */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+    }
+    .modal-bg.open { display: flex; }
+    .battle-modal {
+      width: 100%; max-width: 870px; max-height: 94vh; overflow-y: auto;
+      background: var(--panel); border: 4px solid var(--ink); border-radius: 20px;
+      box-shadow: 0 10px 0 var(--ink); padding: 15px 18px; animation: popIn 0.22s ease;
+    }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+    .pkmn-arena-stage {
+      border: 3.5px solid var(--ink); border-radius: 14px;
+      overflow: hidden; margin-bottom: 12px; position: relative;
+      height: 198px;
+      background: #0f172a;
+    }
+    canvas#battleBgCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated;
+    }
+    .arena-ui-layer {
+      position: relative; z-index: 2; height: 100%; padding: 12px 18px;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: stretch;
+    }
+    .pkmn-plate {
+      background: rgba(255, 253, 245, 0.95);
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      padding: 7px 11px;
+      box-shadow: 0 3px 0 var(--ink);
+      max-width: 270px;
+    }
+    .pkmn-plate.boss { background: rgba(255, 241, 242, 0.96); margin-left: auto; }
+    .pkmn-plate.wild { background: rgba(236, 253, 245, 0.96); margin-left: auto; }
+    .hp-bar {
+      width: 100%; height: 12px; background: #cbd5e1;
+      border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; margin-top: 4px;
+    }
+    .hp-fill { height: 100%; transition: width 0.35s; background: linear-gradient(90deg, #16a34a, #4ade80); }
+    .hp-fill.mid { background: linear-gradient(90deg, #d97706, #facc15); }
+    .hp-fill.low { background: linear-gradient(90deg, #be123c, #fb7185); }
+
+    canvas.btl-sprite {
+      width: 98px; height: 98px; image-rendering: pixelated;
+      filter: drop-shadow(0 6px 0 rgba(15, 23, 42, 0.35));
+      animation: btlBreath 1.6s ease-in-out infinite;
+    }
+    @keyframes btlBreath { 0%,100%{transform:translateY(0) scaleY(1)} 50%{transform:translateY(-3px) scaleY(1.03)} }
+    .anim-shake { animation: shake 0.36s ease !important; filter: brightness(2.2) !important; }
+    .anim-lunge-r { animation: lungeR 0.34s ease !important; }
+    .anim-lunge-l { animation: lungeL 0.34s ease !important; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 50%{transform:translateX(10px)} 75%{transform:translateX(-6px)} }
+    @keyframes lungeR { 0%{transform:translateX(0)} 45%{transform:translateX(34px)} 100%{transform:translateX(0)} }
+    @keyframes lungeL { 0%{transform:translateX(0)} 45%{transform:translateX(-34px)} 100%{transform:translateX(0)} }
+
+    .dmg-float {
+      position: absolute; font-weight: 900; font-size: 1.35rem; color: #facc15;
+      text-shadow: 2px 2px 0 var(--ink), -2px -2px 0 var(--ink), 2px -2px 0 var(--ink), -2px 2px 0 var(--ink);
+      pointer-events: none; z-index: 10; animation: floatUp 0.9s ease-out forwards;
+    }
+    @keyframes floatUp { 0%{opacity:1;transform:translateY(0) scale(1)} 100%{opacity:0;transform:translateY(-44px) scale(1.25)} }
+
+    .battle-prompt { font-size: 1rem; font-weight: 800; margin: 6px 0 11px; line-height: 1.45; }
+    .moves-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 9px; }
+    .move-btn {
+      text-align: left; padding: 11px 13px; border: 3px solid var(--ink); border-radius: 12px;
+      background: #f8fafc; font-family: inherit; font-weight: 700; font-size: 0.87rem;
+      color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 var(--ink);
+    }
+    .move-btn:hover:not(:disabled) { background: #e0f2fe; transform: translateY(-2px); }
+    .move-btn.ok { background: #86efac !important; }
+    .move-btn.bad { background: #fda4af !important; }
+    .move-btn.elim { opacity: 0.25; text-decoration: line-through; pointer-events: none; }
+
+    .code-box {
+      background: #0f172a; color: #e2e8f0; border: 3px solid var(--ink); border-radius: 12px;
+      padding: 12px 14px; font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.86rem;
+      line-height: 1.8; white-space: pre-wrap; overflow-x: auto; margin-bottom: 10px;
+    }
+    .cloze-inp {
+      font-family: inherit; font-size: 0.85rem; font-weight: 700;
+      background: #1e293b; color: #fde047; border: 2px solid #38bdf8;
+      border-radius: 6px; padding: 2px 6px; outline: none;
+    }
+    .cloze-inp.ok { border-color: #4ade80; color: #86efac; background: rgba(74,222,128,0.2); }
+    .cloze-inp.err { border-color: #fb7185; color: #fda4af; background: rgba(251,113,133,0.25); }
+
+    .code-ta {
+      width: 100%; min-height: 162px; background: #0b1220; color: #f8fafc;
+      border: 3px solid var(--ink); border-radius: 12px; padding: 11px 13px;
+      font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88rem; line-height: 1.6;
+      resize: vertical; outline: none;
+    }
+    .code-ta:focus { border-color: #38bdf8; }
+    .ch-ok { color: #4ade80; background: rgba(74,222,128,0.14); }
+    .ch-err { color: #fb7185; background: rgba(251,113,133,0.26); text-decoration: underline; }
+    .ch-cur { background: #38bdf8; color: #0f172a; border-radius: 2px; }
+    .ch-wait { color: #94a3b8; }
+
+    .fb-box {
+      margin-top: 10px; padding: 11px 13px; border: 3px solid var(--ink); border-radius: 12px;
+      font-weight: 700; font-size: 0.85rem; line-height: 1.55; display: none;
+    }
+    .fb-box.ok { display: block; background: #bbf7d0; }
+    .fb-box.bad { display: block; background: #fff1f2; border-color: #be123c; }
+    .coach-head {
+      display: inline-block; background: #be123c; color: #fff; font-weight: 900;
+      font-size: 0.78rem; padding: 2px 9px; border-radius: 7px; margin-bottom: 6px;
+    }
+    .coach-tip {
+      margin-top: 6px; padding: 7px 10px; background: #eff6ff;
+      border-left: 4px solid #1d4ed8; border-radius: 6px; color: #1e293b; font-weight: 600;
+    }
+    .story-mini {
+      background: #fefce8; border: 2px solid #ca8a04; border-radius: 10px;
+      padding: 7px 9px; font-size: 0.77rem; line-height: 1.45; margin-bottom: 8px;
+      color: #422006; font-weight: 600;
+    }
+
+    .small-modal { max-width: 620px; }
+    .shop-row, .slot-row, .dex-entry {
+      padding: 10px 12px; background: #fff; border: 2.5px solid var(--ink);
+      border-radius: 12px; margin-bottom: 8px; box-shadow: 0 2px 0 var(--ink);
+    }
+    .shop-row, .slot-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    code {
+      font-family: 'Cascadia Code', Consolas, monospace; background: #fef08a;
+      padding: 1px 5px; border-radius: 5px; font-size: 0.86em; color: #9f1239;
+    }
+    code.code-link {
+      cursor: pointer; background: #dbeafe; color: #1d4ed8;
+      border: 1.5px solid #60a5fa; padding: 1px 6px; font-weight: 700;
+      transition: all 0.12s; display: inline-block;
+    }
+    code.code-link:hover { background: #1d4ed8; color: #ffffff; border-color: var(--ink); transform: translateY(-1px); }
+    code.code-link::after { content: " ↗"; font-size: 0.78em; opacity: 0.8; }
+    code.code-link.locked-chip {
+      background: #e2e8f0; color: #64748b; border-color: #cbd5e1;
+      cursor: not-allowed; font-weight: 700;
+    }
+    code.code-link.locked-chip:hover { background: #cbd5e1; color: #475569; transform: none; }
+    code.code-link.locked-chip::after { content: " 🔒"; }
+    .insp-zone-head {
+      font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4px;
+      padding: 5px 7px 3px; margin-top: 6px; border-radius: 7px;
+      color: #1e3a8a; background: #dbeafe; border-left: 4px solid #2563eb;
+    }
+    .insp-zone-head.current { background: #fef08a; color: #713f12; border-left-color: #ca8a04; }
+    .insp-zone-head.locked { background: #e2e8f0; color: #64748b; border-left-color: #94a3b8; }
+    .insp-item.locked {
+      background: #e2e8f0; color: #94a3b8; border-color: transparent; opacity: 0.72;
+    }
+    .insp-item.locked:hover { background: #e2e8f0; border-color: #cbd5e1; }
+    .dex-zone-group {
+      border: 2.5px solid var(--ink); border-radius: 13px; padding: 10px 11px;
+      margin-bottom: 10px; background: #fff; box-shadow: 0 3px 0 var(--ink);
+    }
+    .dex-zone-group.current { border-color: #1d4ed8; background: #f0f9ff; box-shadow: 0 3px 0 #1d4ed8; }
+    .dex-zone-group.locked {
+      background: #e2e8f0; border-color: #94a3b8; color: #64748b;
+      opacity: 0.68; box-shadow: none;
+    }
+
+    /* Code & DB ERD Inspector Modal */
+    #modal-inspector { z-index: 220; }
+    .inspector-modal {
+      width: 100%; max-width: 1040px; height: 88vh;
+      background: var(--panel); border: 4px solid var(--ink); border-radius: 20px;
+      box-shadow: 0 10px 0 var(--ink); display: flex; flex-direction: column;
+      overflow: hidden; animation: popIn 0.2s ease;
+    }
+    .insp-head {
+      padding: 12px 16px; background: linear-gradient(90deg, #1e3a8a, #1d4ed8);
+      color: #fff; display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; border-bottom: 3.5px solid var(--ink);
+    }
+    .insp-body { flex: 1; display: grid; grid-template-columns: 245px 1fr; min-height: 0; }
+    @media (max-width: 780px) { .insp-body { grid-template-columns: 1fr; grid-template-rows: 170px 1fr; } }
+    .insp-sidebar {
+      background: #f1f5f9; border-right: 3px solid var(--ink); padding: 10px;
+      display: flex; flex-direction: column; gap: 6px; overflow-y: auto;
+    }
+    .insp-search {
+      width: 100%; padding: 7px 10px; border: 2.5px solid var(--ink); border-radius: 9px;
+      font-family: inherit; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px;
+    }
+    .insp-item {
+      text-align: left; padding: 7px 9px; border: 2px solid transparent; border-radius: 9px;
+      background: #fff; font-family: inherit; font-weight: 800; font-size: 0.8rem;
+      color: var(--ink); cursor: pointer; display: flex; align-items: center;
+      justify-content: space-between; gap: 6px;
+    }
+    .insp-item:hover { border-color: #60a5fa; background: #eff6ff; }
+    .insp-item.active { border-color: var(--ink); background: #fde047; box-shadow: 0 2px 0 var(--ink); }
+    .insp-content { padding: 16px 18px; overflow-y: auto; background: var(--panel); }
+    .insp-path {
+      font-family: Consolas, monospace; font-size: 0.8rem; color: #475569;
+      background: #e2e8f0; padding: 4px 10px; border-radius: 8px;
+      display: inline-block; margin-bottom: 10px; font-weight: 700;
+    }
+    .insp-explain {
+      background: #ecfdf5; border: 2.5px solid #16a34a; border-radius: 12px;
+      padding: 10px 13px; font-size: 0.86rem; line-height: 1.55; margin-bottom: 12px;
+    }
+    .insp-code-wrap {
+      background: #0f172a; border: 3px solid var(--ink); border-radius: 12px;
+      overflow: hidden; margin-bottom: 12px;
+    }
+    .insp-code-bar {
+      background: #1e293b; color: #cbd5e1; padding: 6px 12px; font-size: 0.78rem;
+      font-weight: 700; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid #334155;
+    }
+    .insp-pre {
+      margin: 0; padding: 12px 14px; color: #e2e8f0;
+      font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.83rem;
+      line-height: 1.6; overflow-x: auto; white-space: pre;
+    }
+    .erd-svg-wrap {
+      background: #ffffff; border: 3px solid var(--ink); border-radius: 12px;
+      padding: 10px; overflow-x: auto; margin-bottom: 12px;
+    }
+    .db-ref-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; margin-top: 8px; background: #fff; }
+    .db-ref-table th, .db-ref-table td { border: 1.5px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+    .db-ref-table th { background: #e2e8f0; font-weight: 800; }
+    .confetti {
+      position: fixed; width: 10px; height: 10px; border: 2px solid var(--ink);
+      pointer-events: none; z-index: 300; animation: cfall 1s ease-out forwards;
+    }
+    @keyframes cfall { 0%{opacity:1;transform:translate(0,0) rotate(0)} 100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(380deg)} }
+  
+    .online-bar {
+      margin-top: 8px; background: #0f172a; border: 3px solid #334155; border-radius: 12px;
+      padding: 8px 10px; color: #e2e8f0; font-size: 0.78rem;
+    }
+    .peer-chip {
+      display: inline-block; background: #1e293b; border: 1.5px solid #475569;
+      border-radius: 999px; padding: 2px 8px; margin: 2px 2px; font-weight: 800; font-size: 0.72rem;
+    }
+    .peer-chip.me { border-color: #38bdf8; background: #0c4a6e; color: #e0f2fe; }
+    .chat-log {
+      height: 58px; overflow-y: auto; background: #020617; border: 2px solid #334155;
+      border-radius: 8px; padding: 5px 8px; margin: 6px 0; font-size: 0.78rem;
+    }
+    .chat-row { display: flex; gap: 6px; }
+    .chat-inp {
+      flex: 1; padding: 6px 10px; border-radius: 8px; border: 2px solid #475569;
+      background: #1e293b; color: #fff; font-family: inherit; font-size: 0.8rem; font-weight: 700; outline: none;
+    }
+    .chat-inp:focus { border-color: #38bdf8; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .preset-card {
+      display: flex; align-items: center; gap: 8px; padding: 7px 9px; text-align: left;
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 11px; cursor: pointer;
+      font-family: inherit; box-shadow: 0 2px 0 var(--ink);
+    }
+    .preset-card.active { background: #fef08a; border-color: #1d4ed8; box-shadow: 0 3px 0 #1d4ed8; }
+    .course-card {
+      display: block; width: 100%; text-align: left; padding: 9px 11px; margin-bottom: 7px;
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 11px; cursor: pointer;
+      font-family: inherit; box-shadow: 0 2px 0 var(--ink);
+    }
+    .course-card.active { background: #dbeafe; border-color: #1d4ed8; box-shadow: 0 3px 0 #1d4ed8; }
+    .lb-inp {
+      width: 100%; padding: 7px 10px; border: 2.5px solid var(--ink); border-radius: 9px;
+      font-family: inherit; font-size: 0.82rem; font-weight: 700; background: #fff;
+    }
+</style>
+</head>
+<body>
+
+<header class="hud c-box">
+  <div class="hud-left">
+    <canvas id="hudHeroIcon" width="48" height="48" style="image-rendering:pixelated;border:3px solid var(--ink);border-radius:12px;background:linear-gradient(180deg,#bae6fd,#e0f2fe);"></canvas>
+    <div>
+      <div class="hud-title" id="hud-name">Hiệp Sĩ — Lv.1</div>
+      <div class="hud-sub" id="hud-rank">TechZone Quest Online</div>
+      <div class="xp-track"><div class="xp-fill" id="hud-xp" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div class="hud-right">
+    <span class="pill" id="online-pill">💻 Offline</span>
+    <span class="pill gold" id="hud-coins">🪙 120 Xu</span>
+    <span class="pill energy-pill" id="hud-energy">⚡ 0/5 Bụi Cỏ</span>
+    <span class="pill badge-pill" id="hud-badges">🏅 0/6 Huy Hiệu</span>
+    <button class="c-btn sm" id="btn-lobby">👥 Đội Nhóm &amp; Khóa Học</button>
+    <button class="c-btn sm blue" id="btn-leaderboard">🏆 Xếp Hạng</button>
+    <button class="c-btn sm purple" id="btn-inspector">📚 Kho Code &amp; DB</button>
+    <button class="c-btn sm blue" id="btn-pokedex">📘 Sổ Kiến Thức (<span id="dex-count">0</span>)</button>
+    <button class="c-btn sm mint" id="btn-shop">🛒 Shop</button>
+    <button class="c-btn sm white" id="btn-save">💾 Save</button>
+    <button class="c-btn sm white" id="btn-sfx">🔊</button>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="console-bezel">
+    <div class="zone-strip">
+      <span class="zone-banner-pill" id="zone-label">NHÀ RIÊNG</span>
+      <span style="font-size:0.74rem;color:#cbd5e1;">🎮 <strong style="color:#fff;">WASD / Mũi tên</strong> đi (<strong style="color:#7dd3fc;">Shift</strong> chạy) • <strong style="color:#fde047;">Space/E/Click</strong> tương tác • <strong style="color:#fda4af;">Gia Sư 1-1 (3 ❤️)</strong></span>
+    </div>
+
+    <div class="canvas-stage">
+      <canvas id="gameCanvas" width="768" height="480"></canvas>
+      <div class="zone-toast" id="zone-toast">Chào mừng tới TechZone Quest Online!</div>
+      <div class="fade-overlay" id="fade-overlay"></div>
+      <div class="flash-overlay" id="flash-overlay"></div>
+
+      <div class="pkmn-dialogue" id="pkmn-dialogue">
+        <div class="dlg-top-row">
+          <div class="dlg-portrait-wrap"><canvas id="dlgPortrait" width="52" height="52"></canvas></div>
+          <div class="dlg-main">
+            <div class="dlg-header">
+              <span class="dlg-speaker" id="dlg-speaker">NPC</span>
+              <span style="font-size:0.74rem;font-weight:800;color:#64748b;">Space / E để tiếp tục</span>
+            </div>
+            <div class="dlg-text" id="dlg-text"></div>
+          </div>
+        </div>
+        <div class="dlg-knowledge" id="dlg-knowledge" style="display:none;"></div>
+        <div class="dlg-actions">
+          <span style="font-size:0.78rem;font-weight:800;color:#059669;" id="dlg-reward"></span>
+          <div style="display:flex;gap:8px;" id="dlg-buttons"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MULTIPLAYER STATUS & GROUP CHAT BAR -->
+    <div class="online-bar">
+      <div id="online-members-list">💻 Chế độ Offline</div>
+      <div class="chat-log" id="chat-log"><span style="color:#94a3b8;">💬 Khung chat nhóm trực tiếp (hiển thị cả bong bóng trên đầu nhân vật khi đang Online)...</span></div>
+      <div class="chat-row">
+        <input class="chat-inp" id="chat-input" placeholder="💬 Nhắn tin cho cả nhóm (Enter để gửi)..." autocomplete="off" />
+        <button class="c-btn sm mint" id="btn-chat-send">Gửi</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="side-col">
+    <div class="c-box side-card">
+      <h3>🧭 Nhiệm Vụ &amp; Tích Lũy Vùng</h3>
+      <div id="quest-log" style="font-size:0.82rem;font-weight:600;line-height:1.55;"></div>
+    </div>
+    <div class="c-box side-card">
+      <h3>🏅 Hộp Huy Hiệu Vấn Đáp (6 Vòng)</h3>
+      <div class="badge-case" id="badge-case"></div>
+    </div>
+    <div class="c-box side-card">
+      <h3>🗺️ Bản Đồ &amp; Dịch Chuyển Nhanh</h3>
+      <div class="zone-jump-list" id="zone-jump-list"></div>
+    </div>
+    <div class="c-box side-card">
+      <h3>🕹️ Tay Cầm DS (Chuột / Chạm)</h3>
+      <div class="dpad-wrap">
+        <div class="dpad">
+          <div></div><button class="dp-btn" data-dir="up">▲</button><div></div>
+          <button class="dp-btn" data-dir="left">◀</button><div></div><button class="dp-btn" data-dir="right">▶</button>
+          <div></div><button class="dp-btn" data-dir="down">▼</button><div></div>
+        </div>
+        <div class="ab-pad">
+          <button class="ab-btn b" id="btn-pad-b" title="Đóng">B</button>
+          <button class="ab-btn a" id="btn-pad-a" title="Tương tác">A</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LOBBY: CHARACTER + 4 COURSES + MULTIPLAYER ==================== -->
+<div class="modal-bg" id="modal-lobby">
+  <div class="battle-modal" style="max-width:740px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="margin:0;font-size:1.12rem;">👥 Chọn Nhân Vật, Khóa Học &amp; Phòng Online 0đ</h2>
+      <button class="c-btn sm coral" onclick="closeModal('modal-lobby')">✕</button>
+    </div>
+
+    <div style="font-weight:900;font-size:0.85rem;margin-bottom:6px;">1️⃣ Chọn Nhân Vật Đội Hình SGU TechZone:</div>
+    <div class="preset-grid" id="lb-presets"></div>
+    <div style="display:grid;grid-template-columns:1fr 180px;gap:8px;margin-bottom:12px;">
+      <div><label style="font-size:0.75rem;font-weight:800;">Tên hiển thị:</label><input class="lb-inp" id="lb-name" /></div>
+      <div><label style="font-size:0.75rem;font-weight:800;">Mã Phòng Chơi Chung:</label><input class="lb-inp" id="lb-room" placeholder="SGU-TEAM15" /></div>
+    </div>
+
+    <div style="font-weight:900;font-size:0.85rem;margin-bottom:6px;">2️⃣ Chọn Khóa Học / Bộ Đề Muốn Luyện (Mỗi khóa có tiến độ riêng — đổi chéo thoải mái để cover Gói 100%!):</div>
+    <div id="lb-courses" style="max-height:220px;overflow-y:auto;padding-right:4px;margin-bottom:12px;"></div>
+
+    <details style="background:#f1f5f9;border:2px solid var(--ink);border-radius:11px;padding:8px 10px;margin-bottom:12px;">
+      <summary style="font-weight:900;font-size:0.83rem;cursor:pointer;">🌐 Cấu Hình Supabase Free (0đ) Cho Multiplayer &amp; Bảng Xếp Hạng</summary>
+      <div style="margin-top:8px;display:grid;gap:6px;font-size:0.76rem;">
+        <div style="color:#475569;font-weight:700;">Dán Project URL &amp; Anon Public Key từ 1 project Supabase Free RIÊNG cho game (hoặc cấu hình sẵn trong <code>config.js</code>).</div>
+        <input class="lb-inp" id="lb-sb-url" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+        <input class="lb-inp" id="lb-sb-key" placeholder="Supabase anon public key (eyJ...)" />
+      </div>
+    </details>
+
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+      <button class="c-btn white" id="btn-lb-offline">💻 Chơi Offline Ngay</button>
+      <button class="c-btn mint" id="btn-lb-online">🌐 Vào Phòng Online Multiplayer!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LIVE LEADERBOARD MODAL ==================== -->
+<div class="modal-bg" id="modal-leaderboard">
+  <div class="battle-modal small-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="margin:0;font-size:1.1rem;">🏆 Bảng Xếp Hạng &amp; Tiến Độ 4 Tuyến</h2>
+      <button class="c-btn sm coral" onclick="closeModal('modal-leaderboard')">✕</button>
+    </div>
+    <div id="leaderboard-body"></div>
+  </div>
+</div>
+
+<!-- ==================== BATTLE MODAL ==================== -->
+<div class="modal-bg" id="modal-battle">
+  <div class="battle-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+      <strong id="btl-title" style="font-size:0.98rem;">⚔️ GYM BATTLE</strong>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="pill gold" id="btl-combo" style="display:none;">🔥 COMBO x2</span>
+        <button class="c-btn sm white" id="btn-flee">🏃 Rút Lui</button>
+      </div>
+    </div>
+    <div class="pkmn-arena-stage" id="arena-stage-box">
+      <canvas id="battleBgCanvas" width="830" height="198"></canvas>
+      <div class="arena-ui-layer">
+        <div style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div class="pkmn-plate">
+            <div style="display:flex;justify-content:space-between;font-weight:900;font-size:0.84rem;">
+              <span><span id="btl-hero-label">Hiệp Sĩ</span> <span id="btl-shield"></span></span>
+              <span id="btl-hero-hearts" style="color:#e11d48;">❤️❤️❤️</span>
+            </div>
+            <div class="hp-bar"><div class="hp-fill" id="btl-hero-hp" style="width:100%"></div></div>
+          </div>
+          <div style="padding-left:24px;"><canvas class="btl-sprite" id="btlHeroCanvas" width="98" height="98"></canvas></div>
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;">
+          <div style="padding-right:28px;"><canvas class="btl-sprite" id="btlBossCanvas" width="98" height="98"></canvas></div>
+          <div class="pkmn-plate boss" id="btl-enemy-plate" style="width:100%;">
+            <div style="display:flex;justify-content:space-between;font-weight:900;font-size:0.84rem;">
+              <span id="btl-boss-name">Boss</span>
+              <span id="btl-boss-hp-txt" style="color:#be123c;">HP 3/3</span>
+            </div>
+            <div class="hp-bar"><div class="hp-fill low" id="btl-boss-hp" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="btl-tag" style="margin-bottom:4px;"></div>
+    <div class="battle-prompt" id="btl-q"></div>
+    <div id="btl-body"></div>
+    <div class="fb-box" id="btl-fb"></div>
+    <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="c-btn sm mint" id="btl-heal">🧃 Trà Sữa <span id="b-c-heal">(1)</span></button>
+        <button class="c-btn sm blue" id="btl-hint">🔎 Kính Lúp <span id="b-c-hint">(1)</span></button>
+        <button class="c-btn sm purple" id="btl-shield-btn">🛡️ Khiên <span id="b-c-shield">(1)</span></button>
+      </div>
+      <div id="btl-next-wrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== POKÉDEX MODAL ==================== -->
+<div class="modal-bg" id="modal-pokedex">
+  <div class="battle-modal small-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="margin:0;font-size:1.1rem;">📘 Sổ Kiến Thức Theo Vùng</h2>
+      <button class="c-btn sm coral" onclick="closeModal('modal-pokedex')">✕</button>
+    </div>
+    <div id="pokedex-list"></div>
+  </div>
+</div>
+
+<!-- ==================== SHOP MODAL ==================== -->
+<div class="modal-bg" id="modal-shop">
+  <div class="battle-modal small-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="margin:0;font-size:1.1rem;">🛒 Tiệm Trà Sữa &amp; Vật Phẩm SGU</h2>
+      <button class="c-btn sm coral" onclick="closeModal('modal-shop')">✕</button>
+    </div>
+    <p style="margin:0 0 10px;font-weight:800;">Ví hiện có: <span id="shop-coins" style="color:#b45309;">0 Xu</span></p>
+    <div class="shop-row"><div><strong>🧃 Trà Sữa Full Topping</strong><div style="font-size:0.8rem;color:#475569;">Hồi ngay +1 ❤️ HP trong trận chiến.</div></div><button class="c-btn sm mint" onclick="buyItem('heal',40)">🪙 40 Xu</button></div>
+    <div class="shop-row"><div><strong>🔎 Kính Lúp Soi Code</strong><div style="font-size:0.8rem;color:#475569;">Loại 2 đáp án sai / Hiện gợi ý từ khóa khi gõ code!</div></div><button class="c-btn sm blue" onclick="buyItem('hint',50)">🪙 50 Xu</button></div>
+    <div class="shop-row"><div><strong>🛡️ Khiên Chống Trừ Điểm</strong><div style="font-size:0.8rem;color:#475569;">Miễn nhiễm 1 lần sai không mất ❤️!</div></div><button class="c-btn sm purple" onclick="buyItem('shield',60)">🪙 60 Xu</button></div>
+  </div>
+</div>
+
+<!-- ==================== SAVE MODAL ==================== -->
+<div class="modal-bg" id="modal-save">
+  <div class="battle-modal small-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="margin:0;font-size:1.1rem;">💾 Save / Xuất / Nạp Tiến Độ</h2>
+      <button class="c-btn sm coral" onclick="closeModal('modal-save')">✕</button>
+    </div>
+    <div id="save-info" style="font-size:0.84rem;margin-bottom:10px;font-weight:700;"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+      <button class="c-btn sm blue" id="btn-exp">📋 Copy Mã Save</button>
+      <button class="c-btn sm mint" id="btn-imp">📥 Nạp Mã Save</button>
+      <button class="c-btn sm coral" id="btn-rst">🗑️ Reset Khóa Hiện Tại</button>
+    </div>
+    <textarea id="save-json" style="width:100%;height:70px;border:2.5px solid var(--ink);border-radius:9px;padding:6px;font-family:Consolas,monospace;font-size:0.75rem;" placeholder="Xuất hoặc dán mã JSON Save vào đây..."></textarea>
+  </div>
+</div>
+
+<!-- ==================== CODE & DB ERD INSPECTOR MODAL ==================== -->
+<div class="modal-bg" id="modal-inspector">
+  <div class="inspector-modal">
+    <div class="insp-head">
+      <div>
+        <strong style="font-size:1.05rem;">📚 Kho Code Thực Tế &amp; DB ERD (Mở Khóa Theo Zone)</strong>
+        <div style="font-size:0.76rem;opacity:0.9;">Chỉ mở các tệp cần học cho Zone hiện tại — các Zone sau khóa xám tránh rối!</div>
+      </div>
+      <button class="c-btn sm coral" onclick="closeModal('modal-inspector')">✕ Đóng</button>
+    </div>
+    <div class="insp-body">
+      <div class="insp-sidebar">
+        <input class="insp-search" id="insp-search" placeholder="🔍 Tìm file, hàm, bảng DB..." autocomplete="off" />
+        <div id="insp-nav-list" style="display:flex;flex-direction:column;gap:5px;"></div>
+      </div>
+      <div class="insp-content" id="insp-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- External Scripts: Supabase JS (optional for Online) + Config + 4 Live Courses -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script src="./courses_data.js"></script>
+<script>
+// =========================================================================
+// 1. CHIPTUNE WEB AUDIO SFX (POKÉMON GEN 5 STYLE)
+// =========================================================================
+let actx = null, sfxOn = true;
+function tone(f, d, type = 'square', v = 0.065, delay = 0) {
+  if (!sfxOn) return;
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, actx.currentTime + delay);
+    g.gain.setValueAtTime(v, actx.currentTime + delay);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + delay + d);
+    o.connect(g); g.connect(actx.destination);
+    o.start(actx.currentTime + delay); o.stop(actx.currentTime + delay + d);
+  } catch {}
+}
+const SFX = {
+  step: () => tone(195, 0.032, 'triangle', 0.025),
+  rustle: () => { tone(310, 0.04, 'sawtooth', 0.025); tone(420, 0.045, 'triangle', 0.025, 0.035); },
+  door: () => { tone(440, 0.07, 'triangle', 0.05); tone(660, 0.09, 'triangle', 0.05, 0.06); },
+  alert: () => { tone(987, 0.08, 'square', 0.07); tone(1318, 0.14, 'square', 0.07, 0.07); },
+  talk: () => { tone(587, 0.055, 'square', 0.05); tone(784, 0.065, 'square', 0.045, 0.045); },
+  learn: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.12, 'triangle', 0.07, i * 0.065)),
+  coin: () => { tone(987, 0.07, 'square', 0.055); tone(1318, 0.14, 'square', 0.055, 0.065); },
+  hit: () => { tone(240, 0.08, 'sawtooth', 0.08); tone(120, 0.15, 'square', 0.07, 0.05); },
+  wrong: () => { tone(195, 0.16, 'sawtooth', 0.075); tone(135, 0.24, 'sawtooth', 0.075, 0.13); },
+  wildEncounter: () => [523, 622, 740, 622, 880, 1046].forEach((f, i) => tone(f, 0.075, 'square', 0.065, i * 0.055)),
+  encounter: () => [330, 392, 494, 587, 659, 784, 987].forEach((f, i) => tone(f, 0.085, 'square', 0.07, i * 0.06)),
+  win: () => [523, 659, 784, 1046, 784, 1046, 1318].forEach((f, i) => tone(f, 0.15, 'triangle', 0.085, i * 0.08))
+};
+
+function burstConfetti(x, y, n = 22) {
+  const cols = ['#facc15', '#38bdf8', '#4ade80', '#fb7185', '#c084fc', '#fff'];
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('div');
+    d.className = 'confetti';
+    d.style.left = x + 'px'; d.style.top = y + 'px';
+    d.style.background = cols[i % cols.length];
+    d.style.setProperty('--dx', ((Math.random() - 0.5) * 260) + 'px');
+    d.style.setProperty('--dy', (-80 - Math.random() * 190) + 'px');
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 1020);
+  }
+}
+
+// =========================================================================
+// 2. HIGH-CRAFT 16-BIT PIXEL ART ENGINE (20x24 SPRITES, 24x24 WILD, 32x32 BOSS,
+//    RICH BIOME TILESETS, MULTI-TILE BUILDINGS & COZY INDOOR FURNITURE)
+// =========================================================================
+function makeCanvas(w, h) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  return [c, g];
+}
+
+function px(g, x, y, w, h, col) { g.fillStyle = col; g.fillRect(x, y, w, h); }
+
+// --- 2A. Detailed 20x24 Pokémon B2W2 Chibi Character Sprite Builder ---
+function buildChibiSprite(cfg, dir = 'down', step = 0) {
+  const [c, g] = makeCanvas(20, 24);
+  const O = '#17152e'; // Deep crisp 16-bit ink outline
+  const skin = cfg.skin || '#fde0c4';
+  const skinSh = cfg.skinSh || '#e7b992';
+  const blush = '#f9a8d4';
+  const bob = (step === 1 || step === 3) ? -1 : 0;
+  const lLeg = step === 1 ? -1 : (step === 3 ? 1 : 0);
+  const rLeg = step === 3 ? -1 : (step === 1 ? 1 : 0);
+
+  // Soft ground shadow
+  px(g, 4, 22, 12, 2, 'rgba(23,21,46,0.28)');
+  px(g, 5, 21, 10, 1, 'rgba(23,21,46,0.16)');
+
+  // --- LEGS & BOOTS ---
+  if (dir === 'down' || dir === 'up') {
+    const ly = 18 + (lLeg < 0 ? -1 : 0);
+    const ry = 18 + (rLeg < 0 ? -1 : 0);
+    // Left leg
+    px(g, 5, ly, 4, 4, O);
+    px(g, 6, ly, 2, 2, cfg.pants);
+    px(g, 6, ly + 2, 2, 1, cfg.boots || '#1e293b');
+    // Right leg
+    px(g, 11, ry, 4, 4, O);
+    px(g, 12, ry, 2, 2, cfg.pants);
+    px(g, 12, ry + 2, 2, 1, cfg.boots || '#1e293b');
+  } else {
+    const stride = step === 1 ? 2 : (step === 3 ? -2 : 0);
+    px(g, 7 + stride, 18, 4, 4, O);
+    px(g, 8 + stride, 18, 2, 2, cfg.pants);
+    px(g, 8 + stride, 20, 2, 1, cfg.boots || '#1e293b');
+    px(g, 9 - stride, 18, 4, 4, O);
+    px(g, 10 - stride, 18, 2, 2, cfg.pants);
+    px(g, 10 - stride, 20, 2, 1, cfg.boots || '#1e293b');
+  }
+
+  // --- TORSO / JACKET / LAB COAT ---
+  const ty = 12 + bob;
+  px(g, 4, ty, 12, 7, O);
+  px(g, 5, ty + 1, 10, 5, cfg.coat);
+  px(g, 5, ty + 4, 10, 2, cfg.coatSh);
+  px(g, 6, ty + 1, 3, 2, cfg.coatHi); // shoulder highlight
+
+  // Inner shirt / necktie / scarf / apron details
+  if (dir === 'down') {
+    px(g, 9, ty + 1, 2, 5, cfg.accent || '#fff');
+    if (cfg.scarf) {
+      px(g, 5, ty, 10, 2, cfg.scarf);
+      px(g, 11, ty + 2, 2, 3, cfg.scarf);
+    }
+    if (cfg.apron) {
+      px(g, 6, ty + 2, 8, 4, '#fff7ed');
+      px(g, 7, ty + 3, 6, 2, '#fed7aa');
+    }
+  } else if (dir === 'up') {
+    if (cfg.backpack) {
+      px(g, 6, ty + 1, 8, 5, O);
+      px(g, 7, ty + 2, 6, 3, cfg.backpack);
+      px(g, 7, ty + 2, 6, 1, '#fef08a');
+    }
+  } else {
+    if (cfg.backpack) {
+      const bx = dir === 'right' ? 3 : 14;
+      px(g, bx, ty + 1, 3, 5, O);
+      px(g, bx + 1, ty + 2, 1, 3, cfg.backpack);
+    }
+  }
+
+  // Arms swinging with stride
+  const lArmY = ty + 1 + (step === 3 ? -1 : (step === 1 ? 1 : 0));
+  const rArmY = ty + 1 + (step === 1 ? -1 : (step === 3 ? 1 : 0));
+  if (dir === 'down' || dir === 'up') {
+    px(g, 2, lArmY, 3, 5, O);
+    px(g, 3, lArmY + 1, 1, 2, cfg.coat);
+    px(g, 3, lArmY + 3, 1, 1, skin);
+    px(g, 15, rArmY, 3, 5, O);
+    px(g, 16, rArmY + 1, 1, 2, cfg.coat);
+    px(g, 16, rArmY + 3, 1, 1, skin);
+  } else {
+    const ax = dir === 'right' ? 9 : 8;
+    px(g, ax, lArmY + 1, 3, 4, O);
+    px(g, ax + 1, lArmY + 1, 1, 2, cfg.coatHi);
+    px(g, ax + 1, lArmY + 3, 1, 1, skin);
+  }
+
+  // --- HEAD (Expressive Chibi Proportions) ---
+  const hy = 2 + bob;
+  px(g, 4, hy, 12, 10, O);
+  px(g, 3, hy + 2, 14, 7, O);
+  px(g, 5, hy + 1, 10, 8, cfg.hair);
+  px(g, 4, hy + 3, 12, 6, skin);
+  px(g, 5, hy + 8, 10, 1, skinSh); // chin shade
+
+  // Layered hair crown + bangs + specular highlight
+  px(g, 4, hy + 1, 12, 4, cfg.hair);
+  px(g, 6, hy + 1, 7, 1, cfg.hairHi);
+  px(g, 5, hy + 2, 3, 1, cfg.hairHi);
+
+  if (cfg.longHair) {
+    px(g, 3, hy + 5, 2, 6, O); px(g, 4, hy + 5, 1, 5, cfg.hair);
+    px(g, 15, hy + 5, 2, 6, O); px(g, 15, hy + 5, 1, 5, cfg.hair);
+  }
+
+  if (dir === 'down') {
+    // Bangs notch
+    px(g, 5, hy + 4, 2, 1, cfg.hair);
+    px(g, 13, hy + 4, 2, 1, cfg.hair);
+    px(g, 9, hy + 4, 2, 1, cfg.hair);
+    // Expressive Pokémon eyes (2x2 with white catchlight)
+    px(g, 6, hy + 5, 2, 2, O); px(g, 6, hy + 5, 1, 1, '#fff');
+    px(g, 12, hy + 5, 2, 2, O); px(g, 12, hy + 5, 1, 1, '#fff');
+    // Subtle cheek blush
+    px(g, 5, hy + 7, 1, 1, blush);
+    px(g, 14, hy + 7, 1, 1, blush);
+    // Glasses
+    if (cfg.glasses) {
+      px(g, 5, hy + 5, 4, 2, 'rgba(56,189,248,0.4)');
+      px(g, 11, hy + 5, 4, 2, 'rgba(56,189,248,0.4)');
+      px(g, 9, hy + 5, 2, 1, '#334155');
+    }
+    if (cfg.mustache) {
+      px(g, 7, hy + 8, 6, 1, cfg.hair);
+    }
+  } else if (dir === 'up') {
+    // Full back of hair
+    px(g, 4, hy + 2, 12, 7, cfg.hair);
+    px(g, 5, hy + 7, 10, 2, cfg.coatSh || O);
+    px(g, 6, hy + 3, 7, 1, cfg.hairHi);
+  } else if (dir === 'right') {
+    px(g, 4, hy + 2, 6, 7, cfg.hair);
+    px(g, 10, hy + 4, 5, 5, skin);
+    px(g, 12, hy + 5, 2, 2, O); px(g, 13, hy + 5, 1, 1, '#fff');
+    if (cfg.glasses) px(g, 11, hy + 5, 4, 2, 'rgba(56,189,248,0.4)');
+  } else {
+    px(g, 10, hy + 2, 6, 7, cfg.hair);
+    px(g, 5, hy + 4, 5, 5, skin);
+    px(g, 6, hy + 5, 2, 2, O); px(g, 6, hy + 5, 1, 1, '#fff');
+    if (cfg.glasses) px(g, 5, hy + 5, 4, 2, 'rgba(56,189,248,0.4)');
+  }
+
+  // Trainer Cap / Helmet
+  if (cfg.cap) {
+    px(g, 3, hy - 1, 14, 4, O);
+    px(g, 4, hy, 12, 2, cfg.cap);
+    px(g, 5, hy, 6, 1, '#fff');
+    if (dir === 'down') { px(g, 4, hy + 2, 12, 1, '#e11d48'); px(g, 8, hy + 1, 4, 1, '#fef08a'); }
+    else if (dir === 'right') px(g, 11, hy + 2, 6, 1, O);
+    else if (dir === 'left') px(g, 3, hy + 2, 6, 1, O);
+  }
+  return c;
+}
+
+// --- 2B. 24x24 Wild Tall-Grass Pixel Monster Sprites (18 Distinct Species — 3 per Zone!) ---
+const ALL_WILD_KINDS = [
+  'bug_slime', 'pool_bat', 'cors_toad',
+  'null_imp', 'dup_beetle', 'shard_golem',
+  'token_wisp', 'brute_spider', 'bypass_drone',
+  'orphan_bot', 'mail_fox', 'pass_phantom',
+  'frost_pivot', 'burden_wolf', 'view_penguin',
+  'exam_owl', 'sqli_cobra', 'zero_lion'
+];
+
+function buildWildMonsterSprite(kind) {
+  const [c, g] = makeCanvas(24, 24);
+  const O = '#17152e';
+  px(g, 4, 21, 16, 2, 'rgba(23,21,46,0.3)');
+
+  if (kind === 'bug_slime') {
+    // 1. Slime Lỗi 500
+    px(g, 6, 3, 2, 4, O); px(g, 16, 3, 2, 4, O);
+    px(g, 5, 2, 3, 2, '#facc15'); px(g, 16, 2, 3, 2, '#facc15');
+    px(g, 4, 7, 16, 13, O); px(g, 3, 10, 18, 9, O);
+    px(g, 5, 8, 14, 11, '#22c55e'); px(g, 4, 11, 16, 7, '#22c55e');
+    px(g, 6, 9, 10, 3, '#86efac'); px(g, 5, 16, 14, 3, '#15803d');
+    px(g, 7, 12, 3, 3, O); px(g, 14, 12, 3, 3, O);
+    px(g, 8, 12, 1, 1, '#fff'); px(g, 15, 12, 1, 1, '#fff');
+    px(g, 10, 15, 4, 2, '#fb7185');
+  } else if (kind === 'pool_bat') {
+    // 2. Dơi Timeout Pool
+    px(g, 1, 6, 6, 9, O); px(g, 17, 6, 6, 9, O);
+    px(g, 2, 7, 5, 7, '#4338ca'); px(g, 17, 7, 5, 7, '#4338ca');
+    px(g, 2, 12, 2, 3, '#6366f1'); px(g, 20, 12, 2, 3, '#6366f1');
+    px(g, 7, 4, 3, 4, O); px(g, 14, 4, 3, 4, O);
+    px(g, 8, 5, 1, 2, '#c084fc'); px(g, 15, 5, 1, 2, '#c084fc');
+    px(g, 7, 7, 10, 11, O); px(g, 8, 8, 8, 9, '#312e81'); px(g, 9, 9, 6, 3, '#6366f1');
+    px(g, 9, 11, 2, 2, '#ef4444'); px(g, 13, 11, 2, 2, '#ef4444');
+    px(g, 10, 14, 4, 2, O); px(g, 10, 14, 1, 2, '#fff'); px(g, 13, 14, 1, 2, '#fff');
+  } else if (kind === 'cors_toad') {
+    // 3. Cóc CORS 404
+    px(g, 5, 5, 5, 5, O); px(g, 14, 5, 5, 5, O);
+    px(g, 6, 6, 3, 3, '#facc15'); px(g, 15, 6, 3, 3, '#facc15');
+    px(g, 7, 7, 1, 2, O); px(g, 16, 7, 1, 2, O);
+    px(g, 3, 9, 18, 11, O); px(g, 4, 10, 16, 9, '#0d9488');
+    px(g, 5, 10, 14, 3, '#2dd4bf'); px(g, 7, 14, 10, 5, '#fef9c3');
+    px(g, 4, 14, 3, 3, '#fb7185'); px(g, 17, 14, 3, 3, '#fb7185');
+    px(g, 8, 13, 8, 1, O);
+  } else if (kind === 'null_imp') {
+    // 4. Tiểu Quỷ NULL-FK
+    px(g, 4, 2, 3, 5, O); px(g, 17, 2, 3, 5, O);
+    px(g, 5, 3, 2, 3, '#f472b6'); px(g, 17, 3, 2, 3, '#f472b6');
+    px(g, 5, 6, 14, 14, O);
+    px(g, 6, 7, 12, 12, '#7c3aed'); px(g, 7, 8, 10, 4, '#a78bfa');
+    px(g, 7, 11, 3, 2, '#fde047'); px(g, 14, 11, 3, 2, '#fde047');
+    px(g, 8, 15, 8, 2, O); px(g, 9, 15, 2, 1, '#fff'); px(g, 13, 15, 2, 1, '#fff');
+    px(g, 19, 9, 4, 4, '#facc15'); px(g, 20, 10, 2, 2, O); px(g, 20, 13, 2, 6, '#facc15');
+  } else if (kind === 'dup_beetle') {
+    // 5. Bọ Trùng Dòng
+    px(g, 10, 2, 4, 5, O); px(g, 11, 3, 2, 4, '#facc15');
+    px(g, 4, 7, 16, 12, O); px(g, 5, 8, 14, 10, '#a21caf');
+    px(g, 6, 9, 5, 8, '#e879f9'); px(g, 13, 9, 5, 8, '#e879f9');
+    px(g, 11, 8, 2, 10, O); // split wing shell
+    px(g, 7, 10, 2, 2, '#fef08a'); px(g, 15, 10, 2, 2, '#fef08a');
+    px(g, 2, 11, 2, 6, O); px(g, 20, 11, 2, 6, O);
+  } else if (kind === 'shard_golem') {
+    // 6. Golem Dư Thừa
+    px(g, 6, 3, 12, 16, O); px(g, 3, 8, 18, 10, O);
+    px(g, 7, 4, 10, 14, '#581c87'); px(g, 4, 9, 16, 8, '#6b21a8');
+    px(g, 8, 5, 7, 4, '#c084fc');
+    px(g, 10, 11, 4, 5, '#f472b6'); px(g, 11, 12, 2, 3, '#fff'); // glowing core
+    px(g, 7, 8, 3, 2, '#38bdf8'); px(g, 14, 8, 3, 2, '#38bdf8');
+    px(g, 6, 18, 4, 3, O); px(g, 14, 18, 4, 3, O);
+  } else if (kind === 'token_wisp') {
+    // 7. Ma Trơi ?token=
+    px(g, 6, 3, 12, 16, O); px(g, 4, 6, 16, 10, O);
+    px(g, 7, 4, 10, 14, '#0284c7'); px(g, 5, 7, 14, 8, '#38bdf8');
+    px(g, 8, 6, 8, 5, '#e0f2fe');
+    px(g, 7, 10, 3, 3, O); px(g, 14, 10, 3, 3, O);
+    px(g, 8, 11, 2, 1, '#facc15'); px(g, 15, 11, 2, 1, '#facc15');
+    px(g, 2, 14, 4, 2, '#facc15'); px(g, 18, 6, 4, 2, '#facc15');
+    px(g, 9, 19, 2, 3, '#38bdf8'); px(g, 13, 18, 2, 3, '#38bdf8');
+  } else if (kind === 'brute_spider') {
+    // 8. Nhện Brute-Force
+    // 8 cyber legs
+    [6, 10, 14, 17].forEach(ly => { px(g, 1, ly, 5, 2, O); px(g, 18, ly, 5, 2, O); px(g, 2, ly, 3, 1, '#22c55e'); px(g, 19, ly, 3, 1, '#22c55e'); });
+    px(g, 5, 6, 14, 13, O); px(g, 6, 7, 12, 11, '#0f172a'); px(g, 7, 8, 10, 4, '#334155');
+    // 6 neon green spider eyes
+    px(g, 7, 11, 2, 2, '#22c55e'); px(g, 11, 10, 2, 3, '#4ade80'); px(g, 15, 11, 2, 2, '#22c55e');
+    px(g, 9, 15, 6, 2, '#ef4444');
+  } else if (kind === 'bypass_drone') {
+    // 9. Drone ADMIN Bypass
+    px(g, 3, 3, 18, 2, '#38bdf8'); px(g, 11, 4, 2, 3, O);
+    px(g, 5, 6, 14, 12, O); px(g, 6, 7, 12, 10, '#475569'); px(g, 7, 8, 10, 3, '#94a3b8');
+    // Giant glowing red cyclops scanner eye
+    px(g, 8, 10, 8, 5, O); px(g, 9, 11, 6, 3, '#ef4444'); px(g, 11, 11, 2, 2, '#fef08a');
+    px(g, 2, 10, 3, 5, O); px(g, 19, 10, 3, 5, O);
+  } else if (kind === 'orphan_bot') {
+    // 10. Bot Xóa Nhầm
+    px(g, 11, 2, 2, 3, O); px(g, 10, 1, 4, 2, '#ef4444');
+    px(g, 5, 5, 14, 14, O);
+    px(g, 6, 6, 12, 12, '#ea580c'); px(g, 7, 7, 10, 3, '#fb923c');
+    px(g, 7, 10, 10, 4, '#0f172a');
+    px(g, 8, 11, 3, 2, '#4ade80'); px(g, 13, 11, 3, 2, '#fb7185');
+    px(g, 2, 10, 3, 6, O); px(g, 19, 10, 3, 6, O);
+    px(g, 3, 11, 1, 4, '#94a3b8'); px(g, 20, 11, 1, 4, '#94a3b8');
+    px(g, 7, 19, 3, 2, O); px(g, 14, 19, 3, 2, O);
+  } else if (kind === 'mail_fox') {
+    // 11. Cáo Trùng Email
+    px(g, 5, 3, 4, 5, O); px(g, 15, 3, 4, 5, O); // fox ears
+    px(g, 6, 4, 2, 3, '#fef3c7'); px(g, 16, 4, 2, 3, '#fef3c7');
+    px(g, 5, 7, 14, 12, O); px(g, 6, 8, 12, 10, '#f97316'); px(g, 7, 9, 10, 4, '#fb923c');
+    px(g, 7, 13, 10, 5, '#fff7ed'); // white snout/belly
+    px(g, 7, 11, 2, 2, O); px(g, 15, 11, 2, 2, O); px(g, 11, 13, 2, 2, O);
+    // Bushy tail
+    px(g, 18, 12, 5, 6, O); px(g, 19, 13, 3, 4, '#f97316'); px(g, 20, 13, 2, 2, '#fff');
+  } else if (kind === 'pass_phantom') {
+    // 12. Hồn Ma Mật Khẩu
+    px(g, 6, 3, 12, 16, O); px(g, 7, 4, 10, 14, '#b45309'); px(g, 8, 5, 8, 4, '#f59e0b');
+    px(g, 8, 9, 8, 5, '#0f172a');
+    px(g, 9, 10, 2, 2, '#fde047'); px(g, 13, 10, 2, 2, '#fde047');
+    // Keyhole emblem on chest
+    px(g, 10, 15, 4, 4, '#facc15'); px(g, 11, 16, 2, 2, O);
+    px(g, 5, 18, 3, 3, '#f59e0b'); px(g, 16, 18, 3, 3, '#f59e0b');
+  } else if (kind === 'frost_pivot') {
+    // 13. Băng Tinh Pivot
+    px(g, 10, 2, 4, 3, O); px(g, 6, 5, 12, 14, O); px(g, 4, 8, 16, 8, O);
+    px(g, 7, 6, 10, 12, '#38bdf8'); px(g, 5, 9, 14, 6, '#bae6fd');
+    px(g, 8, 6, 8, 4, '#f0f9ff');
+    px(g, 7, 10, 2, 2, O); px(g, 15, 10, 2, 2, O);
+    px(g, 7, 14, 2, 3, '#1d4ed8'); px(g, 10, 13, 2, 4, '#2563eb');
+    px(g, 13, 12, 2, 5, '#7c3aed'); px(g, 16, 14, 2, 3, '#f59e0b');
+  } else if (kind === 'burden_wolf') {
+    // 14. Sói Lệch 23.5%
+    px(g, 5, 3, 4, 5, O); px(g, 15, 3, 4, 5, O);
+    px(g, 6, 4, 2, 3, '#7dd3fc'); px(g, 16, 4, 2, 3, '#7dd3fc');
+    px(g, 4, 7, 16, 13, O); px(g, 5, 8, 14, 11, '#0284c7'); px(g, 6, 9, 12, 4, '#e0f2fe');
+    px(g, 7, 11, 3, 2, '#fef08a'); px(g, 14, 11, 3, 2, '#fef08a');
+    px(g, 8, 11, 1, 2, O); px(g, 15, 11, 1, 2, O);
+    px(g, 9, 15, 6, 3, '#f0f9ff'); px(g, 11, 15, 2, 2, O);
+  } else if (kind === 'view_penguin') {
+    // 15. Chim Cánh Cụt View Cũ
+    px(g, 6, 4, 12, 16, O); px(g, 7, 5, 10, 14, '#1e3a8a');
+    px(g, 9, 10, 6, 9, '#ffffff');
+    // Flippers + red scarf
+    px(g, 3, 11, 3, 6, O); px(g, 18, 11, 3, 6, O);
+    px(g, 4, 12, 2, 4, '#2563eb'); px(g, 18, 12, 2, 4, '#2563eb');
+    px(g, 7, 10, 10, 2, '#ef4444'); px(g, 14, 12, 2, 3, '#ef4444');
+    px(g, 8, 7, 2, 2, '#fff'); px(g, 14, 7, 2, 2, '#fff'); px(g, 9, 7, 1, 1, O); px(g, 14, 7, 1, 1, O);
+    px(g, 11, 8, 2, 2, '#facc15');
+    px(g, 7, 19, 3, 2, '#f97316'); px(g, 14, 19, 3, 2, '#f97316');
+  } else if (kind === 'exam_owl') {
+    // 16. Cú Mèo Hỏi Xoáy
+    px(g, 4, 3, 16, 3, O); px(g, 5, 4, 14, 1, '#1e293b'); px(g, 18, 5, 2, 4, '#facc15');
+    px(g, 5, 6, 14, 14, O);
+    px(g, 6, 7, 12, 12, '#d97706'); px(g, 7, 8, 10, 4, '#fde047');
+    px(g, 8, 13, 8, 5, '#fef3c7');
+    px(g, 6, 9, 5, 4, O); px(g, 13, 9, 5, 4, O);
+    px(g, 7, 10, 3, 2, '#fff'); px(g, 14, 10, 3, 2, '#fff');
+    px(g, 8, 10, 1, 2, O); px(g, 15, 10, 1, 2, O);
+    px(g, 11, 12, 2, 2, '#f97316');
+  } else if (kind === 'sqli_cobra') {
+    // 17. Rắn SQL Injection
+    px(g, 4, 5, 16, 10, O); px(g, 5, 6, 14, 8, '#b91c1c'); px(g, 7, 7, 10, 6, '#facc15');
+    px(g, 8, 8, 2, 2, O); px(g, 14, 8, 2, 2, O); px(g, 8, 8, 1, 1, '#fff'); px(g, 14, 8, 1, 1, '#fff');
+    px(g, 11, 11, 2, 4, '#fb7185'); // forked tongue
+    px(g, 6, 15, 12, 5, O); px(g, 7, 16, 10, 3, '#dc2626'); px(g, 8, 17, 8, 1, '#fde047');
+  } else {
+    // 18. Sư Tử Gói Zero
+    px(g, 3, 3, 18, 16, O); px(g, 4, 4, 16, 14, '#b45309'); px(g, 5, 5, 14, 4, '#f59e0b');
+    px(g, 7, 7, 10, 10, '#fde047');
+    px(g, 8, 9, 2, 2, O); px(g, 14, 9, 2, 2, O);
+    px(g, 10, 12, 4, 2, '#9a3412'); px(g, 9, 14, 6, 2, '#fff');
+    px(g, 9, 2, 6, 3, '#facc15'); // crown tuft
+    px(g, 6, 18, 4, 3, O); px(g, 14, 18, 4, 3, O);
+  }
+  return c;
+}
+
+// --- 2C. High-Detail 32x32 Gym Boss Pixel Sprites ---
+function buildBossSprite(kind) {
+  const [c, g] = makeCanvas(32, 32);
+  const O = '#17152e';
+  px(g, 5, 29, 22, 3, 'rgba(23,21,46,0.34)');
+
+  if (kind === 'ghost') {
+    // Bóng Ma README Cũ
+    px(g, 6, 3, 20, 22, O); px(g, 4, 7, 24, 15, O);
+    px(g, 7, 4, 18, 20, '#6d28d9'); px(g, 5, 8, 22, 13, '#7c3aed');
+    px(g, 8, 5, 14, 5, '#c4b5fd'); px(g, 6, 22, 5, 4, '#6d28d9');
+    px(g, 13, 23, 6, 4, '#6d28d9'); px(g, 21, 22, 5, 4, '#6d28d9');
+    // Glowing crimson eyes & jagged grin
+    px(g, 9, 11, 5, 4, O); px(g, 18, 11, 5, 4, O);
+    px(g, 10, 12, 3, 2, '#fb7185'); px(g, 19, 12, 3, 2, '#fb7185');
+    px(g, 10, 18, 12, 3, O); px(g, 11, 18, 2, 2, '#fef08a'); px(g, 15, 19, 2, 2, '#fef08a'); px(g, 19, 18, 2, 2, '#fef08a');
+    // Floating tattered README page
+    px(g, 24, 3, 7, 9, O); px(g, 25, 4, 5, 7, '#fefce8'); px(g, 26, 6, 3, 1, '#e11d48'); px(g, 26, 8, 3, 1, '#64748b');
+  } else if (kind === 'dbmonster') {
+    // Quái Vật DB Lủng (3-cylinder cracked database golem)
+    for (let i = 0; i < 3; i++) {
+      const y = 4 + i * 8;
+      px(g, 5, y, 22, 7, O);
+      px(g, 6, y + 1, 20, 5, i === 1 ? '#db2777' : '#9333ea');
+      px(g, 7, y + 1, 18, 2, i === 1 ? '#f472b6' : '#c084fc');
+    }
+    // Glowing lava crack down center
+    px(g, 15, 5, 2, 6, '#facc15'); px(g, 13, 11, 3, 5, '#facc15'); px(g, 16, 16, 2, 8, '#facc15');
+    px(g, 9, 9, 4, 3, '#fef08a'); px(g, 19, 9, 4, 3, '#fef08a');
+    px(g, 10, 10, 2, 2, O); px(g, 20, 10, 2, 2, O);
+    // Claws
+    px(g, 2, 13, 4, 8, O); px(g, 26, 13, 4, 8, O);
+    px(g, 3, 14, 2, 6, '#e879f9'); px(g, 27, 14, 2, 6, '#e879f9');
+  } else if (kind === 'hacker') {
+    // Hacker Brute-Force (Neon green cyber-hooded phantom)
+    px(g, 6, 3, 20, 24, O);
+    px(g, 7, 4, 18, 22, '#0f172a');
+    px(g, 8, 5, 16, 4, '#334155');
+    // Glowing visor & matrix symbols
+    px(g, 8, 10, 16, 5, '#020617');
+    px(g, 9, 11, 5, 3, '#22c55e'); px(g, 18, 11, 5, 3, '#22c55e');
+    px(g, 10, 12, 2, 1, '#dcfce7'); px(g, 19, 12, 2, 1, '#dcfce7');
+    px(g, 9, 18, 14, 6, '#1e293b');
+    px(g, 11, 20, 3, 2, '#38bdf8'); px(g, 16, 20, 5, 2, '#4ade80');
+    px(g, 2, 10, 4, 10, '#22c55e'); px(g, 26, 10, 4, 10, '#22c55e');
+  } else if (kind === 'hammer') {
+    // Búa Hard-Delete Mù Quáng (Massive flaming warhammer golem)
+    px(g, 4, 3, 24, 13, O);
+    px(g, 5, 4, 22, 11, '#b91c1c'); px(g, 6, 5, 20, 4, '#f87171');
+    px(g, 4, 4, 3, 11, '#94a3b8'); px(g, 25, 4, 3, 11, '#94a3b8');
+    // Angry eyes on hammer head
+    px(g, 9, 8, 5, 4, O); px(g, 18, 8, 5, 4, O);
+    px(g, 10, 9, 3, 2, '#fde047'); px(g, 19, 9, 3, 2, '#fde047');
+    // Heavy handle & fiery aura
+    px(g, 13, 16, 6, 13, O); px(g, 14, 16, 4, 12, '#78350f'); px(g, 15, 17, 1, 10, '#d97706');
+    px(g, 9, 24, 14, 4, '#f97316'); px(g, 11, 25, 10, 2, '#fde047');
+  } else if (kind === 'dragon') {
+    // Rồng Ma Trận 4 Quý (Frost-Gold 4-Quarter Wyrm)
+    // Wings
+    px(g, 1, 7, 8, 14, O); px(g, 23, 7, 8, 14, O);
+    px(g, 2, 8, 6, 12, '#0284c7'); px(g, 24, 8, 6, 12, '#0284c7');
+    px(g, 3, 9, 4, 5, '#7dd3fc'); px(g, 25, 9, 4, 5, '#7dd3fc');
+    // Body & Horns
+    px(g, 8, 2, 3, 6, '#facc15'); px(g, 21, 2, 3, 6, '#facc15');
+    px(g, 8, 6, 16, 21, O);
+    px(g, 9, 7, 14, 19, '#1d4ed8'); px(g, 11, 15, 10, 10, '#fef08a');
+    px(g, 10, 8, 12, 4, '#60a5fa');
+    // Fierce golden eyes + flame breath crest
+    px(g, 10, 11, 4, 3, '#fde047'); px(g, 18, 11, 4, 3, '#fde047');
+    px(g, 11, 12, 2, 2, '#dc2626'); px(g, 19, 12, 2, 2, '#dc2626');
+    px(g, 12, 18, 2, 5, '#0284c7'); px(g, 15, 17, 2, 6, '#2563eb'); px(g, 18, 16, 2, 7, '#dc2626');
+  } else {
+    // CÔ GIÁO CHẤM ĐỒ ÁN (Final Boss — Royal Golden Academic Champion!)
+    px(g, 9, 1, 14, 4, '#facc15'); px(g, 10, 2, 12, 2, '#fef08a'); // Crown
+    px(g, 7, 5, 18, 11, O); px(g, 8, 6, 16, 9, '#451a03'); // Hair
+    px(g, 10, 8, 12, 8, '#fde0c4'); // Face
+    // Glasses & sharp gaze
+    px(g, 10, 10, 5, 3, O); px(g, 17, 10, 5, 3, O); px(g, 15, 11, 2, 1, O);
+    px(g, 11, 11, 3, 1, '#38bdf8'); px(g, 18, 11, 3, 1, '#38bdf8');
+    // Crimson Blazer & Golden Cape
+    px(g, 5, 16, 22, 13, O);
+    px(g, 6, 17, 20, 11, '#b91c1c'); px(g, 8, 17, 16, 3, '#ef4444');
+    px(g, 13, 17, 6, 10, '#fff'); px(g, 15, 18, 2, 8, '#facc15');
+    // Clipboard / Rubric on hand
+    px(g, 24, 15, 7, 9, O); px(g, 25, 16, 5, 7, '#fefce8'); px(g, 26, 18, 3, 1, '#dc2626'); px(g, 26, 20, 3, 1, '#1d4ed8');
+  }
+  return c;
+}
+
+// --- 2D. High-Craft 16x16 Biome Tileset + Layered 20x26 Trees + Indoor Tiles ---
+function buildZoneTileset(th, biome = 'village') {
+  const mk = (w = 16, h = 16) => makeCanvas(w, h);
+  const T = {};
+
+  // 4 organic grass variants (prevents grid repetition!)
+  T.grass = [0, 1, 2, 3].map(v => {
+    const [c, g] = mk();
+    px(g, 0, 0, 16, 16, v % 2 === 0 ? th.grass : th.grass2);
+    // Subtle organic tufts & sunlight speckles
+    if (v === 0) {
+      px(g, 2, 4, 2, 1, th.grassHi); px(g, 3, 3, 1, 2, th.grassHi);
+      px(g, 11, 11, 2, 1, th.grassSh); px(g, 12, 10, 1, 2, th.grassSh);
+    } else if (v === 1) {
+      px(g, 6, 2, 1, 2, th.grassHi); px(g, 7, 3, 1, 1, th.grassSh);
+      px(g, 13, 7, 2, 1, th.grassHi); px(g, 3, 13, 2, 1, th.grassSh);
+    } else if (v === 2) {
+      px(g, 4, 8, 2, 1, th.grassSh); px(g, 5, 7, 1, 2, th.grassHi);
+      px(g, 10, 3, 1, 1, th.grassHi); px(g, 9, 13, 3, 1, th.grassSh);
+    } else {
+      // tiny clover & pebble
+      px(g, 8, 8, 2, 2, th.grassHi); px(g, 9, 9, 1, 1, th.grassSh);
+      px(g, 2, 12, 1, 1, th.grassHi); px(g, 13, 3, 1, 2, th.grassSh);
+    }
+    return c;
+  });
+
+  // Cobblestone / sandy path base tile (borders auto-tiled dynamically!)
+  {
+    const [c, g] = mk();
+    px(g, 0, 0, 16, 16, th.path);
+    // Natural stone texture pebbles & soft shade
+    px(g, 2, 3, 4, 3, th.pathAlt || th.pathBorder);
+    px(g, 2, 3, 3, 2, th.pathHi || '#fffbeb');
+    px(g, 9, 2, 5, 3, th.pathAlt || th.pathBorder);
+    px(g, 9, 2, 4, 2, th.pathHi || '#fffbeb');
+    px(g, 3, 10, 5, 4, th.pathAlt || th.pathBorder);
+    px(g, 3, 10, 4, 3, th.pathHi || '#fffbeb');
+    px(g, 11, 9, 4, 4, th.pathAlt || th.pathBorder);
+    px(g, 11, 9, 3, 3, th.pathHi || '#fffbeb');
+    T.path = c;
+  }
+
+  // Tall Grass (3-frame wind sway, split into back & front layers for Pokémon leg submersion!)
+  T.tallBack = [0, 1, 2].map(f => {
+    const [c, g] = mk();
+    px(g, 0, 0, 16, 16, th.grassSh);
+    const s = f === 1 ? 1 : (f === 2 ? -1 : 0);
+    for (let x = 1; x < 15; x += 3) {
+      px(g, x + s, 1, 2, 8, th.tallDark || '#14532d');
+      px(g, x + s, 2, 1, 6, th.tallMid || '#16a34a');
+    }
+    return c;
+  });
+  T.tallFront = [0, 1, 2].map(f => {
+    const [c, g] = mk();
+    const s = f === 1 ? 1 : (f === 2 ? -1 : 0);
+    for (let x = 0; x < 15; x += 3) {
+      px(g, x + s, 7, 2, 9, th.tallDark || '#14532d');
+      px(g, x + s + 1, 8, 1, 7, th.tallMid || '#22c55e');
+      px(g, x + s, 7, 1, 3, th.tallHi || '#86efac');
+    }
+    return c;
+  });
+
+  // Animated Water (2 frames + lilypad variant)
+  T.water = [0, 1].map(f => {
+    const [c, g] = mk();
+    px(g, 0, 0, 16, 16, th.water);
+    px(g, 0, 12, 16, 4, th.waterDeep);
+    const ox = f * 4;
+    px(g, (2 + ox) % 13, 3, 4, 1, '#e0f2fe');
+    px(g, (8 + ox) % 12, 8, 5, 1, '#bae6fd');
+    px(g, (4 + ox) % 13, 13, 4, 1, '#7dd3fc');
+    return c;
+  });
+  {
+    const [c, g] = mk();
+    g.drawImage(T.water[0], 0, 0);
+    // Green lily pad + pink lotus blossom
+    px(g, 3, 4, 10, 8, '#15803d'); px(g, 4, 5, 8, 6, '#22c55e');
+    px(g, 11, 7, 2, 2, th.water); // notch
+    px(g, 6, 5, 4, 4, '#fb7185'); px(g, 7, 6, 2, 2, '#fef08a');
+    T.lily = c;
+  }
+
+  // Animated Flowers (2 frames)
+  T.flower = [0, 1].map(f => {
+    const [c, g] = mk();
+    g.drawImage(T.grass[0], 0, 0);
+    const pts = [[3, 3 + f], [10, 5 - f], [5, 11 - f], [11, 11 + f]];
+    pts.forEach(([x, y], idx) => {
+      px(g, x, y + 2, 2, 2, '#15803d');
+      const col = idx % 2 === 0 ? th.flower : '#facc15';
+      px(g, x - 1, y, 4, 2, col); px(g, x, y - 1, 2, 4, col);
+      px(g, x, y, 2, 2, '#fff');
+    });
+    return c;
+  });
+
+  // Rich 20x26 Layered Biome Tree / Pillar / Crystal / Snow Pine
+  {
+    const [c, g] = mk(20, 26);
+    const O = '#17152e';
+    // Ground shadow
+    px(g, 2, 22, 16, 4, 'rgba(23,21,46,0.32)');
+    if (biome === 'cave') {
+      // Glowing Amethyst Crystal Cluster
+      px(g, 6, 3, 8, 20, O); px(g, 2, 10, 6, 13, O); px(g, 12, 9, 6, 14, O);
+      px(g, 7, 4, 6, 18, '#7c3aed'); px(g, 8, 5, 3, 14, '#c084fc'); px(g, 9, 6, 1, 9, '#f5d0fe');
+      px(g, 3, 11, 4, 11, '#a855f7'); px(g, 4, 12, 2, 7, '#e9d5ff');
+      px(g, 13, 10, 4, 12, '#6d28d9'); px(g, 14, 11, 2, 8, '#c4b5fd');
+    } else if (biome === 'cyber') {
+      // Fortified Cyber RBAC Wall Pillar with Cyan LED Strip
+      px(g, 2, 4, 16, 20, O);
+      px(g, 3, 5, 14, 18, '#1e293b');
+      px(g, 3, 5, 14, 4, '#475569');
+      px(g, 4, 6, 12, 2, '#64748b');
+      px(g, 5, 11, 10, 2, '#38bdf8');
+      px(g, 7, 15, 6, 2, '#22c55e');
+      px(g, 4, 19, 12, 3, '#0f172a');
+    } else if (biome === 'snow') {
+      // Layered Frosted Evergreen Pine
+      px(g, 8, 19, 4, 5, O); px(g, 9, 19, 2, 4, '#78350f');
+      // Bottom bough
+      px(g, 1, 14, 18, 7, O); px(g, 2, 15, 16, 5, th.tree); px(g, 3, 15, 14, 2, '#e0f2fe');
+      // Mid bough
+      px(g, 3, 9, 14, 7, O); px(g, 4, 10, 12, 5, th.treeTop); px(g, 5, 10, 10, 2, '#f0f9ff');
+      // Top crown
+      px(g, 6, 3, 8, 7, O); px(g, 7, 4, 6, 5, th.treeTop); px(g, 8, 4, 4, 3, '#ffffff');
+    } else if (biome === 'final') {
+      // Royal Gilded Laurel Column
+      px(g, 3, 4, 14, 20, O);
+      px(g, 4, 5, 12, 4, '#facc15'); px(g, 5, 6, 10, 2, '#fef08a');
+      px(g, 5, 9, 10, 11, '#fffbeb'); px(g, 7, 9, 2, 11, '#e2e8f0'); px(g, 11, 9, 2, 11, '#e2e8f0');
+      px(g, 4, 20, 12, 3, '#d97706');
+    } else {
+      // Lush 16-bit Pokémon Oak / Autumn Maple Canopy
+      px(g, 7, 17, 6, 7, O);
+      px(g, 8, 18, 4, 5, '#78350f'); px(g, 9, 18, 1, 5, '#b45309');
+      // Multi-lobe organic canopy silhouette
+      px(g, 2, 6, 16, 13, O); px(g, 4, 3, 12, 16, O); px(g, 1, 9, 18, 8, O);
+      // Base dark leaf shadow
+      px(g, 3, 7, 14, 11, th.tree); px(g, 2, 10, 16, 6, th.tree);
+      // Mid-tone leaf clusters
+      px(g, 4, 5, 12, 10, th.treeTop); px(g, 3, 8, 14, 6, th.treeTop);
+      // Sunlit dappled highlights
+      const hi = th.treeHi || '#86efac';
+      px(g, 5, 5, 5, 3, hi); px(g, 11, 6, 4, 2, hi); px(g, 4, 9, 4, 2, hi);
+      if (biome === 'autumn') { px(g, 12, 10, 3, 2, '#fde047'); }
+    }
+    T.tree = c;
+  }
+
+  // Fence, Wooden Signpost, Streetlamp, Portal
+  {
+    const [c, g] = mk();
+    px(g, 2, 4, 3, 11, '#17152e'); px(g, 11, 4, 3, 11, '#17152e');
+    px(g, 0, 6, 16, 3, '#17152e'); px(g, 0, 11, 16, 3, '#17152e');
+    px(g, 3, 5, 1, 9, '#d97706'); px(g, 12, 5, 1, 9, '#d97706');
+    px(g, 0, 7, 16, 1, '#fbbf24'); px(g, 0, 12, 16, 1, '#f59e0b');
+    T.fence = c;
+  }
+  {
+    const [c, g] = mk();
+    px(g, 7, 10, 2, 6, '#17152e'); px(g, 2, 2, 12, 9, '#17152e');
+    px(g, 3, 3, 10, 7, '#d97706'); px(g, 4, 4, 8, 5, '#fde68a');
+    px(g, 5, 5, 6, 1, '#78350f'); px(g, 5, 7, 4, 1, '#78350f');
+    T.sign = c;
+  }
+  {
+    const [c, g] = mk(16, 24);
+    px(g, 6, 10, 4, 14, '#17152e'); px(g, 7, 11, 2, 12, '#475569');
+    px(g, 3, 2, 10, 9, '#17152e'); px(g, 4, 3, 8, 7, '#fef08a');
+    px(g, 5, 4, 6, 5, '#ffffff'); px(g, 5, 1, 6, 2, '#1e293b');
+    T.lamp = c;
+  }
+  return T;
+}
+
+// --- 2E. Cozy Indoor House Tileset (Zone 0 — Nhà Của Thông!) ---
+function buildIndoorTiles() {
+  const mk = (w = 16, h = 16) => makeCanvas(w, h);
+  const I = {};
+  // Warm oak parquet floor
+  {
+    const [c, g] = mk();
+    px(g, 0, 0, 16, 16, '#eab676');
+    px(g, 0, 7, 16, 1, '#c88c4b'); px(g, 0, 15, 16, 1, '#c88c4b');
+    px(g, 7, 0, 1, 7, '#c88c4b'); px(g, 14, 8, 1, 7, '#c88c4b');
+    px(g, 1, 1, 5, 2, '#f5cca0'); px(g, 9, 9, 4, 2, '#f5cca0');
+    I.floor = c;
+  }
+  // Cream wallpaper wall + baseboard
+  {
+    const [c, g] = mk();
+    px(g, 0, 0, 16, 16, '#fef3c7');
+    px(g, 0, 0, 16, 2, '#92400e');
+    px(g, 0, 12, 16, 4, '#b45309'); px(g, 0, 12, 16, 1, '#78350f');
+    px(g, 4, 4, 1, 7, '#fde68a'); px(g, 12, 4, 1, 7, '#fde68a');
+    I.wall = c;
+  }
+  // Sunny window wall
+  {
+    const [c, g] = mk();
+    g.drawImage(I.wall, 0, 0);
+    px(g, 2, 2, 12, 9, '#17152e'); px(g, 3, 3, 10, 7, '#7dd3fc');
+    px(g, 4, 4, 4, 3, '#e0f2fe'); px(g, 7, 3, 2, 7, '#fefce8'); px(g, 3, 6, 10, 1, '#fefce8');
+    // Curtains
+    px(g, 2, 2, 2, 9, '#fb7185'); px(g, 12, 2, 2, 9, '#fb7185');
+    I.window = c;
+  }
+  // Plush Carpet
+  {
+    const [c, g] = mk();
+    px(g, 0, 0, 16, 16, '#38bdf8');
+    px(g, 1, 1, 14, 14, '#0284c7');
+    px(g, 3, 3, 10, 10, '#bae6fd');
+    px(g, 5, 5, 6, 6, '#facc15');
+    I.rug = c;
+  }
+  // Red Welcome Doormat Exit
+  {
+    const [c, g] = mk();
+    g.drawImage(I.floor, 0, 0);
+    px(g, 1, 3, 14, 11, '#17152e'); px(g, 2, 4, 12, 9, '#dc2626');
+    px(g, 3, 5, 10, 7, '#ef4444'); px(g, 6, 8, 4, 2, '#fde047');
+    I.exitMat = c;
+  }
+  // Cozy Bed (16x24)
+  {
+    const [c, g] = mk(16, 24);
+    px(g, 1, 1, 14, 22, '#17152e');
+    px(g, 2, 2, 12, 4, '#92400e'); // headboard
+    px(g, 3, 6, 10, 4, '#ffffff'); px(g, 4, 7, 8, 2, '#e0f2fe'); // pillow
+    px(g, 2, 10, 12, 11, '#2563eb'); px(g, 2, 10, 12, 3, '#60a5fa'); // blanket
+    px(g, 2, 15, 12, 2, '#1d4ed8');
+    I.bed = c;
+  }
+  // Study Desk + Glowing Laptop (32x20)
+  {
+    const [c, g] = mk(32, 20);
+    px(g, 1, 5, 30, 14, '#17152e');
+    px(g, 2, 6, 28, 8, '#b45309'); px(g, 3, 7, 26, 6, '#d97706');
+    px(g, 3, 14, 4, 4, '#78350f'); px(g, 25, 14, 4, 4, '#78350f');
+    // Glowing TechZone Laptop
+    px(g, 9, 1, 12, 9, '#17152e'); px(g, 10, 2, 10, 6, '#0f172a');
+    px(g, 11, 3, 5, 1, '#4ade80'); px(g, 11, 5, 7, 1, '#38bdf8'); px(g, 11, 7, 4, 1, '#facc15');
+    px(g, 8, 9, 14, 2, '#94a3b8');
+    // Coffee Mug
+    px(g, 23, 7, 4, 4, '#fff'); px(g, 24, 8, 2, 1, '#78350f');
+    I.desk = c;
+  }
+  // Bookshelf (16x22)
+  {
+    const [c, g] = mk(16, 22);
+    px(g, 1, 1, 14, 20, '#17152e'); px(g, 2, 2, 12, 18, '#78350f');
+    const cols = ['#ef4444', '#38bdf8', '#4ade80', '#facc15', '#c084fc'];
+    for (let r = 0; r < 3; r++) {
+      const y = 3 + r * 5;
+      px(g, 3, y + 4, 10, 1, '#451a03');
+      for (let b = 0; b < 5; b++) px(g, 3 + b * 2, y, 2, 4, cols[(b + r * 2) % cols.length]);
+    }
+    I.bookshelf = c;
+  }
+  // Retro TV + Potted Plant
+  {
+    const [c, g] = mk(16, 18);
+    px(g, 2, 2, 12, 11, '#17152e'); px(g, 3, 3, 10, 9, '#334155');
+    px(g, 4, 4, 8, 6, '#38bdf8'); px(g, 5, 5, 3, 2, '#e0f2fe');
+    px(g, 5, 13, 6, 4, '#17152e'); px(g, 6, 13, 4, 3, '#475569');
+    I.tv = c;
+  }
+  {
+    const [c, g] = mk(16, 20);
+    px(g, 4, 12, 8, 7, '#17152e'); px(g, 5, 13, 6, 5, '#c2410c'); px(g, 4, 12, 8, 2, '#ea580c');
+    px(g, 3, 4, 10, 9, '#17152e'); px(g, 4, 5, 8, 7, '#16a34a'); px(g, 5, 6, 5, 4, '#4ade80');
+    I.plant = c;
+  }
+  return I;
+}
+
+// --- 2F. Multi-Tile Hand-Crafted Pixel Buildings (Houses, SGU Lab, Boba Shop, Gym Arch) ---
+function drawStructure(ctx, st, sx, sy, tick, bossReady) {
+  const S = 32; // tile size
+  const O = '#17152e';
+  if (st.kind === 'house_home') {
+    // 5x4 tiles = 160x128 px cozy Pokémon Player House!
+    const w = 5 * S, h = 4 * S;
+    // Soft shadow under building
+    ctx.fillStyle = 'rgba(23,21,46,0.28)';
+    ctx.fillRect(sx + 6, sy + h - 8, w - 4, 14);
+    // Chimney + animated pixel smoke!
+    ctx.fillStyle = O; ctx.fillRect(sx + 114, sy - 10, 22, 34);
+    ctx.fillStyle = '#9a3412'; ctx.fillRect(sx + 117, sy - 7, 16, 28);
+    ctx.fillStyle = '#fdba74'; ctx.fillRect(sx + 117, sy - 7, 5, 28);
+    for (let i = 0; i < 3; i++) {
+      const p = ((tick * 0.6 + i * 24) % 72) / 72;
+      const alpha = Math.sin(p * Math.PI) * 0.7;
+      ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(2)})`;
+      const sz = 6 + Math.floor(p * 8);
+      ctx.fillRect(Math.round(sx + 120 + Math.sin(p * 6) * 6), Math.round(sy - 14 - p * 26), sz, sz);
+    }
+    // Gabled Terracotta Shingled Roof
+    ctx.fillStyle = O; ctx.fillRect(sx - 4, sy + 6, w + 8, 60);
+    ctx.fillStyle = '#dc2626'; ctx.fillRect(sx, sy + 10, w, 52);
+    // Shingle rows & ridge highlight
+    for (let ry = 14; ry < 58; ry += 10) {
+      ctx.fillStyle = ry === 14 ? '#fca5a5' : '#991b1b';
+      ctx.fillRect(sx + 4, sy + ry, w - 8, 3);
+      for (let rx = 8; rx < w - 12; rx += 16) {
+        ctx.fillStyle = '#b91c1c';
+        ctx.fillRect(sx + rx + ((ry / 10) % 2) * 8, sy + ry + 3, 2, 7);
+      }
+    }
+    // Roof overhang trim
+    ctx.fillStyle = '#fef3c7'; ctx.fillRect(sx - 2, sy + 58, w + 4, 5);
+    // Cream Plaster Wall with Timber Beams
+    ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 63, w - 8, h - 63);
+    ctx.fillStyle = '#fef9c3'; ctx.fillRect(sx + 8, sy + 65, w - 16, h - 69);
+    ctx.fillStyle = '#d97706'; // corner timber posts
+    ctx.fillRect(sx + 8, sy + 65, 6, h - 69);
+    ctx.fillRect(sx + w - 14, sy + 65, 6, h - 69);
+    // Stone foundation
+    ctx.fillStyle = '#94a3b8'; ctx.fillRect(sx + 8, sy + h - 14, w - 16, 10);
+    // Windows with flower boxes
+    [sx + 20, sx + 108].forEach(wx => {
+      ctx.fillStyle = O; ctx.fillRect(wx, sy + 74, 30, 26);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(wx + 3, sy + 77, 24, 20);
+      ctx.fillStyle = '#e0f2fe'; ctx.fillRect(wx + 5, sy + 79, 8, 7);
+      ctx.fillStyle = '#fff'; ctx.fillRect(wx + 14, sy + 77, 2, 20); ctx.fillRect(wx + 3, sy + 86, 24, 2);
+      // Flower box
+      ctx.fillStyle = '#78350f'; ctx.fillRect(wx - 2, sy + 99, 34, 7);
+      ctx.fillStyle = '#22c55e'; ctx.fillRect(wx, sy + 96, 30, 4);
+      ctx.fillStyle = '#fb7185'; ctx.fillRect(wx + 4, sy + 94, 5, 4); ctx.fillRect(wx + 20, sy + 94, 5, 4);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(wx + 12, sy + 94, 5, 4);
+    });
+    // Center Enterable Front Door (at col +2, row +3)
+    const dx = sx + 64, dy = sy + 80;
+    ctx.fillStyle = O; ctx.fillRect(dx, dy, 32, 48);
+    ctx.fillStyle = '#92400e'; ctx.fillRect(dx + 3, dy + 3, 26, 45);
+    ctx.fillStyle = '#b45309'; ctx.fillRect(dx + 6, dy + 6, 20, 16);
+    ctx.fillStyle = '#fde047'; ctx.fillRect(dx + 23, dy + 26, 4, 5); // brass knob
+    // Nameplate "NHÀ THÔNG"
+    ctx.fillStyle = O; ctx.fillRect(sx + 48, sy + 64, 64, 14);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 50, sy + 66, 60, 10);
+    ctx.fillStyle = O; ctx.font = 'bold 9px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('NHÀ THÔNG', sx + 80, sy + 74);
+  } else if (st.kind === 'lab_sgu') {
+    // 6x4 tiles = 192x128 px Professor FastAPI's Research Lab!
+    const w = 6 * S, h = 4 * S;
+    ctx.fillStyle = 'rgba(23,21,46,0.28)'; ctx.fillRect(sx + 6, sy + h - 8, w - 4, 14);
+    // Rotating radar dish on roof
+    const dishX = sx + 150 + Math.round(Math.sin(tick * 0.06) * 4);
+    ctx.fillStyle = O; ctx.fillRect(sx + 152, sy - 6, 4, 16);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(dishX - 6, sy - 12, 18, 8);
+    ctx.fillStyle = '#e0f2fe'; ctx.fillRect(dishX - 3, sy - 10, 12, 4);
+    // Blue Lab Roof + Skylight
+    ctx.fillStyle = O; ctx.fillRect(sx - 4, sy + 4, w + 8, 56);
+    ctx.fillStyle = '#1d4ed8'; ctx.fillRect(sx, sy + 8, w, 48);
+    ctx.fillStyle = '#3b82f6'; ctx.fillRect(sx + 4, sy + 10, w - 8, 12);
+    // Skylight glass
+    ctx.fillStyle = O; ctx.fillRect(sx + 32, sy + 18, 80, 22);
+    ctx.fillStyle = '#7dd3fc'; ctx.fillRect(sx + 35, sy + 21, 74, 16);
+    ctx.fillStyle = '#e0f2fe'; ctx.fillRect(sx + 40, sy + 23, 28, 6);
+    // White Modern Lab Walls
+    ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 60, w - 8, h - 60);
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 8, sy + 62, w - 16, h - 66);
+    ctx.fillStyle = '#cbd5e1'; ctx.fillRect(sx + 8, sy + h - 14, w - 16, 10);
+    // Wide Glass Windows
+    [sx + 16, sx + 128].forEach(wx => {
+      ctx.fillStyle = O; ctx.fillRect(wx, sy + 74, 46, 28);
+      ctx.fillStyle = '#0ea5e9'; ctx.fillRect(wx + 3, sy + 77, 40, 22);
+      ctx.fillStyle = '#bae6fd'; ctx.fillRect(wx + 6, sy + 79, 14, 8);
+    });
+    // Lab Sign + Double Sliding Glass Door
+    ctx.fillStyle = O; ctx.fillRect(sx + 62, sy + 62, 68, 16);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 64, sy + 64, 64, 12);
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 9px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('FASTAPI LAB', sx + 96, sy + 73);
+    ctx.fillStyle = O; ctx.fillRect(sx + 76, sy + 82, 40, 46);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 79, sy + 85, 16, 42); ctx.fillRect(sx + 97, sy + 85, 16, 42);
+  } else if (st.kind === 'shop_boba') {
+    // 4x4 tiles = 128x128 px Boba Milk Tea PokéMart!
+    const w = 4 * S, h = 4 * S;
+    ctx.fillStyle = 'rgba(23,21,46,0.28)'; ctx.fillRect(sx + 4, sy + h - 8, w - 4, 12);
+    // Roof
+    ctx.fillStyle = O; ctx.fillRect(sx - 2, sy + 8, w + 4, 44);
+    ctx.fillStyle = '#be123c'; ctx.fillRect(sx + 2, sy + 12, w - 4, 36);
+    ctx.fillStyle = '#fb7185'; ctx.fillRect(sx + 6, sy + 15, w - 12, 10);
+    // Café Wall
+    ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 52, w - 8, h - 52);
+    ctx.fillStyle = '#fff1f2'; ctx.fillRect(sx + 8, sy + 54, w - 16, h - 58);
+    // Striped Awning
+    for (let i = 0; i < 8; i++) {
+      ctx.fillStyle = i % 2 === 0 ? '#e11d48' : '#ffffff';
+      ctx.fillRect(sx + 4 + i * 15, sy + 50, 15, 16);
+    }
+    ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 66, w - 8, 3);
+    // Sign
+    ctx.fillStyle = O; ctx.fillRect(sx + 22, sy + 24, 84, 18);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 24, sy + 26, 80, 14);
+    ctx.fillStyle = O; ctx.font = 'bold 9px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('🧋 TRÀ SỮA MART', sx + 64, sy + 36);
+    // Shop Window + Door
+    ctx.fillStyle = O; ctx.fillRect(sx + 16, sy + 76, 44, 30);
+    ctx.fillStyle = '#bae6fd'; ctx.fillRect(sx + 19, sy + 79, 38, 24);
+    // Little boba cups on display
+    ctx.fillStyle = '#f59e0b'; ctx.fillRect(sx + 24, sy + 90, 9, 11);
+    ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 38, sy + 90, 9, 11);
+    ctx.fillStyle = O; ctx.fillRect(sx + 74, sy + 78, 32, 50);
+    ctx.fillStyle = '#9f1239'; ctx.fillRect(sx + 77, sy + 81, 26, 46);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 97, sy + 102, 4, 4);
+  } else if (st.kind === 'gym_arch') {
+    // 5x2 tiles = 160x64 px Boss Sanctuary Archway with Flickering Fire Braziers!
+    const w = 5 * S;
+    const readyCol = bossReady ? '#4ade80' : '#fb7185';
+    const readyGlow = bossReady ? 'rgba(74,222,128,0.28)' : 'rgba(251,113,133,0.22)';
+    // Glowing rune floor circle under arch
+    ctx.fillStyle = readyGlow;
+    ctx.beginPath(); ctx.ellipse(sx + w / 2, sy + 52, 66, 22, 0, 0, Math.PI * 2); ctx.fill();
+    // Stone Pillars Left & Right
+    [sx + 8, sx + w - 34].forEach(pxX => {
+      ctx.fillStyle = O; ctx.fillRect(pxX, sy + 4, 26, 56);
+      ctx.fillStyle = '#475569'; ctx.fillRect(pxX + 3, sy + 7, 20, 50);
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(pxX + 5, sy + 7, 5, 50);
+      // Animated Fire Brazier on top!
+      const fl = Math.floor(tick / 7) % 2;
+      ctx.fillStyle = '#f97316'; ctx.fillRect(pxX + 5, sy - 8 - fl * 2, 16, 12 + fl * 2);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(pxX + 8, sy - 5 - fl, 10, 8 + fl);
+      ctx.fillStyle = '#fff'; ctx.fillRect(pxX + 11, sy - 2, 4, 4);
+    });
+    // Arch Banner Beam
+    ctx.fillStyle = O; ctx.fillRect(sx + 6, sy, w - 12, 22);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 9, sy + 3, w - 18, 16);
+    ctx.fillStyle = readyCol; ctx.font = 'bold 10px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(bossReady ? '⚔️ ĐẤU TRƯỜNG BOSS (MỞ)' : '🔒 CỔNG BOSS (TÍCH LŨY)', sx + w / 2, sy + 14);
+  }
+}
+
+// =========================================================================
+// ONLINE MULTIPLAYER + 4-COURSE ENGINE FOR local/rpg_online/index.html
+// Supports:
+//  - 4 Verified Live Courses (Thông, Hải, Bảo, Kiên) with separate progress!
+//  - Supabase Free Realtime (Presence + Broadcast remote players + Chat bubbles)
+//  - Cloud Save & Live Leaderboard via Supabase RPC (0 VND!)
+//  - 100% Offline Fallback when Supabase keys are not yet configured!
+// =========================================================================
+
+const MAX_HERO_HP = 3;
+const REQUIRED_WILD_WINS = window.REQUIRED_WILD_WINS || 5;
+const COURSES = window.RPG_COURSES || [];
+const MERMAID_ERD_CODE = window.MERMAID_ERD_CODE || '';
+const SVG_ERD_DIAGRAM = window.SVG_ERD_DIAGRAM || '';
+
+// Pre-bake sprites shared across all courses
+const BOSS_SPRITES = {};
+['ghost', 'dbmonster', 'hacker', 'hammer', 'dragon', 'lecturer'].forEach(k => { BOSS_SPRITES[k] = buildBossSprite(k); });
+const WILD_SPRITES = {};
+ALL_WILD_KINDS.forEach(k => { WILD_SPRITES[k] = buildWildMonsterSprite(k); });
+const INDOOR_TILES = buildIndoorTiles();
+
+// Pre-bake 4 member hero sprite sets (4 dirs x 4 walk frames each!)
+const PRESET_HERO_FRAMES = {};
+COURSES.forEach(c => {
+  PRESET_HERO_FRAMES[c.memberPreset] = {};
+  ['down', 'up', 'left', 'right'].forEach(d => {
+    PRESET_HERO_FRAMES[c.memberPreset][d] = [0, 1, 2, 3].map(s => buildChibiSprite(c.heroCfg, d, s));
+  });
+});
+
+// Pre-bake biome tilesets (Zones 1..6 share the 6 scenic biomes!) & NPC sprites across all 4 courses
+const ZONE_TILES = {};
+const NPC_SPRITES = {};
+COURSES[0].zones.forEach(z => {
+  if (!z.isIndoor) ZONE_TILES[z.id] = buildZoneTileset(z.theme, z.biome);
+});
+COURSES.forEach(c => {
+  c.zones.forEach(z => {
+    z.npcs.forEach(n => {
+      NPC_SPRITES[c.slug + ':' + n.id] = buildChibiSprite(n.spriteCfg, 'down', 0);
+    });
+  });
+});
+
+const RANKS = [
+  'Tân Binh TechZone', 'Học Đồ Kỹ Thuật', 'Thợ Săn Lỗi DB 3NF',
+  'Kỵ Sĩ Bảo Mật', 'Pháp Sư Nghiệp Vụ', 'Bậc Thầy Hệ Thống', 'Huyền Thoại Gói 100% 👑'
+];
+
+// =========================================================================
+// PROFILE, COURSE SWITCHING & MULTI-COURSE SAVE SYSTEM
+// =========================================================================
+const PROFILE_KEY = 'tz_online_profile_v1';
+const COURSE_SAVE_PREFIX = 'tz_online_save_v1_';
+
+function defaultProfile() {
+  const cfg = window.RPG_ONLINE_CONFIG || {};
+  return {
+    handle: 'thong',
+    displayName: 'Huỳnh Viễn Thông',
+    preset: 'thong',
+    courseSlug: 'thong_hrm',
+    roomCode: cfg.DEFAULT_ROOM || 'SGU-TEAM15',
+    supabaseUrl: cfg.SUPABASE_URL || '',
+    supabaseKey: cfg.SUPABASE_ANON_KEY || '',
+    configured: false
+  };
+}
+
+let profile = (() => {
+  try {
+    const raw = localStorage.getItem(PROFILE_KEY);
+    if (!raw) return defaultProfile();
+    const p = JSON.parse(raw);
+    const def = defaultProfile();
+    return {
+      ...def, ...p,
+      supabaseUrl: p.supabaseUrl || def.supabaseUrl,
+      supabaseKey: p.supabaseKey || def.supabaseKey
+    };
+  } catch { return defaultProfile(); }
+})();
+
+function saveProfile() {
+  localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+}
+
+function getCourse() {
+  return COURSES.find(c => c.slug === profile.courseSlug) || COURSES[0];
+}
+function getHeroFrames(preset) {
+  return PRESET_HERO_FRAMES[preset] || PRESET_HERO_FRAMES.thong;
+}
+function getNpcSprite(npcId) {
+  return NPC_SPRITES[getCourse().slug + ':' + npcId] || getHeroFrames('thong').down[0];
+}
+
+function defaultCourseSave() {
+  return {
+    zoneId: 0, px: 6, py: 6, dir: 'down',
+    metProfIntro: false,
+    seenZoneStory: {},
+    coins: 120, xp: 0, unlockedZone: 1,
+    correctCount: 0, wrongCount: 0,
+    badges: {}, talkedNpcs: {},
+    zoneWildWins: {}, answeredWildIds: {}, seenWildSpecies: {},
+    items: { heal: 1, hint: 1, shield: 1 },
+    updatedAt: new Date().toLocaleString('vi-VN')
+  };
+}
+
+function courseSaveKey(handle, courseSlug) {
+  return COURSE_SAVE_PREFIX + handle + '__' + courseSlug;
+}
+
+function readCourseSave(handle, courseSlug) {
+  try {
+    const r = localStorage.getItem(courseSaveKey(handle, courseSlug));
+    if (!r) return null;
+    const p = JSON.parse(r);
+    return {
+      ...defaultCourseSave(), ...p,
+      seenZoneStory: p.seenZoneStory || {},
+      badges: p.badges || {}, talkedNpcs: p.talkedNpcs || {},
+      zoneWildWins: p.zoneWildWins || {}, answeredWildIds: p.answeredWildIds || {},
+      seenWildSpecies: p.seenWildSpecies || {},
+      items: { heal: 1, hint: 1, shield: 1, ...(p.items || {}) }
+    };
+  } catch { return null; }
+}
+
+let save = readCourseSave(profile.handle, profile.courseSlug) || defaultCourseSave();
+
+function getZones() { return getCourse().zones; }
+function getZone() { return getZones().find(z => z.id === save.zoneId) || getZones()[0]; }
+function getZoneDims(z) { return { cols: z.map[0].length, rows: z.map.length }; }
+function getCodeLibrary() { return getCourse().docs; }
+
+function getZoneMastery(z) {
+  if (!z || z.isIndoor) return { mentorsTotal: 0, mentorsDone: 0, wildDone: 0, wildReq: 0, ready: false };
+  const mentors = z.npcs.filter(n => !n.isShop);
+  const mentorsDone = mentors.filter(n => save.talkedNpcs[n.id]).length;
+  const wildDone = save.zoneWildWins[z.id] || 0;
+  const ready = Boolean(save.badges[z.id]) || (mentorsDone >= mentors.length && wildDone >= REQUIRED_WILD_WINS);
+  return { mentorsTotal: mentors.length, mentorsDone, wildDone, wildReq: REQUIRED_WILD_WINS, ready };
+}
+
+function persistSave(syncCloud = true) {
+  save.updatedAt = new Date().toLocaleString('vi-VN');
+  localStorage.setItem(courseSaveKey(profile.handle, profile.courseSlug), JSON.stringify(save));
+  updateHUD();
+  if (syncCloud) queueCloudSync();
+}
+
+function showZoneToast(text) {
+  const t = document.getElementById('zone-toast');
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(showZoneToast._tid);
+  showZoneToast._tid = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// =========================================================================
+// ONLINE MULTIPLAYER (SUPABASE REALTIME PRESENCE + BROADCAST + CLOUD SYNC)
+// =========================================================================
+let sbClient = null;
+let rtChannel = null;
+let onlineConnected = false;
+let cloudEnrollmentId = null;
+let myActivity = 'idle'; // 'idle' | 'wild' | 'boss' | 'code'
+const remotePlayers = {}; // handle -> { handle, displayName, preset, courseSlug, zoneId, px, py, rx, ry, dir, stepIdx, status, badges, chatText, chatUntil, lastSeen }
+let myChatText = '', myChatUntil = 0;
+let cloudSyncTimer = null;
+
+function setOnlineBadge(stateText, ok) {
+  const el = document.getElementById('online-pill');
+  if (!el) return;
+  el.textContent = stateText;
+  el.style.background = ok ? '#dcfce7' : '#f1f5f9';
+  el.style.color = ok ? '#15803d' : '#475569';
+}
+
+function renderOnlineStrip() {
+  const listEl = document.getElementById('online-members-list');
+  if (!listEl) return;
+  const peers = Object.values(remotePlayers).filter(p => Date.now() - p.lastSeen < 45000);
+  if (!onlineConnected) {
+    listEl.innerHTML = `<span style="color:#94a3b8;">💻 Chế độ Offline — Bấm <strong>👥 Đội Nhóm &amp; Online</strong> để kết nối Supabase Free chơi chung với bạn bè!</span>`;
+    return;
+  }
+  const badgeMe = Object.values(save.badges).filter(Boolean).length;
+  const chips = [
+    `<span class="peer-chip me">🟢 ${esc(profile.displayName)} (Z${save.zoneId} • 🏅${badgeMe})</span>`,
+    ...peers.map(p => {
+      const icon = p.status === 'boss' ? '⚔️' : (p.status === 'wild' ? '🌿' : (p.status === 'code' ? '📚' : '🟢'));
+      return `<span class="peer-chip">${icon} ${esc(p.displayName)} (Z${p.zoneId} • 🏅${p.badges || 0})</span>`;
+    })
+  ];
+  listEl.innerHTML = `<span style="color:#86efac;font-weight:900;">Phòng ${esc(profile.roomCode)} (${peers.length + 1} online):</span> ` + chips.join(' ');
+}
+
+function appendChatLog(sender, text, isSystem = false) {
+  const box = document.getElementById('chat-log');
+  if (!box) return;
+  const line = document.createElement('div');
+  line.style.marginBottom = '3px';
+  line.innerHTML = isSystem
+    ? `<span style="color:#7dd3fc;font-weight:800;">⚡ ${esc(text)}</span>`
+    : `<strong style="color:#fde047;">${esc(sender)}:</strong> <span style="color:#f8fafc;">${esc(text)}</span>`;
+  box.appendChild(line);
+  while (box.children.length > 35) box.removeChild(box.firstChild);
+  box.scrollTop = box.scrollHeight;
+}
+
+function broadcastMyState(extra = {}) {
+  if (!rtChannel || !onlineConnected) return;
+  const payload = {
+    handle: profile.handle,
+    displayName: profile.displayName,
+    preset: profile.preset,
+    courseSlug: profile.courseSlug,
+    zoneId: save.zoneId,
+    px: save.px, py: save.py, dir: save.dir,
+    stepIdx: moveAnim.stepIdx || 0,
+    status: myActivity,
+    badges: Object.values(save.badges).filter(Boolean).length,
+    ...extra
+  };
+  try {
+    rtChannel.send({ type: 'broadcast', event: 'player_state', payload });
+  } catch {}
+}
+
+function disconnectMultiplayer() {
+  if (rtChannel && sbClient) {
+    try { sbClient.removeChannel(rtChannel); } catch {}
+  }
+  rtChannel = null;
+  onlineConnected = false;
+  Object.keys(remotePlayers).forEach(k => delete remotePlayers[k]);
+  setOnlineBadge('💻 Offline', false);
+  renderOnlineStrip();
+}
+
+async function connectMultiplayer() {
+  disconnectMultiplayer();
+  const url = (profile.supabaseUrl || '').trim();
+  const key = (profile.supabaseKey || '').trim();
+  if (!url || !key) {
+    setOnlineBadge('💻 Offline', false);
+    renderOnlineStrip();
+    return false;
+  }
+  if (!window.supabase || !window.supabase.createClient) {
+    setOnlineBadge('⚠️ Chưa tải SDK', false);
+    appendChatLog('', 'Không tải được Supabase JS SDK (đang mất mạng?). Đang chạy chế độ Offline.', true);
+    return false;
+  }
+  try {
+    setOnlineBadge('🔄 Đang kết nối...', false);
+    sbClient = window.supabase.createClient(url, key, {
+      realtime: { params: { eventsPerSecond: 12 } }
+    });
+    const roomName = 'tz_room_' + (profile.roomCode || 'SGU-TEAM15').replace(/[^A-Za-z0-9_-]/g, '').toUpperCase();
+    rtChannel = sbClient.channel(roomName, { config: { broadcast: { self: false }, presence: { key: profile.handle } } });
+
+    rtChannel
+      .on('broadcast', { event: 'player_state' }, ({ payload }) => {
+        if (!payload || payload.handle === profile.handle) return;
+        const prev = remotePlayers[payload.handle];
+        remotePlayers[payload.handle] = {
+          ...(prev || {}),
+          ...payload,
+          rx: prev ? prev.rx : payload.px,
+          ry: prev ? prev.ry : payload.py,
+          lastSeen: Date.now()
+        };
+        renderOnlineStrip();
+      })
+      .on('broadcast', { event: 'chat_msg' }, ({ payload }) => {
+        if (!payload) return;
+        appendChatLog(payload.displayName, payload.text, false);
+        const rp = remotePlayers[payload.handle];
+        if (rp) { rp.chatText = payload.text; rp.chatUntil = Date.now() + 5500; }
+      })
+      .on('presence', { event: 'sync' }, () => {
+        const st = rtChannel.presenceState();
+        const activeHandles = new Set(Object.keys(st));
+        Object.keys(remotePlayers).forEach(h => { if (!activeHandles.has(h)) delete remotePlayers[h]; });
+        Object.entries(st).forEach(([h, arr]) => {
+          if (h === profile.handle || !arr || !arr[0]) return;
+          const p = arr[0];
+          const prev = remotePlayers[h];
+          remotePlayers[h] = {
+            ...(prev || {}),
+            ...p,
+            rx: prev ? prev.rx : (p.px || 6),
+            ry: prev ? prev.ry : (p.py || 6),
+            lastSeen: Date.now()
+          };
+        });
+        renderOnlineStrip();
+      })
+      .subscribe(async status => {
+        if (status === 'SUBSCRIBED') {
+          onlineConnected = true;
+          setOnlineBadge(`🌐 Online (${profile.roomCode})`, true);
+          await rtChannel.track({
+            handle: profile.handle,
+            displayName: profile.displayName,
+            preset: profile.preset,
+            courseSlug: profile.courseSlug,
+            zoneId: save.zoneId,
+            px: save.px, py: save.py, dir: save.dir,
+            status: myActivity,
+            badges: Object.values(save.badges).filter(Boolean).length
+          });
+          broadcastMyState();
+          appendChatLog('', `Đã vào phòng ${profile.roomCode}! Bạn bè cùng phòng sẽ xuất hiện ngay trên bản đồ.`, true);
+          renderOnlineStrip();
+          queueCloudSync();
+        }
+      });
+    return true;
+  } catch (e) {
+    console.warn('Multiplayer connect error:', e);
+    setOnlineBadge('⚠️ Lỗi nối', false);
+    return false;
+  }
+}
+
+function queueCloudSync() {
+  if (!sbClient || !onlineConnected) return;
+  clearTimeout(cloudSyncTimer);
+  cloudSyncTimer = setTimeout(async () => {
+    try {
+      const bCnt = Object.values(save.badges).filter(Boolean).length;
+      const { data } = await sbClient.rpc('fn_sync_cloud_save', {
+        p_handle: profile.handle,
+        p_display_name: profile.displayName,
+        p_member_preset: profile.preset,
+        p_course_slug: profile.courseSlug,
+        p_avatar_cfg: getCourse().heroCfg,
+        p_unlocked_zone: save.unlockedZone,
+        p_current_zone: save.zoneId,
+        p_course_xp: save.xp,
+        p_badges_count: bCnt,
+        p_correct_count: save.correctCount || 0,
+        p_wrong_count: save.wrongCount || 0,
+        p_state_json: save
+      });
+      if (data && data.enrollment_id) cloudEnrollmentId = data.enrollment_id;
+    } catch (err) {
+      // Schema not seeded yet is fine — Realtime presence & chat still work!
+    }
+  }, 900);
+}
+
+function sendGroupChat() {
+  const inp = document.getElementById('chat-input');
+  const text = (inp.value || '').trim();
+  if (!text) return;
+  inp.value = '';
+  myChatText = text;
+  myChatUntil = Date.now() + 5500;
+  appendChatLog(profile.displayName, text, false);
+  SFX.talk();
+  if (rtChannel && onlineConnected) {
+    rtChannel.send({
+      type: 'broadcast',
+      event: 'chat_msg',
+      payload: { handle: profile.handle, displayName: profile.displayName, text }
+    });
+  }
+}
+
+// =========================================================================
+// HUD & SIDEBAR RENDERER
+// =========================================================================
+function updateHUD() {
+  const c = getCourse();
+  const lv = Math.min(7, Math.floor(save.xp / 160) + 1);
+  const xpPct = lv === 7 ? 100 : Math.round(((save.xp % 160) / 160) * 100);
+  const badgeCnt = Object.values(save.badges).filter(Boolean).length;
+  const dexCnt = Object.keys(save.talkedNpcs).length;
+
+  drawScaledSprite('hudHeroIcon', getHeroFrames(profile.preset).down[0]);
+  document.getElementById('hud-name').textContent = `${profile.displayName} — Lv.${lv}`;
+  document.getElementById('hud-rank').textContent = `${c.shortTitle} • ${RANKS[lv - 1]}`;
+  document.getElementById('hud-xp').style.width = xpPct + '%';
+  document.getElementById('hud-coins').textContent = `🪙 ${save.coins} Xu`;
+  document.getElementById('hud-badges').textContent = `🏅 ${badgeCnt}/6 Huy Hiệu`;
+  document.getElementById('dex-count').textContent = dexCnt;
+  document.getElementById('shop-coins').textContent = `${save.coins} Xu`;
+
+  const z = getZone();
+  const m = getZoneMastery(z);
+  document.getElementById('zone-label').textContent = `[${c.memberPreset.toUpperCase()}] ${z.code} • ${z.name.toUpperCase()}`;
+
+  const energyPill = document.getElementById('hud-energy');
+  energyPill.textContent = z.isIndoor ? '🏠 Trong Nhà' : `⚡ ${Math.min(m.wildDone, m.wildReq)}/${m.wildReq} Bụi Cỏ`;
+
+  const ql = document.getElementById('quest-log');
+  const storyBox = z.story
+    ? `<div class="story-mini"><strong>📖 ${z.story.chapter}</strong><br>${z.story.crisis}<div style="margin-top:4px;"><button class="c-btn sm white" style="padding:2px 7px;font-size:0.72rem;" onclick="openZoneStoryBriefing(getZone())">📜 Đọc lý do đánh Boss</button></div></div>`
+    : '';
+  if (z.isIndoor) {
+    const momId = z.npcs[0].id;
+    const talkedMom = Boolean(save.talkedNpcs[momId]);
+    ql.innerHTML = `
+      ${storyBox}
+      <div>${talkedMom ? '✅' : '👩'} Nói chuyện với <strong>${esc(z.npcs[0].name)}</strong> nhận Trà Sữa</div>
+      <div>💻 Bấm vào <strong>Bàn Laptop</strong> để soi Code &amp; DB ERD</div>
+      <div>🚪 Bước xuống <strong>Thảm Đỏ</strong> phía dưới để ra <strong>ZONE 1</strong>!</div>
+    `;
+  } else {
+    const bossDone = Boolean(save.badges[z.id]);
+    const totalTasks = m.mentorsTotal + m.wildReq;
+    const doneTasks = m.mentorsDone + Math.min(m.wildDone, m.wildReq);
+    const pct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 100;
+    const nextZone = getZones().find(x => x.id === z.id + 1);
+    const zDocs = getCodeLibrary().filter(d => getDocZone(d.id) === z.id);
+    const docsStrip = zDocs.length
+      ? `<div style="margin-top:5px;padding-top:5px;border-top:1.5px dashed #cbd5e1;font-size:0.74rem;"><strong>📂 Tài liệu cần học ở ${z.code}:</strong><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;">${zDocs.map(d => `<code class="code-link" onclick="openInspector('${d.id}')" style="font-size:0.72rem;">${esc(d.title)}</code>`).join('')}</div></div>`
+      : '';
+    ql.innerHTML = `
+      ${storyBox}
+      <div style="display:flex;justify-content:space-between;font-size:0.77rem;font-weight:800;color:#1e3a8a;">
+        <span>Tích lũy mở khóa Boss</span><span>${pct}%</span>
+      </div>
+      <div class="mastery-bar"><div class="mastery-fill" style="width:${pct}%"></div></div>
+      <div>${m.mentorsDone >= m.mentorsTotal ? '✅' : '💬'} Học NPC Mentor: <strong>${m.mentorsDone}/${m.mentorsTotal}</strong></div>
+      <div>${m.wildDone >= m.wildReq ? '✅' : '🌿'} Săn Quái Bụi Cỏ: <strong>${m.wildDone}/${m.wildReq} ⚡</strong> <span style="color:#64748b;font-size:0.75rem;">(3 loài)</span></div>
+      <div>${bossDone ? '✅' : (m.ready ? '🔥' : '🔒')} Boss: <strong>${z.boss.name}</strong> ${!bossDone && m.ready ? '<span style="color:#16a34a;font-weight:900;">(SẴN SÀNG!)</span>' : ''}</div>
+      ${z.portal ? `<div>${bossDone ? '🌀 Cổng dịch chuyển bên phải ĐÃ MỞ!' : '🔒 Hạ Boss để mở sang ' + (nextZone ? nextZone.name : '')}</div>` : '<div>👑 Hội trường Chung Kết Tuần 15!</div>'}
+      ${docsStrip}
+    `;
+  }
+
+  document.getElementById('badge-case').innerHTML = getZones().filter(zn => !zn.isIndoor).map(zn => `
+    <div class="gym-badge ${save.badges[zn.id] ? 'earned' : ''}">${zn.badgeName}</div>
+  `).join('');
+
+  const zjl = document.getElementById('zone-jump-list');
+  zjl.innerHTML = '';
+  getZones().forEach(zn => {
+    const b = document.createElement('button');
+    b.className = 'zj-btn' + (zn.id === save.zoneId ? ' active' : '');
+    const locked = !zn.isIndoor && zn.id > save.unlockedZone;
+    b.disabled = locked;
+    b.textContent = zn.isIndoor ? '🏠 Phòng Riêng' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' ');
+    b.addEventListener('click', () => warpToZone(zn.id, zn.spawn.x, zn.spawn.y, zn.isIndoor ? 'down' : 'right'));
+    zjl.appendChild(b);
+  });
+
+  renderOnlineStrip();
+}
+
+// =========================================================================
+// MOVEMENT, SCROLLING CAMERA, WARPS, CUTSCENES & TALL GRASS
+// =========================================================================
+const TILE = 32, VIEW_W = 768, VIEW_H = 480;
+const cv = document.getElementById('gameCanvas');
+const ctx = cv.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+
+let tick = 0, dialogueOpen = false, battleOpen = false, warping = false;
+let profAlertTimer = 0, stepsSinceWild = 0, tallGrassStreak = 0;
+const keysHeld = {};
+let moveAnim = { active: false, fromX: save.px, fromY: save.py, toX: save.px, toY: save.py, t: 0, dur: 14, stepIdx: 0 };
+const cam = { x: 0, y: 0, snap: true };
+
+let ambientParticles = Array.from({ length: 28 }, () => ({
+  x: Math.random() * VIEW_W, y: Math.random() * VIEW_H,
+  vx: (Math.random() - 0.3) * 0.65, vy: 0.3 + Math.random() * 0.75,
+  sz: 2 + Math.floor(Math.random() * 3), ph: Math.random() * 6.28
+}));
+let stepParticles = [];
+
+function spawnStepParticles(wx, wy, isTallGrass, theme) {
+  const count = isTallGrass ? 8 : 3;
+  for (let i = 0; i < count; i++) {
+    stepParticles.push({
+      x: wx + 16 + (Math.random() - 0.5) * 14, y: wy + 24 + (Math.random() - 0.5) * 6,
+      vx: (Math.random() - 0.5) * (isTallGrass ? 2.4 : 1.1), vy: -(0.8 + Math.random() * (isTallGrass ? 2.2 : 1.0)),
+      life: isTallGrass ? 22 : 14, maxLife: isTallGrass ? 22 : 14,
+      col: isTallGrass ? (i % 2 === 0 ? (theme.tallHi || '#86efac') : (theme.tallMid || '#22c55e')) : 'rgba(255,255,255,0.75)',
+      sz: isTallGrass ? 4 : 3
+    });
+  }
+}
+
+function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true) {
+  const target = getZones().find(x => x.id === zoneId);
+  if (!target || (!target.isIndoor && zoneId > save.unlockedZone) || warping) return;
+  warping = true; closeDialogue();
+  if (playDoorSfx) SFX.door();
+  const fade = document.getElementById('fade-overlay');
+  fade.classList.add('active');
+  setTimeout(() => {
+    save.zoneId = zoneId;
+    save.px = tx !== undefined ? tx : target.spawn.x;
+    save.py = ty !== undefined ? ty : target.spawn.y;
+    save.dir = dir;
+    moveAnim.active = false; cam.snap = true;
+    stepsSinceWild = 0; tallGrassStreak = 0;
+    persistSave();
+    broadcastMyState();
+    showZoneToast(`${target.code} • ${target.name}`);
+    setTimeout(() => {
+      fade.classList.remove('active');
+      warping = false;
+      if (zoneId === 1 && !save.metProfIntro) {
+        triggerProfessorIntroCutscene();
+      } else if (!target.isIndoor && target.story && !save.seenZoneStory[zoneId]) {
+        save.seenZoneStory[zoneId] = true;
+        persistSave();
+        openZoneStoryBriefing(target);
+      }
+    }, 150);
+  }, 220);
+}
+
+function openZoneStoryBriefing(zone) {
+  if (!zone || !zone.story) return;
+  const st = zone.story;
+  const portrait = zone.boss ? BOSS_SPRITES[zone.boss.sprite] : getHeroFrames(profile.preset).down[0];
+  openCutscenePages([{
+    speaker: `📖 ${st.chapter}`,
+    portrait,
+    text: st.crisis,
+    kbTitle: `Mục Tiêu & Lý Do Chiến Đấu Tại ${zone.name}`,
+    kbHtml: `• <strong>🌿 Tại sao phải xử lý đủ 5/5 Bụi Cỏ?</strong> ${st.whyWild}<br>• <strong>⚔️ Tại sao bắt buộc phải hạ Boss?</strong> ${st.whyBoss}<br>• <strong>👨‍🏫 Chế độ Gia Sư 1 Kèm 1:</strong> Chỉ có <strong>${MAX_HERO_HP} ❤️</strong> mỗi trận — sai câu nào sẽ bị sửa lỗi bản chất ngay!`
+  }]);
+}
+
+function triggerProfessorIntroCutscene() {
+  profAlertTimer = 65; SFX.alert();
+  setTimeout(() => {
+    const z1 = getZones().find(z => z.id === 1);
+    const prof = z1.npcs[0];
+    const c = getCourse();
+    openCutscenePages([
+      {
+        speaker: `🧑‍🏫 ${prof.name} (!)`,
+        portrait: getNpcSprite(prof.id),
+        text: `Chào ${profile.displayName}! Bạn đang luyện tuyến "${c.title}". Chỉ còn 14 ngày tới buổi bảo vệ Tuần 15 (ngồi hàng ngang 1 laptop/người, DB Local)!`,
+        kbTitle: `📖 ${z1.story.chapter}`,
+        kbHtml: `• <strong>Sự cố ngay trước mắt:</strong> ${z1.story.crisis}<br>• <strong>Lý do bắt buộc phải hạ Boss:</strong> ${z1.story.whyBoss}`
+      },
+      {
+        speaker: `🧑‍🏫 ${prof.name} (Gia Sư 1 Kèm 1)`,
+        portrait: getNpcSprite(prof.id),
+        text: `Kỷ luật nghiêm khắc: mỗi trận chỉ có 3 ❤️ HP, đáp án trộn ngẫu nhiên, sai bị chỉnh lỗi ngay! Hoàn thành đủ NPC + 5/5 ⚡ bụi cỏ để mở Cổng Boss!`,
+        kbTitle: 'Mẹo học tập trung & Chơi chung Online',
+        kbHtml: `• Sổ Kiến Thức &amp; Kho Code <strong>chỉ mở các tài liệu cần học cho Zone hiện tại</strong> (Zone sau tạm khóa xám tránh rối).<br>• Bấm <strong>👥 Đội Nhóm &amp; Khóa Học</strong> để đổi sang tuyến của Thông / Hải / Bảo / Kiên ôn cover Gói 100% hoặc rủ cả nhóm chạy chung map!`
+      }
+    ], () => {
+      save.metProfIntro = true;
+      save.seenZoneStory[1] = true;
+      persistSave();
+    });
+  }, 420);
+}
+
+function isStructureBlocking(z, x, y) {
+  if (!z.structures) return false;
+  for (const st of z.structures) {
+    if (st.walkable) continue;
+    if (st.doorX === x && st.doorY === y) continue;
+    if (x >= st.x && x < st.x + st.w && y >= st.y && y < st.y + st.h) return true;
+  }
+  return false;
+}
+
+function isSolid(x, y) {
+  const z = getZone(), { cols, rows } = getZoneDims(z);
+  if (x < 0 || x >= cols || y < 0 || y >= rows) return true;
+  const ch = z.map[y][x];
+  if (z.isIndoor) { if (['W', 'I', 'B', 'K', 'S', 'V', 'P'].includes(ch)) return true; }
+  else {
+    if (['#', '~', 'O', '-', 'L', 'T'].includes(ch)) return true;
+    if (ch === 'G' && !save.badges[z.id]) return true;
+    if (isStructureBlocking(z, x, y)) return true;
+  }
+  if (z.npcs.some(n => n.x === x && n.y === y)) return true;
+  if (z.boss && z.boss.x === x && z.boss.y === y) return true;
+  return false;
+}
+
+function startStep(dir) {
+  if (dialogueOpen || battleOpen || moveAnim.active || warping) return;
+  save.dir = dir;
+  const dx = dir === 'left' ? -1 : dir === 'right' ? 1 : 0;
+  const dy = dir === 'up' ? -1 : dir === 'down' ? 1 : 0;
+  const nx = save.px + dx, ny = save.py + dy;
+  const z = getZone();
+
+  if (z.warps) {
+    const wp = z.warps.find(w => w.x === nx && w.y === ny);
+    if (wp) { warpToZone(wp.toZone, wp.toX, wp.toY, wp.toDir); return; }
+  }
+  if (z.portal && nx === z.portal.x && ny === z.portal.y) {
+    const nextZ = getZones().find(x => x.id === z.id + 1);
+    if (save.badges[z.id] && nextZ) { warpToZone(nextZ.id, nextZ.spawn.x, nextZ.spawn.y, 'right'); return; }
+    openSimpleDialogue('Cổng Dịch Chuyển 🔒', `Bạn cần đánh bại <strong>${z.boss.name}</strong> để mở cổng sang vòng tiếp theo!`, getHeroFrames(profile.preset).down[0]);
+    return;
+  }
+  if (!isSolid(nx, ny)) {
+    const running = Boolean(keysHeld['ShiftLeft'] || keysHeld['ShiftRight']);
+    moveAnim = { active: true, fromX: save.px, fromY: save.py, toX: nx, toY: ny, t: 0, dur: running ? 10 : 14, stepIdx: (moveAnim.stepIdx + 1) % 4 };
+    save.px = nx; save.py = ny;
+    const inTall = !z.isIndoor && z.map[ny][nx] === '"';
+    spawnStepParticles(nx * TILE, ny * TILE, inTall, z.theme);
+    if (inTall) SFX.rustle(); else SFX.step();
+    broadcastMyState();
+  }
+}
+
+function onStepFinished() {
+  const z = getZone();
+  if (z.isIndoor || !z.wild) return;
+  const ch = z.map[save.py][save.px];
+  stepsSinceWild++;
+  if (ch === '"') {
+    tallGrassStreak++;
+    if (stepsSinceWild >= 5 && (Math.random() < 0.12 || tallGrassStreak >= 12)) {
+      stepsSinceWild = 0; tallGrassStreak = 0;
+      triggerWildEncounter(z);
+    }
+  } else tallGrassStreak = 0;
+}
+
+function triggerWildEncounter(zone) {
+  if (battleOpen || dialogueOpen || warping) return;
+  battleOpen = true; myActivity = 'wild'; broadcastMyState();
+  SFX.wildEncounter();
+  const fl = document.getElementById('flash-overlay');
+  fl.classList.remove('flash'); void fl.offsetWidth; fl.classList.add('flash');
+  const spList = zone.wild.species;
+  const unseen = spList.filter(s => !save.seenWildSpecies[s.sprite]);
+  const spPool = (unseen.length > 0 && Math.random() < 0.65) ? unseen : spList;
+  const species = spPool[Math.floor(Math.random() * spPool.length)];
+  const pool = zone.wild.pool;
+  const fresh = pool.filter(q => !save.answeredWildIds[q.id]);
+  const pickFrom = fresh.length > 0 ? fresh : pool;
+  const challenge = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+  setTimeout(() => startWildBattle(zone, challenge, species), 520);
+}
+
+function interactIndoorTile(ch) {
+  if (ch === 'K') { SFX.coin(); openInspector(); return true; }
+  if (ch === 'S') {
+    openSimpleDialogue('📚 Kệ Sách Đồ Án TechZone HRM', `<strong>Nhắc nhở Tuần 15:</strong><br>• Mỗi thành viên mang <strong>1 laptop ngồi thành 1 hàng</strong>, cài sẵn <strong>DB Local</strong>.<br>• Luồng CRUD Thêm–Sửa–Xóa–Tìm kiếm chiếm <strong>5 điểm cơ bản</strong>; DB lủng = không chấm; thiếu Main-Subform trừ 1 điểm.<br>• Bấm <strong>👥 Đội Nhóm &amp; Khóa Học</strong> để luyện chéo tuyến của 4 thành viên!`, INDOOR_TILES.bookshelf);
+    return true;
+  }
+  if (ch === 'B') { openSimpleDialogue('🛏️ Giường Ngủ', 'Nhớ giữ sức khỏe, sạc đầy pin laptop và kiểm tra PostgreSQL local trước sáng bảo vệ Tuần 15 nhé!', INDOOR_TILES.bed); return true; }
+  if (ch === 'V') { openSimpleDialogue('📺 Bản Tin SGU TechZone', '<em>"Cập nhật Online Multiplayer: Cả 4 thành viên Thông – Hải – Bảo – Kiên nay có thể học chung map, đua bảng xếp hạng và đổi khóa học cover Gói 100%!"</em>', INDOOR_TILES.tv); return true; }
+  return false;
+}
+
+function interactFront() {
+  if (battleOpen || warping) return;
+  if (dialogueOpen) {
+    if (typewriterState && !typewriterState.done) { finishTypewriter(); return; }
+    if (cutsceneQueue && cutsceneQueue.length > 0) { advanceCutscene(); return; }
+    closeDialogue(); return;
+  }
+  const z = getZone(), { cols, rows } = getZoneDims(z);
+  const dx = save.dir === 'left' ? -1 : save.dir === 'right' ? 1 : 0;
+  const dy = save.dir === 'up' ? -1 : save.dir === 'down' ? 1 : 0;
+  const list = [[save.px + dx, save.py + dy], [save.px + 1, save.py], [save.px - 1, save.py], [save.px, save.py + 1], [save.px, save.py - 1]];
+  for (const [cx, cy] of list) {
+    const npc = z.npcs.find(n => n.x === cx && n.y === cy);
+    if (npc) { talkToNpc(npc); return; }
+    if (z.boss && z.boss.x === cx && z.boss.y === cy) { triggerBossEncounter(z); return; }
+    if (cx >= 0 && cx < cols && cy >= 0 && cy < rows) {
+      const ch = z.map[cy][cx];
+      if (z.isIndoor && interactIndoorTile(ch)) return;
+      if (!z.isIndoor && ch === 'T') { openSimpleDialogue('Bảng Chỉ Dẫn Gỗ', z.signText, ZONE_TILES[z.id].sign); return; }
+      if (z.warps) {
+        const wp = z.warps.find(w => w.x === cx && w.y === cy);
+        if (wp) { warpToZone(wp.toZone, wp.toX, wp.toY, wp.toDir); return; }
+      }
+      if (z.portal && z.portal.x === cx && z.portal.y === cy) {
+        const nextZ = getZones().find(x => x.id === z.id + 1);
+        if (save.badges[z.id] && nextZ) warpToZone(nextZ.id, nextZ.spawn.x, nextZ.spawn.y, 'right');
+        else openSimpleDialogue('Cổng Khóa 🔒', `Hãy đánh bại <strong>${z.boss.name}</strong> trước khi đi tiếp!`, getHeroFrames(profile.preset).down[0]);
+        return;
+      }
+    }
+  }
+}
+
+cv.addEventListener('click', e => {
+  if (dialogueOpen || battleOpen || warping) return;
+  const r = cv.getBoundingClientRect();
+  const gx = Math.floor((((e.clientX - r.left) / r.width) * VIEW_W + cam.x) / TILE);
+  const gy = Math.floor((((e.clientY - r.top) / r.height) * VIEW_H + cam.y) / TILE);
+  const z = getZone(), { cols, rows } = getZoneDims(z);
+  if (gx < 0 || gx >= cols || gy < 0 || gy >= rows) return;
+
+  const npc = z.npcs.find(n => n.x === gx && n.y === gy);
+  if (npc) { talkToNpc(npc); return; }
+  if (z.boss && z.boss.x === gx && z.boss.y === gy) { triggerBossEncounter(z); return; }
+  if (z.isIndoor && interactIndoorTile(z.map[gy][gx])) return;
+  if (!z.isIndoor && z.map[gy][gx] === 'T') { openSimpleDialogue('Bảng Chỉ Dẫn Gỗ', z.signText, ZONE_TILES[z.id].sign); return; }
+  if (z.warps) {
+    const wp = z.warps.find(w => w.x === gx && w.y === gy);
+    if (wp && Math.abs(gx - save.px) + Math.abs(gy - save.py) <= 2) { warpToZone(wp.toZone, wp.toX, wp.toY, wp.toDir); return; }
+  }
+  if (z.portal && z.portal.x === gx && z.portal.y === gy && save.badges[z.id]) {
+    const nextZ = getZones().find(x => x.id === z.id + 1);
+    if (nextZ) { warpToZone(nextZ.id, nextZ.spawn.x, nextZ.spawn.y, 'right'); return; }
+  }
+  const ddx = gx - save.px, ddy = gy - save.py;
+  if (Math.abs(ddx) >= Math.abs(ddy) && ddx !== 0) startStep(ddx > 0 ? 'right' : 'left');
+  else if (ddy !== 0) startStep(ddy > 0 ? 'down' : 'up');
+});
+
+document.addEventListener('keydown', e => {
+  if (document.activeElement && (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT')) return;
+  if (battleOpen) return;
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+  keysHeld[e.code] = true;
+  if (e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyE') interactFront();
+  else if (e.code === 'Escape' && dialogueOpen) closeDialogue();
+});
+document.addEventListener('keyup', e => { keysHeld[e.code] = false; });
+document.querySelectorAll('.dp-btn').forEach(b => b.addEventListener('click', () => startStep(b.dataset.dir)));
+document.getElementById('btn-pad-a').addEventListener('click', interactFront);
+document.getElementById('btn-pad-b').addEventListener('click', closeDialogue);
+
+// =========================================================================
+// TYPEWRITER DIALOGUE, CUTSCENES & BOSS GATE
+// =========================================================================
+let typewriterState = null, cutsceneQueue = null, cutsceneOnDone = null;
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+function setPortrait(canvasSprite) {
+  const pc = document.getElementById('dlgPortrait'), pg = pc.getContext('2d');
+  pg.imageSmoothingEnabled = false; pg.clearRect(0, 0, pc.width, pc.height);
+  if (canvasSprite) {
+    const scale = Math.min(pc.width / canvasSprite.width, pc.height / canvasSprite.height);
+    const w = canvasSprite.width * scale, h = canvasSprite.height * scale;
+    pg.drawImage(canvasSprite, (pc.width - w) / 2, (pc.height - h) / 2, w, h);
+  }
+}
+
+function runTypewriter(text, isHtml = false) {
+  clearInterval(typewriterState?.timer);
+  const el = document.getElementById('dlg-text');
+  if (isHtml) { el.innerHTML = text + '<span class="blink-tri">▼</span>'; typewriterState = { done: true }; return; }
+  let i = 0; typewriterState = { full: text, done: false, timer: null }; el.textContent = '';
+  typewriterState.timer = setInterval(() => { i += 2; if (i >= text.length) finishTypewriter(); else el.textContent = text.slice(0, i); }, 15);
+}
+function finishTypewriter() {
+  if (!typewriterState) return;
+  clearInterval(typewriterState.timer); typewriterState.done = true;
+  document.getElementById('dlg-text').innerHTML = esc(typewriterState.full) + '<span class="blink-tri">▼</span>';
+}
+
+function openCutscenePages(pages, onDone) { cutsceneQueue = [...pages]; cutsceneOnDone = onDone; advanceCutscene(); }
+function advanceCutscene() {
+  if (!cutsceneQueue || cutsceneQueue.length === 0) {
+    const cb = cutsceneOnDone; cutsceneQueue = null; cutsceneOnDone = null; closeDialogue();
+    if (cb) cb(); return;
+  }
+  const pg = cutsceneQueue.shift();
+  dialogueOpen = true; SFX.talk(); setPortrait(pg.portrait);
+  document.getElementById('dlg-speaker').textContent = pg.speaker;
+  runTypewriter(pg.text, false);
+  const kb = document.getElementById('dlg-knowledge');
+  if (pg.kbHtml) {
+    kb.style.display = 'block';
+    kb.innerHTML = `<div style="font-weight:900;color:#1e3a8a;margin-bottom:4px;">📘 ${pg.kbTitle || 'Hướng dẫn'}</div>${pg.kbHtml}`;
+    linkifyCodeChips(kb);
+  } else kb.style.display = 'none';
+  document.getElementById('dlg-reward').textContent = cutsceneQueue.length > 0 ? '📜 Cốt truyện...' : '✨ Sẵn sàng lên đường!';
+  document.getElementById('dlg-buttons').innerHTML = `<button class="c-btn sm mint" onclick="advanceCutscene()">${cutsceneQueue.length > 0 ? 'Tiếp tục →' : 'Bắt đầu! 🚀'}</button>`;
+  document.getElementById('pkmn-dialogue').classList.add('open');
+}
+
+function openSimpleDialogue(speaker, htmlText, portraitSprite) {
+  cutsceneQueue = null; cutsceneOnDone = null; dialogueOpen = true; SFX.talk();
+  setPortrait(portraitSprite);
+  document.getElementById('dlg-speaker').textContent = speaker;
+  runTypewriter(htmlText, true);
+  document.getElementById('dlg-knowledge').style.display = 'none';
+  document.getElementById('dlg-reward').textContent = '';
+  document.getElementById('dlg-buttons').innerHTML = `<button class="c-btn sm mint" onclick="closeDialogue()">OK (Space)</button>`;
+  document.getElementById('pkmn-dialogue').classList.add('open');
+}
+
+function talkToNpc(npc) {
+  if (npc.isShop) { SFX.coin(); openModal('modal-shop'); return; }
+  cutsceneQueue = null; cutsceneOnDone = null; dialogueOpen = true;
+  const first = !save.talkedNpcs[npc.id];
+  if (first) {
+    save.talkedNpcs[npc.id] = true; save.xp += 30; save.coins += 20;
+    if (npc.giftHeal) save.items.heal = (save.items.heal || 0) + 1;
+    persistSave(); SFX.learn();
+  } else SFX.talk();
+
+  setPortrait(getNpcSprite(npc.id));
+  document.getElementById('dlg-speaker').textContent = `🧑‍🏫 ${npc.name}`;
+  runTypewriter(npc.intro, false);
+  const kb = document.getElementById('dlg-knowledge');
+  kb.style.display = 'block';
+  kb.innerHTML = `<div style="font-weight:900;color:#1e3a8a;margin-bottom:4px;">📘 ${npc.knowledgeTitle} <span style="font-size:0.74rem;color:#2563eb;font-weight:700;">(Bấm chữ xanh ↗ để soi Code thật!)</span></div>${npc.knowledgeHtml}`;
+  linkifyCodeChips(kb);
+  document.getElementById('dlg-reward').textContent = first ? (npc.giftHeal ? '🎁 Mẹ tặng +1 🧃 Trà Sữa (+30 XP, +20 Xu)!' : '✨ Đã lưu vào Pokédex! (+30 XP, +20 Xu)') : '✅ Đã lưu trong Pokédex';
+  document.getElementById('dlg-buttons').innerHTML = `<button class="c-btn sm mint" onclick="closeDialogue()">Đã Hiểu! (Space)</button>`;
+  document.getElementById('pkmn-dialogue').classList.add('open');
+}
+
+function closeDialogue() {
+  clearInterval(typewriterState?.timer); dialogueOpen = false;
+  document.getElementById('pkmn-dialogue').classList.remove('open');
+}
+
+function triggerBossEncounter(zone) {
+  const m = getZoneMastery(zone);
+  cutsceneQueue = null; cutsceneOnDone = null; dialogueOpen = true; SFX.talk();
+  setPortrait(BOSS_SPRITES[zone.boss.sprite]);
+  document.getElementById('dlg-speaker').textContent = `👹 ${zone.boss.name}`;
+  const kb = document.getElementById('dlg-knowledge');
+  if (!m.ready) {
+    const needNpc = Math.max(0, m.mentorsTotal - m.mentorsDone);
+    const needWild = Math.max(0, m.wildReq - m.wildDone);
+    runTypewriter(`Hừm! Ngươi chưa đủ bản lĩnh để đấu với ta đâu! Hãy học đủ Mentor và xử lý trọn 5/5 sự cố trong bụi cỏ trước đã!`, false);
+    kb.style.display = 'block';
+    kb.innerHTML = `
+      <div style="font-weight:900;color:#b91c1c;margin-bottom:4px;">🔒 CHƯA ĐỦ ĐIỀU KIỆN MỞ CỔNG BOSS:</div>
+      ${needNpc > 0 ? `• Còn <strong>${needNpc} NPC Mentor</strong> chưa gặp.<br>` : '• ✅ Đã học đủ toàn bộ NPC Mentor!<br>'}
+      ${needWild > 0 ? `• Cần vào <strong>bụi cỏ cao 🌿</strong> giải quyết thêm <strong>${needWild} thử thách</strong> (Hiện tại: <strong>${m.wildDone}/${m.wildReq} ⚡</strong>).<br>` : `• ✅ Đã đủ ${m.wildReq}/${m.wildReq} ⚡ Năng Lượng!<br>`}
+      ${zone.story ? `<div style="margin-top:5px;color:#1e3a8a;"><strong>📖 Lý do phải hạ Boss:</strong> ${zone.story.whyBoss}</div>` : ''}
+    `;
+    document.getElementById('dlg-reward').textContent = '💡 Đi vào bụi cỏ cao 🌿 luyện đủ 5/5 ⚡ rồi quay lại!';
+    document.getElementById('dlg-buttons').innerHTML = `<button class="c-btn sm blue" onclick="closeDialogue()">Đi Luyện Thêm! 🌿</button>`;
+  } else {
+    runTypewriter(`"${zone.boss.taunt}"`, false);
+    kb.style.display = 'block';
+    kb.innerHTML = `🔥 <strong>ĐỦ ĐIỀU KIỆN KHIÊU CHIẾN!</strong><br>${zone.story ? `<strong>📖 Mục đích:</strong> ${zone.story.whyBoss}<br>` : ''}⚠️ <strong>Luật nghiêm khắc:</strong> <strong>${MAX_HERO_HP} ❤️ HP</strong> • Gõ code phải đạt <strong>≥ 80%</strong>!`;
+    document.getElementById('dlg-reward').textContent = `Thưởng: 🪙+${zone.boss.rewardCoins} Xu • ✨+${zone.boss.rewardXp} XP`;
+    document.getElementById('dlg-buttons').innerHTML = `<button class="c-btn sm white" onclick="closeDialogue()">Ôn thêm</button><button class="c-btn sm coral" id="btn-go-boss">⚔️ KHIÊU CHIẾN BOSS!</button>`;
+    document.getElementById('btn-go-boss').addEventListener('click', () => {
+      closeDialogue(); myActivity = 'boss'; broadcastMyState(); SFX.encounter();
+      const fl = document.getElementById('flash-overlay');
+      fl.classList.remove('flash'); void fl.offsetWidth; fl.classList.add('flash');
+      setTimeout(() => startBossBattle(zone), 540);
+    });
+  }
+  document.getElementById('pkmn-dialogue').classList.add('open');
+}
+
+// =========================================================================
+// WORLD RENDERER (INCLUDES LIVE REMOTE MULTIPLAYER HEROES & CHAT BUBBLES!)
+// =========================================================================
+function updateCamera(rx, ry, z) {
+  const { cols, rows } = getZoneDims(z);
+  const mapW = cols * TILE, mapH = rows * TILE;
+  const tx = mapW <= VIEW_W ? -Math.floor((VIEW_W - mapW) / 2) : Math.max(0, Math.min(mapW - VIEW_W, rx * TILE + TILE / 2 - VIEW_W / 2));
+  const ty = mapH <= VIEW_H ? -Math.floor((VIEW_H - mapH) / 2) : Math.max(0, Math.min(mapH - VIEW_H, ry * TILE + TILE / 2 - VIEW_H / 2));
+  if (cam.snap) { cam.x = tx; cam.y = ty; cam.snap = false; }
+  else { cam.x += (tx - cam.x) * 0.22; cam.y += (ty - cam.y) * 0.22; }
+}
+
+function drawNameplate(cx, cy, text, bg = 'rgba(15,23,42,0.84)', fg = '#fff') {
+  ctx.font = 'bold 10px Segoe UI, sans-serif';
+  const tw = ctx.measureText(text).width + 10;
+  ctx.fillStyle = bg; ctx.fillRect(Math.round(cx - tw / 2), Math.round(cy - 12), Math.round(tw), 14);
+  ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.fillText(text, Math.round(cx), Math.round(cy - 1));
+}
+
+function drawChatBubble(cx, cy, text) {
+  const short = text.length > 34 ? text.slice(0, 33) + '…' : text;
+  ctx.font = 'bold 10px Segoe UI, sans-serif';
+  const tw = Math.max(40, ctx.measureText(short).width + 14);
+  const bx = Math.round(cx - tw / 2), by = Math.round(cy - 34);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(bx, by, tw, 18);
+  ctx.strokeStyle = '#17152e'; ctx.lineWidth = 2; ctx.strokeRect(bx, by, tw, 18);
+  ctx.fillStyle = '#17152e'; ctx.textAlign = 'center'; ctx.fillText(short, Math.round(cx), by + 12);
+}
+
+function drawWorld() {
+  const z = getZone(), { cols, rows } = getZoneDims(z);
+  const anim2 = Math.floor(tick / 22) % 2, anim3 = Math.floor(tick / 18) % 3;
+  let rx = save.px, ry = save.py, frame = 0;
+  if (moveAnim.active) {
+    const p = moveAnim.t / moveAnim.dur;
+    rx = moveAnim.fromX + (moveAnim.toX - moveAnim.fromX) * p;
+    ry = moveAnim.fromY + (moveAnim.toY - moveAnim.fromY) * p;
+    frame = moveAnim.stepIdx;
+  }
+  updateCamera(rx, ry, z);
+  const ox = Math.round(cam.x), oy = Math.round(cam.y);
+
+  ctx.fillStyle = z.isIndoor ? '#1c1917' : '#0b1120';
+  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+
+  const startC = Math.max(0, Math.floor(ox / TILE) - 1), endC = Math.min(cols - 1, Math.ceil((ox + VIEW_W) / TILE) + 1);
+  const startR = Math.max(0, Math.floor(oy / TILE) - 1), endR = Math.min(rows - 1, Math.ceil((oy + VIEW_H) / TILE) + 1);
+
+  if (z.isIndoor) {
+    const rx0 = -ox, ry0 = -oy, rw = cols * TILE, rh = rows * TILE;
+    ctx.fillStyle = '#0c0a09'; ctx.fillRect(rx0 - 8, ry0 - 8, rw + 16, rh + 16);
+    ctx.strokeStyle = '#d97706'; ctx.lineWidth = 4; ctx.strokeRect(rx0 - 4, ry0 - 4, rw + 8, rh + 8);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
+      if (ch === 'W') ctx.drawImage(INDOOR_TILES.wall, sx, sy, TILE, TILE);
+      else if (ch === 'I') ctx.drawImage(INDOOR_TILES.window, sx, sy, TILE, TILE);
+      else if (ch === 'C') ctx.drawImage(INDOOR_TILES.rug, sx, sy, TILE, TILE);
+      else if (ch === 'E') {
+        ctx.drawImage(INDOOR_TILES.exitMat, sx, sy, TILE, TILE);
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Segoe UI'; ctx.textAlign = 'center';
+        ctx.fillText('▼', sx + 16, sy + 20 + Math.sin(tick * 0.14) * 3);
+      } else ctx.drawImage(INDOOR_TILES.floor, sx, sy, TILE, TILE);
+    }
+    ctx.fillStyle = 'rgba(254, 240, 138, 0.14)';
+    ctx.fillRect(2 * TILE - ox, 1 * TILE - oy, 2 * TILE, 3 * TILE);
+    ctx.fillRect(9 * TILE - ox, 1 * TILE - oy, 2 * TILE, 3 * TILE);
+    let deskDrawn = false;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
+      if (ch === 'B') ctx.drawImage(INDOOR_TILES.bed, sx, sy - 10, 32, 48);
+      else if (ch === 'S') ctx.drawImage(INDOOR_TILES.bookshelf, sx, sy - 10, 32, 44);
+      else if (ch === 'K' && !deskDrawn) { deskDrawn = true; ctx.drawImage(INDOOR_TILES.desk, sx, sy - 6, 64, 40); drawNameplate(sx + 32, sy - 6, '💻 Code & DB', 'rgba(29,78,216,0.9)', '#fef08a'); }
+      else if (ch === 'V') ctx.drawImage(INDOOR_TILES.tv, sx, sy - 4, 32, 36);
+      else if (ch === 'P') ctx.drawImage(INDOOR_TILES.plant, sx, sy - 8, 32, 40);
+    }
+    drawNameplate(7 * TILE - ox, 10 * TILE - oy - 4, '🚪 Ra Bản Đồ', 'rgba(220,38,38,0.9)', '#fff');
+  } else {
+    const T = ZONE_TILES[z.id], m = getZoneMastery(z);
+    for (let r = startR; r <= endR; r++) for (let c = startC; c <= endC; c++) {
+      const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
+      ctx.drawImage(T.grass[(c * 7 + r * 13) & 3], sx, sy, TILE, TILE);
+      if (ch === '=') {
+        ctx.drawImage(T.path, sx, sy, TILE, TILE);
+        const isP = (cc, rr) => rr >= 0 && rr < rows && cc >= 0 && cc < cols && z.map[rr][cc] === '=';
+        ctx.fillStyle = z.theme.pathBorder;
+        if (!isP(c, r - 1)) ctx.fillRect(sx, sy, TILE, 3);
+        if (!isP(c, r + 1)) ctx.fillRect(sx, sy + TILE - 3, TILE, 3);
+        if (!isP(c - 1, r)) ctx.fillRect(sx, sy, 3, TILE);
+        if (!isP(c + 1, r)) ctx.fillRect(sx + TILE - 3, sy, 3, TILE);
+      } else if (ch === '~' || ch === 'O') {
+        ctx.drawImage(ch === 'O' ? T.lily : T.water[anim2], sx, sy, TILE, TILE);
+        const isW = (cc, rr) => rr >= 0 && rr < rows && cc >= 0 && cc < cols && (z.map[rr][cc] === '~' || z.map[rr][cc] === 'O');
+        if (!isW(c, r - 1)) { ctx.fillStyle = z.theme.pathBorder; ctx.fillRect(sx, sy, TILE, 4); ctx.fillStyle = 'rgba(23,21,46,0.22)'; ctx.fillRect(sx, sy + 4, TILE, 3); }
+        if (!isW(c, r + 1)) { ctx.fillStyle = z.theme.pathBorder; ctx.fillRect(sx, sy + TILE - 3, TILE, 3); }
+        if (!isW(c - 1, r)) { ctx.fillStyle = z.theme.pathBorder; ctx.fillRect(sx, sy, 3, TILE); }
+        if (!isW(c + 1, r)) { ctx.fillStyle = z.theme.pathBorder; ctx.fillRect(sx + TILE - 3, sy, 3, TILE); }
+      } else if (ch === '"') ctx.drawImage(T.tallBack[anim3], sx, sy, TILE, TILE);
+      else if (ch === 'F') ctx.drawImage(T.flower[anim2], sx, sy, TILE, TILE);
+      else if (ch === '-') ctx.drawImage(T.fence, sx, sy, TILE, TILE);
+      else if (ch === 'T') ctx.drawImage(T.sign, sx, sy, TILE, TILE);
+      else if (ch === 'G') {
+        const open = Boolean(save.badges[z.id]);
+        ctx.fillStyle = open ? '#0f172a' : '#334155'; ctx.fillRect(sx, sy, TILE, TILE);
+        ctx.save(); ctx.translate(sx + 16, sy + 16); ctx.rotate(open ? tick * 0.09 : 0);
+        ctx.strokeStyle = open ? '#38bdf8' : '#94a3b8'; ctx.lineWidth = 3; ctx.strokeRect(-11, -11, 22, 22);
+        ctx.fillStyle = open ? '#facc15' : '#64748b'; ctx.fillRect(-5, -5, 10, 10); ctx.restore();
+      }
+    }
+    if (z.structures) z.structures.forEach(st => drawStructure(ctx, st, st.x * TILE - ox, st.y * TILE - oy, tick, m.ready));
+    for (let r = startR; r <= endR; r++) for (let c = startC; c <= endC; c++) {
+      const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
+      if (ch === '#') ctx.drawImage(T.tree, sx - 4, sy - 18, 40, 52);
+      else if (ch === 'L') {
+        const gr = ctx.createRadialGradient(sx + 16, sy - 2, 2, sx + 16, sy - 2, 34);
+        gr.addColorStop(0, 'rgba(254, 240, 138, 0.42)'); gr.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        ctx.fillStyle = gr; ctx.fillRect(sx - 18, sy - 36, 68, 68);
+        ctx.drawImage(T.lamp, sx, sy - 16, 32, 48);
+      }
+    }
+  }
+
+  // Smoothly interpolate remote multiplayer friends & collect Y-sorted entities
+  const entities = [];
+  z.npcs.forEach(n => entities.push({ type: 'npc', y: n.y, obj: n }));
+  if (z.boss) entities.push({ type: 'boss', y: z.boss.y, obj: z.boss });
+  Object.values(remotePlayers).forEach(rp => {
+    if (Date.now() - rp.lastSeen > 45000) return;
+    rp.rx += (rp.px - rp.rx) * 0.25;
+    rp.ry += (rp.py - rp.ry) * 0.25;
+    if (rp.zoneId === save.zoneId) entities.push({ type: 'peer', y: rp.ry, obj: rp });
+  });
+  entities.push({ type: 'hero', y: ry });
+  entities.sort((a, b) => a.y - b.y);
+
+  const m = getZoneMastery(z);
+  entities.forEach(ent => {
+    if (ent.type === 'npc') {
+      const n = ent.obj, sx = n.x * TILE - ox, sy = n.y * TILE - oy;
+      ctx.drawImage(getNpcSprite(n.id), sx - 4, sy - 18, 40, 48);
+      drawNameplate(sx + 16, sy - 17, n.name);
+      const bob = Math.sin(tick * 0.14 + n.x) * 3;
+      if (z.id === 1 && n.id === z.npcs[0].id && profAlertTimer > 0) {
+        profAlertTimer--;
+        ctx.fillStyle = '#fff'; ctx.fillRect(sx + 5, sy - 44, 22, 20);
+        ctx.strokeStyle = '#17152e'; ctx.lineWidth = 2; ctx.strokeRect(sx + 5, sy - 44, 22, 20);
+        ctx.fillStyle = '#dc2626'; ctx.font = '900 15px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('!', sx + 16, sy - 29);
+      } else if (!n.isShop && !save.talkedNpcs[n.id]) {
+        ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#17152e'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(sx + 16, sy - 36 + bob, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#17152e'; ctx.font = 'bold 12px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('!', sx + 16, sy - 32 + bob);
+      } else if (n.isShop) { ctx.font = '13px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('🧋', sx + 16, sy - 31 + bob); }
+    } else if (ent.type === 'boss') {
+      const b = ent.obj, sx = b.x * TILE - ox, sy = b.y * TILE - oy, done = Boolean(save.badges[z.id]);
+      const floatY = Math.sin(tick * 0.1) * 4;
+      ctx.fillStyle = done ? 'rgba(74,222,128,0.28)' : (m.ready ? 'rgba(250,204,21,0.34)' : 'rgba(244,63,94,0.26)');
+      ctx.beginPath(); ctx.ellipse(sx + 16, sy + 24, 26, 11, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.drawImage(BOSS_SPRITES[b.sprite], sx - 16, sy - 30 + floatY, 64, 64);
+      drawNameplate(sx + 16, sy - 32 + floatY, done ? `✅ ${b.name}` : (m.ready ? `⚔️ ${b.name}` : `🔒 ${b.name}`), done ? 'rgba(22,163,74,0.92)' : (m.ready ? 'rgba(220,38,38,0.92)' : 'rgba(71,85,105,0.92)'), '#fff');
+    } else if (ent.type === 'peer') {
+      const rp = ent.obj, sx = Math.round(rp.rx * TILE - ox), sy = Math.round(rp.ry * TILE - oy);
+      const pf = getHeroFrames(rp.preset)[rp.dir || 'down'][rp.stepIdx || 0];
+      ctx.drawImage(pf, sx - 4, sy - 18, 40, 48);
+      const stIcon = rp.status === 'boss' ? '⚔️ ' : (rp.status === 'wild' ? '🌿 ' : (rp.status === 'code' ? '📚 ' : ''));
+      drawNameplate(sx + 16, sy - 17, stIcon + rp.displayName.split(' ').slice(-1)[0], 'rgba(16,185,129,0.92)', '#fff');
+      if (rp.chatText && Date.now() < rp.chatUntil) drawChatBubble(sx + 16, sy - 18, rp.chatText);
+    } else {
+      const sx = Math.round(rx * TILE - ox), sy = Math.round(ry * TILE - oy);
+      ctx.drawImage(getHeroFrames(profile.preset)[save.dir][frame], sx - 4, sy - 18, 40, 48);
+      if (!z.isIndoor) {
+        const T = ZONE_TILES[z.id], cx = Math.round(rx), cy = Math.round(ry);
+        if (cy >= 0 && cy < rows && cx >= 0 && cx < cols && z.map[cy][cx] === '"') ctx.drawImage(T.tallFront[anim3], cx * TILE - ox, cy * TILE - oy, TILE, TILE);
+      }
+      drawNameplate(sx + 16, sy - 17, profile.displayName.split(' ').slice(-1)[0], 'rgba(29,78,216,0.9)', '#fef08a');
+      if (myChatText && Date.now() < myChatUntil) drawChatBubble(sx + 16, sy - 18, myChatText);
+    }
+  });
+
+  for (let i = stepParticles.length - 1; i >= 0; i--) {
+    const p = stepParticles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.life--;
+    if (p.life <= 0) { stepParticles.splice(i, 1); continue; }
+    ctx.globalAlpha = p.life / p.maxLife; ctx.fillStyle = p.col;
+    ctx.fillRect(Math.round(p.x - ox), Math.round(p.y - oy), p.sz, p.sz);
+  }
+  ctx.globalAlpha = 1;
+
+  if (!z.isIndoor && z.particle !== 'none') {
+    ambientParticles.forEach(p => {
+      p.x += p.vx + Math.sin(tick * 0.03 + p.ph) * 0.35; p.y += p.vy;
+      if (p.y > VIEW_H) { p.y = -4; p.x = Math.random() * VIEW_W; }
+      if (p.x < 0) p.x = VIEW_W; if (p.x > VIEW_W) p.x = 0;
+      ctx.fillStyle = z.particle === 'petal' ? 'rgba(251,113,133,0.75)' : z.particle === 'snow' ? 'rgba(255,255,255,0.9)' : z.particle === 'leaf' ? 'rgba(234,88,12,0.8)' : z.particle === 'crystal' ? 'rgba(232,121,249,0.75)' : z.particle === 'cyber' ? 'rgba(56,189,248,0.75)' : 'rgba(250,204,21,0.85)';
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), p.sz, p.sz);
+    });
+  }
+
+  // Mini-Map (also shows online friends!)
+  if (!z.isIndoor) {
+    const ms = 3, mw = cols * ms, mh = rows * ms, mx = VIEW_W - mw - 12, my = 10;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.84)'; ctx.fillRect(mx - 4, my - 4, mw + 8, mh + 18);
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.strokeRect(mx - 4, my - 4, mw + 8, mh + 18);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const ch = z.map[r][c];
+      ctx.fillStyle = ch === '#' ? z.theme.tree : ch === '=' ? z.theme.path : ch === '"' ? (z.theme.tallDark || '#14532d') : (ch === '~' || ch === 'O') ? z.theme.water : ch === 'G' ? '#38bdf8' : z.theme.grass;
+      ctx.fillRect(mx + c * ms, my + r * ms, ms, ms);
+    }
+    if (z.structures) z.structures.forEach(st => { ctx.fillStyle = st.kind === 'gym_arch' ? '#facc15' : '#ef4444'; ctx.fillRect(mx + st.x * ms, my + st.y * ms, st.w * ms, st.h * ms); });
+    z.npcs.forEach(n => { ctx.fillStyle = n.isShop ? '#fb7185' : (save.talkedNpcs[n.id] ? '#4ade80' : '#facc15'); ctx.fillRect(mx + n.x * ms - 1, my + n.y * ms - 1, 5, 5); });
+    if (z.boss && Math.floor(tick / 14) % 2 === 0) { ctx.fillStyle = m.ready ? '#ef4444' : '#94a3b8'; ctx.fillRect(mx + z.boss.x * ms - 1, my + z.boss.y * ms - 1, 6, 6); }
+    Object.values(remotePlayers).forEach(rp => {
+      if (rp.zoneId === save.zoneId && Date.now() - rp.lastSeen < 45000) {
+        ctx.fillStyle = '#4ade80'; ctx.fillRect(mx + Math.round(rp.rx) * ms - 1, my + Math.round(rp.ry) * ms - 1, 5, 5);
+      }
+    });
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(mx + Math.round(rx) * ms - 1, my + Math.round(ry) * ms - 1, 5, 5);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 9px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText(`MINI-MAP (${cols}×${rows})`, mx + mw / 2, my + mh + 11);
+  }
+}
+
+function gameLoop() {
+  tick++;
+  if (moveAnim.active) { moveAnim.t++; if (moveAnim.t >= moveAnim.dur) { moveAnim.active = false; onStepFinished(); } }
+  if (!moveAnim.active && !dialogueOpen && !battleOpen && !warping) {
+    if (keysHeld['ArrowUp'] || keysHeld['KeyW']) startStep('up');
+    else if (keysHeld['ArrowDown'] || keysHeld['KeyS']) startStep('down');
+    else if (keysHeld['ArrowLeft'] || keysHeld['KeyA']) startStep('left');
+    else if (keysHeld['ArrowRight'] || keysHeld['KeyD']) startStep('right');
+  }
+  drawWorld();
+  requestAnimationFrame(gameLoop);
+}
+
+// =========================================================================
+// BATTLE ARENA (3 HP STRICT 1-ON-1 TUTOR + SHUFFLED A/B/C/D + 80% TYPING)
+// =========================================================================
+let btl = null;
+
+function drawBattleArenaBg(th, isWild) {
+  const bc = document.getElementById('battleBgCanvas'), g = bc.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  const sky = g.createLinearGradient(0, 0, 0, 108);
+  sky.addColorStop(0, th.skyTop); sky.addColorStop(1, th.skyBot);
+  g.fillStyle = sky; g.fillRect(0, 0, 830, 108);
+  g.fillStyle = 'rgba(15,23,42,0.16)';
+  [[0, 74, 180, 34], [150, 62, 220, 46], [340, 72, 190, 36], [510, 56, 230, 52], [700, 70, 140, 38]].forEach(([x, y, w, h]) => g.fillRect(x, y, w, h));
+  g.fillStyle = 'rgba(255,255,255,0.78)';
+  [[80, 20, 64, 14], [290, 30, 80, 16], [560, 16, 70, 14], [710, 36, 56, 12]].forEach(([cx, cy, cw, ch]) => { g.fillRect(cx, cy, cw, ch); g.fillRect(cx + 12, cy - 8, cw - 24, 8); });
+  g.fillStyle = th.ground; g.fillRect(0, 108, 830, 90);
+  g.fillStyle = 'rgba(23,21,46,0.16)'; g.fillRect(0, 108, 830, 6);
+  if (isWild) { g.fillStyle = th.tallMid || '#16a34a'; for (let x = 20; x < 810; x += 48) { g.fillRect(x, 124 + (x % 3) * 14, 10, 6); g.fillRect(x + 4, 120 + (x % 3) * 14, 4, 6); } }
+  const drawPedestal = (x, y, rx, ry) => {
+    g.fillStyle = 'rgba(23,21,46,0.28)'; g.beginPath(); g.ellipse(x, y + 7, rx + 4, ry + 2, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = isWild ? (th.grassHi || th.path) : th.path; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = isWild ? (th.grassSh || th.pathBorder) : th.pathBorder; g.lineWidth = 4; g.stroke();
+  };
+  drawPedestal(155, 164, 105, 24); drawPedestal(670, 108, 98, 22);
+}
+
+function drawScaledSprite(canvasId, srcCanvas) {
+  const c = document.getElementById(canvasId), g = c.getContext('2d');
+  g.imageSmoothingEnabled = false; g.clearRect(0, 0, c.width, c.height);
+  const s = Math.min(c.width / srcCanvas.width, c.height / srcCanvas.height);
+  const w = srcCanvas.width * s, h = srcCanvas.height * s;
+  g.drawImage(srcCanvas, (c.width - w) / 2, (c.height - h) / 2, w, h);
+}
+
+function spawnDmgFloat(side, text) {
+  const box = document.getElementById('arena-stage-box'), d = document.createElement('div');
+  d.className = 'dmg-float'; d.textContent = text;
+  d.style.left = side === 'boss' ? '72%' : '18%'; d.style.top = side === 'boss' ? '28%' : '52%';
+  box.appendChild(d); setTimeout(() => d.remove(), 920);
+}
+
+function startWildBattle(zone, challenge, species) {
+  battleOpen = true;
+  const sp = species || zone.wild.species[0];
+  save.seenWildSpecies[sp.sprite] = true; persistSave(false);
+  btl = { isWild: true, zone, species: sp, encounters: [challenge], enemyName: `🌿 ${sp.name} (${sp.tag})`, idx: 0, heroHp: MAX_HERO_HP, bossHp: 1, bossMax: 1, combo: 0, shield: false, answered: false, correctIdx: -1 };
+  document.getElementById('btl-title').textContent = `🌿 CHẠM TRÁN BỤI CỎ — ${sp.name.toUpperCase()}!`;
+  document.getElementById('btl-boss-name').textContent = btl.enemyName;
+  document.getElementById('btl-hero-label').textContent = profile.displayName;
+  document.getElementById('btl-enemy-plate').className = 'pkmn-plate wild';
+  drawBattleArenaBg(zone.theme, true);
+  drawScaledSprite('btlHeroCanvas', getHeroFrames(profile.preset).right[0]);
+  drawScaledSprite('btlBossCanvas', WILD_SPRITES[sp.sprite]);
+  openModal('modal-battle'); renderBattleHud(); renderBattleEncounter();
+}
+
+function startBossBattle(zone) {
+  battleOpen = true;
+  btl = { isWild: false, zone, encounters: zone.boss.encounters, enemyName: zone.boss.name, idx: 0, heroHp: MAX_HERO_HP, bossHp: zone.boss.encounters.length, bossMax: zone.boss.encounters.length, combo: 0, shield: false, answered: false, correctIdx: -1 };
+  document.getElementById('btl-title').textContent = `⚔️ GYM BOSS BATTLE — ${zone.boss.name.toUpperCase()}`;
+  document.getElementById('btl-boss-name').textContent = zone.boss.name;
+  document.getElementById('btl-hero-label').textContent = profile.displayName;
+  document.getElementById('btl-enemy-plate').className = 'pkmn-plate boss';
+  drawBattleArenaBg(zone.theme, false);
+  drawScaledSprite('btlHeroCanvas', getHeroFrames(profile.preset).right[0]);
+  drawScaledSprite('btlBossCanvas', BOSS_SPRITES[zone.boss.sprite]);
+  openModal('modal-battle'); renderBattleHud(); renderBattleEncounter();
+}
+
+function renderBattleHud() {
+  if (!btl) return;
+  document.getElementById('btl-hero-hearts').textContent = '❤️'.repeat(btl.heroHp) + '🖤'.repeat(MAX_HERO_HP - btl.heroHp);
+  const hfill = document.getElementById('btl-hero-hp');
+  hfill.style.width = `${(btl.heroHp / MAX_HERO_HP) * 100}%`;
+  hfill.className = 'hp-fill' + (btl.heroHp <= 1 ? ' low' : btl.heroHp === 2 ? ' mid' : '');
+  document.getElementById('btl-shield').textContent = btl.shield ? '🛡️' : '';
+  document.getElementById('btl-boss-hp-txt').textContent = `HP ${btl.bossHp}/${btl.bossMax}`;
+  document.getElementById('btl-boss-hp').style.width = `${(btl.bossHp / btl.bossMax) * 100}%`;
+  const cb = document.getElementById('btl-combo');
+  if (btl.combo >= 2) { cb.style.display = 'inline-block'; cb.textContent = `🔥 COMBO x${btl.combo}`; } else cb.style.display = 'none';
+  document.getElementById('b-c-heal').textContent = `(${save.items.heal})`;
+  document.getElementById('b-c-hint').textContent = `(${save.items.hint})`;
+  document.getElementById('b-c-shield').textContent = `(${save.items.shield})`;
+  document.getElementById('btl-heal').disabled = save.items.heal <= 0 || btl.heroHp >= MAX_HERO_HP;
+  document.getElementById('btl-hint').disabled = save.items.hint <= 0 || btl.answered;
+  document.getElementById('btl-shield-btn').disabled = save.items.shield <= 0 || btl.shield || btl.answered;
+}
+
+function animBattle(who) {
+  const h = document.getElementById('btlHeroCanvas'), b = document.getElementById('btlBossCanvas');
+  h.classList.remove('anim-lunge-r', 'anim-shake'); b.classList.remove('anim-lunge-l', 'anim-shake'); void h.offsetWidth;
+  if (who === 'boss') {
+    h.classList.add('anim-lunge-r'); b.classList.add('anim-shake'); spawnDmgFloat('boss', btl.combo >= 2 ? '💥 CRIT!' : '-1 HP!');
+    const r = b.getBoundingClientRect(); burstConfetti(r.left + 48, r.top + 48, 20);
+  } else { b.classList.add('anim-lunge-l'); h.classList.add('anim-shake'); spawnDmgFloat('hero', '-1 ❤️'); }
+}
+
+function battleWinTurn(exp, bonus = 0) {
+  btl.answered = true; btl.combo++; btl.bossHp = Math.max(0, btl.bossHp - 1);
+  save.correctCount = (save.correctCount || 0) + 1;
+  SFX.hit(); animBattle('boss');
+  const fb = document.getElementById('btl-fb'); fb.className = 'fb-box ok';
+  fb.innerHTML = `💥 <strong>CHIÊU THỨC TRÚNG ĐÍCH!</strong> ${bonus ? `(+${bonus} Xu Hardcore!) ` : ''}<br>${exp}`;
+  linkifyCodeChips(fb); renderBattleHud();
+  const isLast = btl.idx >= btl.encounters.length - 1;
+  document.getElementById('btl-next-wrap').innerHTML = `<button class="c-btn mint" id="btl-go-next">${btl.isWild ? '⚡ Thu Thập +1 Năng Lượng!' : (isLast ? '🏆 Nhận Huy Hiệu & Qua Vòng!' : 'Đòn Tiếp Theo →')}</button>`;
+  document.getElementById('btl-go-next').addEventListener('click', () => {
+    if (isLast) concludeBattle(true);
+    else { btl.idx++; btl.answered = false; renderBattleHud(); renderBattleEncounter(); }
+  });
+}
+
+function battleLoseTurn(wrongSummary, canRetry) {
+  const fb = document.getElementById('btl-fb'), enc = btl.encounters[btl.idx];
+  save.wrongCount = (save.wrongCount || 0) + 1;
+  const coachNote = enc.coach || `${enc.exp} Hãy mở lại <strong>📚 Kho Code &amp; DB</strong> để đối chiếu code thật trước khi làm lại!`;
+  if (btl.shield) {
+    btl.shield = false; SFX.coin(); fb.className = 'fb-box ok';
+    fb.innerHTML = `🛡️ <strong>KHIÊN ĐÃ ĐỠ ĐÒN (KHÔNG MẤT ❤️), NHƯNG PHẢI SỬA LỖI NGAY!</strong><div class="coach-tip">${wrongSummary}<br>${coachNote}</div>`;
+    linkifyCodeChips(fb); renderBattleHud();
+    if (!canRetry) showRetryBtn(); return;
+  }
+  btl.combo = 0; btl.heroHp = Math.max(0, btl.heroHp - 1);
+  SFX.wrong(); animBattle('hero'); fb.className = 'fb-box bad';
+  fb.innerHTML = `<div class="coach-head">👨‍🏫 GIA SƯ 1 KÈM 1 — CHỈNH LỖI NGAY (MẤT 1 ❤️)</div><div>❌ <strong>Lỗi vừa gặp:</strong> ${wrongSummary}</div><div class="coach-tip"><strong>✅ Cách hiểu &amp; trả lời chuẩn trước mặt cô:</strong><br>${coachNote}</div>`;
+  linkifyCodeChips(fb); renderBattleHud();
+  if (btl.heroHp <= 0) {
+    btl.answered = true; renderBattleHud();
+    document.getElementById('btl-next-wrap').innerHTML = `<button class="c-btn coral" id="btl-defeat-ok">😵 Hết 3 ❤️ — Đã Đọc Lời Sửa Lỗi (Rút Lui Ôn Lại)</button>`;
+    document.getElementById('btl-defeat-ok').addEventListener('click', () => concludeBattle(false));
+    return;
+  }
+  if (!canRetry) showRetryBtn();
+}
+
+function showRetryBtn() {
+  btl.answered = true; renderBattleHud();
+  document.getElementById('btl-next-wrap').innerHTML = `<button class="c-btn coral" id="btl-retry">🔁 Đã Hiểu Lỗi — Trả Lời Lại Cho Chắc!</button>`;
+  document.getElementById('btl-retry').addEventListener('click', () => { btl.answered = false; renderBattleHud(); renderBattleEncounter(); });
+}
+
+function renderBattleEncounter() {
+  const enc = btl.encounters[btl.idx];
+  const tag = document.getElementById('btl-tag'), qEl = document.getElementById('btl-q'), body = document.getElementById('btl-body');
+  document.getElementById('btl-fb').className = 'fb-box'; document.getElementById('btl-next-wrap').innerHTML = '';
+  qEl.textContent = enc.q;
+
+  if (enc.type === 'quiz') {
+    tag.innerHTML = btl.isWild ? `<span class="pill" style="background:#dcfce7;">🌿 THỬ THÁCH BỤI CỎ NGẪU NHIÊN</span>` : `<span class="pill" style="background:#bae6fd;">⚡ ĐÒN TRẮC NGHIỆM (${btl.idx + 1}/${btl.bossMax})</span>`;
+    const items = enc.opts.map((text, origIdx) => ({ text, isCorrect: origIdx === enc.ans }));
+    for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
+    const correctIdx = items.findIndex(x => x.isCorrect); btl.correctIdx = correctIdx;
+    body.innerHTML = `<div class="moves-grid">${items.map((it, i) => `<button class="move-btn" data-i="${i}">${String.fromCharCode(65 + i)}. ${esc(it.text)}</button>`).join('')}</div>`;
+    body.querySelectorAll('.move-btn').forEach(btn => btn.addEventListener('click', () => {
+      if (btl.answered) return;
+      const pick = Number(btn.dataset.i); body.querySelectorAll('.move-btn').forEach(b => b.disabled = true);
+      if (pick === correctIdx) { btn.classList.add('ok'); battleWinTurn(enc.exp); }
+      else { btn.classList.add('bad'); body.querySelectorAll('.move-btn')[correctIdx].classList.add('ok'); battleLoseTurn(`Bạn chọn "${esc(items[pick].text)}" — trả lời vậy trước mặt cô sẽ bị trừ điểm! Đáp án chuẩn: <strong>${esc(items[correctIdx].text)}</strong>`, false); }
+    }));
+  } else if (enc.type === 'cloze') {
+    tag.innerHTML = btl.isWild ? `<span class="pill" style="background:#dcfce7;">🌿 ĐIỀN CODE NHANH BỤI CỎ</span>` : `<span class="pill" style="background:#f3e8ff;">🧩 NIỆM CHÚ CODE (${btl.idx + 1}/${btl.bossMax})</span>`;
+    let html = esc(enc.code);
+    enc.blanks.forEach(tok => {
+      const et = esc(tok), p = html.indexOf(et);
+      if (p !== -1) html = html.slice(0, p) + `<input class="cloze-inp" data-ans="${et}" style="width:${Math.max(72, tok.length * 10 + 16)}px" placeholder="???" autocomplete="off" spellcheck="false" />` + html.slice(p + et.length);
+    });
+    body.innerHTML = `<div class="code-box">${html}</div><button class="c-btn mint" id="btl-cast-cloze">✨ Tung Chiêu!</button>`;
+    document.getElementById('btl-cast-cloze').addEventListener('click', () => {
+      if (btl.answered) return;
+      const inps = body.querySelectorAll('.cloze-inp'); let ok = 0;
+      inps.forEach(i => { const m = i.value.trim().toLowerCase() === i.dataset.ans.toLowerCase(); i.classList.toggle('ok', m); i.classList.toggle('err', !m); if (m) ok++; });
+      if (ok === inps.length) battleWinTurn(enc.exp);
+      else battleLoseTurn(`Mới điền đúng ${ok}/${inps.length} ô. Sửa lại các ô viền đỏ rồi tung chiêu lại!`, true);
+    });
+  } else if (enc.type === 'typing') {
+    let hardcore = false;
+    tag.innerHTML = `<span class="pill" style="background:#fecdd3;">⌨️ ĐÒN KẾT LIỄU GÕ CODE (${enc.lang})</span>`;
+    body.innerHTML = `
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;">
+        <button class="c-btn sm blue" id="tm-easy">📘 Chế độ Thường (Hiện mẫu — Gói 70%)</button>
+        <button class="c-btn sm coral" id="tm-hard">🔥 Hardcore (Gõ trắng +40 Xu — Gói 100%)</button>
+      </div>
+      <div class="code-box" id="tm-ref"></div>
+      <div id="tm-hint" style="display:none;background:#e0f2fe;border:2px solid var(--ink);border-radius:9px;padding:7px 10px;font-size:0.82rem;font-weight:700;margin-bottom:8px;"></div>
+      <textarea class="code-ta" id="tm-ta" spellcheck="false" placeholder="Gõ đoạn code ${enc.lang} tại đây (Tab = 2 dấu cách)..."></textarea>
+      <div style="margin-top:8px;display:flex;gap:10px;align-items:center;">
+        <button class="c-btn mint" id="tm-cast">⚔️ Tung Đòn Gõ Code!</button>
+        <span id="tm-stat" style="font-weight:800;font-size:0.82rem;"></span>
+      </div>`;
+    const ref = document.getElementById('tm-ref'), ta = document.getElementById('tm-ta'), st = document.getElementById('tm-stat');
+    ta.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); const s = ta.selectionStart, en = ta.selectionEnd; ta.value = ta.value.slice(0, s) + '  ' + ta.value.slice(en); ta.selectionStart = ta.selectionEnd = s + 2; ta.dispatchEvent(new Event('input')); } });
+    function paint() {
+      if (hardcore) { ref.style.display = 'none'; st.textContent = `🔥 Hardcore: ${ta.value.split('\n').length} dòng`; return; }
+      ref.style.display = 'block'; const tgt = enc.code, v = ta.value; let h = '';
+      for (let i = 0; i < tgt.length; i++) {
+        const ch = esc(tgt[i]);
+        if (i < v.length) h += v[i] === tgt[i] ? `<span class="ch-ok">${ch}</span>` : `<span class="ch-err">${ch === '\n' ? '↵\n' : ch}</span>`;
+        else if (i === v.length) h += `<span class="ch-cur">${ch === '\n' ? '↵\n' : ch}</span>`;
+        else h += `<span class="ch-wait">${ch}</span>`;
+      }
+      ref.innerHTML = h; st.textContent = `Tiến độ: ${Math.min(100, Math.round((v.length / tgt.length) * 100))}%`;
+    }
+    document.getElementById('tm-easy').addEventListener('click', () => { hardcore = false; paint(); });
+    document.getElementById('tm-hard').addEventListener('click', () => { hardcore = true; paint(); ta.focus(); });
+    ta.addEventListener('input', paint); paint();
+    document.getElementById('tm-cast').addEventListener('click', () => {
+      if (btl.answered) return;
+      const val = ta.value.trim(); if (!val) { battleLoseTurn('Chưa gõ dòng code nào cả!', true); return; }
+      const isSql = enc.lang === 'SQL', u = isSql ? val.toUpperCase() : val;
+      const miss = enc.mustHave.filter(k => !u.includes(isSql ? k.toUpperCase() : k));
+      const rTok = (isSql ? enc.code.toUpperCase() : enc.code).match(/[A-Za-z_0-9:]+/g) || [];
+      const uSet = new Set(u.match(/[A-Za-z_0-9:]+/g) || []);
+      const ratio = rTok.filter(t => uSet.has(t)).length / Math.max(rTok.length, 1);
+      if (miss.length === 0 && ratio >= 0.80) {
+        let bonus = 0; if (hardcore) { bonus = 40; save.coins += 40; persistSave(); }
+        battleWinTurn(enc.exp, bonus);
+      } else {
+        const m = miss.length ? `Thiếu từ khóa bắt buộc: ${miss.map(x => `<code>${esc(x)}</code>`).join(', ')}` : `Mới khớp ${Math.round(ratio * 100)}% (cần ≥ 80%!). Gợi ý: ${enc.hint}`;
+        battleLoseTurn(m, true);
+      }
+    });
+  }
+}
+
+function concludeBattle(won) {
+  const z = btl.zone, isWild = btl.isWild, enc0 = btl.encounters[0];
+  closeModal('modal-battle'); battleOpen = false; myActivity = 'idle'; broadcastMyState();
+  if (isWild) {
+    if (won) {
+      SFX.learn(); const prevReady = getZoneMastery(z).ready;
+      save.zoneWildWins[z.id] = (save.zoneWildWins[z.id] || 0) + 1;
+      if (enc0 && enc0.id) save.answeredWildIds[enc0.id] = true;
+      save.coins += 25; save.xp += 35; persistSave();
+      const nowM = getZoneMastery(z), spName = btl.species ? btl.species.name : z.wild.name;
+      if (!prevReady && nowM.ready) {
+        SFX.win(); burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 32);
+        openSimpleDialogue('🔥 CỔNG BOSS ĐÃ MỞ KHÓA!', `Bạn đã hạ <strong>${spName}</strong> (+25 Xu, +35 XP, ⚡ ${nowM.wildDone}/${nowM.wildReq}) và tích lũy đủ điều kiện!<br>⚔️ Hãy tiến tới <strong>Đấu Trường Boss</strong> khiêu chiến <strong>${z.boss.name}</strong>!`, getHeroFrames(profile.preset).down[0]);
+      } else showZoneToast(`⚡ Hạ ${spName}! (+25 Xu, +35 XP • Bụi cỏ ${nowM.wildDone}/${nowM.wildReq})`);
+    } else { save.coins += 5; persistSave(); showZoneToast('😵 Rút lui khỏi bụi cỏ (+5 Xu an ủi)'); }
+    return;
+  }
+  if (won) {
+    SFX.win(); burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 44);
+    const first = !save.badges[z.id]; save.badges[z.id] = true;
+    const nextZ = getZones().find(x => x.id === z.id + 1);
+    if (z.id === save.unlockedZone && nextZ) save.unlockedZone = nextZ.id;
+    const c = first ? z.boss.rewardCoins : Math.round(z.boss.rewardCoins * 0.4);
+    const xp = first ? z.boss.rewardXp : Math.round(z.boss.rewardXp * 0.4);
+    save.coins += c; save.xp += xp; persistSave(); broadcastMyState();
+    if (rtChannel && onlineConnected) {
+      rtChannel.send({ type: 'broadcast', event: 'chat_msg', payload: { handle: profile.handle, displayName: '🏆 HỆ THỐNG', text: `${profile.displayName} vừa hạ gục ${z.boss.name} (${getCourse().shortTitle})!` } });
+    }
+    openSimpleDialogue(`🏆 CHIẾN THẮNG ${z.boss.name.toUpperCase()}!`, `Nhận Huy Hiệu <strong>${z.badgeName}</strong> (+${c} Xu, +${xp} XP)! ${nextZ ? `<br>🌀 Đã mở sang <strong>${nextZ.name}</strong> &amp; mở khóa <strong>Sổ Kiến Thức + Kho Code ${nextZ.code}</strong>!` : '<br>👑 Chúc mừng bạn đã phá đảo tuyến này và mở khóa 100% tài liệu Tuần 15!'}`, getHeroFrames(profile.preset).down[0]);
+  } else {
+    save.coins += 15; persistSave();
+    openSimpleDialogue('😵 Hết 3 ❤️ Rồi!', `Nhận +15 Xu an ủi. Hãy mở 📘 Sổ Kiến Thức / 📚 Kho Code ôn lại lỗi vừa gặp rồi phục thù nhé!`, getHeroFrames(profile.preset).down[0]);
+  }
+}
+
+document.getElementById('btn-flee').addEventListener('click', () => { closeModal('modal-battle'); battleOpen = false; myActivity = 'idle'; broadcastMyState(); });
+document.getElementById('btl-heal').addEventListener('click', () => { if (!btl || save.items.heal <= 0 || btl.heroHp >= MAX_HERO_HP) return; save.items.heal--; btl.heroHp++; SFX.coin(); persistSave(); renderBattleHud(); });
+document.getElementById('btl-shield-btn').addEventListener('click', () => { if (!btl || save.items.shield <= 0 || btl.shield) return; save.items.shield--; btl.shield = true; SFX.coin(); persistSave(); renderBattleHud(); });
+document.getElementById('btl-hint').addEventListener('click', () => {
+  if (!btl || save.items.hint <= 0 || btl.answered) return;
+  const enc = btl.encounters[btl.idx]; save.items.hint--; SFX.coin(); persistSave(); renderBattleHud();
+  if (enc.type === 'quiz') [...document.querySelectorAll('.move-btn')].filter(b => Number(b.dataset.i) !== btl.correctIdx).sort(() => Math.random() - 0.5).slice(0, 2).forEach(b => b.classList.add('elim'));
+  else if (enc.type === 'cloze') document.querySelectorAll('.cloze-inp').forEach(i => { if (!i.value.trim()) i.placeholder = i.dataset.ans.slice(0, 3) + '...'; });
+  else if (enc.type === 'typing') { const h = document.getElementById('tm-hint'); if (h) { h.style.display = 'block'; h.innerHTML = `🔎 <strong>Gợi ý:</strong> ${enc.hint}`; } }
+});
+
+// =========================================================================
+// ZONE-GATED POKÉDEX, CODE INSPECTOR, SHOP, LOBBY & LIVE LEADERBOARD
+// =========================================================================
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  if (id === 'modal-inspector') { myActivity = 'idle'; broadcastMyState(); }
+}
+
+function getCurrentStudyZone() { return (save && save.zoneId > 0) ? save.zoneId : 1; }
+function getDocZone(docId) { return (getCourse().docZoneMap && getCourse().docZoneMap[docId]) || 1; }
+function isDocUnlocked(docId) { return getDocZone(docId) <= Math.max(1, save.unlockedZone || 1); }
+
+function resolveDocId(text) {
+  const t = text.toLowerCase();
+  const docs = getCodeLibrary();
+  // Exact id / title match first (works dynamically for ALL 4 courses!)
+  for (const d of docs) {
+    if (t === d.id.toLowerCase() || t.includes(d.id.toLowerCase())) return d.id;
+  }
+  // Smart keyword aliases for Thông & shared DB ERD
+  if (t.includes('crud')) return docs.some(d => d.id === 'crud_5pts') ? 'crud_5pts' : null;
+  if (t.includes('erd') || t.includes('60 bảng') || t.includes('3nf')) return docs.some(d => d.id === 'db_erd') ? 'db_erd' : null;
+  if (t.includes('pool_size') || t.includes('release_connection') || t.includes('get_db')) return docs.some(d => d.id === 'database.py') ? 'database.py' : null;
+  if (t.includes('staff_scope') || t.includes('require_strict')) return docs.some(d => d.id === 'deps.py') ? 'deps.py' : null;
+  if (t.includes('lateral') || t.includes('tcow')) return docs.some(d => d.id === 'reports.py') ? 'reports.py' : null;
+  if (t.includes('department_positions') || t.includes('catalog.py')) return docs.some(d => d.id === 'hai_catalog') ? 'hai_catalog' : null;
+  if (t.includes('promotion') || t.includes('amendment')) return docs.some(d => d.id === 'hai_promotions') ? 'hai_promotions' : null;
+  if (t.includes('pg_advisory') || t.includes('sp_generate')) return docs.some(d => d.id === 'bao_payroll_lock') ? 'bao_payroll_lock' : (docs.some(d => d.id === 'payrolls.py') ? 'payrolls.py' : null);
+  if (t.includes('haversine') || t.includes('geofence') || t.includes('cidr')) return docs.some(d => d.id === 'kien_geofence') ? 'kien_geofence' : null;
+  if (t.includes('ot_reconciliation') || t.includes('subtract_intervals')) return docs.some(d => d.id === 'kien_ot_recon') ? 'kien_ot_recon' : null;
+  return null;
+}
+
+function linkifyCodeChips(container) {
+  if (!container) return;
+  container.querySelectorAll('code').forEach(el => {
+    if (el.closest('pre')) return;
+    const docId = resolveDocId(el.textContent || '');
+    if (docId) {
+      el.classList.add('code-link');
+      const unlocked = isDocUnlocked(docId), zReq = getDocZone(docId);
+      if (!unlocked) { el.classList.add('locked-chip'); el.title = `Thuộc Zone ${zReq} — Vượt Zone ${zReq - 1} để mở khóa`; }
+      else el.title = `Bấm để xem code thật: ${docId} (Zone ${zReq})`;
+      el.addEventListener('click', e => { e.stopPropagation(); openInspector(docId); });
+    }
+  });
+}
+
+let activeDocId = 'database.py';
+
+function renderInspectorNav(filter = '') {
+  const list = document.getElementById('insp-nav-list'), q = filter.trim().toLowerCase();
+  list.innerHTML = '';
+  const curStudyZ = getCurrentStudyZone(), maxOpen = Math.max(1, save.unlockedZone || 1);
+  const docs = getCodeLibrary();
+  const zoneOrder = [curStudyZ, ...[1, 2, 3, 4, 5, 6].filter(z => z !== curStudyZ)];
+
+  zoneOrder.forEach(zNum => {
+    const zObj = getZones().find(x => x.id === zNum);
+    const zDocs = docs.filter(d => getDocZone(d.id) === zNum && (!q || d.title.toLowerCase().includes(q) || (d.path || '').toLowerCase().includes(q) || (isDocUnlocked(d.id) && (d.explain || '').toLowerCase().includes(q))));
+    if (zDocs.length === 0) return;
+    const lockedZone = zNum > maxOpen, isCur = zNum === curStudyZ;
+    const hd = document.createElement('div');
+    hd.className = 'insp-zone-head' + (isCur ? ' current' : (lockedZone ? ' locked' : ''));
+    hd.textContent = lockedZone ? `🔒 ZONE ${zNum} • Chưa mở (${zDocs.length})` : (isCur ? `🎯 ZONE ${zNum} • CẦN HỌC NGAY (${zDocs.length})` : `✅ ZONE ${zNum} • ${zObj ? zObj.name : ''}`);
+    list.appendChild(hd);
+    zDocs.forEach(d => {
+      const btn = document.createElement('button'), locked = !isDocUnlocked(d.id);
+      btn.className = 'insp-item' + (d.id === activeDocId ? ' active' : '') + (locked ? ' locked' : '');
+      btn.innerHTML = locked ? `<span>🔒 ${esc(d.title)}</span><span style="font-size:0.65rem;">Z${zNum}</span>` : `<span>${esc(d.title)}</span><span style="font-size:0.66rem;color:#475569;">${isCur ? '🎯 ' : ''}${esc(d.tag || '')}</span>`;
+      btn.addEventListener('click', () => { activeDocId = d.id; renderInspectorNav(document.getElementById('insp-search').value); renderInspectorContent(); });
+      list.appendChild(btn);
+    });
+  });
+}
+
+function renderInspectorContent() {
+  const docs = getCodeLibrary();
+  const doc = docs.find(d => d.id === activeDocId) || docs[0];
+  const el = document.getElementById('insp-content');
+  const zReq = getDocZone(doc.id);
+  if (!isDocUnlocked(doc.id)) {
+    const curZ = getCurrentStudyZone(), curDef = getCourse().defaultDocByZone[curZ] || docs[0].id;
+    const zTargetObj = getZones().find(x => x.id === zReq);
+    el.innerHTML = `<div style="background:#f1f5f9;border:3px dashed #94a3b8;border-radius:16px;padding:28px 22px;text-align:center;max-width:560px;margin:28px auto;"><div style="font-size:2.6rem;margin-bottom:8px;">🔒</div><h2 style="margin:0 0 8px;color:#334155;font-size:1.15rem;">Tài liệu "${esc(doc.title)}" thuộc ZONE ${zReq} (Chưa mở khóa)</h2><p style="font-size:0.88rem;color:#475569;line-height:1.6;margin:0 0 14px;">Hoàn thành <strong>ZONE ${zReq - 1}</strong> để mở khóa <strong>${zTargetObj ? esc(zTargetObj.name) : 'ZONE ' + zReq}</strong>. Hiện tại hãy tập trung học chắc các tệp <strong>🎯 ZONE ${curZ}</strong> trước nhé!</p><button class="c-btn blue" onclick="openInspector('${curDef}')">🎯 Mở tài liệu cần học ở ZONE ${curZ}</button></div>`;
+    return;
+  }
+  if (doc.isDb) {
+    el.innerHTML = `<h2 style="margin:0 0 6px;font-size:1.15rem;color:#1e3a8a;">${doc.title} <span class="pill" style="font-size:0.72rem;background:#fef08a;">ZONE ${zReq}</span></h2><div class="insp-path">📍 ${esc(doc.path)}</div><div class="insp-explain">${doc.explain}</div><div style="font-weight:900;font-size:0.9rem;margin-bottom:6px;">🖼️ Sơ Đồ ERD (Offline 100%):</div><div class="erd-svg-wrap">${SVG_ERD_DIAGRAM}</div><div class="insp-code-wrap"><div class="insp-code-bar"><span>🧜‍♀️ Mã Mermaid ERD</span><button class="c-btn sm mint" id="btn-copy-doc">📋 Copy Mermaid</button></div><pre class="insp-pre">${esc(doc.mermaid || MERMAID_ERD_CODE)}</pre></div>`;
+    document.getElementById('btn-copy-doc').addEventListener('click', () => { try { navigator.clipboard.writeText(doc.mermaid || MERMAID_ERD_CODE); } catch {} SFX.coin(); document.getElementById('btn-copy-doc').textContent = '✅ Đã Copy!'; });
+  } else {
+    el.innerHTML = `<h2 style="margin:0 0 6px;font-size:1.15rem;color:#1e3a8a;">📄 ${esc(doc.title)} <span class="pill" style="font-size:0.72rem;background:#fef08a;">ZONE ${zReq}</span></h2><div class="insp-path">📍 ${esc(doc.path)}</div><div class="insp-explain">${doc.explain}</div><div class="insp-code-wrap"><div class="insp-code-bar"><span>💻 Mã nguồn LIVE trích trực tiếp từ dự án TechZone HRM</span><button class="c-btn sm mint" id="btn-copy-doc">📋 Copy Code</button></div><pre class="insp-pre">${esc(doc.code || '')}</pre></div>`;
+    document.getElementById('btn-copy-doc').addEventListener('click', () => { try { navigator.clipboard.writeText(doc.code || ''); } catch {} SFX.coin(); document.getElementById('btn-copy-doc').textContent = '✅ Đã Copy!'; });
+  }
+  linkifyCodeChips(el.querySelector('.insp-explain'));
+}
+
+function openInspector(docId) {
+  const curZ = getCurrentStudyZone(), docs = getCodeLibrary();
+  activeDocId = docId || getCourse().defaultDocByZone[curZ] || docs[0].id;
+  myActivity = 'code'; broadcastMyState(); SFX.talk();
+  document.getElementById('insp-search').value = '';
+  renderInspectorNav(''); renderInspectorContent();
+  openModal('modal-inspector');
+}
+
+document.getElementById('btn-inspector').addEventListener('click', () => openInspector());
+document.getElementById('insp-search').addEventListener('input', e => renderInspectorNav(e.target.value));
+
+document.getElementById('btn-pokedex').addEventListener('click', () => {
+  const curStudyZ = getCurrentStudyZone(), zones = getZones(), docs = getCodeLibrary();
+  const ordered = [
+    ...zones.filter(z => z.id === curStudyZ),
+    ...zones.filter(z => z.id !== curStudyZ && (z.isIndoor || z.id <= save.unlockedZone)),
+    ...zones.filter(z => !z.isIndoor && z.id > save.unlockedZone)
+  ];
+  const blocks = ordered.map(z => {
+    const isLocked = !z.isIndoor && z.id > save.unlockedZone, isCurrent = z.id === curStudyZ;
+    if (isLocked) {
+      const cnt = docs.filter(d => getDocZone(d.id) === z.id).length;
+      return `<div class="dex-zone-group locked"><div style="font-weight:900;font-size:0.88rem;">🔒 [${z.code}] ${esc(z.name)} — CHƯA MỞ KHÓA</div><div style="font-size:0.78rem;margin-top:3px;font-weight:700;">Hạ Boss của <strong>ZONE ${z.id - 1}</strong> để mở khóa ${z.npcs.filter(n => !n.isShop).length} Mentor, ${z.wild ? z.wild.species.length : 0} loài Quái và ${cnt} tệp Code của vùng này!</div></div>`;
+    }
+    const inner = [];
+    if (!z.isIndoor) {
+      const zDocs = docs.filter(d => getDocZone(d.id) === z.id);
+      if (zDocs.length) inner.push(`<div style="background:#fefce8;border:2px solid #eab308;border-radius:9px;padding:7px 9px;margin-bottom:8px;font-size:0.79rem;"><strong style="color:#854d0e;">📂 Tệp Code cần nắm ở ${z.code}:</strong><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;">${zDocs.map(d => `<button class="c-btn sm white" style="padding:2px 8px;font-size:0.74rem;" onclick="closeModal('modal-pokedex');openInspector('${d.id}')">📄 ${esc(d.title)}</button>`).join('')}</div></div>`);
+    }
+    z.npcs.filter(n => !n.isShop).forEach(n => {
+      const ok = Boolean(save.talkedNpcs[n.id]);
+      inner.push(`<div class="dex-entry" style="${ok ? '' : 'opacity:0.65;background:#f8fafc;border-style:dashed;'}"><div style="font-weight:900;font-size:0.86rem;color:#1e3a8a;">${ok ? '✅' : '💬'} ${esc(n.name)} — ${ok ? esc(n.knowledgeTitle) : 'Chưa gặp (Đi nói chuyện NPC này trong vùng!)'}</div>${ok ? `<div style="font-size:0.81rem;margin-top:5px;line-height:1.5;">${n.knowledgeHtml}</div>` : ''}</div>`);
+    });
+    if (z.wild) {
+      const wWins = save.zoneWildWins[z.id] || 0;
+      const spHtml = z.wild.species.map(sp => `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border:1.5px solid #17152e;border-radius:8px;background:${save.seenWildSpecies[sp.sprite] ? '#dcfce7' : '#e2e8f0'};font-size:0.75rem;font-weight:800;">${save.seenWildSpecies[sp.sprite] ? '🐾 ' + esc(sp.name) : '❓ Chưa gặp'}</span>`).join(' ');
+      inner.push(`<div class="dex-entry" style="background:#f0fdf4;border-color:#16a34a;margin-bottom:0;"><div style="font-weight:900;font-size:0.83rem;color:#15803d;margin-bottom:5px;">🌿 Bụi Cỏ (${z.wild.species.length} loài) — Đã thắng <strong>${wWins}/${REQUIRED_WILD_WINS} ⚡</strong></div><div style="display:flex;flex-wrap:wrap;gap:5px;">${spHtml}</div></div>`);
+    }
+    const headTag = isCurrent ? `<span style="background:#1d4ed8;color:#fff;padding:2px 8px;border-radius:999px;font-size:0.72rem;margin-left:6px;">🎯 CẦN HỌC ĐỂ QUA VÒNG NÀY</span>` : (z.isIndoor ? '' : `<span style="background:#16a34a;color:#fff;padding:2px 8px;border-radius:999px;font-size:0.72rem;margin-left:6px;">✅ Đã mở</span>`);
+    return `<div class="dex-zone-group ${isCurrent ? 'current' : ''}"><div style="font-weight:900;font-size:0.92rem;color:#0f172a;margin-bottom:7px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;"><span>${z.isIndoor ? '🏠' : '🗺️'} [${z.code}] ${esc(z.name)}</span>${headTag}</div>${inner.join('')}</div>`;
+  });
+  document.getElementById('pokedex-list').innerHTML = blocks.join('');
+  linkifyCodeChips(document.getElementById('pokedex-list'));
+  openModal('modal-pokedex');
+});
+
+// SHOP
+document.getElementById('btn-shop').addEventListener('click', () => { updateHUD(); openModal('modal-shop'); });
+function buyItem(k, p) {
+  if (save.coins < p) { SFX.wrong(); alert('Chưa đủ Xu! Săn Quái bụi cỏ, nói chuyện NPC hoặc đánh Boss để kiếm Xu nhé.'); return; }
+  save.coins -= p; save.items[k] = (save.items[k] || 0) + 1; SFX.coin(); persistSave();
+  if (btl) renderBattleHud();
+}
+
+// LOBBY: CHOOSE CHARACTER (4 PRESETS), COURSE (4 COURSES) & SUPABASE ONLINE!
+let lobbyPreset = profile.preset;
+let lobbyCourse = profile.courseSlug;
+
+function openLobbyModal() {
+  lobbyPreset = profile.preset;
+  lobbyCourse = profile.courseSlug;
+  document.getElementById('lb-name').value = profile.displayName;
+  document.getElementById('lb-room').value = profile.roomCode || 'SGU-TEAM15';
+  document.getElementById('lb-sb-url').value = profile.supabaseUrl || '';
+  document.getElementById('lb-sb-key').value = profile.supabaseKey || '';
+  renderLobbyCards();
+  openModal('modal-lobby');
+}
+
+function renderLobbyCards() {
+  const pw = document.getElementById('lb-presets');
+  pw.innerHTML = COURSES.map(c => `
+    <button class="preset-card ${lobbyPreset === c.memberPreset ? 'active' : ''}" data-preset="${c.memberPreset}">
+      <canvas width="44" height="44" id="pre-cv-${c.memberPreset}" style="image-rendering:pixelated;"></canvas>
+      <div><strong>${esc(c.memberName.split(' ').slice(-2).join(' '))}</strong><div style="font-size:0.71rem;color:#475569;">MSSV ${c.mssv}</div></div>
+    </button>
+  `).join('');
+  COURSES.forEach(c => drawScaledSprite('pre-cv-' + c.memberPreset, getHeroFrames(c.memberPreset).down[0]));
+  pw.querySelectorAll('.preset-card').forEach(btn => btn.addEventListener('click', () => {
+    const pre = btn.dataset.preset;
+    const cObj = COURSES.find(x => x.memberPreset === pre);
+    lobbyPreset = pre;
+    if (cObj) {
+      document.getElementById('lb-name').value = cObj.memberName;
+      lobbyCourse = cObj.slug; // Smart default to that member's own course (user can still pick any other course below!)
+    }
+    renderLobbyCards();
+  }));
+
+  const cw = document.getElementById('lb-courses');
+  const tmpHandle = slugifyHandle(document.getElementById('lb-name').value || lobbyPreset);
+  cw.innerHTML = COURSES.map(c => {
+    const cs = readCourseSave(tmpHandle, c.slug);
+    const bCnt = cs ? Object.values(cs.badges || {}).filter(Boolean).length : 0;
+    const qCnt = c.zones.filter(z => !z.isIndoor).reduce((acc, z) => acc + (z.wild?.pool?.length || 0) + (z.boss?.encounters?.length || 0), 0);
+    return `
+      <button class="course-card ${lobbyCourse === c.slug ? 'active' : ''}" data-course="${c.slug}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <strong>📘 ${esc(c.title)}</strong>
+          <span class="pill" style="font-size:0.72rem;background:${bCnt === 6 ? '#bbf7d0' : '#fef08a'};">🏅 ${bCnt}/6</span>
+        </div>
+        <div style="font-size:0.75rem;color:#475569;margin-top:3px;">${esc(c.description)}</div>
+        <div style="font-size:0.72rem;color:#1d4ed8;font-weight:800;margin-top:3px;">• 6 Vùng • ${qCnt} Thử thách LIVE • ${c.docs.length} Tệp Code &amp; ERD</div>
+      </button>
+    `;
+  }).join('');
+  cw.querySelectorAll('.course-card').forEach(btn => btn.addEventListener('click', () => {
+    lobbyCourse = btn.dataset.course;
+    renderLobbyCards();
+  }));
+}
+
+function slugifyHandle(name) {
+  return String(name || 'player').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 32) || 'player';
+}
+
+async function applyLobbyAndStart(goOnline) {
+  const disp = (document.getElementById('lb-name').value || '').trim() || 'Hiệp Sĩ SGU';
+  profile.displayName = disp;
+  profile.handle = slugifyHandle(disp);
+  profile.preset = lobbyPreset;
+  profile.courseSlug = lobbyCourse;
+  profile.roomCode = (document.getElementById('lb-room').value || 'SGU-TEAM15').trim().toUpperCase();
+  profile.supabaseUrl = (document.getElementById('lb-sb-url').value || '').trim();
+  profile.supabaseKey = (document.getElementById('lb-sb-key').value || '').trim();
+  profile.configured = true;
+  saveProfile();
+
+  // Load independent save for (handle, courseSlug)
+  save = readCourseSave(profile.handle, profile.courseSlug) || defaultCourseSave();
+  moveAnim.active = false; cam.snap = true;
+  closeModal('modal-lobby');
+  persistSave(false);
+  SFX.learn();
+  showZoneToast(`${getCourse().shortTitle} • ${getZone().name}`);
+
+  if (goOnline && profile.supabaseUrl && profile.supabaseKey) {
+    await connectMultiplayer();
+  } else {
+    disconnectMultiplayer();
+  }
+}
+
+document.getElementById('btn-lobby').addEventListener('click', openLobbyModal);
+document.getElementById('btn-lb-online').addEventListener('click', () => {
+  if (!document.getElementById('lb-sb-url').value.trim() || !document.getElementById('lb-sb-key').value.trim()) {
+    alert('Để bật Online Multiplayer, hãy dán Supabase Project URL & Anon Key (0đ — xem file HUONG_DAN_DEPLOY_0_DONG.md), hoặc bấm "💻 Chơi Offline Ngay"!');
+    return;
+  }
+  applyLobbyAndStart(true);
+});
+document.getElementById('btn-lb-offline').addEventListener('click', () => applyLobbyAndStart(false));
+
+// LIVE LEADERBOARD MODAL
+async function openLeaderboard() {
+  openModal('modal-leaderboard');
+  const box = document.getElementById('leaderboard-body');
+  box.innerHTML = '<div style="padding:12px;font-weight:700;">⏳ Đang tải Bảng Xếp Hạng...</div>';
+  if (sbClient && onlineConnected) {
+    try {
+      const { data, error } = await sbClient.rpc('fn_get_leaderboard', { p_course_slug: null });
+      if (!error && data && data.length > 0) {
+        box.innerHTML = `<table class="db-ref-table"><thead><tr><th>#</th><th>Thành viên</th><th>Khóa học</th><th>Huy Hiệu</th><th>XP</th><th>Độ Chính Xác</th></tr></thead><tbody>${data.map((r, i) => `<tr><td><strong>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</strong></td><td><strong>${esc(r.display_name)}</strong></td><td>${esc(r.course_slug)}</td><td>🏅 ${r.badges_count}/6</td><td>✨ ${r.course_xp}</td><td>🎯 ${r.accuracy_pct}%</td></tr>`).join('')}</tbody></table>`;
+        return;
+      }
+    } catch {}
+  }
+  // Local multi-course progress summary fallback
+  const rows = COURSES.map(c => {
+    const cs = readCourseSave(profile.handle, c.slug);
+    const bCnt = cs ? Object.values(cs.badges || {}).filter(Boolean).length : 0;
+    const xp = cs ? cs.xp : 0;
+    const tot = cs ? ((cs.correctCount || 0) + (cs.wrongCount || 0)) : 0;
+    const acc = tot > 0 ? Math.round(((cs.correctCount || 0) / tot) * 100) : 100;
+    return `<tr><td><strong>${esc(c.shortTitle)}</strong></td><td>🏅 ${bCnt}/6</td><td>✨ ${xp}</td><td>🎯 ${acc}%</td><td><button class="c-btn sm blue" onclick="closeModal('modal-leaderboard');lobbyCourse='${c.slug}';applyLobbyAndStart(onlineConnected)">Chơi tuyến này</button></td></tr>`;
+  }).join('');
+  box.innerHTML = `<div style="margin-bottom:8px;font-size:0.82rem;color:#475569;font-weight:700;">📊 Tiến độ cá nhân của <strong>${esc(profile.displayName)}</strong> trên cả 4 tuyến (Kết nối Supabase Free để đua xếp hạng trực tiếp cả 4 bạn!):</div><table class="db-ref-table"><thead><tr><th>Khóa Học</th><th>Huy Hiệu</th><th>XP</th><th>Chính Xác</th><th>Chuyển</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+document.getElementById('btn-leaderboard').addEventListener('click', openLeaderboard);
+
+// SAVE / EXPORT / IMPORT JSON
+document.getElementById('btn-save').addEventListener('click', () => {
+  document.getElementById('save-info').innerHTML = `Nhân vật: <strong>${esc(profile.displayName)}</strong> • Khóa: <strong>${esc(getCourse().shortTitle)}</strong> • Lưu tự động tại: <code>${save.updatedAt}</code>`;
+  document.getElementById('save-json').value = '';
+  openModal('modal-save');
+});
+document.getElementById('btn-exp').addEventListener('click', () => {
+  const s = JSON.stringify({ profile: { handle: profile.handle, displayName: profile.displayName, preset: profile.preset, courseSlug: profile.courseSlug }, save });
+  const b = document.getElementById('save-json'); b.value = s; b.select();
+  try { navigator.clipboard.writeText(s); } catch {}
+  SFX.coin(); alert('Đã xuất & copy mã Save!');
+});
+document.getElementById('btn-imp').addEventListener('click', () => {
+  try {
+    const p = JSON.parse(document.getElementById('save-json').value.trim());
+    if (p.save && typeof p.save.zoneId === 'number') { save = { ...defaultCourseSave(), ...p.save }; }
+    else if (typeof p.zoneId === 'number') { save = { ...defaultCourseSave(), ...p }; }
+    else throw new Error();
+    moveAnim.active = false; cam.snap = true; persistSave(); SFX.win(); alert('Nạp Save thành công!');
+  } catch { SFX.wrong(); alert('Mã JSON không hợp lệ!'); }
+});
+document.getElementById('btn-rst').addEventListener('click', () => {
+  if (!confirm(`Reset tiến độ khóa "${getCourse().shortTitle}" về Phòng Riêng?`)) return;
+  save = defaultCourseSave(); moveAnim.active = false; cam.snap = true; persistSave();
+});
+document.getElementById('btn-sfx').addEventListener('click', e => { sfxOn = !sfxOn; e.target.textContent = sfxOn ? '🔊' : '🔇'; if (sfxOn) SFX.coin(); });
+document.getElementById('btn-chat-send').addEventListener('click', sendGroupChat);
+document.getElementById('chat-input').addEventListener('keydown', e => { if (e.key === 'Enter') sendGroupChat(); });
+
+// =========================================================================
+// INIT
+// =========================================================================
+persistSave(false);
+showZoneToast(`${getCourse().shortTitle} • ${getZone().name}`);
+if (profile.supabaseUrl && profile.supabaseKey) connectMultiplayer();
+if (!profile.configured) openLobbyModal();
+requestAnimationFrame(gameLoop);
+
+</script>
+</body>
+</html>
