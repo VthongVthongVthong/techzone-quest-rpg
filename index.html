@@ -851,7 +851,7 @@
         </div>
       </div>
 
-      <div id="skin-controls" style="max-height:360px;overflow-y:auto;padding-right:4px;"></div>
+      <div id="skin-controls" style="max-height:420px;overflow-y:auto;padding-right:6px;"></div>
     </div>
 
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap;">
@@ -1125,30 +1125,57 @@ function makeCanvas(w, h) {
 
 function px(g, x, y, w, h, col) { g.fillStyle = col; g.fillRect(x, y, w, h); }
 
-// --- 2A. Detailed 20x24 Pokémon B2W2 Chibi Character Sprite Builder ---
+// --- 2A. Detailed 20x24 Pokémon B2W2 Chibi Character Sprite Builder (Expanded Wardrobe!) ---
 function buildChibiSprite(cfg, dir = 'down', step = 0) {
   const [c, g] = makeCanvas(20, 24);
   const O = '#17152e'; // Deep crisp 16-bit ink outline
   const skin = cfg.skin || '#fde0c4';
   const skinSh = cfg.skinSh || '#e7b992';
+  const eyeCol = cfg.eyeColor || O;
+  const showBlush = cfg.blush !== false;
   const blush = '#f9a8d4';
+  const hairStyle = cfg.hairStyle || (cfg.longHair ? 'long' : 'short');
+  const hatStyle = cfg.hatStyle || (cfg.cap ? 'cap' : 'none');
+  const hatCol = cfg.hatColor || cfg.cap || '#2563eb';
+  const eyeWear = cfg.eyeWear || (cfg.glasses ? 'classic' : 'none');
+  const outfitStyle = cfg.outfitStyle || (cfg.apron ? 'overalls' : 'jacket');
+  const backStyle = cfg.backStyle || (cfg.backpack ? 'backpack' : 'none');
+  const backCol = cfg.backColor || cfg.backpack || '#e11d48';
+
   const bob = (step === 1 || step === 3) ? -1 : 0;
   const lLeg = step === 1 ? -1 : (step === 3 ? 1 : 0);
   const rLeg = step === 3 ? -1 : (step === 1 ? 1 : 0);
+  const ty = 12 + bob;
+  const hy = 2 + bob;
 
   // Soft ground shadow
   px(g, 4, 22, 12, 2, 'rgba(23,21,46,0.28)');
   px(g, 5, 21, 10, 1, 'rgba(23,21,46,0.16)');
 
+  // --- BACK GEAR BEHIND BODY (When facing down / side) ---
+  if (dir === 'down') {
+    if (backStyle === 'cape') {
+      const sway = step === 1 ? -1 : (step === 3 ? 1 : 0);
+      px(g, 3 + sway, ty + 1, 14, 9, O);
+      px(g, 4 + sway, ty + 2, 12, 7, backCol);
+    } else if (backStyle === 'wings') {
+      const flap = (step === 1 || step === 3) ? -1 : 0;
+      px(g, 0, ty - 1 + flap, 5, 6, O); px(g, 1, ty + flap, 3, 4, '#ffffff'); px(g, 1, ty + 2 + flap, 3, 2, backCol);
+      px(g, 15, ty - 1 + flap, 5, 6, O); px(g, 16, ty + flap, 3, 4, '#ffffff'); px(g, 16, ty + 2 + flap, 3, 2, backCol);
+    } else if (backStyle === 'sword') {
+      px(g, 14, hy + 2, 3, 3, O); px(g, 15, hy + 3, 1, 1, '#facc15');
+      px(g, 13, hy + 5, 3, 2, '#facc15');
+      px(g, 12, ty + 1, 3, 7, '#cbd5e1');
+    }
+  }
+
   // --- LEGS & BOOTS ---
   if (dir === 'down' || dir === 'up') {
     const ly = 18 + (lLeg < 0 ? -1 : 0);
     const ry = 18 + (rLeg < 0 ? -1 : 0);
-    // Left leg
     px(g, 5, ly, 4, 4, O);
     px(g, 6, ly, 2, 2, cfg.pants);
     px(g, 6, ly + 2, 2, 1, cfg.boots || '#1e293b');
-    // Right leg
     px(g, 11, ry, 4, 4, O);
     px(g, 12, ry, 2, 2, cfg.pants);
     px(g, 12, ry + 2, 2, 1, cfg.boots || '#1e293b');
@@ -1162,35 +1189,89 @@ function buildChibiSprite(cfg, dir = 'down', step = 0) {
     px(g, 10 - stride, 20, 2, 1, cfg.boots || '#1e293b');
   }
 
-  // --- TORSO / JACKET / LAB COAT ---
-  const ty = 12 + bob;
+  // --- TORSO / OUTFIT STYLES ---
   px(g, 4, ty, 12, 7, O);
-  px(g, 5, ty + 1, 10, 5, cfg.coat);
-  px(g, 5, ty + 4, 10, 2, cfg.coatSh);
-  px(g, 6, ty + 1, 3, 2, cfg.coatHi); // shoulder highlight
+  const baseCoat = outfitStyle === 'labcoat' ? '#f8fafc' : cfg.coat;
+  const baseSh = outfitStyle === 'labcoat' ? '#cbd5e1' : cfg.coatSh;
+  const baseHi = outfitStyle === 'labcoat' ? '#ffffff' : cfg.coatHi;
+  px(g, 5, ty + 1, 10, 5, baseCoat);
+  px(g, 5, ty + 4, 10, 2, baseSh);
+  px(g, 6, ty + 1, 3, 2, baseHi);
 
-  // Inner shirt / necktie / scarf / apron details
-  if (dir === 'down') {
-    px(g, 9, ty + 1, 2, 5, cfg.accent || '#fff');
-    if (cfg.scarf) {
-      px(g, 5, ty, 10, 2, cfg.scarf);
-      px(g, 11, ty + 2, 2, 3, cfg.scarf);
+  if (outfitStyle === 'labcoat') {
+    // Extended white lab coat hem + colored lapel
+    px(g, 5, ty + 6, 4, 2, '#f8fafc'); px(g, 11, ty + 6, 4, 2, '#f8fafc');
+    if (dir === 'down') { px(g, 8, ty + 1, 4, 5, cfg.coat); px(g, 9, ty + 1, 2, 5, '#fff'); }
+  } else if (outfitStyle === 'suit') {
+    // Formal Week 15 Defense Blazer + White Dress Shirt + Tie!
+    if (dir === 'down') {
+      px(g, 8, ty + 1, 4, 3, '#ffffff');
+      px(g, 9, ty + 1, 2, 4, cfg.accent || '#e11d48'); // sharp tie
+      px(g, 6, ty + 4, 1, 1, '#fef08a'); px(g, 13, ty + 4, 1, 1, '#fef08a'); // suit buttons
     }
-    if (cfg.apron) {
+  } else if (outfitStyle === 'hoodie') {
+    // Cozy Hoodie drawstrings + front kangaroo pocket + hood rim
+    px(g, 5, ty, 10, 1, baseHi);
+    if (dir === 'down') {
+      px(g, 8, ty + 1, 1, 2, '#ffffff'); px(g, 11, ty + 1, 1, 2, '#ffffff');
+      px(g, 7, ty + 4, 6, 2, baseSh); px(g, 8, ty + 4, 4, 1, baseHi);
+    } else if (dir === 'up') {
+      px(g, 6, ty, 8, 3, O); px(g, 7, ty + 1, 6, 2, baseHi); // hood resting on back!
+    }
+  } else if (outfitStyle === 'armor') {
+    // Knight Chestplate + metallic shoulder pads + gold crest!
+    px(g, 4, ty, 3, 3, O); px(g, 5, ty + 1, 2, 1, '#e2e8f0');
+    px(g, 13, ty, 3, 3, O); px(g, 13, ty + 1, 2, 1, '#e2e8f0');
+    if (dir === 'down') {
+      px(g, 8, ty + 2, 4, 3, '#facc15'); px(g, 9, ty + 3, 2, 1, '#fff');
+      px(g, 5, ty + 5, 10, 1, '#94a3b8');
+    }
+  } else if (outfitStyle === 'overalls') {
+    if (dir === 'down') {
       px(g, 6, ty + 2, 8, 4, '#fff7ed');
       px(g, 7, ty + 3, 6, 2, '#fed7aa');
+      px(g, 6, ty + 1, 2, 2, cfg.pants); px(g, 12, ty + 1, 2, 2, cfg.pants);
     }
-  } else if (dir === 'up') {
-    if (cfg.backpack) {
-      px(g, 6, ty + 1, 8, 5, O);
-      px(g, 7, ty + 2, 6, 3, cfg.backpack);
-      px(g, 7, ty + 2, 6, 1, '#fef08a');
+  } else if (dir === 'down') {
+    px(g, 9, ty + 1, 2, 5, cfg.accent || '#fff');
+  }
+
+  // Scarf (visible front & side)
+  if (cfg.scarf && dir !== 'up') {
+    px(g, 5, ty, 10, 2, cfg.scarf);
+    if (dir === 'down') px(g, 11, ty + 2, 2, 3, cfg.scarf);
+  } else if (cfg.scarf && dir === 'up') {
+    px(g, 5, ty, 10, 2, cfg.scarf);
+  }
+
+  // --- BACK GEAR VISIBLE WHEN FACING UP / SIDE ---
+  if (dir === 'up') {
+    if (backStyle === 'backpack') {
+      px(g, 6, ty + 1, 8, 5, O); px(g, 7, ty + 2, 6, 3, backCol); px(g, 7, ty + 2, 6, 1, '#fef08a');
+    } else if (backStyle === 'cape') {
+      const sway = step === 1 ? -1 : (step === 3 ? 1 : 0);
+      px(g, 4 + sway, ty + 1, 12, 9, O); px(g, 5 + sway, ty + 2, 10, 7, backCol); px(g, 6 + sway, ty + 2, 8, 2, '#fef08a');
+    } else if (backStyle === 'wings') {
+      const flap = (step === 1 || step === 3) ? -1 : 0;
+      px(g, 1, ty - 1 + flap, 7, 6, O); px(g, 2, ty + flap, 5, 4, '#ffffff'); px(g, 2, ty + 2 + flap, 4, 2, backCol);
+      px(g, 12, ty - 1 + flap, 7, 6, O); px(g, 13, ty + flap, 5, 4, '#ffffff'); px(g, 14, ty + 2 + flap, 4, 2, backCol);
+    } else if (backStyle === 'sword') {
+      px(g, 5, ty + 1, 10, 2, '#facc15');
+      px(g, 8, ty + 1, 4, 8, O); px(g, 9, ty + 2, 2, 6, '#e2e8f0');
     }
-  } else {
-    if (cfg.backpack) {
-      const bx = dir === 'right' ? 3 : 14;
-      px(g, bx, ty + 1, 3, 5, O);
-      px(g, bx + 1, ty + 2, 1, 3, cfg.backpack);
+  } else if (dir === 'left' || dir === 'right') {
+    const bx = dir === 'right' ? 3 : 14;
+    if (backStyle === 'backpack') {
+      px(g, bx, ty + 1, 3, 5, O); px(g, bx + 1, ty + 2, 1, 3, backCol);
+    } else if (backStyle === 'cape') {
+      px(g, bx - (dir === 'right' ? 1 : 0), ty + 1, 4, 8, O);
+      px(g, bx + (dir === 'right' ? 0 : 1), ty + 2, 2, 6, backCol);
+    } else if (backStyle === 'wings') {
+      const flap = (step === 1 || step === 3) ? -1 : 0;
+      px(g, bx - (dir === 'right' ? 2 : 0), ty - 1 + flap, 5, 6, O);
+      px(g, bx - (dir === 'right' ? 1 : -1), ty + flap, 3, 4, '#ffffff');
+    } else if (backStyle === 'sword') {
+      px(g, bx, hy + 4, 3, 9, O); px(g, bx + 1, hy + 5, 1, 7, '#e2e8f0');
     }
   }
 
@@ -1198,82 +1279,146 @@ function buildChibiSprite(cfg, dir = 'down', step = 0) {
   const lArmY = ty + 1 + (step === 3 ? -1 : (step === 1 ? 1 : 0));
   const rArmY = ty + 1 + (step === 1 ? -1 : (step === 3 ? 1 : 0));
   if (dir === 'down' || dir === 'up') {
-    px(g, 2, lArmY, 3, 5, O);
-    px(g, 3, lArmY + 1, 1, 2, cfg.coat);
-    px(g, 3, lArmY + 3, 1, 1, skin);
-    px(g, 15, rArmY, 3, 5, O);
-    px(g, 16, rArmY + 1, 1, 2, cfg.coat);
-    px(g, 16, rArmY + 3, 1, 1, skin);
+    px(g, 2, lArmY, 3, 5, O); px(g, 3, lArmY + 1, 1, 2, baseCoat); px(g, 3, lArmY + 3, 1, 1, skin);
+    px(g, 15, rArmY, 3, 5, O); px(g, 16, rArmY + 1, 1, 2, baseCoat); px(g, 16, rArmY + 3, 1, 1, skin);
   } else {
     const ax = dir === 'right' ? 9 : 8;
-    px(g, ax, lArmY + 1, 3, 4, O);
-    px(g, ax + 1, lArmY + 1, 1, 2, cfg.coatHi);
-    px(g, ax + 1, lArmY + 3, 1, 1, skin);
+    px(g, ax, lArmY + 1, 3, 4, O); px(g, ax + 1, lArmY + 1, 1, 2, baseHi); px(g, ax + 1, lArmY + 3, 1, 1, skin);
   }
 
-  // --- HEAD (Expressive Chibi Proportions) ---
-  const hy = 2 + bob;
+  // --- HEAD & 8 HAIR STYLES ---
   px(g, 4, hy, 12, 10, O);
   px(g, 3, hy + 2, 14, 7, O);
   px(g, 5, hy + 1, 10, 8, cfg.hair);
   px(g, 4, hy + 3, 12, 6, skin);
-  px(g, 5, hy + 8, 10, 1, skinSh); // chin shade
+  px(g, 5, hy + 8, 10, 1, skinSh);
 
-  // Layered hair crown + bangs + specular highlight
+  // Base hair crown + highlight
   px(g, 4, hy + 1, 12, 4, cfg.hair);
   px(g, 6, hy + 1, 7, 1, cfg.hairHi);
   px(g, 5, hy + 2, 3, 1, cfg.hairHi);
 
-  if (cfg.longHair) {
+  // Hair style silhouette variations!
+  if (hairStyle === 'spiky') {
+    px(g, 4, Math.max(0, hy - 1), 3, 2, cfg.hair);
+    px(g, 9, Math.max(0, hy - 2), 3, 3, cfg.hair); px(g, 10, Math.max(0, hy - 1), 1, 1, cfg.hairHi);
+    px(g, 13, Math.max(0, hy - 1), 3, 2, cfg.hair);
+    px(g, 2, hy + 2, 2, 3, cfg.hair); px(g, 16, hy + 2, 2, 3, cfg.hair);
+  } else if (hairStyle === 'long') {
     px(g, 3, hy + 5, 2, 6, O); px(g, 4, hy + 5, 1, 5, cfg.hair);
     px(g, 15, hy + 5, 2, 6, O); px(g, 15, hy + 5, 1, 5, cfg.hair);
+  } else if (hairStyle === 'bob') {
+    px(g, 2, hy + 3, 3, 6, O); px(g, 3, hy + 4, 2, 4, cfg.hair);
+    px(g, 15, hy + 3, 3, 6, O); px(g, 15, hy + 4, 2, 4, cfg.hair);
+  } else if (hairStyle === 'curly') {
+    px(g, 3, Math.max(0, hy - 1), 14, 3, O);
+    px(g, 4, hy, 12, 3, cfg.hair);
+    px(g, 2, hy + 1, 3, 5, cfg.hair); px(g, 15, hy + 1, 3, 5, cfg.hair);
+    px(g, 5, hy, 2, 1, cfg.hairHi); px(g, 11, hy, 2, 1, cfg.hairHi);
+  } else if (hairStyle === 'twintails') {
+    px(g, 1, hy + 4, 3, 8, O); px(g, 2, hy + 5, 1, 6, cfg.hair); px(g, 2, hy + 4, 2, 1, cfg.accent || '#fb7185');
+    px(g, 16, hy + 4, 3, 8, O); px(g, 17, hy + 5, 1, 6, cfg.hair); px(g, 16, hy + 4, 2, 1, cfg.accent || '#fb7185');
+  } else if (hairStyle === 'ponytail') {
+    if (dir === 'up') {
+      px(g, 8, hy + 3, 4, 8, O); px(g, 9, hy + 4, 2, 6, cfg.hair); px(g, 8, hy + 3, 4, 1, cfg.accent || '#facc15');
+    } else if (dir === 'right') {
+      px(g, 1, hy + 3, 4, 6, O); px(g, 2, hy + 4, 2, 4, cfg.hair); px(g, 3, hy + 3, 2, 1, cfg.accent || '#facc15');
+    } else if (dir === 'left') {
+      px(g, 15, hy + 3, 4, 6, O); px(g, 16, hy + 4, 2, 4, cfg.hair); px(g, 15, hy + 3, 2, 1, cfg.accent || '#facc15');
+    } else {
+      px(g, 14, hy + 4, 3, 5, O); px(g, 15, hy + 5, 1, 3, cfg.hair);
+    }
   }
 
+  // Face / Eyes / Eyewear
   if (dir === 'down') {
-    // Bangs notch
-    px(g, 5, hy + 4, 2, 1, cfg.hair);
-    px(g, 13, hy + 4, 2, 1, cfg.hair);
-    px(g, 9, hy + 4, 2, 1, cfg.hair);
-    // Expressive Pokémon eyes (2x2 with white catchlight)
-    px(g, 6, hy + 5, 2, 2, O); px(g, 6, hy + 5, 1, 1, '#fff');
-    px(g, 12, hy + 5, 2, 2, O); px(g, 12, hy + 5, 1, 1, '#fff');
-    // Subtle cheek blush
-    px(g, 5, hy + 7, 1, 1, blush);
-    px(g, 14, hy + 7, 1, 1, blush);
-    // Glasses
-    if (cfg.glasses) {
-      px(g, 5, hy + 5, 4, 2, 'rgba(56,189,248,0.4)');
-      px(g, 11, hy + 5, 4, 2, 'rgba(56,189,248,0.4)');
+    if (hairStyle === 'bob') {
+      px(g, 4, hy + 4, 12, 1, cfg.hair); // straight cute fringe
+    } else if (hairStyle === 'sidepart') {
+      px(g, 4, hy + 4, 6, 1, cfg.hair); px(g, 13, hy + 4, 3, 1, cfg.hair);
+      px(g, 11, hy + 2, 1, 2, cfg.hairHi); // 7/3 part line
+    } else {
+      px(g, 5, hy + 4, 2, 1, cfg.hair); px(g, 13, hy + 4, 2, 1, cfg.hair); px(g, 9, hy + 4, 2, 1, cfg.hair);
+    }
+    // Eyes
+    px(g, 6, hy + 5, 2, 2, eyeCol); px(g, 6, hy + 5, 1, 1, '#fff');
+    px(g, 12, hy + 5, 2, 2, eyeCol); px(g, 12, hy + 5, 1, 1, '#fff');
+    if (showBlush) { px(g, 5, hy + 7, 1, 1, blush); px(g, 14, hy + 7, 1, 1, blush); }
+
+    // 5 Eyewear Styles
+    if (eyeWear === 'classic') {
+      px(g, 5, hy + 5, 4, 2, 'rgba(56,189,248,0.45)'); px(g, 11, hy + 5, 4, 2, 'rgba(56,189,248,0.45)');
       px(g, 9, hy + 5, 2, 1, '#334155');
+    } else if (eyeWear === 'shades') {
+      px(g, 4, hy + 5, 5, 3, O); px(g, 11, hy + 5, 5, 3, O); px(g, 9, hy + 5, 2, 1, O);
+      px(g, 5, hy + 6, 2, 1, '#475569'); px(g, 12, hy + 6, 2, 1, '#475569');
+    } else if (eyeWear === 'visor') {
+      px(g, 4, hy + 5, 12, 3, O); px(g, 5, hy + 5, 10, 2, '#06b6d4'); px(g, 6, hy + 5, 5, 1, '#a5f3fc');
+    } else if (eyeWear === 'round_gold') {
+      px(g, 5, hy + 4, 4, 4, '#eab308'); px(g, 6, hy + 5, 2, 2, eyeCol); px(g, 6, hy + 5, 1, 1, '#fff');
+      px(g, 11, hy + 4, 4, 4, '#eab308'); px(g, 12, hy + 5, 2, 2, eyeCol); px(g, 12, hy + 5, 1, 1, '#fff');
+      px(g, 9, hy + 5, 2, 1, '#eab308');
     }
-    if (cfg.mustache) {
-      px(g, 7, hy + 8, 6, 1, cfg.hair);
-    }
+    if (cfg.mustache) px(g, 7, hy + 8, 6, 1, cfg.hair);
   } else if (dir === 'up') {
-    // Full back of hair
     px(g, 4, hy + 2, 12, 7, cfg.hair);
     px(g, 5, hy + 7, 10, 2, cfg.coatSh || O);
     px(g, 6, hy + 3, 7, 1, cfg.hairHi);
+    if (hairStyle === 'long') px(g, 4, hy + 8, 12, 3, cfg.hair);
   } else if (dir === 'right') {
     px(g, 4, hy + 2, 6, 7, cfg.hair);
     px(g, 10, hy + 4, 5, 5, skin);
-    px(g, 12, hy + 5, 2, 2, O); px(g, 13, hy + 5, 1, 1, '#fff');
-    if (cfg.glasses) px(g, 11, hy + 5, 4, 2, 'rgba(56,189,248,0.4)');
+    px(g, 12, hy + 5, 2, 2, eyeCol); px(g, 13, hy + 5, 1, 1, '#fff');
+    if (eyeWear === 'classic') px(g, 11, hy + 5, 4, 2, 'rgba(56,189,248,0.45)');
+    else if (eyeWear === 'shades') px(g, 11, hy + 5, 5, 3, O);
+    else if (eyeWear === 'visor') { px(g, 10, hy + 5, 6, 3, O); px(g, 11, hy + 5, 4, 2, '#06b6d4'); }
+    else if (eyeWear === 'round_gold') { px(g, 11, hy + 4, 4, 4, '#eab308'); px(g, 12, hy + 5, 2, 2, eyeCol); }
   } else {
     px(g, 10, hy + 2, 6, 7, cfg.hair);
     px(g, 5, hy + 4, 5, 5, skin);
-    px(g, 6, hy + 5, 2, 2, O); px(g, 6, hy + 5, 1, 1, '#fff');
-    if (cfg.glasses) px(g, 5, hy + 5, 4, 2, 'rgba(56,189,248,0.4)');
+    px(g, 6, hy + 5, 2, 2, eyeCol); px(g, 6, hy + 5, 1, 1, '#fff');
+    if (eyeWear === 'classic') px(g, 5, hy + 5, 4, 2, 'rgba(56,189,248,0.45)');
+    else if (eyeWear === 'shades') px(g, 4, hy + 5, 5, 3, O);
+    else if (eyeWear === 'visor') { px(g, 4, hy + 5, 6, 3, O); px(g, 5, hy + 5, 4, 2, '#06b6d4'); }
+    else if (eyeWear === 'round_gold') { px(g, 5, hy + 4, 4, 4, '#eab308'); px(g, 6, hy + 5, 2, 2, eyeCol); }
   }
 
-  // Trainer Cap / Helmet
-  if (cfg.cap) {
-    px(g, 3, hy - 1, 14, 4, O);
-    px(g, 4, hy, 12, 2, cfg.cap);
+  // --- 7 HEADGEAR STYLES ---
+  const hTop = Math.max(0, hy - 1);
+  if (hatStyle === 'cap') {
+    px(g, 3, hTop, 14, 4, O);
+    px(g, 4, hy, 12, 2, hatCol);
     px(g, 5, hy, 6, 1, '#fff');
     if (dir === 'down') { px(g, 4, hy + 2, 12, 1, '#e11d48'); px(g, 8, hy + 1, 4, 1, '#fef08a'); }
     else if (dir === 'right') px(g, 11, hy + 2, 6, 1, O);
     else if (dir === 'left') px(g, 3, hy + 2, 6, 1, O);
+  } else if (hatStyle === 'beanie') {
+    px(g, 8, Math.max(0, hy - 2), 4, 2, '#fff'); // pom-pom
+    px(g, 4, hTop, 12, 4, O);
+    px(g, 5, hy, 10, 3, hatCol);
+    px(g, 4, hy + 2, 12, 1, '#ffffff'); // ribbed fold
+  } else if (hatStyle === 'wizard') {
+    px(g, 8, 0, 4, 2, hatCol);
+    px(g, 6, 1, 8, 2, hatCol);
+    px(g, 2, hy + 1, 16, 2, O);
+    px(g, 3, hy + 1, 14, 1, hatCol);
+    px(g, 6, hy, 8, 1, '#facc15'); // gold band!
+  } else if (hatStyle === 'crown') {
+    px(g, 4, hTop, 12, 3, O);
+    px(g, 5, hy, 10, 2, '#facc15');
+    px(g, 5, hTop, 2, 1, '#fde047'); px(g, 9, hTop, 2, 1, '#fde047'); px(g, 13, hTop, 2, 1, '#fde047');
+    px(g, 9, hy + 1, 2, 1, '#ef4444'); // ruby gem!
+  } else if (hatStyle === 'headband') {
+    px(g, 4, hy + 2, 12, 2, hatCol);
+    px(g, 8, hy + 2, 4, 2, '#e2e8f0'); // ninja/sport emblem
+    if (dir === 'up') { px(g, 14, hy + 3, 3, 4, hatCol); }
+  } else if (hatStyle === 'cat_ears') {
+    px(g, 3, hTop, 4, 3, O); px(g, 4, hy, 2, 2, hatCol); px(g, 5, hy + 1, 1, 1, '#f9a8d4');
+    px(g, 13, hTop, 4, 3, O); px(g, 14, hy, 2, 2, hatCol); px(g, 14, hy + 1, 1, 1, '#f9a8d4');
+  } else if (hatStyle === 'headphones') {
+    px(g, 4, hTop, 12, 2, hatCol);
+    px(g, 2, hy + 3, 2, 4, O); px(g, 2, hy + 4, 1, 2, hatCol);
+    px(g, 16, hy + 3, 2, 4, O); px(g, 17, hy + 4, 1, 2, hatCol);
   }
   return c;
 }
@@ -5460,45 +5605,129 @@ document.getElementById('btn-toggle-pw').addEventListener('click', () => {
 document.getElementById('btn-logout').addEventListener('click', logoutAccount);
 
 // =========================================================================
-// FIRST-LOGIN & ANYTIME CHARACTER SKIN CUSTOMIZER STUDIO
+// FIRST-LOGIN & ANYTIME CHARACTER SKIN CUSTOMIZER STUDIO (EXPANDED WARDROBE!)
 // =========================================================================
 const SKIN_PALETTES = {
   skinTones: [
+    { label: 'Sứ trắng',  skin: '#fff0e5', skinSh: '#f1d0b8' },
     { label: 'Sáng hồng', skin: '#ffe4d0', skinSh: '#eebfa0' },
     { label: 'Tự nhiên',  skin: '#fde0c4', skinSh: '#e7b992' },
-    { label: 'Nắng nhẹ',  skin: '#f3c59c', skinSh: '#d49a6a' },
-    { label: 'Nâu ấm',    skin: '#c68652', skinSh: '#9b6032' }
+    { label: 'Nắng vàng', skin: '#f3c59c', skinSh: '#d49a6a' },
+    { label: 'Mật ong',   skin: '#dfa06e', skinSh: '#b87642' },
+    { label: 'Nâu ấm',    skin: '#b87444', skinSh: '#8d5228' }
+  ],
+  eyeColors: [
+    { label: 'Đen mực',  val: '#17152e' },
+    { label: 'Xanh biển',val: '#1d4ed8' },
+    { label: 'Lục bảo',  val: '#047857' },
+    { label: 'Đỏ Ruby',  val: '#be123c' },
+    { label: 'Tím phép', val: '#7c3aed' },
+    { label: 'Hổ phách', val: '#b45309' }
+  ],
+  hairStyles: [
+    { id: 'short',     label: 'Ngắn gọn' },
+    { id: 'spiky',     label: 'Dựng Anime' },
+    { id: 'sidepart',  label: 'Rẽ 7/3' },
+    { id: 'bob',       label: 'Bob Mái Bằng' },
+    { id: 'long',      label: 'Tóc Dài' },
+    { id: 'ponytail',  label: 'Đuôi Ngựa' },
+    { id: 'curly',     label: 'Xoăn Xù' },
+    { id: 'twintails', label: '2 Bím' }
   ],
   hairColors: [
     { label: 'Đen mực',    hair: '#17152e', hairHi: '#475569' },
     { label: 'Nâu hạt dẻ', hair: '#451a03', hairHi: '#b45309' },
+    { label: 'Caramel',    hair: '#92400e', hairHi: '#f59e0b' },
     { label: 'Xanh Navy',  hair: '#1e1b4b', hairHi: '#6366f1' },
     { label: 'Xanh Rêu',   hair: '#064e3b', hairHi: '#34d399' },
+    { label: 'Xanh Ngọc',  hair: '#0e7490', hairHi: '#67e8f9' },
     { label: 'Đỏ Rượu',    hair: '#7f1d1d', hairHi: '#f87171' },
+    { label: 'Cam Cháy',   hair: '#c2410c', hairHi: '#fdba74' },
     { label: 'Vàng Kim',   hair: '#b45309', hairHi: '#fde047' },
     { label: 'Tím Pastel', hair: '#581c87', hairHi: '#c084fc' },
+    { label: 'Hồng Sakura',hair: '#be185d', hairHi: '#f9a8d4' },
     { label: 'Bạch Kim',   hair: '#cbd5e1', hairHi: '#ffffff' }
   ],
-  coatColors: [
-    { label: 'Cobalt',   coat: '#2563eb', coatSh: '#1e40af', coatHi: '#60a5fa' },
-    { label: 'Lục Bảo',  coat: '#10b981', coatSh: '#047857', coatHi: '#6ee7b7' },
-    { label: 'Tím Đế',   coat: '#7c3aed', coatSh: '#5b21b6', coatHi: '#a78bfa' },
-    { label: 'Cam Cháy', coat: '#ea580c', coatSh: '#9a3412', coatHi: '#fb923c' },
-    { label: 'Đỏ Hồng',  coat: '#e11d48', coatSh: '#9f1239', coatHi: '#fb7185' },
-    { label: 'Đen Cyber',coat: '#1e293b', coatSh: '#0f172a', coatHi: '#64748b' },
-    { label: 'Vàng Nắng',coat: '#eab308', coatSh: '#a16207', coatHi: '#fef08a' },
-    { label: 'Trắng Lab',coat: '#f1f5f9', coatSh: '#cbd5e1', coatHi: '#ffffff' }
+  hatStyles: [
+    { id: 'none',       label: 'Không' },
+    { id: 'cap',        label: '🧢 Lưỡi Trai' },
+    { id: 'beanie',     label: '🧶 Mũ Len' },
+    { id: 'headphones', label: '🎧 Tai Nghe' },
+    { id: 'cat_ears',   label: '🐱 Tai Mèo' },
+    { id: 'headband',   label: '🥋 Băng Đô' },
+    { id: 'wizard',     label: '🧙 Phù Thủy' },
+    { id: 'crown',      label: '👑 Vương Miện' }
   ],
-  pantsColors: ['#1e293b', '#1d4ed8', '#475569', '#78350f', '#312e81'],
-  capColors:   [null, '#2563eb', '#e11d48', '#10b981', '#7c3aed', '#ea580c', '#0f172a'],
-  scarfColors: [null, '#facc15', '#38bdf8', '#fb7185', '#4ade80', '#f97316', '#ffffff'],
-  packColors:  [null, '#e11d48', '#f59e0b', '#0284c7', '#16a34a', '#7c3aed']
+  hatColors: ['#2563eb', '#e11d48', '#10b981', '#7c3aed', '#ea580c', '#eab308', '#ec4899', '#0f172a'],
+  eyeWears: [
+    { id: 'none',       label: 'Không' },
+    { id: 'classic',    label: '👓 Kính Cận' },
+    { id: 'round_gold', label: '🤓 Tròn Vàng' },
+    { id: 'shades',     label: '🕶️ Kính Râm' },
+    { id: 'visor',      label: '🤖 Cyber Visor' }
+  ],
+  outfitStyles: [
+    { id: 'jacket',   label: '🧥 Áo Khoác' },
+    { id: 'hoodie',   label: '👕 Hoodie' },
+    { id: 'suit',     label: '👔 Vest Bảo Vệ' },
+    { id: 'labcoat',  label: '🥼 Blouse Lab' },
+    { id: 'armor',    label: '🛡️ Giáp Hiệp Sĩ' },
+    { id: 'overalls', label: '🦺 Yếm/Tạp Dề' }
+  ],
+  coatColors: [
+    { label: 'Cobalt',    coat: '#2563eb', coatSh: '#1e40af', coatHi: '#60a5fa' },
+    { label: 'Xanh Ngọc', coat: '#0891b2', coatSh: '#155e75', coatHi: '#67e8f9' },
+    { label: 'Lục Bảo',   coat: '#10b981', coatSh: '#047857', coatHi: '#6ee7b7' },
+    { label: 'Tím Đế',    coat: '#7c3aed', coatSh: '#5b21b6', coatHi: '#a78bfa' },
+    { label: 'Cam Cháy',  coat: '#ea580c', coatSh: '#9a3412', coatHi: '#fb923c' },
+    { label: 'Đỏ Hồng',   coat: '#e11d48', coatSh: '#9f1239', coatHi: '#fb7185' },
+    { label: 'Hồng Phấn', coat: '#db2777', coatSh: '#9d174d', coatHi: '#f472b6' },
+    { label: 'Đen Cyber', coat: '#1e293b', coatSh: '#0f172a', coatHi: '#64748b' },
+    { label: 'Xám Titan', coat: '#475569', coatSh: '#334155', coatHi: '#94a3b8' },
+    { label: 'Vàng Nắng', coat: '#eab308', coatSh: '#a16207', coatHi: '#fef08a' },
+    { label: 'Nâu Retro', coat: '#92400e', coatSh: '#78350f', coatHi: '#d97706' },
+    { label: 'Trắng Kem', coat: '#f1f5f9', coatSh: '#cbd5e1', coatHi: '#ffffff' }
+  ],
+  pantsColors: ['#1e293b', '#1d4ed8', '#334155', '#475569', '#78350f', '#312e81', '#064e3b', '#881337'],
+  bootColors:  ['#0f172a', '#78350f', '#991b1b', '#1e3a8a', '#f8fafc', '#d97706'],
+  scarfColors: [null, '#facc15', '#38bdf8', '#fb7185', '#4ade80', '#f97316', '#c084fc', '#ffffff'],
+  backStyles: [
+    { id: 'none',     label: 'Không' },
+    { id: 'backpack', label: '🎒 Balo' },
+    { id: 'cape',     label: '🦸 Áo Choàng' },
+    { id: 'wings',    label: '🪽 Đôi Cánh' },
+    { id: 'sword',    label: '⚔️ Kiếm Lưng' }
+  ],
+  backColors: ['#e11d48', '#2563eb', '#f59e0b', '#10b981', '#7c3aed', '#38bdf8', '#0f172a'],
+  presets: [
+    { name: '👔 Vest Bảo Vệ', cfg: { hairStyle: 'sidepart', hatStyle: 'none', eyeWear: 'classic', outfitStyle: 'suit', coat: '#1e293b', coatSh: '#0f172a', coatHi: '#475569', accent: '#e11d48', pants: '#0f172a', boots: '#0f172a', scarf: null, backStyle: 'none' } },
+    { name: '🎧 Coder Đêm', cfg: { hairStyle: 'spiky', hatStyle: 'headphones', hatColor: '#38bdf8', eyeWear: 'visor', outfitStyle: 'hoodie', coat: '#1e293b', coatSh: '#0f172a', coatHi: '#64748b', pants: '#334155', scarf: null, backStyle: 'backpack', backColor: '#2563eb' } },
+    { name: '🧙 Pháp Sư SQL', cfg: { hairStyle: 'long', hatStyle: 'wizard', hatColor: '#7c3aed', eyeWear: 'round_gold', outfitStyle: 'labcoat', coat: '#7c3aed', coatSh: '#5b21b6', coatHi: '#a78bfa', pants: '#312e81', scarf: '#facc15', backStyle: 'cape', backColor: '#7c3aed' } },
+    { name: '🐱 Mèo Sakura', cfg: { hairStyle: 'twintails', hair: '#be185d', hairHi: '#f9a8d4', hatStyle: 'cat_ears', hatColor: '#ec4899', eyeWear: 'none', outfitStyle: 'hoodie', coat: '#db2777', coatSh: '#9d174d', coatHi: '#f472b6', pants: '#1e293b', scarf: '#ffffff', backStyle: 'wings', backColor: '#f472b6' } },
+    { name: '👑 Hiệp Sĩ 100%', cfg: { hairStyle: 'spiky', hatStyle: 'crown', hatColor: '#eab308', eyeWear: 'none', outfitStyle: 'armor', coat: '#2563eb', coatSh: '#1e40af', coatHi: '#60a5fa', pants: '#1e293b', boots: '#d97706', scarf: '#facc15', backStyle: 'sword', backColor: '#e11d48' } },
+    { name: '⚡ Trainer SGU', cfg: { hairStyle: 'short', hatStyle: 'cap', hatColor: '#e11d48', eyeWear: 'shades', outfitStyle: 'jacket', coat: '#2563eb', coatSh: '#1e40af', coatHi: '#60a5fa', pants: '#1d4ed8', scarf: '#facc15', backStyle: 'backpack', backColor: '#e11d48' } }
+  ]
 };
 
 const SKIN_DIRS = ['down', 'right', 'up', 'left'];
 let skinDraft = null;
 let skinDirIdx = 0;
 let skinIsFirstLogin = false;
+
+function normalizeSkinDraft(raw) {
+  const d = { ...raw };
+  if (!d.hairStyle) d.hairStyle = d.longHair ? 'long' : 'short';
+  if (!d.hatStyle) d.hatStyle = d.cap ? 'cap' : 'none';
+  if (!d.hatColor) d.hatColor = d.cap || '#2563eb';
+  if (!d.eyeWear) d.eyeWear = d.glasses ? 'classic' : 'none';
+  if (!d.outfitStyle) d.outfitStyle = d.apron ? 'overalls' : 'jacket';
+  if (!d.backStyle) d.backStyle = d.backpack ? 'backpack' : 'none';
+  if (!d.backColor) d.backColor = d.backpack || '#e11d48';
+  if (!d.eyeColor) d.eyeColor = '#17152e';
+  if (!d.boots) d.boots = '#1e293b';
+  if (d.blush === undefined) d.blush = true;
+  return d;
+}
 
 function renderSkinPreviewFrame() {
   if (!skinDraft) return;
@@ -5526,68 +5755,115 @@ function renderSkinControls() {
     return `<button type="button" class="swatch ${isAct ? 'active' : ''}" style="background:${val};" title="${isObj ? it.label : val}" data-sk="${key}" data-idx="${idx}"></button>`;
   }).join('');
 
+  const mkPills = (items, currentId, key) => items.map(it =>
+    `<button type="button" class="toggle-pill ${currentId === it.id ? 'active' : ''}" data-st="${key}" data-val="${it.id}">${it.label}</button>`
+  ).join('');
+
   wrap.innerHTML = `
-    <div class="skin-group">
-      <span class="skin-label">🧑 Tông Da:</span>
-      <div class="swatch-row">${mkSwatches(SKIN_PALETTES.skinTones, skinDraft.skin || '#fde0c4', 'skin', true, 'skin')}</div>
+    <div class="skin-group" style="background:#eff6ff;border:2px solid #93c5fd;border-radius:10px;padding:7px 9px;">
+      <span class="skin-label" style="color:#1d4ed8;">⚡ Chọn Nhanh Bộ Skin Mẫu (1-Click):</span>
+      <div class="swatch-row">${SKIN_PALETTES.presets.map((p, i) => `<button type="button" class="toggle-pill" data-preset-idx="${i}">${p.name}</button>`).join('')}</div>
     </div>
+
     <div class="skin-group">
-      <span class="skin-label">💇 Màu Tóc &amp; Kiểu Tóc:</span>
+      <span class="skin-label">🧑 Tông Da (6 màu) &amp; Má Hồng:</span>
       <div class="swatch-row">
-        ${mkSwatches(SKIN_PALETTES.hairColors, skinDraft.hair, 'hair', true, 'hair')}
-        <button type="button" class="toggle-pill ${!skinDraft.longHair ? 'active' : ''}" data-toggle="shortHair">Tóc Ngắn</button>
-        <button type="button" class="toggle-pill ${skinDraft.longHair ? 'active' : ''}" data-toggle="longHair">Tóc Dài</button>
+        ${mkSwatches(SKIN_PALETTES.skinTones, skinDraft.skin || '#fde0c4', 'skin', true, 'skin')}
+        <button type="button" class="toggle-pill ${skinDraft.blush !== false ? 'active' : ''}" data-toggle="blush">🌸 Má hồng: ${skinDraft.blush !== false ? 'Bật' : 'Tắt'}</button>
       </div>
     </div>
+
     <div class="skin-group">
-      <span class="skin-label">🧥 Màu Áo Khoác / Đồng Phục:</span>
+      <span class="skin-label">👁️ Màu Mắt &amp; 👓 Mắt Kính (5 kiểu):</span>
+      <div class="swatch-row" style="margin-bottom:5px;">${mkSwatches(SKIN_PALETTES.eyeColors, skinDraft.eyeColor, 'eyeColor', true, 'val')}</div>
+      <div class="swatch-row">${mkPills(SKIN_PALETTES.eyeWears, skinDraft.eyeWear, 'eyeWear')}</div>
+    </div>
+
+    <div class="skin-group">
+      <span class="skin-label">💇 Kiểu Tóc (8 kiểu) &amp; Màu Tóc (12 màu):</span>
+      <div class="swatch-row" style="margin-bottom:5px;">${mkPills(SKIN_PALETTES.hairStyles, skinDraft.hairStyle, 'hairStyle')}</div>
+      <div class="swatch-row">${mkSwatches(SKIN_PALETTES.hairColors, skinDraft.hair, 'hair', true, 'hair')}</div>
+    </div>
+
+    <div class="skin-group">
+      <span class="skin-label">🧢 Mũ &amp; Phụ Kiện Đầu (8 kiểu) + Màu:</span>
+      <div class="swatch-row" style="margin-bottom:5px;">${mkPills(SKIN_PALETTES.hatStyles, skinDraft.hatStyle, 'hatStyle')}</div>
+      ${skinDraft.hatStyle !== 'none' && skinDraft.hatStyle !== 'crown' ? `<div class="swatch-row">${mkSwatches(SKIN_PALETTES.hatColors, skinDraft.hatColor, 'hatColor')}</div>` : ''}
+    </div>
+
+    <div class="skin-group">
+      <span class="skin-label">🧥 Kiểu Trang Phục (6 kiểu) &amp; Màu Áo (12 màu):</span>
+      <div class="swatch-row" style="margin-bottom:5px;">${mkPills(SKIN_PALETTES.outfitStyles, skinDraft.outfitStyle, 'outfitStyle')}</div>
       <div class="swatch-row">${mkSwatches(SKIN_PALETTES.coatColors, skinDraft.coat, 'coat', true, 'coat')}</div>
     </div>
+
     <div class="skin-group">
-      <span class="skin-label">👖 Màu Quần:</span>
-      <div class="swatch-row">${mkSwatches(SKIN_PALETTES.pantsColors, skinDraft.pants, 'pants')}</div>
+      <span class="skin-label">👖 Màu Quần &amp; 🥾 Màu Giày:</span>
+      <div class="swatch-row" style="margin-bottom:5px;">${mkSwatches(SKIN_PALETTES.pantsColors, skinDraft.pants, 'pants')}</div>
+      <div class="swatch-row">${mkSwatches(SKIN_PALETTES.bootColors, skinDraft.boots, 'boots')}</div>
     </div>
-    <div class="skin-group">
-      <span class="skin-label">🧢 Mũ Lưỡi Trai:</span>
-      <div class="swatch-row">${mkSwatches(SKIN_PALETTES.capColors, skinDraft.cap || null, 'cap')}</div>
-    </div>
+
     <div class="skin-group">
       <span class="skin-label">🧣 Khăn Choàng Cổ:</span>
       <div class="swatch-row">${mkSwatches(SKIN_PALETTES.scarfColors, skinDraft.scarf || null, 'scarf')}</div>
     </div>
+
     <div class="skin-group">
-      <span class="skin-label">🎒 Balo Sau Lưng:</span>
-      <div class="swatch-row">${mkSwatches(SKIN_PALETTES.packColors, skinDraft.backpack || null, 'backpack')}</div>
-    </div>
-    <div class="skin-group">
-      <span class="skin-label">✨ Phụ Kiện Thêm:</span>
-      <div class="swatch-row">
-        <button type="button" class="toggle-pill ${skinDraft.glasses ? 'active' : ''}" data-toggle="glasses">👓 Kính Cận: ${skinDraft.glasses ? 'Bật' : 'Tắt'}</button>
-        <button type="button" class="toggle-pill ${skinDraft.apron ? 'active' : ''}" data-toggle="apron">🦺 Áo Gile/Tạp Dề: ${skinDraft.apron ? 'Bật' : 'Tắt'}</button>
-      </div>
+      <span class="skin-label">🎒 Phụ Kiện Sau Lưng (5 kiểu — xoay ngang/lưng để xem!) + Màu:</span>
+      <div class="swatch-row" style="margin-bottom:5px;">${mkPills(SKIN_PALETTES.backStyles, skinDraft.backStyle, 'backStyle')}</div>
+      ${skinDraft.backStyle !== 'none' && skinDraft.backStyle !== 'sword' ? `<div class="swatch-row">${mkSwatches(SKIN_PALETTES.backColors, skinDraft.backColor, 'backColor')}</div>` : ''}
     </div>
   `;
+
+  wrap.querySelectorAll('[data-preset-idx]').forEach(btn => btn.addEventListener('click', () => {
+    const p = SKIN_PALETTES.presets[Number(btn.dataset.presetIdx)];
+    if (!p) return;
+    skinDraft = normalizeSkinDraft({ ...skinDraft, ...p.cfg });
+    // Keep legacy fields synced cleanly
+    skinDraft.longHair = skinDraft.hairStyle === 'long';
+    skinDraft.cap = skinDraft.hatStyle === 'cap' ? skinDraft.hatColor : null;
+    skinDraft.glasses = skinDraft.eyeWear !== 'none';
+    skinDraft.apron = skinDraft.outfitStyle === 'overalls';
+    skinDraft.backpack = skinDraft.backStyle === 'backpack' ? skinDraft.backColor : null;
+    SFX.coin();
+    renderSkinControls();
+    renderSkinPreviewFrame();
+  }));
+
+  wrap.querySelectorAll('[data-st]').forEach(btn => btn.addEventListener('click', () => {
+    const k = btn.dataset.st, v = btn.dataset.val;
+    skinDraft[k] = v;
+    if (k === 'hairStyle') skinDraft.longHair = v === 'long';
+    if (k === 'hatStyle') skinDraft.cap = v === 'cap' ? skinDraft.hatColor : null;
+    if (k === 'eyeWear') skinDraft.glasses = v !== 'none';
+    if (k === 'outfitStyle') skinDraft.apron = v === 'overalls';
+    if (k === 'backStyle') {
+      skinDraft.backpack = v === 'backpack' ? skinDraft.backColor : null;
+      if (v !== 'none' && skinDirIdx === 0) skinDirIdx = 2; // Auto-turn to back so user sees cape/wings/sword/backpack immediately!
+    }
+    SFX.step();
+    renderSkinControls();
+    renderSkinPreviewFrame();
+  }));
 
   wrap.querySelectorAll('[data-sk]').forEach(btn => btn.addEventListener('click', () => {
     const k = btn.dataset.sk, idx = Number(btn.dataset.idx);
     if (k === 'skin') { const o = SKIN_PALETTES.skinTones[idx]; skinDraft.skin = o.skin; skinDraft.skinSh = o.skinSh; }
+    else if (k === 'eyeColor') skinDraft.eyeColor = SKIN_PALETTES.eyeColors[idx].val;
     else if (k === 'hair') { const o = SKIN_PALETTES.hairColors[idx]; skinDraft.hair = o.hair; skinDraft.hairHi = o.hairHi; }
     else if (k === 'coat') { const o = SKIN_PALETTES.coatColors[idx]; skinDraft.coat = o.coat; skinDraft.coatSh = o.coatSh; skinDraft.coatHi = o.coatHi; }
     else if (k === 'pants') skinDraft.pants = SKIN_PALETTES.pantsColors[idx];
-    else if (k === 'cap') skinDraft.cap = SKIN_PALETTES.capColors[idx];
+    else if (k === 'boots') skinDraft.boots = SKIN_PALETTES.bootColors[idx];
+    else if (k === 'hatColor') { skinDraft.hatColor = SKIN_PALETTES.hatColors[idx]; if (skinDraft.hatStyle === 'cap') skinDraft.cap = skinDraft.hatColor; }
     else if (k === 'scarf') skinDraft.scarf = SKIN_PALETTES.scarfColors[idx];
-    else if (k === 'backpack') skinDraft.backpack = SKIN_PALETTES.packColors[idx];
+    else if (k === 'backColor') { skinDraft.backColor = SKIN_PALETTES.backColors[idx]; if (skinDraft.backStyle === 'backpack') skinDraft.backpack = skinDraft.backColor; }
     SFX.step();
     renderSkinControls();
     renderSkinPreviewFrame();
   }));
 
   wrap.querySelectorAll('[data-toggle]').forEach(btn => btn.addEventListener('click', () => {
-    const t = btn.dataset.toggle;
-    if (t === 'shortHair') skinDraft.longHair = false;
-    else if (t === 'longHair') skinDraft.longHair = true;
-    else if (t === 'glasses') skinDraft.glasses = !skinDraft.glasses;
-    else if (t === 'apron') skinDraft.apron = !skinDraft.apron;
+    if (btn.dataset.toggle === 'blush') skinDraft.blush = skinDraft.blush === false ? true : false;
     SFX.step();
     renderSkinControls();
     renderSkinPreviewFrame();
@@ -5598,14 +5874,14 @@ function openSkinModal(isFirstLogin = false) {
   skinIsFirstLogin = isFirstLogin;
   skinModalOpen = true;
   skinDirIdx = 0;
-  skinDraft = { ...getDefaultHeroCfg(profile.preset), ...(profile.avatarCfg || {}) };
+  skinDraft = normalizeSkinDraft({ ...getDefaultHeroCfg(profile.preset), ...(profile.avatarCfg || {}) });
   document.getElementById('skin-display-name').value = profile.displayName;
   document.getElementById('skin-modal-title').textContent = isFirstLogin
     ? `🎉 Chào Mừng Lần Đầu Đăng Nhập, ${profile.displayName}!`
-    : '🎨 Phòng Tùy Chỉnh Skin Nhân Vật 16-Bit';
+    : '🎨 Phòng Tùy Chỉnh Skin Nhân Vật 16-Bit (Tủ Đồ Mở Rộng)';
   document.getElementById('skin-modal-sub').textContent = isFirstLogin
-    ? 'Hãy thiết kế ngoại hình nhân vật của bạn trước khi bước vào thế giới TechZone Quest! (Có thể đổi lại bất kỳ lúc nào)'
-    : 'Tùy chỉnh tóc, áo, mũ, khăn choàng, kính, balo — bạn bè Online thấy đổi ngay tức thì!';
+    ? 'Thiết kế ngoại hình riêng của bạn (tóc, mũ, kính, trang phục, cánh/áo choàng...) trước khi vào bản đồ!'
+    : 'Hàng chục nghìn cách phối Skin 16-bit — lưu lên DB và hiển thị trực tiếp cho bạn bè Online!';
   document.getElementById('btn-skin-close').style.display = isFirstLogin ? 'none' : 'inline-flex';
   document.getElementById('btn-skin-skip').style.display = isFirstLogin ? 'inline-flex' : 'none';
   renderSkinControls();
@@ -5677,7 +5953,7 @@ document.getElementById('btn-skin-save').addEventListener('click', commitSkinSel
 document.getElementById('btn-skin-rot-l').addEventListener('click', () => { skinDirIdx = (skinDirIdx + 3) % 4; SFX.step(); renderSkinPreviewFrame(); });
 document.getElementById('btn-skin-rot-r').addEventListener('click', () => { skinDirIdx = (skinDirIdx + 1) % 4; SFX.step(); renderSkinPreviewFrame(); });
 document.getElementById('btn-skin-reset').addEventListener('click', () => {
-  skinDraft = getDefaultHeroCfg(profile.preset);
+  skinDraft = normalizeSkinDraft(getDefaultHeroCfg(profile.preset));
   SFX.coin();
   renderSkinControls();
   renderSkinPreviewFrame();
@@ -5687,19 +5963,29 @@ document.getElementById('btn-skin-rand').addEventListener('click', () => {
   const sk = pick(SKIN_PALETTES.skinTones);
   const hr = pick(SKIN_PALETTES.hairColors);
   const ct = pick(SKIN_PALETTES.coatColors);
-  skinDraft = {
+  const hs = pick(SKIN_PALETTES.hairStyles).id;
+  const hat = pick(SKIN_PALETTES.hatStyles).id;
+  const hatCol = pick(SKIN_PALETTES.hatColors);
+  const ew = pick(SKIN_PALETTES.eyeWears).id;
+  const os = pick(SKIN_PALETTES.outfitStyles).id;
+  const bs = pick(SKIN_PALETTES.backStyles).id;
+  const bCol = pick(SKIN_PALETTES.backColors);
+  skinDraft = normalizeSkinDraft({
     ...skinDraft,
     skin: sk.skin, skinSh: sk.skinSh,
+    eyeColor: pick(SKIN_PALETTES.eyeColors).val,
+    blush: Math.random() < 0.75,
+    hairStyle: hs, longHair: hs === 'long',
     hair: hr.hair, hairHi: hr.hairHi,
-    longHair: Math.random() < 0.35,
+    hatStyle: hat, hatColor: hatCol, cap: hat === 'cap' ? hatCol : null,
+    eyeWear: ew, glasses: ew !== 'none',
+    outfitStyle: os, apron: os === 'overalls',
     coat: ct.coat, coatSh: ct.coatSh, coatHi: ct.coatHi,
     pants: pick(SKIN_PALETTES.pantsColors),
-    cap: pick(SKIN_PALETTES.capColors),
+    boots: pick(SKIN_PALETTES.bootColors),
     scarf: pick(SKIN_PALETTES.scarfColors),
-    backpack: pick(SKIN_PALETTES.packColors),
-    glasses: Math.random() < 0.45,
-    apron: Math.random() < 0.2
-  };
+    backStyle: bs, backColor: bCol, backpack: bs === 'backpack' ? bCol : null
+  });
   SFX.coin();
   renderSkinControls();
   renderSkinPreviewFrame();
