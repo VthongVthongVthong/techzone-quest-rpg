@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.3.5-mx6e3jrr" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.5-mx6e3jrr" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.3.5-mx6e3jrr" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.3.5-mx6e3jrr" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.3.5-mx6e3jrr" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.3.5-mx6e3jrr" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.3.5-mx6e3jrr" />
+  <link rel="manifest" href="./manifest.json?v=0.3.6-mx6eyo1v" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.6-mx6eyo1v" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.3.6-mx6eyo1v" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.3.6-mx6eyo1v" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.3.6-mx6eyo1v" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.3.6-mx6eyo1v" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.3.6-mx6eyo1v" />
   <script>
-    window.APP_BUILD_ID = "0.3.5-mx6e3jrr";
+    window.APP_BUILD_ID = "0.3.6-mx6eyo1v";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1079,18 +1079,25 @@
     body.is-mobile-ui .ig-dock,
     body.is-mobile-ui .ig-dpad-overlay { display: none !important; }
 
-    /* Mobile Dialogue Box: Crisp & Compact */
+    /* Mobile Dialogue Box: Crisp, Readable & Properly Scaled for Phones */
     body.is-mobile-ui .pkmn-dialogue {
-      left: 5px; right: 5px; bottom: 5px;
+      left: 6px; right: 6px; bottom: 6px;
       padding: 6px 8px; border-width: 2.5px; border-radius: 10px;
-      max-height: 82%; overflow-y: auto;
+      max-height: 76%; overflow-y: auto; z-index: 28;
+      box-shadow: 0 4px 0 #020617;
     }
-    body.is-mobile-ui .dlg-portrait-wrap { width: 38px; height: 38px; border-width: 2px; }
-    body.is-mobile-ui .dlg-portrait-wrap canvas { width: 34px; height: 34px; }
-    body.is-mobile-ui .dlg-speaker { font-size: 0.72rem; }
-    body.is-mobile-ui .dlg-text { font-size: 0.74rem; line-height: 1.36; }
-    body.is-mobile-ui .dlg-knowledge { font-size: 0.71rem; padding: 5px 7px; margin-top: 5px; }
-    body.is-mobile-ui .zone-toast { font-size: 0.68rem; padding: 3px 9px; top: 6px; }
+    body.is-mobile-ui .dlg-top-row { gap: 7px; }
+    body.is-mobile-ui .dlg-portrait-wrap { width: 34px; height: 34px; border-width: 2px; border-radius: 7px; }
+    body.is-mobile-ui .dlg-portrait-wrap canvas { width: 30px; height: 30px; }
+    body.is-mobile-ui .dlg-header { margin-bottom: 2px; }
+    body.is-mobile-ui .dlg-speaker { font-size: 0.68rem; }
+    body.is-mobile-ui .dlg-header span:last-child { font-size: 0.58rem !important; }
+    body.is-mobile-ui .dlg-text { font-size: 0.68rem; line-height: 1.35; }
+    body.is-mobile-ui .dlg-knowledge { font-size: 0.64rem; line-height: 1.38; padding: 5px 7px; margin-top: 4px; max-height: 92px; overflow-y: auto; }
+    body.is-mobile-ui .dlg-actions { margin-top: 5px; padding-top: 4px; gap: 6px; }
+    body.is-mobile-ui #dlg-reward { font-size: 0.64rem !important; }
+    body.is-mobile-ui .dlg-actions .c-btn { padding: 4px 8px; font-size: 0.66rem; border-width: 2px; }
+    body.is-mobile-ui .zone-toast { font-size: 0.64rem; padding: 2px 8px; top: 5px; }
 
     /* Mobile Chat Drawer: Slides cleanly over canvas only when toggled via 💬 */
     body.is-mobile-ui .ig-chat-drawer {
@@ -1320,7 +1327,7 @@
       box-shadow: inset 2px 2px 0 #0f172a, 0 1px 0 #020617;
     }
 
-    /* Landscape Mobile Handheld Mode: Fullscreen Canvas + Translucent Floating Pixel Controls */
+    /* Landscape Mobile Handheld Mode: Fullscreen Canvas + Elevated Translucent Pixel Controls */
     body.is-mobile-ui.mobile-landscape .game-viewport {
       width: 100vw; height: 100dvh;
     }
@@ -1334,52 +1341,76 @@
       position: fixed; inset: 0;
       background: none !important;
       pointer-events: none;
-      padding: 6px calc(10px + env(safe-area-inset-right, 0px)) 8px calc(10px + env(safe-area-inset-left, 0px));
+      padding: 6px calc(24px + env(safe-area-inset-right, 0px)) calc(38px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px));
       justify-content: space-between;
     }
     body.is-mobile-ui.mobile-landscape .mh-quickbar {
       pointer-events: auto;
-      max-width: 280px;
+      max-width: 266px;
       margin: 0 0 0 auto;
-      opacity: 0.88;
+      opacity: 0.9;
     }
-    body.is-mobile-ui.mobile-landscape .mh-qbtn { height: 28px; font-size: 0.5rem; }
-    body.is-mobile-ui.mobile-landscape .mh-qbtn span.ic { font-size: 0.78rem; }
+    body.is-mobile-ui.mobile-landscape .mh-qbtn { height: 27px; font-size: 0.48rem; }
+    body.is-mobile-ui.mobile-landscape .mh-qbtn span.ic { font-size: 0.74rem; }
     body.is-mobile-ui.mobile-landscape .mh-pad-row {
-      max-width: 100%; align-items: flex-end; padding: 0 4px 4px;
+      max-width: 100%; align-items: flex-end; padding: 0 4px 12px;
     }
     body.is-mobile-ui.mobile-landscape .mjoy-zone {
-      pointer-events: auto; width: 100px; height: 100px; opacity: 0.84;
+      pointer-events: auto; width: 104px; height: 104px; opacity: 0.86;
+      margin-bottom: 18px;
     }
     body.is-mobile-ui.mobile-landscape .mjoy-zone.active { opacity: 1; }
-    body.is-mobile-ui.mobile-landscape .mjoy-nub { width: 40px; height: 40px; }
+    body.is-mobile-ui.mobile-landscape .mjoy-nub { width: 42px; height: 42px; }
     body.is-mobile-ui.mobile-landscape .mh-center-col { display: none; }
     body.is-mobile-ui.mobile-landscape .mh-ab-cluster {
-      pointer-events: auto; width: 108px; height: 96px; opacity: 0.88;
+      pointer-events: auto; width: 108px; height: 96px; opacity: 0.9;
+      margin-bottom: 18px;
     }
     body.is-mobile-ui.mobile-landscape .mh-btn-a { width: 64px; height: 64px; }
-    body.is-mobile-ui.mobile-landscape .mh-btn-a .a-letter { font-size: 1.45rem; }
-    body.is-mobile-ui.mobile-landscape .mh-btn-b { width: 38px; height: 38px; font-size: 0.82rem; }
+    body.is-mobile-ui.mobile-landscape .mh-btn-a .a-letter { font-size: 1.4rem; }
+    body.is-mobile-ui.mobile-landscape .mh-btn-b { width: 38px; height: 38px; font-size: 0.8rem; }
 
-    /* Compact Mobile Modals (So nothing feels giant or overflows on phone!) */
-    body.is-mobile-ui .modal-bg { padding: 6px; }
+    /* Compact Mobile Modals & Battle UI (Tuned specifically for Phone Portrait & Landscape!) */
+    body.is-mobile-ui .modal-bg { padding: 5px; }
     body.is-mobile-ui .battle-modal {
-      padding: 10px 11px; border-width: 3px; border-radius: 14px;
-      max-height: 94dvh;
+      padding: 8px 9px; border-width: 2.5px; border-radius: 12px;
+      max-height: 95dvh;
     }
-    body.is-mobile-ui .pkmn-arena-stage { height: 126px; margin-bottom: 8px; }
-    body.is-mobile-ui canvas.btl-sprite { width: 64px; height: 64px; }
-    body.is-mobile-ui .pkmn-plate { padding: 4px 7px; font-size: 0.72rem; max-width: 170px; border-width: 2px; }
-    body.is-mobile-ui .battle-prompt { font-size: 0.86rem; margin: 4px 0 8px; }
-    body.is-mobile-ui .moves-grid { grid-template-columns: 1fr; gap: 6px; }
-    body.is-mobile-ui .move-btn { padding: 8px 10px; font-size: 0.78rem; border-width: 2px; border-radius: 9px; }
-    body.is-mobile-ui .c-btn { padding: 6px 10px; font-size: 0.76rem; }
-    body.is-mobile-ui .c-btn.sm { padding: 4px 8px; font-size: 0.7rem; }
-    body.is-mobile-ui .settings-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
-    body.is-mobile-ui .auth-banner { padding: 9px 11px; }
-    body.is-mobile-ui .loc-scroller { font-size: 11px; }
-    body.is-mobile-ui .loc-num { width: 32px; padding-right: 6px; margin-right: 6px; }
+    body.is-mobile-ui #btl-title { font-size: 0.74rem !important; }
+    body.is-mobile-ui .pill { font-size: 0.64rem !important; padding: 2px 7px !important; }
+    body.is-mobile-ui .pkmn-arena-stage { height: 102px; margin-bottom: 6px; border-width: 2.5px; border-radius: 10px; }
+    body.is-mobile-ui .arena-ui-layer { padding: 6px 9px; }
+    body.is-mobile-ui canvas.btl-sprite { width: 52px; height: 52px; }
+    body.is-mobile-ui .pkmn-plate { padding: 3px 6px; font-size: 0.62rem; max-width: 148px; border-width: 2px; border-radius: 8px; }
+    body.is-mobile-ui .hp-bar { height: 7px; margin-top: 2px; border-width: 1.5px; }
+    body.is-mobile-ui .battle-prompt { font-size: 0.77rem; line-height: 1.38; margin: 3px 0 6px; }
+    body.is-mobile-ui .moves-grid { grid-template-columns: 1fr; gap: 5px; }
+    body.is-mobile-ui.mobile-landscape .pkmn-arena-stage { height: 74px; margin-bottom: 4px; }
+    body.is-mobile-ui.mobile-landscape canvas.btl-sprite { width: 42px; height: 42px; }
+    body.is-mobile-ui.mobile-landscape .moves-grid { grid-template-columns: 1fr 1fr; gap: 5px; }
+    body.is-mobile-ui .move-btn {
+      padding: 7px 9px; font-size: 0.72rem; line-height: 1.32;
+      border-width: 2px; border-radius: 8px; box-shadow: 0 2px 0 var(--ink);
+    }
+    body.is-mobile-ui .fb-box { padding: 7px 8px; font-size: 0.71rem; line-height: 1.4; margin-top: 6px; border-width: 2px; border-radius: 9px; }
+    body.is-mobile-ui .coach-head { font-size: 0.65rem; padding: 2px 6px; margin-bottom: 4px; }
+    body.is-mobile-ui .coach-tip { font-size: 0.69rem; padding: 5px 7px; margin-top: 4px; }
+    body.is-mobile-ui .code-box { font-size: 0.72rem; line-height: 1.48; padding: 7px 9px; border-width: 2px; border-radius: 9px; margin-bottom: 6px; }
+    body.is-mobile-ui .code-ta { min-height: 88px; font-size: 0.74rem; padding: 7px 8px; border-width: 2px; }
+    body.is-mobile-ui .c-btn { padding: 5px 9px; font-size: 0.72rem; border-width: 2px; border-radius: 9px; box-shadow: 0 2px 0 var(--ink); }
+    body.is-mobile-ui .c-btn.sm { padding: 3.5px 7px; font-size: 0.66rem; }
+    body.is-mobile-ui .settings-grid { grid-template-columns: 1fr 1fr; gap: 5px; }
+    body.is-mobile-ui .auth-banner { padding: 8px 10px; }
+    body.is-mobile-ui .loc-bar { padding: 4px 7px; font-size: 0.66rem; }
+    body.is-mobile-ui .loc-foot { padding: 5px 7px; gap: 5px; }
+    body.is-mobile-ui .loc-tool-btn { padding: 2px 6px; font-size: 0.64rem; }
+    body.is-mobile-ui .loc-scroller { font-size: 11px; line-height: 1.42; }
+    body.is-mobile-ui .loc-num { width: 30px; padding-right: 5px; margin-right: 5px; }
     body.is-mobile-ui .loc-wrap.loc-fullscreen { inset: 4px; }
+    body.is-mobile-ui .loc-fs-prompt { padding: 5px 8px; font-size: 0.72rem; }
+    body.is-mobile-ui .cp-toggle-btn { padding: 4px 8px; font-size: 0.68rem; }
+    body.is-mobile-ui .cp-file-chip { font-size: 0.64rem; }
+    body.is-mobile-ui .cp-code-body { font-size: 0.7rem; }
 
     /* 16-Bit Pixel RPG Hall of Fame Leaderboard */
     .rpg-lb-modal {
@@ -2424,16 +2455,16 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.3.5-mx6e3jrr so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.3.6-mx6eyo1v so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.3.5-mx6e3jrr"></script>
-<script src="./courses_data.js?v=0.3.5-mx6e3jrr"></script>
-<script src="./exam_bank.js?v=0.3.5-mx6e3jrr"></script>
-<script src="./member_db_guides.js?v=0.3.5-mx6e3jrr"></script>
-<script src="./code_previews.js?v=0.3.5-mx6e3jrr"></script>
-<script src="./changelog_data.js?v=0.3.5-mx6e3jrr"></script>
-<script src="./world_map_ui.js?v=0.3.5-mx6e3jrr"></script>
-<script src="./locate_files.js?v=0.3.5-mx6e3jrr"></script>
+<script src="./config.js?v=0.3.6-mx6eyo1v"></script>
+<script src="./courses_data.js?v=0.3.6-mx6eyo1v"></script>
+<script src="./exam_bank.js?v=0.3.6-mx6eyo1v"></script>
+<script src="./member_db_guides.js?v=0.3.6-mx6eyo1v"></script>
+<script src="./code_previews.js?v=0.3.6-mx6eyo1v"></script>
+<script src="./changelog_data.js?v=0.3.6-mx6eyo1v"></script>
+<script src="./world_map_ui.js?v=0.3.6-mx6eyo1v"></script>
+<script src="./locate_files.js?v=0.3.6-mx6eyo1v"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -6561,6 +6592,9 @@ function interactFront() {
 
 cv.addEventListener('click', e => {
   if (!isLoggedIn || skinModalOpen || examModalOpen || dialogueOpen || battleOpen || warping) return;
+  // Prevent accidental click-to-walk when touching/releasing the mobile pixel joystick or A/B buttons!
+  if (window._joyIsDragging || (Date.now() - (window._lastHandheldTouchAt || 0) < 420)) return;
+  if (typeof window.isPointNearHandheldControls === 'function' && window.isPointNearHandheldControls(e.clientX, e.clientY)) return;
   const r = cv.getBoundingClientRect();
   const vx = ((e.clientX - r.left) / r.width) * VIEW_W;
   const vy = ((e.clientY - r.top) / r.height) * VIEW_H;
@@ -12170,6 +12204,12 @@ function renderLocatePracticeModal() {
   let joyPointerId = null;
   let joyTouchId = null;
   let mobileInitializedChatHidden = false;
+  window._joyIsDragging = false;
+  window._lastHandheldTouchAt = 0;
+
+  function markHandheldTouch() {
+    window._lastHandheldTouchAt = Date.now();
+  }
 
   function isLikelyMobileDevice() {
     const w = window.innerWidth || 1024;
@@ -12226,6 +12266,8 @@ function renderLocatePracticeModal() {
   }
 
   function releaseJoystickKeys() {
+    window._joyIsDragging = false;
+    markHandheldTouch();
     if (typeof keysHeld === 'object' && keysHeld) {
       keysHeld['ArrowUp'] = false;
       keysHeld['ArrowDown'] = false;
@@ -12248,6 +12290,7 @@ function renderLocatePracticeModal() {
   }
 
   function applyJoystickVector(clientX, clientY) {
+    markHandheldTouch();
     const pad = document.getElementById('mobile-joystick');
     const nub = document.getElementById('mjoy-nub');
     if (!pad || !nub) return;
@@ -12269,7 +12312,7 @@ function renderLocatePracticeModal() {
     nub.style.transform = `translate(${snapX}px, ${snapY}px)`;
 
     const norm = dist / Math.max(1, maxR);
-    if (norm < 0.22) {
+    if (norm < 0.16) {
       if (joyActiveDir && typeof keysHeld === 'object' && keysHeld) {
         keysHeld['ArrowUp'] = false;
         keysHeld['ArrowDown'] = false;
@@ -12345,18 +12388,39 @@ function renderLocatePracticeModal() {
     }
   };
 
+  window.isPointNearHandheldControls = function (clientX, clientY) {
+    if (!document.body.classList.contains('is-mobile-ui')) return false;
+    const buf = 40;
+    const ids = ['mobile-joystick', 'mobile-btn-a', 'mobile-btn-b'];
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      if (clientX >= r.left - buf && clientX <= r.right + buf && clientY >= r.top - buf && clientY <= r.bottom + buf) {
+        return true;
+      }
+    }
+    return false;
+  };
+
   function bindHandheldControls() {
     const pad = document.getElementById('mobile-joystick');
     if (pad) {
-      // Touch events (multi-touch safe: move left thumb while pressing A with right thumb!)
+      // Touch events (multi-touch safe + completely isolated from canvas click-to-walk!)
       pad.addEventListener('touchstart', e => {
         if (joyTouchId !== null) return;
         const t = e.changedTouches[0];
         if (!t) return;
         e.preventDefault();
+        e.stopPropagation();
         joyTouchId = t.identifier;
+        window._joyIsDragging = true;
+        markHandheldTouch();
         applyJoystickVector(t.clientX, t.clientY);
       }, { passive: false });
+
+      pad.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); markHandheldTouch(); });
 
       window.addEventListener('touchmove', e => {
         if (joyTouchId === null) return;
@@ -12387,7 +12451,10 @@ function renderLocatePracticeModal() {
       pad.addEventListener('mousedown', e => {
         if (joyTouchId !== null) return;
         e.preventDefault();
+        e.stopPropagation();
         joyPointerId = 'mouse';
+        window._joyIsDragging = true;
+        markHandheldTouch();
         applyJoystickVector(e.clientX, e.clientY);
       });
       window.addEventListener('mousemove', e => {
@@ -12406,14 +12473,18 @@ function renderLocatePracticeModal() {
       let lastTouchAt = 0;
       btnA.addEventListener('touchstart', e => {
         e.preventDefault();
+        e.stopPropagation();
         lastTouchAt = Date.now();
+        markHandheldTouch();
         btnA.classList.add('pressed');
         window.triggerMobileActionA();
       }, { passive: false });
-      btnA.addEventListener('touchend', () => btnA.classList.remove('pressed'));
+      btnA.addEventListener('touchend', e => { e.stopPropagation(); markHandheldTouch(); btnA.classList.remove('pressed'); });
       btnA.addEventListener('touchcancel', () => btnA.classList.remove('pressed'));
       btnA.addEventListener('click', e => {
         e.preventDefault();
+        e.stopPropagation();
+        markHandheldTouch();
         if (Date.now() - lastTouchAt < 450) return;
         window.triggerMobileActionA();
       });
@@ -12424,14 +12495,18 @@ function renderLocatePracticeModal() {
       let lastTouchAtB = 0;
       btnB.addEventListener('touchstart', e => {
         e.preventDefault();
+        e.stopPropagation();
         lastTouchAtB = Date.now();
+        markHandheldTouch();
         btnB.classList.add('pressed');
         window.triggerMobileActionB();
       }, { passive: false });
-      btnB.addEventListener('touchend', () => btnB.classList.remove('pressed'));
+      btnB.addEventListener('touchend', e => { e.stopPropagation(); markHandheldTouch(); btnB.classList.remove('pressed'); });
       btnB.addEventListener('touchcancel', () => btnB.classList.remove('pressed'));
       btnB.addEventListener('click', e => {
         e.preventDefault();
+        e.stopPropagation();
+        markHandheldTouch();
         if (Date.now() - lastTouchAtB < 450) return;
         window.triggerMobileActionB();
       });

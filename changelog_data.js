@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.3.5';
+  const APP_VERSION = '0.3.6';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.3.6',
+      date: '03/12/2026',
+      title: '📱 Tinh Chỉnh Joystick Xoay Ngang, Chống Nhầm Click-To-Walk & Thu Gọn Chữ Hội Thoại / Battle Mobile!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: 'Nâng vị trí Joystick Pixel & cụm nút A/B cao hơn 36–40px khỏi mép dưới khi xoay ngang điện thoại (thoát hẳn thanh vuốt Home iOS/Android) và giảm vùng chết (deadzone) để kéo đi xuống cực nhạy!' },
+        { tag: 'SỬA LỖI', text: 'Chặn triệt để lỗi nhầm cảm ứng Joystick/Nút A với Click-to-Walk trên bản đồ bằng vùng đệm chống nhầm +28px quanh tay cầm và khóa sự kiện click giả trong 420ms sau khi nhả tay!' },
+        { tag: 'CẢI TIẾN', text: 'Thu gọn toàn bộ kích thước chữ, khung thoại NPC, khung đấu Boss/Bụi cỏ (hiển thị lưới đáp án 2×2 gọn đẹp khi xoay ngang, sân đấu thu gọn để khỏi phải cuộn nhiều) chuẩn cỡ màn hình điện thoại!' }
+      ]
+    },
     {
       version: '0.3.5',
       date: '03/12/2026',
       title: '📱 Bộ Khung Handheld Mobile Riêng + Joystick Pixel + Nút Đỏ A (Space) + Icon iOS/Android!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Thiết kế riêng bộ khung máy chơi game cầm tay 16-bit (TECHZONE POCKET 16) cho điện thoại: màn hình game nằm gọn rõ nét phía trên, thanh công cụ mini 7 nút không tràn màn hình, HUD & hộp thoại thu gọn siêu thoáng, tự động thu gọn Chat để không che map!' },
         { tag: 'MỚI', text: 'Thêm Joystick Pixel 16-bit cảm ứng đa điểm (hỗ trợ vừa di chuyển vừa bấm nút, đẩy hết biên tự động Chạy nhanh Sprint!) và Nút A màu đỏ Pixel to rõ có chức năng y hệt phím Space (nói chuyện, tương tác, mở shop, qua thoại) kèm nút B đóng/hủy!' },
