@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.3.0';
+  const APP_VERSION = '0.3.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.3.1',
+      date: '02/12/2026',
+      title: 'Avatar Người Chơi Trên Mini-Map & Bản Đồ Rộng + Dịch Chuyển Tới Đồng Đội 1 Click!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Mini-Map góc trên phải nay hiển thị trực tiếp avatar khuôn mặt pixel mini của BẠN (viền vàng) và từng đồng đội Online cùng Zone (viền xanh ngọc) thay vì chấm vuông đơn điệu!' },
+        { tag: 'MỚI', text: 'Bản Đồ Thế Giới Rộng hiển thị avatar pixel nhấp nhô của bạn và tất cả đồng đội đang ở từng khu vực, kèm thanh [🌀 Bay tới đồng đội] bấm 1 phát dịch chuyển thẳng tới chỗ bạn bè!' },
+        { tag: 'CẢI TIẾN', text: 'Gỡ bỏ bộ file âm thanh giọng đọc để game & GitHub Pages tải siêu nhẹ, mượt mà hơn.' }
+      ]
+    },
     {
       version: '0.3.0',
       date: '02/12/2026',
       title: 'Dạng Câu Hỏi Mới: 🎯 Tô Đen Code Thật (File .py Full) + Diệt Tận Gốc Autofill Chat!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Ra mắt dạng câu hỏi sát buổi chấm thật nhất: 🎯 TÔ ĐEN CODE THẬT — mở nguyên file .py full từ đồ án (reports.py 2.237 dòng, deps.py, auth.py, users.py, employees.py, attendances.py), đề hỏi chức năng nào thì bạn kéo chuột bôi đen (hoặc click chọn dòng) đúng đoạn code đó!' },
         { tag: 'MỚI', text: 'Thêm mục [🎯 Luyện Tô Đen Code Thật] trong ⚙️ Cài Đặt gồm trọn bộ 16 bài full-file cho cả 4 thành viên (Thông, Hải, Bảo, Kiên — thưởng +20 Xu & +30 XP/bài mới) và tích hợp sẵn vào bụi cỏ các Zone 2–6!' },

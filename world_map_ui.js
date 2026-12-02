@@ -283,37 +283,72 @@
       }
     }
 
-    // 3. Draw all 8 region nodes
+    // Helper: Map Zone 98 (Pet Shop interior) onto Zone 2 node on the continent map
+    const mapZoneToNodeId = zid => (zid === 98 ? 2 : zid);
+    const drawMiniFacePin = (spr, cx, cy, borderCol, bgCol, sz, nameShort) => {
+      const x0 = Math.round(cx - sz / 2), y0 = Math.round(cy - sz / 2);
+      g.fillStyle = '#020617'; g.fillRect(x0 - 2, y0 - 2, sz + 4, sz + 4);
+      g.fillStyle = borderCol; g.fillRect(x0 - 1, y0 - 1, sz + 2, sz + 2);
+      g.fillStyle = bgCol; g.fillRect(x0, y0, sz, sz);
+      if (spr) {
+        g.drawImage(spr, 0, 0, spr.width, Math.floor(spr.height * 0.58), x0, y0, sz, sz);
+      }
+      if (nameShort) {
+        g.font = '900 8px Segoe UI, sans-serif';
+        const nw = Math.ceil(g.measureText(nameShort).width) + 6;
+        g.fillStyle = 'rgba(2,6,23,0.88)';
+        g.fillRect(Math.round(cx - nw / 2), y0 - 11, nw, 10);
+        g.fillStyle = borderCol;
+        g.textAlign = 'center';
+        g.fillText(nameShort, Math.round(cx), y0 - 3);
+      }
+    };
+
+    // 3. Draw all 8 region nodes + live mini pixel avatars of YOU & ALL Online teammates!
+    const curNodeId = mapZoneToNodeId(curZoneId);
     for (const node of NODE_LAYOUT) {
       const unlocked = isZoneUnlockedOnMap(node.id);
       const beaten = Boolean(badges[node.id]);
-      const isCur = curZoneId === node.id;
+      const isCur = curNodeId === node.id;
       const isHover = _wmHoverId === node.id;
       drawRegionLandmark(g, node, unlocked, beaten, isCur, isHover);
 
-      // Draw pulsing Online Teammates indicator if any friends are in this zone!
+      // Draw crisp mini pixel avatars of Online Teammates currently in this zone!
       if (typeof remotePlayers !== 'undefined' && remotePlayers) {
-        const friendsHere = Object.values(remotePlayers).filter(rp => rp.zoneId === node.id && Date.now() - rp.lastSeen < 45000);
+        const friendsHere = Object.values(remotePlayers).filter(rp => mapZoneToNodeId(rp.zoneId) === node.id && Date.now() - rp.lastSeen < 45000);
         if (friendsHere.length > 0) {
-          const fx = node.x - 22, fy = node.y - 16;
-          g.fillStyle = '#15803d'; g.fillRect(fx - 4, fy - 5, 22, 13);
-          g.strokeStyle = '#86efac'; g.lineWidth = 1.5; g.strokeRect(fx - 4, fy - 5, 22, 13);
-          g.fillStyle = '#fff'; g.font = '900 8.5px Segoe UI'; g.textAlign = 'center';
-          g.fillText(`👥${friendsHere.length}`, fx + 7, fy + 4);
+          const maxShow = Math.min(4, friendsHere.length);
+          const bobF = Math.round(Math.sin(_wmTick * 0.14 + node.id) * 2);
+          for (let i = 0; i < maxShow; i++) {
+            const rp = friendsHere[i];
+            let pSpr = null;
+            if (typeof getFramesForAvatar === 'function') {
+              const pf = getFramesForAvatar(rp.avatarCfg, rp.preset);
+              pSpr = pf && pf.down ? pf.down[0] : null;
+            }
+            const spreadX = (i - (maxShow - 1) / 2) * 20;
+            const px = node.x + (isCur ? -24 - i * 18 : spreadX);
+            const py = node.y - 24 + bobF;
+            const shortNm = (rp.displayName || '').split(' ').slice(-1)[0];
+            drawMiniFacePin(pSpr, px, py, '#4ade80', '#064e3b', 16, isHover ? shortNm : '');
+          }
+          if (friendsHere.length > maxShow) {
+            const bx = node.x - 26, by = node.y - 10;
+            g.fillStyle = '#15803d'; g.fillRect(bx - 6, by - 6, 20, 12);
+            g.strokeStyle = '#86efac'; g.lineWidth = 1.5; g.strokeRect(bx - 6, by - 6, 20, 12);
+            g.fillStyle = '#fff'; g.font = '900 8px Segoe UI'; g.textAlign = 'center';
+            g.fillText(`+${friendsHere.length - maxShow}`, bx + 4, by + 3);
+          }
         }
       }
 
-      // Draw live bobbing Hero Marker on current location!
+      // Draw live bobbing Hero Avatar Pin on current location!
       if (isCur) {
         const bob = Math.round(Math.sin(_wmTick * 0.16) * 3);
         let heroSpr = null;
         if (typeof getMyHeroFrames === 'function') heroSpr = getMyHeroFrames().down[0];
         else if (typeof HERO_FRAMES !== 'undefined') heroSpr = HERO_FRAMES.down[0];
-        if (heroSpr) {
-          g.drawImage(heroSpr, node.x - 14, node.y - 40 + bob, 28, 34);
-        } else {
-          g.fillStyle = '#38bdf8'; g.fillRect(node.x - 5, node.y - 30 + bob, 10, 10);
-        }
+        drawMiniFacePin(heroSpr, node.x, node.y - 26 + bob, '#facc15', '#1e3a8a', 20, 'BẠN');
       }
     }
 
@@ -335,24 +370,69 @@
     }
   }
 
+  window.teleportToOnlinePeer = function (handle) {
+    if (typeof remotePlayers === 'undefined' || !remotePlayers[handle]) return;
+    const rp = remotePlayers[handle];
+    const targetZoneId = rp.zoneId;
+    const unlocked = targetZoneId === 98 ? isZoneUnlockedOnMap(2) : isZoneUnlockedOnMap(targetZoneId);
+    if (!unlocked) {
+      if (typeof SFX !== 'undefined') SFX.wrong();
+      if (typeof showZoneToast === 'function') showZoneToast(`🔒 ${rp.displayName} đang ở Zone ${targetZoneId} (chưa mở khóa)!`);
+      return;
+    }
+    const zones = getZonesSafe();
+    const z = zones.find(x => x.id === targetZoneId);
+    if (!z) return;
+    if (typeof closeModal === 'function') closeModal('modal-questmap');
+    if (typeof warpToZone === 'function') {
+      // Land right near the teammate if outdoors on valid tile, otherwise zone spawn!
+      let tx = z.spawn.x, ty = z.spawn.y;
+      const rx = Math.round(rp.rx), ry = Math.round(rp.ry);
+      if (!z.isIndoor && z.map && z.map[ry] && z.map[ry][rx] && !['#', '-', 'L', 'T', 'G'].includes(z.map[ry][rx])) {
+        tx = rx; ty = ry;
+      }
+      warpToZone(z.id, tx, ty, z.isClassroom || z.isPetShopRoom ? 'up' : 'down');
+    }
+  };
+
   function updateWorldMapInfoBar(nodeId) {
     const bar = document.getElementById('world-map-info');
     if (!bar) return;
     const zones = getZonesSafe();
     const curId = (typeof save !== 'undefined' && save) ? save.zoneId : 0;
-    const targetId = nodeId !== null ? nodeId : curId;
+    const targetId = nodeId !== null ? nodeId : (curId === 98 ? 2 : curId);
     const z = zones.find(x => x.id === targetId);
     if (!z) return;
     const unlocked = isZoneUnlockedOnMap(targetId);
 
+    const peersAll = (typeof remotePlayers !== 'undefined' && remotePlayers)
+      ? Object.values(remotePlayers).filter(rp => Date.now() - rp.lastSeen < 45000)
+      : [];
+    const peersHere = peersAll.filter(rp => (rp.zoneId === 98 ? 2 : rp.zoneId) === targetId);
+    const peersHereHtml = peersHere.length
+      ? ` • <span style="color:#4ade80;">👥 ${peersHere.map(p => (p.displayName || '').split(' ').slice(-1)[0] + (p.zoneId === 98 ? ' (🐾)' : '')).join(', ')}</span>`
+      : '';
+
+    const quickPeersHtml = peersAll.length > 0
+      ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #334155;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:0.72rem;color:#94a3b8;font-weight:900;">🌀 Bay tới đồng đội:</span>
+          ${peersAll.map(rp => {
+            const zLbl = rp.zoneId === 0 ? 'Nhà' : (rp.zoneId === 99 ? 'Phòng Thi' : (rp.zoneId === 98 ? 'Pet Shop' : 'Z' + rp.zoneId));
+            const ok = rp.zoneId === 98 ? isZoneUnlockedOnMap(2) : isZoneUnlockedOnMap(rp.zoneId);
+            const nm = (rp.displayName || '').split(' ').slice(-1)[0];
+            return `<button type="button" class="c-btn sm ${ok ? 'mint' : 'white'}" style="padding:2px 8px;font-size:0.72rem;${ok ? '' : 'opacity:0.6;'}" onclick="teleportToOnlinePeer('${rp.handle}')">${ok ? '🟢' : '🔒'} ${nm} (${zLbl})</button>`;
+          }).join('')}
+        </div>`
+      : '';
+
     if (!unlocked) {
       const prevZ = zones.find(x => x.id === targetId - 1);
-      bar.innerHTML = `<span style="color:#fda4af;">🔒 <strong>${z.code} • ${z.name}</strong> đang bị khóa!</span> — Hãy đánh bại Boss <strong>${prevZ?.boss?.name || 'khu vực trước'}</strong> ở <strong>${prevZ?.code || 'Zone trước'}</strong> để mở khóa.`;
+      bar.innerHTML = `<div><span style="color:#fda4af;">🔒 <strong>${z.code} • ${z.name}</strong> đang bị khóa!</span>${peersHereHtml} — Hạ Boss <strong>${prevZ?.boss?.name || 'vòng trước'}</strong> ở <strong>${prevZ?.code || 'Zone trước'}</strong> để mở khóa.</div>${quickPeersHtml}`;
       return;
     }
-    const isHere = targetId === curId;
+    const isHere = (curId === 98 ? 2 : curId) === targetId;
     const bossTag = z.boss ? (save.badges?.[z.id] ? ` • ✅ Đã hạ ${z.boss.name}` : ` • ⚔️ Boss: ${z.boss.name}`) : '';
-    bar.innerHTML = `<span style="color:#fef08a;">📍 <strong>${z.code} • ${z.name}</strong></span>${bossTag} ${isHere ? '<span style="color:#4ade80;font-weight:900;">(Đang đứng ở đây)</span>' : '<span style="color:#7dd3fc;font-weight:900;">— Click để dịch chuyển ngay! 🌀</span>'}`;
+    bar.innerHTML = `<div><span style="color:#fef08a;">📍 <strong>${z.code} • ${z.name}</strong></span>${bossTag}${peersHereHtml} ${isHere ? '<span style="color:#4ade80;font-weight:900;">(Đang ở đây)</span>' : '<span style="color:#7dd3fc;font-weight:900;">— Click để dịch chuyển ngay! 🌀</span>'}</div>${quickPeersHtml}`;
   }
 
   function hitTestWorldMap(e) {

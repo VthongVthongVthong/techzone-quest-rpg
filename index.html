@@ -8,10 +8,10 @@
   <meta http-equiv="Expires" content="0" />
   <title>TechZone Quest</title>
   <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="./manifest.json?v=0.3.0-mx69sr95" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.0-mx69sr95" />
+  <link rel="manifest" href="./manifest.json?v=0.3.1-mx6a3iw6" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.1-mx6a3iw6" />
   <script>
-    window.APP_BUILD_ID = "0.3.0-mx69sr95";
+    window.APP_BUILD_ID = "0.3.1-mx6a3iw6";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1517,7 +1517,6 @@
     <div class="settings-grid">
       <button class="c-btn sm white" id="btn-bgm">🎵 Nhạc: Bật</button>
       <button class="c-btn sm white" id="btn-sfx">🔊 SFX: Bật</button>
-      <button class="c-btn sm white" id="btn-voice">🎙️ Giọng Đọc: Bật</button>
       <button class="c-btn sm coral" onclick="closeModal('modal-settings');openLocatePracticeModal()">🎯 Luyện Tô Đen Code Thật</button>
       <button class="c-btn sm" id="btn-skin" onclick="closeModal('modal-settings')">🎨 Tùy Chỉnh Skin</button>
       <button class="c-btn sm blue" id="btn-lobby" onclick="closeModal('modal-settings')">📘 Khóa Học &amp; Phòng</button>
@@ -1937,17 +1936,16 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.3.0-mx69sr95 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.3.1-mx6a3iw6 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.3.0-mx69sr95"></script>
-<script src="./courses_data.js?v=0.3.0-mx69sr95"></script>
-<script src="./exam_bank.js?v=0.3.0-mx69sr95"></script>
-<script src="./member_db_guides.js?v=0.3.0-mx69sr95"></script>
-<script src="./code_previews.js?v=0.3.0-mx69sr95"></script>
-<script src="./changelog_data.js?v=0.3.0-mx69sr95"></script>
-<script src="./world_map_ui.js?v=0.3.0-mx69sr95"></script>
-<script src="./voice_manifest.js?v=0.3.0-mx69sr95"></script>
-<script src="./locate_files.js?v=0.3.0-mx69sr95"></script>
+<script src="./config.js?v=0.3.1-mx6a3iw6"></script>
+<script src="./courses_data.js?v=0.3.1-mx6a3iw6"></script>
+<script src="./exam_bank.js?v=0.3.1-mx6a3iw6"></script>
+<script src="./member_db_guides.js?v=0.3.1-mx6a3iw6"></script>
+<script src="./code_previews.js?v=0.3.1-mx6a3iw6"></script>
+<script src="./changelog_data.js?v=0.3.1-mx6a3iw6"></script>
+<script src="./world_map_ui.js?v=0.3.1-mx6a3iw6"></script>
+<script src="./locate_files.js?v=0.3.1-mx6a3iw6"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -3962,7 +3960,6 @@ function openExamModal() {
 
 function closeExamModal() {
   stopExamSpeech();
-  if (typeof VOICE_PLAYER !== 'undefined') VOICE_PLAYER.stop();
   examModalOpen = false;
   closeModal('modal-exam');
   if (typeof myActivity !== 'undefined') { myActivity = 'idle'; if (typeof broadcastMyState === 'function') broadcastMyState(); }
@@ -4413,7 +4410,7 @@ function renderExamScreen() {
       <div class="mastery-bar" style="margin-bottom:10px;"><div class="mastery-fill" style="width:${pctDone}%"></div></div>
 
       <div style="background:#fffbeb;border:2.5px solid var(--ink);border-radius:12px;padding:12px 14px;font-size:0.95rem;font-weight:800;line-height:1.5;margin-bottom:8px;">
-        👩‍🏫 <span style="color:#b91c1c;">Cô Giáo hỏi:</span> ${esc(qObj.q)} ${typeof makeVoiceReplayBtnHtml === 'function' ? makeVoiceReplayBtnHtml(qObj.q, '🔊 Nghe') : ''}
+        👩‍🏫 <span style="color:#b91c1c;">Cô Giáo hỏi:</span> ${esc(qObj.q)}
       </div>
       <div id="exam-preview-slot"></div>
 
@@ -4436,10 +4433,6 @@ function renderExamScreen() {
       const activeCourse = (typeof getCourse === 'function') ? getCourse() : { docs: typeof CODE_LIBRARY !== 'undefined' ? CODE_LIBRARY : [] };
       const qCourse = (window.RPG_COURSES && qObj.course) ? (window.RPG_COURSES.find(c => c.slug === qObj.course) || activeCourse) : activeCourse;
       window.mountCodePreviewControl(document.getElementById('exam-preview-slot'), qObj, qCourse, {});
-    }
-    if (!existingRec && typeof VOICE_PLAYER !== 'undefined' && examState._spokenQ !== qObj.q) {
-      examState._spokenQ = qObj.q;
-      VOICE_PLAYER.speak(qObj.q);
     }
     return;
   }
@@ -4497,7 +4490,7 @@ function renderExamScreen() {
       </div>
 
       <div style="background:#fff1f2;border:2.5px solid #be123c;border-radius:12px;padding:12px 14px;font-size:0.94rem;font-weight:800;line-height:1.5;margin-bottom:8px;">
-        👩‍🏫 <span style="color:#be123c;">Câu Hỏi Thử Thách (${esc(ch.topic)}):</span> ${typeof makeVoiceReplayBtnHtml === 'function' ? makeVoiceReplayBtnHtml(ch.q, '🔊 Nghe') : ''}<br>${esc(ch.q)}
+        👩‍🏫 <span style="color:#be123c;">Câu Hỏi Thử Thách (${esc(ch.topic)}):</span><br>${esc(ch.q)}
       </div>
       <div id="exam-ch-preview-slot"></div>
 
@@ -4524,10 +4517,6 @@ function renderExamScreen() {
       const activeCourse = (typeof getCourse === 'function') ? getCourse() : { docs: typeof CODE_LIBRARY !== 'undefined' ? CODE_LIBRARY : [] };
       const chCourse = (window.RPG_COURSES && ch.course) ? (window.RPG_COURSES.find(c => c.slug === ch.course) || activeCourse) : activeCourse;
       window.mountCodePreviewControl(document.getElementById('exam-ch-preview-slot'), ch, chCourse, {});
-    }
-    if (!chRec && typeof VOICE_PLAYER !== 'undefined' && examState._spokenQ !== ch.q) {
-      examState._spokenQ = ch.q;
-      VOICE_PLAYER.speak(ch.q);
     }
     return;
   }
@@ -6781,12 +6770,24 @@ function drawWorld(dt60 = 1) {
     ctx.drawImage(getMiniMapStaticCanvas(z, cols, rows, ms), mx, my);
     z.npcs.forEach(n => { ctx.fillStyle = n.isShop ? '#fb7185' : (save.talkedNpcs[n.id] ? '#4ade80' : '#facc15'); ctx.fillRect(mx + n.x * ms - 1, my + n.y * ms - 1, 5, 5); });
     if (z.boss && Math.floor(tick / 14) % 2 === 0) { ctx.fillStyle = m.ready ? '#ef4444' : '#94a3b8'; ctx.fillRect(mx + z.boss.x * ms - 1, my + z.boss.y * ms - 1, 6, 6); }
+    const drawMiniAvatar = (spr, cx, cy, borderCol, bgCol, sz = 12) => {
+      const x0 = Math.round(Math.max(mx, Math.min(mx + mw - sz, cx - sz / 2)));
+      const y0 = Math.round(Math.max(my, Math.min(my + mh - sz, cy - sz / 2)));
+      ctx.fillStyle = '#020617'; ctx.fillRect(x0 - 2, y0 - 2, sz + 4, sz + 4);
+      ctx.fillStyle = borderCol; ctx.fillRect(x0 - 1, y0 - 1, sz + 2, sz + 2);
+      ctx.fillStyle = bgCol; ctx.fillRect(x0, y0, sz, sz);
+      if (spr) {
+        ctx.drawImage(spr, 0, 0, spr.width, Math.floor(spr.height * 0.58), x0, y0, sz, sz);
+      }
+    };
     Object.values(remotePlayers).forEach(rp => {
       if (rp.zoneId === save.zoneId && Date.now() - rp.lastSeen < 45000) {
-        ctx.fillStyle = '#4ade80'; ctx.fillRect(mx + Math.round(rp.rx) * ms - 1, my + Math.round(rp.ry) * ms - 1, 5, 5);
+        const pFrames = getFramesForAvatar(rp.avatarCfg, rp.preset);
+        drawMiniAvatar(pFrames && pFrames.down ? pFrames.down[0] : null, mx + rp.rx * ms + 1, my + rp.ry * ms + 1, '#4ade80', '#064e3b', 12);
       }
     });
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(mx + Math.round(rx) * ms - 1, my + Math.round(ry) * ms - 1, 5, 5);
+    const myFrames = getMyHeroFrames();
+    drawMiniAvatar(myFrames && myFrames.down ? myFrames.down[0] : null, mx + rx * ms + 1, my + ry * ms + 1, '#facc15', '#1e3a8a', 13);
     ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Segoe UI'; ctx.textAlign = 'center';
     ctx.fillText(`🗺️ MAP (CLICK)`, mx + mw / 2, my + mh + 11);
   }
@@ -6975,9 +6976,7 @@ function battleWinTurn(exp, bonus = 0) {
     window.mountCodePreviewControl(document.getElementById('btl-preview-slot'), encNow, getCourse(), {});
   }
   const fb = document.getElementById('btl-fb'); fb.className = 'fb-box ok';
-  const vBtn = typeof makeVoiceReplayBtnHtml === 'function' ? makeVoiceReplayBtnHtml(exp, '🔊 Nghe Giải Thích') : '';
-  fb.innerHTML = `💥 <strong>CHIÊU THỨC TRÚNG ĐÍCH!</strong> ${bonus ? `(+${bonus} Xu Hardcore!) ` : ''}${vBtn}<br>${exp}`;
-  if (typeof VOICE_PLAYER !== 'undefined') VOICE_PLAYER.speak(exp);
+  fb.innerHTML = `💥 <strong>CHIÊU THỨC TRÚNG ĐÍCH!</strong> ${bonus ? `(+${bonus} Xu Hardcore!) ` : ''}<br>${exp}`;
   linkifyCodeChips(fb); renderBattleHud();
   const isLast = btl.idx >= btl.encounters.length - 1;
   document.getElementById('btl-next-wrap').innerHTML = `<button class="c-btn mint" id="btl-go-next">${btl.isWild ? '⚡ Thu Thập +1 Năng Lượng!' : (isLast ? '🏆 Nhận Huy Hiệu & Qua Vòng!' : 'Đòn Tiếp Theo →')}</button>`;
@@ -6991,19 +6990,15 @@ function battleLoseTurn(wrongSummary, canRetry) {
   const fb = document.getElementById('btl-fb'), enc = btl.encounters[btl.idx];
   save.wrongCount = (save.wrongCount || 0) + 1;
   const coachNote = enc.coach || `${enc.exp} Hãy mở lại <strong>📚 Kho Code &amp; DB</strong> để đối chiếu code thật trước khi làm lại!`;
-  const speakWrongTxt = enc.coach || enc.exp;
-  const vWrongBtn = typeof makeVoiceReplayBtnHtml === 'function' ? makeVoiceReplayBtnHtml(speakWrongTxt, '🔊 Nghe Giải Thích') : '';
   if (btl.shield) {
     btl.shield = false; SFX.coin(); fb.className = 'fb-box ok';
-    fb.innerHTML = `🛡️ <strong>KHIÊN ĐÃ ĐỠ ĐÒN (KHÔNG MẤT ❤️), NHƯNG PHẢI SỬA LỖI NGAY!</strong>${vWrongBtn}<div class="coach-tip">${wrongSummary}<br>${coachNote}</div>`;
-    if (typeof VOICE_PLAYER !== 'undefined') VOICE_PLAYER.speak(speakWrongTxt);
+    fb.innerHTML = `🛡️ <strong>KHIÊN ĐÃ ĐỠ ĐÒN (KHÔNG MẤT ❤️), NHƯNG PHẢI SỬA LỖI NGAY!</strong><div class="coach-tip">${wrongSummary}<br>${coachNote}</div>`;
     linkifyCodeChips(fb); renderBattleHud();
     if (!canRetry) showRetryBtn(); return;
   }
   btl.combo = 0; btl.heroHp = Math.max(0, btl.heroHp - 1);
   SFX.wrong(); animBattle('hero'); fb.className = 'fb-box bad';
-  fb.innerHTML = `<div class="coach-head">👨‍🏫 GIA SƯ 1 KÈM 1 — CHỈNH LỖI NGAY (MẤT 1 ❤️) ${vWrongBtn}</div><div>❌ <strong>Lỗi vừa gặp:</strong> ${wrongSummary}</div><div class="coach-tip"><strong>✅ Cách hiểu &amp; trả lời chuẩn trước mặt cô:</strong><br>${coachNote}</div>`;
-  if (typeof VOICE_PLAYER !== 'undefined') VOICE_PLAYER.speak(speakWrongTxt);
+  fb.innerHTML = `<div class="coach-head">👨‍🏫 GIA SƯ 1 KÈM 1 — CHỈNH LỖI NGAY (MẤT 1 ❤️)</div><div>❌ <strong>Lỗi vừa gặp:</strong> ${wrongSummary}</div><div class="coach-tip"><strong>✅ Cách hiểu &amp; trả lời chuẩn trước mặt cô:</strong><br>${coachNote}</div>`;
   linkifyCodeChips(fb); renderBattleHud();
   if (btl.heroHp <= 0) {
     btl.answered = true; renderBattleHud();
@@ -7024,9 +7019,7 @@ function renderBattleEncounter() {
   const enc = btl.encounters[btl.idx];
   const tag = document.getElementById('btl-tag'), qEl = document.getElementById('btl-q'), body = document.getElementById('btl-body');
   document.getElementById('btl-fb').className = 'fb-box'; document.getElementById('btl-next-wrap').innerHTML = '';
-  const vQBtn = typeof makeVoiceReplayBtnHtml === 'function' ? makeVoiceReplayBtnHtml(enc.q, '🔊 Nghe') : '';
-  qEl.innerHTML = esc(enc.q) + vQBtn;
-  if (typeof VOICE_PLAYER !== 'undefined') VOICE_PLAYER.speak(enc.q);
+  qEl.textContent = enc.q;
   if (typeof window.mountCodePreviewControl === 'function') {
     const maskTokens = enc.type === 'cloze' ? (enc.blanks || []) : (enc.type === 'typing' ? (enc.mustHave || []) : null);
     window.mountCodePreviewControl(document.getElementById('btl-preview-slot'), enc, getCourse(), { maskTokens });
@@ -7120,7 +7113,6 @@ function renderBattleEncounter() {
 }
 
 function concludeBattle(won) {
-  if (typeof VOICE_PLAYER !== 'undefined') VOICE_PLAYER.stop();
   const z = btl.zone, isWild = btl.isWild, enc0 = btl.encounters[0];
   closeModal('modal-battle'); battleOpen = false; myActivity = 'idle'; broadcastMyState();
   if (typeof BGM !== 'undefined') BGM.syncContext({ z: getZone(), battleOpen: false, btl: null, examModalOpen, dn: getDayNightState() });
@@ -7156,7 +7148,7 @@ function concludeBattle(won) {
   }
 }
 
-document.getElementById('btn-flee').addEventListener('click', () => { if (typeof VOICE_PLAYER !== 'undefined') VOICE_PLAYER.stop(); closeModal('modal-battle'); battleOpen = false; myActivity = 'idle'; broadcastMyState(); });
+document.getElementById('btn-flee').addEventListener('click', () => { closeModal('modal-battle'); battleOpen = false; myActivity = 'idle'; broadcastMyState(); });
 document.getElementById('btl-heal').addEventListener('click', () => { if (!btl || save.items.heal <= 0 || btl.heroHp >= MAX_HERO_HP) return; save.items.heal--; btl.heroHp++; SFX.coin(); persistSave(); renderBattleHud(); });
 document.getElementById('btl-shield-btn').addEventListener('click', () => { if (!btl || save.items.shield <= 0 || btl.shield) return; save.items.shield--; btl.shield = true; SFX.coin(); persistSave(); renderBattleHud(); });
 document.getElementById('btl-hint').addEventListener('click', () => {
@@ -10733,196 +10725,6 @@ function drawPetShopInteriorRoom(ctx, z, cols, rows, ox, oy, tickNow) {
 }
 
 // =========================================================================
-// TECHZONE QUEST — VITERBOX CLONED VOICE NARRATOR ENGINE
-// Plays pre-rendered cloned-voice MP3s for questions & right/wrong explanations,
-// with automatic BGM ducking, replay button, and Settings ON/OFF toggle!
-// =========================================================================
-let voiceOn = true;
-try {
-  const savedV = localStorage.getItem('tz_voice_on');
-  if (savedV === '0') voiceOn = false;
-} catch {}
-
-function stripHtmlForVoice(s) {
-  return String(s || '')
-    .replace(/<br\s*\/?>/gi, '. ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, 'và')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-// Deterministic 64-bit (dual FNV-1a 32-bit) key — identical to extract_voice_jobs.mjs
-function voiceTextKey(raw) {
-  const s = stripHtmlForVoice(raw);
-  if (!s) return '';
-  let h1 = 0x811c9dc5;
-  let h2 = 0x01000193;
-  for (let i = 0; i < s.length; i++) {
-    const c = s.charCodeAt(i);
-    h1 ^= c;
-    h1 = Math.imul(h1, 0x01000193) >>> 0;
-    h2 ^= (c + (i & 255));
-    h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
-  }
-  return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
-}
-
-function getVoiceClipsBaseUrl() {
-  try {
-    if (typeof location !== 'undefined' && /game_van_dap_hrm\.html$/i.test(location.pathname || '')) {
-      return './rpg_online/voice/clips/';
-    }
-  } catch {}
-  return (typeof window !== 'undefined' && window.VOICE_CLIPS_BASE) ? window.VOICE_CLIPS_BASE : './voice/clips/';
-}
-
-function duckBgmForVoice(ducking) {
-  try {
-    if (typeof _bgmBus !== 'undefined' && _bgmBus && typeof actx !== 'undefined' && actx && typeof bgmOn !== 'undefined' && bgmOn) {
-      _bgmBus.gain.setTargetAtTime(ducking ? 0.042 : 0.16, actx.currentTime, 0.08);
-    }
-  } catch {}
-}
-
-const VOICE_PLAYER = {
-  audio: null,
-  lastText: '',
-  lastKey: '',
-
-  hasClip(rawText) {
-    const key = voiceTextKey(rawText);
-    if (!key) return false;
-    return typeof window !== 'undefined' && window.VOICE_CLIP_SET && window.VOICE_CLIP_SET.has(key);
-  },
-
-  stop() {
-    if (this.audio) {
-      try {
-        this.audio.pause();
-        this.audio.currentTime = 0;
-        this.audio.onended = null;
-        this.audio.onerror = null;
-      } catch {}
-      this.audio = null;
-    }
-    duckBgmForVoice(false);
-  },
-
-  speak(rawText, force = false) {
-    if (!rawText) return false;
-    this.lastText = rawText;
-    const key = voiceTextKey(rawText);
-    this.lastKey = key;
-    if (!force && !voiceOn) return false;
-    if (!key) return false;
-    if (typeof window !== 'undefined' && window.VOICE_CLIP_SET && !window.VOICE_CLIP_SET.has(key)) {
-      return false;
-    }
-    this.stop();
-    try {
-      const url = getVoiceClipsBaseUrl() + key + '.mp3';
-      const a = new Audio(url);
-      a.volume = 0.96;
-      this.audio = a;
-      duckBgmForVoice(true);
-      a.onended = () => {
-        if (this.audio === a) {
-          this.audio = null;
-          duckBgmForVoice(false);
-        }
-      };
-      a.onerror = () => {
-        if (this.audio === a) {
-          this.audio = null;
-          duckBgmForVoice(false);
-        }
-      };
-      const p = a.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {
-          if (this.audio === a) {
-            this.audio = null;
-            duckBgmForVoice(false);
-          }
-        });
-      }
-      return true;
-    } catch {
-      duckBgmForVoice(false);
-      return false;
-    }
-  },
-
-  replay(rawText) {
-    return this.speak(rawText || this.lastText, true);
-  }
-};
-
-function syncVoiceButtonUi() {
-  const b = typeof document !== 'undefined' ? document.getElementById('btn-voice') : null;
-  if (!b) return;
-  b.textContent = voiceOn ? '🎙️ Giọng Đọc: Bật' : '🔇 Giọng Đọc: Tắt';
-}
-
-function setVoiceEnabled(on) {
-  voiceOn = Boolean(on);
-  try { localStorage.setItem('tz_voice_on', voiceOn ? '1' : '0'); } catch {}
-  syncVoiceButtonUi();
-  if (!voiceOn) {
-    VOICE_PLAYER.stop();
-  } else if (typeof SFX !== 'undefined' && SFX.coin) {
-    SFX.coin();
-  }
-}
-
-function makeVoiceReplayBtnHtml(rawText, label = '🔊 Nghe') {
-  if (!rawText || !VOICE_PLAYER.hasClip(rawText)) return '';
-  const safeKey = voiceTextKey(rawText);
-  return `<button type="button" class="c-btn sm white" style="padding:2px 8px;font-size:0.72rem;margin-left:6px;vertical-align:middle;" onclick="VOICE_PLAYER.playByKey('${safeKey}')" title="Nghe lại giọng đọc AI">${label}</button>`;
-}
-
-VOICE_PLAYER.playByKey = function (key) {
-  if (!key) return false;
-  this.stop();
-  try {
-    const a = new Audio(getVoiceClipsBaseUrl() + key + '.mp3');
-    a.volume = 0.96;
-    this.audio = a;
-    duckBgmForVoice(true);
-    a.onended = () => { if (this.audio === a) { this.audio = null; duckBgmForVoice(false); } };
-    a.onerror = () => { if (this.audio === a) { this.audio = null; duckBgmForVoice(false); } };
-    const p = a.play();
-    if (p && typeof p.catch === 'function') p.catch(() => { if (this.audio === a) { this.audio = null; duckBgmForVoice(false); } });
-    return true;
-  } catch {
-    duckBgmForVoice(false);
-    return false;
-  }
-};
-
-function initVoiceUi() {
-  syncVoiceButtonUi();
-  const vb = typeof document !== 'undefined' ? document.getElementById('btn-voice') : null;
-  if (vb && !vb._tzVoiceBound) {
-    vb._tzVoiceBound = true;
-    vb.addEventListener('click', () => setVoiceEnabled(!voiceOn));
-  }
-}
-
-if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-  if (document.readyState === 'loading') {
-    window.addEventListener('DOMContentLoaded', initVoiceUi);
-  } else {
-    initVoiceUi();
-  }
-}
-
-// =========================================================================
 // TECHZONE QUEST — "🎯 TÔ ĐEN CODE THẬT" (FULL-FILE CODE LOCATE ENGINE)
 // Supports BOTH mouse drag text highlighting (window.getSelection) AND
 // clicking / Shift-clicking line numbers inside real full .py files!
@@ -11219,7 +11021,6 @@ function renderLocatePracticeModal() {
         }
         if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
         if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
-        if (typeof VOICE_PLAYER !== 'undefined') VOICE_PLAYER.speak(exp);
         fb.innerHTML = `<div class="fb-box ok" style="display:block;">🎯 <strong>CHUẨN XÁC 100%! (Dòng ${cur.targetStart}–${cur.targetEnd})</strong> ${first ? '<span style="color:#b45309;">(+20 Xu, +30 XP!)</span>' : ''}<br>${escLocateHtml(exp)}</div>`;
       },
       onLose: (msg) => {
