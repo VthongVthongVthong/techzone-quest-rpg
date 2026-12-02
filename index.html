@@ -713,17 +713,135 @@
     .px-badge.blue { background: #2563eb; }
     .px-badge.mint { background: #16a34a; }
 
-    /* Bottom-Left Collapsible In-Game Chat Drawer (Online) */
+    /* Bottom-Left In-Game 16-Bit RPG Chat Drawer (Online — Open by default, taller & expandable!) */
     .ig-chat-drawer {
       position: absolute; left: 10px; bottom: 10px; z-index: 14;
-      width: min(310px, calc(100% - 20px));
-      background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(5px);
-      border: 2.5px solid #60a5fa; border-radius: 12px;
-      padding: 7px 8px; color: #e2e8f0; font-size: 0.75rem;
-      box-shadow: 0 4px 0 #020617;
+      width: min(370px, calc(100% - 285px));
+      min-width: 245px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.93), rgba(23, 21, 46, 0.95));
+      backdrop-filter: blur(4px);
+      border: 3px solid #facc15;
+      box-shadow: 0 0 0 2px #020617, 0 5px 0 #020617, inset 0 1px 0 rgba(254, 240, 138, 0.25);
+      border-radius: 12px;
+      overflow: hidden;
+      color: #f8fafc; font-size: 0.78rem;
       display: none;
     }
-    .ig-chat-drawer.open { display: block; animation: popIn 0.14s ease; }
+    .ig-chat-drawer.open { display: flex; flex-direction: column; animation: popIn 0.14s ease; }
+    .ig-chat-hd {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 5px 8px;
+      background: linear-gradient(90deg, #1e3a8a, #312e81);
+      border-bottom: 2.5px solid #020617;
+      color: #fef08a; font-weight: 900; font-size: 0.72rem; letter-spacing: 0.3px;
+    }
+    .ig-chat-hd-btns { display: flex; gap: 4px; flex: none; }
+    .ig-chat-mini {
+      background: #0f172a; color: #fef08a; border: 1.5px solid #facc15;
+      border-radius: 6px; padding: 1px 6px; font-size: 0.68rem; font-weight: 900;
+      cursor: pointer; line-height: 1.3;
+    }
+    .ig-chat-mini:hover { background: #facc15; color: #0f172a; }
+    .ig-chat-body { padding: 6px 8px 7px; display: flex; flex-direction: column; gap: 5px; }
+    .ig-chat-drawer .chat-log {
+      height: 124px; overflow-y: auto;
+      background: rgba(2, 6, 23, 0.85);
+      border: 2px solid #334155; border-radius: 8px;
+      padding: 6px 8px; margin: 0;
+      font-size: 0.77rem; line-height: 1.48;
+      scrollbar-width: thin; scrollbar-color: #facc15 #0f172a;
+      transition: height 0.15s ease;
+    }
+    .ig-chat-drawer.expanded .chat-log { height: 220px; }
+    .ig-chat-drawer .chat-inp {
+      flex: 1; padding: 6px 9px; border-radius: 8px;
+      border: 2px solid #64748b; background: #0f172a; color: #fff;
+      font-family: inherit; font-size: 0.78rem; font-weight: 700; outline: none;
+    }
+    .ig-chat-drawer .chat-inp:focus { border-color: #facc15; }
+    .ig-chat-drawer #online-members-list {
+      font-size: 0.69rem; color: #bae6fd; font-weight: 800;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    @media (max-width: 780px) {
+      .ig-chat-drawer { width: min(300px, calc(100% - 20px)); bottom: 62px; }
+      .ig-chat-drawer .chat-log { height: 96px; }
+    }
+
+    /* 16-Bit Pixel RPG Hall of Fame Leaderboard */
+    .rpg-lb-modal {
+      background: linear-gradient(180deg, #1e1b4b 0%, #0f172a 100%) !important;
+      border: 4px solid #facc15 !important;
+      box-shadow: 0 0 0 3px #020617, 0 14px 36px rgba(0,0,0,0.75) !important;
+      color: #f8fafc;
+      max-width: 720px !important;
+    }
+    .rpg-lb-banner {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; margin-bottom: 12px;
+      background: linear-gradient(90deg, #b45309, #eab308, #b45309);
+      border: 3px solid #020617; border-radius: 12px;
+      box-shadow: 0 3px 0 #020617, inset 0 2px 0 rgba(255,255,255,0.35);
+      color: #17152e;
+    }
+    .rpg-lb-banner h2 { margin: 0; font-size: 1.05rem; font-weight: 900; letter-spacing: 0.3px; }
+    .rpg-lb-list { display: flex; flex-direction: column; gap: 8px; }
+    .rpg-lb-row {
+      display: grid; grid-template-columns: 44px 44px 1fr auto; gap: 10px; align-items: center;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border: 2.5px solid #475569; border-radius: 12px; padding: 8px 11px;
+      box-shadow: 0 3px 0 #020617;
+    }
+    .rpg-lb-row.rank-1 { border-color: #facc15; background: linear-gradient(90deg, rgba(250,204,21,0.18), #1e293b 48%, #0f172a); }
+    .rpg-lb-row.rank-2 { border-color: #cbd5e1; background: linear-gradient(90deg, rgba(203,213,225,0.14), #1e293b 48%, #0f172a); }
+    .rpg-lb-row.rank-3 { border-color: #f97316; background: linear-gradient(90deg, rgba(249,115,22,0.14), #1e293b 48%, #0f172a); }
+    .rpg-lb-row.is-me { box-shadow: 0 0 0 2px #38bdf8, 0 3px 0 #020617; }
+    .rpg-lb-medal {
+      width: 40px; height: 40px; border-radius: 10px;
+      border: 2.5px solid #020617; background: #0f172a;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; font-weight: 900; color: #fde047;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.15);
+    }
+    .rpg-lb-row.rank-1 .rpg-lb-medal { background: linear-gradient(180deg, #fde047, #ca8a04); color: #17152e; }
+    .rpg-lb-row.rank-2 .rpg-lb-medal { background: linear-gradient(180deg, #f1f5f9, #94a3b8); color: #17152e; }
+    .rpg-lb-row.rank-3 .rpg-lb-medal { background: linear-gradient(180deg, #fdba74, #c2410c); color: #17152e; }
+    .rpg-lb-avatar {
+      width: 40px; height: 40px; border-radius: 9px;
+      border: 2px solid #94a3b8; background: linear-gradient(180deg, #bae6fd, #e0f2fe);
+      image-rendering: pixelated; object-fit: contain; padding: 2px;
+    }
+    .rpg-lb-name { font-weight: 900; font-size: 0.92rem; color: #fff; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .rpg-lb-course {
+      display: inline-block; padding: 1px 7px; border-radius: 6px;
+      background: #312e81; border: 1.5px solid #818cf8; color: #e0e7ff;
+      font-size: 0.69rem; font-weight: 800;
+    }
+    .rpg-lb-me-tag {
+      background: #38bdf8; color: #0f172a; border-radius: 5px;
+      padding: 1px 5px; font-size: 0.64rem; font-weight: 900;
+    }
+    .rpg-lb-gems { display: flex; align-items: center; gap: 3px; margin-top: 4px; }
+    .rpg-gem {
+      width: 11px; height: 11px; border-radius: 3px;
+      border: 1.5px solid #020617; background: #334155; display: inline-block;
+    }
+    .rpg-gem.on { background: #4ade80; box-shadow: 0 0 6px rgba(74,222,128,0.65); }
+    .rpg-lb-xpbar {
+      height: 6px; background: #020617; border: 1px solid #475569;
+      border-radius: 999px; overflow: hidden; margin-top: 5px; max-width: 210px;
+    }
+    .rpg-lb-xpbar > div { height: 100%; background: linear-gradient(90deg, #38bdf8, #a855f7, #facc15); }
+    .rpg-lb-stats { text-align: right; display: flex; flex-direction: column; gap: 3px; align-items: flex-end; }
+    .rpg-lb-xp { font-weight: 900; font-size: 0.92rem; color: #fde047; }
+    .rpg-lb-acc {
+      font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15); border: 1.5px solid #38bdf8; color: #bae6fd;
+    }
+    @media (max-width: 560px) {
+      .rpg-lb-row { grid-template-columns: 36px 1fr auto; }
+      .rpg-lb-avatar { display: none; }
+    }
 
     /* Optional On-Screen Touch D-Pad Overlay (Hidden by default; toggle in Gear Settings!) */
     .ig-dpad-overlay {
@@ -908,16 +1026,22 @@
       </div>
     </div>
 
-    <!-- BOTTOM-LEFT COLLAPSIBLE IN-GAME GROUP CHAT DRAWER -->
-    <div class="ig-chat-drawer" id="ig-chat-drawer" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:6px;">
-        <div id="online-members-list" style="flex:1;overflow:hidden;">💻 Chế độ Offline</div>
-        <button type="button" class="c-btn sm coral" style="padding:1px 6px;font-size:0.68rem;" onclick="document.getElementById('ig-chat-drawer').classList.remove('open')">✕</button>
+    <!-- BOTTOM-LEFT 16-BIT RPG GROUP CHAT DRAWER (OPEN BY DEFAULT!) -->
+    <div class="ig-chat-drawer open" id="ig-chat-drawer" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+      <div class="ig-chat-hd">
+        <span>💬 BẢNG CHAT NHÓM SGU</span>
+        <div class="ig-chat-hd-btns">
+          <button type="button" class="ig-chat-mini" title="Phóng to / Thu gọn chiều cao khung chat" onclick="const d=document.getElementById('ig-chat-drawer');d.classList.toggle('expanded');this.textContent=d.classList.contains('expanded')?'⤡ Thu':'⤢ Cao';">⤢ Cao</button>
+          <button type="button" class="ig-chat-mini" title="Ẩn tạm khung chat (bấm icon 💬 để mở lại)" onclick="document.getElementById('ig-chat-drawer').classList.remove('open')">−</button>
+        </div>
       </div>
-      <div class="chat-log" id="chat-log"><span style="color:#94a3b8;">💬 Chat nhóm trực tiếp (hiện bong bóng trên đầu nhân vật khi Online)...</span></div>
-      <div class="chat-row">
-        <input class="chat-inp" id="chat-input" placeholder="💬 Nhắn tin (Enter để gửi)..." autocomplete="off" />
-        <button class="c-btn sm mint" id="btn-chat-send">Gửi</button>
+      <div class="ig-chat-body">
+        <div id="online-members-list">💻 Chế độ Offline</div>
+        <div class="chat-log" id="chat-log"><span style="color:#94a3b8;">💬 Chat nhóm trực tiếp (hiện bong bóng trên đầu nhân vật khi Online)...</span></div>
+        <div class="chat-row">
+          <input class="chat-inp" id="chat-input" placeholder="💬 Nhắn tin cả nhóm (Enter gửi)..." autocomplete="off" />
+          <button class="c-btn sm mint" id="btn-chat-send" style="padding:5px 10px;">Gửi</button>
+        </div>
       </div>
     </div>
 
@@ -1032,20 +1156,20 @@
 <div class="modal-bg" id="modal-questmap">
   <div class="battle-modal" style="max-width:740px;max-height:88vh;overflow-y:auto;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h2 style="margin:0;font-size:1.08rem;">🧭 Nhiệm Vụ, Huy Hiệu &amp; Bản Đồ Dịch Chuyển</h2>
+      <h2 style="margin:0;font-size:1.08rem;">🗺️ Bản Đồ Dịch Chuyển, Nhiệm Vụ &amp; Huy Hiệu</h2>
       <button class="c-btn sm coral" onclick="closeModal('modal-questmap')">✕</button>
+    </div>
+    <div class="c-box side-card" style="margin-bottom:10px;background:#eff6ff;border-color:#2563eb;">
+      <h3>🗺️ Lối Tắt Dịch Chuyển Qua Lại Giữa Các Map</h3>
+      <div class="zone-jump-list" id="zone-jump-list"></div>
     </div>
     <div class="c-box side-card" style="margin-bottom:10px;">
       <h3>🧭 Nhiệm Vụ &amp; Tích Lũy Vùng</h3>
       <div id="quest-log" style="font-size:0.83rem;font-weight:600;line-height:1.55;"></div>
     </div>
-    <div class="c-box side-card" style="margin-bottom:10px;">
+    <div class="c-box side-card">
       <h3>🏅 Hộp Huy Hiệu Vấn Đáp (6 Vòng)</h3>
       <div class="badge-case" id="badge-case"></div>
-    </div>
-    <div class="c-box side-card">
-      <h3>🗺️ Bản Đồ &amp; Dịch Chuyển Nhanh</h3>
-      <div class="zone-jump-list" id="zone-jump-list"></div>
     </div>
   </div>
 </div>
@@ -1192,11 +1316,14 @@
   </div>
 </div>
 
-<!-- ==================== LIVE LEADERBOARD MODAL ==================== -->
+<!-- ==================== LIVE 16-BIT RPG HALL OF FAME LEADERBOARD MODAL ==================== -->
 <div class="modal-bg" id="modal-leaderboard">
-  <div class="battle-modal small-modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h2 style="margin:0;font-size:1.1rem;">🏆 Bảng Xếp Hạng &amp; Tiến Độ 4 Tuyến</h2>
+  <div class="battle-modal rpg-lb-modal" style="max-height:88vh;overflow-y:auto;">
+    <div class="rpg-lb-banner">
+      <div>
+        <h2>🏆 BẢNG VÀNG ĐẠI HỘI SGU TECHZONE</h2>
+        <div style="font-size:0.74rem;font-weight:800;opacity:0.88;">Xếp hạng Huy Hiệu • Kinh Nghiệm XP • Độ Chính Xác 4 Thành Viên</div>
+      </div>
       <button class="c-btn sm coral" onclick="closeModal('modal-leaderboard')">✕</button>
     </div>
     <div id="leaderboard-body"></div>
@@ -5053,9 +5180,22 @@ function interactFront() {
 cv.addEventListener('click', e => {
   if (!isLoggedIn || skinModalOpen || examModalOpen || dialogueOpen || battleOpen || warping) return;
   const r = cv.getBoundingClientRect();
-  const gx = Math.floor((((e.clientX - r.left) / r.width) * VIEW_W + cam.x) / TILE);
-  const gy = Math.floor((((e.clientY - r.top) / r.height) * VIEW_H + cam.y) / TILE);
+  const vx = ((e.clientX - r.left) / r.width) * VIEW_W;
+  const vy = ((e.clientY - r.top) / r.height) * VIEW_H;
   const z = getZone(), { cols, rows } = getZoneDims(z);
+
+  // Clicking on the top-right Mini-Map opens the Fast-Travel Map & Quest modal!
+  if (!z.isIndoor) {
+    const ms = 3, mw = cols * ms, mh = rows * ms, mx = VIEW_W - mw - 12, my = 10;
+    if (vx >= mx - 6 && vx <= mx + mw + 6 && vy >= my - 6 && vy <= my + mh + 18) {
+      SFX.click();
+      openModal('modal-questmap');
+      return;
+    }
+  }
+
+  const gx = Math.floor((vx + cam.x) / TILE);
+  const gy = Math.floor((vy + cam.y) / TILE);
   if (gx < 0 || gx >= cols || gy < 0 || gy >= rows) return;
 
   const faceTarget = (tx, ty) => {
@@ -5438,6 +5578,25 @@ function drawWorld(dt60 = 1) {
       }
     }
     if (z.structures) z.structures.forEach(st => drawStructure(ctx, st, st.x * TILE - ox, st.y * TILE - oy, tick, m.ready));
+    // Visible glowing West Return Gate indicator for outdoor warps back to previous Zone
+    if (z.warps) {
+      z.warps.forEach(wp => {
+        if (wp.x === 0) {
+          const wx = wp.x * TILE - ox, wy = wp.y * TILE - oy;
+          const pulse = 0.5 + 0.4 * Math.sin(tick * 0.12);
+          ctx.save();
+          ctx.fillStyle = `rgba(56, 189, 248, ${(0.22 + pulse * 0.25).toFixed(2)})`;
+          ctx.fillRect(wx + 2, wy + 2, TILE - 4, TILE - 4);
+          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+          ctx.strokeRect(wx + 2, wy + 2, TILE - 4, TILE - 4);
+          ctx.fillStyle = '#0f172a'; ctx.fillRect(wx + 2, wy - 15, 44, 14);
+          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(wx + 2, wy - 15, 44, 14);
+          ctx.fillStyle = '#fef08a'; ctx.font = '900 9px Segoe UI'; ctx.textAlign = 'left';
+          ctx.fillText(`◀ Z${wp.toZone}`, wx + 6, wy - 5);
+          ctx.restore();
+        }
+      });
+    }
     for (let r = startR; r <= endR; r++) for (let c = startC; c <= endC; c++) {
       const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
       if (ch === '#') ctx.drawImage(T.tree, sx - 4, sy - 18, 40, 52);
@@ -5592,8 +5751,8 @@ function drawWorld(dt60 = 1) {
       }
     });
     ctx.fillStyle = '#ffffff'; ctx.fillRect(mx + Math.round(rx) * ms - 1, my + Math.round(ry) * ms - 1, 5, 5);
-    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 9px Segoe UI'; ctx.textAlign = 'center';
-    ctx.fillText(`MINI-MAP (${cols}×${rows})`, mx + mw / 2, my + mh + 11);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText(`🗺️ MAP (CLICK)`, mx + mw / 2, my + mh + 11);
   }
 }
 
@@ -6858,17 +7017,69 @@ document.getElementById('btn-lb-online').addEventListener('click', () => {
 });
 document.getElementById('btn-lb-offline').addEventListener('click', () => applyLobbyAndStart(false));
 
-// LIVE LEADERBOARD MODAL
+// LIVE 16-BIT PIXEL RPG HALL OF FAME LEADERBOARD
+const _lbAvatarDataUrlCache = {};
+function getLeaderboardAvatarUrl(row) {
+  const isMe = String(row.handle || '').toLowerCase() === String(profile.handle || '').toLowerCase();
+  const preset = isMe ? profile.preset : (row.member_preset || (String(row.course_slug || '').split('_')[0]) || 'thong');
+  const key = isMe ? ('me_' + JSON.stringify(profile.avatarCfg || {})) : ('p_' + preset);
+  if (_lbAvatarDataUrlCache[key]) return _lbAvatarDataUrlCache[key];
+  try {
+    const cvSprite = isMe ? getMyHeroFrames().down[0] : getHeroFrames(preset).down[0];
+    const url = cvSprite.toDataURL();
+    _lbAvatarDataUrlCache[key] = url;
+    return url;
+  } catch { return ''; }
+}
+
+function getCourseLabel(slug) {
+  const c = COURSES.find(x => x.slug === slug);
+  return c ? c.shortTitle : slug;
+}
+
+function renderRpgLeaderboardRows(rows) {
+  const maxXp = Math.max(100, ...rows.map(r => Number(r.course_xp || 0)));
+  return `<div class="rpg-lb-list">${rows.map((r, i) => {
+    const rankCls = i === 0 ? 'rank-1' : (i === 1 ? 'rank-2' : (i === 2 ? 'rank-3' : ''));
+    const isMe = String(r.handle || '').toLowerCase() === String(profile.handle || '').toLowerCase();
+    const medal = i === 0 ? '👑' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : `#${i + 1}`));
+    const badges = Math.max(0, Math.min(6, Number(r.badges_count || 0)));
+    const xp = Number(r.course_xp || 0);
+    const acc = Number(r.accuracy_pct ?? 100);
+    const xpPct = Math.max(6, Math.round((xp / maxXp) * 100));
+    const avUrl = getLeaderboardAvatarUrl(r);
+    const gems = Array.from({ length: 6 }, (_, gi) => `<span class="rpg-gem${gi < badges ? ' on' : ''}" title="Huy hiệu ${gi + 1}"></span>`).join('');
+    return `
+      <div class="rpg-lb-row ${rankCls}${isMe ? ' is-me' : ''}">
+        <div class="rpg-lb-medal">${medal}</div>
+        ${avUrl ? `<img class="rpg-lb-avatar" src="${avUrl}" alt="" />` : `<div class="rpg-lb-avatar"></div>`}
+        <div style="min-width:0;">
+          <div class="rpg-lb-name">
+            <span>${esc(r.display_name || r.handle)}</span>
+            ${isMe ? '<span class="rpg-lb-me-tag">BẠN</span>' : ''}
+            <span class="rpg-lb-course">${esc(getCourseLabel(r.course_slug))}</span>
+          </div>
+          <div class="rpg-lb-gems">${gems}<span style="margin-left:5px;font-size:0.72rem;font-weight:800;color:#86efac;">🏅 ${badges}/6 Huy Hiệu</span></div>
+          <div class="rpg-lb-xpbar"><div style="width:${xpPct}%"></div></div>
+        </div>
+        <div class="rpg-lb-stats">
+          <span class="rpg-lb-xp">✨ ${xp.toLocaleString('vi-VN')} XP</span>
+          <span class="rpg-lb-acc">🎯 ${acc}% chuẩn</span>
+        </div>
+      </div>`;
+  }).join('')}</div>`;
+}
+
 async function openLeaderboard() {
   openModal('modal-leaderboard');
+  SFX.click();
   const box = document.getElementById('leaderboard-body');
-  box.innerHTML = '<div style="padding:12px;font-weight:700;">⏳ Đang tải Bảng Xếp Hạng...</div>';
+  box.innerHTML = '<div style="padding:18px;text-align:center;font-weight:800;color:#fde047;">⏳ Đang triệu hồi Bảng Vàng từ máy chủ...</div>';
   const cli = ensureSbClient();
   if (cli) {
     try {
       const { data, error } = await cli.rpc('fn_get_leaderboard', { p_course_slug: null });
       if (!error && data && data.length > 0) {
-        // Deduplicate by (display_name, course_slug) keeping the higher-score/XP entry!
         const bestMap = new Map();
         data.forEach(r => {
           const k = `${String(r.display_name || r.handle || '').trim().toLowerCase()}__${r.course_slug || ''}`;
@@ -6880,20 +7091,20 @@ async function openLeaderboard() {
         const cleanRows = [...bestMap.values()].sort((a, b) =>
           (b.badges_count - a.badges_count) || (b.course_xp - a.course_xp) || (b.accuracy_pct - a.accuracy_pct)
         );
-        box.innerHTML = `<table class="db-ref-table"><thead><tr><th>#</th><th>Thành viên</th><th>Khóa học</th><th>Huy Hiệu</th><th>XP</th><th>Độ Chính Xác</th></tr></thead><tbody>${cleanRows.map((r, i) => `<tr><td><strong>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</strong></td><td><strong>${esc(r.display_name)}</strong></td><td>${esc(r.course_slug)}</td><td>🏅 ${r.badges_count}/6</td><td>✨ ${r.course_xp}</td><td>🎯 ${r.accuracy_pct}%</td></tr>`).join('')}</tbody></table>`;
+        box.innerHTML = renderRpgLeaderboardRows(cleanRows);
         return;
       }
     } catch {}
   }
-  const rows = COURSES.map(c => {
+  const localRows = COURSES.map(c => {
     const cs = readCourseSave(profile.handle, c.slug);
     const bCnt = cs ? Object.values(cs.badges || {}).filter(Boolean).length : 0;
     const xp = cs ? cs.xp : 0;
     const tot = cs ? ((cs.correctCount || 0) + (cs.wrongCount || 0)) : 0;
     const acc = tot > 0 ? Math.round(((cs.correctCount || 0) / tot) * 100) : 100;
-    return `<tr><td><strong>${esc(c.shortTitle)}</strong></td><td>🏅 ${bCnt}/6</td><td>✨ ${xp}</td><td>🎯 ${acc}%</td><td><button class="c-btn sm blue" onclick="closeModal('modal-leaderboard');lobbyCourse='${c.slug}';applyLobbyAndStart(onlineConnected)">Chơi tuyến này</button></td></tr>`;
-  }).join('');
-  box.innerHTML = `<div style="margin-bottom:8px;font-size:0.82rem;color:#475569;font-weight:700;">📊 Tiến độ cá nhân của <strong>${esc(profile.displayName)}</strong> trên cả 4 tuyến (Kết nối Supabase Free để đua xếp hạng trực tiếp cả 4 bạn!):</div><table class="db-ref-table"><thead><tr><th>Khóa Học</th><th>Huy Hiệu</th><th>XP</th><th>Chính Xác</th><th>Chuyển</th></tr></thead><tbody>${rows}</tbody></table>`;
+    return { handle: profile.handle, display_name: profile.displayName, member_preset: c.memberPreset, course_slug: c.slug, badges_count: bCnt, course_xp: xp, accuracy_pct: acc };
+  });
+  box.innerHTML = `<div style="margin-bottom:8px;font-size:0.78rem;color:#93c5fd;font-weight:700;">📊 Tiến độ cá nhân trên cả 4 tuyến (Chế độ Offline cục bộ):</div>` + renderRpgLeaderboardRows(localRows);
 }
 
 document.getElementById('btn-leaderboard').addEventListener('click', openLeaderboard);
