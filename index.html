@@ -1178,9 +1178,11 @@ function unlockAudio() {
   } catch {}
 }
 
-['pointerdown', 'keydown', 'touchstart'].forEach(evt => {
-  window.addEventListener(evt, unlockAudio, { passive: true });
-});
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+  ['pointerdown', 'keydown', 'touchstart'].forEach(evt => {
+    window.addEventListener(evt, unlockAudio, { passive: true });
+  });
+}
 
 function _playToneNow(f, d, type, v, delay, bus, filterHz) {
   if (!actx || !bus) return;
@@ -1396,10 +1398,12 @@ const BGM = {
   }
 };
 
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) BGM.stopLoop();
-  else if (bgmOn && actx && actx.state === 'running') BGM.ensureRunning();
-});
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) BGM.stopLoop();
+    else if (bgmOn && actx && actx.state === 'running') BGM.ensureRunning();
+  });
+}
 
 function burstConfetti(x, y, n = 22) {
   const cols = ['#facc15', '#38bdf8', '#4ade80', '#fb7185', '#c084fc', '#fff'];
