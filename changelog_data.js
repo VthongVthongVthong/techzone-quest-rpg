@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.3.4';
+  const APP_VERSION = '0.3.5';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.3.5',
+      date: '03/12/2026',
+      title: '📱 Bộ Khung Handheld Mobile Riêng + Joystick Pixel + Nút Đỏ A (Space) + Icon iOS/Android!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Thiết kế riêng bộ khung máy chơi game cầm tay 16-bit (TECHZONE POCKET 16) cho điện thoại: màn hình game nằm gọn rõ nét phía trên, thanh công cụ mini 7 nút không tràn màn hình, HUD & hộp thoại thu gọn siêu thoáng, tự động thu gọn Chat để không che map!' },
+        { tag: 'MỚI', text: 'Thêm Joystick Pixel 16-bit cảm ứng đa điểm (hỗ trợ vừa di chuyển vừa bấm nút, đẩy hết biên tự động Chạy nhanh Sprint!) và Nút A màu đỏ Pixel to rõ có chức năng y hệt phím Space (nói chuyện, tương tác, mở shop, qua thoại) kèm nút B đóng/hủy!' },
+        { tag: 'MỚI', text: 'Hỗ trợ cả màn hình Dọc (tay cầm nằm riêng dưới màn hình) lẫn Ngang (tay cầm nổi trong suốt 2 góc), có nút chuyển [🕹️ Tay Cầm Mobile: Tự Động / Luôn Bật / Tắt] trong ⚙️ Cài Đặt!' },
+        { tag: 'MỚI', text: 'Bổ sung trọn bộ Favicon & Icon Dấu Trang / Màn Hình Chính 16-bit chuẩn cho cả iOS (apple-touch-icon 180/167/152px + Web App Capable) lẫn Android (icon 192/512px + Maskable Adaptive Icon + manifest.json)!' }
+      ]
+    },
     {
       version: '0.3.4',
       date: '02/12/2026',
       title: 'Sửa Triệt Để Lỗi Treo Màn Hình Khởi Động Khi Chưa Đăng Nhập (TDZ Pet Catalog)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: 'Khắc phục hoàn toàn lỗi ReferenceError (PET_CATALOG chưa khởi tạo khi boot trước pet_engine) khiến người dùng mới vào trang không hiện bảng Đăng Nhập và bị đứng hình ở màn hình mặc định!' },
         { tag: 'CẢI TIẾN', text: 'Thêm cơ chế hẹn giờ timeout 3.5 giây cho khôi phục phiên Supabase khi mở trang, đảm bảo bảng Đăng Nhập luôn hiện tức thì kể cả khi mạng chập chờn.' }
