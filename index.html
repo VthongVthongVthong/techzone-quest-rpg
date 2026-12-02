@@ -519,6 +519,64 @@
       font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.83rem;
       line-height: 1.6; overflow-x: auto; white-space: pre;
     }
+
+    /* Inline Question Code Preview Drawer */
+    .cp-wrap { margin: 0 0 10px; }
+    .cp-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cp-toggle-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border: 2px solid var(--ink); border-radius: 9px;
+      background: linear-gradient(180deg, #eff6ff, #dbeafe); color: #1e3a8a;
+      font-family: inherit; font-size: 0.78rem; font-weight: 900;
+      cursor: pointer; box-shadow: 0 2px 0 var(--ink); transition: transform 0.1s, background 0.15s;
+    }
+    .cp-toggle-btn:hover { background: #bfdbfe; transform: translateY(-1px); }
+    .cp-toggle-btn.active { background: #1e3a8a; color: #fde047; }
+    .cp-file-chip {
+      font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.73rem;
+      color: #475569; background: #f1f5f9; border: 1.5px solid #cbd5e1;
+      padding: 3px 8px; border-radius: 7px; font-weight: 700;
+    }
+    .cp-drawer {
+      margin-top: 7px; background: #0b1220; border: 2.5px solid var(--ink);
+      border-radius: 12px; overflow: hidden; box-shadow: 0 3px 0 var(--ink);
+      animation: popIn 0.14s ease;
+    }
+    .cp-drawer-hd {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 6px 10px; background: #1e293b; border-bottom: 2px solid #334155;
+      color: #cbd5e1; font-size: 0.75rem;
+    }
+    .cp-drawer-path { font-family: 'Cascadia Code', Consolas, monospace; color: #93c5fd; }
+    .cp-badge-lang {
+      background: #1d4ed8; color: #fff; font-weight: 800; font-size: 0.69rem;
+      padding: 2px 7px; border-radius: 999px;
+    }
+    .cp-badge-mask {
+      background: #9a3412; color: #ffedd5; font-weight: 800; font-size: 0.69rem;
+      padding: 2px 7px; border-radius: 999px;
+    }
+    .cp-mini-btn {
+      background: #334155; color: #f8fafc; border: 1.5px solid #64748b; border-radius: 7px;
+      padding: 2px 8px; font-family: inherit; font-size: 0.71rem; font-weight: 800; cursor: pointer;
+    }
+    .cp-mini-btn:hover { background: #475569; border-color: #93c5fd; }
+    .cp-code-body {
+      max-height: 235px; overflow: auto; padding: 8px 0;
+      font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.78rem;
+      line-height: 1.55; color: #e2e8f0;
+    }
+    .cp-line { display: flex; padding: 0 12px 0 0; white-space: pre; }
+    .cp-line.cp-hl { background: rgba(250, 204, 21, 0.14); border-left: 3px solid #facc15; }
+    .cp-ln {
+      width: 34px; flex: none; text-align: right; padding-right: 10px;
+      color: #64748b; user-select: none; font-size: 0.72rem;
+    }
+    .cp-tx { flex: 1; }
+    .cp-mask {
+      background: #9a3412; color: #fde68a; border-radius: 4px;
+      padding: 0 4px; font-weight: 900; letter-spacing: 0.5px;
+    }
     .erd-svg-wrap {
       background: #ffffff; border: 3px solid var(--ink); border-radius: 12px;
       padding: 10px; overflow-x: auto; margin-bottom: 12px;
@@ -953,6 +1011,7 @@
     </div>
     <div id="btl-tag" style="margin-bottom:4px;"></div>
     <div class="battle-prompt" id="btl-q"></div>
+    <div id="btl-preview-slot"></div>
     <div id="btl-body"></div>
     <div class="fb-box" id="btl-fb"></div>
     <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
@@ -1070,6 +1129,7 @@
 <script src="./courses_data.js"></script>
 <script src="./exam_bank.js"></script>
 <script src="./member_db_guides.js"></script>
+<script src="./code_previews.js"></script>
 <script>
 // =========================================================================
 // 1. CHIPTUNE WEB AUDIO SFX (POKÉMON GEN 5 STYLE)
@@ -3045,9 +3105,10 @@ function renderExamScreen() {
       </div>
       <div class="mastery-bar" style="margin-bottom:10px;"><div class="mastery-fill" style="width:${pctDone}%"></div></div>
 
-      <div style="background:#fffbeb;border:2.5px solid var(--ink);border-radius:12px;padding:12px 14px;font-size:0.95rem;font-weight:800;line-height:1.5;margin-bottom:10px;">
+      <div style="background:#fffbeb;border:2.5px solid var(--ink);border-radius:12px;padding:12px 14px;font-size:0.95rem;font-weight:800;line-height:1.5;margin-bottom:8px;">
         👩‍🏫 <span style="color:#b91c1c;">Cô Giáo hỏi:</span> ${esc(qObj.q)}
       </div>
+      <div id="exam-preview-slot"></div>
 
       <textarea id="exam-ans-inp" class="lb-inp" rows="4" style="font-size:0.86rem;line-height:1.5;resize:vertical;" placeholder="Nhập câu trả lời vấn đáp của em bằng tiếng Việt (hoặc bấm 🎙️ Nói Mic để luyện nói thành tiếng)..." ${existingRec ? 'disabled' : ''}>${existingRec ? esc(existingRec.answer) : ''}</textarea>
 
@@ -3064,6 +3125,11 @@ function renderExamScreen() {
       </div>
       <div id="exam-fb-slot">${existingRec ? renderAiFeedbackHtml(existingRec.aiResult, existingRec.grader, `(+${existingRec.earnedPts.toFixed(2)}đ)`) : ''}</div>
     `;
+    if (typeof window.mountCodePreviewControl === 'function') {
+      const activeCourse = (typeof getCourse === 'function') ? getCourse() : { docs: typeof CODE_LIBRARY !== 'undefined' ? CODE_LIBRARY : [] };
+      const qCourse = (window.RPG_COURSES && qObj.course) ? (window.RPG_COURSES.find(c => c.slug === qObj.course) || activeCourse) : activeCourse;
+      window.mountCodePreviewControl(document.getElementById('exam-preview-slot'), qObj, qCourse, {});
+    }
     return;
   }
 
@@ -3119,9 +3185,10 @@ function renderExamScreen() {
         <span class="pill gold">Điểm Deal đang giữ an toàn: ${examState.dealScore.toFixed(1)}đ</span>
       </div>
 
-      <div style="background:#fff1f2;border:2.5px solid #be123c;border-radius:12px;padding:12px 14px;font-size:0.94rem;font-weight:800;line-height:1.5;margin-bottom:10px;">
+      <div style="background:#fff1f2;border:2.5px solid #be123c;border-radius:12px;padding:12px 14px;font-size:0.94rem;font-weight:800;line-height:1.5;margin-bottom:8px;">
         👩‍🏫 <span style="color:#be123c;">Câu Hỏi Thử Thách (${esc(ch.topic)}):</span><br>${esc(ch.q)}
       </div>
+      <div id="exam-ch-preview-slot"></div>
 
       <textarea id="exam-ch-inp" class="lb-inp" rows="4" style="font-size:0.86rem;line-height:1.5;" placeholder="Trình bày giải pháp của em (hoặc bấm Từ Chối nếu muốn bảo toàn điểm Deal)..." ${chRec ? 'disabled' : ''}>${chRec ? esc(chRec.answer) : ''}</textarea>
 
@@ -3142,6 +3209,11 @@ function renderExamScreen() {
       </div>
       <div id="exam-ch-fb">${chRec ? renderAiFeedbackHtml(chRec.aiResult, chRec.grader, examState.challengePassed ? `(+${examState.challengeBonus.toFixed(1)}đ Nâng Hạng!)` : '(Giữ nguyên điểm Deal)') : ''}</div>
     `;
+    if (typeof window.mountCodePreviewControl === 'function') {
+      const activeCourse = (typeof getCourse === 'function') ? getCourse() : { docs: typeof CODE_LIBRARY !== 'undefined' ? CODE_LIBRARY : [] };
+      const chCourse = (window.RPG_COURSES && ch.course) ? (window.RPG_COURSES.find(c => c.slug === ch.course) || activeCourse) : activeCourse;
+      window.mountCodePreviewControl(document.getElementById('exam-ch-preview-slot'), ch, chCourse, {});
+    }
     return;
   }
 
@@ -5122,6 +5194,10 @@ function battleWinTurn(exp, bonus = 0) {
   btl.answered = true; btl.combo++; btl.bossHp = Math.max(0, btl.bossHp - 1);
   save.correctCount = (save.correctCount || 0) + 1;
   SFX.hit(); animBattle('boss');
+  const encNow = btl.encounters[btl.idx];
+  if (typeof window.mountCodePreviewControl === 'function' && encNow && (encNow.type === 'cloze' || encNow.type === 'typing')) {
+    window.mountCodePreviewControl(document.getElementById('btl-preview-slot'), encNow, getCourse(), {});
+  }
   const fb = document.getElementById('btl-fb'); fb.className = 'fb-box ok';
   fb.innerHTML = `💥 <strong>CHIÊU THỨC TRÚNG ĐÍCH!</strong> ${bonus ? `(+${bonus} Xu Hardcore!) ` : ''}<br>${exp}`;
   linkifyCodeChips(fb); renderBattleHud();
@@ -5167,6 +5243,10 @@ function renderBattleEncounter() {
   const tag = document.getElementById('btl-tag'), qEl = document.getElementById('btl-q'), body = document.getElementById('btl-body');
   document.getElementById('btl-fb').className = 'fb-box'; document.getElementById('btl-next-wrap').innerHTML = '';
   qEl.textContent = enc.q;
+  if (typeof window.mountCodePreviewControl === 'function') {
+    const maskTokens = enc.type === 'cloze' ? (enc.blanks || []) : (enc.type === 'typing' ? (enc.mustHave || []) : null);
+    window.mountCodePreviewControl(document.getElementById('btl-preview-slot'), enc, getCourse(), { maskTokens });
+  }
 
   if (enc.type === 'quiz') {
     tag.innerHTML = btl.isWild ? `<span class="pill" style="background:#dcfce7;">🌿 THỬ THÁCH BỤI CỎ NGẪU NHIÊN</span>` : `<span class="pill" style="background:#bae6fd;">⚡ ĐÒN TRẮC NGHIỆM (${btl.idx + 1}/${btl.bossMax})</span>`;
