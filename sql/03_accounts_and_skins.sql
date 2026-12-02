@@ -12,13 +12,16 @@
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
--- 1. Extend players table with account credentials & first-login skin flag
+-- 1. Extend players table with account credentials, first-login flag & single-session lock
 ALTER TABLE players
-    ADD COLUMN IF NOT EXISTS username            VARCHAR(64),
-    ADD COLUMN IF NOT EXISTS mssv                VARCHAR(32),
-    ADD COLUMN IF NOT EXISTS password_hash       TEXT,
-    ADD COLUMN IF NOT EXISTS first_login_done    BOOLEAN NOT NULL DEFAULT FALSE,
-    ADD COLUMN IF NOT EXISTS default_course_slug VARCHAR(64);
+    ADD COLUMN IF NOT EXISTS username              VARCHAR(64),
+    ADD COLUMN IF NOT EXISTS mssv                  VARCHAR(32),
+    ADD COLUMN IF NOT EXISTS password_hash         TEXT,
+    ADD COLUMN IF NOT EXISTS first_login_done      BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS default_course_slug   VARCHAR(64),
+    ADD COLUMN IF NOT EXISTS active_session_token  UUID,
+    ADD COLUMN IF NOT EXISTS active_session_device VARCHAR(120),
+    ADD COLUMN IF NOT EXISTS active_session_at     TIMESTAMPTZ;
 
 CREATE UNIQUE INDEX IF NOT EXISTS uq_players_username_lower
     ON players (LOWER(username)) WHERE username IS NOT NULL;
@@ -64,22 +67,25 @@ ON CONFLICT (handle) DO UPDATE SET
                             ELSE players.avatar_cfg
                           END;
 
--- 3. Secure Login RPC (verifies bcrypt server-side; NEVER exposes password_hash to client!)
+-- 3. Secure Login RPC (verifies bcrypt server-side + mints single-session token kicking older devices!)
+DROP FUNCTION IF EXISTS fn_login_player(TEXT, TEXT);
 CREATE OR REPLACE FUNCTION fn_login_player(
-    p_username TEXT,
-    p_password TEXT
+    p_username     TEXT,
+    p_password     TEXT,
+    p_device_label TEXT DEFAULT 'Trình duyệt Web'
 )
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
 AS $fn_login$
 DECLARE
-    v_ident  TEXT := LOWER(TRIM(COALESCE(p_username, '')));
-    v_player players%ROWTYPE;
-    v_enrolls JSONB;
+    v_ident     TEXT := LOWER(TRIM(COALESCE(p_username, '')));
+    v_player    players%ROWTYPE;
+    v_enrolls   JSONB;
+    v_new_token UUID := gen_random_uuid();
 BEGIN
     IF v_ident = '' OR COALESCE(p_password, '') = '' THEN
-        RETURN jsonb_build_object('ok', FALSE, 'error', 'Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu!');
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'Vui lòng nhập đầy đủ tài khoản và mật khẩu!');
     END IF;
 
     SELECT * INTO v_player
@@ -90,12 +96,20 @@ BEGIN
     LIMIT 1;
 
     IF NOT FOUND OR v_player.password_hash IS NULL THEN
-        RETURN jsonb_build_object('ok', FALSE, 'error', 'Tài khoản không tồn tại! (Dùng: thong, hai, bao, kien hoặc MSSV)');
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'Tài khoản hoặc mật khẩu không đúng!');
     END IF;
 
     IF crypt(p_password, v_player.password_hash) <> v_player.password_hash THEN
-        RETURN jsonb_build_object('ok', FALSE, 'error', 'Sai mật khẩu! Vui lòng kiểm tra lại.');
+        RETURN jsonb_build_object('ok', FALSE, 'error', 'Tài khoản hoặc mật khẩu không đúng!');
     END IF;
+
+    -- Single-Session Enforcement: overwrite active_session_token so any previous device/tab is kicked!
+    UPDATE players
+    SET active_session_token  = v_new_token,
+        active_session_device = LEFT(COALESCE(NULLIF(TRIM(p_device_label), ''), 'Trình duyệt Web'), 120),
+        active_session_at     = NOW(),
+        updated_at            = NOW()
+    WHERE player_id = v_player.player_id;
 
     SELECT COALESCE(jsonb_agg(jsonb_build_object(
         'course_slug', c.slug,
@@ -122,7 +136,8 @@ BEGIN
             'member_preset', v_player.member_preset,
             'default_course_slug', COALESCE(v_player.default_course_slug, v_player.member_preset || '_hrm'),
             'avatar_cfg', v_player.avatar_cfg,
-            'first_login_done', v_player.first_login_done
+            'first_login_done', v_player.first_login_done,
+            'session_token', v_new_token
         ),
         'enrollments', v_enrolls
     );
@@ -261,8 +276,181 @@ BEGIN
 END;
 $fn_load$;
 
+-- 7. Single-Session Enforcement RPCs (Check / Claim / Logout + Protected Cloud Save)
+CREATE OR REPLACE FUNCTION fn_check_session(
+    p_handle        TEXT,
+    p_session_token UUID
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $fn_chk$
+DECLARE
+    v_ident  TEXT := LOWER(TRIM(COALESCE(p_handle, '')));
+    v_player players%ROWTYPE;
+BEGIN
+    SELECT * INTO v_player
+    FROM players
+    WHERE LOWER(handle) = v_ident OR LOWER(username) = v_ident
+    LIMIT 1;
+
+    IF NOT FOUND THEN
+        RETURN jsonb_build_object('ok', FALSE, 'kicked', TRUE, 'reason', 'Tài khoản không tồn tại.');
+    END IF;
+
+    IF v_player.active_session_token IS NOT NULL
+       AND (p_session_token IS NULL OR v_player.active_session_token <> p_session_token) THEN
+        RETURN jsonb_build_object(
+            'ok', FALSE,
+            'kicked', TRUE,
+            'new_device', COALESCE(v_player.active_session_device, 'Thiết bị/Tab khác'),
+            'login_at', v_player.active_session_at
+        );
+    END IF;
+
+    RETURN jsonb_build_object('ok', TRUE, 'kicked', FALSE);
+END;
+$fn_chk$;
+
+CREATE OR REPLACE FUNCTION fn_claim_session(
+    p_handle       TEXT,
+    p_device_label TEXT DEFAULT 'Trình duyệt Web'
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $fn_claim$
+DECLARE
+    v_ident     TEXT := LOWER(TRIM(COALESCE(p_handle, '')));
+    v_new_token UUID := gen_random_uuid();
+    v_player_id UUID;
+BEGIN
+    UPDATE players
+    SET active_session_token  = v_new_token,
+        active_session_device = LEFT(COALESCE(NULLIF(TRIM(p_device_label), ''), 'Trình duyệt Web'), 120),
+        active_session_at     = NOW(),
+        updated_at            = NOW()
+    WHERE LOWER(handle) = v_ident OR LOWER(username) = v_ident
+    RETURNING player_id INTO v_player_id;
+
+    IF v_player_id IS NULL THEN
+        RETURN jsonb_build_object('ok', FALSE);
+    END IF;
+    RETURN jsonb_build_object('ok', TRUE, 'session_token', v_new_token);
+END;
+$fn_claim$;
+
+CREATE OR REPLACE FUNCTION fn_logout_session(
+    p_handle        TEXT,
+    p_session_token UUID
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $fn_out$
+BEGIN
+    UPDATE players
+    SET active_session_token = NULL
+    WHERE (LOWER(handle) = LOWER(TRIM(COALESCE(p_handle, ''))) OR LOWER(username) = LOWER(TRIM(COALESCE(p_handle, ''))))
+      AND active_session_token = p_session_token;
+    RETURN jsonb_build_object('ok', TRUE);
+END;
+$fn_out$;
+
+-- Upgrade fn_sync_cloud_save so a kicked/stale device can NEVER overwrite newer DB progress!
+DROP FUNCTION IF EXISTS fn_sync_cloud_save(TEXT, TEXT, TEXT, TEXT, JSONB, INT, INT, INT, INT, INT, INT, JSONB);
+CREATE OR REPLACE FUNCTION fn_sync_cloud_save(
+    p_handle            TEXT,
+    p_display_name      TEXT,
+    p_member_preset     TEXT,
+    p_course_slug       TEXT,
+    p_avatar_cfg        JSONB,
+    p_unlocked_zone     INT,
+    p_current_zone      INT,
+    p_course_xp         INT,
+    p_badges_count      INT,
+    p_correct_count     INT,
+    p_wrong_count       INT,
+    p_state_json        JSONB,
+    p_session_token     UUID DEFAULT NULL
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $fn_sync$
+DECLARE
+    v_player_id    UUID;
+    v_active_token UUID;
+    v_active_dev   TEXT;
+    v_course_id    INT;
+    v_enroll_id    UUID;
+BEGIN
+    SELECT player_id, active_session_token, active_session_device
+    INTO v_player_id, v_active_token, v_active_dev
+    FROM players
+    WHERE handle = p_handle;
+
+    IF v_player_id IS NOT NULL AND p_session_token IS NOT NULL
+       AND v_active_token IS NOT NULL AND v_active_token <> p_session_token THEN
+        RETURN jsonb_build_object(
+            'ok', FALSE,
+            'kicked', TRUE,
+            'new_device', COALESCE(v_active_dev, 'Thiết bị/Tab khác')
+        );
+    END IF;
+
+    INSERT INTO players (handle, display_name, member_preset, avatar_cfg, global_xp, updated_at)
+    VALUES (p_handle, p_display_name, COALESCE(p_member_preset, 'custom'), COALESCE(p_avatar_cfg, '{}'::jsonb), GREATEST(p_course_xp, 0), NOW())
+    ON CONFLICT (handle) DO UPDATE SET
+        display_name = EXCLUDED.display_name,
+        member_preset = EXCLUDED.member_preset,
+        avatar_cfg = CASE WHEN EXCLUDED.avatar_cfg IS NOT NULL AND EXCLUDED.avatar_cfg <> '{}'::jsonb THEN EXCLUDED.avatar_cfg ELSE players.avatar_cfg END,
+        global_xp = GREATEST(players.global_xp, EXCLUDED.global_xp),
+        updated_at = NOW()
+    RETURNING player_id INTO v_player_id;
+
+    SELECT course_id INTO v_course_id FROM courses WHERE slug = p_course_slug;
+    IF v_course_id IS NULL THEN
+        INSERT INTO courses (slug, owner_player_id, title, visibility)
+        VALUES (p_course_slug, v_player_id, p_course_slug, 'PUBLIC')
+        RETURNING course_id INTO v_course_id;
+    END IF;
+
+    INSERT INTO enrollments (
+        player_id, course_id, unlocked_zone_order, current_zone_order,
+        course_xp, badges_count, correct_count, wrong_count, state_json, last_played_at
+    )
+    VALUES (
+        v_player_id, v_course_id, p_unlocked_zone, p_current_zone,
+        p_course_xp, p_badges_count, p_correct_count, p_wrong_count, p_state_json, NOW()
+    )
+    ON CONFLICT (player_id, course_id) DO UPDATE SET
+        unlocked_zone_order = EXCLUDED.unlocked_zone_order,
+        current_zone_order  = EXCLUDED.current_zone_order,
+        course_xp           = EXCLUDED.course_xp,
+        badges_count        = EXCLUDED.badges_count,
+        correct_count       = EXCLUDED.correct_count,
+        wrong_count         = EXCLUDED.wrong_count,
+        state_json          = EXCLUDED.state_json,
+        last_played_at      = NOW()
+    RETURNING enrollment_id INTO v_enroll_id;
+
+    RETURN jsonb_build_object(
+        'ok', TRUE,
+        'kicked', FALSE,
+        'player_id', v_player_id,
+        'enrollment_id', v_enroll_id,
+        'synced_at', NOW()
+    );
+END;
+$fn_sync$;
+
 -- Grant RPC execution to public game clients (players table remains RLS-protected!)
-GRANT EXECUTE ON FUNCTION fn_login_player(TEXT, TEXT) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION fn_login_player(TEXT, TEXT, TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION fn_save_player_skin(TEXT, TEXT, JSONB, BOOLEAN) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION fn_change_password(TEXT, TEXT, TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION fn_load_player_cloud(TEXT) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION fn_check_session(TEXT, UUID) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION fn_claim_session(TEXT, TEXT) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION fn_logout_session(TEXT, UUID) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION fn_sync_cloud_save(TEXT, TEXT, TEXT, TEXT, JSONB, INT, INT, INT, INT, INT, INT, JSONB, UUID) TO anon, authenticated;

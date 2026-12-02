@@ -3627,12 +3627,149 @@ async function connectMultiplayer() {
 let lastCloudSyncAt = '';
 let lastCloudSyncErr = '';
 
+// =========================================================================
+// SINGLE-SESSION ENFORCEMENT (1 TAB / 1 DEVICE PER ACCOUNT — 3 LAYERS!)
+// Layer 1: DB active_session_token + 8s heartbeat + protected cloud save
+// Layer 2: Supabase Realtime per-account channel (instant cross-device kick!)
+// Layer 3: BroadcastChannel + localStorage storage event (instant multi-tab kick!)
+// =========================================================================
+const TAB_CLAIM_KEY = 'tz_tab_claim_v1';
+let activeSessionToken = null;
+let sessionRtChannel = null;
+let sessionHeartbeatTimer = null;
+let tabBroadcastCh = null;
+
+function generateUuid() {
+  if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0;
+    return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+  });
+}
+
+function getDeviceLabel() {
+  const ua = navigator.userAgent || '';
+  const br = ua.includes('Edg/') ? 'Edge' : ua.includes('Firefox') ? 'Firefox' : ua.includes('Chrome') ? 'Chrome' : ua.includes('Safari') ? 'Safari' : 'Browser';
+  const os = /Android/i.test(ua) ? 'Android' : /iPhone|iPad|iPod/i.test(ua) ? 'iOS' : /Windows/i.test(ua) ? 'Windows' : /Mac/i.test(ua) ? 'macOS' : 'Linux';
+  return `${br} • ${os}`;
+}
+
+function stopSessionGuard() {
+  clearInterval(sessionHeartbeatTimer);
+  sessionHeartbeatTimer = null;
+  if (sessionRtChannel && sbClient) {
+    try { sbClient.removeChannel(sessionRtChannel); } catch {}
+  }
+  sessionRtChannel = null;
+}
+
+function forceKickLogout(reasonMsg) {
+  if (!isLoggedIn) return;
+  const kickedToken = activeSessionToken;
+  activeSessionToken = null;
+  isLoggedIn = false;
+  stopSessionGuard();
+  clearAutoPath();
+  if (typeof stopExamSpeech === 'function') stopExamSpeech();
+  closeDialogue();
+  ['modal-battle', 'modal-exam', 'modal-skin', 'modal-lobby', 'modal-inspector', 'modal-pokedex', 'modal-shop', 'modal-save', 'modal-leaderboard'].forEach(id => {
+    try { closeModal(id); } catch {}
+  });
+  battleOpen = false;
+  skinModalOpen = false;
+  if (typeof examModalOpen !== 'undefined') examModalOpen = false;
+  disconnectMultiplayer();
+
+  // Only clear remembered SESSION_KEY if another tab in THIS browser hasn't already replaced it!
+  try {
+    const raw = localStorage.getItem(SESSION_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (!parsed.sessionToken || parsed.sessionToken === kickedToken) {
+        localStorage.removeItem(SESSION_KEY);
+      }
+    }
+  } catch {}
+
+  SFX.wrong();
+  openAuthModal();
+  setAuthError(reasonMsg || 'Tài khoản của bạn vừa được đăng nhập ở thiết bị hoặc tab khác! Phiên chơi này đã tự động đăng xuất.');
+}
+
+function handleIncomingSessionKick(payload) {
+  if (!isLoggedIn || !payload) return;
+  if (payload.handle !== profile.handle) return;
+  if (!payload.newToken || payload.newToken === activeSessionToken) return;
+  const dev = payload.device || 'Thiết bị/Tab khác';
+  const at = payload.at ? ` lúc ${payload.at}` : '';
+  forceKickLogout(`Tài khoản "${profile.username}" vừa đăng nhập trên ${dev}${at}! Mỗi tài khoản chỉ được chơi ở 1 tab/thiết bị nên phiên này đã tự động đăng xuất.`);
+}
+
+// Layer 3 listeners: Same-browser multi-tab instant kick (works even offline!)
+if (typeof BroadcastChannel !== 'undefined') {
+  try {
+    tabBroadcastCh = new BroadcastChannel('tz_single_session_v1');
+    tabBroadcastCh.onmessage = ev => handleIncomingSessionKick(ev.data);
+  } catch {}
+}
+window.addEventListener('storage', ev => {
+  if (ev.key !== TAB_CLAIM_KEY || !ev.newValue) return;
+  try { handleIncomingSessionKick(JSON.parse(ev.newValue)); } catch {}
+});
+
+function startSessionGuard(handle, token, broadcastKick = true) {
+  stopSessionGuard();
+  activeSessionToken = token;
+  const kickPayload = {
+    handle,
+    newToken: token,
+    device: getDeviceLabel(),
+    at: new Date().toLocaleTimeString('vi-VN')
+  };
+
+  // Layer 3: Kick any other open tab of the same account in this browser instantly!
+  if (broadcastKick) {
+    try { if (tabBroadcastCh) tabBroadcastCh.postMessage(kickPayload); } catch {}
+    try { localStorage.setItem(TAB_CLAIM_KEY, JSON.stringify({ ...kickPayload, nonce: Math.random() })); } catch {}
+  }
+
+  // Layer 2: Dedicated Supabase Realtime per-account kick channel (instant cross-device kick!)
+  const cli = ensureSbClient();
+  if (cli) {
+    try {
+      sessionRtChannel = cli.channel('tz_sess_' + handle, { config: { broadcast: { self: false } } });
+      sessionRtChannel
+        .on('broadcast', { event: 'force_logout' }, ({ payload }) => handleIncomingSessionKick(payload))
+        .subscribe(status => {
+          if (status === 'SUBSCRIBED' && broadcastKick && sessionRtChannel) {
+            try { sessionRtChannel.send({ type: 'broadcast', event: 'force_logout', payload: kickPayload }); } catch {}
+          }
+        });
+    } catch {}
+
+    // Layer 1: Authoritative DB heartbeat every 8 seconds (catches asleep/reconnected devices!)
+    sessionHeartbeatTimer = setInterval(async () => {
+      if (!isLoggedIn || !activeSessionToken) return;
+      try {
+        const { data, error } = await cli.rpc('fn_check_session', {
+          p_handle: profile.handle,
+          p_session_token: activeSessionToken
+        });
+        if (!error && data && data.kicked) {
+          const at = data.login_at ? new Date(data.login_at).toLocaleTimeString('vi-VN') : '';
+          forceKickLogout(`Tài khoản "${profile.username}" vừa đăng nhập trên ${data.new_device || 'thiết bị/tab khác'}${at ? ' lúc ' + at : ''}! Phiên này đã tự động đăng xuất.`);
+        }
+      } catch {}
+    }, 8000);
+  }
+}
+
 async function pushCloudSaveNow() {
   const cli = ensureSbClient();
   if (!isLoggedIn || !cli) return false;
   try {
     const bCnt = Object.values(save.badges).filter(Boolean).length;
-    const { data, error } = await cli.rpc('fn_sync_cloud_save', {
+    const rpcArgs = {
       p_handle: profile.handle,
       p_display_name: profile.displayName,
       p_member_preset: profile.preset,
@@ -3645,9 +3782,15 @@ async function pushCloudSaveNow() {
       p_correct_count: save.correctCount || 0,
       p_wrong_count: save.wrongCount || 0,
       p_state_json: save
-    });
+    };
+    if (activeSessionToken) rpcArgs.p_session_token = activeSessionToken;
+    const { data, error } = await cli.rpc('fn_sync_cloud_save', rpcArgs);
     if (error) {
       lastCloudSyncErr = error.message || 'Lỗi đồng bộ DB';
+      return false;
+    }
+    if (data && data.kicked) {
+      forceKickLogout(`Tài khoản "${profile.username}" đang được đăng nhập trên ${data.new_device || 'thiết bị/tab khác'}! Phiên cũ đã tự động đăng xuất để không ghi đè dữ liệu mới.`);
       return false;
     }
     if (data && data.enrollment_id) cloudEnrollmentId = data.enrollment_id;
@@ -5168,13 +5311,14 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
   let cloudEnrolls = [];
   let usedCloudRpc = false;
 
-  // 1. Try Supabase Cloud RPC fn_login_player first (bcrypt verified server-side!)
+  // 1. Try Supabase Cloud RPC fn_login_player first (bcrypt verified + mints new single-session token!)
   const cli = ensureSbClient();
   if (cli) {
     try {
       const { data, error } = await cli.rpc('fn_login_player', {
         p_username: ident,
-        p_password: password
+        p_password: password,
+        p_device_label: getDeviceLabel()
       });
       if (!error && data && typeof data.ok === 'boolean') {
         usedCloudRpc = true;
@@ -5252,8 +5396,9 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
     courseSlug: profile.courseSlug
   });
 
+  const newSessionToken = authedPlayer.session_token || generateUuid();
   if (remember) {
-    localStorage.setItem(SESSION_KEY, JSON.stringify({ handle: profile.handle, roomCode: profile.roomCode, at: Date.now() }));
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ handle: profile.handle, roomCode: profile.roomCode, sessionToken: newSessionToken, at: Date.now() }));
   } else {
     localStorage.removeItem(SESSION_KEY);
   }
@@ -5268,6 +5413,7 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
   btn.textContent = '🚀 Đăng Nhập';
   closeModal('modal-auth');
   persistSave(false);
+  startSessionGuard(profile.handle, newSessionToken, true);
   SFX.win();
 
   if (profile.supabaseUrl && profile.supabaseKey) {
@@ -5282,9 +5428,17 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
   }
 }
 
-function logoutAccount() {
+async function logoutAccount() {
   if (!confirm(`Đăng xuất tài khoản "${profile.displayName}" để chuyển sang tài khoản khác?`)) return;
+  const tok = activeSessionToken;
+  const h = profile.handle;
+  stopSessionGuard();
+  activeSessionToken = null;
   localStorage.removeItem(SESSION_KEY);
+  const cli = ensureSbClient();
+  if (cli && tok) {
+    try { await cli.rpc('fn_logout_session', { p_handle: h, p_session_token: tok }); } catch {}
+  }
   closeModal('modal-lobby');
   closeModal('modal-skin');
   openAuthModal();
@@ -5767,10 +5921,10 @@ document.getElementById('btn-chat-send').addEventListener('click', sendGroupChat
 document.getElementById('chat-input').addEventListener('keydown', e => { if (e.key === 'Enter') sendGroupChat(); });
 
 // =========================================================================
-// INIT (RESTORE REMEMBERED ACCOUNT SESSION OR OPEN LOGIN SCREEN)
+// INIT (RESTORE REMEMBERED ACCOUNT SESSION WITH SINGLE-SESSION CLAIM OR LOGIN)
 // =========================================================================
 updateTimePill();
-(() => {
+(async () => {
   try {
     const rawSess = localStorage.getItem(SESSION_KEY);
     if (rawSess) {
@@ -5788,9 +5942,37 @@ updateTimePill();
         profile.firstLoginDone = Boolean(meta.firstLoginDone);
         if (sess.roomCode) profile.roomCode = sess.roomCode;
         saveProfile();
+
+        // Check if this remembered session was already kicked by another device while closed;
+        // if another device logged in more recently, require fresh login instead of stealing their session!
+        const cli = ensureSbClient();
+        if (cli && sess.sessionToken) {
+          try {
+            const { data: chk } = await cli.rpc('fn_check_session', { p_handle: acc.handle, p_session_token: sess.sessionToken });
+            if (chk && chk.kicked) {
+              localStorage.removeItem(SESSION_KEY);
+              persistSave(false);
+              openAuthModal();
+              setAuthError(`Tài khoản "${acc.username}" vừa đăng nhập trên ${chk.new_device || 'thiết bị khác'}. Vui lòng đăng nhập lại nếu bạn muốn chuyển phiên sang máy này!`);
+              return;
+            }
+          } catch {}
+        }
+
+        // Claim a fresh single-session token for this tab so any duplicate tab in this browser is immediately kicked!
+        let freshToken = generateUuid();
+        if (cli) {
+          try {
+            const { data: clm } = await cli.rpc('fn_claim_session', { p_handle: acc.handle, p_device_label: getDeviceLabel() });
+            if (clm && clm.ok && clm.session_token) freshToken = clm.session_token;
+          } catch {}
+        }
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ handle: profile.handle, roomCode: profile.roomCode, sessionToken: freshToken, at: Date.now() }));
+
         save = readCourseSave(profile.handle, profile.courseSlug) || defaultCourseSave();
         isLoggedIn = true;
         persistSave(false);
+        startSessionGuard(profile.handle, freshToken, true);
         pullCloudAccountState(profile.handle, true);
         if (profile.supabaseUrl && profile.supabaseKey) connectMultiplayer();
         if (!profile.firstLoginDone) openSkinModal(true);
