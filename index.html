@@ -767,7 +767,8 @@
     <button class="c-btn sm mint" id="btn-shop">🛒 Shop</button>
     <button class="c-btn sm white" id="btn-save">💾 Save</button>
     <button class="c-btn sm coral" id="btn-logout" title="Đăng xuất & đổi tài khoản">🚪 Thoát</button>
-    <button class="c-btn sm white" id="btn-sfx">🔊</button>
+    <button class="c-btn sm white" id="btn-bgm" title="Bật / Tắt Nhạc Nền Game">🎵 Nhạc</button>
+    <button class="c-btn sm white" id="btn-sfx" title="Bật / Tắt Hiệu Ứng Âm Thanh">🔊</button>
   </div>
 </header>
 
@@ -1132,36 +1133,273 @@
 <script src="./code_previews.js"></script>
 <script>
 // =========================================================================
-// 1. CHIPTUNE WEB AUDIO SFX (POKÉMON GEN 5 STYLE)
+// 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
 // =========================================================================
-let actx = null, sfxOn = true;
-function tone(f, d, type = 'square', v = 0.065, delay = 0) {
-  if (!sfxOn) return;
+let actx = null, _masterComp = null, _sfxBus = null, _bgmBus = null, _noiseBuf = null;
+let sfxOn = (() => { try { return localStorage.getItem('tz_sfx_on') !== '0'; } catch { return true; } })();
+let bgmOn = (() => { try { return localStorage.getItem('tz_bgm_on') !== '0'; } catch { return true; } })();
+
+function initAudioGraph() {
+  if (actx) return actx;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  actx = new AC();
+  _masterComp = actx.createDynamicsCompressor();
+  _masterComp.threshold.value = -16;
+  _masterComp.knee.value = 18;
+  _masterComp.ratio.value = 4;
+  _masterComp.connect(actx.destination);
+
+  _sfxBus = actx.createGain();
+  _sfxBus.gain.value = sfxOn ? 0.52 : 0;
+  _sfxBus.connect(_masterComp);
+
+  _bgmBus = actx.createGain();
+  _bgmBus.gain.value = bgmOn ? 0.16 : 0;
+  _bgmBus.connect(_masterComp);
+
+  // Pre-build short white-noise buffer for grass rustle, hit crunch & soft hi-hats
+  const sr = actx.sampleRate;
+  _noiseBuf = actx.createBuffer(1, Math.floor(sr * 0.25), sr);
+  const data = _noiseBuf.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  return actx;
+}
+
+function unlockAudio() {
   try {
-    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
-    if (actx.state === 'suspended') actx.resume();
-    const o = actx.createOscillator(), g = actx.createGain();
-    o.type = type; o.frequency.setValueAtTime(f, actx.currentTime + delay);
-    g.gain.setValueAtTime(v, actx.currentTime + delay);
-    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + delay + d);
-    o.connect(g); g.connect(actx.destination);
-    o.start(actx.currentTime + delay); o.stop(actx.currentTime + delay + d);
+    const c = initAudioGraph();
+    if (!c) return;
+    if (c.state === 'suspended') {
+      c.resume().then(() => { if (bgmOn && BGM.desiredTrack) BGM.ensureRunning(); }).catch(() => {});
+    } else if (bgmOn && BGM.desiredTrack) {
+      BGM.ensureRunning();
+    }
   } catch {}
 }
+
+['pointerdown', 'keydown', 'touchstart'].forEach(evt => {
+  window.addEventListener(evt, unlockAudio, { passive: true });
+});
+
+function _playToneNow(f, d, type, v, delay, bus, filterHz) {
+  if (!actx || !bus) return;
+  const t0 = actx.currentTime + Math.max(0, delay || 0);
+  const o = actx.createOscillator();
+  const g = actx.createGain();
+  o.type = type || 'square';
+  o.frequency.setValueAtTime(f, t0);
+
+  let target = g;
+  if (filterHz) {
+    const flt = actx.createBiquadFilter();
+    flt.type = 'lowpass';
+    flt.frequency.setValueAtTime(filterHz, t0);
+    o.connect(flt);
+    flt.connect(g);
+  } else {
+    o.connect(g);
+  }
+
+  g.gain.setValueAtTime(0.0008, t0);
+  g.gain.linearRampToValueAtTime(Math.max(0.002, v), t0 + Math.min(0.012, d * 0.25));
+  g.gain.exponentialRampToValueAtTime(0.0008, t0 + Math.max(0.02, d));
+  g.connect(bus);
+  o.start(t0);
+  o.stop(t0 + d + 0.015);
+}
+
+function tone(f, d, type = 'square', v = 0.22, delay = 0, filterHz = 2800) {
+  if (!sfxOn) return;
+  try {
+    const c = initAudioGraph();
+    if (!c) return;
+    if (c.state === 'suspended') {
+      c.resume().then(() => _playToneNow(f, d, type, v, delay, _sfxBus, filterHz)).catch(() => {});
+    } else {
+      _playToneNow(f, d, type, v, delay, _sfxBus, filterHz);
+    }
+  } catch {}
+}
+
+function noiseBurst(d = 0.06, v = 0.14, delay = 0, bandHz = 1800, bus = null) {
+  if (!bus && !sfxOn) return;
+  try {
+    const c = initAudioGraph();
+    if (!c || !_noiseBuf) return;
+    const go = () => {
+      const t0 = c.currentTime + Math.max(0, delay || 0);
+      const src = c.createBufferSource();
+      src.buffer = _noiseBuf;
+      const flt = c.createBiquadFilter();
+      flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(bandHz, t0);
+      flt.Q.value = 1.2;
+      const g = c.createGain();
+      g.gain.setValueAtTime(Math.max(0.001, v), t0);
+      g.gain.exponentialRampToValueAtTime(0.0008, t0 + Math.max(0.02, d));
+      src.connect(flt); flt.connect(g); g.connect(bus || _sfxBus);
+      src.start(t0); src.stop(t0 + d + 0.01);
+    };
+    if (c.state === 'suspended') c.resume().then(go).catch(() => {});
+    else go();
+  } catch {}
+}
+
+function setSfxEnabled(on) {
+  sfxOn = Boolean(on);
+  try { localStorage.setItem('tz_sfx_on', sfxOn ? '1' : '0'); } catch {}
+  if (_sfxBus && actx) _sfxBus.gain.setTargetAtTime(sfxOn ? 0.52 : 0, actx.currentTime, 0.02);
+  if (sfxOn) SFX.coin();
+}
+
+function setBgmEnabled(on) {
+  bgmOn = Boolean(on);
+  try { localStorage.setItem('tz_bgm_on', bgmOn ? '1' : '0'); } catch {}
+  if (bgmOn) {
+    unlockAudio();
+    if (_bgmBus && actx) _bgmBus.gain.setTargetAtTime(0.16, actx.currentTime, 0.05);
+    BGM.ensureRunning();
+  } else {
+    if (_bgmBus && actx) _bgmBus.gain.setTargetAtTime(0, actx.currentTime, 0.05);
+    BGM.stopLoop();
+  }
+}
+
 const SFX = {
-  step: () => tone(195, 0.032, 'triangle', 0.025),
-  rustle: () => { tone(310, 0.04, 'sawtooth', 0.025); tone(420, 0.045, 'triangle', 0.025, 0.035); },
-  door: () => { tone(440, 0.07, 'triangle', 0.05); tone(660, 0.09, 'triangle', 0.05, 0.06); },
-  alert: () => { tone(987, 0.08, 'square', 0.07); tone(1318, 0.14, 'square', 0.07, 0.07); },
-  talk: () => { tone(587, 0.055, 'square', 0.05); tone(784, 0.065, 'square', 0.045, 0.045); },
-  learn: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.12, 'triangle', 0.07, i * 0.065)),
-  coin: () => { tone(987, 0.07, 'square', 0.055); tone(1318, 0.14, 'square', 0.055, 0.065); },
-  hit: () => { tone(240, 0.08, 'sawtooth', 0.08); tone(120, 0.15, 'square', 0.07, 0.05); },
-  wrong: () => { tone(195, 0.16, 'sawtooth', 0.075); tone(135, 0.24, 'sawtooth', 0.075, 0.13); },
-  wildEncounter: () => [523, 622, 740, 622, 880, 1046].forEach((f, i) => tone(f, 0.075, 'square', 0.065, i * 0.055)),
-  encounter: () => [330, 392, 494, 587, 659, 784, 987].forEach((f, i) => tone(f, 0.085, 'square', 0.07, i * 0.06)),
-  win: () => [523, 659, 784, 1046, 784, 1046, 1318].forEach((f, i) => tone(f, 0.15, 'triangle', 0.085, i * 0.08))
+  step: () => { tone(165, 0.04, 'triangle', 0.14, 0, 900); noiseBurst(0.025, 0.04, 0, 700); },
+  rustle: () => { noiseBurst(0.07, 0.14, 0, 2600); tone(340, 0.05, 'triangle', 0.11, 0.02, 1600); },
+  door: () => { tone(440, 0.08, 'triangle', 0.24, 0, 2200); tone(587, 0.09, 'triangle', 0.24, 0.06, 2200); tone(880, 0.14, 'triangle', 0.22, 0.12, 2400); },
+  alert: () => { tone(987, 0.08, 'square', 0.24, 0, 3200); tone(1318, 0.18, 'square', 0.26, 0.08, 3400); },
+  talk: () => { tone(587, 0.06, 'triangle', 0.24, 0, 2400); tone(880, 0.08, 'triangle', 0.22, 0.05, 2600); },
+  blip: (pitch = 540) => { tone(pitch + ((Math.random() - 0.5) * 45), 0.036, 'triangle', 0.13, 0, 1800); },
+  click: () => { tone(720, 0.04, 'triangle', 0.16, 0, 2400); },
+  examStart: () => [659, 523, 587, 392].forEach((f, i) => tone(f, 0.24, 'triangle', 0.24, i * 0.2, 2000)),
+  learn: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.15, 'triangle', 0.26, i * 0.07, 3000)),
+  coin: () => { tone(987, 0.08, 'square', 0.2, 0, 3000); tone(1318, 0.18, 'square', 0.22, 0.07, 3200); },
+  hit: () => { noiseBurst(0.11, 0.26, 0, 900); tone(300, 0.08, 'sawtooth', 0.26, 0, 1800); tone(140, 0.16, 'square', 0.24, 0.05, 1100); },
+  wrong: () => { tone(210, 0.16, 'sawtooth', 0.24, 0, 1100); tone(148, 0.26, 'sawtooth', 0.24, 0.13, 900); },
+  wildEncounter: () => [523, 622, 740, 622, 880, 1046, 987, 1046].forEach((f, i) => tone(f, 0.085, 'square', 0.22, i * 0.055, 2600)),
+  encounter: () => [330, 392, 494, 587, 659, 784, 987, 1175].forEach((f, i) => tone(f, 0.1, 'sawtooth', 0.24, i * 0.06, 2400)),
+  win: () => [523, 659, 784, 1046, 784, 1046, 1318].forEach((f, i) => tone(f, i === 6 ? 0.42 : 0.14, 'triangle', 0.28, i * 0.09, 3200))
 };
+
+// =========================================================================
+// 1B. PROCEDURAL 16-BIT CHIPTUNE BGM SEQUENCER (6 ADAPTIVE TRACKS)
+// =========================================================================
+const NOTE_HZ = {
+  C3: 130.81, D3: 146.83, Eb3: 155.56, E3: 164.81, F3: 174.61, Fs3: 185.00, G3: 196.00, Ab3: 207.65, A3: 220.00, Bb3: 233.08, B3: 246.94,
+  C4: 261.63, D4: 293.66, Eb4: 311.13, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, Ab4: 415.30, A4: 440.00, Bb4: 466.16, B4: 493.88,
+  C5: 523.25, D5: 587.33, Eb5: 622.25, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, A5: 880.00, B5: 987.77
+};
+
+const BGM_TRACKS = {
+  // Warm cozy room music-box lullaby (Zone 0)
+  home: {
+    bpm: 102, leadType: 'triangle', leadFlt: 1900, leadVol: 0.42, bassVol: 0.28, perc: false,
+    lead: ['E5',null,'G5',null,'C5',null,'D5','E5','F5',null,'E5',null,'D5',null,null,null,'D5',null,'F5',null,'B4',null,'C5','D5','E5',null,'C5',null,'G4',null,null,null],
+    bass: ['C3',null,'G3',null,'C3',null,'G3',null,'F3',null,'C4',null,'G3',null,'D3',null,'G3',null,'D3',null,'G3',null,'B3',null,'C3',null,'G3',null,'C3',null,null,null]
+  },
+  // Cheerful Pokémon-inspired daytime adventure theme (Zones 1-6 day)
+  town: {
+    bpm: 124, leadType: 'square', leadFlt: 1750, leadVol: 0.26, bassVol: 0.32, perc: true,
+    lead: ['G4','B4','D5',null,'E5','D5','B4','G4','A4','C5','E5',null,'D5',null,'B4',null,'C5','E5','G5',null,'Fs5','E5','D5','C5','B4','D5','A4','B4','G4',null,null,null],
+    bass: ['G3',null,'D3',null,'G3',null,'B3',null,'A3',null,'E3',null,'D3',null,'Fs3',null,'C3',null,'G3',null,'D3',null,'A3',null,'G3',null,'D3',null,'G3',null,'D3',null]
+  },
+  // Dreamy calm twilight/night theme (Zones 1-6 dusk/night)
+  night: {
+    bpm: 92, leadType: 'sine', leadFlt: 1500, leadVol: 0.44, bassVol: 0.26, perc: false,
+    lead: ['E5',null,'B4',null,'G4',null,'A4','B4','C5',null,'G4',null,'E4',null,null,null,'D5',null,'A4',null,'Fs4',null,'G4','A4','B4',null,'G4',null,'E4',null,null,null],
+    bass: ['E3',null,'B3',null,'E3',null,'B3',null,'C3',null,'G3',null,'C3',null,'G3',null,'D3',null,'A3',null,'D3',null,'A3',null,'E3',null,'B3',null,'E3',null,null,null]
+  },
+  // Focused calm study chime loop (Classroom Zone 99 & Mock Exam)
+  classroom: {
+    bpm: 98, leadType: 'triangle', leadFlt: 1600, leadVol: 0.36, bassVol: 0.24, perc: false,
+    lead: ['C5',null,'E5',null,'G5',null,'E5',null,'A4',null,'C5',null,'E5',null,'D5',null,'F4',null,'A4',null,'C5',null,'A4',null,'G4',null,'B4',null,'D5',null,null,null],
+    bass: ['C3',null,null,'G3','C3',null,null,null,'A3',null,null,'E3','A3',null,null,null,'F3',null,null,'C4','F3',null,null,null,'G3',null,null,'D3','G3',null,null,null]
+  },
+  // Energetic Wild Tall-Grass Battle theme
+  wild: {
+    bpm: 152, leadType: 'square', leadFlt: 2200, leadVol: 0.28, bassVol: 0.34, perc: true,
+    lead: ['A4','C5','E5','A5','G5','E5','D5','C5','D5','F5','A5','G5','E5','D5','C5','B4','A4','C5','E5','G5','Fs5','E5','D5','C5','E5','D5','C5','B4','A4',null,'E5',null],
+    bass: ['A3','A3','E3','A3','G3','G3','D3','G3','F3','F3','C3','F3','E3','E3','B3','E3','A3','A3','E3','A3','D3','D3','A3','D3','E3','E3','B3','E3','A3','E3','A3',null]
+  },
+  // Epic Gym Leader / Final Boss Battle theme
+  boss: {
+    bpm: 164, leadType: 'sawtooth', leadFlt: 1950, leadVol: 0.25, bassVol: 0.38, perc: true,
+    lead: ['E5','E5','G5','E5','Fs5','E5','D5','B4','C5','C5','E5','C5','D5','C5','B4','A4','B4','Eb5','Fs5','B5','A5','G5','Fs5','E5','G5','Fs5','E5','Eb5','E5',null,'B4',null],
+    bass: ['E3','E3','B3','E3','E3','E3','D3','B3','C3','C3','G3','C3','D3','D3','A3','D3','B3','B3','Fs3','B3','C3','C3','G3','C3','B3','B3','Fs3','B3','E3','B3','E3','B3']
+  }
+};
+
+const BGM = {
+  desiredTrack: 'home',
+  activeTrack: null,
+  step: 0,
+  nextTime: 0,
+  timer: null,
+  setTrack(name) {
+    if (!BGM_TRACKS[name]) return;
+    this.desiredTrack = name;
+    if (this.activeTrack !== name) {
+      this.activeTrack = name;
+      this.step = 0;
+      if (actx && actx.state === 'running' && bgmOn) {
+        this.nextTime = actx.currentTime + 0.05;
+        this.ensureRunning();
+      }
+    } else if (bgmOn) {
+      this.ensureRunning();
+    }
+  },
+  syncContext(ctxInfo) {
+    if (!ctxInfo) return;
+    let target = 'town';
+    if (ctxInfo.examModalOpen || (ctxInfo.z && ctxInfo.z.isClassroom)) target = 'classroom';
+    else if (ctxInfo.battleOpen && ctxInfo.btl) target = ctxInfo.btl.isWild ? 'wild' : 'boss';
+    else if (ctxInfo.z && ctxInfo.z.isIndoor) target = 'home';
+    else if (ctxInfo.dn && ctxInfo.dn.dark > 0.38) target = 'night';
+    else target = 'town';
+    this.setTrack(target);
+  },
+  ensureRunning() {
+    if (!bgmOn || document.hidden) return;
+    if (!actx || actx.state !== 'running') return;
+    if (!this.activeTrack) this.activeTrack = this.desiredTrack || 'home';
+    if (this.timer) return;
+    this.nextTime = actx.currentTime + 0.06;
+    this.timer = setInterval(() => this._tick(), 85);
+  },
+  stopLoop() {
+    if (this.timer) { clearInterval(this.timer); this.timer = null; }
+  },
+  _tick() {
+    if (!bgmOn || !actx || actx.state !== 'running' || document.hidden) { this.stopLoop(); return; }
+    const tr = BGM_TRACKS[this.activeTrack || 'home'];
+    if (!tr) return;
+    const stepSec = 60 / tr.bpm / 2; // eighth-note steps
+    const lookahead = 0.22;
+    if (this.nextTime < actx.currentTime - 0.1) this.nextTime = actx.currentTime + 0.04;
+    while (this.nextTime < actx.currentTime + lookahead) {
+      const idx = this.step % tr.lead.length;
+      const delay = Math.max(0, this.nextTime - actx.currentTime);
+      const ln = tr.lead[idx], bn = tr.bass[idx];
+      if (ln && NOTE_HZ[ln]) _playToneNow(NOTE_HZ[ln], stepSec * 0.88, tr.leadType, tr.leadVol, delay, _bgmBus, tr.leadFlt);
+      if (bn && NOTE_HZ[bn]) _playToneNow(NOTE_HZ[bn], stepSec * 0.82, 'triangle', tr.bassVol, delay, _bgmBus, 900);
+      if (tr.perc) {
+        if (idx % 4 === 0) _playToneNow(95, 0.06, 'sine', 0.22, delay, _bgmBus, 300);
+        else if (idx % 4 === 2) noiseBurst(0.035, 0.075, delay, 3600, _bgmBus);
+      }
+      this.nextTime += stepSec;
+      this.step++;
+    }
+  }
+};
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) BGM.stopLoop();
+  else if (bgmOn && actx && actx.state === 'running') BGM.ensureRunning();
+});
 
 function burstConfetti(x, y, n = 22) {
   const cols = ['#facc15', '#38bdf8', '#4ade80', '#fb7185', '#c084fc', '#fff'];
@@ -2919,7 +3157,9 @@ function startDealExam(pct) {
   examState.records = [];
   examState.dealScore = 0;
   examState.phase = 'deal';
-  SFX.encounter();
+  if (typeof SFX.examStart === 'function') SFX.examStart();
+  else SFX.encounter();
+  if (typeof BGM !== 'undefined') BGM.setTrack('classroom');
   renderExamScreen();
 }
 
@@ -4668,8 +4908,15 @@ function runTypewriter(text, isHtml = false) {
   clearInterval(typewriterState?.timer);
   const el = document.getElementById('dlg-text');
   if (isHtml) { el.innerHTML = text + '<span class="blink-tri">▼</span>'; typewriterState = { done: true }; return; }
-  let i = 0; typewriterState = { full: text, done: false, timer: null }; el.textContent = '';
-  typewriterState.timer = setInterval(() => { i += 2; if (i >= text.length) finishTypewriter(); else el.textContent = text.slice(0, i); }, 15);
+  let i = 0, step = 0; typewriterState = { full: text, done: false, timer: null }; el.textContent = '';
+  typewriterState.timer = setInterval(() => {
+    i += 2; step++;
+    if (i >= text.length) finishTypewriter();
+    else {
+      el.textContent = text.slice(0, i);
+      if (step % 3 === 1 && text[i - 1] && text[i - 1] !== ' ') SFX.blip(560);
+    }
+  }, 18);
 }
 function finishTypewriter() {
   if (!typewriterState) return;
@@ -5122,7 +5369,13 @@ function gameLoop(ts) {
   const dt60 = dtMs / 16.667;
   tick += dt60;
 
-  if (now - _lastTimePillAt > 1000) { _lastTimePillAt = now; updateTimePill(); }
+  if (now - _lastTimePillAt > 1000) {
+    _lastTimePillAt = now;
+    updateTimePill();
+    if (isLoggedIn && typeof BGM !== 'undefined') {
+      BGM.syncContext({ z: getZone(), battleOpen, btl, examModalOpen, dn: getDayNightState() });
+    }
+  }
   if (isLoggedIn && now - _lastHudRefreshAt > 30000) { _lastHudRefreshAt = now; updateHUD(); }
   if (skinModalOpen) { renderSkinPreviewFrame(); requestAnimationFrame(gameLoop); return; }
 
@@ -5213,6 +5466,7 @@ function startWildBattle(zone, challenge, species) {
   drawScaledSprite('btlHeroCanvas', getMyHeroFrames().right[0]);
   drawScaledSprite('btlBossCanvas', WILD_SPRITES[sp.sprite]);
   openModal('modal-battle'); renderBattleHud(); renderBattleEncounter();
+  if (typeof BGM !== 'undefined') BGM.setTrack(btl.isWild ? 'wild' : 'boss');
 }
 
 function startBossBattle(zone) {
@@ -5226,6 +5480,7 @@ function startBossBattle(zone) {
   drawScaledSprite('btlHeroCanvas', getMyHeroFrames().right[0]);
   drawScaledSprite('btlBossCanvas', BOSS_SPRITES[zone.boss.sprite]);
   openModal('modal-battle'); renderBattleHud(); renderBattleEncounter();
+  if (typeof BGM !== 'undefined') BGM.setTrack(btl.isWild ? 'wild' : 'boss');
 }
 
 function renderBattleHud() {
@@ -5394,6 +5649,7 @@ function renderBattleEncounter() {
 function concludeBattle(won) {
   const z = btl.zone, isWild = btl.isWild, enc0 = btl.encounters[0];
   closeModal('modal-battle'); battleOpen = false; myActivity = 'idle'; broadcastMyState();
+  if (typeof BGM !== 'undefined') BGM.syncContext({ z: getZone(), battleOpen: false, btl: null, examModalOpen, dn: getDayNightState() });
   if (isWild) {
     if (won) {
       SFX.learn(); const prevReady = getZoneMastery(z).ready;
@@ -6427,7 +6683,27 @@ document.getElementById('btn-rst').addEventListener('click', () => {
   if (!confirm(`Reset tiến độ khóa "${getCourse().shortTitle}" về Phòng Riêng?`)) return;
   save = defaultCourseSave(); moveAnim.active = false; cam.snap = true; persistSave();
 });
-document.getElementById('btn-sfx').addEventListener('click', e => { sfxOn = !sfxOn; e.target.textContent = sfxOn ? '🔊' : '🔇'; if (sfxOn) SFX.coin(); });
+function syncAudioButtons() {
+  const bSfx = document.getElementById('btn-sfx');
+  const bBgm = document.getElementById('btn-bgm');
+  if (bSfx) bSfx.textContent = sfxOn ? '🔊' : '🔇';
+  if (bBgm) bBgm.textContent = bgmOn ? '🎵 Nhạc' : '🔇 Nhạc';
+}
+syncAudioButtons();
+document.getElementById('btn-sfx').addEventListener('click', () => {
+  setSfxEnabled(!sfxOn);
+  syncAudioButtons();
+  showZoneToast(sfxOn ? '🔊 Đã bật hiệu ứng âm thanh (SFX)!' : '🔇 Đã tắt hiệu ứng âm thanh');
+});
+const _bgmBtn = document.getElementById('btn-bgm');
+if (_bgmBtn) {
+  _bgmBtn.addEventListener('click', () => {
+    setBgmEnabled(!bgmOn);
+    syncAudioButtons();
+    if (bgmOn && typeof BGM !== 'undefined') BGM.syncContext({ z: getZone(), battleOpen, btl, examModalOpen, dn: getDayNightState() });
+    showZoneToast(bgmOn ? '🎵 Đã bật nhạc nền 16-bit!' : '🔇 Đã tắt nhạc nền');
+  });
+}
 document.getElementById('btn-chat-send').addEventListener('click', sendGroupChat);
 document.getElementById('chat-input').addEventListener('keydown', e => { if (e.key === 'Enter') sendGroupChat(); });
 
