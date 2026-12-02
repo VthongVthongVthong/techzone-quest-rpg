@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.1.8';
+  const APP_VERSION = '0.1.9';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.1.9',
+      date: '02/12/2026',
+      title: 'Phát Hành App Windows Portable (TechZoneQuest.exe) & PWA',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Đóng gói bản chạy Windows TechZoneQuest.exe siêu nhẹ (~8 KB) có icon pixel 16-bit riêng, mở cửa sổ game độc lập không thanh trình duyệt và tự động cập nhật theo GitHub Pages!' },
+        { tag: 'MỚI', text: 'Thêm nút ⬇️ Tải App Windows (.exe) ngay trong menu ⚙️ Cài Đặt để cả 4 thành viên tải về máy dùng ngay.' },
+        { tag: 'MỚI', text: 'Hỗ trợ chuẩn PWA (manifest.json + icon 192/512px) cho phép cài trực tiếp thành ứng dụng từ Chrome / Edge / điện thoại.' }
+      ]
+    },
     {
       version: '0.1.8',
       date: '02/12/2026',
       title: 'Vòng Tròn Pizza Biểu Cảm & 8 Tư Thế Pixel • TechZone Quest',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Menu Vòng Tròn Pizza Pixel 16-bit chính giữa màn hình: nhấn hoặc giữ phím G (6 Biểu Cảm) / phím V (8 Tư Thế) rồi nhả phím theo hướng con chuột để chọn cực nhanh!' },
         { tag: 'MỚI', text: '8 Tư Thế Nhân Vật đồng bộ Realtime cả phòng: 🪑 Ngồi Nghỉ, 💻 Code Laptop, 🧋 Uống Trà Sữa, 👋 Vẫy Tay, 🙌 Ăn Mừng, 😴 Ngủ Zzz, 🧘 Thiền DB và 💃 Nhảy Điệu.' },

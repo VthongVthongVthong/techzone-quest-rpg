@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TechZone Quest</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='2' y='1' width='12' height='14' fill='%230f172a'/%3E%3Crect x='1' y='2' width='14' height='10' fill='%230f172a'/%3E%3Crect x='3' y='2' width='10' height='11' fill='%231d4ed8'/%3E%3Crect x='2' y='3' width='12' height='8' fill='%232563eb'/%3E%3Crect x='3' y='2' width='10' height='2' fill='%2338bdf8'/%3E%3Crect x='8' y='3' width='3' height='2' fill='%23fde047'/%3E%3Crect x='6' y='5' width='4' height='2' fill='%23facc15'/%3E%3Crect x='5' y='7' width='6' height='2' fill='%23fde047'/%3E%3Crect x='7' y='9' width='3' height='2' fill='%23facc15'/%3E%3Crect x='6' y='11' width='2' height='2' fill='%23eab308'/%3E%3C/svg%3E" />
   <style>
@@ -1326,6 +1328,7 @@
       <button class="c-btn sm white" id="btn-save" onclick="closeModal('modal-settings')">💾 Lưu / Tải Cloud DB</button>
       <button class="c-btn sm white" id="btn-fullscreen">⛶ Toàn Màn Hình (F)</button>
       <button class="c-btn sm white" id="btn-changelog" onclick="closeModal('modal-settings');openChangelogModal(false);">📜 Nhật Ký Cập Nhật</button>
+      <a class="c-btn sm mint" href="./TechZoneQuest.exe" download="TechZoneQuest.exe" style="text-decoration:none;">⬇️ Tải App Windows (.exe)</a>
       <button class="c-btn sm white" id="btn-dpad-toggle" onclick="document.getElementById('ig-dpad-overlay').classList.toggle('open');this.textContent=document.getElementById('ig-dpad-overlay').classList.contains('open')?'🕹️ Ẩn Tay Cầm D-Pad':'🕹️ Hiện Tay Cầm D-Pad';">🕹️ Hiện Tay Cầm D-Pad</button>
       <button class="c-btn sm coral" id="btn-logout" onclick="closeModal('modal-settings')">🚪 Đăng Xuất</button>
     </div>
