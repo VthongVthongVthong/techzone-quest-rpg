@@ -591,6 +591,12 @@
     }
     .time-pill-btn:hover { transform: translateY(-1px); }
     .time-pill-btn:active { transform: translateY(1px); box-shadow: none; }
+    .exam-pkg-card {
+      background: #fff; border: 3px solid var(--ink); border-radius: 13px;
+      padding: 11px 12px; cursor: pointer; box-shadow: 0 3px 0 var(--ink);
+      transition: transform 0.12s;
+    }
+    .exam-pkg-card:hover { transform: translateY(-2px); }
   
     .online-bar {
       margin-top: 8px; background: #0f172a; border: 3px solid #334155; border-radius: 12px;
@@ -1045,10 +1051,40 @@
   </div>
 </div>
 
-<!-- External Scripts: Supabase JS (optional for Online) + Config + 4 Live Courses -->
+<!-- ==================== MOCK ORAL EXAM HALL MODAL (DEAL 50/70/100 + CHALLENGE + CODE + GROQ AI) ==================== -->
+<div class="modal-bg" id="modal-exam" style="z-index:52;">
+  <div class="battle-modal" style="max-width:860px;max-height:92vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <div>
+        <strong style="font-size:1.08rem;color:#1e3a8a;">🏫 PHÒNG THI THỬ VẤN ĐÁP SGU (DEAL • CHALLENGE • CODE TAY • AI GROQ)</strong>
+        <div style="margin-top:3px;"><span class="pill" id="exam-ai-status" style="font-size:0.73rem;">🤖 AI Groq</span></div>
+      </div>
+      <button class="c-btn sm coral" onclick="closeExamModal()">✕ Rời Bàn Chấm</button>
+    </div>
+
+    <details style="background:#f8fafc;border:2px solid #94a3b8;border-radius:10px;padding:7px 10px;margin-bottom:10px;font-size:0.77rem;">
+      <summary style="font-weight:900;cursor:pointer;color:#0f172a;">⚙️ Cài Đặt AI Chấm Bài (Groq Miễn Phí — Lưu trên trình duyệt, không đẩy lên GitHub)</summary>
+      <div style="margin-top:7px;display:grid;grid-template-columns:1fr 210px auto;gap:6px;align-items:center;">
+        <input id="exam-groq-key" type="password" placeholder="Dán Groq API Key (gsk_...) lấy miễn phí tại console.groq.com" style="padding:6px 9px;border:2px solid var(--ink);border-radius:8px;font-family:inherit;font-size:0.8rem;" />
+        <select id="exam-groq-model" style="padding:6px 8px;border:2px solid var(--ink);border-radius:8px;font-family:inherit;font-size:0.78rem;font-weight:700;">
+          <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile (Chuẩn nhất)</option>
+          <option value="llama-3.1-8b-instant">llama-3.1-8b-instant (Siêu nhanh)</option>
+          <option value="qwen/qwen3-32b">qwen/qwen3-32b (Giỏi tiếng Việt/Code)</option>
+        </select>
+        <button type="button" class="c-btn sm mint" onclick="saveGroqSettings()">Lưu Key</button>
+      </div>
+      <div style="margin-top:5px;color:#475569;font-weight:600;">💡 Nếu đã deploy Supabase Edge Function <code>ai-exam-grader</code> (có Secret <code>GROQ_API_KEY</code>) thì để trống ô này — cả 4 bạn vẫn dùng Groq AI tự động mà không cần nhập Key!</div>
+    </details>
+
+    <div id="exam-body"></div>
+  </div>
+</div>
+
+<!-- External Scripts: Supabase JS (optional for Online) + Config + 4 Live Courses + Mock Exam Bank -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>
 <script src="./courses_data.js"></script>
+<script src="./exam_bank.js"></script>
 <script>
 // =========================================================================
 // 1. CHIPTUNE WEB AUDIO SFX (POKÉMON GEN 5 STYLE)
@@ -1809,7 +1845,100 @@ function buildIndoorTiles() {
   return I;
 }
 
-// --- 2F. Multi-Tile Hand-Crafted Pixel Buildings (Houses, SGU Lab, Boba Shop, Gym Arch) ---
+// --- 2E-2. SGU University Mock Oral Exam Classroom Tileset ---
+function buildClassroomTiles() {
+  const mk = (w = 16, h = 16) => makeCanvas(w, h);
+  const C = {};
+  // Polished cream-terrazzo school floor
+  {
+    const [c, g] = mk();
+    px(g, 0, 0, 16, 16, '#e7e5e4');
+    px(g, 0, 0, 8, 8, '#f5f5f4'); px(g, 8, 8, 8, 8, '#f5f5f4');
+    px(g, 0, 15, 16, 1, '#d6d3d1'); px(g, 15, 0, 1, 16, '#d6d3d1');
+    C.floor = c;
+  }
+  // Light sage/ivory classroom wall
+  {
+    const [c, g] = mk();
+    px(g, 0, 0, 16, 16, '#ecfdf5');
+    px(g, 0, 0, 16, 2, '#065f46');
+    px(g, 0, 12, 16, 4, '#a7f3d0'); px(g, 0, 12, 16, 1, '#059669');
+    C.wall = c;
+  }
+  // Tall Classroom Window
+  {
+    const [c, g] = mk();
+    g.drawImage(C.wall, 0, 0);
+    px(g, 1, 2, 14, 10, '#17152e'); px(g, 2, 3, 12, 8, '#7dd3fc');
+    px(g, 3, 4, 4, 3, '#e0f2fe'); px(g, 7, 3, 2, 8, '#ffffff'); px(g, 2, 7, 12, 1, '#ffffff');
+    C.window = c;
+  }
+  // Green Slate Chalkboard tile (seamless across row 0!)
+  {
+    const [c, g] = mk();
+    px(g, 0, 0, 16, 16, '#065f46');
+    px(g, 0, 0, 16, 2, '#78350f'); // top wood frame
+    px(g, 0, 13, 16, 3, '#92400e'); // chalk ledge
+    px(g, 0, 2, 16, 11, '#14532d'); // slate green
+    px(g, 0, 2, 16, 1, '#166534');
+    C.chalkboard = c;
+  }
+  // Teacher Podium / Exam Desk (32x20)
+  {
+    const [c, g] = mk(32, 20);
+    px(g, 1, 4, 30, 15, '#17152e');
+    px(g, 2, 5, 28, 9, '#7c2d12'); px(g, 3, 6, 26, 7, '#9a3412');
+    px(g, 3, 14, 26, 4, '#431407');
+    // Exam sheet + laptop + red pen
+    px(g, 5, 7, 8, 5, '#fff'); px(g, 6, 8, 6, 1, '#94a3b8'); px(g, 6, 10, 4, 1, '#ef4444');
+    px(g, 16, 2, 11, 8, '#17152e'); px(g, 17, 3, 9, 5, '#0f172a');
+    px(g, 18, 4, 5, 1, '#38bdf8'); px(g, 18, 6, 6, 1, '#4ade80');
+    px(g, 15, 9, 13, 2, '#cbd5e1');
+    C.teacherDesk = c;
+  }
+  // Student Desk with Open Laptop (16x18) — Week 15 Horizontal Row!
+  {
+    const [c, g] = mk(16, 18);
+    px(g, 1, 6, 14, 11, '#17152e');
+    px(g, 2, 7, 12, 6, '#d97706'); px(g, 3, 8, 10, 4, '#f59e0b');
+    px(g, 2, 13, 2, 4, '#78350f'); px(g, 12, 13, 2, 4, '#78350f');
+    // Silver student laptop
+    px(g, 4, 2, 8, 6, '#17152e'); px(g, 5, 3, 6, 4, '#0f172a');
+    px(g, 6, 4, 4, 1, '#38bdf8'); px(g, 6, 5, 3, 1, '#fde047');
+    px(g, 3, 8, 10, 2, '#94a3b8');
+    C.studentDesk = c;
+  }
+  // Walkable Student Chair (16x16)
+  {
+    const [c, g] = mk();
+    g.drawImage(C.floor, 0, 0);
+    px(g, 4, 4, 8, 9, '#17152e');
+    px(g, 5, 5, 6, 5, '#b45309'); px(g, 6, 6, 4, 3, '#d97706');
+    px(g, 5, 10, 6, 2, '#78350f');
+    C.chair = c;
+  }
+  // Rules Bulletin Board (16x20)
+  {
+    const [c, g] = mk(16, 20);
+    px(g, 1, 2, 14, 15, '#17152e'); px(g, 2, 3, 12, 13, '#b45309');
+    px(g, 3, 4, 10, 11, '#fde68a');
+    px(g, 4, 5, 4, 5, '#fff'); px(g, 9, 5, 3, 4, '#dbeafe');
+    px(g, 4, 11, 8, 3, '#fee2e2');
+    px(g, 5, 4, 1, 1, '#ef4444'); px(g, 10, 4, 1, 1, '#2563eb');
+    C.rulesBoard = c;
+  }
+  // Exit Mat
+  {
+    const [c, g] = mk();
+    g.drawImage(C.floor, 0, 0);
+    px(g, 1, 3, 14, 11, '#17152e'); px(g, 2, 4, 12, 9, '#1d4ed8');
+    px(g, 3, 5, 10, 7, '#2563eb'); px(g, 6, 8, 4, 2, '#fde047');
+    C.exitMat = c;
+  }
+  return C;
+}
+
+// --- 2F. Multi-Tile Hand-Crafted Pixel Buildings (Houses, SGU Lab, Boba Shop, Exam Hall, Gym Arch) ---
 function drawStructure(ctx, st, sx, sy, tick, bossReady) {
   const S = 32; // tile size
   const O = '#17152e';
@@ -1940,6 +2069,39 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     ctx.fillStyle = O; ctx.fillRect(sx + 74, sy + 78, 32, 50);
     ctx.fillStyle = '#9f1239'; ctx.fillRect(sx + 77, sy + 81, 26, 46);
     ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 97, sy + 102, 4, 4);
+  } else if (st.kind === 'exam_hall') {
+    // 5x4 tiles = 160x128 px SGU Mock Oral Exam Hall (Phòng Thi Thử)!
+    const w = 5 * S, h = 4 * S;
+    ctx.fillStyle = 'rgba(23,21,46,0.3)'; ctx.fillRect(sx + 5, sy + h - 8, w - 4, 13);
+    // Classical Academic Navy-Gold Roof + Clock Crest
+    ctx.fillStyle = O; ctx.fillRect(sx - 3, sy + 4, w + 6, 52);
+    ctx.fillStyle = '#1e3a8a'; ctx.fillRect(sx, sy + 8, w, 44);
+    ctx.fillStyle = '#3b82f6'; ctx.fillRect(sx + 4, sy + 11, w - 8, 12);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx, sy + 48, w, 5);
+    // School Clock Tower Emblem on Roof
+    ctx.fillStyle = O; ctx.fillRect(sx + 68, sy - 6, 24, 24);
+    ctx.fillStyle = '#fef9c3'; ctx.fillRect(sx + 71, sy - 3, 18, 18);
+    ctx.fillStyle = '#17152e'; ctx.fillRect(sx + 79, sy + 1, 2, 6); ctx.fillRect(sx + 79, sy + 5, 6, 2);
+    // Cream Academic Facade
+    ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 54, w - 8, h - 54);
+    ctx.fillStyle = '#fefce8'; ctx.fillRect(sx + 8, sy + 58, w - 16, h - 62);
+    ctx.fillStyle = '#e2e8f0'; ctx.fillRect(sx + 8, sy + h - 14, w - 16, 10);
+    // Golden Banner Sign
+    ctx.fillStyle = O; ctx.fillRect(sx + 20, sy + 26, 120, 19);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 22, sy + 28, 116, 15);
+    ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 9px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('🏫 PHÒNG THI THỬ', sx + 80, sy + 39);
+    // Tall Classroom Windows Left & Right
+    [sx + 16, sx + 110].forEach(wx => {
+      ctx.fillStyle = O; ctx.fillRect(wx, sy + 72, 34, 30);
+      ctx.fillStyle = '#7dd3fc'; ctx.fillRect(wx + 3, sy + 75, 28, 24);
+      ctx.fillStyle = '#e0f2fe'; ctx.fillRect(wx + 5, sy + 77, 10, 9);
+      ctx.fillStyle = '#fff'; ctx.fillRect(wx + 16, sy + 75, 2, 24); ctx.fillRect(wx + 3, sy + 86, 28, 2);
+    });
+    // Center Enterable Double Door (at doorX = st.x + 2, doorY = st.y + 3)
+    ctx.fillStyle = O; ctx.fillRect(sx + 60, sy + 76, 40, 52);
+    ctx.fillStyle = '#b45309'; ctx.fillRect(sx + 63, sy + 79, 16, 48); ctx.fillRect(sx + 81, sy + 79, 16, 48);
+    ctx.fillStyle = '#fde047'; ctx.fillRect(sx + 76, sy + 102, 3, 5); ctx.fillRect(sx + 82, sy + 102, 3, 5);
   } else if (st.kind === 'gym_arch') {
     // 5x2 tiles = 160x64 px Boss Sanctuary Archway with Flickering Fire Braziers!
     const w = 5 * S;
@@ -2063,34 +2225,30 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
   const dn = getDayNightState();
   if (dn.a <= 0.005 && dn.glow <= 0.01) return dn;
 
-  // Indoor room: cozy lighting + real-time sky light coming through the 2 windows!
+  // Indoor room (Home or Classroom): cozy lighting + real-time sky light through windows!
   if (z.isIndoor) {
-    // Window glass tint
+    const winX = z.isClassroom ? [2, 12] : [2, 9];
     const winCol = dn.dark > 0.55
       ? `rgba(15, 23, 72, ${0.45 + dn.dark * 0.35})`
       : (dn.phase === 'Bình Minh' ? 'rgba(251, 146, 60, 0.32)' : (dn.phase === 'Hoàng Hôn' ? 'rgba(234, 88, 12, 0.38)' : 'rgba(254, 240, 138, 0.12)'));
     ctx.fillStyle = winCol;
-    ctx.fillRect(2 * TILE - ox + 4, 0 * TILE - oy + 4, 2 * TILE - 8, TILE - 8);
-    ctx.fillRect(9 * TILE - ox + 4, 0 * TILE - oy + 4, 2 * TILE - 8, TILE - 8);
+    winX.forEach(wx => ctx.fillRect(wx * TILE - ox + 4, 0 * TILE - oy + 4, 2 * TILE - 8, TILE - 8));
 
-    // Light shaft on floor from windows (moonlight at night, warm sunset at dusk, sunrise at dawn)
     const shaftCol = dn.dark > 0.55
       ? `rgba(147, 197, 253, ${0.09 * dn.dark})`
       : `rgba(${dn.r}, ${dn.g}, ${dn.b}, ${Math.min(0.18, dn.a * 0.65)})`;
     ctx.fillStyle = shaftCol;
-    ctx.fillRect(2 * TILE - ox, 1 * TILE - oy, 2 * TILE, 3 * TILE);
-    ctx.fillRect(9 * TILE - ox, 1 * TILE - oy, 2 * TILE, 3 * TILE);
+    winX.forEach(wx => ctx.fillRect(wx * TILE - ox, 1 * TILE - oy, 2 * TILE, 3 * TILE));
 
-    // Gentle cozy indoor night shading + warm desk/room lamp glow
     if (dn.dark > 0.25) {
-      ctx.fillStyle = `rgba(12, 18, 46, ${dn.dark * 0.18})`;
+      ctx.fillStyle = `rgba(12, 18, 46, ${dn.dark * (z.isClassroom ? 0.12 : 0.18)})`;
       ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-      const lx = 5.5 * TILE - ox, ly = 2.5 * TILE - oy;
-      const gr = ctx.createRadialGradient(lx, ly, 8, lx, ly, 120);
-      gr.addColorStop(0, `rgba(254, 240, 138, ${0.18 * dn.dark})`);
+      const lx = (z.isClassroom ? 8 : 5.5) * TILE - ox, ly = (z.isClassroom ? 4 : 2.5) * TILE - oy;
+      const gr = ctx.createRadialGradient(lx, ly, 12, lx, ly, z.isClassroom ? 180 : 120);
+      gr.addColorStop(0, `rgba(254, 240, 138, ${0.2 * dn.dark})`);
       gr.addColorStop(1, 'rgba(254, 240, 138, 0)');
       ctx.fillStyle = gr;
-      ctx.fillRect(lx - 120, ly - 120, 240, 240);
+      ctx.fillRect(lx - 180, ly - 180, 360, 360);
     }
     return dn;
   }
@@ -2136,16 +2294,20 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
     if (z.structures) {
       z.structures.forEach(st => {
         const sx = st.x * TILE - ox, sy = st.y * TILE - oy;
-        if (st.kind === 'hero_house') {
+        if (st.kind === 'hero_house' || st.kind === 'house_home') {
           lights.push({ x: sx + 34, y: sy + 92, rad: 62, col: '254,215,102', str: 0.82 });
           lights.push({ x: sx + 122, y: sy + 92, rad: 62, col: '254,215,102', str: 0.82 });
-        } else if (st.kind === 'prof_lab') {
+        } else if (st.kind === 'prof_lab' || st.kind === 'lab_sgu') {
           lights.push({ x: sx + 39, y: sy + 88, rad: 68, col: '125,211,252', str: 0.82 });
           lights.push({ x: sx + 151, y: sy + 88, rad: 68, col: '125,211,252', str: 0.82 });
           lights.push({ x: sx + 96, y: sy + 104, rad: 72, col: '56,189,248', str: 0.72 });
         } else if (st.kind === 'shop_boba') {
           lights.push({ x: sx + 38, y: sy + 92, rad: 70, col: '253,186,116', str: 0.85 });
           lights.push({ x: sx + 90, y: sy + 102, rad: 56, col: '254,240,138', str: 0.72 });
+        } else if (st.kind === 'exam_hall') {
+          lights.push({ x: sx + 33, y: sy + 88, rad: 72, col: '254,240,138', str: 0.9 });
+          lights.push({ x: sx + 127, y: sy + 88, rad: 72, col: '254,240,138', str: 0.9 });
+          lights.push({ x: sx + 80, y: sy + 102, rad: 64, col: '253,224,71', str: 0.75 });
         } else if (st.kind === 'gym_arch') {
           const w = 5 * TILE;
           lights.push({ x: sx + 21, y: sy, rad: 74, col: '251,146,60', str: 0.92 });
@@ -2206,6 +2368,859 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
 }
 
 // =========================================================================
+// MOCK ORAL DEFENSE ENGINE (PHÒNG THI THỬ — DEAL 50/70/100 + CHALLENGE
+// + HAND-CODING + GROQ AI GRADER WITH EDGE FUNCTION & BYOK FALLBACK)
+// =========================================================================
+const GROQ_KEY_STORAGE = 'tz_groq_api_key_v1';
+const GROQ_MODEL_STORAGE = 'tz_groq_model_v1';
+
+let examModalOpen = false;
+let examState = null;
+let examSpeechRec = null;
+
+function getSavedGroqKey() {
+  try { return (localStorage.getItem(GROQ_KEY_STORAGE) || '').trim(); } catch { return ''; }
+}
+function getSavedGroqModel() {
+  try { return (localStorage.getItem(GROQ_MODEL_STORAGE) || 'llama-3.3-70b-versatile').trim(); } catch { return 'llama-3.3-70b-versatile'; }
+}
+
+function getExamMemberContext() {
+  const c = typeof getCourse === 'function' ? getCourse() : { slug: 'thong_hrm', title: 'Tuyến Thông — Kiến Trúc, DB 3NF, RBAC, CRUD & TCOW', memberName: 'Huỳnh Viễn Thông' };
+  const name = (typeof profile !== 'undefined' && profile && profile.displayName) ? profile.displayName : (c.memberName || 'Huỳnh Viễn Thông');
+  return { courseSlug: c.slug, courseTitle: c.title, memberName: name };
+}
+
+function showExamRulesBoard() {
+  openSimpleDialogue(
+    '📋 Bảng Quy Trình Chấm Đồ Án (vandap.html)',
+    `<strong>• Bước 1 (Vấn đáp chung):</strong> Thang <strong>12 câu (12 điểm)</strong>, sai trừ điểm theo tỷ lệ.<br>` +
+    `<strong>• Bước 2 — Gói Deal (50% / 70% / 100%):</strong> Chọn mức % mục tiêu → trả lời 12 câu theo độ khó tương ứng (tối đa <code>6.0đ / 8.4đ / 12.0đ</code>).<br>` +
+    `<strong>• Gói Challenge:</strong> Sau khi xong Deal, có thể chọn nâng điểm (được phép <strong>từ chối trả lời</strong> không mất điểm!).<br>` +
+    `<strong>• Bước Viết Code Tay:</strong> Xong vấn đáp sẽ viết code tay phần vừa trả lời và chấm trực tiếp bởi <strong>AI Groq</strong>!<br>` +
+    `<strong>• Lưu ý bắt buộc:</strong> DB chuẩn 3NF không lủng, kiến trúc 3 lớp, Main-Subform, tìm kiếm AND/OR, tối thiểu 3 loại thống kê Quý/Tháng/Năm.`,
+    CLASSROOM_TILES.rulesBoard
+  );
+}
+
+function talkToExamTeacher(npc) {
+  cutsceneQueue = null; cutsceneOnDone = null; dialogueOpen = true; SFX.talk();
+  const ctxInfo = getExamMemberContext();
+  setPortrait(typeof getNpcSprite === 'function' ? getNpcSprite(npc.id) : NPC_SPRITES[npc.id]);
+  document.getElementById('dlg-speaker').textContent = `👩‍🏫 ${npc.name}`;
+  runTypewriter(`Chào ${ctxInfo.memberName}! Em đã chuẩn bị sẵn DB Local và sẵn sàng vào bàn kiểm tra vấn đáp thử đồ án TechZone HRM chưa?`, false);
+  const kb = document.getElementById('dlg-knowledge');
+  kb.style.display = 'block';
+  const bestTxt = (save && save.bestExam)
+    ? `<div style="margin-top:5px;color:#047857;font-weight:800;">🏆 Kỷ lục thi thử của em: <strong>${save.bestExam.score.toFixed(1)}/12 điểm</strong> (${esc(save.bestExam.label)})</div>`
+    : '';
+  kb.innerHTML = `<div style="font-weight:900;color:#1e3a8a;margin-bottom:4px;">📋 Thể Thức Phòng Thi Thử (theo vandap.html)</div>` +
+    `• <strong>Gói Deal (50% • 70% • 100%):</strong> 12 câu hỏi tự luận (mốc 12 điểm chia theo % gói).<br>` +
+    `• <strong>Gói Challenge:</strong> Nâng điểm sau khi xong Deal (có quyền từ chối không trừ điểm).<br>` +
+    `• <strong>Viết Code Tay + AI Groq:</strong> Trả lời xong sẽ code tay phần vừa trình bày để AI Groq chấm trực tiếp!${bestTxt}`;
+  document.getElementById('dlg-reward').textContent = '👩‍🏫 Em có đồng ý bắt đầu kiểm tra ngay không?';
+  document.getElementById('dlg-buttons').innerHTML = `
+    <button class="c-btn sm white" id="btn-exam-decline">❌ Không, để em ôn thêm</button>
+    <button class="c-btn sm mint" id="btn-exam-accept">✅ Đồng ý kiểm tra!</button>
+  `;
+  document.getElementById('btn-exam-decline').addEventListener('click', () => {
+    closeDialogue();
+    showZoneToast('📚 Ôn kỹ thêm rồi quay lại gặp Cô Giáo nhé!');
+  });
+  document.getElementById('btn-exam-accept').addEventListener('click', () => {
+    closeDialogue();
+    openExamModal();
+  });
+  document.getElementById('pkmn-dialogue').classList.add('open');
+}
+
+function openExamModal() {
+  examModalOpen = true;
+  clearAutoPath();
+  if (typeof myActivity !== 'undefined') { myActivity = 'boss'; if (typeof broadcastMyState === 'function') broadcastMyState(); }
+  examState = {
+    phase: 'select', // 'select' | 'deal' | 'deal_summary' | 'challenge' | 'coding' | 'final' | 'one'
+    dealPct: 70,
+    maxDealScore: 8.4,
+    deck: [],
+    qIdx: 0,
+    records: [], // { qObj, answer, aiResult, earnedPts, isChallenge }
+    dealScore: 0,
+    challengeItem: null,
+    challengeDone: false,
+    challengePassed: false,
+    challengeBonus: 0,
+    challengeDeclined: false,
+    codingTask: null,
+    codingResult: null,
+    codingScore: 0,
+    busy: false,
+    lastGrader: ''
+  };
+  const keyInp = document.getElementById('exam-groq-key');
+  const modSel = document.getElementById('exam-groq-model');
+  if (keyInp) keyInp.value = getSavedGroqKey();
+  if (modSel) modSel.value = getSavedGroqModel();
+  updateGroqStatusBadge();
+  renderExamScreen();
+  openModal('modal-exam');
+}
+
+function closeExamModal() {
+  stopExamSpeech();
+  examModalOpen = false;
+  closeModal('modal-exam');
+  if (typeof myActivity !== 'undefined') { myActivity = 'idle'; if (typeof broadcastMyState === 'function') broadcastMyState(); }
+}
+
+function updateGroqStatusBadge() {
+  const el = document.getElementById('exam-ai-status');
+  if (!el) return;
+  const localKey = getSavedGroqKey();
+  const hasSb = typeof profile !== 'undefined' && profile && profile.supabaseUrl && profile.supabaseKey;
+  if (localKey) {
+    el.textContent = `🤖 Groq AI Trực Tiếp (${getSavedGroqModel()})`;
+    el.style.background = '#dcfce7'; el.style.color = '#15803d';
+  } else if (hasSb) {
+    el.textContent = '☁️ Groq AI (Supabase Edge / Dự phòng cục bộ)';
+    el.style.background = '#dbeafe'; el.style.color = '#1d4ed8';
+  } else {
+    el.textContent = '📝 Chế độ chấm cục bộ (Gắn Groq Key để bật AI!)';
+    el.style.background = '#fef3c7'; el.style.color = '#92400e';
+  }
+}
+
+// =========================================================================
+// 3-TIER AI GRADER: (1) SUPABASE EDGE FUNCTION -> (2) DIRECT GROQ BYOK -> (3) LOCAL RUBRIC
+// =========================================================================
+function buildGraderPrompts(payload) {
+  const { mode, dealPct, isChallenge, memberName, courseTitle, question, rubric, referenceAnswer, lang, studentAnswer } = payload;
+  const strictness = isChallenge
+    ? 'ĐÂY LÀ CÂU CHALLENGE NÂNG ĐIỂM — chấm chặt, đòi hỏi hiểu bản chất và giải thích rõ.'
+    : dealPct >= 100
+      ? 'Sinh viên thi GÓI DEAL 100% — chấm khắt khe, đòi hỏi chính xác tên bảng/hàm/luồng xử lý.'
+      : dealPct >= 70
+        ? 'Sinh viên thi GÓI DEAL 70% — chấm mức khá, yêu cầu nắm đúng luồng chính và >=65% ý cốt lõi.'
+        : 'Sinh viên thi GÓI DEAL 50% — chấm mức cơ bản, đúng bản chất luồng chính là đạt (>=6/10).';
+
+  const systemPrompt = mode === 'code'
+    ? `Bạn là Cô Giáo chấm đồ án SGU (dự án TechZone HRM — FastAPI + React/TS + PostgreSQL). Chấm bài VIẾT CODE TAY (${lang}) của sinh viên. ${strictness} Kiểm tra logic, cú pháp chính, đúng tên bảng/cột cốt lõi, chống SQLi. Điểm >= ${dealPct >= 100 || isChallenge ? '7.0' : '6.5'} thì passed=true. Trả DUY NHẤT JSON hợp lệ tiếng Việt: {"passed":boolean,"score":number,"verdict":"Xuất sắc"|"Đạt"|"Chưa đạt","strengths":string[],"missing_points":string[],"teacher_comment":string,"model_answer":string}`
+    : `Bạn là Cô Giáo chấm bảo vệ đồ án SGU (dự án TechZone HRM — FastAPI + React/TS + PostgreSQL 60 bảng). Chấm câu trả lời VẤN ĐÁP TỰ LUẬN tiếng Việt đối chiếu Rubric thật. ${strictness} Điểm >= ${dealPct >= 100 || isChallenge ? '7.0' : (dealPct >= 70 ? '6.5' : '6.0')} thì passed=true. Trả DUY NHẤT JSON hợp lệ tiếng Việt: {"passed":boolean,"score":number,"verdict":"Xuất sắc"|"Đạt"|"Chưa đạt","strengths":string[],"missing_points":string[],"teacher_comment":string,"model_answer":string}`;
+
+  const userPrompt = `Sinh viên: ${memberName} | Tuyến: ${courseTitle}
+Chế độ: ${mode === 'code' ? `VIẾT CODE TAY (${lang})` : 'VẤN ĐÁP'} | Gói: ${isChallenge ? 'CHALLENGE' : `DEAL ${dealPct}%`}
+CÂU HỎI / ĐỀ BÀI: ${question}
+RUBRIC CHUẨN TỪ CODE LIVE: ${rubric}
+${referenceAnswer ? 'ĐÁP ÁN / CODE THAM KHẢO:\n' + referenceAnswer : ''}
+BÀI LÀM CỦA SINH VIÊN:
+${studentAnswer}`;
+
+  return { systemPrompt, userPrompt };
+}
+
+function localRubricGrade(payload) {
+  const ans = (payload.studentAnswer || '').trim();
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const ansN = norm(ans);
+  if (ans.length < 8) {
+    return {
+      passed: false, score: 0, verdict: 'Chưa đạt',
+      strengths: [], missing_points: ['Câu trả lời quá ngắn, chưa thể hiện được ý kỹ thuật.'],
+      teacher_comment: 'Em cần trình bày rõ ràng hơn (hoặc cấu hình Groq API Key miễn phí ở góc trên để AI Cô Giáo chấm hiểu ngữ nghĩa tự nhiên!).',
+      model_answer: payload.referenceAnswer || payload.rubric
+    };
+  }
+  const kws = (payload.keywords && payload.keywords.length)
+    ? payload.keywords
+    : (payload.rubric || '').toLowerCase().match(/[a-z0-9_àáảãạăắằẳẵặâấầẩẫậèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵđ]{4,}/g)?.slice(0, 10) || [];
+  const uniq = [...new Set(kws.map(norm))].filter(w => w.length >= 2);
+  const hits = uniq.filter(k => ansN.includes(k));
+  const ratio = uniq.length ? hits.length / Math.min(uniq.length, 6) : 0.6;
+  const lenBonus = Math.min(0.2, ans.length / 400);
+  const score = Math.min(10, Math.round((Math.min(1, ratio * 0.85 + lenBonus) * 10) * 2) / 2);
+  const threshold = payload.isChallenge || payload.dealPct >= 100 ? 7.0 : (payload.dealPct >= 70 ? 6.5 : 6.0);
+  const passed = score >= threshold;
+  return {
+    passed,
+    score,
+    verdict: score >= 8.5 ? 'Xuất sắc' : (passed ? 'Đạt' : 'Chưa đạt'),
+    strengths: hits.length ? [`Đã chạm đúng các khái niệm trọng tâm: ${hits.slice(0, 5).join(', ')}`] : ['Có cố gắng trình bày'],
+    missing_points: passed ? ['Có thể bổ sung thêm tên file/bảng cụ thể để ấn tượng hơn.'] : ['Còn thiếu các từ khóa/luồng xử lý cốt lõi trong Rubric (gắn Groq Key để AI chấm ngữ nghĩa chính xác hơn!).'],
+    teacher_comment: passed
+      ? 'Đạt yêu cầu cơ bản theo Rubric! Mẹo: Dán Groq API Key miễn phí (console.groq.com) hoặc deploy Edge Function để AI chấm tự nhiên từng ý.'
+      : 'Chưa đủ ý cốt lõi theo Rubric. Hãy xem đáp án chuẩn bên dưới để nắm chắc hơn nhé!',
+    model_answer: payload.referenceAnswer || payload.rubric
+  };
+}
+
+async function gradeWithGroqAI(payload) {
+  const localKey = getSavedGroqKey();
+  const model = getSavedGroqModel();
+
+  // Tier 1: Direct Groq BYOK if user entered their own key in settings (instant!)
+  if (localKey) {
+    try {
+      const { systemPrompt, userPrompt } = buildGraderPrompts(payload);
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${localKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model,
+          temperature: 0.2,
+          max_tokens: 900,
+          response_format: { type: 'json_object' },
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userPrompt }
+          ]
+        })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const parsed = JSON.parse(data?.choices?.[0]?.message?.content || '{}');
+        if (typeof parsed.score === 'number') {
+          return { grader: `🤖 Groq AI (${model})`, result: normalizeAiResult(parsed, payload) };
+        }
+      } else {
+        const errT = await res.text();
+        console.warn('Direct Groq error:', res.status, errT);
+      }
+    } catch (e) {
+      console.warn('Direct Groq exception:', e);
+    }
+  }
+
+  // Tier 2: Supabase Edge Function (ai-exam-grader — hidden server-side GROQ_API_KEY!)
+  if (typeof profile !== 'undefined' && profile && profile.supabaseUrl && profile.supabaseKey) {
+    try {
+      const fnUrl = profile.supabaseUrl.replace(/\/$/, '') + '/functions/v1/ai-exam-grader';
+      const res = await fetch(fnUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': profile.supabaseKey,
+          'Authorization': `Bearer ${profile.supabaseKey}`
+        },
+        body: JSON.stringify({
+          mode: payload.mode,
+          deal_pct: payload.dealPct,
+          is_challenge: payload.isChallenge,
+          member_name: payload.memberName,
+          course_title: payload.courseTitle,
+          question: payload.question,
+          rubric: payload.rubric,
+          reference_answer: payload.referenceAnswer || '',
+          lang: payload.lang || 'SQL/Python',
+          student_answer: payload.studentAnswer
+        })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.ok && data.result) {
+          return { grader: `☁️ Groq AI Edge (${data.model || 'llama-3.3-70b'})`, result: normalizeAiResult(data.result, payload) };
+        }
+      }
+    } catch (e) {
+      console.warn('Edge Function grader fallback:', e);
+    }
+  }
+
+  // Tier 3: Smart Local Rubric Fallback (always works 100% offline!)
+  return { grader: '📝 Chấm Rubric Cục Bộ (Chưa nối Groq)', result: localRubricGrade(payload) };
+}
+
+function normalizeAiResult(r, payload) {
+  const score = Math.max(0, Math.min(10, Number(r.score) || 0));
+  const threshold = payload.isChallenge || payload.dealPct >= 100 ? 7.0 : (payload.dealPct >= 70 ? 6.5 : 6.0);
+  const passed = typeof r.passed === 'boolean' ? r.passed : (score >= threshold);
+  return {
+    passed,
+    score,
+    verdict: r.verdict || (score >= 8.5 ? 'Xuất sắc' : (passed ? 'Đạt' : 'Chưa đạt')),
+    strengths: Array.isArray(r.strengths) ? r.strengths : [],
+    missing_points: Array.isArray(r.missing_points) ? r.missing_points : (Array.isArray(r.bugs_or_missing) ? r.bugs_or_missing : []),
+    teacher_comment: r.teacher_comment || '',
+    model_answer: r.model_answer || r.reference_code || payload.referenceAnswer || payload.rubric
+  };
+}
+
+// =========================================================================
+// SPEECH-TO-TEXT HELPER (PRACTICE SPEAKING VIETNAMESE ORAL DEFENSE!)
+// =========================================================================
+function stopExamSpeech() {
+  if (examSpeechRec) {
+    try { examSpeechRec.stop(); } catch {}
+    examSpeechRec = null;
+  }
+}
+
+function toggleExamSpeech(textareaId, btnId) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    alert('Trình duyệt hiện tại không hỗ trợ nhập giọng nói (hãy dùng Chrome hoặc Edge trên máy tính nhé!).');
+    return;
+  }
+  const btn = document.getElementById(btnId);
+  if (examSpeechRec) {
+    stopExamSpeech();
+    if (btn) btn.textContent = '🎙️ Nói Mic';
+    return;
+  }
+  const rec = new SR();
+  rec.lang = 'vi-VN';
+  rec.continuous = true;
+  rec.interimResults = false;
+  rec.onresult = ev => {
+    const ta = document.getElementById(textareaId);
+    if (!ta) return;
+    let added = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) {
+      if (ev.results[i].isFinal) added += ev.results[i][0].transcript + ' ';
+    }
+    if (added) ta.value = (ta.value ? ta.value.trimEnd() + ' ' : '') + added.trim();
+  };
+  rec.onend = () => {
+    examSpeechRec = null;
+    if (btn) btn.textContent = '🎙️ Nói Mic';
+  };
+  rec.onerror = () => {
+    examSpeechRec = null;
+    if (btn) btn.textContent = '🎙️ Nói Mic';
+  };
+  examSpeechRec = rec;
+  rec.start();
+  if (btn) btn.textContent = '⏹️ Đang nghe...';
+}
+
+// =========================================================================
+// EXAM FLOW CONTROLLERS & SCREEN RENDERER
+// =========================================================================
+function startDealExam(pct) {
+  const ctxInfo = getExamMemberContext();
+  examState.dealPct = pct;
+  examState.maxDealScore = Number((12 * (pct / 100)).toFixed(1));
+  examState.deck = window.buildExamDeck(ctxInfo.courseSlug, pct);
+  examState.qIdx = 0;
+  examState.records = [];
+  examState.dealScore = 0;
+  examState.phase = 'deal';
+  SFX.encounter();
+  renderExamScreen();
+}
+
+function startOnePackage() {
+  examState.phase = 'one';
+  SFX.talk();
+  renderExamScreen();
+}
+
+function startChallengePhase() {
+  const ctxInfo = getExamMemberContext();
+  const used = new Set(examState.records.map(r => r.qObj.id));
+  examState.challengeItem = window.pickChallengeQuestion(ctxInfo.courseSlug, used);
+  examState.challengeDone = false;
+  examState.challengeDeclined = false;
+  examState.phase = 'challenge';
+  SFX.alert();
+  renderExamScreen();
+}
+
+function declineChallengeAndFinish() {
+  examState.challengeDeclined = true;
+  examState.challengeDone = true;
+  examState.challengePassed = false;
+  examState.challengeBonus = 0;
+  SFX.talk();
+  // Deal 70% & 100% still proceed to Hand-Coding per vandap.html; Deal 50% can conclude directly!
+  if (examState.dealPct >= 70) {
+    startHandCodingPhase();
+  } else {
+    finalizeMockExam();
+  }
+}
+
+function pickMatchedCodingTask() {
+  // Priority 1: Exact codeTask of the Challenge question just answered!
+  if (examState.challengePassed && examState.challengeItem && examState.challengeItem.codeTask) {
+    return { sourceLabel: `Phần Challenge vừa trả lời: ${examState.challengeItem.topic}`, ...examState.challengeItem.codeTask };
+  }
+  // Priority 2: Exact codeTask from the most recently passed Deal question!
+  for (let i = examState.records.length - 1; i >= 0; i--) {
+    const rec = examState.records[i];
+    if (rec.aiResult && rec.aiResult.passed && rec.qObj && rec.qObj.codeTask) {
+      return { sourceLabel: `Phần Deal vừa trả lời (Câu ${i + 1}): ${rec.qObj.topic}`, ...rec.qObj.codeTask };
+    }
+  }
+  // Priority 3: Any question in this Deal deck that has a codeTask
+  const anyRec = examState.records.find(r => r.qObj && r.qObj.codeTask);
+  if (anyRec) {
+    return { sourceLabel: `Phần Deal vừa trả lời: ${anyRec.qObj.topic}`, ...anyRec.qObj.codeTask };
+  }
+  // Fallback: Challenge stat codeTask
+  const ch = window.EXAM_BANK.challenges[0];
+  return { sourceLabel: ch.topic, ...ch.codeTask };
+}
+
+function startHandCodingPhase() {
+  examState.codingTask = pickMatchedCodingTask();
+  examState.codingResult = null;
+  examState.phase = 'coding';
+  SFX.learn();
+  renderExamScreen();
+}
+
+function finalizeMockExam() {
+  examState.phase = 'final';
+  // Total score capped at 12.0 (Deal 50% max 6.0 -> Challenge up to 8.4; Deal 70% max 8.4 -> Challenge up to 10.8; Deal 100% max 12.0)
+  const rawTotal = Math.min(12.0, Number((examState.dealScore + examState.challengeBonus).toFixed(1)));
+  // Check Gói Zero risk per vandap.html: Deal 70%/100% failed critically (<50% of target OR failed mandatory hand-coding badly)
+  const zeroRisk = examState.dealPct >= 70 && (
+    examState.dealScore < examState.maxDealScore * 0.45 ||
+    (examState.codingResult && examState.codingResult.score < 4.5)
+  );
+  const finalScore = zeroRisk ? 0 : rawTotal;
+  const label = `Deal ${examState.dealPct}%${examState.challengePassed ? ' + Challenge' : ''}${examState.codingResult ? ' + Code Tay' : ''}`;
+
+  // Reward XP & Coins + persist best score
+  const rewardXp = Math.round(finalScore * 12);
+  const rewardCoins = Math.round(finalScore * 8);
+  if (typeof save !== 'undefined' && save) {
+    save.xp = (save.xp || 0) + rewardXp;
+    save.coins = (save.coins || 0) + rewardCoins;
+    if (!save.bestExam || finalScore >= save.bestExam.score) {
+      save.bestExam = { score: finalScore, rawScore: rawTotal, label, date: new Date().toLocaleString('vi-VN') };
+    }
+    if (typeof persistSave === 'function') persistSave();
+  }
+  if (finalScore >= 6) {
+    SFX.win();
+    burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 40);
+  } else SFX.wrong();
+
+  examState.finalSummary = { finalScore, rawTotal, zeroRisk, label, rewardXp, rewardCoins };
+  renderExamScreen();
+}
+
+function renderAiFeedbackHtml(aiResult, graderLabel, ptsInfoHtml = '') {
+  const badgeCol = aiResult.passed ? '#15803d' : '#be123c';
+  const badgeBg = aiResult.passed ? '#dcfce7' : '#ffe4e6';
+  return `
+    <div style="background:#fff;border:3px solid ${badgeCol};border-radius:12px;padding:11px 13px;margin-top:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+        <span style="background:${badgeBg};color:${badgeCol};font-weight:900;padding:3px 10px;border-radius:999px;font-size:0.84rem;">
+          ${aiResult.passed ? '✅' : '❌'} ${esc(aiResult.verdict)} — ${aiResult.score}/10 ${ptsInfoHtml}
+        </span>
+        <span style="font-size:0.72rem;font-weight:800;color:#475569;">${esc(graderLabel)}</span>
+      </div>
+      <div style="font-size:0.84rem;font-weight:700;color:#0f172a;margin-bottom:6px;">👩‍🏫 <strong>Cô Giáo nhận xét:</strong> ${esc(aiResult.teacher_comment)}</div>
+      ${aiResult.strengths.length ? `<div style="font-size:0.8rem;color:#15803d;margin-bottom:4px;"><strong>✔ Ý đúng:</strong> ${aiResult.strengths.map(s => esc(s)).join(' • ')}</div>` : ''}
+      ${aiResult.missing_points.length ? `<div style="font-size:0.8rem;color:#b91c1c;margin-bottom:6px;"><strong>⚠️ Cần bổ sung / sửa:</strong> ${aiResult.missing_points.map(s => esc(s)).join(' • ')}</div>` : ''}
+      <details style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:8px;padding:6px 9px;font-size:0.79rem;">
+        <summary style="font-weight:900;cursor:pointer;color:#1e3a8a;">📘 Xem đáp án / code mẫu chuẩn</summary>
+        <pre style="white-space:pre-wrap;font-family:Consolas,monospace;font-size:0.78rem;margin:6px 0 0;color:#0f172a;">${esc(aiResult.model_answer)}</pre>
+      </details>
+    </div>
+  `;
+}
+
+function renderExamScreen() {
+  const body = document.getElementById('exam-body');
+  if (!body || !examState) return;
+  const ctxInfo = getExamMemberContext();
+
+  // ---- PHASE 0: SELECT PACKAGE (vandap.html: Deal 50/70/100 + One + Challenge Info) ----
+  if (examState.phase === 'select') {
+    body.innerHTML = `
+      <div style="background:#eff6ff;border:2.5px solid #1d4ed8;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:0.83rem;">
+        <strong>👩‍🏫 Cô Giáo Chấm Đồ Án:</strong> "Chào <strong>${esc(ctxInfo.memberName)}</strong> (${esc(ctxInfo.courseTitle)})! Em hãy chọn mức <strong>Gói Deal</strong> phù hợp với phần việc thực tế em làm. Mốc cao nhất là <strong>12 điểm</strong> (12 câu hỏi vấn đáp) chia theo % gói. Làm xong Deal em có thể chọn thêm <strong>Gói Challenge</strong> để nâng điểm (có quyền từ chối!) rồi qua bước <strong>Viết Code Tay</strong> phần vừa trả lời!"
+      </div>
+
+      <div style="font-weight:900;font-size:0.9rem;color:#1e3a8a;margin-bottom:8px;">🎯 CHỌN MỨC TRONG GÓI DEAL (12 CÂU HỎI TỰ LUẬN — MỐC 12 ĐIỂM):</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:12px;">
+        <div class="exam-pkg-card" onclick="startDealExam(50)">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:1rem;color:#047857;">🎯 Deal 50%</strong>
+            <span class="pill" style="background:#dcfce7;color:#15803d;font-size:0.75rem;">Tối đa 6.0 / 12đ</span>
+          </div>
+          <div style="font-size:0.78rem;color:#334155;margin-top:6px;line-height:1.5;">
+            • <strong>Độ khó:</strong> Cơ bản (chỉ hỏi phần việc mình làm).<br>
+            • <strong>12 câu</strong> (0.5đ/câu) về kiến trúc 3 lớp, DB &amp; CRUD.<br>
+            • Xong Deal có thể nhận <strong>Challenge</strong> nâng lên <strong>60%–70%</strong>!
+          </div>
+          <button type="button" class="c-btn sm mint" style="width:100%;margin-top:8px;">Chọn Deal 50% →</button>
+        </div>
+
+        <div class="exam-pkg-card" onclick="startDealExam(70)" style="border-color:#2563eb;background:#f8faff;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:1rem;color:#1d4ed8;">🎯 Deal 70%</strong>
+            <span class="pill" style="background:#dbeafe;color:#1d4ed8;font-size:0.75rem;">Tối đa 8.4 / 12đ</span>
+          </div>
+          <div style="font-size:0.78rem;color:#334155;margin-top:6px;line-height:1.5;">
+            • <strong>Độ khó:</strong> Khá (cover 70% đồ án + câu chéo đồng đội).<br>
+            • <strong>12 câu</strong> (0.7đ/câu) + <strong>Viết code tay</strong> hàm thống kê.<br>
+            • Xong Deal có thể nhận <strong>Challenge</strong> nâng lên <strong>90%</strong>!
+          </div>
+          <button type="button" class="c-btn sm blue" style="width:100%;margin-top:8px;">Chọn Deal 70% →</button>
+        </div>
+
+        <div class="exam-pkg-card" onclick="startDealExam(100)" style="border-color:#dc2626;background:#fff8f8;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:1rem;color:#b91c1c;">👑 Deal 100%</strong>
+            <span class="pill" style="background:#fee2e2;color:#b91c1c;font-size:0.75rem;">Tối đa 12.0 / 12đ</span>
+          </div>
+          <div style="font-size:0.78rem;color:#334155;margin-top:6px;line-height:1.5;">
+            • <strong>Độ khó:</strong> Chuyên sâu toàn đồ án (cả 4 bạn Thông–Hải–Bảo–Kiên).<br>
+            • <strong>12 câu</strong> (1.0đ/câu) + <strong>Viết code tay ≤10 dòng</strong>.<br>
+            • ⚠️ Làm quá yếu (&lt;45%) có nguy cơ dính <strong>Gói Zero (0đ)</strong>!
+          </div>
+          <button type="button" class="c-btn sm coral" style="width:100%;margin-top:8px;">Chọn Deal 100% →</button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#f8fafc;border:2px dashed #94a3b8;border-radius:10px;padding:8px 12px;font-size:0.79rem;">
+        <div><strong>📌 Gói One (1 điểm):</strong> Chỉ điểm danh có mặt tham dự buổi chấm đồ án (theo <code>vandap.html</code>).</div>
+        <button type="button" class="c-btn sm white" onclick="startOnePackage()">🙋 Nhận Gói One (1đ)</button>
+      </div>
+    `;
+    return;
+  }
+
+  // ---- GÓI ONE ----
+  if (examState.phase === 'one') {
+    body.innerHTML = `
+      <div style="text-align:center;padding:24px 12px;">
+        <div style="font-size:3rem;">🙋</div>
+        <h3 style="margin:6px 0;color:#1e3a8a;">GÓI ONE — 1.0 / 12.0 ĐIỂM</h3>
+        <p style="font-size:0.88rem;color:#475569;max-width:500px;margin:0 auto 14px;">Cô Giáo đã ghi nhận em có mặt tham dự buổi chấm đồ án! Nhưng đi thi thật đừng nhận Gói One nhé — hãy thử sức ngay với <strong>Gói Deal 50% / 70% / 100%</strong> nào!</p>
+        <div style="display:flex;gap:8px;justify-content:center;">
+          <button class="c-btn blue" onclick="examState.phase='select';renderExamScreen()">↺ Quay lại chọn Gói Deal</button>
+          <button class="c-btn white" onclick="closeExamModal()">Rời bàn chấm</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // ---- PHASE 1: 12 ORAL QUESTIONS (DEAL) ----
+  if (examState.phase === 'deal') {
+    const qObj = examState.deck[examState.qIdx];
+    const perQ = examState.maxDealScore / 12;
+    const existingRec = examState.records[examState.qIdx];
+    const pctDone = Math.round(((examState.qIdx + (existingRec ? 1 : 0)) / 12) * 100);
+    body.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <span class="pill" style="background:#dbeafe;color:#1e3a8a;">🎯 GÓI DEAL ${examState.dealPct}% — Câu ${examState.qIdx + 1}/12</span>
+        <span class="pill gold">📊 Điểm Deal: ${examState.dealScore.toFixed(1)} / ${examState.maxDealScore.toFixed(1)}đ</span>
+        <span class="pill" style="background:#f1f5f9;">📌 ${esc(qObj.topic)}</span>
+      </div>
+      <div class="mastery-bar" style="margin-bottom:10px;"><div class="mastery-fill" style="width:${pctDone}%"></div></div>
+
+      <div style="background:#fffbeb;border:2.5px solid var(--ink);border-radius:12px;padding:12px 14px;font-size:0.95rem;font-weight:800;line-height:1.5;margin-bottom:10px;">
+        👩‍🏫 <span style="color:#b91c1c;">Cô Giáo hỏi:</span> ${esc(qObj.q)}
+      </div>
+
+      <textarea id="exam-ans-inp" class="lb-inp" rows="4" style="font-size:0.86rem;line-height:1.5;resize:vertical;" placeholder="Nhập câu trả lời vấn đáp của em bằng tiếng Việt (hoặc bấm 🎙️ Nói Mic để luyện nói thành tiếng)..." ${existingRec ? 'disabled' : ''}>${existingRec ? esc(existingRec.answer) : ''}</textarea>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        <div style="display:flex;gap:6px;">
+          ${!existingRec ? `<button type="button" class="c-btn sm white" id="btn-exam-mic" onclick="toggleExamSpeech('exam-ans-inp','btn-exam-mic')">🎙️ Nói Mic</button>` : ''}
+          <span style="font-size:0.75rem;color:#64748b;font-weight:700;align-self:center;">Mỗi câu đạt tối đa +${perQ.toFixed(2)}đ</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          ${!existingRec
+            ? `<button type="button" class="c-btn mint" id="btn-exam-submit" onclick="submitDealAnswer()">🤖 Gửi AI Groq Chấm</button>`
+            : `<button type="button" class="c-btn blue" onclick="nextDealQuestion()">${examState.qIdx < 11 ? 'Câu tiếp theo (' + (examState.qIdx + 2) + '/12) →' : '📊 Xem Kết Quả Gói Deal →'}</button>`}
+        </div>
+      </div>
+      <div id="exam-fb-slot">${existingRec ? renderAiFeedbackHtml(existingRec.aiResult, existingRec.grader, `(+${existingRec.earnedPts.toFixed(2)}đ)`) : ''}</div>
+    `;
+    return;
+  }
+
+  // ---- PHASE 2: DEAL SUMMARY -> CHOOSE CHALLENGE OR CODE OR FINISH ----
+  if (examState.phase === 'deal_summary') {
+    const passedCnt = examState.records.filter(r => r.aiResult.passed).length;
+    const upgradeLabel = examState.dealPct === 50 ? '50% → 60%–70% (+tối đa 2.4đ)' : (examState.dealPct === 70 ? '70% → 85%–90% (+tối đa 2.4đ)' : 'Điểm Thưởng Thủ Khoa (12/12đ)');
+    const needMandatoryCode = examState.dealPct >= 70;
+    body.innerHTML = `
+      <div style="background:#f0fdf4;border:3px solid #15803d;border-radius:14px;padding:14px;margin-bottom:12px;">
+        <div style="font-size:1.1rem;font-weight:900;color:#15803d;">📊 Hoàn Thành 12 Câu Hỏi Gói Deal ${examState.dealPct}%!</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center;">
+          <div style="background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px;">
+            <div style="font-size:0.74rem;color:#64748b;font-weight:800;">Số câu đạt</div>
+            <div style="font-size:1.25rem;font-weight:900;color:#1d4ed8;">${passedCnt} / 12</div>
+          </div>
+          <div style="background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px;">
+            <div style="font-size:0.74rem;color:#64748b;font-weight:800;">Điểm Gói Deal</div>
+            <div style="font-size:1.25rem;font-weight:900;color:#15803d;">${examState.dealScore.toFixed(1)} / ${examState.maxDealScore.toFixed(1)}đ</div>
+          </div>
+          <div style="background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px;">
+            <div style="font-size:0.74rem;color:#64748b;font-weight:800;">Quy đổi thang 12</div>
+            <div style="font-size:1.25rem;font-weight:900;color:#b45309;">${examState.dealScore.toFixed(1)} / 12.0</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#fffbeb;border:2.5px solid #d97706;border-radius:12px;padding:12px;margin-bottom:12px;font-size:0.84rem;line-height:1.55;">
+        <strong>🔥 Tùy chọn Gói Challenge (theo vandap.html):</strong><br>
+        • Em có muốn thử sức thêm <strong>Câu Challenge Thống Kê / Kỹ Thuật</strong> để nâng mức điểm (<strong>${upgradeLabel}</strong>) không?<br>
+        • <strong>Quyền lợi:</strong> Sau khi xem đề Challenge em vẫn <strong>được phép từ chối trả lời</strong> để giữ nguyên <code>${examState.dealScore.toFixed(1)}đ</code> an toàn!<br>
+        • Nếu trả lời đạt, em sẽ bước ngay sang phần <strong>💻 Viết Code Tay</strong> đúng phần vừa trả lời!
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="button" class="c-btn coral" onclick="startChallengePhase()">🔥 Nhận Gói Challenge Nâng Điểm!</button>
+        ${needMandatoryCode
+          ? `<button type="button" class="c-btn blue" onclick="startHandCodingPhase()">💻 Bỏ qua Challenge → Viết Code Tay (${examState.dealPct}%)</button>`
+          : `<button type="button" class="c-btn blue" onclick="startHandCodingPhase()">💻 Luyện Thêm Viết Code Tay</button>
+             <button type="button" class="c-btn mint" onclick="finalizeMockExam()">📜 Chốt Điểm Deal 50% (${examState.dealScore.toFixed(1)}đ)</button>`}
+      </div>
+    `;
+    return;
+  }
+
+  // ---- PHASE 3: CHALLENGE QUESTION (WITH RIGHT TO DECLINE!) ----
+  if (examState.phase === 'challenge') {
+    const ch = examState.challengeItem;
+    const chRec = examState.challengeRecord;
+    body.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <span class="pill" style="background:#fee2e2;color:#b91c1c;">🔥 GÓI CHALLENGE NÂNG ĐIỂM</span>
+        <span class="pill gold">Điểm Deal đang giữ an toàn: ${examState.dealScore.toFixed(1)}đ</span>
+      </div>
+
+      <div style="background:#fff1f2;border:2.5px solid #be123c;border-radius:12px;padding:12px 14px;font-size:0.94rem;font-weight:800;line-height:1.5;margin-bottom:10px;">
+        👩‍🏫 <span style="color:#be123c;">Câu Hỏi Thử Thách (${esc(ch.topic)}):</span><br>${esc(ch.q)}
+      </div>
+
+      <textarea id="exam-ch-inp" class="lb-inp" rows="4" style="font-size:0.86rem;line-height:1.5;" placeholder="Trình bày giải pháp của em (hoặc bấm Từ Chối nếu muốn bảo toàn điểm Deal)..." ${chRec ? 'disabled' : ''}>${chRec ? esc(chRec.answer) : ''}</textarea>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        <div>
+          ${!chRec ? `<button type="button" class="c-btn sm white" id="btn-ch-mic" onclick="toggleExamSpeech('exam-ch-inp','btn-ch-mic')">🎙️ Nói Mic</button>` : ''}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${!chRec
+            ? `<button type="button" class="c-btn white" onclick="declineChallengeAndFinish()">🙅 Từ Chối Trả Lời (Giữ ${examState.dealScore.toFixed(1)}đ)</button>
+               <button type="button" class="c-btn coral" id="btn-ch-submit" onclick="submitChallengeAnswer()">🤖 Gửi AI Chấm Challenge!</button>`
+            : (examState.challengePassed
+                ? `<button type="button" class="c-btn mint" onclick="startHandCodingPhase()">💻 Qua Bước Viết Code Tay Phần Vừa Trả Lời →</button>`
+                : (examState.dealPct >= 70
+                    ? `<button type="button" class="c-btn blue" onclick="startHandCodingPhase()">💻 Sang Bước Viết Code Tay →</button>`
+                    : `<button type="button" class="c-btn blue" onclick="finalizeMockExam()">📜 Xem Phiếu Kết Quả →</button>`))}
+        </div>
+      </div>
+      <div id="exam-ch-fb">${chRec ? renderAiFeedbackHtml(chRec.aiResult, chRec.grader, examState.challengePassed ? `(+${examState.challengeBonus.toFixed(1)}đ Nâng Hạng!)` : '(Giữ nguyên điểm Deal)') : ''}</div>
+    `;
+    return;
+  }
+
+  // ---- PHASE 4: HAND-CODING STEP (FOR THE EXACT TOPIC JUST ANSWERED!) ----
+  if (examState.phase === 'coding') {
+    const task = examState.codingTask;
+    const res = examState.codingResult;
+    body.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <span class="pill" style="background:#ede9fe;color:#5b21b6;">💻 BƯỚC VIẾT CODE TAY (${esc(task.lang)})</span>
+        <span class="pill" style="background:#fef08a;color:#854d0e;">📌 ${esc(task.sourceLabel)}</span>
+      </div>
+
+      <div style="background:#f5f3ff;border:2.5px solid #6d28d9;border-radius:12px;padding:12px 14px;font-size:0.9rem;font-weight:800;line-height:1.5;margin-bottom:10px;">
+        👩‍🏫 <span style="color:#5b21b6;">Cô Giáo yêu cầu gõ tay (${esc(task.title)}):</span><br>
+        <span style="font-weight:700;color:#1e293b;">${esc(task.prompt)}</span>
+      </div>
+
+      <textarea id="exam-code-inp" spellcheck="false" style="width:100%;height:175px;background:#0f172a;color:#e2e8f0;border:3px solid var(--ink);border-radius:11px;padding:10px 12px;font-family:'Cascadia Code',Consolas,monospace;font-size:0.86rem;line-height:1.55;outline:none;" ${res ? 'disabled' : ''}>${res ? esc(res.studentCode) : esc(task.starter || '')}</textarea>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        <span style="font-size:0.75rem;color:#64748b;font-weight:700;">💡 Hỗ trợ phím Tab thụt dòng • Không sao chép đáp án trước khi nộp!</span>
+        <div style="display:flex;gap:8px;">
+          ${!res
+            ? `<button type="button" class="c-btn purple" id="btn-code-submit" onclick="submitHandCode()">🤖 Gửi Code Tay Cho AI Groq Chấm</button>`
+            : `<button type="button" class="c-btn mint" onclick="finalizeMockExam()">📜 Xem Phiếu Điểm Tổng Kết Tuần 15 →</button>`}
+        </div>
+      </div>
+      <div id="exam-code-fb">${res ? renderAiFeedbackHtml(res.aiResult, res.grader) : ''}</div>
+    `;
+    const codeEl = document.getElementById('exam-code-inp');
+    if (codeEl && !res) {
+      codeEl.addEventListener('keydown', ev => {
+        if (ev.key === 'Tab') {
+          ev.preventDefault();
+          const s = codeEl.selectionStart, e = codeEl.selectionEnd;
+          codeEl.value = codeEl.value.slice(0, s) + '  ' + codeEl.value.slice(e);
+          codeEl.selectionStart = codeEl.selectionEnd = s + 2;
+        }
+      });
+    }
+    return;
+  }
+
+  // ---- PHASE 5: OFFICIAL FINAL REPORT CARD ----
+  if (examState.phase === 'final') {
+    const fs = examState.finalSummary;
+    const passedCnt = examState.records.filter(r => r.aiResult.passed).length;
+    body.innerHTML = `
+      <div style="background:${fs.zeroRisk ? '#fff1f2' : '#f0fdf4'};border:3.5px solid ${fs.zeroRisk ? '#be123c' : '#15803d'};border-radius:14px;padding:16px;text-align:center;margin-bottom:12px;">
+        <div style="font-size:2.4rem;">${fs.zeroRisk ? '🚨' : (fs.finalScore >= 9.5 ? '👑' : (fs.finalScore >= 6 ? '🎓' : '📘'))}</div>
+        <h3 style="margin:4px 0;font-size:1.2rem;color:${fs.zeroRisk ? '#be123c' : '#15803d'};">
+          ${fs.zeroRisk ? 'CẢNH BÁO GÓI ZERO (0.0 / 12 ĐIỂM)!' : `KẾT QUẢ THI THỬ: ${fs.finalScore.toFixed(1)} / 12.0 ĐIỂM`}
+        </h3>
+        <div style="font-size:0.84rem;font-weight:800;color:#334155;">
+          Thí sinh: <strong>${esc(ctxInfo.memberName)}</strong> • Hình thức: <strong>${esc(fs.label)}</strong>
+        </div>
+        ${fs.zeroRisk ? `<div style="margin-top:8px;font-size:0.82rem;color:#9f1239;font-weight:700;">Theo <code>vandap.html</code>: Đăng ký Gói ${examState.dealPct}% nhưng kết quả vấn đáp/code tay (${fs.rawTotal.toFixed(1)}đ thô) chưa đạt chuẩn gói nên có nguy cơ bị tính Gói Zero. Hãy ôn kỹ lại các câu sai bên dưới nhé!</div>` : ''}
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <span class="pill" style="background:#dbeafe;color:#1d4ed8;">Deal ${examState.dealPct}%: ${passedCnt}/12 câu (${examState.dealScore.toFixed(1)}đ)</span>
+          ${examState.challengePassed ? `<span class="pill" style="background:#dcfce7;color:#15803d;">🔥 Challenge: +${examState.challengeBonus.toFixed(1)}đ</span>` : (examState.challengeDeclined ? `<span class="pill">🙅 Từ chối Challenge (An toàn)</span>` : '')}
+          ${examState.codingResult ? `<span class="pill" style="background:#ede9fe;color:#5b21b6;">💻 Code Tay: ${examState.codingResult.aiResult.score}/10</span>` : ''}
+          <span class="pill gold">🎁 +${fs.rewardXp} XP • +${fs.rewardCoins} Xu</span>
+        </div>
+      </div>
+
+      <details open style="background:#fff;border:2px solid var(--ink);border-radius:11px;padding:9px 11px;margin-bottom:12px;max-height:190px;overflow-y:auto;">
+        <summary style="font-weight:900;font-size:0.84rem;cursor:pointer;">📋 Chi tiết 12 câu vấn đáp vừa thi</summary>
+        <div style="margin-top:6px;font-size:0.78rem;line-height:1.5;">
+          ${examState.records.map((r, i) => `
+            <div style="padding:4px 0;border-bottom:1px dashed #cbd5e1;">
+              <strong>Câu ${i + 1} (${esc(r.qObj.topic)}):</strong> ${r.aiResult.passed ? '✅' : '❌'} <strong>${r.aiResult.score}/10</strong> (+${r.earnedPts.toFixed(2)}đ) — <span style="color:#475569;">${esc(r.aiResult.teacher_comment)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </details>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="c-btn blue" onclick="openExamModal()">🔄 Thi Thử Gói Khác</button>
+        <button type="button" class="c-btn mint" onclick="closeExamModal()">🏫 Quay Lại Lớp Học</button>
+      </div>
+    `;
+  }
+}
+
+async function submitDealAnswer() {
+  if (!examState || examState.busy) return;
+  stopExamSpeech();
+  const ta = document.getElementById('exam-ans-inp');
+  const ans = (ta ? ta.value : '').trim();
+  if (!ans) { SFX.wrong(); alert('Hãy nhập câu trả lời của em trước khi gửi Cô Giáo chấm nhé!'); return; }
+
+  const btn = document.getElementById('btn-exam-submit');
+  examState.busy = true;
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Cô Giáo AI (Groq) đang chấm...'; }
+
+  const qObj = examState.deck[examState.qIdx];
+  const ctxInfo = getExamMemberContext();
+  const { grader, result } = await gradeWithGroqAI({
+    mode: 'oral',
+    dealPct: examState.dealPct,
+    isChallenge: false,
+    memberName: ctxInfo.memberName,
+    courseTitle: ctxInfo.courseTitle,
+    question: qObj.q,
+    rubric: qObj.rubric,
+    keywords: qObj.keywords,
+    studentAnswer: ans
+  });
+
+  // Strict vandap.html scoring: 12 points scaled by Deal %, each question worth maxDealScore / 12
+  const perQ = examState.maxDealScore / 12;
+  const earnedPts = result.passed ? Number((perQ * (result.score / 10)).toFixed(2)) : 0;
+  examState.dealScore = Number((examState.dealScore + earnedPts).toFixed(2));
+  examState.records[examState.qIdx] = { qObj, answer: ans, aiResult: result, grader, earnedPts };
+  examState.busy = false;
+  if (result.passed) SFX.learn(); else SFX.wrong();
+  renderExamScreen();
+}
+
+function nextDealQuestion() {
+  if (!examState) return;
+  if (examState.qIdx < 11) {
+    examState.qIdx++;
+    renderExamScreen();
+  } else {
+    examState.phase = 'deal_summary';
+    SFX.coin();
+    renderExamScreen();
+  }
+}
+
+async function submitChallengeAnswer() {
+  if (!examState || examState.busy) return;
+  stopExamSpeech();
+  const ta = document.getElementById('exam-ch-inp');
+  const ans = (ta ? ta.value : '').trim();
+  if (!ans) { SFX.wrong(); alert('Hãy nhập câu trả lời hoặc bấm Từ Chối để giữ nguyên điểm Deal!'); return; }
+
+  const btn = document.getElementById('btn-ch-submit');
+  examState.busy = true;
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Cô Giáo AI đang chấm Challenge...'; }
+
+  const ch = examState.challengeItem;
+  const ctxInfo = getExamMemberContext();
+  const { grader, result } = await gradeWithGroqAI({
+    mode: 'oral',
+    dealPct: examState.dealPct,
+    isChallenge: true,
+    memberName: ctxInfo.memberName,
+    courseTitle: ctxInfo.courseTitle,
+    question: ch.q,
+    rubric: ch.rubric,
+    keywords: ch.keywords,
+    studentAnswer: ans
+  });
+
+  examState.challengeDone = true;
+  examState.challengePassed = result.passed;
+  const maxUpgrade = examState.dealPct === 50 ? 2.4 : (examState.dealPct === 70 ? 2.4 : 1.0);
+  examState.challengeBonus = result.passed ? Number((maxUpgrade * (result.score / 10)).toFixed(1)) : 0;
+  examState.challengeRecord = { answer: ans, aiResult: result, grader };
+  examState.busy = false;
+  if (result.passed) SFX.win(); else SFX.wrong();
+  renderExamScreen();
+}
+
+async function submitHandCode() {
+  if (!examState || examState.busy) return;
+  const ta = document.getElementById('exam-code-inp');
+  const code = (ta ? ta.value : '').trim();
+  if (!code) { SFX.wrong(); alert('Hãy viết đoạn code tay trước khi gửi chấm nhé!'); return; }
+
+  const btn = document.getElementById('btn-code-submit');
+  examState.busy = true;
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ AI Groq đang review code tay...'; }
+
+  const task = examState.codingTask;
+  const ctxInfo = getExamMemberContext();
+  const { grader, result } = await gradeWithGroqAI({
+    mode: 'code',
+    dealPct: examState.dealPct,
+    isChallenge: examState.challengePassed,
+    memberName: ctxInfo.memberName,
+    courseTitle: ctxInfo.courseTitle,
+    question: `${task.title}: ${task.prompt}`,
+    rubric: task.rubric,
+    referenceAnswer: task.referenceCode,
+    lang: task.lang,
+    studentAnswer: code
+  });
+
+  examState.codingResult = { studentCode: code, aiResult: result, grader };
+  examState.busy = false;
+  if (result.passed) SFX.win(); else SFX.wrong();
+  renderExamScreen();
+}
+
+function saveGroqSettings() {
+  const k = (document.getElementById('exam-groq-key')?.value || '').trim();
+  const m = (document.getElementById('exam-groq-model')?.value || 'llama-3.3-70b-versatile').trim();
+  localStorage.setItem(GROQ_KEY_STORAGE, k);
+  localStorage.setItem(GROQ_MODEL_STORAGE, m);
+  updateGroqStatusBadge();
+  SFX.coin();
+  showZoneToast(k ? '🤖 Đã lưu Groq API Key trên máy này!' : '☁️ Đã xóa Key cục bộ (dùng Supabase Edge / Cục bộ)');
+}
+
+// =========================================================================
 // ONLINE MULTIPLAYER + 4-COURSE ENGINE FOR local/rpg_online/index.html
 // Supports:
 //  - 4 Verified Live Courses (Thông, Hải, Bảo, Kiên) with separate progress!
@@ -2226,6 +3241,7 @@ const BOSS_SPRITES = {};
 const WILD_SPRITES = {};
 ALL_WILD_KINDS.forEach(k => { WILD_SPRITES[k] = buildWildMonsterSprite(k); });
 const INDOOR_TILES = buildIndoorTiles();
+const CLASSROOM_TILES = buildClassroomTiles();
 
 // Pre-bake 4 member hero sprite sets (4 dirs x 4 walk frames each!)
 const PRESET_HERO_FRAMES = {};
@@ -2697,13 +3713,25 @@ function updateHUD() {
   document.getElementById('zone-label').textContent = `[${c.memberPreset.toUpperCase()}] ${z.code} • ${z.name.toUpperCase()}`;
 
   const energyPill = document.getElementById('hud-energy');
-  energyPill.textContent = z.isIndoor ? '🏠 Trong Nhà' : `⚡ ${Math.min(m.wildDone, m.wildReq)}/${m.wildReq} Bụi Cỏ`;
+  energyPill.textContent = z.isClassroom ? '🏫 Phòng Thi Thử' : (z.isIndoor ? '🏠 Trong Nhà' : `⚡ ${Math.min(m.wildDone, m.wildReq)}/${m.wildReq} Bụi Cỏ`);
 
   const ql = document.getElementById('quest-log');
   const storyBox = z.story
-    ? `<div class="story-mini"><strong>📖 ${z.story.chapter}</strong><br>${z.story.crisis}<div style="margin-top:4px;"><button class="c-btn sm white" style="padding:2px 7px;font-size:0.72rem;" onclick="openZoneStoryBriefing(getZone())">📜 Đọc lý do đánh Boss</button></div></div>`
+    ? `<div class="story-mini"><strong>📖 ${z.story.chapter}</strong><br>${z.story.crisis}<div style="margin-top:4px;"><button class="c-btn sm white" style="padding:2px 7px;font-size:0.72rem;" onclick="openZoneStoryBriefing(getZone())">📜 Đọc lý do</button></div></div>`
     : '';
-  if (z.isIndoor) {
+  if (z.isClassroom) {
+    const bestHtml = save.bestExam
+      ? `<div style="margin-top:5px;padding:6px 8px;background:#dcfce7;border:2px solid #16a34a;border-radius:9px;color:#15803d;font-weight:800;">🏆 Kỷ lục thi thử: <strong>${save.bestExam.score.toFixed(1)}/12đ</strong> (${esc(save.bestExam.label)})</div>`
+      : '';
+    ql.innerHTML = `
+      ${storyBox}
+      <div>👩‍🏫 Tiến lên bục giảng nói chuyện với <strong>Cô Giáo Chấm Đồ Án</strong> để chọn Gói Deal (50/70/100%), Challenge &amp; Code Tay (AI Groq)!</div>
+      <div>📋 Bấm <strong>Bảng Quy Trình</strong> (góc trên phải) để xem lại thể thức <code>vandap.html</code>.</div>
+      <div>💻 Có thể đi ngồi vào <strong>4 bàn laptop hàng ngang</strong> cùng bạn bè!</div>
+      <div>🚪 Bước xuống <strong>Thảm Xanh</strong> phía dưới để ra <strong>ZONE 1</strong>.</div>
+      ${bestHtml}
+    `;
+  } else if (z.isIndoor) {
     const momId = z.npcs[0].id;
     const talkedMom = Boolean(save.talkedNpcs[momId]);
     ql.innerHTML = `
@@ -2747,8 +3775,8 @@ function updateHUD() {
     b.className = 'zj-btn' + (zn.id === save.zoneId ? ' active' : '');
     const locked = !zn.isIndoor && zn.id > save.unlockedZone;
     b.disabled = locked;
-    b.textContent = zn.isIndoor ? '🏠 Phòng Riêng' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' ');
-    b.addEventListener('click', () => warpToZone(zn.id, zn.spawn.x, zn.spawn.y, zn.isIndoor ? 'down' : 'right'));
+    b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isIndoor ? '🏠 Phòng Riêng' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' '));
+    b.addEventListener('click', () => warpToZone(zn.id, zn.spawn.x, zn.spawn.y, zn.isClassroom ? 'up' : (zn.isIndoor ? 'down' : 'right')));
     zjl.appendChild(b);
   });
 
@@ -2951,7 +3979,8 @@ function isSolid(x, y) {
   const z = getZone(), { cols, rows } = getZoneDims(z);
   if (x < 0 || x >= cols || y < 0 || y >= rows) return true;
   const ch = z.map[y][x];
-  if (z.isIndoor) { if (['W', 'I', 'B', 'K', 'S', 'V', 'P'].includes(ch)) return true; }
+  if (z.isClassroom) { if (['W', 'I', 'C', 'M', 'D', 'P', 'S'].includes(ch)) return true; }
+  else if (z.isIndoor) { if (['W', 'I', 'B', 'K', 'S', 'V', 'P'].includes(ch)) return true; }
   else {
     if (['#', '~', 'O', '-', 'L', 'T'].includes(ch)) return true;
     if (ch === 'G' && !save.badges[z.id]) return true;
@@ -3024,13 +4053,24 @@ function triggerWildEncounter(zone) {
 }
 
 function interactIndoorTile(ch) {
+  const z = getZone();
+  if (z.isClassroom) {
+    if (ch === 'S') { showExamRulesBoard(); return true; }
+    if (ch === 'D') { SFX.coin(); openInspector(); return true; }
+    if (ch === 'M') {
+      const teacher = z.npcs.find(n => n.isExamTeacher);
+      if (teacher) talkToExamTeacher(teacher);
+      return true;
+    }
+    return false;
+  }
   if (ch === 'K') { SFX.coin(); openInspector(); return true; }
   if (ch === 'S') {
-    openSimpleDialogue('📚 Kệ Sách Đồ Án TechZone HRM', `<strong>Nhắc nhở Tuần 15:</strong><br>• Mỗi thành viên mang <strong>1 laptop ngồi thành 1 hàng</strong>, cài sẵn <strong>DB Local</strong>.<br>• Luồng CRUD Thêm–Sửa–Xóa–Tìm kiếm chiếm <strong>5 điểm cơ bản</strong>; DB lủng = không chấm; thiếu Main-Subform trừ 1 điểm.<br>• Bấm <strong>👥 Đội Nhóm &amp; Khóa Học</strong> để luyện chéo tuyến của 4 thành viên!`, INDOOR_TILES.bookshelf);
+    openSimpleDialogue('📚 Kệ Sách Đồ Án TechZone HRM', `<strong>Nhắc nhở Tuần 15:</strong><br>• Mỗi thành viên mang <strong>1 laptop ngồi thành 1 hàng</strong>, cài sẵn <strong>DB Local</strong>.<br>• Luồng CRUD Thêm–Sửa–Xóa–Tìm kiếm chiếm <strong>5 điểm cơ bản</strong>; DB lủng = không chấm; thiếu Main-Subform trừ 1 điểm.<br>• Bấm <strong>📘 Khóa Học &amp; Phòng</strong> để luyện chéo tuyến của 4 thành viên!`, INDOOR_TILES.bookshelf);
     return true;
   }
   if (ch === 'B') { openSimpleDialogue('🛏️ Giường Ngủ', 'Nhớ giữ sức khỏe, sạc đầy pin laptop và kiểm tra PostgreSQL local trước sáng bảo vệ Tuần 15 nhé!', INDOOR_TILES.bed); return true; }
-  if (ch === 'V') { openSimpleDialogue('📺 Bản Tin SGU TechZone', '<em>"Cập nhật Online Multiplayer: Cả 4 thành viên Thông – Hải – Bảo – Kiên nay có thể học chung map, đua bảng xếp hạng và đổi khóa học cover Gói 100%!"</em>', INDOOR_TILES.tv); return true; }
+  if (ch === 'V') { openSimpleDialogue('📺 Bản Tin SGU TechZone', '<em>"Cập nhật Online Multiplayer: Cả 4 thành viên Thông – Hải – Bảo – Kiên nay có thể học chung map, vào Phòng Thi Thử thi vấn đáp AI Groq và đổi khóa học cover Gói 100%!"</em>', INDOOR_TILES.tv); return true; }
   return false;
 }
 
@@ -3068,7 +4108,7 @@ function interactFront() {
 }
 
 cv.addEventListener('click', e => {
-  if (!isLoggedIn || skinModalOpen || dialogueOpen || battleOpen || warping) return;
+  if (!isLoggedIn || skinModalOpen || examModalOpen || dialogueOpen || battleOpen || warping) return;
   const r = cv.getBoundingClientRect();
   const gx = Math.floor((((e.clientX - r.left) / r.width) * VIEW_W + cam.x) / TILE);
   const gy = Math.floor((((e.clientY - r.top) / r.height) * VIEW_H + cam.y) / TILE);
@@ -3081,7 +4121,7 @@ cv.addEventListener('click', e => {
     else save.dir = dy >= 0 ? 'down' : 'up';
   };
 
-  // Detect interactive target clicked (NPC, Boss, Indoor Furniture, Sign, Portal)
+  // Detect interactive target clicked (NPC, Boss, Indoor/Classroom Furniture, Sign, Portal)
   let onArrive = null, acceptAdj = false, col = '#38bdf8';
   const npc = z.npcs.find(n => n.x === gx && n.y === gy);
   if (npc) {
@@ -3090,7 +4130,11 @@ cv.addEventListener('click', e => {
   } else if (z.boss && z.boss.x === gx && z.boss.y === gy) {
     acceptAdj = true; col = '#ef4444';
     onArrive = () => { faceTarget(z.boss.x, z.boss.y); triggerBossEncounter(z); };
-  } else if (z.isIndoor && ['K', 'S', 'B', 'V'].includes(z.map[gy][gx])) {
+  } else if (z.isClassroom && ['S', 'D', 'M'].includes(z.map[gy][gx])) {
+    acceptAdj = true; col = '#facc15';
+    const ch = z.map[gy][gx];
+    onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
+  } else if (z.isIndoor && !z.isClassroom && ['K', 'S', 'B', 'V'].includes(z.map[gy][gx])) {
     acceptAdj = true; col = '#facc15';
     const ch = z.map[gy][gx];
     onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
@@ -3119,7 +4163,7 @@ cv.addEventListener('click', e => {
 });
 
 document.addEventListener('keydown', e => {
-  if (!isLoggedIn || skinModalOpen) return;
+  if (!isLoggedIn || skinModalOpen || examModalOpen) return;
   if (document.activeElement && (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT')) return;
   if (e.code === 'KeyF' && !battleOpen && !dialogueOpen) { toggleFullscreen(); return; }
   if (battleOpen) return;
@@ -3196,6 +4240,7 @@ function openSimpleDialogue(speaker, htmlText, portraitSprite) {
 }
 
 function talkToNpc(npc) {
+  if (npc.isExamTeacher) { talkToExamTeacher(npc); return; }
   if (npc.isShop) { SFX.coin(); openModal('modal-shop'); return; }
   cutsceneQueue = null; cutsceneOnDone = null; dialogueOpen = true;
   const first = !save.talkedNpcs[npc.id];
@@ -3305,7 +4350,38 @@ function drawWorld() {
   const startC = Math.max(0, Math.floor(ox / TILE) - 1), endC = Math.min(cols - 1, Math.ceil((ox + VIEW_W) / TILE) + 1);
   const startR = Math.max(0, Math.floor(oy / TILE) - 1), endR = Math.min(rows - 1, Math.ceil((oy + VIEW_H) / TILE) + 1);
 
-  if (z.isIndoor) {
+  if (z.isClassroom) {
+    const rx0 = -ox, ry0 = -oy, rw = cols * TILE, rh = rows * TILE;
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(rx0 - 8, ry0 - 8, rw + 16, rh + 16);
+    ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 4; ctx.strokeRect(rx0 - 4, ry0 - 4, rw + 8, rh + 8);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
+      if (ch === 'W') ctx.drawImage(CLASSROOM_TILES.wall, sx, sy, TILE, TILE);
+      else if (ch === 'I') ctx.drawImage(CLASSROOM_TILES.window, sx, sy, TILE, TILE);
+      else if (ch === 'C') ctx.drawImage(CLASSROOM_TILES.chalkboard, sx, sy, TILE, TILE);
+      else if (ch === 'H') ctx.drawImage(CLASSROOM_TILES.chair, sx, sy, TILE, TILE);
+      else if (ch === 'E') {
+        ctx.drawImage(CLASSROOM_TILES.exitMat, sx, sy, TILE, TILE);
+        if (r === 10) {
+          ctx.fillStyle = '#fde047'; ctx.font = 'bold 12px Segoe UI'; ctx.textAlign = 'center';
+          ctx.fillText('▼', sx + 16, sy + 20 + Math.sin(tick * 0.14) * 3);
+        }
+      } else ctx.drawImage(CLASSROOM_TILES.floor, sx, sy, TILE, TILE);
+    }
+    // Chalkboard writing across tiles 4..11
+    ctx.fillStyle = '#fef9c3'; ctx.font = 'bold 11px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('VẤN ĐÁP TUẦN 15 • SGU TECHZONE HRM', 8 * TILE - ox, 0 * TILE - oy + 19);
+    // Classroom furniture (Teacher desk, 8 student laptop desks, bulletin board, plants)
+    let tDeskDrawn = false;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
+      if (ch === 'M' && !tDeskDrawn) { tDeskDrawn = true; ctx.drawImage(CLASSROOM_TILES.teacherDesk, sx, sy - 6, 64, 40); }
+      else if (ch === 'D') ctx.drawImage(CLASSROOM_TILES.studentDesk, sx, sy - 6, 32, 38);
+      else if (ch === 'S') { ctx.drawImage(CLASSROOM_TILES.rulesBoard, sx, sy - 8, 32, 40); drawNameplate(sx + 16, sy - 9, '📋 Quy Chế', 'rgba(180,83,9,0.9)', '#fef08a'); }
+      else if (ch === 'P') ctx.drawImage(INDOOR_TILES.plant, sx, sy - 8, 32, 40);
+    }
+    drawNameplate(8 * TILE - ox, 11 * TILE - oy - 4, '🚪 Ra Làng SGU', 'rgba(29,78,216,0.92)', '#fff');
+  } else if (z.isIndoor) {
     const rx0 = -ox, ry0 = -oy, rw = cols * TILE, rh = rows * TILE;
     ctx.fillStyle = '#0c0a09'; ctx.fillRect(rx0 - 8, ry0 - 8, rw + 16, rh + 16);
     ctx.strokeStyle = '#d97706'; ctx.lineWidth = 4; ctx.strokeRect(rx0 - 4, ry0 - 4, rw + 8, rh + 8);
@@ -3446,7 +4522,8 @@ function drawWorld() {
         ctx.fillStyle = '#fff'; ctx.fillRect(sx + 5, sy - 44, 22, 20);
         ctx.strokeStyle = '#17152e'; ctx.lineWidth = 2; ctx.strokeRect(sx + 5, sy - 44, 22, 20);
         ctx.fillStyle = '#dc2626'; ctx.font = '900 15px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('!', sx + 16, sy - 29);
-      } else if (!n.isShop && !save.talkedNpcs[n.id]) {
+      } else if (n.isExamTeacher) { ctx.font = '15px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('🎓', sx + 16, sy - 32 + bob); }
+      else if (!n.isShop && !save.talkedNpcs[n.id]) {
         ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#17152e'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(sx + 16, sy - 36 + bob, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#17152e'; ctx.font = 'bold 12px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('!', sx + 16, sy - 32 + bob);
@@ -3554,7 +4631,7 @@ function gameLoop() {
   if (tick % 30 === 1) updateTimePill();
   if (skinModalOpen) renderSkinPreviewFrame();
   if (moveAnim.active) { moveAnim.t++; if (moveAnim.t >= moveAnim.dur) { moveAnim.active = false; onStepFinished(); } }
-  if (isLoggedIn && !skinModalOpen && !moveAnim.active && !dialogueOpen && !battleOpen && !warping) {
+  if (isLoggedIn && !skinModalOpen && !examModalOpen && !moveAnim.active && !dialogueOpen && !battleOpen && !warping) {
     if (keysHeld['ArrowUp'] || keysHeld['KeyW']) { clearAutoPath(); startStep('up'); }
     else if (keysHeld['ArrowDown'] || keysHeld['KeyS']) { clearAutoPath(); startStep('down'); }
     else if (keysHeld['ArrowLeft'] || keysHeld['KeyA']) { clearAutoPath(); startStep('left'); }
@@ -3857,7 +4934,10 @@ function closeModal(id) {
   if (id === 'modal-inspector') { myActivity = 'idle'; broadcastMyState(); }
 }
 
-function getCurrentStudyZone() { return (save && save.zoneId > 0) ? save.zoneId : 1; }
+function getCurrentStudyZone() {
+  const z = getZone();
+  return (z && !z.isIndoor && z.id >= 1 && z.id <= 6) ? z.id : 1;
+}
 function getDocZone(docId) { return (getCourse().docZoneMap && getCourse().docZoneMap[docId]) || 1; }
 function isDocUnlocked(docId) { return getDocZone(docId) <= Math.max(1, save.unlockedZone || 1); }
 

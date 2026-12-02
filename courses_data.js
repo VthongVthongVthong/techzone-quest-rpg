@@ -383,6 +383,103 @@ window.RPG_COURSES = [
         "portal": null
       },
       {
+        "id": 99,
+        "code": "PHÒNG THI",
+        "name": "Phòng Thi Thử Vấn Đáp SGU",
+        "isIndoor": true,
+        "isClassroom": true,
+        "badgeName": null,
+        "particle": "none",
+        "story": {
+          "chapter": "PHÒNG THI THỬ • MÔ PHỎNG BẢO VỆ ĐỒ ÁN TUẦN 15",
+          "crisis": "Không gian lớp học bảo vệ thực tế: hàng ngang 4 bàn laptop DB Local, bảng xanh và Cô Giáo Chấm Đồ Án trực tiếp vấn đáp theo Gói Deal (50% / 70% / 100%), Gói Challenge và Viết Code Tay được AI Groq chấm trực tiếp!",
+          "whyWild": "Xem lại Bảng Quy Trình (góc phải trên) hoặc ngồi vào bàn laptop chuẩn bị tâm lý.",
+          "whyBoss": "Tiến lên bục giảng nói chuyện với Cô Giáo Chấm Đồ Án để bắt đầu bài thi thử!"
+        },
+        "theme": {
+          "grass": "#e7e5e4",
+          "grass2": "#e7e5e4",
+          "grassHi": "#f5f5f4",
+          "grassSh": "#d6d3d1",
+          "path": "#e7e5e4",
+          "pathBorder": "#a8a29e",
+          "tree": "#065f46",
+          "treeTop": "#059669",
+          "water": "#38bdf8",
+          "waterDeep": "#0284c7",
+          "flower": "#fb7185",
+          "skyTop": "#1e3a8a",
+          "skyBot": "#3b82f6",
+          "ground": "#e7e5e4"
+        },
+        "map": [
+          "WWIICCCCCCCCIIWW",
+          "WP............SW",
+          "W....MM.......PW",
+          "W..............W",
+          "W..D..D..D..D..W",
+          "W..H..H..H..H..W",
+          "W..............W",
+          "W..D..D..D..D..W",
+          "W..H..H..H..H..W",
+          "W..............W",
+          "WP.....EE.....PW",
+          "WWWWWWWEEWWWWWWW"
+        ],
+        "spawn": {
+          "x": 7,
+          "y": 9
+        },
+        "warps": [
+          {
+            "x": 7,
+            "y": 11,
+            "toZone": 1,
+            "toX": 31,
+            "toY": 6,
+            "toDir": "down"
+          },
+          {
+            "x": 8,
+            "y": 11,
+            "toZone": 1,
+            "toX": 31,
+            "toY": 6,
+            "toDir": "down"
+          }
+        ],
+        "structures": [],
+        "npcs": [
+          {
+            "id": "npc_exam_teacher",
+            "name": "Cô Giáo Chấm Đồ Án",
+            "x": 8,
+            "y": 2,
+            "isExamTeacher": true,
+            "spriteCfg": {
+              "skin": "#ffe4d0",
+              "skinSh": "#eebfa0",
+              "hair": "#1e1b4b",
+              "hairHi": "#6366f1",
+              "longHair": true,
+              "coat": "#be123c",
+              "coatSh": "#881337",
+              "coatHi": "#fb7185",
+              "pants": "#1e293b",
+              "boots": "#0f172a",
+              "accent": "#fef08a",
+              "glasses": true
+            },
+            "intro": "Chào em! Đã tải sẵn DB Local xuống máy và sẵn sàng vào bàn kiểm tra vấn đáp thử đồ án SGU TechZone HRM chưa?",
+            "knowledgeTitle": "Quy Trình Chấm Đồ Án Thực Tế (vandap.html)",
+            "knowledgeHtml": "• <strong>Gói Deal (50% / 70% / 100%):</strong> 12 câu hỏi (mốc tối đa 12 điểm chia theo %).<br>• <strong>Gói Challenge:</strong> Nâng mức điểm sau Deal (được quyền từ chối không mất điểm!).<br>• <strong>Viết Code Tay:</strong> Hoàn thành vấn đáp sẽ code tay phần vừa trả lời và chấm trực tiếp bằng AI Groq!"
+          }
+        ],
+        "boss": null,
+        "wild": null,
+        "portal": null
+      },
+      {
         "id": 1,
         "code": "ZONE 1",
         "name": "Làng Khởi Đầu SGU",
@@ -424,8 +521,8 @@ window.RPG_COURSES = [
           "#..................................#",
           "#..................................#",
           "#..................................#",
-          "#..L...=..T......==........=....L..#",
-          "#......=====================.......#",
+          "#..L...=..T......==........=====..L#",
+          "#......=========================...#",
           "#..F...=........===........=..\"\"\"\"\"#",
           "#..\"\"\".=..\"\"\"\"..===..\"\"\"\"..=..\"\"\"\"\"#",
           "#..\"\"\".=..\"\"\"\"..===..\"\"\"\"..=.......#",
@@ -458,6 +555,15 @@ window.RPG_COURSES = [
             "toY": 9,
             "toDir": "up",
             "label": "Vào Nhà Của Thông"
+          },
+          {
+            "x": 31,
+            "y": 5,
+            "toZone": 99,
+            "toX": 7,
+            "toY": 9,
+            "toDir": "up",
+            "label": "Vào Phòng Thi Thử"
           }
         ],
         "structures": [
@@ -483,6 +589,15 @@ window.RPG_COURSES = [
             "y": 2,
             "w": 4,
             "h": 4
+          },
+          {
+            "kind": "exam_hall",
+            "x": 29,
+            "y": 2,
+            "w": 5,
+            "h": 4,
+            "doorX": 31,
+            "doorY": 5
           },
           {
             "kind": "gym_arch",
@@ -2300,6 +2415,103 @@ window.RPG_COURSES = [
         "portal": null
       },
       {
+        "id": 99,
+        "code": "PHÒNG THI",
+        "name": "Phòng Thi Thử Vấn Đáp SGU",
+        "isIndoor": true,
+        "isClassroom": true,
+        "badgeName": null,
+        "particle": "none",
+        "story": {
+          "chapter": "PHÒNG THI THỬ • MÔ PHỎNG BẢO VỆ ĐỒ ÁN TUẦN 15",
+          "crisis": "Không gian lớp học bảo vệ thực tế: hàng ngang 4 bàn laptop DB Local, bảng xanh và Cô Giáo Chấm Đồ Án trực tiếp vấn đáp theo Gói Deal (50% / 70% / 100%), Gói Challenge và Viết Code Tay được AI Groq chấm trực tiếp!",
+          "whyWild": "Xem lại Bảng Quy Trình (góc phải trên) hoặc ngồi vào bàn laptop chuẩn bị tâm lý.",
+          "whyBoss": "Tiến lên bục giảng nói chuyện với Cô Giáo Chấm Đồ Án để bắt đầu bài thi thử!"
+        },
+        "theme": {
+          "grass": "#e7e5e4",
+          "grass2": "#e7e5e4",
+          "grassHi": "#f5f5f4",
+          "grassSh": "#d6d3d1",
+          "path": "#e7e5e4",
+          "pathBorder": "#a8a29e",
+          "tree": "#065f46",
+          "treeTop": "#059669",
+          "water": "#38bdf8",
+          "waterDeep": "#0284c7",
+          "flower": "#fb7185",
+          "skyTop": "#1e3a8a",
+          "skyBot": "#3b82f6",
+          "ground": "#e7e5e4"
+        },
+        "map": [
+          "WWIICCCCCCCCIIWW",
+          "WP............SW",
+          "W....MM.......PW",
+          "W..............W",
+          "W..D..D..D..D..W",
+          "W..H..H..H..H..W",
+          "W..............W",
+          "W..D..D..D..D..W",
+          "W..H..H..H..H..W",
+          "W..............W",
+          "WP.....EE.....PW",
+          "WWWWWWWEEWWWWWWW"
+        ],
+        "spawn": {
+          "x": 7,
+          "y": 9
+        },
+        "warps": [
+          {
+            "x": 7,
+            "y": 11,
+            "toZone": 1,
+            "toX": 31,
+            "toY": 6,
+            "toDir": "down"
+          },
+          {
+            "x": 8,
+            "y": 11,
+            "toZone": 1,
+            "toX": 31,
+            "toY": 6,
+            "toDir": "down"
+          }
+        ],
+        "structures": [],
+        "npcs": [
+          {
+            "id": "npc_exam_teacher",
+            "name": "Cô Giáo Chấm Đồ Án",
+            "x": 8,
+            "y": 2,
+            "isExamTeacher": true,
+            "spriteCfg": {
+              "skin": "#ffe4d0",
+              "skinSh": "#eebfa0",
+              "hair": "#1e1b4b",
+              "hairHi": "#6366f1",
+              "longHair": true,
+              "coat": "#be123c",
+              "coatSh": "#881337",
+              "coatHi": "#fb7185",
+              "pants": "#1e293b",
+              "boots": "#0f172a",
+              "accent": "#fef08a",
+              "glasses": true
+            },
+            "intro": "Chào em! Đã tải sẵn DB Local xuống máy và sẵn sàng vào bàn kiểm tra vấn đáp thử đồ án SGU TechZone HRM chưa?",
+            "knowledgeTitle": "Quy Trình Chấm Đồ Án Thực Tế (vandap.html)",
+            "knowledgeHtml": "• <strong>Gói Deal (50% / 70% / 100%):</strong> 12 câu hỏi (mốc tối đa 12 điểm chia theo %).<br>• <strong>Gói Challenge:</strong> Nâng mức điểm sau Deal (được quyền từ chối không mất điểm!).<br>• <strong>Viết Code Tay:</strong> Hoàn thành vấn đáp sẽ code tay phần vừa trả lời và chấm trực tiếp bằng AI Groq!"
+          }
+        ],
+        "boss": null,
+        "wild": null,
+        "portal": null
+      },
+      {
         "id": 1,
         "code": "ZONE 1",
         "name": "Làng Tổ Chức & Catalog",
@@ -2529,8 +2741,8 @@ window.RPG_COURSES = [
           "#..................................#",
           "#..................................#",
           "#..................................#",
-          "#..L...=..T......==........=....L..#",
-          "#......=====================.......#",
+          "#..L...=..T......==........=====..L#",
+          "#......=========================...#",
           "#..F...=........===........=..\"\"\"\"\"#",
           "#..\"\"\".=..\"\"\"\"..===..\"\"\"\"..=..\"\"\"\"\"#",
           "#..\"\"\".=..\"\"\"\"..===..\"\"\"\"..=.......#",
@@ -2563,6 +2775,15 @@ window.RPG_COURSES = [
             "toY": 9,
             "toDir": "up",
             "label": "Vào Nhà Của Thông"
+          },
+          {
+            "x": 31,
+            "y": 5,
+            "toZone": 99,
+            "toX": 7,
+            "toY": 9,
+            "toDir": "up",
+            "label": "Vào Phòng Thi Thử"
           }
         ],
         "structures": [
@@ -2588,6 +2809,15 @@ window.RPG_COURSES = [
             "y": 2,
             "w": 4,
             "h": 4
+          },
+          {
+            "kind": "exam_hall",
+            "x": 29,
+            "y": 2,
+            "w": 5,
+            "h": 4,
+            "doorX": 31,
+            "doorY": 5
           },
           {
             "kind": "gym_arch",
@@ -4064,6 +4294,103 @@ window.RPG_COURSES = [
         "portal": null
       },
       {
+        "id": 99,
+        "code": "PHÒNG THI",
+        "name": "Phòng Thi Thử Vấn Đáp SGU",
+        "isIndoor": true,
+        "isClassroom": true,
+        "badgeName": null,
+        "particle": "none",
+        "story": {
+          "chapter": "PHÒNG THI THỬ • MÔ PHỎNG BẢO VỆ ĐỒ ÁN TUẦN 15",
+          "crisis": "Không gian lớp học bảo vệ thực tế: hàng ngang 4 bàn laptop DB Local, bảng xanh và Cô Giáo Chấm Đồ Án trực tiếp vấn đáp theo Gói Deal (50% / 70% / 100%), Gói Challenge và Viết Code Tay được AI Groq chấm trực tiếp!",
+          "whyWild": "Xem lại Bảng Quy Trình (góc phải trên) hoặc ngồi vào bàn laptop chuẩn bị tâm lý.",
+          "whyBoss": "Tiến lên bục giảng nói chuyện với Cô Giáo Chấm Đồ Án để bắt đầu bài thi thử!"
+        },
+        "theme": {
+          "grass": "#e7e5e4",
+          "grass2": "#e7e5e4",
+          "grassHi": "#f5f5f4",
+          "grassSh": "#d6d3d1",
+          "path": "#e7e5e4",
+          "pathBorder": "#a8a29e",
+          "tree": "#065f46",
+          "treeTop": "#059669",
+          "water": "#38bdf8",
+          "waterDeep": "#0284c7",
+          "flower": "#fb7185",
+          "skyTop": "#1e3a8a",
+          "skyBot": "#3b82f6",
+          "ground": "#e7e5e4"
+        },
+        "map": [
+          "WWIICCCCCCCCIIWW",
+          "WP............SW",
+          "W....MM.......PW",
+          "W..............W",
+          "W..D..D..D..D..W",
+          "W..H..H..H..H..W",
+          "W..............W",
+          "W..D..D..D..D..W",
+          "W..H..H..H..H..W",
+          "W..............W",
+          "WP.....EE.....PW",
+          "WWWWWWWEEWWWWWWW"
+        ],
+        "spawn": {
+          "x": 7,
+          "y": 9
+        },
+        "warps": [
+          {
+            "x": 7,
+            "y": 11,
+            "toZone": 1,
+            "toX": 31,
+            "toY": 6,
+            "toDir": "down"
+          },
+          {
+            "x": 8,
+            "y": 11,
+            "toZone": 1,
+            "toX": 31,
+            "toY": 6,
+            "toDir": "down"
+          }
+        ],
+        "structures": [],
+        "npcs": [
+          {
+            "id": "npc_exam_teacher",
+            "name": "Cô Giáo Chấm Đồ Án",
+            "x": 8,
+            "y": 2,
+            "isExamTeacher": true,
+            "spriteCfg": {
+              "skin": "#ffe4d0",
+              "skinSh": "#eebfa0",
+              "hair": "#1e1b4b",
+              "hairHi": "#6366f1",
+              "longHair": true,
+              "coat": "#be123c",
+              "coatSh": "#881337",
+              "coatHi": "#fb7185",
+              "pants": "#1e293b",
+              "boots": "#0f172a",
+              "accent": "#fef08a",
+              "glasses": true
+            },
+            "intro": "Chào em! Đã tải sẵn DB Local xuống máy và sẵn sàng vào bàn kiểm tra vấn đáp thử đồ án SGU TechZone HRM chưa?",
+            "knowledgeTitle": "Quy Trình Chấm Đồ Án Thực Tế (vandap.html)",
+            "knowledgeHtml": "• <strong>Gói Deal (50% / 70% / 100%):</strong> 12 câu hỏi (mốc tối đa 12 điểm chia theo %).<br>• <strong>Gói Challenge:</strong> Nâng mức điểm sau Deal (được quyền từ chối không mất điểm!).<br>• <strong>Viết Code Tay:</strong> Hoàn thành vấn đáp sẽ code tay phần vừa trả lời và chấm trực tiếp bằng AI Groq!"
+          }
+        ],
+        "boss": null,
+        "wild": null,
+        "portal": null
+      },
+      {
         "id": 1,
         "code": "ZONE 1",
         "name": "Làng Động Cơ Lương 12 Cấu Phần",
@@ -4293,8 +4620,8 @@ window.RPG_COURSES = [
           "#..................................#",
           "#..................................#",
           "#..................................#",
-          "#..L...=..T......==........=....L..#",
-          "#......=====================.......#",
+          "#..L...=..T......==........=====..L#",
+          "#......=========================...#",
           "#..F...=........===........=..\"\"\"\"\"#",
           "#..\"\"\".=..\"\"\"\"..===..\"\"\"\"..=..\"\"\"\"\"#",
           "#..\"\"\".=..\"\"\"\"..===..\"\"\"\"..=.......#",
@@ -4327,6 +4654,15 @@ window.RPG_COURSES = [
             "toY": 9,
             "toDir": "up",
             "label": "Vào Nhà Của Thông"
+          },
+          {
+            "x": 31,
+            "y": 5,
+            "toZone": 99,
+            "toX": 7,
+            "toY": 9,
+            "toDir": "up",
+            "label": "Vào Phòng Thi Thử"
           }
         ],
         "structures": [
@@ -4352,6 +4688,15 @@ window.RPG_COURSES = [
             "y": 2,
             "w": 4,
             "h": 4
+          },
+          {
+            "kind": "exam_hall",
+            "x": 29,
+            "y": 2,
+            "w": 5,
+            "h": 4,
+            "doorX": 31,
+            "doorY": 5
           },
           {
             "kind": "gym_arch",
@@ -5828,6 +6173,103 @@ window.RPG_COURSES = [
         "portal": null
       },
       {
+        "id": 99,
+        "code": "PHÒNG THI",
+        "name": "Phòng Thi Thử Vấn Đáp SGU",
+        "isIndoor": true,
+        "isClassroom": true,
+        "badgeName": null,
+        "particle": "none",
+        "story": {
+          "chapter": "PHÒNG THI THỬ • MÔ PHỎNG BẢO VỆ ĐỒ ÁN TUẦN 15",
+          "crisis": "Không gian lớp học bảo vệ thực tế: hàng ngang 4 bàn laptop DB Local, bảng xanh và Cô Giáo Chấm Đồ Án trực tiếp vấn đáp theo Gói Deal (50% / 70% / 100%), Gói Challenge và Viết Code Tay được AI Groq chấm trực tiếp!",
+          "whyWild": "Xem lại Bảng Quy Trình (góc phải trên) hoặc ngồi vào bàn laptop chuẩn bị tâm lý.",
+          "whyBoss": "Tiến lên bục giảng nói chuyện với Cô Giáo Chấm Đồ Án để bắt đầu bài thi thử!"
+        },
+        "theme": {
+          "grass": "#e7e5e4",
+          "grass2": "#e7e5e4",
+          "grassHi": "#f5f5f4",
+          "grassSh": "#d6d3d1",
+          "path": "#e7e5e4",
+          "pathBorder": "#a8a29e",
+          "tree": "#065f46",
+          "treeTop": "#059669",
+          "water": "#38bdf8",
+          "waterDeep": "#0284c7",
+          "flower": "#fb7185",
+          "skyTop": "#1e3a8a",
+          "skyBot": "#3b82f6",
+          "ground": "#e7e5e4"
+        },
+        "map": [
+          "WWIICCCCCCCCIIWW",
+          "WP............SW",
+          "W....MM.......PW",
+          "W..............W",
+          "W..D..D..D..D..W",
+          "W..H..H..H..H..W",
+          "W..............W",
+          "W..D..D..D..D..W",
+          "W..H..H..H..H..W",
+          "W..............W",
+          "WP.....EE.....PW",
+          "WWWWWWWEEWWWWWWW"
+        ],
+        "spawn": {
+          "x": 7,
+          "y": 9
+        },
+        "warps": [
+          {
+            "x": 7,
+            "y": 11,
+            "toZone": 1,
+            "toX": 31,
+            "toY": 6,
+            "toDir": "down"
+          },
+          {
+            "x": 8,
+            "y": 11,
+            "toZone": 1,
+            "toX": 31,
+            "toY": 6,
+            "toDir": "down"
+          }
+        ],
+        "structures": [],
+        "npcs": [
+          {
+            "id": "npc_exam_teacher",
+            "name": "Cô Giáo Chấm Đồ Án",
+            "x": 8,
+            "y": 2,
+            "isExamTeacher": true,
+            "spriteCfg": {
+              "skin": "#ffe4d0",
+              "skinSh": "#eebfa0",
+              "hair": "#1e1b4b",
+              "hairHi": "#6366f1",
+              "longHair": true,
+              "coat": "#be123c",
+              "coatSh": "#881337",
+              "coatHi": "#fb7185",
+              "pants": "#1e293b",
+              "boots": "#0f172a",
+              "accent": "#fef08a",
+              "glasses": true
+            },
+            "intro": "Chào em! Đã tải sẵn DB Local xuống máy và sẵn sàng vào bàn kiểm tra vấn đáp thử đồ án SGU TechZone HRM chưa?",
+            "knowledgeTitle": "Quy Trình Chấm Đồ Án Thực Tế (vandap.html)",
+            "knowledgeHtml": "• <strong>Gói Deal (50% / 70% / 100%):</strong> 12 câu hỏi (mốc tối đa 12 điểm chia theo %).<br>• <strong>Gói Challenge:</strong> Nâng mức điểm sau Deal (được quyền từ chối không mất điểm!).<br>• <strong>Viết Code Tay:</strong> Hoàn thành vấn đáp sẽ code tay phần vừa trả lời và chấm trực tiếp bằng AI Groq!"
+          }
+        ],
+        "boss": null,
+        "wild": null,
+        "portal": null
+      },
+      {
         "id": 1,
         "code": "ZONE 1",
         "name": "Làng Geofence GPS & Wi-Fi CIDR",
@@ -6058,8 +6500,8 @@ window.RPG_COURSES = [
           "#..................................#",
           "#..................................#",
           "#..................................#",
-          "#..L...=..T......==........=....L..#",
-          "#......=====================.......#",
+          "#..L...=..T......==........=====..L#",
+          "#......=========================...#",
           "#..F...=........===........=..\"\"\"\"\"#",
           "#..\"\"\".=..\"\"\"\"..===..\"\"\"\"..=..\"\"\"\"\"#",
           "#..\"\"\".=..\"\"\"\"..===..\"\"\"\"..=.......#",
@@ -6092,6 +6534,15 @@ window.RPG_COURSES = [
             "toY": 9,
             "toDir": "up",
             "label": "Vào Nhà Của Thông"
+          },
+          {
+            "x": 31,
+            "y": 5,
+            "toZone": 99,
+            "toX": 7,
+            "toY": 9,
+            "toDir": "up",
+            "label": "Vào Phòng Thi Thử"
           }
         ],
         "structures": [
@@ -6117,6 +6568,15 @@ window.RPG_COURSES = [
             "y": 2,
             "w": 4,
             "h": 4
+          },
+          {
+            "kind": "exam_hall",
+            "x": 29,
+            "y": 2,
+            "w": 5,
+            "h": 4,
+            "doorX": 31,
+            "doorY": 5
           },
           {
             "kind": "gym_arch",
