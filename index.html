@@ -8,10 +8,10 @@
   <meta http-equiv="Expires" content="0" />
   <title>TechZone Quest</title>
   <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="./manifest.json?v=0.2.6-mx66qwj4" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.2.6-mx66qwj4" />
+  <link rel="manifest" href="./manifest.json?v=0.2.7-mx66zktu" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.2.7-mx66zktu" />
   <script>
-    window.APP_BUILD_ID = "0.2.6-mx66qwj4";
+    window.APP_BUILD_ID = "0.2.7-mx66zktu";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -766,8 +766,44 @@
       font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
       color: #f8fafc; font-size: 0.76rem;
       display: none;
+      opacity: 0.34;
+      transition: opacity 0.28s ease;
+    }
+    .ig-chat-drawer:hover,
+    .ig-chat-drawer:focus-within,
+    .ig-chat-drawer.chat-active {
+      opacity: 1;
     }
     .ig-chat-drawer.open { display: flex; flex-direction: column; animation: popIn 0.12s steps(3); }
+    #online-members-list {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 3px 6px;
+      background: #0b1024;
+      border: 2px solid #1e293b;
+      font-size: 0.71rem; line-height: 1.25;
+      white-space: nowrap; overflow: hidden;
+    }
+    .roster-open-btn {
+      background: #064e3b; color: #86efac;
+      border: 2px solid #22c55e; border-radius: 0;
+      box-shadow: 2px 2px 0 #020617;
+      padding: 1px 7px; font-family: inherit; font-size: 0.68rem; font-weight: 900;
+      cursor: pointer; flex: none;
+    }
+    .roster-open-btn:hover { background: #22c55e; color: #020617; }
+    .roster-row {
+      display: flex; align-items: center; gap: 9px;
+      padding: 7px 9px; margin-bottom: 6px;
+      background: #0f172a; border: 2px solid #334155;
+      color: #f8fafc; font-size: 0.8rem;
+    }
+    .roster-row.me { border-color: #38bdf8; background: #0c2240; }
+    .roster-row.same-zone { border-color: #22c55e; }
+    .roster-tab {
+      background: #1e293b; color: #cbd5e1; border: 2px solid #475569;
+      padding: 4px 10px; font-family: inherit; font-size: 0.75rem; font-weight: 900; cursor: pointer;
+    }
+    .roster-tab.active { background: #facc15; color: #020617; border-color: #fef08a; }
     .ig-chat-hd {
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
       padding: 4px 7px;
@@ -1185,7 +1221,7 @@
       <div class="ig-stats-row">
         <span class="ig-chip zone" id="zone-label">NHÀ RIÊNG</span>
         <button class="time-pill-btn" id="time-pill" title="Thời gian thực (Bấm để xem thử: Bình minh / Sáng / Hoàng hôn / Đêm / Giờ thực)">☀️ 12:00</button>
-        <span class="ig-chip" id="online-pill">💻 Offline</span>
+        <span class="ig-chip" id="online-pill" style="cursor:pointer;" title="Bấm để xem danh sách người chơi Online" onclick="openOnlineRosterModal()">💻 Offline</span>
         <span class="ig-chip gold" id="hud-coins">🪙 120 Xu</span>
         <span class="ig-chip energy" id="hud-energy">⚡ 0/5 Bụi Cỏ</span>
         <span class="ig-chip badge" id="hud-badges">🏅 0/6 Huy Hiệu</span>
@@ -1354,7 +1390,7 @@
       </button>
 
       <!-- Pixel Chat Bubble: Chat Nhóm Online -->
-      <button type="button" class="px-icon-btn" id="btn-chat-toggle" onclick="const d=document.getElementById('ig-chat-drawer');d.classList.toggle('open');if(d.classList.contains('open'))document.getElementById('chat-input').focus();" title="Mở / Đóng Chat Nhóm Online">
+      <button type="button" class="px-icon-btn" id="btn-chat-toggle" onclick="const d=document.getElementById('ig-chat-drawer');d.classList.toggle('open');if(d.classList.contains('open')){if(typeof wakeChatDrawer==='function')wakeChatDrawer(7000);document.getElementById('chat-input').focus();}" title="Mở / Đóng Chat Nhóm Online">
         <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="2" y="2" width="12" height="9" fill="#22c55e"/>
           <rect x="3" y="3" width="10" height="7" fill="#dcfce7"/>
@@ -1697,6 +1733,25 @@
   </div>
 </div>
 
+<!-- ==================== ONLINE PLAYERS ROSTER MODAL (SCALABLE FOR LARGE ROOMS!) ==================== -->
+<div class="modal-bg" id="modal-online-roster">
+  <div class="battle-modal rpg-lb-modal" style="max-width:560px;max-height:86vh;display:flex;flex-direction:column;">
+    <div class="rpg-lb-banner" style="margin-bottom:8px;">
+      <div>
+        <h2 id="roster-title">🟢 NGƯỜI CHƠI ONLINE</h2>
+        <div id="roster-sub" style="font-size:0.74rem;font-weight:800;opacity:0.9;">Bấm vào đồng đội để Quăng Bánh Mì 🥖, Solo 1v1 ⚔️, Tặng Quà 💝 hoặc Đi Theo 👣!</div>
+      </div>
+      <button class="c-btn sm coral" onclick="closeModal('modal-online-roster')">✕</button>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+      <button type="button" class="roster-tab active" id="roster-tab-all" onclick="setRosterFilter('all')">🌐 Tất Cả</button>
+      <button type="button" class="roster-tab" id="roster-tab-zone" onclick="setRosterFilter('zone')">📍 Cùng Zone</button>
+      <input type="text" id="roster-search" class="chat-inp" style="flex:1;min-width:140px;padding:5px 9px;border-radius:0;" placeholder="🔍 Tìm tên hoặc Zone..." oninput="renderOnlineRosterModal()" />
+    </div>
+    <div id="roster-list" style="overflow-y:auto;max-height:54vh;padding-right:3px;"></div>
+  </div>
+</div>
+
 <!-- ==================== PET SHOP MODAL (ZONE 2) ==================== -->
 <div class="modal-bg" id="modal-petshop">
   <div class="battle-modal" style="max-width:600px;">
@@ -1814,15 +1869,15 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.2.6-mx66qwj4 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.2.7-mx66zktu so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.2.6-mx66qwj4"></script>
-<script src="./courses_data.js?v=0.2.6-mx66qwj4"></script>
-<script src="./exam_bank.js?v=0.2.6-mx66qwj4"></script>
-<script src="./member_db_guides.js?v=0.2.6-mx66qwj4"></script>
-<script src="./code_previews.js?v=0.2.6-mx66qwj4"></script>
-<script src="./changelog_data.js?v=0.2.6-mx66qwj4"></script>
-<script src="./world_map_ui.js?v=0.2.6-mx66qwj4"></script>
+<script src="./config.js?v=0.2.7-mx66zktu"></script>
+<script src="./courses_data.js?v=0.2.7-mx66zktu"></script>
+<script src="./exam_bank.js?v=0.2.7-mx66zktu"></script>
+<script src="./member_db_guides.js?v=0.2.7-mx66zktu"></script>
+<script src="./code_previews.js?v=0.2.7-mx66zktu"></script>
+<script src="./changelog_data.js?v=0.2.7-mx66zktu"></script>
+<script src="./world_map_ui.js?v=0.2.7-mx66zktu"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -4912,24 +4967,142 @@ function setOnlineBadge(stateText, ok) {
   el.style.color = ok ? '#15803d' : '#475569';
 }
 
-function renderOnlineStrip() {
-  const listEl = document.getElementById('online-members-list');
-  if (!listEl) return;
-  const peers = Object.values(remotePlayers).filter(p => Date.now() - p.lastSeen < 45000);
+let chatWakeTimer = null;
+let rosterFilterMode = 'all';
+
+function wakeChatDrawer(durationMs = 6500) {
+  const d = document.getElementById('ig-chat-drawer');
+  if (!d) return;
+  d.classList.add('chat-active');
+  clearTimeout(chatWakeTimer);
+  chatWakeTimer = setTimeout(() => {
+    d.classList.remove('chat-active');
+  }, durationMs);
+}
+
+function setRosterFilter(mode) {
+  rosterFilterMode = mode === 'zone' ? 'zone' : 'all';
+  const tAll = document.getElementById('roster-tab-all');
+  const tZone = document.getElementById('roster-tab-zone');
+  if (tAll) tAll.classList.toggle('active', rosterFilterMode === 'all');
+  if (tZone) tZone.classList.toggle('active', rosterFilterMode === 'zone');
+  renderOnlineRosterModal();
+}
+
+function openOnlineRosterModal() {
   if (!onlineConnected) {
-    listEl.innerHTML = `<span style="color:#94a3b8;">💻 Chế độ Offline — Bấm <strong>👥 Đội Nhóm &amp; Online</strong> để kết nối Supabase Free chơi chung với bạn bè!</span>`;
+    openLobbyModal();
     return;
   }
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  renderOnlineRosterModal();
+  openModal('modal-online-roster');
+}
+
+function renderOnlineRosterModal() {
+  const listEl = document.getElementById('roster-list');
+  const titleEl = document.getElementById('roster-title');
+  const subEl = document.getElementById('roster-sub');
+  if (!listEl) return;
+
+  const peers = Object.values(remotePlayers)
+    .filter(p => Date.now() - p.lastSeen < 45000)
+    .sort((a, b) => ((b.zoneId === save.zoneId ? 1 : 0) - (a.zoneId === save.zoneId ? 1 : 0)) || (a.displayName || '').localeCompare(b.displayName || ''));
+  const sameZoneCount = peers.filter(p => p.zoneId === save.zoneId).length;
+  const totalOnline = peers.length + 1;
+
+  if (titleEl) titleEl.textContent = `🟢 PHÒNG ${profile.roomCode} • ${totalOnline} ONLINE`;
+  if (subEl) subEl.textContent = `Có ${sameZoneCount} đồng đội đang ở cùng Zone ${save.zoneId} với bạn • Bấm ⚡ Tương Tác để quăng bánh mì, Solo 1v1, đi theo!`;
+
+  const q = (document.getElementById('roster-search')?.value || '').trim().toLowerCase();
   const badgeMe = Object.values(save.badges).filter(Boolean).length;
-  const chips = [
-    `<span class="peer-chip me">🟢 ${esc(profile.displayName)} (Z${save.zoneId} • 🏅${badgeMe})</span>`,
-    ...peers.map(p => {
-      const icon = p.status === 'boss' ? '⚔️' : (p.status === 'wild' ? '🌿' : (p.status === 'code' ? '📚' : '🟢'));
-      const breadTag = (p.breadUntil && p.breadUntil > Date.now()) ? ' 🥖' : '';
-      return `<span class="peer-chip clickable" title="Bấm để tương tác với ${esc(p.displayName)} (Quăng bánh mì, Solo 1v1, Tặng quà, Đi theo)" onclick="openPeerActionModal(remotePlayers['${esc(p.handle)}'])">${icon} ${esc(p.displayName)}${breadTag} (Z${p.zoneId} • 🏅${p.badges || 0})</span>`;
-    })
+  const myPetDef = (typeof getPetDef === 'function' && save.activePet) ? getPetDef(save.activePet) : null;
+
+  const allEntries = [
+    {
+      isMe: true,
+      handle: profile.handle,
+      displayName: profile.displayName,
+      zoneId: save.zoneId,
+      badges: badgeMe,
+      status: myActivity,
+      avatarCfg: profile.avatarCfg,
+      preset: profile.preset,
+      activePet: save.activePet || null,
+      breadUntil: typeof myBreadUntil !== 'undefined' ? myBreadUntil : 0
+    },
+    ...peers.map(p => ({ ...p, isMe: false }))
   ];
-  listEl.innerHTML = `<span style="color:#86efac;font-weight:900;">Phòng ${esc(profile.roomCode)} (${peers.length + 1} online):</span> ` + chips.join(' ');
+
+  const filtered = allEntries.filter(p => {
+    if (rosterFilterMode === 'zone' && p.zoneId !== save.zoneId) return false;
+    if (q) {
+      const hay = `${p.displayName || ''} z${p.zoneId} zone ${p.zoneId} ${p.handle || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div style="text-align:center;padding:18px;color:#94a3b8;font-weight:800;">Không tìm thấy người chơi phù hợp.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map((p, idx) => {
+    const sameZ = !p.isMe && p.zoneId === save.zoneId;
+    const stText = p.status === 'boss' ? '⚔️ Đánh Boss' : (p.status === 'wild' ? '🌿 Bụi cỏ' : (p.status === 'code' ? '📚 Soi code' : '🟢 Tự do'));
+    const zLbl = p.zoneId === 0 ? 'Nhà riêng' : (p.zoneId === 99 ? 'Phòng Thi' : (p.zoneId === 98 ? 'Pet Shop' : `Zone ${p.zoneId}`));
+    const petDef = (typeof getPetDef === 'function' && p.activePet) ? getPetDef(p.activePet) : null;
+    const breadTag = (p.breadUntil && p.breadUntil > Date.now()) ? ' <span style="color:#fde047;">🥖 Dính bánh mì</span>' : '';
+    const petTag = petDef ? ` • ${petDef.icon}` : '';
+    const actBtn = p.isMe
+      ? `<span style="font-size:0.72rem;font-weight:900;color:#7dd3fc;padding:3px 8px;border:1.5px solid #38bdf8;">BẠN</span>`
+      : `<button type="button" class="c-btn sm mint" style="padding:4px 9px;font-size:0.74rem;" onclick="closeModal('modal-online-roster');openPeerActionModal(remotePlayers['${esc(p.handle)}'])">⚡ Tương Tác</button>`;
+
+    return `
+      <div class="roster-row ${p.isMe ? 'me' : (sameZ ? 'same-zone' : '')}">
+        <canvas id="roster-av-${idx}" width="32" height="32" style="width:32px;height:32px;image-rendering:pixelated;background:#1e293b;border:2px solid #facc15;flex-shrink:0;"></canvas>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:900;color:${p.isMe ? '#fef08a' : '#fff'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(p.displayName)}${petTag}${breadTag}</div>
+          <div style="font-size:0.73rem;color:#94a3b8;font-weight:700;">📍 ${zLbl}${sameZ ? ' <span style="color:#4ade80;">(Cùng map!)</span>' : ''} • ${stText} • 🏅 ${p.badges || 0}</div>
+        </div>
+        <div style="flex:none;">${actBtn}</div>
+      </div>
+    `;
+  }).join('');
+
+  // Render crisp pixel portraits onto roster canvases
+  filtered.forEach((p, idx) => {
+    const cvEl = document.getElementById('roster-av-' + idx);
+    if (!cvEl) return;
+    const frames = p.isMe ? getMyHeroFrames() : getFramesForAvatar(p.avatarCfg, p.preset);
+    if (frames && frames.down && frames.down[0]) drawScaledSprite('roster-av-' + idx, frames.down[0]);
+  });
+}
+
+function renderOnlineStrip() {
+  const listEl = document.getElementById('online-members-list');
+  const pillEl = document.getElementById('online-pill');
+  const peers = Object.values(remotePlayers).filter(p => Date.now() - p.lastSeen < 45000);
+  const totalOnline = peers.length + 1;
+  const sameZ = peers.filter(p => p.zoneId === save.zoneId).length;
+
+  if (onlineConnected && pillEl) {
+    pillEl.textContent = `🟢 ${totalOnline} Online (${profile.roomCode})`;
+  }
+  if (listEl) {
+    if (!onlineConnected) {
+      listEl.innerHTML = `<span style="color:#94a3b8;overflow:hidden;text-overflow:ellipsis;">💻 Chế độ Offline</span><button type="button" class="roster-open-btn" onclick="openLobbyModal()">🌐 Kết nối</button>`;
+    } else {
+      const sameTxt = sameZ > 0 ? ` • <span style="color:#7dd3fc;">${sameZ} cùng Zone</span>` : '';
+      listEl.innerHTML = `
+        <span style="color:#86efac;font-weight:900;overflow:hidden;text-overflow:ellipsis;">● ${esc(profile.roomCode)} (${totalOnline} online${sameTxt})</span>
+        <button type="button" class="roster-open-btn" onclick="openOnlineRosterModal()" title="Mở danh sách người chơi Online">👥 ${totalOnline} ▾</button>
+      `;
+    }
+  }
+  const rm = document.getElementById('modal-online-roster');
+  if (rm && rm.classList.contains('open')) renderOnlineRosterModal();
 }
 
 function appendChatLog(sender, text, isSystem = false) {
@@ -4943,6 +5116,7 @@ function appendChatLog(sender, text, isSystem = false) {
   box.appendChild(line);
   while (box.children.length > 35) box.removeChild(box.firstChild);
   box.scrollTop = box.scrollHeight;
+  wakeChatDrawer(6500);
 }
 
 function broadcastMyState(extra = {}) {

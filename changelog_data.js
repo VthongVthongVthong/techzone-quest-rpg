@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.2.6';
+  const APP_VERSION = '0.2.7';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.2.7',
+      date: '02/12/2026',
+      title: 'Khung Chat Tự Làm Mờ Thông Minh & Danh Sách Người Online Gọn Gàng',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Khung Chat nhóm tự động giảm mờ xuống 34% khi không tương tác để góc nhìn bản đồ thoáng rộng — tự sáng rõ 100% ngay lập tức khi di chuột vào, khi đang gõ tin hoặc khi có ai đó vừa nhắn tin (giữ sáng 6.5 giây rồi mờ lại êm ái)!' },
+        { tag: 'MỚI', text: 'Thu gọn danh sách người Online trong khung chat thành 1 dòng cố định kèm nút [👥 X Online ▾] (không bao giờ kéo dài che màn hình dù phòng đông người!).' },
+        { tag: 'MỚI', text: 'Bấm vào [👥 X Online ▾] (hoặc chip 🟢 Online góc trên trái) để mở Bảng Người Chơi Online dạng cuộn có ô tìm kiếm, lọc Cùng Zone, hiển thị avatar pixel + thú cưng và nút ⚡ Tương Tác tức thì!' }
+      ]
+    },
     {
       version: '0.2.6',
       date: '02/12/2026',
       title: 'Đom Đóm Ban Đêm Rải Rác Theo Tọa Độ Bản Đồ & Ánh Đèn Pet Shop',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Chuyển toàn bộ đom đóm buổi tối sang tọa độ thế giới (world-space) rải rác tự nhiên khắp bụi cỏ, hoa và ven hồ của từng Zone — không còn bám dính trên màn hình khi di chuyển camera!' },
         { tag: 'CẢI TIẾN', text: 'Thêm ánh đèn vàng-xanh ngọc ấm áp ban đêm cho Cửa Hàng Pet Shop SGU (cả ngoài sân Zone 2 lẫn cửa sổ bên trong).' }
