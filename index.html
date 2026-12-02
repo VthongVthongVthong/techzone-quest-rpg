@@ -22,15 +22,17 @@
       margin: 0;
       font-family: 'Segoe UI', 'Trebuchet MS', system-ui, sans-serif;
       color: var(--ink);
-      min-height: 100vh;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
       background:
-        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.22), transparent 40%),
-        radial-gradient(circle at 84% 18%, rgba(168, 85, 247, 0.2), transparent 42%),
-        linear-gradient(180deg, #0b1120 0%, #1e1b4b 100%);
+        radial-gradient(circle at 20% 18%, rgba(56, 189, 248, 0.16), transparent 45%),
+        radial-gradient(circle at 82% 82%, rgba(168, 85, 247, 0.14), transparent 45%),
+        #070b14;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      padding: 10px 12px 32px;
+      justify-content: center;
+      padding: 6px;
     }
 
     .c-box {
@@ -590,62 +592,175 @@
     }
     @keyframes cfall { 0%{opacity:1;transform:translate(0,0) rotate(0)} 100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(380deg)} }
 
-    /* Fullscreen Mode (Maximizes play viewport while keeping Modals & HUD accessible!) */
-    body.fs-mode {
-      padding: 6px;
-      height: 100vh;
-      overflow: hidden;
-    }
-    body.fs-mode .hud {
-      max-width: 100%;
-      margin-bottom: 6px;
-      padding: 6px 12px;
-    }
-    body.fs-mode .shell {
-      max-width: 100%;
-      flex: 1;
-      min-height: 0;
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: stretch;
-    }
-    body.fs-mode .side-col { display: none; }
-    body.fs-mode .console-bezel {
-      max-width: 100%;
+    /* Fullscreen Mode & Canvas-First Immersive Stage */
+    .game-viewport {
       width: 100%;
       height: 100%;
-      display: flex;
-      flex-direction: column;
-      padding: 8px 10px;
-    }
-    body.fs-mode .canvas-stage {
-      flex: 1;
-      min-height: 0;
-      aspect-ratio: auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #020617;
     }
-    body.fs-mode canvas#gameCanvas {
-      width: auto;
-      height: 100%;
+    .game-viewport .canvas-stage {
+      width: min(calc(100vw - 12px), calc((100vh - 12px) * 1.6));
       max-width: 100%;
+      max-height: 100%;
       aspect-ratio: 768 / 480;
-      object-fit: contain;
+      border: 4px solid #1e293b;
+      border-radius: 16px;
+      box-shadow: 0 0 0 2px #0f172a, 0 18px 48px rgba(0,0,0,0.72);
+      position: relative;
+      overflow: hidden;
+      background: #0b1120;
     }
-    body.fs-mode .online-bar {
-      margin-top: 6px;
-      padding: 6px 9px;
+    .game-viewport canvas#gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
     }
-    body.fs-mode .chat-log { height: 38px; }
+    body.fs-mode { padding: 0; }
+    body.fs-mode .game-viewport .canvas-stage {
+      width: min(100vw, calc(100vh * 1.6));
+      border-radius: 0;
+      border-width: 2px;
+    }
+
+    /* ========== IN-GAME PIXEL HUD OVERLAYS (INSIDE #gameCanvas STAGE) ========== */
+    .ig-top-left {
+      position: absolute; top: 8px; left: 8px; z-index: 12;
+      display: flex; flex-direction: column; gap: 5px;
+      pointer-events: none; max-width: calc(100% - 140px);
+    }
+    .ig-player-card {
+      pointer-events: auto;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(4px);
+      border: 2.5px solid #e2e8f0;
+      box-shadow: 0 3px 0 #020617, inset 0 1px 0 rgba(255,255,255,0.18);
+      border-radius: 11px; padding: 5px 9px 5px 6px;
+      color: #f8fafc; width: fit-content;
+    }
+    .ig-avatar-btn {
+      padding: 0; border: 2px solid #facc15; border-radius: 8px;
+      background: linear-gradient(180deg, #bae6fd, #e0f2fe);
+      cursor: pointer; line-height: 0; flex: none;
+      box-shadow: 0 2px 0 #020617; transition: transform 0.1s;
+    }
+    .ig-avatar-btn:hover { transform: scale(1.06); }
+    .ig-player-card .hud-title { font-size: 0.78rem; font-weight: 900; color: #fff; line-height: 1.15; }
+    .ig-player-card .hud-sub { font-size: 0.66rem; font-weight: 800; color: #7dd3fc; line-height: 1.1; }
+    .ig-player-card .xp-track {
+      width: 116px; height: 7px; background: #1e293b;
+      border: 1.5px solid #94a3b8; border-radius: 999px; overflow: hidden; margin-top: 3px;
+    }
+    .ig-stats-row {
+      pointer-events: auto;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+    }
+    .ig-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 7px;
+      background: rgba(15, 23, 42, 0.82); color: #f8fafc;
+      border: 2px solid #475569; box-shadow: 0 2px 0 #020617;
+      font-size: 0.68rem; font-weight: 800; line-height: 1.2;
+      white-space: nowrap;
+    }
+    .ig-chip.zone { background: rgba(30, 58, 138, 0.9); border-color: #60a5fa; color: #fef08a; }
+    .ig-chip.gold { border-color: #facc15; color: #fef08a; }
+    .ig-chip.energy { border-color: #38bdf8; color: #bae6fd; }
+    .ig-chip.badge { border-color: #4ade80; color: #bbf7d0; }
+    .ig-chip.btn { cursor: pointer; font-family: inherit; transition: transform 0.1s; }
+    .ig-chip.btn:hover { transform: translateY(-1px); border-color: #facc15; }
+
+    /* Bottom-Right Crisp 16-Bit Pixel Icon Dock */
+    .ig-dock {
+      position: absolute; right: 10px; bottom: 10px; z-index: 14;
+      display: flex; align-items: flex-end; gap: 7px;
+      pointer-events: auto; transition: opacity 0.15s, transform 0.15s;
+    }
+    .px-icon-btn {
+      position: relative; width: 44px; height: 44px; padding: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border: 2.5px solid #e2e8f0; border-radius: 11px;
+      box-shadow: 0 3px 0 #020617, inset 0 1px 0 rgba(255,255,255,0.2);
+      cursor: pointer; transition: transform 0.1s, border-color 0.12s, background 0.12s;
+    }
+    .px-icon-btn:hover {
+      transform: translateY(-3px);
+      border-color: #facc15;
+      background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+    }
+    .px-icon-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #020617; }
+    .px-icon-btn svg { width: 24px; height: 24px; display: block; image-rendering: pixelated; }
+    .px-icon-lbl {
+      position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+      background: rgba(2, 6, 23, 0.94); color: #fef08a;
+      border: 1.5px solid #facc15; border-radius: 6px;
+      padding: 2px 7px; font-size: 0.67rem; font-weight: 800; white-space: nowrap;
+      pointer-events: none; opacity: 0; transition: opacity 0.12s;
+    }
+    .px-icon-btn:hover .px-icon-lbl { opacity: 1; }
+    .px-badge {
+      position: absolute; top: -6px; right: -6px;
+      min-width: 18px; height: 18px; padding: 0 4px;
+      background: #ef4444; color: #fff; border: 2px solid #0f172a;
+      border-radius: 999px; font-size: 0.64rem; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center;
+      line-height: 1;
+    }
+    .px-badge.blue { background: #2563eb; }
+    .px-badge.mint { background: #16a34a; }
+
+    /* Bottom-Left Collapsible In-Game Chat Drawer (Online) */
+    .ig-chat-drawer {
+      position: absolute; left: 10px; bottom: 10px; z-index: 14;
+      width: min(310px, calc(100% - 20px));
+      background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(5px);
+      border: 2.5px solid #60a5fa; border-radius: 12px;
+      padding: 7px 8px; color: #e2e8f0; font-size: 0.75rem;
+      box-shadow: 0 4px 0 #020617;
+      display: none;
+    }
+    .ig-chat-drawer.open { display: block; animation: popIn 0.14s ease; }
+
+    /* Optional On-Screen Touch D-Pad Overlay (Hidden by default; toggle in Gear Settings!) */
+    .ig-dpad-overlay {
+      position: absolute; left: 12px; bottom: 12px; z-index: 13;
+      display: none; align-items: flex-end; gap: 12px;
+      background: rgba(15, 23, 42, 0.58); border: 2px solid rgba(226, 232, 240, 0.35);
+      border-radius: 14px; padding: 8px; backdrop-filter: blur(2px);
+    }
+    .ig-dpad-overlay.open { display: flex; }
+
+    /* Hide bottom overlays cleanly whenever NPC Dialogue box is open */
+    #pkmn-dialogue.open ~ .ig-dock,
+    #pkmn-dialogue.open ~ .ig-chat-drawer,
+    #pkmn-dialogue.open ~ .ig-dpad-overlay {
+      opacity: 0; pointer-events: none;
+    }
+
+    /* Settings Gear Modal Grid */
+    .settings-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px; margin-bottom: 10px;
+    }
+    .settings-grid .c-btn { justify-content: center; width: 100%; }
+
+    @media (max-width: 720px) {
+      .ig-player-card .hud-sub { display: none; }
+      .px-icon-btn { width: 38px; height: 38px; border-radius: 9px; }
+      .px-icon-btn svg { width: 20px; height: 20px; }
+      .ig-dock { gap: 5px; right: 7px; bottom: 7px; }
+    }
+
     .time-pill-btn {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 10px; border-radius: 999px;
-      border: 2.5px solid var(--ink); font-family: inherit;
-      font-weight: 900; font-size: 0.77rem; cursor: pointer;
-      box-shadow: 0 2px 0 var(--ink); transition: transform 0.1s;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 7px;
+      border: 2px solid var(--ink); font-family: inherit;
+      font-weight: 900; font-size: 0.68rem; cursor: pointer;
+      box-shadow: 0 2px 0 #020617; transition: transform 0.1s;
     }
     .time-pill-btn:hover { transform: translateY(-1px); }
     .time-pill-btn:active { transform: translateY(1px); box-shadow: none; }
@@ -744,84 +859,187 @@
 </head>
 <body>
 
-<header class="hud c-box">
-  <div class="hud-left">
-    <canvas id="hudHeroIcon" width="48" height="48" style="image-rendering:pixelated;border:3px solid var(--ink);border-radius:12px;background:linear-gradient(180deg,#bae6fd,#e0f2fe);cursor:pointer;" title="Bấm để tùy chỉnh Skin nhân vật"></canvas>
-    <div>
-      <div class="hud-title" id="hud-name">Hiệp Sĩ — Lv.1</div>
-      <div class="hud-sub" id="hud-rank">TechZone Quest Online</div>
-      <div class="xp-track"><div class="xp-fill" id="hud-xp" style="width:0%"></div></div>
-    </div>
-  </div>
-  <div class="hud-right">
-    <button class="time-pill-btn" id="time-pill" title="Thời gian thực (Bấm để xem thử: Bình minh / Sáng / Hoàng hôn / Đêm / Giờ thực)">☀️ 12:00 • Sáng</button>
-    <span class="pill" id="online-pill">💻 Offline</span>
-    <span class="pill gold" id="hud-coins">🪙 120 Xu</span>
-    <span class="pill energy-pill" id="hud-energy">⚡ 0/5 Bụi Cỏ</span>
-    <span class="pill badge-pill" id="hud-badges">🏅 0/6 Huy Hiệu</span>
-    <button class="c-btn sm" id="btn-skin">🎨 Skin</button>
-    <button class="c-btn sm" id="btn-lobby">📘 Khóa Học &amp; Phòng</button>
-    <button class="c-btn sm blue" id="btn-leaderboard">🏆 Xếp Hạng</button>
-    <button class="c-btn sm purple" id="btn-inspector">📚 Kho Code &amp; DB</button>
-    <button class="c-btn sm blue" id="btn-pokedex">📘 Sổ Kiến Thức (<span id="dex-count">0</span>)</button>
-    <button class="c-btn sm mint" id="btn-shop">🛒 Shop</button>
-    <button class="c-btn sm white" id="btn-save">💾 Save</button>
-    <button class="c-btn sm coral" id="btn-logout" title="Đăng xuất & đổi tài khoản">🚪 Thoát</button>
-    <button class="c-btn sm white" id="btn-bgm" title="Bật / Tắt Nhạc Nền Game">🎵 Nhạc</button>
-    <button class="c-btn sm white" id="btn-sfx" title="Bật / Tắt Hiệu Ứng Âm Thanh">🔊</button>
-  </div>
-</header>
+<!-- ==================== CANVAS-FIRST IMMERSIVE GAME VIEWPORT (ONLINE) ==================== -->
+<div class="game-viewport">
+  <div class="canvas-stage">
+    <canvas id="gameCanvas" width="768" height="480"></canvas>
+    <div class="zone-toast" id="zone-toast">Chào mừng tới TechZone Quest Online!</div>
+    <div class="fade-overlay" id="fade-overlay"></div>
+    <div class="flash-overlay" id="flash-overlay"></div>
 
-<div class="shell">
-  <div class="console-bezel">
-    <div class="zone-strip">
-      <span class="zone-banner-pill" id="zone-label">NHÀ RIÊNG</span>
-      <span style="font-size:0.73rem;color:#cbd5e1;">🎮 <strong style="color:#fff;">WASD / Click đi tới đích</strong> (<strong style="color:#7dd3fc;">Shift</strong> chạy) • <strong style="color:#fde047;">Space/E</strong> tương tác • <strong style="color:#fda4af;">Gia Sư 1-1 (3 ❤️)</strong></span>
-      <button class="c-btn sm white" id="btn-fullscreen" title="Phóng to toàn màn hình (Phím F)">⛶ Toàn Màn Hình</button>
-    </div>
-
-    <div class="canvas-stage">
-      <canvas id="gameCanvas" width="768" height="480"></canvas>
-      <div class="zone-toast" id="zone-toast">Chào mừng tới TechZone Quest Online!</div>
-      <div class="fade-overlay" id="fade-overlay"></div>
-      <div class="flash-overlay" id="flash-overlay"></div>
-
-      <div class="pkmn-dialogue" id="pkmn-dialogue">
-        <div class="dlg-top-row">
-          <div class="dlg-portrait-wrap"><canvas id="dlgPortrait" width="52" height="52"></canvas></div>
-          <div class="dlg-main">
-            <div class="dlg-header">
-              <span class="dlg-speaker" id="dlg-speaker">NPC</span>
-              <span style="font-size:0.74rem;font-weight:800;color:#64748b;">Space / E để tiếp tục</span>
-            </div>
-            <div class="dlg-text" id="dlg-text"></div>
-          </div>
+    <!-- IN-GAME TOP-LEFT PIXEL PLAYER HUD -->
+    <div class="ig-top-left" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+      <div class="ig-player-card">
+        <button type="button" class="ig-avatar-btn" title="Bấm để mở Skin Studio">
+          <canvas id="hudHeroIcon" width="36" height="36" style="image-rendering:pixelated;display:block;border-radius:6px;cursor:pointer;"></canvas>
+        </button>
+        <div>
+          <div class="hud-title" id="hud-name">Hiệp Sĩ — Lv.1</div>
+          <div class="hud-sub" id="hud-rank">TechZone Quest Online</div>
+          <div class="xp-track"><div class="xp-fill" id="hud-xp" style="width:0%"></div></div>
         </div>
-        <div class="dlg-knowledge" id="dlg-knowledge" style="display:none;"></div>
-        <div class="dlg-actions">
-          <span style="font-size:0.78rem;font-weight:800;color:#059669;" id="dlg-reward"></span>
-          <div style="display:flex;gap:8px;" id="dlg-buttons"></div>
-        </div>
+      </div>
+      <div class="ig-stats-row">
+        <span class="ig-chip zone" id="zone-label">NHÀ RIÊNG</span>
+        <button class="time-pill-btn" id="time-pill" title="Thời gian thực (Bấm để xem thử: Bình minh / Sáng / Hoàng hôn / Đêm / Giờ thực)">☀️ 12:00</button>
+        <span class="ig-chip" id="online-pill">💻 Offline</span>
+        <span class="ig-chip gold" id="hud-coins">🪙 120 Xu</span>
+        <span class="ig-chip energy" id="hud-energy">⚡ 0/5 Bụi Cỏ</span>
+        <span class="ig-chip badge" id="hud-badges">🏅 0/6 Huy Hiệu</span>
       </div>
     </div>
 
-    <!-- MULTIPLAYER STATUS & GROUP CHAT BAR -->
-    <div class="online-bar">
-      <div id="online-members-list">💻 Chế độ Offline</div>
-      <div class="chat-log" id="chat-log"><span style="color:#94a3b8;">💬 Khung chat nhóm trực tiếp (hiển thị cả bong bóng trên đầu nhân vật khi đang Online)...</span></div>
+    <!-- Gen 5 Dialogue Overlay (placed BEFORE bottom overlays so CSS hides them while talking) -->
+    <div class="pkmn-dialogue" id="pkmn-dialogue">
+      <div class="dlg-top-row">
+        <div class="dlg-portrait-wrap"><canvas id="dlgPortrait" width="52" height="52"></canvas></div>
+        <div class="dlg-main">
+          <div class="dlg-header">
+            <span class="dlg-speaker" id="dlg-speaker">NPC</span>
+            <span style="font-size:0.74rem;font-weight:800;color:#64748b;">Space / E để tiếp tục</span>
+          </div>
+          <div class="dlg-text" id="dlg-text"></div>
+        </div>
+      </div>
+      <div class="dlg-knowledge" id="dlg-knowledge" style="display:none;"></div>
+      <div class="dlg-actions">
+        <span style="font-size:0.78rem;font-weight:800;color:#059669;" id="dlg-reward"></span>
+        <div style="display:flex;gap:8px;" id="dlg-buttons"></div>
+      </div>
+    </div>
+
+    <!-- BOTTOM-LEFT COLLAPSIBLE IN-GAME GROUP CHAT DRAWER -->
+    <div class="ig-chat-drawer" id="ig-chat-drawer" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:6px;">
+        <div id="online-members-list" style="flex:1;overflow:hidden;">💻 Chế độ Offline</div>
+        <button type="button" class="c-btn sm coral" style="padding:1px 6px;font-size:0.68rem;" onclick="document.getElementById('ig-chat-drawer').classList.remove('open')">✕</button>
+      </div>
+      <div class="chat-log" id="chat-log"><span style="color:#94a3b8;">💬 Chat nhóm trực tiếp (hiện bong bóng trên đầu nhân vật khi Online)...</span></div>
       <div class="chat-row">
-        <input class="chat-inp" id="chat-input" placeholder="💬 Nhắn tin cho cả nhóm (Enter để gửi)..." autocomplete="off" />
+        <input class="chat-inp" id="chat-input" placeholder="💬 Nhắn tin (Enter để gửi)..." autocomplete="off" />
         <button class="c-btn sm mint" id="btn-chat-send">Gửi</button>
       </div>
     </div>
-  </div>
 
-  <div class="side-col">
-    <div class="c-box side-card">
-      <h3>🧭 Nhiệm Vụ &amp; Tích Lũy Vùng</h3>
-      <div id="quest-log" style="font-size:0.82rem;font-weight:600;line-height:1.55;"></div>
+    <!-- OPTIONAL TOUCH D-PAD OVERLAY (Toggle inside Gear Settings) -->
+    <div class="ig-dpad-overlay" id="ig-dpad-overlay" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+      <div class="dpad">
+        <div></div><button class="dp-btn" data-dir="up">▲</button><div></div>
+        <button class="dp-btn" data-dir="left">◀</button><div></div><button class="dp-btn" data-dir="right">▶</button>
+        <div></div><button class="dp-btn" data-dir="down">▼</button><div></div>
+      </div>
+      <div class="ab-pad">
+        <button class="ab-btn b" id="btn-pad-b" title="Đóng">B</button>
+        <button class="ab-btn a" id="btn-pad-a" title="Tương tác">A</button>
+      </div>
     </div>
-    <div class="c-box side-card">
+
+    <!-- IN-GAME BOTTOM-RIGHT 16-BIT PIXEL ICON DOCK -->
+    <div class="ig-dock" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+      <!-- Pixel Notebook: Sổ Tay Kiến Thức & Database -->
+      <button type="button" class="px-icon-btn" id="btn-pokedex" title="Sổ Tay Kiến Thức &amp; Database">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="3" y="1" width="10" height="14" fill="#1d4ed8"/>
+          <rect x="4" y="2" width="8" height="12" fill="#3b82f6"/>
+          <rect x="2" y="2" width="2" height="12" fill="#1e3a8a"/>
+          <rect x="5" y="4" width="6" height="2" fill="#fef08a"/>
+          <rect x="5" y="7" width="5" height="1" fill="#e0f2fe"/>
+          <rect x="5" y="9" width="6" height="1" fill="#e0f2fe"/>
+          <rect x="10" y="12" width="2" height="4" fill="#ef4444"/>
+        </svg>
+        <span class="px-badge blue" id="dex-count">0</span>
+        <span class="px-icon-lbl">Sổ Tay &amp; DB</span>
+      </button>
+
+      <!-- Pixel Terminal: Kho Code -->
+      <button type="button" class="px-icon-btn" id="btn-inspector" title="Kho Code Thực Tế &amp; ERD">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="1" y="2" width="14" height="12" fill="#581c87"/>
+          <rect x="2" y="3" width="12" height="10" fill="#0f172a"/>
+          <rect x="2" y="3" width="12" height="2" fill="#9333ea"/>
+          <rect x="4" y="7" width="1" height="1" fill="#38bdf8"/>
+          <rect x="5" y="8" width="1" height="1" fill="#38bdf8"/>
+          <rect x="4" y="9" width="1" height="1" fill="#38bdf8"/>
+          <rect x="7" y="9" width="4" height="1" fill="#4ade80"/>
+        </svg>
+        <span class="px-icon-lbl">Kho Code</span>
+      </button>
+
+      <!-- Pixel Map/Compass: Nhiệm Vụ, Huy Hiệu & Bản Đồ -->
+      <button type="button" class="px-icon-btn" id="btn-questmap" onclick="openModal('modal-questmap')" title="Nhiệm Vụ, Huy Hiệu &amp; Bản Đồ">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="1" y="3" width="4" height="10" fill="#fde68a"/>
+          <rect x="5" y="2" width="6" height="10" fill="#fef3c7"/>
+          <rect x="11" y="3" width="4" height="10" fill="#fcd34d"/>
+          <rect x="2" y="5" width="3" height="4" fill="#4ade80"/>
+          <rect x="6" y="4" width="4" height="3" fill="#38bdf8"/>
+          <rect x="7" y="7" width="2" height="2" fill="#ef4444"/>
+          <rect x="12" y="6" width="2" height="4" fill="#22c55e"/>
+        </svg>
+        <span class="px-icon-lbl">Nhiệm Vụ &amp; Map</span>
+      </button>
+
+      <!-- Pixel Trophy: Bảng Xếp Hạng -->
+      <button type="button" class="px-icon-btn" id="btn-leaderboard" title="Bảng Xếp Hạng Nhóm">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="4" y="2" width="8" height="6" fill="#facc15"/>
+          <rect x="2" y="3" width="2" height="3" fill="#eab308"/>
+          <rect x="12" y="3" width="2" height="3" fill="#eab308"/>
+          <rect x="5" y="3" width="2" height="3" fill="#fef08a"/>
+          <rect x="6" y="8" width="4" height="2" fill="#ca8a04"/>
+          <rect x="7" y="10" width="2" height="2" fill="#eab308"/>
+          <rect x="4" y="12" width="8" height="2" fill="#92400e"/>
+        </svg>
+        <span class="px-icon-lbl">Xếp Hạng</span>
+      </button>
+
+      <!-- Pixel Chat Bubble: Chat Nhóm Online -->
+      <button type="button" class="px-icon-btn" id="btn-chat-toggle" onclick="const d=document.getElementById('ig-chat-drawer');d.classList.toggle('open');if(d.classList.contains('open'))document.getElementById('chat-input').focus();" title="Mở / Đóng Chat Nhóm Online">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="2" y="2" width="12" height="9" fill="#22c55e"/>
+          <rect x="3" y="3" width="10" height="7" fill="#dcfce7"/>
+          <rect x="4" y="11" width="3" height="2" fill="#22c55e"/>
+          <rect x="4" y="13" width="2" height="1" fill="#15803d"/>
+          <rect x="5" y="6" width="1" height="1" fill="#15803d"/>
+          <rect x="7" y="6" width="2" height="1" fill="#15803d"/>
+          <rect x="10" y="6" width="1" height="1" fill="#15803d"/>
+        </svg>
+        <span class="px-icon-lbl">Chat Nhóm</span>
+      </button>
+
+      <!-- Pixel Gear: Cài Đặt & Tiện Ích -->
+      <button type="button" class="px-icon-btn" id="btn-settings" onclick="openModal('modal-settings')" title="Cài Đặt, Âm Thanh, Skin, Shop, Khóa Học &amp; Save">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="6" y="1" width="4" height="2" fill="#cbd5e1"/>
+          <rect x="6" y="13" width="4" height="2" fill="#cbd5e1"/>
+          <rect x="1" y="6" width="2" height="4" fill="#cbd5e1"/>
+          <rect x="13" y="6" width="2" height="4" fill="#cbd5e1"/>
+          <rect x="3" y="3" width="2" height="2" fill="#94a3b8"/>
+          <rect x="11" y="3" width="2" height="2" fill="#94a3b8"/>
+          <rect x="3" y="11" width="2" height="2" fill="#94a3b8"/>
+          <rect x="11" y="11" width="2" height="2" fill="#94a3b8"/>
+          <rect x="4" y="4" width="8" height="8" fill="#e2e8f0"/>
+          <rect x="6" y="6" width="4" height="4" fill="#0f172a"/>
+          <rect x="7" y="7" width="2" height="2" fill="#38bdf8"/>
+        </svg>
+        <span class="px-icon-lbl">Cài Đặt</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== IN-GAME QUEST, BADGES & MAP MODAL ==================== -->
+<div class="modal-bg" id="modal-questmap">
+  <div class="battle-modal" style="max-width:740px;max-height:88vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="margin:0;font-size:1.08rem;">🧭 Nhiệm Vụ, Huy Hiệu &amp; Bản Đồ Dịch Chuyển</h2>
+      <button class="c-btn sm coral" onclick="closeModal('modal-questmap')">✕</button>
+    </div>
+    <div class="c-box side-card" style="margin-bottom:10px;">
+      <h3>🧭 Nhiệm Vụ &amp; Tích Lũy Vùng</h3>
+      <div id="quest-log" style="font-size:0.83rem;font-weight:600;line-height:1.55;"></div>
+    </div>
+    <div class="c-box side-card" style="margin-bottom:10px;">
       <h3>🏅 Hộp Huy Hiệu Vấn Đáp (6 Vòng)</h3>
       <div class="badge-case" id="badge-case"></div>
     </div>
@@ -829,19 +1047,29 @@
       <h3>🗺️ Bản Đồ &amp; Dịch Chuyển Nhanh</h3>
       <div class="zone-jump-list" id="zone-jump-list"></div>
     </div>
-    <div class="c-box side-card">
-      <h3>🕹️ Tay Cầm DS (Chuột / Chạm)</h3>
-      <div class="dpad-wrap">
-        <div class="dpad">
-          <div></div><button class="dp-btn" data-dir="up">▲</button><div></div>
-          <button class="dp-btn" data-dir="left">◀</button><div></div><button class="dp-btn" data-dir="right">▶</button>
-          <div></div><button class="dp-btn" data-dir="down">▼</button><div></div>
-        </div>
-        <div class="ab-pad">
-          <button class="ab-btn b" id="btn-pad-b" title="Đóng">B</button>
-          <button class="ab-btn a" id="btn-pad-a" title="Tương tác">A</button>
-        </div>
-      </div>
+  </div>
+</div>
+
+<!-- ==================== IN-GAME SETTINGS GEAR MODAL ==================== -->
+<div class="modal-bg" id="modal-settings">
+  <div class="battle-modal small-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="margin:0;font-size:1.08rem;">⚙️ Cài Đặt &amp; Tiện Ích Trong Game</h2>
+      <button class="c-btn sm coral" onclick="closeModal('modal-settings')">✕</button>
+    </div>
+    <div class="settings-grid">
+      <button class="c-btn sm white" id="btn-bgm">🎵 Nhạc: Bật</button>
+      <button class="c-btn sm white" id="btn-sfx">🔊 SFX: Bật</button>
+      <button class="c-btn sm" id="btn-skin" onclick="closeModal('modal-settings')">🎨 Tùy Chỉnh Skin</button>
+      <button class="c-btn sm blue" id="btn-lobby" onclick="closeModal('modal-settings')">📘 Khóa Học &amp; Phòng</button>
+      <button class="c-btn sm mint" id="btn-shop" onclick="closeModal('modal-settings')">🛒 Tiệm Trà Sữa &amp; Shop</button>
+      <button class="c-btn sm white" id="btn-save" onclick="closeModal('modal-settings')">💾 Lưu / Tải Cloud DB</button>
+      <button class="c-btn sm white" id="btn-fullscreen">⛶ Toàn Màn Hình (F)</button>
+      <button class="c-btn sm white" id="btn-dpad-toggle" onclick="document.getElementById('ig-dpad-overlay').classList.toggle('open');this.textContent=document.getElementById('ig-dpad-overlay').classList.contains('open')?'🕹️ Ẩn Tay Cầm D-Pad':'🕹️ Hiện Tay Cầm D-Pad';">🕹️ Hiện Tay Cầm D-Pad</button>
+      <button class="c-btn sm coral" id="btn-logout" onclick="closeModal('modal-settings')">🚪 Đăng Xuất</button>
+    </div>
+    <div style="background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:8px 10px;font-size:0.78rem;color:#334155;line-height:1.5;">
+      <strong>🎮 Điều khiển nhanh:</strong> <code>WASD</code> / mũi tên hoặc <strong>Click trực tiếp trên bản đồ</strong> để di chuyển • Giữ <code>Shift</code> chạy nhanh • <code>Space / E</code> tương tác • <code>F</code> toàn màn hình • Bấm avatar góc trái để đổi Skin nhanh!
     </div>
   </div>
 </div>
@@ -4489,7 +4717,7 @@ function updateHUD() {
     const locked = !zn.isIndoor && zn.id > save.unlockedZone;
     b.disabled = locked;
     b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isIndoor ? '🏠 Phòng Riêng' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' '));
-    b.addEventListener('click', () => warpToZone(zn.id, zn.spawn.x, zn.spawn.y, zn.isClassroom ? 'up' : (zn.isIndoor ? 'down' : 'right')));
+    b.addEventListener('click', () => { closeModal('modal-questmap'); warpToZone(zn.id, zn.spawn.x, zn.spawn.y, zn.isClassroom ? 'up' : (zn.isIndoor ? 'down' : 'right')); });
     zjl.appendChild(b);
   });
 
@@ -6690,8 +6918,8 @@ document.getElementById('btn-rst').addEventListener('click', () => {
 function syncAudioButtons() {
   const bSfx = document.getElementById('btn-sfx');
   const bBgm = document.getElementById('btn-bgm');
-  if (bSfx) bSfx.textContent = sfxOn ? '🔊' : '🔇';
-  if (bBgm) bBgm.textContent = bgmOn ? '🎵 Nhạc' : '🔇 Nhạc';
+  if (bSfx) bSfx.textContent = sfxOn ? '🔊 SFX: Bật' : '🔇 SFX: Tắt';
+  if (bBgm) bBgm.textContent = bgmOn ? '🎵 Nhạc: Bật' : '🔇 Nhạc: Tắt';
 }
 syncAudioButtons();
 document.getElementById('btn-sfx').addEventListener('click', () => {
