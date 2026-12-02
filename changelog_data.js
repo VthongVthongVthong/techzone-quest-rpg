@@ -1,0 +1,177 @@
+// ============================================================================
+// TECHZONE QUEST — SEMANTIC VERSION CHANGELOG (0.1.0 -> 0.1.8)
+// Auto-displays once per new version and marks as seen in Supabase DB!
+// ============================================================================
+(function () {
+  'use strict';
+
+  const APP_VERSION = '0.1.8';
+
+  const APP_CHANGELOG = [
+    {
+      version: '0.1.8',
+      date: '02/12/2026',
+      title: 'Vòng Tròn Pizza Biểu Cảm & 8 Tư Thế Pixel • TechZone Quest',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Menu Vòng Tròn Pizza Pixel 16-bit chính giữa màn hình: nhấn hoặc giữ phím G (6 Biểu Cảm) / phím V (8 Tư Thế) rồi nhả phím theo hướng con chuột để chọn cực nhanh!' },
+        { tag: 'MỚI', text: '8 Tư Thế Nhân Vật đồng bộ Realtime cả phòng: 🪑 Ngồi Nghỉ, 💻 Code Laptop, 🧋 Uống Trà Sữa, 👋 Vẫy Tay, 🙌 Ăn Mừng, 😴 Ngủ Zzz, 🧘 Thiền DB và 💃 Nhảy Điệu.' },
+        { tag: 'MỚI', text: 'Đổi tên chính thức thành TechZone Quest kèm Favicon pixel 16-bit và Hệ thống Thông Báo Bản Cập Nhật tự lưu trạng thái "Đã đọc" vào Database.' }
+      ]
+    },
+    {
+      version: '0.1.7',
+      date: '02/12/2026',
+      title: 'Tương Tác Người Chơi Multiplayer & Quăng Bánh Mì 30s',
+      items: [
+        { tag: 'MỚI', text: '🥖 Quăng Bánh Mì Vào Mặt đồng đội: ổ bánh mì thịt pixel xoay bay vòng cung trúng mặt + âm thanh "BỐP!" + dính bánh mì lên mặt suốt 30 giây (đồng bộ cả phòng cùng thấy!).' },
+        { tag: 'MỚI', text: '⚔️ Thách Đấu Vấn Đáp PvP 1v1 (Real-Time 5 câu, 20s/câu): chọn đề Trộn 4 Tuyến (100%), Tuyến mình hoặc Tuyến bạn kia — thắng nhận +60 Xu, +80 XP.' },
+        { tag: 'MỚI', text: '💝 Tiếp tế vật phẩm (Trà Sữa, Kính Lúp, Khiên, 20 Xu), 🪪 Soi Thẻ Hiệp Sĩ và 👣 Đi Theo đồng đội tự động khắp bản đồ.' }
+      ]
+    },
+    {
+      version: '0.1.6',
+      date: '02/12/2026',
+      title: 'Lối Về Giữa Các Map, Mini-Map Click & Bảng Vàng 16-Bit',
+      items: [
+        { tag: 'MỚI', text: 'Thêm cổng quay về map trước (◀ Z1..Z5) ở mép trái tất cả các Zone 2 đến Zone 6 cho cả 4 tuyến thành viên.' },
+        { tag: 'MỚI', text: 'Nhấn trực tiếp vào Mini-Map góc trên-phải để mở ngay bảng lối tắt dịch chuyển nhanh giữa các Map.' },
+        { tag: 'TỐI ƯU', text: 'Khung Chat 16-bit RPG mặc định bật sẵn, rộng & cao hơn (kèm nút ⤢ Cao / ⤡ Thu); đại tu Bảng Xếp Hạng sang phong cách Bảng Vàng Đại Hội 16-bit.' },
+        { tag: 'SỬA LỖI', text: 'Mở rộng vùng click toàn bộ thân Boss (64×64) và hiện đích danh tên NPC Mentor còn thiếu kèm nút tự chạy tới gặp Mentor.' }
+      ]
+    },
+    {
+      version: '0.1.5',
+      date: '02/12/2026',
+      title: 'Giao Diện Toàn Khung GameCanvas & Thanh Icon Pixel',
+      items: [
+        { tag: 'MỚI', text: 'Gỡ bỏ hoàn toàn header và các thanh rìa ngoài — toàn bộ màn hình tập trung vào #gameCanvas với Player Card trong suốt góc trên-trái.' },
+        { tag: 'MỚI', text: 'Thanh Icon Pixel 16-bit góc dưới-phải: Sổ Tay & DB, Kho Code, Nhiệm Vụ & Map, Xếp Hạng, Chat Nhóm và Bánh Răng Cài Đặt.' }
+      ]
+    },
+    {
+      version: '0.1.4',
+      date: '02/12/2026',
+      title: 'Nhạc Nền 16-Bit Chiptune & Tối Ưu Di Chuyển Mượt Ban Đêm',
+      items: [
+        { tag: 'MỚI', text: '6 bản nhạc nền 16-bit Web Audio tự đổi theo bối cảnh (Nhà riêng, Ban ngày, Ban đêm, Phòng Thi Thử, Đấu Bụi Cỏ, Đấu Boss) + âm thanh thoại typewriter & SFX rõ ấm.' },
+        { tag: 'TỐI ƯU', text: 'Chuyển di chuyển sang thời gian thực (dt mili-giây: 140ms đi bộ / 95ms chạy Shift), tối ưu ánh sáng Đêm bằng canvas 1/4 độ phân giải & cache nền Mini-Map (nhanh gấp ~16 lần).' }
+      ]
+    },
+    {
+      version: '0.1.3',
+      date: '02/12/2026',
+      title: 'Preview Code Trực Tiếp Trong Câu Hỏi & Tab Database Phần Của Tôi',
+      items: [
+        { tag: 'MỚI', text: 'Nút 👁️ Preview Code ngay dưới mỗi câu hỏi (Bụi cỏ, Boss, Phòng Thi Thử) trích đúng code/SQL LIVE từ repo, tự che từ khóa đáp án ở câu điền/gõ code.' },
+        { tag: 'MỚI', text: 'Tab 🗄️ Database Phần Của Tôi (LIVE 2026) trong Sổ Kiến Thức tách bạch bảng sở hữu trực tiếp, bảng phối hợp chung, bảng đồng đội chỉ đọc và các điểm old_readme đã lỗi thời.' }
+      ]
+    },
+    {
+      version: '0.1.2',
+      date: '02/12/2026',
+      title: 'Năng Lượng 8 Tiếng, Skin Studio Mở Rộng & Lọc Trùng Xếp Hạng',
+      items: [
+        { tag: 'MỚI', text: 'Mỗi năng lượng ⚡ Bụi Cỏ có hiệu lực 8 tiếng kèm đồng hồ đếm ngược để giúp ôn lại kiến thức chống quên.' },
+        { tag: 'MỚI', text: 'Skin Studio 16-bit mở rộng: 6 tông da, 6 màu mắt, 8 kiểu tóc × 12 màu, 8 mũ/phụ kiện đầu, 5 kính mắt, 6 trang phục, 5 phụ kiện lưng & 6 bộ mẫu 1 chạm.' },
+        { tag: 'SỬA LỖI', text: 'Gộp loại bỏ bản ghi trùng tên cũ ít XP hơn trên Bảng Xếp Hạng.' }
+      ]
+    },
+    {
+      version: '0.1.1',
+      date: '02/12/2026',
+      title: 'Phòng Thi Thử AI Groq, Lưu Cloud DB & Khóa 1 Phiên Đăng Nhập',
+      items: [
+        { tag: 'MỚI', text: '🏫 Phòng Thi Thử Vấn Đáp với Cô Giáo Chấm Đồ Án: Gói Deal 50/70/100% (12 câu thang 12đ), Gói One, Gói Challenge (có quyền từ chối), Viết Code Tay & AI Groq chấm bài + nhập mic.' },
+        { tag: 'MỚI', text: 'Tự động lưu/tải toàn bộ tiến độ từng tài khoản lên Supabase Cloud DB và cưỡng chế đăng nhập 1 tab / 1 thiết bị duy nhất.' }
+      ]
+    },
+    {
+      version: '0.1.0',
+      date: '01/12/2026',
+      title: 'Ra Mắt TechZone Quest Online — 4 Tuyến Thành Viên SGU HRM',
+      items: [
+        { tag: 'MỚI', text: 'Khởi chạy thế giới 16-bit 6 Zone + Nhà riêng cho cả 4 thành viên (Thông, Hải, Bảo, Kiên) bám sát 100% source LIVE.' },
+        { tag: 'MỚI', text: 'Chu kỳ Ngày/Đêm thời gian thực, Click-to-Walk tìm đường BFS, Chế độ Toàn Màn Hình (F) và Kho Code Thực Tế mở khóa theo Zone.' }
+      ]
+    }
+  ];
+
+  function compareSemver(a, b) {
+    const pa = String(a || '0.0.0').split('.').map(n => parseInt(n, 10) || 0);
+    const pb = String(b || '0.0.0').split('.').map(n => parseInt(n, 10) || 0);
+    for (let i = 0; i < 3; i++) {
+      if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+    }
+    return 0;
+  }
+
+  let selectedVer = APP_VERSION;
+
+  function renderChangelogModal(lastSeenVer) {
+    const tocEl = document.getElementById('cl-toc');
+    const detailEl = document.getElementById('cl-detail');
+    const verPill = document.getElementById('cl-cur-ver');
+    if (!tocEl || !detailEl) return;
+    if (verPill) verPill.textContent = 'v' + APP_VERSION;
+
+    const entry = APP_CHANGELOG.find(x => x.version === selectedVer) || APP_CHANGELOG[0];
+    selectedVer = entry.version;
+
+    tocEl.innerHTML = APP_CHANGELOG.map(ch => {
+      const isNew = compareSemver(ch.version, lastSeenVer || '0.0.0') > 0;
+      const isActive = ch.version === selectedVer;
+      return `
+        <button type="button" class="cl-toc-btn${isActive ? ' active' : ''}" onclick="selectChangelogVersion('${ch.version}')">
+          <span><strong>v${ch.version}</strong></span>
+          ${isNew ? '<span class="cl-new-dot">MỚI</span>' : `<span style="font-size:0.66rem;opacity:0.7;">${ch.date.slice(0, 5)}</span>`}
+        </button>`;
+    }).join('');
+
+    const tagColors = {
+      'MỚI': 'background:#dcfce7;color:#15803d;border-color:#22c55e;',
+      'TỐI ƯU': 'background:#dbeafe;color:#1d4ed8;border-color:#3b82f6;',
+      'SỬA LỖI': 'background:#fee2e2;color:#b91c1c;border-color:#ef4444;'
+    };
+    const isUnreadEntry = compareSemver(entry.version, lastSeenVer || '0.0.0') > 0;
+    detailEl.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <div>
+          <span class="pill" style="background:#fef08a;color:#17152e;font-size:0.78rem;">📦 Phiên bản v${entry.version}</span>
+          ${isUnreadEntry ? '<span class="pill" style="background:#ef4444;color:#fff;font-size:0.72rem;margin-left:4px;">✨ CHƯA ĐỌC</span>' : '<span class="pill" style="background:#dcfce7;color:#15803d;font-size:0.72rem;margin-left:4px;">✅ ĐÃ ĐỌC</span>'}
+        </div>
+        <span style="font-size:0.75rem;font-weight:800;color:#94a3b8;">📅 ${entry.date}</span>
+      </div>
+      <h3 style="margin:0 0 10px;font-size:1rem;color:#fef08a;">${entry.title}</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${entry.items.map(it => `
+          <div style="background:rgba(15,23,42,0.85);border:2px solid #334155;border-radius:10px;padding:8px 10px;font-size:0.82rem;line-height:1.5;color:#e2e8f0;display:flex;gap:8px;align-items:flex-start;">
+            <span style="flex:none;font-size:0.68rem;font-weight:900;padding:2px 6px;border-radius:6px;border:1.5px solid;${tagColors[it.tag] || ''}">${it.tag}</span>
+            <span>${it.text}</span>
+          </div>`).join('')}
+      </div>`;
+  }
+
+  window.APP_VERSION = APP_VERSION;
+  window.APP_CHANGELOG = APP_CHANGELOG;
+  window.compareSemver = compareSemver;
+  window.renderChangelogModal = renderChangelogModal;
+  window.selectChangelogVersion = function (ver) {
+    selectedVer = ver;
+    if (typeof SFX !== 'undefined') SFX.click();
+    const seen = typeof window.getSeenAppVersion === 'function' ? window.getSeenAppVersion() : '0.0.0';
+    renderChangelogModal(seen);
+  };
+  window.openChangelogModal = function (isAuto = false) {
+    selectedVer = APP_VERSION;
+    const seen = typeof window.getSeenAppVersion === 'function' ? window.getSeenAppVersion() : '0.0.0';
+    renderChangelogModal(seen);
+    const ackBtn = document.getElementById('btn-cl-ack');
+    if (ackBtn) {
+      ackBtn.textContent = isAuto
+        ? `✅ Đã Đọc v${APP_VERSION} — Vào Game Ngay!`
+        : `✅ Đánh Dấu Đã Đọc v${APP_VERSION} & Đóng`;
+    }
+    if (typeof openModal === 'function') openModal('modal-changelog');
+  };
+})();

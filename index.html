@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechZone Quest Online — Pokémon 16-Bit Pixel RPG (4 Tài Khoản • Ngày/Đêm Thực • Skin Studio)</title>
+  <title>TechZone Quest</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='2' y='1' width='12' height='14' fill='%230f172a'/%3E%3Crect x='1' y='2' width='14' height='10' fill='%230f172a'/%3E%3Crect x='3' y='2' width='10' height='11' fill='%231d4ed8'/%3E%3Crect x='2' y='3' width='12' height='8' fill='%232563eb'/%3E%3Crect x='3' y='2' width='10' height='2' fill='%2338bdf8'/%3E%3Crect x='8' y='3' width='3' height='2' fill='%23fde047'/%3E%3Crect x='6' y='5' width='4' height='2' fill='%23facc15'/%3E%3Crect x='5' y='7' width='6' height='2' fill='%23fde047'/%3E%3Crect x='7' y='9' width='3' height='2' fill='%23facc15'/%3E%3Crect x='6' y='11' width='2' height='2' fill='%23eab308'/%3E%3C/svg%3E" />
   <style>
     :root {
       --ink: #17152e;
@@ -934,6 +936,33 @@
     }
     .rw-hint strong { color: #fef08a; }
 
+    /* 16-Bit Changelog / Patch Notes Modal */
+    .cl-grid {
+      display: grid; grid-template-columns: 150px 1fr; gap: 12px; min-height: 290px;
+    }
+    @media (max-width: 600px) { .cl-grid { grid-template-columns: 1fr; } }
+    .cl-toc {
+      display: flex; flex-direction: column; gap: 5px;
+      background: rgba(2, 6, 23, 0.72); border: 2px solid #334155;
+      border-radius: 10px; padding: 7px; max-height: 360px; overflow-y: auto;
+    }
+    .cl-toc-btn {
+      width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 6px 8px; border-radius: 8px; border: 2px solid transparent;
+      background: #1e293b; color: #cbd5e1; font-family: inherit; font-size: 0.78rem;
+      cursor: pointer; text-align: left; transition: all 0.1s;
+    }
+    .cl-toc-btn:hover { border-color: #60a5fa; color: #fff; }
+    .cl-toc-btn.active { background: #facc15; color: #17152e; border-color: #020617; font-weight: 900; }
+    .cl-new-dot {
+      background: #ef4444; color: #fff; font-size: 0.62rem; font-weight: 900;
+      padding: 1px 5px; border-radius: 999px;
+    }
+    .cl-detail {
+      background: rgba(2, 6, 23, 0.55); border: 2px solid #334155;
+      border-radius: 10px; padding: 12px; max-height: 360px; overflow-y: auto;
+    }
+
     /* Settings Gear Modal Grid */
     .settings-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -1296,11 +1325,32 @@
       <button class="c-btn sm mint" id="btn-shop" onclick="closeModal('modal-settings')">🛒 Tiệm Trà Sữa &amp; Shop</button>
       <button class="c-btn sm white" id="btn-save" onclick="closeModal('modal-settings')">💾 Lưu / Tải Cloud DB</button>
       <button class="c-btn sm white" id="btn-fullscreen">⛶ Toàn Màn Hình (F)</button>
+      <button class="c-btn sm white" id="btn-changelog" onclick="closeModal('modal-settings');openChangelogModal(false);">📜 Nhật Ký Cập Nhật</button>
       <button class="c-btn sm white" id="btn-dpad-toggle" onclick="document.getElementById('ig-dpad-overlay').classList.toggle('open');this.textContent=document.getElementById('ig-dpad-overlay').classList.contains('open')?'🕹️ Ẩn Tay Cầm D-Pad':'🕹️ Hiện Tay Cầm D-Pad';">🕹️ Hiện Tay Cầm D-Pad</button>
       <button class="c-btn sm coral" id="btn-logout" onclick="closeModal('modal-settings')">🚪 Đăng Xuất</button>
     </div>
     <div style="background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:8px 10px;font-size:0.78rem;color:#334155;line-height:1.5;">
-      <strong>🎮 Điều khiển nhanh:</strong> <code>WASD</code> / mũi tên hoặc <strong>Click trực tiếp trên bản đồ</strong> để di chuyển • Giữ <code>Shift</code> chạy nhanh • <code>Space / E</code> tương tác • <code>F</code> toàn màn hình • Bấm avatar góc trái để đổi Skin nhanh!
+      <strong>🎮 Điều khiển nhanh:</strong> <code>WASD</code> / mũi tên hoặc <strong>Click trực tiếp bản đồ</strong> để đi • Giữ <code>Shift</code> chạy • <code>G</code> Biểu cảm • <code>V</code> Tư thế • <code>Space / E</code> tương tác • <code>F</code> toàn màn hình.
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CHANGELOG / PATCH NOTES MODAL ==================== -->
+<div class="modal-bg" id="modal-changelog" style="z-index:58;">
+  <div class="battle-modal rpg-lb-modal" style="max-width:760px;max-height:90vh;overflow-y:auto;">
+    <div class="rpg-lb-banner">
+      <div>
+        <h2>📜 BẢN CẬP NHẬT TECHZONE QUEST <span id="cl-cur-ver" style="font-size:0.86rem;background:#17152e;color:#fde047;padding:2px 8px;border-radius:999px;margin-left:4px;">v0.1.8</span></h2>
+        <div style="font-size:0.74rem;font-weight:800;opacity:0.9;">Mục lục từng phiên bản — Đánh dấu đã đọc tự động lưu vào Database!</div>
+      </div>
+      <button class="c-btn sm coral" onclick="acknowledgeChangelogAndClose()">✕</button>
+    </div>
+    <div class="cl-grid">
+      <div class="cl-toc" id="cl-toc"></div>
+      <div class="cl-detail" id="cl-detail"></div>
+    </div>
+    <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;">
+      <button type="button" class="c-btn mint" id="btn-cl-ack" onclick="acknowledgeChangelogAndClose()">✅ Đã Đọc &amp; Lưu DB!</button>
     </div>
   </div>
 </div>
@@ -1626,6 +1676,7 @@
 <script src="./exam_bank.js"></script>
 <script src="./member_db_guides.js"></script>
 <script src="./code_previews.js"></script>
+<script src="./changelog_data.js"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -4856,6 +4907,7 @@ async function pullCloudAccountState(handle, silent = true) {
     if (error || !data || !data.ok || !data.player) return false;
     const pl = data.player;
     if (pl.display_name) profile.displayName = pl.display_name;
+    if (pl.last_seen_version) profile._dbSeenVer = pl.last_seen_version;
     if (pl.avatar_cfg && pl.avatar_cfg.coat) {
       profile.avatarCfg = { ...getDefaultHeroCfg(pl.member_preset || profile.preset), ...pl.avatar_cfg };
     }
@@ -4873,6 +4925,7 @@ async function pullCloudAccountState(handle, silent = true) {
     lastCloudSyncAt = new Date().toLocaleTimeString('vi-VN');
     lastCloudSyncErr = '';
     if (!silent) { SFX.win(); showZoneToast('☁️ Đã tải dữ liệu mới nhất từ Supabase DB!'); }
+    if (isLoggedIn && !skinModalOpen) checkAndShowChangelogModal();
     return true;
   } catch {
     return false;
@@ -6647,11 +6700,64 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
     openSkinModal(true);
   } else {
     showZoneToast(`Chào mừng trở lại, ${profile.displayName}! (${getCourse().shortTitle})`);
+    checkAndShowChangelogModal();
   }
 }
 
+let _changelogCheckedThisSession = false;
+window.getSeenAppVersion = function () {
+  const candidates = [
+    profile._dbSeenVer,
+    profile.avatarCfg && profile.avatarCfg._seenVer,
+    save && save.lastSeenVersion,
+    localStorage.getItem('tz_seen_ver_' + (profile.handle || 'guest'))
+  ].filter(Boolean);
+  if (!candidates.length) return '0.0.0';
+  return candidates.sort((a, b) => window.compareSemver(b, a))[0];
+};
+
+function checkAndShowChangelogModal() {
+  if (_changelogCheckedThisSession || !window.APP_VERSION || typeof window.openChangelogModal !== 'function') return;
+  const seen = window.getSeenAppVersion();
+  if (window.compareSemver(window.APP_VERSION, seen) > 0) {
+    _changelogCheckedThisSession = true;
+    setTimeout(() => {
+      if (isLoggedIn && !skinModalOpen && !battleOpen && !examModalOpen) {
+        window.openChangelogModal(true);
+      }
+    }, 350);
+  }
+}
+
+window.acknowledgeChangelogAndClose = async function () {
+  const ver = window.APP_VERSION || '0.1.8';
+  closeModal('modal-changelog');
+  if (typeof SFX !== 'undefined') SFX.coin();
+  if (!isLoggedIn) return;
+
+  const already = window.compareSemver(ver, window.getSeenAppVersion()) <= 0;
+  profile._dbSeenVer = ver;
+  profile.avatarCfg = { ...(profile.avatarCfg || getDefaultHeroCfg(profile.preset)), _seenVer: ver };
+  save.lastSeenVersion = ver;
+  try { localStorage.setItem('tz_seen_ver_' + profile.handle, ver); } catch {}
+  saveProfile();
+  saveAccountMeta(profile.handle, { avatarCfg: profile.avatarCfg });
+  persistSave(false);
+
+  if (!already) {
+    // Save directly to Supabase DB (players.avatar_cfg + enrollments.state_json + optional players.last_seen_version)
+    pushCloudSaveNow();
+    const cli = ensureSbClient();
+    if (cli) {
+      try { await cli.rpc('fn_mark_changelog_seen', { p_handle: profile.handle, p_version: ver }); } catch {}
+    }
+    showZoneToast(`📜 Đã đánh dấu đã đọc bản cập nhật v${ver} trong DB!`);
+  }
+};
+
 async function logoutAccount() {
   if (!confirm(`Đăng xuất tài khoản "${profile.displayName}" để chuyển sang tài khoản khác?`)) return;
+  _changelogCheckedThisSession = false;
   const tok = activeSessionToken;
   const h = profile.handle;
   stopSessionGuard();
@@ -6969,6 +7075,7 @@ function openSkinModal(isFirstLogin = false) {
 function closeSkinModal() {
   skinModalOpen = false;
   closeModal('modal-skin');
+  if (isLoggedIn) checkAndShowChangelogModal();
 }
 
 async function commitSkinSelection() {
