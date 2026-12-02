@@ -1227,8 +1227,8 @@
         <span class="px-icon-lbl">Kho Code</span>
       </button>
 
-      <!-- Pixel Map/Compass: Nhiệm Vụ, Huy Hiệu & Bản Đồ -->
-      <button type="button" class="px-icon-btn" id="btn-questmap" onclick="openModal('modal-questmap')" title="Nhiệm Vụ, Huy Hiệu &amp; Bản Đồ">
+      <!-- Pixel Map/Compass: Bản Đồ Thế Giới Pixel, Nhiệm Vụ & Huy Hiệu -->
+      <button type="button" class="px-icon-btn" id="btn-questmap" onclick="openPixelWorldMap()" title="Bản Đồ Thế Giới Pixel, Nhiệm Vụ &amp; Huy Hiệu">
         <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="1" y="3" width="4" height="10" fill="#fde68a"/>
           <rect x="5" y="2" width="6" height="10" fill="#fef3c7"/>
@@ -1290,22 +1290,31 @@
   </div>
 </div>
 
-<!-- ==================== IN-GAME QUEST, BADGES & MAP MODAL ==================== -->
+<!-- ==================== IN-GAME PIXEL WORLD MAP, QUEST & BADGES MODAL ==================== -->
 <div class="modal-bg" id="modal-questmap">
-  <div class="battle-modal" style="max-width:740px;max-height:88vh;overflow-y:auto;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h2 style="margin:0;font-size:1.08rem;">🗺️ Bản Đồ Dịch Chuyển, Nhiệm Vụ &amp; Huy Hiệu</h2>
+  <div class="battle-modal rpg-lb-modal" style="max-width:760px;max-height:92vh;overflow-y:auto;">
+    <div class="rpg-lb-banner" style="margin-bottom:10px;">
+      <div>
+        <h2>🗺️ BẢN ĐỒ THẾ GIỚI PIXEL &amp; NHIỆM VỤ</h2>
+        <div style="font-size:0.74rem;font-weight:800;opacity:0.9;">Click vào khu vực đã mở khóa để dịch chuyển tức thì • Khu vực có 🔒 cần hạ Boss trước đó!</div>
+      </div>
       <button class="c-btn sm coral" onclick="closeModal('modal-questmap')">✕</button>
     </div>
-    <div class="c-box side-card" style="margin-bottom:10px;background:#eff6ff;border-color:#2563eb;">
-      <h3>🗺️ Lối Tắt Dịch Chuyển Qua Lại Giữa Các Map</h3>
-      <div class="zone-jump-list" id="zone-jump-list"></div>
+
+    <div style="background:#020617;border:3px solid #facc15;border-radius:12px;overflow:hidden;margin-bottom:8px;box-shadow:0 4px 0 #020617;">
+      <canvas id="worldMapCanvas" width="680" height="350" style="width:100%;height:auto;display:block;image-rendering:pixelated;"></canvas>
+      <div id="world-map-info" style="background:#0f172a;border-top:2px solid #334155;padding:7px 11px;font-size:0.79rem;font-weight:700;color:#e2e8f0;">
+        🗺️ Di chuột qua các khu vực trên bản đồ để xem chi tiết — Click khu vực đã mở khóa để dịch chuyển ngay!
+      </div>
     </div>
-    <div class="c-box side-card" style="margin-bottom:10px;">
-      <h3>🧭 Nhiệm Vụ &amp; Tích Lũy Vùng</h3>
+
+    <div class="zone-jump-list" id="zone-jump-list" style="display:none;"></div>
+
+    <div class="c-box side-card" style="margin-bottom:10px;color:#17152e;">
+      <h3>🧭 Nhiệm Vụ &amp; Tích Lũy Vùng Hiện Tại</h3>
       <div id="quest-log" style="font-size:0.83rem;font-weight:600;line-height:1.55;"></div>
     </div>
-    <div class="c-box side-card">
+    <div class="c-box side-card" style="color:#17152e;">
       <h3>🏅 Hộp Huy Hiệu Vấn Đáp (6 Vòng)</h3>
       <div class="badge-case" id="badge-case"></div>
     </div>
@@ -1680,6 +1689,7 @@
 <script src="./member_db_guides.js"></script>
 <script src="./code_previews.js"></script>
 <script src="./changelog_data.js"></script>
+<script src="./world_map_ui.js"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -5393,7 +5403,8 @@ cv.addEventListener('click', e => {
     const ms = 3, mw = cols * ms, mh = rows * ms, mx = VIEW_W - mw - 12, my = 10;
     if (vx >= mx - 6 && vx <= mx + mw + 6 && vy >= my - 6 && vy <= my + mh + 18) {
       SFX.click();
-      openModal('modal-questmap');
+      if (typeof openPixelWorldMap === 'function') openPixelWorldMap();
+      else openModal('modal-questmap');
       return;
     }
   }

@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.1.9';
+  const APP_VERSION = '0.2.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.2.0',
+      date: '02/12/2026',
+      title: 'Bản Đồ Thế Giới Pixel 16-Bit Tương Tác & Dịch Chuyển Trực Tiếp',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Click vào Mini-Map (hoặc icon 🗺️ trên dock) sẽ mở ngay Bản Đồ Lục Địa TechZone vẽ hoàn toàn bằng Pixel 16-bit (Nhà riêng, Phòng Thi Thử và 6 Zone với địa hình riêng từng vùng).' },
+        { tag: 'MỚI', text: 'Khu vực chưa mở khóa hiển thị ổ khóa pixel 🔒 cùng gợi ý Boss cần hạ; khu vực đã mở khóa chỉ cần click trực tiếp trên bản đồ để dịch chuyển tức thì!' },
+        { tag: 'MỚI', text: 'Hiển thị trực tiếp vị trí nhân vật của bạn đang nhấp nhô trên bản đồ, dấu ✓ xanh ở vùng đã hạ Boss và số lượng đồng đội Online đang ở từng vùng.' }
+      ]
+    },
     {
       version: '0.1.9',
       date: '02/12/2026',
       title: 'Phát Hành App Windows Portable (TechZoneQuest.exe) & PWA',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Đóng gói bản chạy Windows TechZoneQuest.exe siêu nhẹ (~8 KB) có icon pixel 16-bit riêng, mở cửa sổ game độc lập không thanh trình duyệt và tự động cập nhật theo GitHub Pages!' },
         { tag: 'MỚI', text: 'Thêm nút ⬇️ Tải App Windows (.exe) ngay trong menu ⚙️ Cài Đặt để cả 4 thành viên tải về máy dùng ngay.' },
