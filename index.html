@@ -8,10 +8,10 @@
   <meta http-equiv="Expires" content="0" />
   <title>TechZone Quest</title>
   <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="./manifest.json?v=0.2.3-mx65uci6" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.2.3-mx65uci6" />
+  <link rel="manifest" href="./manifest.json?v=0.2.4-mx669xel" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.2.4-mx669xel" />
   <script>
-    window.APP_BUILD_ID = "0.2.3-mx65uci6";
+    window.APP_BUILD_ID = "0.2.4-mx669xel";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1662,6 +1662,22 @@
   </div>
 </div>
 
+<!-- ==================== PET SHOP MODAL (ZONE 2) ==================== -->
+<div class="modal-bg" id="modal-petshop">
+  <div class="battle-modal" style="max-width:600px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h2 style="margin:0;font-size:1.12rem;color:#065f46;">🐾 Cửa Hàng Thú Cưng SGU (Zone 2)</h2>
+      <button class="c-btn sm coral" onclick="closeModal('modal-petshop')">✕</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding:7px 10px;background:#fefce8;border:2.5px solid var(--ink);border-radius:10px;">
+      <div style="font-weight:900;font-size:0.88rem;">💰 Ví hiện có: <span id="petshop-coins" style="color:#b45309;">0 Xu</span></div>
+      <div style="font-size:0.78rem;color:#475569;font-weight:700;">Đồng giá <strong>500 Xu / bé</strong> • Đồng bộ Realtime cho cả nhóm thấy!</div>
+    </div>
+    <div id="petshop-active-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px;padding:6px 10px;background:#ecfdf5;border:2px solid #10b981;border-radius:9px;font-size:0.82rem;font-weight:800;"></div>
+    <div id="petshop-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+  </div>
+</div>
+
 <!-- ==================== SAVE MODAL ==================== -->
 <div class="modal-bg" id="modal-save">
   <div class="battle-modal small-modal">
@@ -1763,15 +1779,15 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.2.3-mx65uci6 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.2.4-mx669xel so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.2.3-mx65uci6"></script>
-<script src="./courses_data.js?v=0.2.3-mx65uci6"></script>
-<script src="./exam_bank.js?v=0.2.3-mx65uci6"></script>
-<script src="./member_db_guides.js?v=0.2.3-mx65uci6"></script>
-<script src="./code_previews.js?v=0.2.3-mx65uci6"></script>
-<script src="./changelog_data.js?v=0.2.3-mx65uci6"></script>
-<script src="./world_map_ui.js?v=0.2.3-mx65uci6"></script>
+<script src="./config.js?v=0.2.4-mx669xel"></script>
+<script src="./courses_data.js?v=0.2.4-mx669xel"></script>
+<script src="./exam_bank.js?v=0.2.4-mx669xel"></script>
+<script src="./member_db_guides.js?v=0.2.4-mx669xel"></script>
+<script src="./code_previews.js?v=0.2.4-mx669xel"></script>
+<script src="./changelog_data.js?v=0.2.4-mx669xel"></script>
+<script src="./world_map_ui.js?v=0.2.4-mx669xel"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -3193,6 +3209,62 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     ctx.fillStyle = O; ctx.fillRect(sx + 74, sy + 78, 32, 50);
     ctx.fillStyle = '#9f1239'; ctx.fillRect(sx + 77, sy + 81, 26, 46);
     ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 97, sy + 102, 4, 4);
+  } else if (st.kind === 'shop_pet') {
+    // 4x4 tiles = 128x128 px Cozy 16-Bit Pixel Pet Shop (Cửa Hàng Thú Cưng)!
+    const w = 4 * S, h = 4 * S;
+    ctx.fillStyle = 'rgba(23,21,46,0.28)'; ctx.fillRect(sx + 4, sy + h - 8, w - 4, 12);
+    // Cute Paw-Print Emblem Signboard on Roof!
+    ctx.fillStyle = O; ctx.fillRect(sx + 48, sy - 10, 32, 22);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 51, sy - 7, 26, 16);
+    // Pixel Paw Print inside rooftop emblem
+    ctx.fillStyle = '#d97706';
+    ctx.fillRect(sx + 59, sy + 1, 10, 6);
+    ctx.fillRect(sx + 55, sy - 4, 4, 4);
+    ctx.fillRect(sx + 60, sy - 5, 4, 4);
+    ctx.fillRect(sx + 65, sy - 5, 4, 4);
+    ctx.fillRect(sx + 69, sy - 4, 4, 4);
+    // Emerald-Mint Sloped Roof with Shingle Trim
+    ctx.fillStyle = O; ctx.fillRect(sx - 2, sy + 8, w + 4, 44);
+    ctx.fillStyle = '#0d9488'; ctx.fillRect(sx + 2, sy + 12, w - 4, 36);
+    ctx.fillStyle = '#2dd4bf'; ctx.fillRect(sx + 6, sy + 15, w - 12, 10);
+    ctx.fillStyle = '#0f766e'; ctx.fillRect(sx + 4, sy + 42, w - 8, 4);
+    // Warm Honey-Cream Timber Wall
+    ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 52, w - 8, h - 52);
+    ctx.fillStyle = '#fefce8'; ctx.fillRect(sx + 8, sy + 54, w - 16, h - 58);
+    ctx.fillStyle = '#d97706';
+    ctx.fillRect(sx + 8, sy + 54, 5, h - 58);
+    ctx.fillRect(sx + w - 13, sy + 54, 5, h - 58);
+    // Mint & White Striped Awning
+    for (let i = 0; i < 8; i++) {
+      ctx.fillStyle = i % 2 === 0 ? '#10b981' : '#ffffff';
+      ctx.fillRect(sx + 4 + i * 15, sy + 50, 15, 16);
+    }
+    ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 66, w - 8, 3);
+    // Golden Pet Shop Sign
+    ctx.fillStyle = O; ctx.fillRect(sx + 18, sy + 24, 92, 18);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 20, sy + 26, 88, 14);
+    ctx.fillStyle = '#064e3b'; ctx.font = 'bold 9px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('🐾 PET SHOP SGU', sx + 64, sy + 36);
+    // Display Window with cute pixel Kitty & Bird silhouette inside!
+    ctx.fillStyle = O; ctx.fillRect(sx + 16, sy + 76, 46, 30);
+    ctx.fillStyle = '#e0f2fe'; ctx.fillRect(sx + 19, sy + 79, 40, 24);
+    ctx.fillStyle = '#bae6fd'; ctx.fillRect(sx + 19, sy + 95, 40, 8);
+    // Mini white kitty in left side of window
+    const petHop = Math.floor(tick / 20) % 2;
+    ctx.fillStyle = O; ctx.fillRect(sx + 24, sy + 88 - petHop, 12, 11);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(sx + 25, sy + 89 - petHop, 10, 9);
+    ctx.fillStyle = '#f472b6'; ctx.fillRect(sx + 26, sy + 87 - petHop, 3, 2); ctx.fillRect(sx + 31, sy + 87 - petHop, 3, 2);
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(sx + 27, sy + 92 - petHop, 2, 2); ctx.fillRect(sx + 31, sy + 92 - petHop, 2, 2);
+    // Mini yellow bird on perch in right side of window
+    ctx.fillStyle = '#92400e'; ctx.fillRect(sx + 42, sy + 96, 13, 2);
+    ctx.fillStyle = O; ctx.fillRect(sx + 44, sy + 87 + petHop, 9, 9);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 45, sy + 88 + petHop, 7, 7);
+    ctx.fillStyle = '#f97316'; ctx.fillRect(sx + 52, sy + 90 + petHop, 3, 2);
+    // Wooden Front Door + Paw Plaque
+    ctx.fillStyle = O; ctx.fillRect(sx + 74, sy + 78, 32, 50);
+    ctx.fillStyle = '#92400e'; ctx.fillRect(sx + 77, sy + 81, 26, 46);
+    ctx.fillStyle = '#b45309'; ctx.fillRect(sx + 80, sy + 84, 20, 16);
+    ctx.fillStyle = '#fde047'; ctx.fillRect(sx + 97, sy + 102, 4, 4);
   } else if (st.kind === 'exam_hall') {
     // 5x4 tiles = 160x128 px SGU Mock Oral Exam Hall (Phòng Thi Thử)!
     const w = 5 * S, h = 4 * S;
@@ -4602,6 +4674,7 @@ function defaultCourseSave() {
     badges: {}, talkedNpcs: {},
     zoneWildWins: {}, zoneWildWinsAt: {}, answeredWildIds: {}, seenWildSpecies: {},
     items: { heal: 1, hint: 1, shield: 1 },
+    ownedPets: [], activePet: null,
     updatedAt: new Date().toLocaleString('vi-VN')
   };
 }
@@ -4761,6 +4834,7 @@ function broadcastMyState(extra = {}) {
     stepIdx: moveAnim.stepIdx || 0,
     status: myActivity,
     badges: Object.values(save.badges).filter(Boolean).length,
+    activePet: save.activePet || null,
     ...(typeof getSocialExtraState === 'function' ? getSocialExtraState() : {}),
     ...extra
   };
@@ -4866,7 +4940,8 @@ async function connectMultiplayer() {
             zoneId: save.zoneId,
             px: save.px, py: save.py, dir: save.dir,
             status: myActivity,
-            badges: Object.values(save.badges).filter(Boolean).length
+            badges: Object.values(save.badges).filter(Boolean).length,
+            activePet: save.activePet || null
           });
           broadcastMyState();
           appendChatLog('', `Đã vào phòng ${profile.roomCode}! Bạn bè cùng phòng sẽ xuất hiện ngay trên bản đồ.`, true);
@@ -4930,7 +5005,7 @@ function forceKickLogout(reasonMsg) {
   clearAutoPath();
   if (typeof stopExamSpeech === 'function') stopExamSpeech();
   closeDialogue();
-  ['modal-battle', 'modal-exam', 'modal-skin', 'modal-lobby', 'modal-inspector', 'modal-pokedex', 'modal-shop', 'modal-save', 'modal-leaderboard'].forEach(id => {
+  ['modal-battle', 'modal-exam', 'modal-skin', 'modal-lobby', 'modal-inspector', 'modal-pokedex', 'modal-shop', 'modal-petshop', 'modal-save', 'modal-leaderboard'].forEach(id => {
     try { closeModal(id); } catch {}
   });
   battleOpen = false;
@@ -5781,6 +5856,7 @@ function openSimpleDialogue(speaker, htmlText, portraitSprite) {
 
 function talkToNpc(npc) {
   if (npc.isExamTeacher) { talkToExamTeacher(npc); return; }
+  if (npc.isPetShop) { if (typeof openPetShopModal === 'function') openPetShopModal(); return; }
   if (npc.isShop) { SFX.coin(); openModal('modal-shop'); return; }
   cutsceneQueue = null; cutsceneOnDone = null; dialogueOpen = true;
   const first = !save.talkedNpcs[npc.id];
@@ -5884,7 +5960,7 @@ function getMiniMapStaticCanvas(z, cols, rows, ms) {
     g.fillStyle = ch === '#' ? z.theme.tree : ch === '=' ? z.theme.path : ch === '"' ? (z.theme.tallDark || '#14532d') : (ch === '~' || ch === 'O') ? z.theme.water : ch === 'G' ? '#38bdf8' : z.theme.grass;
     g.fillRect(c * ms, r * ms, ms, ms);
   }
-  if (z.structures) z.structures.forEach(st => { g.fillStyle = st.kind === 'gym_arch' ? '#facc15' : '#ef4444'; g.fillRect(st.x * ms, st.y * ms, st.w * ms, st.h * ms); });
+  if (z.structures) z.structures.forEach(st => { g.fillStyle = st.kind === 'gym_arch' ? '#facc15' : (st.kind === 'shop_pet' ? '#10b981' : '#ef4444'); g.fillRect(st.x * ms, st.y * ms, st.w * ms, st.h * ms); });
   _miniMapCache[key] = cv;
   return cv;
 }
@@ -6109,14 +6185,25 @@ function drawWorld(dt60 = 1) {
     if (rp.zoneId === save.zoneId) {
       activePeers.push(rp);
       entities.push({ type: 'peer', y: rp.ry, obj: rp });
+      if (typeof updatePetCompanion === 'function') {
+        const isPeerMov = Math.abs(rp.px - rp.rx) + Math.abs(rp.py - rp.ry) > 0.08;
+        const pPet = updatePetCompanion('peer_' + rp.handle, rp.activePet, rp.rx, rp.ry, rp.dir || 'down', isPeerMov, dt60);
+        if (pPet && !pPet.perched) entities.push({ type: 'pet', y: pPet.y, obj: pPet });
+      }
     }
   });
   entities.push({ type: 'hero', y: ry });
+  if (typeof updatePetCompanion === 'function') {
+    const heroPet = updatePetCompanion('hero', save.activePet, rx, ry, save.dir, moveAnim.active, dt60);
+    if (heroPet && !heroPet.perched) entities.push({ type: 'pet', y: heroPet.y, obj: heroPet });
+  }
   entities.sort((a, b) => a.y - b.y);
 
   const m = getZoneMastery(z);
   entities.forEach(ent => {
-    if (ent.type === 'struct') {
+    if (ent.type === 'pet') {
+      if (typeof drawWorldPet === 'function') drawWorldPet(ctx, ent.obj, z, ox, oy, tick);
+    } else if (ent.type === 'struct') {
       const st = ent.obj;
       const heroBehind = isEntityBehindStructure(st, rx, ry);
       const peerBehind = !heroBehind && activePeers.some(rp => isEntityBehindStructure(st, rp.rx, rp.ry));
@@ -6140,7 +6227,8 @@ function drawWorld(dt60 = 1) {
         ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#17152e'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(sx + 16, sy - 36 + bob, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#17152e'; ctx.font = 'bold 12px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('!', sx + 16, sy - 32 + bob);
-      } else if (n.isShop) { ctx.font = '13px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('🧋', sx + 16, sy - 31 + bob); }
+      } else if (n.isPetShop) { ctx.font = '14px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('🐾', sx + 16, sy - 31 + bob); }
+      else if (n.isShop) { ctx.font = '13px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('🧋', sx + 16, sy - 31 + bob); }
     } else if (ent.type === 'boss') {
       const b = ent.obj, sx = b.x * TILE - ox, sy = b.y * TILE - oy, done = Boolean(save.badges[z.id]);
       const floatY = Math.sin(tick * 0.1) * 4;
@@ -6162,6 +6250,7 @@ function drawWorld(dt60 = 1) {
         ctx.drawImage(pFrames[rp.dir || 'down'][rp.stepIdx || 0], sx - 4, sy - 18, 40, 48);
       }
       const stIcon = rp.status === 'boss' ? '⚔️ ' : (rp.status === 'wild' ? '🌿 ' : (rp.status === 'code' ? '📚 ' : ''));
+      if (typeof drawPerchedBirdOnOwner === 'function') drawPerchedBirdOnOwner(ctx, 'peer_' + rp.handle, sx, sy, rp.dir || 'down', tick, peerSwim);
       if (rp.breadUntil && rp.breadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') drawBreadSplatOnFace(ctx, sx, sy + yOff, rp.breadUntil, tick);
       drawNameplate(sx + 16, sy - 17 + yOff, stIcon + rp.displayName.split(' ').slice(-1)[0], 'rgba(16,185,129,0.92)', '#fff');
       if (rp.chatText && Date.now() < rp.chatUntil) drawChatBubble(sx + 16, sy - 18 + yOff, rp.chatText);
@@ -6177,6 +6266,7 @@ function drawWorld(dt60 = 1) {
       } else {
         ctx.drawImage(getMyHeroFrames()[save.dir][frame], sx - 4, sy - 18, 40, 48);
       }
+      if (typeof drawPerchedBirdOnOwner === 'function') drawPerchedBirdOnOwner(ctx, 'hero', sx, sy, save.dir, tick, heroSwim);
       if (!z.isIndoor && !heroSwim) {
         const T = ZONE_TILES[z.id], cx = Math.round(rx), cy = Math.round(ry);
         if (cy >= 0 && cy < rows && cx >= 0 && cx < cols && z.map[cy][cx] === '"') ctx.drawImage(T.tallFront[anim3], cx * TILE - ox, cy * TILE - oy, TILE, TILE);
@@ -9133,6 +9223,543 @@ function drawSwimmingCharacter(ctx, frames, dir, frameIdx, sx, sy, tickNow, isMo
   ctx.fillRect(sx + 13, waterY, 7, 2);
   ctx.fillRect(sx + 22 - shimmer, waterY - 1, 5, 2);
   ctx.restore();
+}
+
+// =========================================================================
+// 16-BIT PIXEL PET SHOP & COMPANION PET SYSTEM (ZONE 2 PET SHOP)
+// 5 Adorable Pets (500 Xu each): White Cat, Black Cat, White Dog, Black Dog,
+// and Shoulder-Perching Songbird (flies to shoulder when standing still!)
+// =========================================================================
+
+const PET_CATALOG = [
+  {
+    id: 'cat_white',
+    name: 'Mèo Trắng (Bông)',
+    species: 'cat',
+    price: 500,
+    icon: '🐱',
+    badge: 'Dễ thương',
+    desc: 'Bé mèo trắng mắt xanh biếc, chạy lon ton theo chủ và cuộn tròn ngồi nghỉ khi bạn dừng lại!'
+  },
+  {
+    id: 'cat_black',
+    name: 'Mèo Đen (Mực)',
+    species: 'cat',
+    price: 500,
+    icon: '🐈‍⬛',
+    badge: 'Ngầu lòi',
+    desc: 'Mèo mun mắt vàng rực đeo khăn cổ đỏ, trung thành bám gót chủ qua mọi Zone bảo vệ đồ án!'
+  },
+  {
+    id: 'dog_white',
+    name: 'Chó Trắng (Cún Sữa)',
+    species: 'dog',
+    price: 500,
+    icon: '🐶',
+    badge: 'Năng động',
+    desc: 'Cún trắng tai rũ, đuôi bông xù vẫy tít mù, biết bơi theo chủ qua ao hồ cực vui nhộn!'
+  },
+  {
+    id: 'dog_black',
+    name: 'Chó Đen (Milo)',
+    species: 'dog',
+    price: 500,
+    icon: '🐕',
+    badge: 'Trung thành',
+    desc: 'Cún đen lông bóng có lông mày vàng + vòng cổ đỏ chuông vàng, luôn bảo vệ chủ hết mình!'
+  },
+  {
+    id: 'bird',
+    name: 'Chim Vàng Anh (Chíp)',
+    species: 'bird',
+    price: 500,
+    icon: '🐦',
+    badge: 'Đậu lên vai ✨',
+    desc: 'Vỗ cánh bay lượn theo bạn khi di chuyển — hễ bạn ĐỨNG YÊN, bé tự bay vòng đến đậu gọn lên vai hót líu lo!'
+  }
+];
+
+let PET_SPRITES = null;
+const petStates = {};
+
+function makePetCanvas(fn) {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = 16; c.height = 16;
+  const g = c.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  fn((x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); });
+  return c;
+}
+
+function drawCatPixels(p, pal, mode) {
+  const O = '#17152e';
+  const { fur, shade, hi, eye, earIn, collar, bell } = pal;
+  if (mode === 'sit') {
+    // Cute seated cat facing right with upright curved tail
+    // Tail (left side)
+    p(1, 6, 2, 5, O); p(2, 6, 1, 5, fur); p(2, 5, 2, 2, O); p(2, 6, 1, 1, hi);
+    p(2, 10, 3, 2, O); p(3, 10, 2, 1, shade);
+    // Seated Body
+    p(4, 8, 7, 7, O); p(5, 9, 5, 5, fur); p(5, 11, 2, 3, shade); p(7, 9, 2, 4, hi);
+    // Front Paws
+    p(8, 13, 3, 2, O); p(9, 13, 2, 1, hi);
+    // Collar + bell
+    p(5, 8, 6, 1, collar); p(9, 9, 1, 1, bell);
+    // Head + Pointy Ears
+    p(5, 2, 2, 2, O); p(6, 3, 1, 1, earIn);
+    p(10, 2, 2, 2, O); p(10, 3, 1, 1, earIn);
+    p(5, 3, 7, 6, O); p(6, 4, 5, 4, fur); p(6, 4, 4, 1, hi);
+    // Eyes & pink nose
+    p(7, 6, 1, 1, eye); p(10, 6, 1, 1, eye);
+    p(9, 7, 1, 1, earIn);
+    return;
+  }
+  const step = mode === 'walk1' ? 1 : 0;
+  // Upright curved S-tail
+  p(1, 4 - step, 2, 5, O); p(2, 5 - step, 1, 4, fur);
+  p(2, 8, 2, 2, O); p(2, 8, 2, 1, shade);
+  // Horizontal walking torso
+  p(3, 7, 8, 5, O); p(4, 8, 6, 3, fur); p(4, 10, 6, 1, shade); p(5, 8, 4, 1, hi);
+  // Animated legs
+  if (step === 0) {
+    p(4, 12, 2, 3, O); p(4, 12, 1, 2, fur);
+    p(9, 12, 2, 3, O); p(10, 12, 1, 2, hi);
+  } else {
+    p(3, 12, 2, 3, O); p(4, 12, 1, 2, shade);
+    p(10, 12, 2, 3, O); p(10, 12, 1, 2, fur);
+  }
+  // Collar
+  p(9, 8, 2, 3, collar); p(10, 10, 1, 1, bell);
+  // Head + pointy ears
+  p(8, 2, 2, 2, O); p(9, 3, 1, 1, earIn);
+  p(12, 2, 2, 2, O); p(12, 3, 1, 1, earIn);
+  p(8, 3, 7, 6, O); p(9, 4, 5, 4, fur); p(9, 4, 4, 1, hi);
+  p(10, 6, 1, 1, eye); p(13, 6, 1, 1, eye);
+  p(12, 7, 1, 1, earIn);
+}
+
+function drawDogPixels(p, pal, mode) {
+  const O = '#17152e';
+  const { fur, shade, hi, ear, eye, nose, collar, bell, brow } = pal;
+  if (mode === 'sit') {
+    // Fluffy wagging tail
+    p(1, 9, 3, 3, O); p(2, 10, 2, 1, fur);
+    // Seated Puppy Body
+    p(4, 8, 7, 7, O); p(5, 9, 5, 5, fur); p(5, 11, 2, 3, shade); p(7, 9, 3, 4, hi);
+    p(8, 13, 4, 2, O); p(9, 13, 2, 1, hi);
+    // Collar + bell
+    p(5, 8, 6, 1, collar); p(9, 9, 2, 1, bell);
+    // Head + Floppy/Perky Ears + Snout
+    p(5, 2, 7, 6, O); p(6, 3, 5, 4, fur); p(6, 3, 4, 1, hi);
+    // Floppy ear on left side of head
+    p(4, 3, 2, 5, O); p(5, 4, 1, 3, ear);
+    // Snout poking right
+    p(11, 5, 4, 3, O); p(11, 6, 3, 1, hi); p(13, 5, 1, 1, nose);
+    // Cute pink tongue
+    p(12, 8, 2, 1, '#fb7185');
+    // Eyes + optional cute eyebrow
+    if (brow) p(9, 4, 1, 1, brow);
+    p(9, 5, 1, 1, eye);
+    return;
+  }
+  const step = mode === 'walk1' ? 1 : 0;
+  // Fluffy wagging tail
+  p(1, 6 - step, 3, 3, O); p(2, 7 - step, 2, 1, hi);
+  // Trotting Body
+  p(3, 7, 8, 5, O); p(4, 8, 6, 3, fur); p(4, 10, 6, 1, shade); p(6, 8, 4, 1, hi);
+  // Animated Puppy Paws
+  if (step === 0) {
+    p(3, 12, 2, 3, O); p(4, 12, 1, 2, fur);
+    p(9, 12, 2, 3, O); p(10, 12, 1, 2, hi);
+  } else {
+    p(5, 12, 2, 3, O); p(5, 12, 1, 2, shade);
+    p(10, 12, 2, 3, O); p(10, 12, 1, 2, fur);
+  }
+  // Collar + bell
+  p(9, 8, 2, 3, collar); p(10, 10, 1, 1, bell);
+  // Head + Ear + Snout
+  p(8, 2, 6, 6, O); p(9, 3, 4, 4, fur); p(9, 3, 3, 1, hi);
+  p(7, 3, 2, 5, O); p(8, 4, 1, 3, ear);
+  p(13, 5, 3, 3, O); p(13, 6, 2, 1, hi); p(14, 5, 1, 1, nose);
+  p(13, 8, 2, 1, '#fb7185'); // happy tongue!
+  if (brow) p(11, 4, 1, 1, brow);
+  p(11, 5, 1, 1, eye);
+}
+
+function drawBirdPixels(p, mode) {
+  const O = '#17152e';
+  const BODY = '#facc15', BELLY = '#fef08a', SHADE = '#eab308';
+  const WING = '#38bdf8', WING_HI = '#bae6fd', WING_DK = '#0284c7';
+  const BEAK = '#f97316', CREST = '#f59e0b';
+
+  if (mode === 'perch') {
+    // Cozy perched songbird (wings neatly folded, tiny feet gripping shoulder!)
+    // Little crest feather
+    p(7, 2, 2, 2, CREST);
+    // Tail feathers
+    p(2, 10, 4, 3, O); p(3, 10, 3, 2, WING_DK); p(2, 11, 2, 1, WING);
+    // Plump round body & head
+    p(5, 4, 7, 8, O); p(6, 5, 5, 6, BODY); p(7, 8, 4, 3, BELLY); p(6, 5, 4, 2, BELLY);
+    // Folded turquoise wing
+    p(5, 7, 5, 4, O); p(6, 8, 3, 2, WING); p(6, 8, 2, 1, WING_HI);
+    // Eye & Beak
+    p(10, 6, 1, 1, O); p(9, 6, 1, 1, '#ffffff');
+    p(12, 6, 3, 2, O); p(12, 6, 2, 2, BEAK);
+    // Tiny orange perch feet
+    p(7, 12, 1, 2, BEAK); p(10, 12, 1, 2, BEAK);
+    return;
+  }
+
+  // Flying bird!
+  // Tail
+  p(1, 8, 4, 3, O); p(2, 9, 3, 1, WING);
+  // Streamlined flying body
+  p(4, 6, 8, 5, O); p(5, 7, 6, 3, BODY); p(6, 8, 5, 2, BELLY); p(5, 7, 4, 1, SHADE);
+  // Crest + Eye + Beak
+  p(9, 4, 2, 2, CREST);
+  p(10, 7, 1, 1, O);
+  p(12, 7, 3, 2, O); p(12, 7, 2, 1, BEAK);
+  if (mode === 'fly0') {
+    // Wings swept UP high!
+    p(5, 2, 5, 5, O); p(6, 3, 3, 4, WING); p(6, 3, 2, 2, WING_HI);
+  } else {
+    // Wings swept DOWN!
+    p(5, 9, 5, 5, O); p(6, 10, 3, 3, WING); p(6, 11, 2, 2, WING_DK);
+  }
+}
+
+function ensurePetSprites() {
+  if (PET_SPRITES || typeof document === 'undefined') return PET_SPRITES;
+  const whiteCatPal = { fur: '#f8fafc', shade: '#cbd5e1', hi: '#ffffff', eye: '#0284c7', earIn: '#f472b6', collar: '#ec4899', bell: '#facc15' };
+  const blackCatPal = { fur: '#1e293b', shade: '#0f172a', hi: '#475569', eye: '#facc15', earIn: '#fb7185', collar: '#dc2626', bell: '#fde047' };
+  const whiteDogPal = { fur: '#fffbeb', shade: '#e2e8f0', hi: '#ffffff', ear: '#cbd5e1', eye: '#0f172a', nose: '#1e293b', collar: '#0ea5e9', bell: '#facc15', brow: null };
+  const blackDogPal = { fur: '#1f2937', shade: '#111827', hi: '#374151', ear: '#0f172a', eye: '#fde047', nose: '#000000', collar: '#dc2626', bell: '#facc15', brow: '#d97706' };
+
+  PET_SPRITES = {
+    cat_white: {
+      walk0: makePetCanvas(p => drawCatPixels(p, whiteCatPal, 'walk0')),
+      walk1: makePetCanvas(p => drawCatPixels(p, whiteCatPal, 'walk1')),
+      sit:   makePetCanvas(p => drawCatPixels(p, whiteCatPal, 'sit'))
+    },
+    cat_black: {
+      walk0: makePetCanvas(p => drawCatPixels(p, blackCatPal, 'walk0')),
+      walk1: makePetCanvas(p => drawCatPixels(p, blackCatPal, 'walk1')),
+      sit:   makePetCanvas(p => drawCatPixels(p, blackCatPal, 'sit'))
+    },
+    dog_white: {
+      walk0: makePetCanvas(p => drawDogPixels(p, whiteDogPal, 'walk0')),
+      walk1: makePetCanvas(p => drawDogPixels(p, whiteDogPal, 'walk1')),
+      sit:   makePetCanvas(p => drawDogPixels(p, whiteDogPal, 'sit'))
+    },
+    dog_black: {
+      walk0: makePetCanvas(p => drawDogPixels(p, blackDogPal, 'walk0')),
+      walk1: makePetCanvas(p => drawDogPixels(p, blackDogPal, 'walk1')),
+      sit:   makePetCanvas(p => drawDogPixels(p, blackDogPal, 'sit'))
+    },
+    bird: {
+      fly0:  makePetCanvas(p => drawBirdPixels(p, 'fly0')),
+      fly1:  makePetCanvas(p => drawBirdPixels(p, 'fly1')),
+      perch: makePetCanvas(p => drawBirdPixels(p, 'perch'))
+    }
+  };
+  return PET_SPRITES;
+}
+
+function getPetDef(petId) {
+  return PET_CATALOG.find(x => x.id === petId) || null;
+}
+
+function updatePetCompanion(key, petId, ownerRx, ownerRy, ownerDir, ownerMoving, dt60) {
+  if (!petId || !getPetDef(petId)) {
+    delete petStates[key];
+    return null;
+  }
+  let st = petStates[key];
+  const dtMs = dt60 * 16.67;
+  if (!st || st.petId !== petId) {
+    st = {
+      petId,
+      x: ownerRx - 0.85,
+      y: ownerRy + 0.1,
+      facing: ownerDir === 'left' ? -1 : 1,
+      idleMs: 0,
+      perched: false,
+      moving: false
+    };
+    petStates[key] = st;
+  }
+  const distToOwner = Math.hypot(ownerRx - st.x, ownerRy - st.y);
+  if (distToOwner > 7) {
+    st.x = ownerRx - 0.85;
+    st.y = ownerRy + 0.1;
+    st.perched = false;
+  }
+
+  if (ownerMoving) {
+    st.idleMs = 0;
+    st.perched = false;
+  } else {
+    st.idleMs = Math.min(10000, st.idleMs + dtMs);
+  }
+
+  // BIRD SPECIAL BEHAVIOR: Flies to perch on shoulder when standing still!
+  if (petId === 'bird') {
+    const shOffX = ownerDir === 'left' ? 0.24 : -0.24;
+    const shOffY = -0.22;
+    if (!ownerMoving && st.idleMs >= 650) {
+      const tx = ownerRx + shOffX;
+      const ty = ownerRy + shOffY;
+      const dx = tx - st.x, dy = ty - st.y;
+      const d = Math.hypot(dx, dy);
+      if (d <= 0.12) {
+        st.x = tx; st.y = ty;
+        st.perched = true;
+        st.moving = false;
+        st.facing = ownerDir === 'left' ? -1 : 1;
+      } else {
+        const spd = Math.min(d, 0.16 * dt60);
+        st.x += (dx / d) * spd;
+        st.y += (dy / d) * spd;
+        st.perched = false;
+        st.moving = true;
+        if (Math.abs(dx) > 0.02) st.facing = dx >= 0 ? 1 : -1;
+      }
+      return st;
+    }
+    // Flying smoothly behind & slightly above owner while moving or just stopped!
+    const followX = ownerDir === 'right' ? ownerRx - 0.82 : (ownerDir === 'left' ? ownerRx + 0.82 : ownerRx - 0.68);
+    const followY = ownerDir === 'up' ? ownerRy + 0.55 : ownerRy - 0.55;
+    const dx = followX - st.x, dy = followY - st.y;
+    const d = Math.hypot(dx, dy);
+    if (d > 0.08) {
+      const spd = Math.min(d, Math.max(0.085, d * 0.13) * dt60);
+      st.x += (dx / d) * spd;
+      st.y += (dy / d) * spd;
+      if (Math.abs(dx) > 0.03) st.facing = dx >= 0 ? 1 : -1;
+    }
+    st.moving = true;
+    st.perched = false;
+    return st;
+  }
+
+  // GROUND PETS (Cats & Dogs): Trail closely behind owner, sit cutely when idle!
+  let tx = ownerRx - 0.82, ty = ownerRy + 0.12;
+  if (ownerDir === 'left') { tx = ownerRx + 0.82; ty = ownerRy + 0.12; }
+  else if (ownerDir === 'down') { tx = ownerRx - 0.62; ty = ownerRy - 0.68; }
+  else if (ownerDir === 'up') { tx = ownerRx + 0.62; ty = ownerRy + 0.68; }
+
+  const dx = tx - st.x, dy = ty - st.y;
+  const d = Math.hypot(dx, dy);
+  if (d > 0.14) {
+    const spd = Math.min(d, Math.max(0.08, d * 0.14) * dt60);
+    st.x += (dx / d) * spd;
+    st.y += (dy / d) * spd;
+    st.moving = true;
+    if (Math.abs(dx) > 0.02) st.facing = dx >= 0 ? 1 : -1;
+  } else {
+    st.moving = false;
+  }
+  return st;
+}
+
+function drawPetSpriteFlipped(ctx, img, cx, cy, size, facing) {
+  if (!img) return;
+  ctx.save();
+  ctx.translate(Math.round(cx), Math.round(cy));
+  if (facing < 0) ctx.scale(-1, 1);
+  ctx.drawImage(img, Math.round(-size / 2), Math.round(-size / 2), size, size);
+  ctx.restore();
+}
+
+// Draws ground pets and flying (non-perched) birds in Y-sorted entity pass
+function drawWorldPet(ctx, st, z, ox, oy, tickNow) {
+  if (!st || st.perched) return;
+  const sprites = ensurePetSprites();
+  if (!sprites || !sprites[st.petId]) return;
+  const sp = sprites[st.petId];
+  const sx = Math.round(st.x * 32 - ox);
+  const sy = Math.round(st.y * 32 - oy);
+
+  if (st.petId === 'bird') {
+    const hover = Math.round(Math.sin(tickNow * 0.22) * 4);
+    const wingFrame = Math.floor(tickNow / 7) % 2 === 0 ? sp.fly0 : sp.fly1;
+    // Soft ground shadow beneath flying bird
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
+    ctx.beginPath(); ctx.ellipse(sx + 16, sy + 24, 7, 3, 0, 0, Math.PI * 2); ctx.fill();
+    drawPetSpriteFlipped(ctx, wingFrame, sx + 16, sy + 2 + hover, 26, st.facing);
+    return;
+  }
+
+  // Ground pet (Cat / Dog) — also supports swimming ripple when crossing water!
+  const inWater = typeof isWaterTileAt === 'function' && isWaterTileAt(z, st.x, st.y);
+  const img = st.moving
+    ? (Math.floor(tickNow / 8) % 2 === 0 ? sp.walk0 : sp.walk1)
+    : sp.sit;
+  const hop = st.moving ? -Math.round(Math.abs(Math.sin(tickNow * 0.35)) * 2.5) : 0;
+
+  if (inWater) {
+    const bob = Math.round(Math.sin(tickNow * 0.2) * 1.5);
+    ctx.fillStyle = 'rgba(125, 211, 252, 0.55)';
+    ctx.beginPath(); ctx.ellipse(sx + 16, sy + 22, 11, 4, 0, 0, Math.PI * 2); ctx.fill();
+    // Draw upper part of pet swimming cheerfully!
+    ctx.save();
+    ctx.beginPath(); ctx.rect(sx, sy - 4, 32, 26); ctx.clip();
+    drawPetSpriteFlipped(ctx, img, sx + 16, sy + 14 + bob, 28, st.facing);
+    ctx.restore();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(sx + 8, sy + 21, 5, 2); ctx.fillRect(sx + 18, sy + 22, 6, 2);
+  } else {
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+    ctx.beginPath(); ctx.ellipse(sx + 16, sy + 26, 10, 4, 0, 0, Math.PI * 2); ctx.fill();
+    drawPetSpriteFlipped(ctx, img, sx + 16, sy + 14 + hop, 28, st.facing);
+    // Occasional tiny heart when sitting happily next to owner!
+    if (!st.moving && st.idleMs > 2500 && Math.floor(tickNow / 90) % 4 === 0) {
+      const hY = (tickNow % 90) * 0.14;
+      ctx.fillStyle = '#fb7185'; ctx.font = 'bold 9px Segoe UI'; ctx.textAlign = 'center';
+      ctx.fillText('♥', sx + 16, sy - 2 - hY);
+    }
+  }
+}
+
+// Draws the Bird perched directly ON the character's shoulder (always crisp in front!)
+function drawPerchedBirdOnOwner(ctx, key, sx, sy, dir, tickNow, isSwimming) {
+  const st = petStates[key];
+  if (!st || st.petId !== 'bird' || !st.perched) return;
+  const sprites = ensurePetSprites();
+  if (!sprites || !sprites.bird) return;
+  const swimOff = isSwimming ? 10 : 0;
+  const bob = Math.round(Math.sin(tickNow * 0.1) * 1);
+  // Sit neatly on the character's right/left shoulder!
+  const shX = dir === 'left' ? sx + 23 : sx + 9;
+  const shY = sy - 1 + swimOff + bob;
+  const face = dir === 'left' ? -1 : 1;
+  drawPetSpriteFlipped(ctx, sprites.bird.perch, shX, shY, 22, face);
+  // Occasional cute musical chirp ♪ while perched on shoulder!
+  if (Math.floor(tickNow / 70) % 3 === 0) {
+    const nOff = (tickNow % 70) * 0.16;
+    ctx.fillStyle = '#fde047';
+    ctx.font = 'bold 10px Segoe UI';
+    ctx.textAlign = 'center';
+    ctx.fillText('♪', shX + (face > 0 ? 8 : -8), shY - 8 - nOff);
+  }
+}
+
+// =========================================================================
+// PET SHOP MODAL UI (ZONE 2 — BUY & EQUIP PETS FOR 500 XU EACH)
+// =========================================================================
+function ensureSavePetFields() {
+  if (typeof save === 'undefined' || !save) return;
+  if (!Array.isArray(save.ownedPets)) save.ownedPets = [];
+  if (typeof save.activePet === 'undefined') save.activePet = null;
+}
+
+function renderPetShopModal() {
+  ensureSavePetFields();
+  const coinsEl = document.getElementById('petshop-coins');
+  const activeEl = document.getElementById('petshop-active-bar');
+  const listEl = document.getElementById('petshop-list');
+  if (!listEl) return;
+
+  if (coinsEl) coinsEl.textContent = `${save.coins || 0} Xu`;
+  const curDef = getPetDef(save.activePet);
+  if (activeEl) {
+    activeEl.innerHTML = curDef
+      ? `<span>🐾 Đang đồng hành: <strong style="color:#065f46;">${curDef.icon} ${curDef.name}</strong></span> <button class="c-btn sm white" style="padding:3px 10px;font-size:0.75rem;" onclick="unequipPet()">Cất Pet</button>`
+      : `<span style="color:#475569;">🐾 Bạn chưa mang theo thú cưng nào. Chọn mua hoặc triệu hồi bên dưới!</span>`;
+  }
+
+  const sprites = ensurePetSprites();
+  listEl.innerHTML = PET_CATALOG.map(pet => {
+    const owned = save.ownedPets.includes(pet.id);
+    const active = save.activePet === pet.id;
+    const canBuy = (save.coins || 0) >= pet.price;
+    const btnHtml = active
+      ? `<button class="c-btn sm white" onclick="unequipPet()">✅ Đang Đi Cùng (Cất)</button>`
+      : owned
+        ? `<button class="c-btn sm mint" onclick="equipPet('${pet.id}')">🐾 Mang Theo</button>`
+        : `<button class="c-btn sm ${canBuy ? 'gold' : 'white'}" ${canBuy ? '' : 'style="opacity:0.65;"'} onclick="buyPet('${pet.id}')">🪙 Mua ${pet.price} Xu</button>`;
+
+    return `
+      <div class="shop-row" style="align-items:center;gap:10px;${active ? 'background:#ecfdf5;border-color:#10b981;' : ''}">
+        <canvas id="pet-prev-${pet.id}" width="48" height="48" style="width:48px;height:48px;image-rendering:pixelated;background:linear-gradient(180deg,#e0f2fe,#dcfce7);border:2.5px solid #17152e;border-radius:10px;flex-shrink:0;"></canvas>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <strong>${pet.icon} ${pet.name}</strong>
+            <span style="font-size:0.68rem;font-weight:900;padding:1px 6px;border-radius:999px;background:${pet.id === 'bird' ? '#fef08a' : '#dbeafe'};color:#1e293b;border:1.5px solid #17152e;">${pet.badge}</span>
+            ${owned ? '<span style="font-size:0.68rem;font-weight:900;color:#15803d;">✔ Đã sở hữu</span>' : ''}
+          </div>
+          <div style="font-size:0.78rem;color:#475569;margin-top:2px;line-height:1.35;">${pet.desc}</div>
+        </div>
+        <div style="flex-shrink:0;">${btnHtml}</div>
+      </div>
+    `;
+  }).join('');
+
+  // Paint crisp 16-bit preview sprites onto each preview canvas
+  if (sprites) {
+    PET_CATALOG.forEach(pet => {
+      const cv = document.getElementById('pet-prev-' + pet.id);
+      if (!cv || !sprites[pet.id]) return;
+      const g = cv.getContext('2d');
+      g.imageSmoothingEnabled = false;
+      g.clearRect(0, 0, 48, 48);
+      const src = pet.id === 'bird' ? sprites.bird.perch : sprites[pet.id].sit;
+      if (src) g.drawImage(src, 4, 4, 40, 40);
+    });
+  }
+}
+
+function openPetShopModal() {
+  ensureSavePetFields();
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  renderPetShopModal();
+  if (typeof openModal === 'function') openModal('modal-petshop');
+}
+
+function buyPet(petId) {
+  ensureSavePetFields();
+  const pet = getPetDef(petId);
+  if (!pet) return;
+  if (save.ownedPets.includes(petId)) { equipPet(petId); return; }
+  if ((save.coins || 0) < pet.price) {
+    if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+    if (typeof showZoneToast === 'function') showZoneToast(`🪙 Cần ${pet.price} Xu để nhận nuôi ${pet.name}! (Hiện có ${save.coins || 0} Xu)`);
+    else alert(`Bạn chưa đủ ${pet.price} Xu để nhận nuôi ${pet.name}!`);
+    return;
+  }
+  save.coins -= pet.price;
+  save.ownedPets.push(petId);
+  save.activePet = petId;
+  if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+  if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 36);
+  if (typeof persistSave === 'function') persistSave();
+  if (typeof broadcastMyState === 'function') broadcastMyState();
+  if (typeof showZoneToast === 'function') showZoneToast(`🐾 Đã nhận nuôi ${pet.name}! Bé đang đi cùng bạn rồi!`);
+  renderPetShopModal();
+}
+
+function equipPet(petId) {
+  ensureSavePetFields();
+  const pet = getPetDef(petId);
+  if (!pet || !save.ownedPets.includes(petId)) return;
+  save.activePet = petId;
+  if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+  if (typeof persistSave === 'function') persistSave();
+  if (typeof broadcastMyState === 'function') broadcastMyState();
+  if (typeof showZoneToast === 'function') showZoneToast(`🐾 Đã gọi ${pet.name} đồng hành!`);
+  renderPetShopModal();
+}
+
+function unequipPet() {
+  ensureSavePetFields();
+  save.activePet = null;
+  delete petStates['hero'];
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  if (typeof persistSave === 'function') persistSave();
+  if (typeof broadcastMyState === 'function') broadcastMyState();
+  if (typeof showZoneToast === 'function') showZoneToast('🐾 Đã cất thú cưng về nhà nghỉ ngơi.');
+  renderPetShopModal();
 }
 
 </script>

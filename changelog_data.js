@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.2.3';
+  const APP_VERSION = '0.2.4';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.2.4',
+      date: '02/12/2026',
+      title: 'Cửa Hàng Thú Cưng (Pet Shop) Tại Zone 2 — 5 Bé Pet 16-Bit & Chim Đậu Vai!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Khai trương 🐾 Cửa Hàng Pet Shop SGU ngay tại Zone 2 (cạnh trục đường vàng phía Đông Bắc) với NPC Cô Chủ Pet Shop và tòa nhà pixel 16-bit có mái dấu chân vàng!' },
+        { tag: 'MỚI', text: '5 thú cưng đồng giá 500 Xu/bé: 🐱 Mèo Trắng (Bông), 🐈‍⬛ Mèo Đen (Mực), 🐶 Chó Trắng (Cún Sữa), 🐕 Chó Đen (Milo) và 🐦 Chim Vàng Anh (Chíp).' },
+        { tag: 'MỚI', text: 'Mèo & Cún chạy lon ton theo sát chủ, ngồi nghỉ vẫy đuôi thả tim khi bạn dừng và còn biết bơi qua ao hồ cùng bạn! Riêng Chim Vàng Anh bay lượn theo khi di chuyển và tự động bay đến đậu gọn trên vai hót líu lo ♪ khi bạn đứng yên!' },
+        { tag: 'MỚI', text: 'Lưu vĩnh viễn danh sách Pet đã mua lên Cloud DB và đồng bộ Realtime để cả nhóm Online cùng nhìn thấy thú cưng của nhau trên bản đồ!' }
+      ]
+    },
     {
       version: '0.2.3',
       date: '02/12/2026',
       title: 'Bơi Qua Hồ Nước 16-Bit & Tự Động Mờ Nhà Khi Đi Ra Sau Nhà',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Nhân vật nay có thể bơi tự do qua mọi ao hồ, mặt nước và lá sen (~ / O) bằng cả WASD lẫn Click-to-Walk: thân dưới chìm dưới mặt nước, vòng sóng lan tỏa, vệt rẽ nước, động tác quạt tay tung bọt trắng và âm thanh tùm nước SFX!' },
         { tag: 'MỚI', text: 'Hỗ trợ đồng bộ hiệu ứng bơi Realtime cho cả đồng đội Online khi cùng bơi trong hồ!' },

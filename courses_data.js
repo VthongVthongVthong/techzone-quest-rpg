@@ -898,6 +898,13 @@ window.RPG_COURSES = [
         ],
         "structures": [
           {
+            "kind": "shop_pet",
+            "x": 24,
+            "y": 2,
+            "w": 4,
+            "h": 4
+          },
+          {
             "kind": "gym_arch",
             "x": 28,
             "y": 10,
@@ -945,6 +952,26 @@ window.RPG_COURSES = [
             "intro": "Muốn hạ Quái Vật DB Lủng, nhớ Generated Columns và mẫu SQL đếm nhân sự theo chi nhánh này!",
             "knowledgeTitle": "Generated Columns & Mẫu SQL đếm nhân sự",
             "knowledgeHtml": "\n          • <code>employees.full_name</code> &amp; <code>employee_sales.total_revenue</code> là <strong>Generated Columns</strong> → DB tự tính, không bao giờ dư thừa sai lệch!<br>\n          • <strong>Mẫu SQL đánh Boss (≤ 7 dòng):</strong>\n          <pre>SELECT s.store_name, COUNT(e.employee_id) AS total_staff\nFROM stores s\nLEFT JOIN employees e ON s.store_id = e.store_id\n  AND e.employment_status IN ('ACTIVE', 'PROBATION')\nGROUP BY s.store_id, s.store_name ORDER BY total_staff DESC;</pre>"
+          },
+          {
+            "id": "thong_hrm_npc_2_petshop",
+            "name": "Cô Chủ Pet Shop",
+            "x": 26,
+            "y": 6,
+            "isShop": true,
+            "isPetShop": true,
+            "spriteCfg": {
+              "hair": "#92400e",
+              "hairHi": "#f59e0b",
+              "coat": "#10b981",
+              "coatSh": "#047857",
+              "coatHi": "#6ee7b7",
+              "pants": "#064e3b",
+              "accent": "#fef08a"
+            },
+            "intro": "Chào mừng đến Cửa Hàng Thú Cưng Zone 2! Chọn ngay một bé Mèo, Cún hoặc Chim Vàng Anh đồng giá 500 Xu nhé!",
+            "knowledgeTitle": "Cửa Hàng Thú Cưng SGU",
+            "knowledgeHtml": ""
           }
         ],
         "wild": {
@@ -2930,6 +2957,26 @@ window.RPG_COURSES = [
             "intro": "Vì sao phải sinh PDF bằng ReportLab ở Backend thay vì window.print() ở trình duyệt? Ghi nhớ thật chắc nhé!",
             "knowledgeTitle": "Engine contract_pdf.py & Cronjob Cảnh báo 30 ngày",
             "knowledgeHtml": "• <code>contract_pdf.py</code> sinh PDF A4 chuẩn Nghị định 30/2020/NĐ-CP ở server (fallback font Unicode Times/Arial/DejaVu), chống sửa bằng F12.<br>• <code>contract_cron.py</code> quét hằng ngày các HĐ sắp hết hạn ≤ 30 ngày."
+          },
+          {
+            "id": "hai_hrm_npc_2_petshop",
+            "name": "Cô Chủ Pet Shop",
+            "x": 26,
+            "y": 6,
+            "isShop": true,
+            "isPetShop": true,
+            "spriteCfg": {
+              "hair": "#92400e",
+              "hairHi": "#f59e0b",
+              "coat": "#10b981",
+              "coatSh": "#047857",
+              "coatHi": "#6ee7b7",
+              "pants": "#064e3b",
+              "accent": "#fef08a"
+            },
+            "intro": "Chào mừng đến Cửa Hàng Thú Cưng Zone 2! Chọn ngay một bé Mèo, Cún hoặc Chim Vàng Anh đồng giá 500 Xu nhé!",
+            "knowledgeTitle": "Cửa Hàng Thú Cưng SGU",
+            "knowledgeHtml": ""
           }
         ],
         "wild": {
@@ -3127,6 +3174,13 @@ window.RPG_COURSES = [
           }
         ],
         "structures": [
+          {
+            "kind": "shop_pet",
+            "x": 24,
+            "y": 2,
+            "w": 4,
+            "h": 4
+          },
           {
             "kind": "gym_arch",
             "x": 28,
@@ -4859,6 +4913,26 @@ window.RPG_COURSES = [
             "intro": "Migration 20261123 đã chuẩn hóa cực đẹp: công chuẩn chỉ trừ Chủ Nhật, còn ngày lễ được hưởng lương riêng qua holiday_paid_days!",
             "knowledgeTitle": "Chuẩn Hóa Ngày Lễ Có Lương (20261123)",
             "knowledgeHtml": "• <code>v_payroll_period_working_days</code> tính <code>auto_standard_days</code> chỉ loại <strong>Chủ Nhật</strong> (không trừ ngày lễ khỏi mẫu số).<br>• <code>fn_employee_holiday_paid_days</code> cộng ngày lễ có lương cho nhân viên đủ điều kiện (không nghỉ thai sản, có hợp đồng hợp lệ).<br>• Chống đếm trùng: CTE chấm công thường loại trừ ngày lễ (<code>AND NOT d.is_holiday</code>)!"
+          },
+          {
+            "id": "bao_hrm_npc_2_petshop",
+            "name": "Cô Chủ Pet Shop",
+            "x": 26,
+            "y": 6,
+            "isShop": true,
+            "isPetShop": true,
+            "spriteCfg": {
+              "hair": "#92400e",
+              "hairHi": "#f59e0b",
+              "coat": "#10b981",
+              "coatSh": "#047857",
+              "coatHi": "#6ee7b7",
+              "pants": "#064e3b",
+              "accent": "#fef08a"
+            },
+            "intro": "Chào mừng đến Cửa Hàng Thú Cưng Zone 2! Chọn ngay một bé Mèo, Cún hoặc Chim Vàng Anh đồng giá 500 Xu nhé!",
+            "knowledgeTitle": "Cửa Hàng Thú Cưng SGU",
+            "knowledgeHtml": ""
           }
         ],
         "wild": {
@@ -5056,6 +5130,13 @@ window.RPG_COURSES = [
           }
         ],
         "structures": [
+          {
+            "kind": "shop_pet",
+            "x": 24,
+            "y": 2,
+            "w": 4,
+            "h": 4
+          },
           {
             "kind": "gym_arch",
             "x": 28,
@@ -6789,6 +6870,26 @@ window.RPG_COURSES = [
             "intro": "Nhớ 2 chốt luật Điều 105 BLLĐ 2019 khi xếp ca tuần và partial unique index cho phép hủy ca cũ nhé!",
             "knowledgeTitle": "Luật Tuần 6 Ngày / 48 Giờ & Partial Unique Index",
             "knowledgeHtml": "• Chặn xếp &gt; <strong>6 ngày/tuần</strong> (<code>WEEKLY_DAY_OFF_REQUIRED</code>) và &gt; <strong>48 giờ thường/tuần</strong> (<code>WEEKLY_HOURS_OVER_48</code>).<br>• <code>work_schedules_active_assignment</code> là partial unique index <code>WHERE cancelled_at IS NULL</code> + lưu lịch sử vào <code>work_schedule_audits</code>."
+          },
+          {
+            "id": "kien_hrm_npc_2_petshop",
+            "name": "Cô Chủ Pet Shop",
+            "x": 26,
+            "y": 6,
+            "isShop": true,
+            "isPetShop": true,
+            "spriteCfg": {
+              "hair": "#92400e",
+              "hairHi": "#f59e0b",
+              "coat": "#10b981",
+              "coatSh": "#047857",
+              "coatHi": "#6ee7b7",
+              "pants": "#064e3b",
+              "accent": "#fef08a"
+            },
+            "intro": "Chào mừng đến Cửa Hàng Thú Cưng Zone 2! Chọn ngay một bé Mèo, Cún hoặc Chim Vàng Anh đồng giá 500 Xu nhé!",
+            "knowledgeTitle": "Cửa Hàng Thú Cưng SGU",
+            "knowledgeHtml": ""
           }
         ],
         "wild": {
@@ -6986,6 +7087,13 @@ window.RPG_COURSES = [
           }
         ],
         "structures": [
+          {
+            "kind": "shop_pet",
+            "x": 24,
+            "y": 2,
+            "w": 4,
+            "h": 4
+          },
           {
             "kind": "gym_arch",
             "x": 28,
