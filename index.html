@@ -8,10 +8,10 @@
   <meta http-equiv="Expires" content="0" />
   <title>TechZone Quest</title>
   <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="./manifest.json?v=0.2.8-mx6923nc" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.2.8-mx6923nc" />
+  <link rel="manifest" href="./manifest.json?v=0.2.9-mx699kbs" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.2.9-mx699kbs" />
   <script>
-    window.APP_BUILD_ID = "0.2.8-mx6923nc";
+    window.APP_BUILD_ID = "0.2.9-mx699kbs";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1263,7 +1263,7 @@
         <div id="online-members-list">■ Chế độ Offline</div>
         <div class="chat-log" id="chat-log"><span style="color:#94a3b8;">&gt; Chat nhóm trực tiếp (hiện bong bóng trên đầu nhân vật khi Online)...</span></div>
         <div class="chat-row">
-          <input class="chat-inp" id="chat-input" placeholder="&gt; Nhắn tin cả nhóm (Enter)..." autocomplete="off" />
+          <input type="search" class="chat-inp" id="chat-input" name="tz_chat_msg_nofill" autocomplete="new-password" aria-autocomplete="none" autocorrect="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly');" onblur="this.setAttribute('readonly','readonly');" placeholder="&gt; Nhắn tin cả nhóm (Enter)..." />
           <button class="c-btn sm" id="btn-chat-send">GỬI ▶</button>
         </div>
       </div>
@@ -1390,7 +1390,7 @@
       </button>
 
       <!-- Pixel Chat Bubble: Chat Nhóm Online -->
-      <button type="button" class="px-icon-btn" id="btn-chat-toggle" onclick="const d=document.getElementById('ig-chat-drawer');d.classList.toggle('open');if(d.classList.contains('open')){if(typeof wakeChatDrawer==='function')wakeChatDrawer(7000);document.getElementById('chat-input').focus();}" title="Mở / Đóng Chat Nhóm Online">
+      <button type="button" class="px-icon-btn" id="btn-chat-toggle" onclick="const d=document.getElementById('ig-chat-drawer');d.classList.toggle('open');if(d.classList.contains('open')){if(typeof wakeChatDrawer==='function')wakeChatDrawer(7000);const ci=document.getElementById('chat-input');if(ci){ci.removeAttribute('readonly');ci.focus();}}" title="Mở / Đóng Chat Nhóm Online">
         <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="2" y="2" width="12" height="9" fill="#22c55e"/>
           <rect x="3" y="3" width="10" height="7" fill="#dcfce7"/>
@@ -1747,7 +1747,7 @@
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
       <button type="button" class="roster-tab active" id="roster-tab-all" onclick="setRosterFilter('all')">🌐 Tất Cả</button>
       <button type="button" class="roster-tab" id="roster-tab-zone" onclick="setRosterFilter('zone')">📍 Cùng Zone</button>
-      <input type="text" id="roster-search" class="chat-inp" style="flex:1;min-width:140px;padding:5px 9px;border-radius:0;" placeholder="🔍 Tìm tên hoặc Zone..." oninput="renderOnlineRosterModal()" />
+      <input type="search" id="roster-search" name="tz_roster_search_nofill" autocomplete="new-password" aria-autocomplete="none" spellcheck="false" readonly onfocus="this.removeAttribute('readonly');" onblur="this.setAttribute('readonly','readonly');" class="chat-inp" style="flex:1;min-width:140px;padding:5px 9px;border-radius:0;" placeholder="🔍 Tìm tên hoặc Zone..." oninput="renderOnlineRosterModal()" />
     </div>
     <div id="roster-list" style="overflow-y:auto;max-height:54vh;padding-right:3px;"></div>
   </div>
@@ -1870,16 +1870,16 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.2.8-mx6923nc so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.2.9-mx699kbs so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.2.8-mx6923nc"></script>
-<script src="./courses_data.js?v=0.2.8-mx6923nc"></script>
-<script src="./exam_bank.js?v=0.2.8-mx6923nc"></script>
-<script src="./member_db_guides.js?v=0.2.8-mx6923nc"></script>
-<script src="./code_previews.js?v=0.2.8-mx6923nc"></script>
-<script src="./changelog_data.js?v=0.2.8-mx6923nc"></script>
-<script src="./world_map_ui.js?v=0.2.8-mx6923nc"></script>
-<script src="./voice_manifest.js?v=0.2.8-mx6923nc"></script>
+<script src="./config.js?v=0.2.9-mx699kbs"></script>
+<script src="./courses_data.js?v=0.2.9-mx699kbs"></script>
+<script src="./exam_bank.js?v=0.2.9-mx699kbs"></script>
+<script src="./member_db_guides.js?v=0.2.9-mx699kbs"></script>
+<script src="./code_previews.js?v=0.2.9-mx699kbs"></script>
+<script src="./changelog_data.js?v=0.2.9-mx699kbs"></script>
+<script src="./world_map_ui.js?v=0.2.9-mx699kbs"></script>
+<script src="./voice_manifest.js?v=0.2.9-mx699kbs"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -5061,7 +5061,7 @@ function renderOnlineRosterModal() {
 
   listEl.innerHTML = filtered.map((p, idx) => {
     const sameZ = !p.isMe && p.zoneId === save.zoneId;
-    const stText = p.status === 'boss' ? '⚔️ Đánh Boss' : (p.status === 'wild' ? '🌿 Bụi cỏ' : (p.status === 'code' ? '📚 Soi code' : '🟢 Tự do'));
+    const stText = p.status === 'pvp' ? '⚡ Đấu PvP 1v1' : (p.status === 'boss' ? '⚔️ Đánh Boss' : (p.status === 'wild' ? '🌿 Bụi cỏ' : (p.status === 'code' ? '📚 Soi code' : '🟢 Tự do')));
     const zLbl = p.zoneId === 0 ? 'Nhà riêng' : (p.zoneId === 99 ? 'Phòng Thi' : (p.zoneId === 98 ? 'Pet Shop' : `Zone ${p.zoneId}`));
     const petDef = (typeof getPetDef === 'function' && p.activePet) ? getPetDef(p.activePet) : null;
     const breadTag = (p.breadUntil && p.breadUntil > Date.now()) ? ' <span style="color:#fde047;">🥖 Dính bánh mì</span>' : '';
@@ -6515,21 +6515,60 @@ function drawWorld(dt60 = 1) {
       if (!st.walkable) entities.push({ type: 'struct', y: st.y + st.h - 1.05, obj: st });
     });
   }
+  // Detect active PvP 1v1 dueling pairs in this zone so they sit face-to-face at a shared 16-bit computer desk!
+  const pvpPairedHandles = new Set();
+  const meInPvp = myActivity === 'pvp' && typeof pvpState !== 'undefined' && pvpState && pvpState.status === 'playing';
+  const myHeroPeerObj = {
+    isMe: true, handle: profile.handle, displayName: profile.displayName,
+    rx, ry, status: myActivity, avatarCfg: profile.avatarCfg, preset: profile.preset,
+    breadUntil: typeof myBreadUntil !== 'undefined' ? myBreadUntil : 0,
+    pvpOpp: meInPvp ? pvpState.oppHandle : null,
+    pvpSide: meInPvp ? (pvpState.isHost ? 'left' : 'right') : null,
+    pvpDeskX: meInPvp ? pvpState.deskX : null,
+    pvpDeskY: meInPvp ? pvpState.deskY : null
+  };
+
+  const zoneActivePeers = [];
   Object.values(remotePlayers).forEach(rp => {
     if (Date.now() - rp.lastSeen > 45000) return;
     rp.rx += (rp.px - rp.rx) * 0.25;
     rp.ry += (rp.py - rp.ry) * 0.25;
     if (rp.zoneId === save.zoneId) {
       activePeers.push(rp);
-      entities.push({ type: 'peer', y: rp.ry, obj: rp });
-      if (typeof updatePetCompanion === 'function') {
-        const isPeerMov = Math.abs(rp.px - rp.rx) + Math.abs(rp.py - rp.ry) > 0.08;
-        const pPet = updatePetCompanion('peer_' + rp.handle, rp.activePet, rp.rx, rp.ry, rp.dir || 'down', isPeerMov, dt60);
-        if (pPet && !pPet.perched) entities.push({ type: 'pet', y: pPet.y, obj: pPet });
-      }
+      zoneActivePeers.push(rp);
     }
   });
-  entities.push({ type: 'hero', y: ry });
+
+  // Match any 2 players in the same zone who are currently PvP-dueling each other!
+  const allPvpPool = [myHeroPeerObj, ...zoneActivePeers];
+  for (let i = 0; i < allPvpPool.length; i++) {
+    const a = allPvpPool[i];
+    if (a.status !== 'pvp' || !a.pvpOpp || pvpPairedHandles.has(a.handle)) continue;
+    const b = allPvpPool.find(x => x.handle === a.pvpOpp && x.status === 'pvp' && !pvpPairedHandles.has(x.handle));
+    if (b) {
+      pvpPairedHandles.add(a.handle);
+      pvpPairedHandles.add(b.handle);
+      const leftP = a.pvpSide === 'right' ? b : a;
+      const rightP = leftP === a ? b : a;
+      const dx = typeof leftP.pvpDeskX === 'number' ? leftP.pvpDeskX : (leftP.rx + rightP.rx) / 2;
+      const dy = typeof leftP.pvpDeskY === 'number' ? leftP.pvpDeskY : (leftP.ry + rightP.ry) / 2;
+      entities.push({ type: 'pvp_desk', y: dy, left: leftP, right: rightP, deskX: dx, deskY: dy });
+    }
+  }
+
+  zoneActivePeers.forEach(rp => {
+    if (!pvpPairedHandles.has(rp.handle)) {
+      entities.push({ type: 'peer', y: rp.ry, obj: rp });
+    }
+    if (typeof updatePetCompanion === 'function') {
+      const isPeerMov = Math.abs(rp.px - rp.rx) + Math.abs(rp.py - rp.ry) > 0.08;
+      const pPet = updatePetCompanion('peer_' + rp.handle, rp.activePet, rp.rx, rp.ry, rp.dir || 'down', isPeerMov, dt60);
+      if (pPet && !pPet.perched) entities.push({ type: 'pet', y: pPet.y, obj: pPet });
+    }
+  });
+  if (!pvpPairedHandles.has(profile.handle)) {
+    entities.push({ type: 'hero', y: ry });
+  }
   if (typeof updatePetCompanion === 'function') {
     const heroPet = updatePetCompanion('hero', save.activePet, rx, ry, save.dir, moveAnim.active, dt60);
     if (heroPet && !heroPet.perched) entities.push({ type: 'pet', y: heroPet.y, obj: heroPet });
@@ -6538,7 +6577,9 @@ function drawWorld(dt60 = 1) {
 
   const m = getZoneMastery(z);
   entities.forEach(ent => {
-    if (ent.type === 'pet') {
+    if (ent.type === 'pvp_desk') {
+      if (typeof drawPvpDeskPair === 'function') drawPvpDeskPair(ctx, ent.left, ent.right, ent.deskX, ent.deskY, ox, oy, tick);
+    } else if (ent.type === 'pet') {
       if (typeof drawWorldPet === 'function') drawWorldPet(ctx, ent.obj, z, ox, oy, tick);
     } else if (ent.type === 'struct') {
       const st = ent.obj;
@@ -6575,41 +6616,58 @@ function drawWorld(dt60 = 1) {
       drawNameplate(sx + 16, sy - 32 + floatY, done ? `✅ ${b.name}` : (m.ready ? `⚔️ ${b.name}` : `🔒 ${b.name}`), done ? 'rgba(22,163,74,0.92)' : (m.ready ? 'rgba(220,38,38,0.92)' : 'rgba(71,85,105,0.92)'), '#fff');
     } else if (ent.type === 'peer') {
       const rp = ent.obj, sx = Math.round(rp.rx * TILE - ox), sy = Math.round(rp.ry * TILE - oy);
+      if (rp.status === 'pvp' && typeof drawPvpSoloDesk === 'function') {
+        drawPvpSoloDesk(ctx, rp, sx, sy, tick);
+        if (rp.chatText && Date.now() < rp.chatUntil) drawChatBubble(sx + 16, sy - 34, rp.chatText);
+        return;
+      }
       const pFrames = getFramesForAvatar(rp.avatarCfg, rp.preset);
       const isPeerMoving = Math.abs(rp.px - rp.rx) + Math.abs(rp.py - rp.ry) > 0.08;
       const peerSwim = typeof isWaterTileAt === 'function' && isWaterTileAt(z, rp.rx, rp.ry);
+      const peerInBattle = rp.status === 'boss' || rp.status === 'wild';
+      const battleBob = peerInBattle ? -Math.round(Math.abs(Math.sin(tick * 0.25)) * 3) : 0;
       const yOff = peerSwim ? 10 : 0;
+      if (peerInBattle && typeof drawInBattleAuraUnder === 'function') drawInBattleAuraUnder(ctx, sx, sy, rp.status, tick);
       if (peerSwim && typeof drawSwimmingCharacter === 'function') {
         drawSwimmingCharacter(ctx, pFrames, rp.dir || 'down', rp.stepIdx || 0, sx, sy, tick, isPeerMoving);
       } else if (typeof drawCharacterWithPose === 'function') {
-        drawCharacterWithPose(ctx, pFrames, rp.dir || 'down', rp.stepIdx || 0, isPeerMoving ? 'idle' : (rp.pose || 'idle'), sx, sy, tick);
+        drawCharacterWithPose(ctx, pFrames, rp.dir || 'down', rp.stepIdx || 0, (isPeerMoving || peerInBattle) ? 'idle' : (rp.pose || 'idle'), sx, sy + battleBob, tick);
       } else {
-        ctx.drawImage(pFrames[rp.dir || 'down'][rp.stepIdx || 0], sx - 4, sy - 18, 40, 48);
+        ctx.drawImage(pFrames[rp.dir || 'down'][rp.stepIdx || 0], sx - 4, sy - 18 + battleBob, 40, 48);
       }
       const stIcon = rp.status === 'boss' ? '⚔️ ' : (rp.status === 'wild' ? '🌿 ' : (rp.status === 'code' ? '📚 ' : ''));
-      if (typeof drawPerchedBirdOnOwner === 'function') drawPerchedBirdOnOwner(ctx, 'peer_' + rp.handle, sx, sy, rp.dir || 'down', tick, peerSwim);
-      if (rp.breadUntil && rp.breadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') drawBreadSplatOnFace(ctx, sx, sy + yOff, rp.breadUntil, tick);
+      if (typeof drawPerchedBirdOnOwner === 'function') drawPerchedBirdOnOwner(ctx, 'peer_' + rp.handle, sx, sy + battleBob, rp.dir || 'down', tick, peerSwim);
+      if (rp.breadUntil && rp.breadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') drawBreadSplatOnFace(ctx, sx, sy + yOff + battleBob, rp.breadUntil, tick);
       drawNameplate(sx + 16, sy - 17 + yOff, stIcon + rp.displayName.split(' ').slice(-1)[0], 'rgba(16,185,129,0.92)', '#fff');
-      if (rp.chatText && Date.now() < rp.chatUntil) drawChatBubble(sx + 16, sy - 18 + yOff, rp.chatText);
-      if (rp.emote && typeof drawEmoteBubble === 'function') drawEmoteBubble(ctx, sx + 16, sy - 18 + yOff, rp.emote, tick);
+      if (peerInBattle && typeof drawInBattleBadgeOver === 'function') drawInBattleBadgeOver(ctx, sx, sy, rp.status, tick, yOff);
+      if (rp.chatText && Date.now() < rp.chatUntil) drawChatBubble(sx + 16, sy - 18 + yOff - (peerInBattle ? 16 : 0), rp.chatText);
+      if (rp.emote && typeof drawEmoteBubble === 'function') drawEmoteBubble(ctx, sx + 16, sy - 18 + yOff - (peerInBattle ? 16 : 0), rp.emote, tick);
     } else {
       const sx = Math.round(rx * TILE - ox), sy = Math.round(ry * TILE - oy);
+      if (myActivity === 'pvp' && typeof drawPvpSoloDesk === 'function') {
+        drawPvpSoloDesk(ctx, myHeroPeerObj, sx, sy, tick);
+        return;
+      }
       const heroSwim = typeof isWaterTileAt === 'function' && isWaterTileAt(z, rx, ry);
+      const heroInBattle = myActivity === 'boss' || myActivity === 'wild';
+      const battleBob = heroInBattle ? -Math.round(Math.abs(Math.sin(tick * 0.25)) * 3) : 0;
       const yOff = heroSwim ? 10 : 0;
+      if (heroInBattle && typeof drawInBattleAuraUnder === 'function') drawInBattleAuraUnder(ctx, sx, sy, myActivity, tick);
       if (heroSwim && typeof drawSwimmingCharacter === 'function') {
         drawSwimmingCharacter(ctx, getMyHeroFrames(), save.dir, frame, sx, sy, tick, moveAnim.active);
       } else if (typeof drawCharacterWithPose === 'function') {
-        drawCharacterWithPose(ctx, getMyHeroFrames(), save.dir, frame, moveAnim.active ? 'idle' : (typeof myPose !== 'undefined' ? myPose : 'idle'), sx, sy, tick);
+        drawCharacterWithPose(ctx, getMyHeroFrames(), save.dir, frame, (moveAnim.active || heroInBattle) ? 'idle' : (typeof myPose !== 'undefined' ? myPose : 'idle'), sx, sy + battleBob, tick);
       } else {
-        ctx.drawImage(getMyHeroFrames()[save.dir][frame], sx - 4, sy - 18, 40, 48);
+        ctx.drawImage(getMyHeroFrames()[save.dir][frame], sx - 4, sy - 18 + battleBob, 40, 48);
       }
-      if (typeof drawPerchedBirdOnOwner === 'function') drawPerchedBirdOnOwner(ctx, 'hero', sx, sy, save.dir, tick, heroSwim);
+      if (typeof drawPerchedBirdOnOwner === 'function') drawPerchedBirdOnOwner(ctx, 'hero', sx, sy + battleBob, save.dir, tick, heroSwim);
       if (!z.isIndoor && !heroSwim) {
         const T = ZONE_TILES[z.id], cx = Math.round(rx), cy = Math.round(ry);
         if (cy >= 0 && cy < rows && cx >= 0 && cx < cols && z.map[cy][cx] === '"') ctx.drawImage(T.tallFront[anim3], cx * TILE - ox, cy * TILE - oy, TILE, TILE);
       }
-      if (typeof myBreadUntil !== 'undefined' && myBreadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') drawBreadSplatOnFace(ctx, sx, sy + yOff, myBreadUntil, tick);
+      if (typeof myBreadUntil !== 'undefined' && myBreadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') drawBreadSplatOnFace(ctx, sx, sy + yOff + battleBob, myBreadUntil, tick);
       drawNameplate(sx + 16, sy - 17 + yOff, profile.displayName.split(' ').slice(-1)[0], 'rgba(29,78,216,0.9)', '#fef08a');
+      if (heroInBattle && typeof drawInBattleBadgeOver === 'function') drawInBattleBadgeOver(ctx, sx, sy, myActivity, tick, yOff);
       if (myChatText && Date.now() < myChatUntil) drawChatBubble(sx + 16, sy - 18 + yOff, myChatText);
       if (typeof myEmote !== 'undefined' && myEmote && typeof drawEmoteBubble === 'function') drawEmoteBubble(ctx, sx + 16, sy - 18 + yOff, myEmote, tick);
     }
@@ -8294,9 +8352,14 @@ function spawnSocialBurst(wx, wy, cols, count = 16) {
 }
 
 function getSocialExtraState() {
+  const inPvp = Boolean(pvpState && pvpState.status === 'playing');
   return {
     breadUntil: myBreadUntil > Date.now() ? myBreadUntil : 0,
-    pose: typeof myPose !== 'undefined' ? myPose : 'idle'
+    pose: typeof myPose !== 'undefined' ? myPose : 'idle',
+    pvpOpp: inPvp ? pvpState.oppHandle : null,
+    pvpSide: inPvp ? (pvpState.isHost ? 'left' : 'right') : null,
+    pvpDeskX: (inPvp && typeof pvpState.deskX === 'number') ? pvpState.deskX : null,
+    pvpDeskY: (inPvp && typeof pvpState.deskY === 'number') ? pvpState.deskY : null
   };
 }
 
@@ -8585,9 +8648,10 @@ function sendPvpInvite(targetHandle, mode) {
   const modeLabel = mode === 'mixed' ? 'Trộn 4 Tuyến (Gói 100%)' : (mode === 'mine' ? getCourse().shortTitle : (COURSES.find(c => c.slug === rp.courseSlug)?.shortTitle || 'Tuyến bạn kia'));
 
   pvpState = {
-    matchId, status: 'waiting',
+    matchId, status: 'waiting', isHost: true,
     oppHandle: rp.handle, oppName: rp.displayName,
     modeLabel, deck,
+    deskX: save.px, deskY: save.py,
     idx: 0, myScore: 0, oppScore: 0, myDone: false, oppDone: false,
     answeredCurrent: false, timeLeft: 20, rewarded: false
   };
@@ -8604,6 +8668,9 @@ function sendPvpInvite(targetHandle, mode) {
       fromHandle: profile.handle,
       fromName: profile.displayName,
       targetHandle: rp.handle,
+      hostZoneId: save.zoneId,
+      hostX: save.px,
+      hostY: save.py,
       modeLabel,
       deck
     }
@@ -8640,14 +8707,20 @@ function respondPvpInvite(accept) {
     rtChannel.send({ type: 'broadcast', event: 'pvp_decline', payload: { matchId: inv.matchId, fromHandle: profile.handle, fromName: profile.displayName, targetHandle: inv.fromHandle } });
     return;
   }
+  const sameZone = inv.hostZoneId === save.zoneId && typeof inv.hostX === 'number' && typeof inv.hostY === 'number';
+  const deskX = sameZone ? Math.round((inv.hostX + save.px) / 2) : save.px;
+  const deskY = sameZone ? Math.round((inv.hostY + save.py) / 2) : save.py;
   pvpState = {
-    matchId: inv.matchId, status: 'playing',
+    matchId: inv.matchId, status: 'playing', isHost: false,
     oppHandle: inv.fromHandle, oppName: inv.fromName,
     modeLabel: inv.modeLabel, deck: inv.deck,
+    deskX, deskY,
     idx: 0, myScore: 0, oppScore: 0, myDone: false, oppDone: false,
     answeredCurrent: false, timeLeft: 20, rewarded: false
   };
-  rtChannel.send({ type: 'broadcast', event: 'pvp_accept', payload: { matchId: inv.matchId, fromHandle: profile.handle, targetHandle: inv.fromHandle } });
+  if (typeof myActivity !== 'undefined') myActivity = 'pvp';
+  rtChannel.send({ type: 'broadcast', event: 'pvp_accept', payload: { matchId: inv.matchId, fromHandle: profile.handle, targetHandle: inv.fromHandle, deskX, deskY, guestZoneId: save.zoneId } });
+  if (typeof broadcastMyState === 'function') broadcastMyState();
   SFX.encounter();
   if (typeof BGM !== 'undefined') BGM.setTrack('boss');
   openModal('modal-pvp');
@@ -8755,6 +8828,8 @@ function closePvpModal(forfeit = false) {
     });
   }
   pvpState = null;
+  if (typeof myActivity !== 'undefined' && myActivity === 'pvp') myActivity = 'idle';
+  if (typeof broadcastMyState === 'function') broadcastMyState();
   closeModal('modal-pvp');
   if (typeof BGM !== 'undefined') BGM.syncContext({ z: getZone(), battleOpen, btl, examModalOpen, dn: getDayNightState() });
 }
@@ -8887,6 +8962,12 @@ function registerSocialChannelEvents(ch) {
       if (!payload || payload.targetHandle !== profile.handle) return;
       if (!pvpState || pvpState.matchId !== payload.matchId) return;
       pvpState.status = 'playing';
+      if (payload.guestZoneId === save.zoneId && typeof payload.deskX === 'number') {
+        pvpState.deskX = payload.deskX;
+        pvpState.deskY = payload.deskY;
+      }
+      if (typeof myActivity !== 'undefined') myActivity = 'pvp';
+      if (typeof broadcastMyState === 'function') broadcastMyState();
       SFX.encounter();
       if (typeof BGM !== 'undefined') BGM.setTrack('boss');
       startPvpQuestionTimer();
@@ -9010,6 +9091,180 @@ function drawSocialProjectiles(ctx, ox, oy, dt60) {
     ctx.fillRect(Math.round(pt.x - ox), Math.round(pt.y - oy), pt.sz, pt.sz);
   }
   ctx.globalAlpha = 1;
+}
+
+// =========================================================================
+// 8. LIVE OVERWORLD BATTLE ANIMATIONS & 16-BIT PVP FACE-TO-FACE DESK!
+// =========================================================================
+function drawInBattleAuraUnder(ctx, sx, sy, status, tickNow) {
+  if (status !== 'boss' && status !== 'wild' && status !== 'pvp') return;
+  const isBoss = status === 'boss';
+  const isPvp = status === 'pvp';
+  const pulse = 0.5 + 0.5 * Math.sin(tickNow * 0.22);
+  const radX = 16 + pulse * 4;
+  const radY = 6 + pulse * 1.6;
+  ctx.save();
+  ctx.fillStyle = isBoss
+    ? `rgba(239, 68, 68, ${(0.22 + pulse * 0.22).toFixed(2)})`
+    : (isPvp ? `rgba(56, 189, 248, ${(0.24 + pulse * 0.22).toFixed(2)})` : `rgba(34, 197, 94, ${(0.22 + pulse * 0.2).toFixed(2)})`);
+  ctx.beginPath();
+  ctx.ellipse(sx + 16, sy + 26, radX, radY, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = isBoss ? '#facc15' : (isPvp ? '#38bdf8' : '#86efac');
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(sx + 16, sy + 26, radX, radY, 0, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Rising pixel battle sparks around fighter
+  for (let i = 0; i < 3; i++) {
+    const p = ((tickNow * 0.9 + i * 16) % 48) / 48;
+    const ang = i * 2.1 + tickNow * 0.08;
+    const px = Math.round(sx + 16 + Math.cos(ang) * (13 + p * 4));
+    const py = Math.round(sy + 20 - p * 32);
+    ctx.fillStyle = i % 2 === 0 ? '#fef08a' : (isBoss ? '#fb7185' : (isPvp ? '#38bdf8' : '#4ade80'));
+    ctx.globalAlpha = Math.sin(p * Math.PI);
+    ctx.fillRect(px, py, 3, 3);
+  }
+  ctx.restore();
+}
+
+function drawInBattleBadgeOver(ctx, sx, sy, status, tickNow, yOff = 0) {
+  if (status !== 'boss' && status !== 'wild' && status !== 'pvp') return;
+  const isBoss = status === 'boss';
+  const isPvp = status === 'pvp';
+  const bob = Math.round(Math.sin(tickNow * 0.22) * 2.5);
+  const blink = Math.floor(tickNow / 14) % 2 === 0;
+  const label = isPvp ? '⚡ PVP 1V1' : (isBoss ? '⚔️ IN BATTLE' : '🌿 IN BATTLE');
+
+  ctx.save();
+  ctx.font = '900 9px Consolas, monospace';
+  const tw = Math.max(66, Math.ceil(ctx.measureText(label).width) + 14);
+  const bx = Math.round(sx + 16 - tw / 2);
+  const by = Math.round(sy - 47 + yOff + bob);
+  // Crisp 16-bit stepped dark outline + vivid battle banner
+  ctx.fillStyle = '#020617';
+  ctx.fillRect(bx - 2, by - 2, tw + 4, 18);
+  ctx.fillStyle = isBoss ? (blink ? '#dc2626' : '#991b1b') : (isPvp ? (blink ? '#1d4ed8' : '#1e3a8a') : (blink ? '#15803d' : '#166534'));
+  ctx.fillRect(bx, by, tw, 14);
+  ctx.strokeStyle = blink ? '#facc15' : '#fef08a';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(bx, by, tw, 14);
+  ctx.fillStyle = '#fef9c3';
+  ctx.textAlign = 'center';
+  ctx.fillText(label, Math.round(sx + 16), by + 10);
+  ctx.restore();
+}
+
+function drawPixelDeskLaptop(ctx, lx, ly, facingRight, tickNow) {
+  const O = '#17152e';
+  const glow = Math.floor(tickNow / 8) % 2 === 0 ? '#38bdf8' : '#7dd3fc';
+  // Keyboard base
+  ctx.fillStyle = O; ctx.fillRect(lx, ly + 8, 16, 5);
+  ctx.fillStyle = '#94a3b8'; ctx.fillRect(lx + 1, ly + 9, 14, 3);
+  // Tilted screen facing the seated player
+  const scrX = facingRight ? lx + 11 : lx;
+  ctx.fillStyle = O; ctx.fillRect(scrX, ly, 5, 10);
+  ctx.fillStyle = '#334155'; ctx.fillRect(scrX + 1, ly + 1, 3, 8);
+  // Bright screen glow facing inward toward the player
+  const glowX = facingRight ? scrX - 2 : scrX + 5;
+  ctx.fillStyle = glow;
+  ctx.globalAlpha = 0.55;
+  ctx.fillRect(glowX, ly + 2, 2, 6);
+  ctx.globalAlpha = 1;
+}
+
+function drawPvpDeskPair(ctx, leftP, rightP, deskWx, deskWy, ox, oy, tickNow) {
+  const cx = Math.round(deskWx * 32 + 16 - ox);
+  const cy = Math.round(deskWy * 32 + 16 - oy);
+  const O = '#17152e';
+  const tapL = Math.floor(tickNow / 5) % 2;
+  const tapR = Math.floor((tickNow + 2) / 5) % 2;
+
+  ctx.save();
+  // 1. Ambient battle ring around the PvP table
+  const pulse = 0.5 + 0.5 * Math.sin(tickNow * 0.2);
+  ctx.fillStyle = `rgba(56, 189, 248, ${(0.16 + pulse * 0.14).toFixed(2)})`;
+  ctx.beginPath(); ctx.ellipse(cx, cy + 12, 52, 16, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(cx, cy + 12, 52, 16, 0, 0, Math.PI * 2); ctx.stroke();
+
+  // 2. Left & Right Pixel Chairs
+  ctx.fillStyle = O;
+  ctx.fillRect(cx - 45, cy - 2, 14, 18);
+  ctx.fillRect(cx + 31, cy - 2, 14, 18);
+  ctx.fillStyle = '#475569';
+  ctx.fillRect(cx - 43, cy, 10, 14);
+  ctx.fillRect(cx + 33, cy, 10, 14);
+
+  // 3. Two Seated Players Facing Each Other across the Computer Desk!
+  const drawSeatedSide = (p, px, py, dir, tap) => {
+    const frames = p.isMe ? getMyHeroFrames() : getFramesForAvatar(p.avatarCfg, p.preset);
+    const sp = frames[dir][0];
+    ctx.drawImage(sp, 0, 0, sp.width, Math.floor(sp.height * 0.8), px - 20, py - 24 + tap, 40, 38);
+    if (p.breadUntil && p.breadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') {
+      drawBreadSplatOnFace(ctx, px - 16, py - 6 + tap, p.breadUntil, tickNow);
+    }
+    const shortName = (p.displayName || 'Player').split(' ').slice(-1)[0];
+    drawNameplate(px, py - 28, shortName, p.isMe ? 'rgba(29,78,216,0.92)' : 'rgba(16,185,129,0.92)', p.isMe ? '#fef08a' : '#fff');
+  };
+  drawSeatedSide(leftP, cx - 32, cy + 6, 'right', tapL);
+  drawSeatedSide(rightP, cx + 32, cy + 6, 'left', tapR);
+
+  // 4. Shared 16-Bit Wooden Computer Table right between them!
+  const tw = 44, th = 26, tx = cx - tw / 2, ty = cy - 4;
+  ctx.fillStyle = 'rgba(2, 6, 23, 0.35)'; ctx.fillRect(tx - 2, ty + th - 2, tw + 4, 6);
+  ctx.fillStyle = O; ctx.fillRect(tx, ty, tw, th);
+  ctx.fillStyle = '#d97706'; ctx.fillRect(tx + 2, ty + 2, tw - 4, 14);
+  ctx.fillStyle = '#fde68a'; ctx.fillRect(tx + 3, ty + 3, tw - 6, 4);
+  ctx.fillStyle = '#92400e'; ctx.fillRect(tx + 2, ty + 16, tw - 4, 8);
+  // Table legs
+  ctx.fillStyle = O; ctx.fillRect(tx + 2, ty + th - 2, 6, 6); ctx.fillRect(tx + tw - 8, ty + th - 2, 6, 6);
+
+  // 5. Two Glowing Laptops Back-to-Back on the Desk!
+  drawPixelDeskLaptop(ctx, tx + 4, ty - 6, true, tickNow);
+  drawPixelDeskLaptop(ctx, tx + tw - 20, ty - 6, false, tickNow);
+
+  // 6. Crackling VS Electric Spark & Code Bits between the two monitors!
+  const sparkY = Math.round(ty - 8 + Math.sin(tickNow * 0.35) * 3);
+  ctx.fillStyle = Math.floor(tickNow / 6) % 2 === 0 ? '#facc15' : '#38bdf8';
+  ctx.font = 'bold 12px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('⚡', cx, sparkY);
+  const codeRise = (tickNow * 0.45) % 18;
+  ctx.fillStyle = '#4ade80'; ctx.font = 'bold 8px Consolas, monospace';
+  ctx.fillText(Math.floor(tickNow / 16) % 2 === 0 ? '</>' : 'VS', cx, ty - 14 - codeRise);
+
+  // 7. Crisp Flashing "⚔️ PVP 1V1 • IN BATTLE" Banner above the desk!
+  const bob = Math.round(Math.sin(tickNow * 0.2) * 2);
+  const blink = Math.floor(tickNow / 14) % 2 === 0;
+  const lbl = '⚔️ PVP 1V1 • IN BATTLE';
+  ctx.font = '900 9px Consolas, monospace';
+  const bw = Math.ceil(ctx.measureText(lbl).width) + 14;
+  const bx = Math.round(cx - bw / 2), by = Math.round(cy - 54 + bob);
+  ctx.fillStyle = '#020617'; ctx.fillRect(bx - 2, by - 2, bw + 4, 18);
+  ctx.fillStyle = blink ? '#1d4ed8' : '#7c3aed'; ctx.fillRect(bx, by, bw, 14);
+  ctx.strokeStyle = blink ? '#facc15' : '#38bdf8'; ctx.lineWidth = 1.5; ctx.strokeRect(bx, by, bw, 14);
+  ctx.fillStyle = '#fef9c3'; ctx.textAlign = 'center'; ctx.fillText(lbl, cx, by + 10);
+  ctx.restore();
+}
+
+function drawPvpSoloDesk(ctx, p, sx, sy, tickNow) {
+  const O = '#17152e';
+  const tap = Math.floor(tickNow / 5) % 2;
+  drawInBattleAuraUnder(ctx, sx, sy, 'pvp', tickNow);
+  const frames = p.isMe ? getMyHeroFrames() : getFramesForAvatar(p.avatarCfg, p.preset);
+  const sp = frames.down[0];
+  ctx.drawImage(sp, 0, 0, sp.width, Math.floor(sp.height * 0.8), sx - 4, sy - 10 + tap, 40, 38);
+  // Small wooden desk + glowing laptop right in front!
+  ctx.fillStyle = O; ctx.fillRect(sx - 2, sy + 16, 36, 14);
+  ctx.fillStyle = '#d97706'; ctx.fillRect(sx, sy + 18, 32, 10);
+  ctx.fillStyle = '#fde68a'; ctx.fillRect(sx + 1, sy + 19, 30, 3);
+  if (typeof POSE_LAPTOP_SPRITE !== 'undefined' && POSE_LAPTOP_SPRITE) {
+    ctx.drawImage(POSE_LAPTOP_SPRITE, sx + 6, sy + 10, 22, 15);
+  }
+  const shortName = (p.displayName || 'Player').split(' ').slice(-1)[0];
+  drawNameplate(sx + 16, sy - 17, '⚡ ' + shortName, p.isMe ? 'rgba(29,78,216,0.92)' : 'rgba(16,185,129,0.92)', p.isMe ? '#fef08a' : '#fff');
+  drawInBattleBadgeOver(ctx, sx, sy, 'pvp', tickNow, 0);
 }
 
 // =========================================================================

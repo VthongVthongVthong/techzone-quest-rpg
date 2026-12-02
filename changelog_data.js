@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.2.8';
+  const APP_VERSION = '0.2.9';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.2.9',
+      date: '02/12/2026',
+      title: 'Tắt Gợi Ý Autofill Chrome Trên Chat + Cảnh Ngồi Bàn Máy Tính PvP & Animation IN BATTLE',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: 'Chặn triệt để bảng gợi ý tự động điền (Chrome Autofill) hiện đè lên khi di chuột vào ô Chat nhóm và ô Tìm người Online!' },
+        { tag: 'MỚI', text: 'Khi 2 người chơi đấu PvP 1v1 trên cùng Zone, cả bản đồ sẽ thấy 2 người ngồi đối diện nhau qua bàn máy tính 16-bit có 2 laptop phát sáng, tia điện ⚡ VS và biểu ngữ nhấp nháy [⚔️ PVP 1V1 • IN BATTLE]!' },
+        { tag: 'MỚI', text: 'Người chơi đang đánh Boss hoặc săn Quái trong bụi cỏ nay có vòng hào quang chiến đấu nhấp nhô, tia lửa pixel và bảng [⚔️ IN BATTLE] / [🌿 IN BATTLE] nổi trên đầu!' }
+      ]
+    },
     {
       version: '0.2.8',
       date: '02/12/2026',
       title: 'Giọng Đọc AI Clone Bằng Viterbox Cho Câu Hỏi & Giải Thích Đúng/Sai',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Tích hợp giọng đọc tiếng Việt clone bằng Viterbox cho toàn bộ câu hỏi chiến đấu (Bụi Cỏ, Boss, Phòng Thi Thử) và giải thích chi tiết mỗi khi trả lời Đúng hoặc Sai!' },
         { tag: 'MỚI', text: 'Thêm nút bật/tắt [🎙️ Giọng Đọc: Bật / Tắt] ngay trong ⚙️ Cài Đặt (lưu tự động), kèm nút [🔊 Nghe] / [🔊 Nghe Giải Thích] để bấm nghe lại bất cứ lúc nào!' },
