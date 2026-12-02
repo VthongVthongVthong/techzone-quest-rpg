@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.2.1';
+  const APP_VERSION = '0.2.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.2.2',
+      date: '02/12/2026',
+      title: 'Nâng Cấp Pixel Cỏ & Bụi Cỏ Rậm 16-Bit + Khung Chat Pixel Cổ Điển',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Vẽ lại toàn bộ cỏ nền (4 biến thể có cụm lá chữ V đổ bóng, cỏ 3 lá, nụ hoa tí hon & mảng nền hữu cơ) và bụi cỏ cao rậm kiểu Pokémon B2W2 với các bụi lá cong đung đưa 3 khung hình!' },
+        { tag: 'MỚI', text: 'Thiết kế lại Khung Chat Nhóm chuẩn 16-bit Pixel RPG cổ điển: viền bậc thang vuông góc (0px border-radius), sọc scanline nhẹ, icon chat pixel, font monospace sắc nét và nút [GỬI ▶] chuẩn retro!' }
+      ]
+    },
     {
       version: '0.2.1',
       date: '02/12/2026',
       title: 'Tự Động Cập Nhật Không Cần Ctrl+F5 (Web & App .exe)',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Hệ thống kiểm tra phiên bản tự động (version.json + mã build ?v=... cho mọi file JS): từ giờ mở game hoặc TechZoneQuest.exe sẽ tự tải bản mới nhất mà không cần nhấn Ctrl+F5!' },
         { tag: 'MỚI', text: 'Nếu đang chơi mà có bản vá mới, thanh thông báo 🚀 Có bản mới + nút [🔄 Cập Nhật Ngay] tự hiện ở giữa trên cùng (tự lưu tiến độ lên DB rồi tải lại an toàn).' }
