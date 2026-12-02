@@ -8,10 +8,10 @@
   <meta http-equiv="Expires" content="0" />
   <title>TechZone Quest</title>
   <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="./manifest.json?v=0.2.2-mx65il0q" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.2.2-mx65il0q" />
+  <link rel="manifest" href="./manifest.json?v=0.2.3-mx65uci6" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.2.3-mx65uci6" />
   <script>
-    window.APP_BUILD_ID = "0.2.2-mx65il0q";
+    window.APP_BUILD_ID = "0.2.3-mx65uci6";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1763,15 +1763,15 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.2.2-mx65il0q so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.2.3-mx65uci6 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.2.2-mx65il0q"></script>
-<script src="./courses_data.js?v=0.2.2-mx65il0q"></script>
-<script src="./exam_bank.js?v=0.2.2-mx65il0q"></script>
-<script src="./member_db_guides.js?v=0.2.2-mx65il0q"></script>
-<script src="./code_previews.js?v=0.2.2-mx65il0q"></script>
-<script src="./changelog_data.js?v=0.2.2-mx65il0q"></script>
-<script src="./world_map_ui.js?v=0.2.2-mx65il0q"></script>
+<script src="./config.js?v=0.2.3-mx65uci6"></script>
+<script src="./courses_data.js?v=0.2.3-mx65uci6"></script>
+<script src="./exam_bank.js?v=0.2.3-mx65uci6"></script>
+<script src="./member_db_guides.js?v=0.2.3-mx65uci6"></script>
+<script src="./code_previews.js?v=0.2.3-mx65uci6"></script>
+<script src="./changelog_data.js?v=0.2.3-mx65uci6"></script>
+<script src="./world_map_ui.js?v=0.2.3-mx65uci6"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -1911,6 +1911,7 @@ function setBgmEnabled(on) {
 
 const SFX = {
   step: () => { tone(165, 0.04, 'triangle', 0.14, 0, 900); noiseBurst(0.025, 0.04, 0, 700); },
+  splash: () => { noiseBurst(0.11, 0.22, 0, 1450); tone(310, 0.06, 'sine', 0.16, 0, 1600); tone(520, 0.08, 'sine', 0.14, 0.045, 2200); },
   rustle: () => { noiseBurst(0.07, 0.14, 0, 2600); tone(340, 0.05, 'triangle', 0.11, 0.02, 1600); },
   door: () => { tone(440, 0.08, 'triangle', 0.24, 0, 2200); tone(587, 0.09, 'triangle', 0.24, 0.06, 2200); tone(880, 0.14, 'triangle', 0.22, 0.12, 2400); },
   alert: () => { tone(987, 0.08, 'square', 0.24, 0, 3200); tone(1318, 0.18, 'square', 0.26, 0.08, 3400); },
@@ -3250,6 +3251,30 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     ctx.fillStyle = readyCol; ctx.font = 'bold 10px Segoe UI, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText(bossReady ? '⚔️ ĐẤU TRƯỜNG BOSS (MỞ)' : '🔒 CỔNG BOSS (TÍCH LŨY)', sx + w / 2, sy + 14);
   }
+}
+
+let _structFadeCv = null;
+function drawStructureWithAlpha(ctx, st, sx, sy, tick, bossReady, alpha = 1) {
+  if (alpha >= 0.99 || typeof document === 'undefined') {
+    drawStructure(ctx, st, sx, sy, tick, bossReady);
+    return;
+  }
+  const padX = 16, padY = 48;
+  const cw = (st.w || 6) * 32 + padX * 2;
+  const ch = (st.h || 4) * 32 + padY + 20;
+  if (!_structFadeCv || _structFadeCv.width < cw || _structFadeCv.height < ch) {
+    _structFadeCv = document.createElement('canvas');
+    _structFadeCv.width = Math.max(240, cw);
+    _structFadeCv.height = Math.max(200, ch);
+  }
+  const fctx = _structFadeCv.getContext('2d');
+  fctx.imageSmoothingEnabled = false;
+  fctx.clearRect(0, 0, _structFadeCv.width, _structFadeCv.height);
+  drawStructure(fctx, st, padX, padY, tick, bossReady);
+  ctx.save();
+  ctx.globalAlpha = Math.max(0.15, Math.min(1, alpha));
+  ctx.drawImage(_structFadeCv, 0, 0, cw, ch, sx - padX, sy - padY, cw, ch);
+  ctx.restore();
 }
 
 // --- 2G. REAL-TIME DAY/NIGHT ATMOSPHERE ENGINE (Đêm → Bình Minh → Sáng → Hoàng Hôn → Đêm) ---
@@ -5318,15 +5343,20 @@ document.addEventListener('fullscreenchange', () => {
 });
 document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
 
-function spawnStepParticles(wx, wy, isTallGrass, theme) {
-  const count = isTallGrass ? 8 : 3;
+function spawnStepParticles(wx, wy, terrain, theme) {
+  const isWater = terrain === 'water';
+  const isTallGrass = terrain === true || terrain === 'tall';
+  const count = isWater ? 9 : (isTallGrass ? 8 : 3);
   for (let i = 0; i < count; i++) {
     stepParticles.push({
-      x: wx + 16 + (Math.random() - 0.5) * 14, y: wy + 24 + (Math.random() - 0.5) * 6,
-      vx: (Math.random() - 0.5) * (isTallGrass ? 2.4 : 1.1), vy: -(0.8 + Math.random() * (isTallGrass ? 2.2 : 1.0)),
-      life: isTallGrass ? 22 : 14, maxLife: isTallGrass ? 22 : 14,
-      col: isTallGrass ? (i % 2 === 0 ? (theme.tallHi || '#86efac') : (theme.tallMid || '#22c55e')) : 'rgba(255,255,255,0.75)',
-      sz: isTallGrass ? 4 : 3
+      x: wx + 16 + (Math.random() - 0.5) * (isWater ? 18 : 14),
+      y: wy + (isWater ? 19 : 24) + (Math.random() - 0.5) * 6,
+      vx: (Math.random() - 0.5) * (isWater ? 2.6 : (isTallGrass ? 2.4 : 1.1)),
+      vy: -(0.8 + Math.random() * (isWater ? 2.4 : (isTallGrass ? 2.2 : 1.0))),
+      life: isWater ? 20 : (isTallGrass ? 22 : 14),
+      maxLife: isWater ? 20 : (isTallGrass ? 22 : 14),
+      col: isWater ? (i % 3 === 0 ? '#ffffff' : (i % 3 === 1 ? '#bae6fd' : '#38bdf8')) : (isTallGrass ? (i % 2 === 0 ? (theme.tallHi || '#86efac') : (theme.tallMid || '#22c55e')) : 'rgba(255,255,255,0.75)'),
+      sz: isWater ? (i % 2 === 0 ? 4 : 3) : (isTallGrass ? 4 : 3)
     });
   }
 }
@@ -5409,9 +5439,16 @@ function isStructureBlocking(z, x, y) {
   for (const st of z.structures) {
     if (st.walkable) continue;
     if (st.doorX === x && st.doorY === y) continue;
-    if (x >= st.x && x < st.x + st.w && y >= st.y && y < st.y + st.h) return true;
+    // Allow walking behind the upper roof overhang row (st.y) of tall buildings!
+    const blockStartY = st.h >= 3 ? st.y + 1 : st.y;
+    if (x >= st.x && x < st.x + st.w && y >= blockStartY && y < st.y + st.h) return true;
   }
   return false;
+}
+
+function isEntityBehindStructure(st, ex, ey) {
+  if (!st || st.walkable) return false;
+  return ex >= st.x - 0.65 && ex <= st.x + st.w - 0.35 && ey >= st.y - 1.15 && ey < st.y + st.h - 1.05;
 }
 
 function isSolid(x, y) {
@@ -5421,7 +5458,7 @@ function isSolid(x, y) {
   if (z.isClassroom) { if (['W', 'I', 'C', 'M', 'D', 'P', 'S'].includes(ch)) return true; }
   else if (z.isIndoor) { if (['W', 'I', 'B', 'K', 'S', 'V', 'P'].includes(ch)) return true; }
   else {
-    if (['#', '~', 'O', '-', 'L', 'T'].includes(ch)) return true;
+    if (['#', '-', 'L', 'T'].includes(ch)) return true;
     if (ch === 'G' && !save.badges[z.id]) return true;
     if (isStructureBlocking(z, x, y)) return true;
   }
@@ -5451,12 +5488,14 @@ function startStep(dir) {
   if (!isSolid(nx, ny)) {
     if (typeof clearMyPoseOnMove === 'function') clearMyPoseOnMove();
     const running = Boolean(keysHeld['ShiftLeft'] || keysHeld['ShiftRight'] || autoPath.steps.length > 0);
-    const stepMs = running ? 95 : 140;
+    const nextCh = z.map[ny][nx];
+    const inWater = !z.isIndoor && (nextCh === '~' || nextCh === 'O');
+    const inTall = !z.isIndoor && nextCh === '"';
+    const stepMs = inWater ? (running ? 120 : 175) : (running ? 95 : 140);
     moveAnim = { active: true, fromX: save.px, fromY: save.py, toX: nx, toY: ny, t: 0, dur: stepMs, stepIdx: (moveAnim.stepIdx + 1) % 4 };
     save.px = nx; save.py = ny;
-    const inTall = !z.isIndoor && z.map[ny][nx] === '"';
-    spawnStepParticles(nx * TILE, ny * TILE, inTall, z.theme);
-    if (inTall) SFX.rustle(); else SFX.step();
+    spawnStepParticles(nx * TILE, ny * TILE, inWater ? 'water' : inTall, z.theme);
+    if (inWater) SFX.splash(); else if (inTall) SFX.rustle(); else SFX.step();
     broadcastMyState();
   }
 }
@@ -5977,7 +6016,7 @@ function drawWorld(dt60 = 1) {
         ctx.fillStyle = open ? '#facc15' : '#64748b'; ctx.fillRect(-5, -5, 10, 10); ctx.restore();
       }
     }
-    if (z.structures) z.structures.forEach(st => drawStructure(ctx, st, st.x * TILE - ox, st.y * TILE - oy, tick, m.ready));
+    if (z.structures) z.structures.forEach(st => { if (st.walkable) drawStructure(ctx, st, st.x * TILE - ox, st.y * TILE - oy, tick, m.ready); });
     // Visible glowing West Return Gate indicator for outdoor warps back to previous Zone
     if (z.warps) {
       z.warps.forEach(wp => {
@@ -6053,22 +6092,40 @@ function drawWorld(dt60 = 1) {
     ctx.restore();
   }
 
-  // Smoothly interpolate remote multiplayer friends & collect Y-sorted entities
+  // Smoothly interpolate remote multiplayer friends & collect Y-sorted entities + buildings
   const entities = [];
+  const activePeers = [];
   z.npcs.forEach(n => entities.push({ type: 'npc', y: n.y, obj: n }));
   if (z.boss) entities.push({ type: 'boss', y: z.boss.y, obj: z.boss });
+  if (!z.isIndoor && z.structures) {
+    z.structures.forEach(st => {
+      if (!st.walkable) entities.push({ type: 'struct', y: st.y + st.h - 1.05, obj: st });
+    });
+  }
   Object.values(remotePlayers).forEach(rp => {
     if (Date.now() - rp.lastSeen > 45000) return;
     rp.rx += (rp.px - rp.rx) * 0.25;
     rp.ry += (rp.py - rp.ry) * 0.25;
-    if (rp.zoneId === save.zoneId) entities.push({ type: 'peer', y: rp.ry, obj: rp });
+    if (rp.zoneId === save.zoneId) {
+      activePeers.push(rp);
+      entities.push({ type: 'peer', y: rp.ry, obj: rp });
+    }
   });
   entities.push({ type: 'hero', y: ry });
   entities.sort((a, b) => a.y - b.y);
 
   const m = getZoneMastery(z);
   entities.forEach(ent => {
-    if (ent.type === 'npc') {
+    if (ent.type === 'struct') {
+      const st = ent.obj;
+      const heroBehind = isEntityBehindStructure(st, rx, ry);
+      const peerBehind = !heroBehind && activePeers.some(rp => isEntityBehindStructure(st, rp.rx, rp.ry));
+      const targetA = heroBehind ? 0.38 : (peerBehind ? 0.56 : 1.0);
+      if (typeof st._alpha !== 'number') st._alpha = 1.0;
+      st._alpha += (targetA - st._alpha) * Math.min(1, 0.22 * dt60);
+      if (Math.abs(st._alpha - targetA) < 0.01) st._alpha = targetA;
+      drawStructureWithAlpha(ctx, st, st.x * TILE - ox, st.y * TILE - oy, tick, m.ready, st._alpha);
+    } else if (ent.type === 'npc') {
       const n = ent.obj, sx = n.x * TILE - ox, sy = n.y * TILE - oy;
       ctx.drawImage(getNpcSprite(n.id), sx - 4, sy - 18, 40, 48);
       drawNameplate(sx + 16, sy - 17, n.name);
@@ -6095,31 +6152,39 @@ function drawWorld(dt60 = 1) {
       const rp = ent.obj, sx = Math.round(rp.rx * TILE - ox), sy = Math.round(rp.ry * TILE - oy);
       const pFrames = getFramesForAvatar(rp.avatarCfg, rp.preset);
       const isPeerMoving = Math.abs(rp.px - rp.rx) + Math.abs(rp.py - rp.ry) > 0.08;
-      if (typeof drawCharacterWithPose === 'function') {
+      const peerSwim = typeof isWaterTileAt === 'function' && isWaterTileAt(z, rp.rx, rp.ry);
+      const yOff = peerSwim ? 10 : 0;
+      if (peerSwim && typeof drawSwimmingCharacter === 'function') {
+        drawSwimmingCharacter(ctx, pFrames, rp.dir || 'down', rp.stepIdx || 0, sx, sy, tick, isPeerMoving);
+      } else if (typeof drawCharacterWithPose === 'function') {
         drawCharacterWithPose(ctx, pFrames, rp.dir || 'down', rp.stepIdx || 0, isPeerMoving ? 'idle' : (rp.pose || 'idle'), sx, sy, tick);
       } else {
         ctx.drawImage(pFrames[rp.dir || 'down'][rp.stepIdx || 0], sx - 4, sy - 18, 40, 48);
       }
       const stIcon = rp.status === 'boss' ? '⚔️ ' : (rp.status === 'wild' ? '🌿 ' : (rp.status === 'code' ? '📚 ' : ''));
-      if (rp.breadUntil && rp.breadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') drawBreadSplatOnFace(ctx, sx, sy, rp.breadUntil, tick);
-      drawNameplate(sx + 16, sy - 17, stIcon + rp.displayName.split(' ').slice(-1)[0], 'rgba(16,185,129,0.92)', '#fff');
-      if (rp.chatText && Date.now() < rp.chatUntil) drawChatBubble(sx + 16, sy - 18, rp.chatText);
-      if (rp.emote && typeof drawEmoteBubble === 'function') drawEmoteBubble(ctx, sx + 16, sy - 18, rp.emote, tick);
+      if (rp.breadUntil && rp.breadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') drawBreadSplatOnFace(ctx, sx, sy + yOff, rp.breadUntil, tick);
+      drawNameplate(sx + 16, sy - 17 + yOff, stIcon + rp.displayName.split(' ').slice(-1)[0], 'rgba(16,185,129,0.92)', '#fff');
+      if (rp.chatText && Date.now() < rp.chatUntil) drawChatBubble(sx + 16, sy - 18 + yOff, rp.chatText);
+      if (rp.emote && typeof drawEmoteBubble === 'function') drawEmoteBubble(ctx, sx + 16, sy - 18 + yOff, rp.emote, tick);
     } else {
       const sx = Math.round(rx * TILE - ox), sy = Math.round(ry * TILE - oy);
-      if (typeof drawCharacterWithPose === 'function') {
+      const heroSwim = typeof isWaterTileAt === 'function' && isWaterTileAt(z, rx, ry);
+      const yOff = heroSwim ? 10 : 0;
+      if (heroSwim && typeof drawSwimmingCharacter === 'function') {
+        drawSwimmingCharacter(ctx, getMyHeroFrames(), save.dir, frame, sx, sy, tick, moveAnim.active);
+      } else if (typeof drawCharacterWithPose === 'function') {
         drawCharacterWithPose(ctx, getMyHeroFrames(), save.dir, frame, moveAnim.active ? 'idle' : (typeof myPose !== 'undefined' ? myPose : 'idle'), sx, sy, tick);
       } else {
         ctx.drawImage(getMyHeroFrames()[save.dir][frame], sx - 4, sy - 18, 40, 48);
       }
-      if (!z.isIndoor) {
+      if (!z.isIndoor && !heroSwim) {
         const T = ZONE_TILES[z.id], cx = Math.round(rx), cy = Math.round(ry);
         if (cy >= 0 && cy < rows && cx >= 0 && cx < cols && z.map[cy][cx] === '"') ctx.drawImage(T.tallFront[anim3], cx * TILE - ox, cy * TILE - oy, TILE, TILE);
       }
-      if (typeof myBreadUntil !== 'undefined' && myBreadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') drawBreadSplatOnFace(ctx, sx, sy, myBreadUntil, tick);
-      drawNameplate(sx + 16, sy - 17, profile.displayName.split(' ').slice(-1)[0], 'rgba(29,78,216,0.9)', '#fef08a');
-      if (myChatText && Date.now() < myChatUntil) drawChatBubble(sx + 16, sy - 18, myChatText);
-      if (typeof myEmote !== 'undefined' && myEmote && typeof drawEmoteBubble === 'function') drawEmoteBubble(ctx, sx + 16, sy - 18, myEmote, tick);
+      if (typeof myBreadUntil !== 'undefined' && myBreadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') drawBreadSplatOnFace(ctx, sx, sy + yOff, myBreadUntil, tick);
+      drawNameplate(sx + 16, sy - 17 + yOff, profile.displayName.split(' ').slice(-1)[0], 'rgba(29,78,216,0.9)', '#fef08a');
+      if (myChatText && Date.now() < myChatUntil) drawChatBubble(sx + 16, sy - 18 + yOff, myChatText);
+      if (typeof myEmote !== 'undefined' && myEmote && typeof drawEmoteBubble === 'function') drawEmoteBubble(ctx, sx + 16, sy - 18 + yOff, myEmote, tick);
     }
   });
 
@@ -8982,6 +9047,92 @@ function drawCharacterWithPose(ctx, frames, dir, frameIdx, pose, sx, sy, tickNow
   }
 
   ctx.drawImage(sprite, sx - 4, sy - 18, 40, 48);
+}
+
+// =========================================================================
+// 4. 16-BIT PIXEL SWIMMING RENDERER (HERO & ONLINE PEERS IN WATER TILES!)
+// =========================================================================
+function isWaterTileAt(z, rx, ry) {
+  if (!z || z.isIndoor || !z.map) return false;
+  const c = Math.round(rx), r = Math.round(ry);
+  if (r < 0 || r >= z.map.length || c < 0 || c >= z.map[0].length) return false;
+  const ch = z.map[r][c];
+  return ch === '~' || ch === 'O';
+}
+
+function drawSwimmingCharacter(ctx, frames, dir, frameIdx, sx, sy, tickNow, isMoving) {
+  const d = dir || 'down';
+  const sprite = frames[d][isMoving ? (frameIdx || 0) : 0];
+  const waterY = sy + 20;
+  const bob = Math.round(Math.sin(tickNow * (isMoving ? 0.28 : 0.13)) * (isMoving ? 1.8 : 1.3));
+  const phase = Math.floor(tickNow / (isMoving ? 7 : 14)) % 4;
+
+  ctx.save();
+  // 1. Submerged shadow & expanding pixel water ripple ring
+  ctx.fillStyle = 'rgba(14, 116, 144, 0.36)';
+  ctx.beginPath();
+  ctx.ellipse(sx + 16, waterY + 2, 13, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  const ringR = 11 + phase * 2.2;
+  ctx.strokeStyle = phase < 2 ? 'rgba(224, 242, 254, 0.8)' : 'rgba(125, 211, 252, 0.45)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(sx + 16, waterY + 2, ringR, Math.max(3.5, ringR * 0.38), 0, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // 2. Trailing pixel wake foam when swimming
+  if (isMoving) {
+    const wakeOff = (Math.floor(tickNow / 4) % 2) * 2;
+    ctx.fillStyle = 'rgba(224, 242, 254, 0.78)';
+    if (d === 'right') {
+      ctx.fillRect(sx - 4 - wakeOff, waterY - 1, 6, 2);
+      ctx.fillRect(sx - 8 - wakeOff, waterY + 3, 5, 2);
+    } else if (d === 'left') {
+      ctx.fillRect(sx + 30 + wakeOff, waterY - 1, 6, 2);
+      ctx.fillRect(sx + 34 + wakeOff, waterY + 3, 5, 2);
+    } else if (d === 'down') {
+      ctx.fillRect(sx + 6, waterY - 10 - wakeOff, 4, 2);
+      ctx.fillRect(sx + 22, waterY - 10 - wakeOff, 4, 2);
+    } else if (d === 'up') {
+      ctx.fillRect(sx + 6, waterY + 7 + wakeOff, 4, 2);
+      ctx.fillRect(sx + 22, waterY + 7 + wakeOff, 4, 2);
+    }
+  }
+
+  // 3. Upper body & head submerged to chest waterline (top 56% of sprite)
+  const cropRatio = 0.56;
+  const srcH = Math.max(1, Math.floor(sprite.height * cropRatio));
+  const dstH = Math.round(48 * cropRatio);
+  const drawY = waterY - dstH + 2 + bob;
+  ctx.drawImage(sprite, 0, 0, sprite.width, srcH, sx - 4, drawY, 40, dstH);
+
+  // 4. Animated swimming arm strokes & pixel splash droplets while moving
+  if (isMoving) {
+    const stroke = Math.floor(tickNow / 6) % 2;
+    const armX = stroke === 0 ? sx + 2 : sx + 24;
+    const armY = waterY - 4 + (stroke === 0 ? 0 : 1);
+    ctx.fillStyle = '#17152e'; ctx.fillRect(armX, armY, 6, 5);
+    ctx.fillStyle = '#fde0c4'; ctx.fillRect(armX + 1, armY + 1, 4, 3);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(armX - 2, armY - 3, 3, 2);
+    ctx.fillRect(armX + 5, armY - 2, 2, 2);
+    ctx.fillStyle = '#7dd3fc';
+    ctx.fillRect(armX - 3, armY + 1, 2, 2);
+    ctx.fillRect(armX + 6, armY + 1, 2, 2);
+  }
+
+  // 5. Crisp 16-bit shimmering pixel foam collar across the chest waterline
+  const shimmer = Math.floor(tickNow / 8) % 2;
+  ctx.fillStyle = '#0284c7';
+  ctx.fillRect(sx + 4, waterY + 2, 24, 3);
+  ctx.fillStyle = '#7dd3fc';
+  ctx.fillRect(sx + 3 + shimmer, waterY, 26 - shimmer * 2, 3);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(sx + 5 + shimmer, waterY - 1, 6, 2);
+  ctx.fillRect(sx + 13, waterY, 7, 2);
+  ctx.fillRect(sx + 22 - shimmer, waterY - 1, 5, 2);
+  ctx.restore();
 }
 
 </script>

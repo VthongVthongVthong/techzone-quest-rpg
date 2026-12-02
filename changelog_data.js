@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.2.2';
+  const APP_VERSION = '0.2.3';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.2.3',
+      date: '02/12/2026',
+      title: 'Bơi Qua Hồ Nước 16-Bit & Tự Động Mờ Nhà Khi Đi Ra Sau Nhà',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Nhân vật nay có thể bơi tự do qua mọi ao hồ, mặt nước và lá sen (~ / O) bằng cả WASD lẫn Click-to-Walk: thân dưới chìm dưới mặt nước, vòng sóng lan tỏa, vệt rẽ nước, động tác quạt tay tung bọt trắng và âm thanh tùm nước SFX!' },
+        { tag: 'MỚI', text: 'Hỗ trợ đồng bộ hiệu ứng bơi Realtime cho cả đồng đội Online khi cùng bơi trong hồ!' },
+        { tag: 'MỚI', text: 'Khi đi vòng ra phía sau các ngôi nhà (Nhà Thông, FastAPI Lab, Trà Sữa Mart, Phòng Thi Thử), ngôi nhà sẽ tự động giảm opacity mượt mà (còn ~38%) để bạn luôn nhìn rõ nhân vật của mình phía sau!' }
+      ]
+    },
     {
       version: '0.2.2',
       date: '02/12/2026',
       title: 'Nâng Cấp Pixel Cỏ & Bụi Cỏ Rậm 16-Bit + Khung Chat Pixel Cổ Điển',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Vẽ lại toàn bộ cỏ nền (4 biến thể có cụm lá chữ V đổ bóng, cỏ 3 lá, nụ hoa tí hon & mảng nền hữu cơ) và bụi cỏ cao rậm kiểu Pokémon B2W2 với các bụi lá cong đung đưa 3 khung hình!' },
         { tag: 'MỚI', text: 'Thiết kế lại Khung Chat Nhóm chuẩn 16-bit Pixel RPG cổ điển: viền bậc thang vuông góc (0px border-radius), sọc scanline nhẹ, icon chat pixel, font monospace sắc nét và nút [GỬI ▶] chuẩn retro!' }
