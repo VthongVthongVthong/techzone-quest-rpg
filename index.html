@@ -2404,6 +2404,29 @@ function getDayNightState() {
 }
 
 let _dnLightCv = null, _dnLightCtx = null;
+const _dnGlowCache = {};
+function getCachedGlowStamp(rgbStr) {
+  if (_dnGlowCache[rgbStr]) return _dnGlowCache[rgbStr];
+  const sz = 96;
+  const cv = document.createElement('canvas');
+  cv.width = sz; cv.height = sz;
+  const g = cv.getContext('2d');
+  const cx = sz / 2;
+  const rg = g.createRadialGradient(cx, cx, 3, cx, cx, cx);
+  if (rgbStr === 'CUTOUT') {
+    rg.addColorStop(0, 'rgba(0,0,0,1)');
+    rg.addColorStop(0.55, 'rgba(0,0,0,0.45)');
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+  } else {
+    rg.addColorStop(0, `rgba(${rgbStr},1)`);
+    rg.addColorStop(1, `rgba(${rgbStr},0)`);
+  }
+  g.fillStyle = rg;
+  g.fillRect(0, 0, sz, sz);
+  _dnGlowCache[rgbStr] = cv;
+  return cv;
+}
+
 const _dnFireflies = Array.from({ length: 18 }, (_, i) => ({
   x: (i * 53) % 768,
   y: (i * 37) % 480,
@@ -2434,28 +2457,32 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
       ctx.fillStyle = `rgba(12, 18, 46, ${dn.dark * (z.isClassroom ? 0.12 : 0.18)})`;
       ctx.fillRect(0, 0, VIEW_W, VIEW_H);
       const lx = (z.isClassroom ? 8 : 5.5) * TILE - ox, ly = (z.isClassroom ? 4 : 2.5) * TILE - oy;
-      const gr = ctx.createRadialGradient(lx, ly, 12, lx, ly, z.isClassroom ? 180 : 120);
-      gr.addColorStop(0, `rgba(254, 240, 138, ${0.2 * dn.dark})`);
-      gr.addColorStop(1, 'rgba(254, 240, 138, 0)');
-      ctx.fillStyle = gr;
-      ctx.fillRect(lx - 180, ly - 180, 360, 360);
+      const r = z.isClassroom ? 180 : 120;
+      ctx.save();
+      ctx.globalAlpha = 0.2 * dn.dark;
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(getCachedGlowStamp('254,240,138'), lx - r, ly - r, r * 2, r * 2);
+      ctx.restore();
     }
     return dn;
   }
 
-  // Outdoor: build dynamic lighting mask on offscreen canvas
-  if (!_dnLightCv || _dnLightCv.width !== VIEW_W || _dnLightCv.height !== VIEW_H) {
+  // Outdoor: build dynamic lighting mask on a 1/4-res offscreen canvas (16x fewer pixels, zero per-frame gradients!)
+  const SCALE = 4;
+  const lw = Math.ceil(VIEW_W / SCALE), lh = Math.ceil(VIEW_H / SCALE);
+  if (!_dnLightCv || _dnLightCv.width !== lw || _dnLightCv.height !== lh) {
     _dnLightCv = document.createElement('canvas');
-    _dnLightCv.width = VIEW_W;
-    _dnLightCv.height = VIEW_H;
+    _dnLightCv.width = lw;
+    _dnLightCv.height = lh;
     _dnLightCtx = _dnLightCv.getContext('2d');
   }
 
   const lctx = _dnLightCtx;
   lctx.globalCompositeOperation = 'source-over';
-  lctx.clearRect(0, 0, VIEW_W, VIEW_H);
+  lctx.globalAlpha = 1;
+  lctx.clearRect(0, 0, lw, lh);
   lctx.fillStyle = `rgba(${dn.r}, ${dn.g}, ${dn.b}, ${dn.a.toFixed(3)})`;
-  lctx.fillRect(0, 0, VIEW_W, VIEW_H);
+  lctx.fillRect(0, 0, lw, lh);
 
   // Collect light sources when twilight/night deepens
   const lights = [];
@@ -2509,36 +2536,34 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
       lights.push({ x: z.boss.x * TILE + 16 - ox, y: z.boss.y * TILE + 10 - oy, rad: 72, col: '248,113,113', str: 0.62 });
     }
 
-    // Punch soft cutouts in the darkness layer
+    // Punch soft cutouts in the darkness layer using cached stamp (no per-frame gradients!)
+    const cutStamp = getCachedGlowStamp('CUTOUT');
     lctx.globalCompositeOperation = 'destination-out';
     for (const L of lights) {
       if (L.x < -L.rad || L.x > VIEW_W + L.rad || L.y < -L.rad || L.y > VIEW_H + L.rad) continue;
-      const rg = lctx.createRadialGradient(L.x, L.y, 4, L.x, L.y, L.rad);
-      rg.addColorStop(0, `rgba(0,0,0,${(L.str * dn.glow).toFixed(3)})`);
-      rg.addColorStop(0.55, `rgba(0,0,0,${(L.str * dn.glow * 0.45).toFixed(3)})`);
-      rg.addColorStop(1, 'rgba(0,0,0,0)');
-      lctx.fillStyle = rg;
-      lctx.beginPath(); lctx.arc(L.x, L.y, L.rad, 0, Math.PI * 2); lctx.fill();
+      const sx = L.x / SCALE, sy = L.y / SCALE, sr = L.rad / SCALE;
+      lctx.globalAlpha = Math.min(1, L.str * dn.glow);
+      lctx.drawImage(cutStamp, sx - sr, sy - sr, sr * 2, sr * 2);
     }
+    lctx.globalAlpha = 1;
   }
 
-  // Composite darkness/sunset/dawn overlay onto world canvas
-  ctx.drawImage(_dnLightCv, 0, 0);
+  // Composite smooth darkness/sunset/dawn overlay onto world canvas
+  ctx.save();
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(_dnLightCv, 0, 0, VIEW_W, VIEW_H);
 
-  // Additive warm halos around lamps/windows/hero during dusk & night
+  // Additive warm halos around lamps/windows/hero during dusk & night using cached glow stamps
   if (dn.glow > 0.12) {
-    ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     for (const L of lights) {
       if (L.x < -L.rad || L.x > VIEW_W + L.rad || L.y < -L.rad || L.y > VIEW_H + L.rad) continue;
-      const rg = ctx.createRadialGradient(L.x, L.y, 2, L.x, L.y, L.rad * 0.85);
-      rg.addColorStop(0, `rgba(${L.col},${(0.24 * dn.glow * L.str).toFixed(3)})`);
-      rg.addColorStop(1, `rgba(${L.col},0)`);
-      ctx.fillStyle = rg;
-      ctx.beginPath(); ctx.arc(L.x, L.y, L.rad * 0.85, 0, Math.PI * 2); ctx.fill();
+      const r = L.rad * 0.85;
+      ctx.globalAlpha = Math.min(1, 0.24 * dn.glow * L.str);
+      ctx.drawImage(getCachedGlowStamp(L.col), L.x - r, L.y - r, r * 2, r * 2);
     }
-    ctx.restore();
   }
+  ctx.restore();
 
   // Night fireflies + twinkling twilight stars along top rim
   if (dn.dark > 0.45) {
@@ -3591,8 +3616,15 @@ function getCourse() {
 function getHeroFrames(preset) {
   return PRESET_HERO_FRAMES[preset] || PRESET_HERO_FRAMES.thong;
 }
+let _myHeroFramesRef = null, _myHeroFramesPreset = null, _myHeroFramesVal = null;
 function getMyHeroFrames() {
-  return getFramesForAvatar(profile.avatarCfg, profile.preset);
+  if (_myHeroFramesRef === profile.avatarCfg && _myHeroFramesPreset === profile.preset && _myHeroFramesVal) {
+    return _myHeroFramesVal;
+  }
+  _myHeroFramesRef = profile.avatarCfg;
+  _myHeroFramesPreset = profile.preset;
+  _myHeroFramesVal = getFramesForAvatar(profile.avatarCfg, profile.preset);
+  return _myHeroFramesVal;
 }
 function getNpcSprite(npcId) {
   return NPC_SPRITES[getCourse().slug + ':' + npcId] || getHeroFrames('thong').down[0];
@@ -4447,8 +4479,9 @@ function startStep(dir) {
     return;
   }
   if (!isSolid(nx, ny)) {
-    const running = Boolean(keysHeld['ShiftLeft'] || keysHeld['ShiftRight']);
-    moveAnim = { active: true, fromX: save.px, fromY: save.py, toX: nx, toY: ny, t: 0, dur: running ? 10 : 14, stepIdx: (moveAnim.stepIdx + 1) % 4 };
+    const running = Boolean(keysHeld['ShiftLeft'] || keysHeld['ShiftRight'] || autoPath.steps.length > 0);
+    const stepMs = running ? 95 : 140;
+    moveAnim = { active: true, fromX: save.px, fromY: save.py, toX: nx, toY: ny, t: 0, dur: stepMs, stepIdx: (moveAnim.stepIdx + 1) % 4 };
     save.px = nx; save.py = ny;
     const inTall = !z.isIndoor && z.map[ny][nx] === '"';
     spawnStepParticles(nx * TILE, ny * TILE, inTall, z.theme);
@@ -4742,13 +4775,33 @@ function triggerBossEncounter(zone) {
 // =========================================================================
 // WORLD RENDERER (INCLUDES LIVE REMOTE MULTIPLAYER HEROES & CHAT BUBBLES!)
 // =========================================================================
-function updateCamera(rx, ry, z) {
+function updateCamera(rx, ry, z, dt60 = 1) {
   const { cols, rows } = getZoneDims(z);
   const mapW = cols * TILE, mapH = rows * TILE;
   const tx = mapW <= VIEW_W ? -Math.floor((VIEW_W - mapW) / 2) : Math.max(0, Math.min(mapW - VIEW_W, rx * TILE + TILE / 2 - VIEW_W / 2));
   const ty = mapH <= VIEW_H ? -Math.floor((VIEW_H - mapH) / 2) : Math.max(0, Math.min(mapH - VIEW_H, ry * TILE + TILE / 2 - VIEW_H / 2));
   if (cam.snap) { cam.x = tx; cam.y = ty; cam.snap = false; }
-  else { cam.x += (tx - cam.x) * 0.22; cam.y += (ty - cam.y) * 0.22; }
+  else {
+    const f = 1 - Math.pow(0.76, dt60);
+    cam.x += (tx - cam.x) * f; cam.y += (ty - cam.y) * f;
+  }
+}
+
+const _miniMapCache = {};
+function getMiniMapStaticCanvas(z, cols, rows, ms) {
+  const key = `${z.id}_${cols}x${rows}_${z.theme?.grass || ''}`;
+  if (_miniMapCache[key]) return _miniMapCache[key];
+  const cv = document.createElement('canvas');
+  cv.width = cols * ms; cv.height = rows * ms;
+  const g = cv.getContext('2d');
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const ch = z.map[r][c];
+    g.fillStyle = ch === '#' ? z.theme.tree : ch === '=' ? z.theme.path : ch === '"' ? (z.theme.tallDark || '#14532d') : (ch === '~' || ch === 'O') ? z.theme.water : ch === 'G' ? '#38bdf8' : z.theme.grass;
+    g.fillRect(c * ms, r * ms, ms, ms);
+  }
+  if (z.structures) z.structures.forEach(st => { g.fillStyle = st.kind === 'gym_arch' ? '#facc15' : '#ef4444'; g.fillRect(st.x * ms, st.y * ms, st.w * ms, st.h * ms); });
+  _miniMapCache[key] = cv;
+  return cv;
 }
 
 function drawNameplate(cx, cy, text, bg = 'rgba(15,23,42,0.84)', fg = '#fff') {
@@ -4768,17 +4821,17 @@ function drawChatBubble(cx, cy, text) {
   ctx.fillStyle = '#17152e'; ctx.textAlign = 'center'; ctx.fillText(short, Math.round(cx), by + 12);
 }
 
-function drawWorld() {
+function drawWorld(dt60 = 1) {
   const z = getZone(), { cols, rows } = getZoneDims(z);
   const anim2 = Math.floor(tick / 22) % 2, anim3 = Math.floor(tick / 18) % 3;
   let rx = save.px, ry = save.py, frame = 0;
   if (moveAnim.active) {
-    const p = moveAnim.t / moveAnim.dur;
+    const p = Math.min(1, moveAnim.t / Math.max(1, moveAnim.dur));
     rx = moveAnim.fromX + (moveAnim.toX - moveAnim.fromX) * p;
     ry = moveAnim.fromY + (moveAnim.toY - moveAnim.fromY) * p;
     frame = moveAnim.stepIdx;
   }
-  updateCamera(rx, ry, z);
+  updateCamera(rx, ry, z, dt60);
   const ox = Math.round(cam.x), oy = Math.round(cam.y);
 
   ctx.fillStyle = z.isIndoor ? '#1c1917' : '#0b1120';
@@ -4883,9 +4936,10 @@ function drawWorld() {
       const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
       if (ch === '#') ctx.drawImage(T.tree, sx - 4, sy - 18, 40, 52);
       else if (ch === 'L') {
-        const gr = ctx.createRadialGradient(sx + 16, sy - 2, 2, sx + 16, sy - 2, 34);
-        gr.addColorStop(0, 'rgba(254, 240, 138, 0.42)'); gr.addColorStop(1, 'rgba(254, 240, 138, 0)');
-        ctx.fillStyle = gr; ctx.fillRect(sx - 18, sy - 36, 68, 68);
+        ctx.save();
+        ctx.globalAlpha = 0.42;
+        ctx.drawImage(getCachedGlowStamp('254,240,138'), sx - 18, sy - 36, 68, 68);
+        ctx.restore();
         ctx.drawImage(T.lamp, sx, sy - 16, 32, 48);
       }
     }
@@ -5018,17 +5072,12 @@ function drawWorld() {
   });
   drawDayNightAtmosphere(ctx, z, ox, oy, rx, ry, tick, VIEW_W, VIEW_H, TILE, peerLights);
 
-  // Mini-Map (also shows online friends!)
+  // Mini-Map (static terrain cached per zone + live online friends!)
   if (!z.isIndoor) {
     const ms = 3, mw = cols * ms, mh = rows * ms, mx = VIEW_W - mw - 12, my = 10;
     ctx.fillStyle = 'rgba(15, 23, 42, 0.84)'; ctx.fillRect(mx - 4, my - 4, mw + 8, mh + 18);
     ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.strokeRect(mx - 4, my - 4, mw + 8, mh + 18);
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const ch = z.map[r][c];
-      ctx.fillStyle = ch === '#' ? z.theme.tree : ch === '=' ? z.theme.path : ch === '"' ? (z.theme.tallDark || '#14532d') : (ch === '~' || ch === 'O') ? z.theme.water : ch === 'G' ? '#38bdf8' : z.theme.grass;
-      ctx.fillRect(mx + c * ms, my + r * ms, ms, ms);
-    }
-    if (z.structures) z.structures.forEach(st => { ctx.fillStyle = st.kind === 'gym_arch' ? '#facc15' : '#ef4444'; ctx.fillRect(mx + st.x * ms, my + st.y * ms, st.w * ms, st.h * ms); });
+    ctx.drawImage(getMiniMapStaticCanvas(z, cols, rows, ms), mx, my);
     z.npcs.forEach(n => { ctx.fillStyle = n.isShop ? '#fb7185' : (save.talkedNpcs[n.id] ? '#4ade80' : '#facc15'); ctx.fillRect(mx + n.x * ms - 1, my + n.y * ms - 1, 5, 5); });
     if (z.boss && Math.floor(tick / 14) % 2 === 0) { ctx.fillStyle = m.ready ? '#ef4444' : '#94a3b8'; ctx.fillRect(mx + z.boss.x * ms - 1, my + z.boss.y * ms - 1, 6, 6); }
     Object.values(remotePlayers).forEach(rp => {
@@ -5063,12 +5112,27 @@ if (timePillBtn) {
   });
 }
 
-function gameLoop() {
-  tick++;
-  if (tick % 30 === 1) updateTimePill();
-  if (tick % 1800 === 0 && isLoggedIn) updateHUD(); // Auto-refresh 8h wild energy countdown & expiry!
-  if (skinModalOpen) renderSkinPreviewFrame();
-  if (moveAnim.active) { moveAnim.t++; if (moveAnim.t >= moveAnim.dur) { moveAnim.active = false; onStepFinished(); } }
+let _lastFrameTs = 0;
+let _lastTimePillAt = 0;
+let _lastHudRefreshAt = 0;
+function gameLoop(ts) {
+  const now = typeof ts === 'number' ? ts : performance.now();
+  const dtMs = _lastFrameTs ? Math.min(80, Math.max(4, now - _lastFrameTs)) : 16.67;
+  _lastFrameTs = now;
+  const dt60 = dtMs / 16.667;
+  tick += dt60;
+
+  if (now - _lastTimePillAt > 1000) { _lastTimePillAt = now; updateTimePill(); }
+  if (isLoggedIn && now - _lastHudRefreshAt > 30000) { _lastHudRefreshAt = now; updateHUD(); }
+  if (skinModalOpen) { renderSkinPreviewFrame(); requestAnimationFrame(gameLoop); return; }
+
+  if (moveAnim.active) {
+    moveAnim.t += dtMs;
+    if (moveAnim.t >= moveAnim.dur) {
+      moveAnim.active = false;
+      onStepFinished();
+    }
+  }
   if (isLoggedIn && !skinModalOpen && !examModalOpen && !moveAnim.active && !dialogueOpen && !battleOpen && !warping) {
     if (keysHeld['ArrowUp'] || keysHeld['KeyW']) { clearAutoPath(); startStep('up'); }
     else if (keysHeld['ArrowDown'] || keysHeld['KeyS']) { clearAutoPath(); startStep('down'); }
@@ -5083,7 +5147,9 @@ function gameLoop() {
       cb();
     }
   }
-  drawWorld();
+  if (isLoggedIn && !battleOpen && !examModalOpen) {
+    drawWorld(dt60);
+  }
   requestAnimationFrame(gameLoop);
 }
 
