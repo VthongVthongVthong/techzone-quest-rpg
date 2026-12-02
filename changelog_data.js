@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.2.9';
+  const APP_VERSION = '0.3.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.3.0',
+      date: '02/12/2026',
+      title: 'Dạng Câu Hỏi Mới: 🎯 Tô Đen Code Thật (File .py Full) + Diệt Tận Gốc Autofill Chat!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Ra mắt dạng câu hỏi sát buổi chấm thật nhất: 🎯 TÔ ĐEN CODE THẬT — mở nguyên file .py full từ đồ án (reports.py 2.237 dòng, deps.py, auth.py, users.py, employees.py, attendances.py), đề hỏi chức năng nào thì bạn kéo chuột bôi đen (hoặc click chọn dòng) đúng đoạn code đó!' },
+        { tag: 'MỚI', text: 'Thêm mục [🎯 Luyện Tô Đen Code Thật] trong ⚙️ Cài Đặt gồm trọn bộ 16 bài full-file cho cả 4 thành viên (Thông, Hải, Bảo, Kiên — thưởng +20 Xu & +30 XP/bài mới) và tích hợp sẵn vào bụi cỏ các Zone 2–6!' },
+        { tag: 'SỬA LỖI', text: 'Đổi ô Chat nhóm & ô Tìm người Online sang dạng contenteditable (không dùng thẻ <input>), diệt tận gốc 100% lỗi Chrome hiện gợi ý tài khoản/mật khẩu Facebook khi di chuột vào chat!' }
+      ]
+    },
     {
       version: '0.2.9',
       date: '02/12/2026',
       title: 'Tắt Gợi Ý Autofill Chrome Trên Chat + Cảnh Ngồi Bàn Máy Tính PvP & Animation IN BATTLE',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: 'Chặn triệt để bảng gợi ý tự động điền (Chrome Autofill) hiện đè lên khi di chuột vào ô Chat nhóm và ô Tìm người Online!' },
         { tag: 'MỚI', text: 'Khi 2 người chơi đấu PvP 1v1 trên cùng Zone, cả bản đồ sẽ thấy 2 người ngồi đối diện nhau qua bàn máy tính 16-bit có 2 laptop phát sáng, tia điện ⚡ VS và biểu ngữ nhấp nháy [⚔️ PVP 1V1 • IN BATTLE]!' },

@@ -8,10 +8,10 @@
   <meta http-equiv="Expires" content="0" />
   <title>TechZone Quest</title>
   <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="./manifest.json?v=0.2.9-mx699kbs" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.2.9-mx699kbs" />
+  <link rel="manifest" href="./manifest.json?v=0.3.0-mx69sr95" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.0-mx69sr95" />
   <script>
-    window.APP_BUILD_ID = "0.2.9-mx699kbs";
+    window.APP_BUILD_ID = "0.3.0-mx69sr95";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -858,6 +858,58 @@
       font-family: inherit; font-size: 0.75rem; font-weight: 700; outline: none;
     }
     .ig-chat-drawer .chat-inp:focus { border-color: #facc15; background: #0f172a; }
+    .chat-ce {
+      min-height: 28px; max-height: 28px; line-height: 16px;
+      white-space: nowrap; overflow: hidden; cursor: text;
+      display: block; text-align: left;
+    }
+    .chat-ce:empty::before {
+      content: attr(data-placeholder);
+      color: #64748b; pointer-events: none;
+    }
+    /* 🎯 FULL-FILE CODE LOCATE (TÔ ĐEN CODE THẬT) VIEWER */
+    .loc-wrap {
+      border: 3px solid var(--ink); border-radius: 10px; overflow: hidden;
+      background: #0f172a; box-shadow: 0 3px 0 var(--ink);
+    }
+    .loc-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      padding: 6px 10px; background: #1e293b; border-bottom: 2px solid #334155;
+      font-size: 0.76rem; color: #e2e8f0;
+    }
+    .loc-sel-pill {
+      padding: 2px 8px; border-radius: 6px; background: #1e293b; color: #cbd5e1;
+      border: 1.5px solid #475569; font-weight: 800; font-size: 0.73rem;
+    }
+    .loc-hint-banner {
+      padding: 6px 10px; background: #fefce8; color: #854d0e;
+      border-bottom: 2px solid #eab308; font-size: 0.78rem; font-weight: 700;
+    }
+    .loc-scroller {
+      overflow: auto; background: #0b1120; color: #e2e8f0;
+      font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
+      font-size: 0.75rem; line-height: 1.48; padding: 6px 0;
+      user-select: text; -webkit-user-select: text;
+      scrollbar-width: thin; scrollbar-color: #facc15 #0b1120;
+    }
+    .loc-line {
+      display: flex; align-items: flex-start; padding: 0 8px 0 0;
+      transition: background 0.08s;
+    }
+    .loc-line:hover { background: rgba(148, 163, 184, 0.1); }
+    .loc-line.sel { background: rgba(250, 204, 21, 0.28) !important; }
+    .loc-line.correct { background: rgba(34, 197, 94, 0.34) !important; }
+    .loc-line.wrong { background: rgba(244, 63, 94, 0.32) !important; }
+    .loc-num {
+      flex: none; width: 44px; text-align: right; padding-right: 10px;
+      color: #64748b; user-select: none; -webkit-user-select: none;
+      cursor: pointer; border-right: 1px solid #1e293b; margin-right: 10px;
+    }
+    .loc-line.sel .loc-num { color: #fef08a; font-weight: 900; }
+    .loc-line.correct .loc-num { color: #4ade80; font-weight: 900; }
+    .loc-code {
+      white-space: pre; flex: 1; cursor: text;
+    }
     .ig-chat-drawer #btn-chat-send {
       border-radius: 0; border: 2px solid #020617;
       background: #22c55e; color: #020617;
@@ -1263,7 +1315,7 @@
         <div id="online-members-list">■ Chế độ Offline</div>
         <div class="chat-log" id="chat-log"><span style="color:#94a3b8;">&gt; Chat nhóm trực tiếp (hiện bong bóng trên đầu nhân vật khi Online)...</span></div>
         <div class="chat-row">
-          <input type="search" class="chat-inp" id="chat-input" name="tz_chat_msg_nofill" autocomplete="new-password" aria-autocomplete="none" autocorrect="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly');" onblur="this.setAttribute('readonly','readonly');" placeholder="&gt; Nhắn tin cả nhóm (Enter)..." />
+          <div class="chat-inp chat-ce" id="chat-input" contenteditable="true" role="textbox" aria-label="Chat nhóm" spellcheck="false" data-placeholder="&gt; Nhắn tin cả nhóm (Enter)..."></div>
           <button class="c-btn sm" id="btn-chat-send">GỬI ▶</button>
         </div>
       </div>
@@ -1390,7 +1442,7 @@
       </button>
 
       <!-- Pixel Chat Bubble: Chat Nhóm Online -->
-      <button type="button" class="px-icon-btn" id="btn-chat-toggle" onclick="const d=document.getElementById('ig-chat-drawer');d.classList.toggle('open');if(d.classList.contains('open')){if(typeof wakeChatDrawer==='function')wakeChatDrawer(7000);const ci=document.getElementById('chat-input');if(ci){ci.removeAttribute('readonly');ci.focus();}}" title="Mở / Đóng Chat Nhóm Online">
+      <button type="button" class="px-icon-btn" id="btn-chat-toggle" onclick="const d=document.getElementById('ig-chat-drawer');d.classList.toggle('open');if(d.classList.contains('open')){if(typeof wakeChatDrawer==='function')wakeChatDrawer(7000);const ci=document.getElementById('chat-input');if(ci)ci.focus();}" title="Mở / Đóng Chat Nhóm Online">
         <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="2" y="2" width="12" height="9" fill="#22c55e"/>
           <rect x="3" y="3" width="10" height="7" fill="#dcfce7"/>
@@ -1466,6 +1518,7 @@
       <button class="c-btn sm white" id="btn-bgm">🎵 Nhạc: Bật</button>
       <button class="c-btn sm white" id="btn-sfx">🔊 SFX: Bật</button>
       <button class="c-btn sm white" id="btn-voice">🎙️ Giọng Đọc: Bật</button>
+      <button class="c-btn sm coral" onclick="closeModal('modal-settings');openLocatePracticeModal()">🎯 Luyện Tô Đen Code Thật</button>
       <button class="c-btn sm" id="btn-skin" onclick="closeModal('modal-settings')">🎨 Tùy Chỉnh Skin</button>
       <button class="c-btn sm blue" id="btn-lobby" onclick="closeModal('modal-settings')">📘 Khóa Học &amp; Phòng</button>
       <button class="c-btn sm mint" id="btn-shop" onclick="closeModal('modal-settings')">🛒 Tiệm Trà Sữa &amp; Shop</button>
@@ -1747,9 +1800,23 @@
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
       <button type="button" class="roster-tab active" id="roster-tab-all" onclick="setRosterFilter('all')">🌐 Tất Cả</button>
       <button type="button" class="roster-tab" id="roster-tab-zone" onclick="setRosterFilter('zone')">📍 Cùng Zone</button>
-      <input type="search" id="roster-search" name="tz_roster_search_nofill" autocomplete="new-password" aria-autocomplete="none" spellcheck="false" readonly onfocus="this.removeAttribute('readonly');" onblur="this.setAttribute('readonly','readonly');" class="chat-inp" style="flex:1;min-width:140px;padding:5px 9px;border-radius:0;" placeholder="🔍 Tìm tên hoặc Zone..." oninput="renderOnlineRosterModal()" />
+      <div id="roster-search" contenteditable="true" role="searchbox" aria-label="Tìm người chơi" spellcheck="false" class="chat-inp chat-ce" style="flex:1;min-width:140px;padding:5px 9px;border-radius:0;" data-placeholder="🔍 Tìm tên hoặc Zone..." oninput="renderOnlineRosterModal()"></div>
     </div>
     <div id="roster-list" style="overflow-y:auto;max-height:54vh;padding-right:3px;"></div>
+  </div>
+</div>
+
+<!-- ==================== 🎯 LUYỆN TÔ ĐEN CODE THẬT (FULL-FILE LOCATE PRACTICE) ==================== -->
+<div class="modal-bg" id="modal-locate-practice">
+  <div class="battle-modal" style="max-width:860px;max-height:93vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
+      <div>
+        <h2 style="margin:0;font-size:1.1rem;color:#b91c1c;">🎯 Luyện Tô Đen Code Thật (File .py Full Từ Đồ Án)</h2>
+        <div style="font-size:0.75rem;color:#475569;font-weight:700;">Mô phỏng cô mở nguyên file thật hỏi "chỗ nào em viết chức năng này?" — kéo chuột bôi đen hoặc click chọn dòng!</div>
+      </div>
+      <button class="c-btn sm coral" onclick="closeModal('modal-locate-practice')">✕</button>
+    </div>
+    <div id="locate-practice-body"></div>
   </div>
 </div>
 
@@ -1870,16 +1937,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.2.9-mx699kbs so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.3.0-mx69sr95 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.2.9-mx699kbs"></script>
-<script src="./courses_data.js?v=0.2.9-mx699kbs"></script>
-<script src="./exam_bank.js?v=0.2.9-mx699kbs"></script>
-<script src="./member_db_guides.js?v=0.2.9-mx699kbs"></script>
-<script src="./code_previews.js?v=0.2.9-mx699kbs"></script>
-<script src="./changelog_data.js?v=0.2.9-mx699kbs"></script>
-<script src="./world_map_ui.js?v=0.2.9-mx699kbs"></script>
-<script src="./voice_manifest.js?v=0.2.9-mx699kbs"></script>
+<script src="./config.js?v=0.3.0-mx69sr95"></script>
+<script src="./courses_data.js?v=0.3.0-mx69sr95"></script>
+<script src="./exam_bank.js?v=0.3.0-mx69sr95"></script>
+<script src="./member_db_guides.js?v=0.3.0-mx69sr95"></script>
+<script src="./code_previews.js?v=0.3.0-mx69sr95"></script>
+<script src="./changelog_data.js?v=0.3.0-mx69sr95"></script>
+<script src="./world_map_ui.js?v=0.3.0-mx69sr95"></script>
+<script src="./voice_manifest.js?v=0.3.0-mx69sr95"></script>
+<script src="./locate_files.js?v=0.3.0-mx69sr95"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -5025,7 +5093,8 @@ function renderOnlineRosterModal() {
   if (titleEl) titleEl.textContent = `🟢 PHÒNG ${profile.roomCode} • ${totalOnline} ONLINE`;
   if (subEl) subEl.textContent = `Có ${sameZoneCount} đồng đội đang ở cùng Zone ${save.zoneId} với bạn • Bấm ⚡ Tương Tác để quăng bánh mì, Solo 1v1, đi theo!`;
 
-  const q = (document.getElementById('roster-search')?.value || '').trim().toLowerCase();
+  const rsEl = document.getElementById('roster-search');
+  const q = ((rsEl ? (rsEl.value !== undefined ? rsEl.value : rsEl.textContent) : '') || '').trim().toLowerCase();
   const badgeMe = Object.values(save.badges).filter(Boolean).length;
   const myPetDef = (typeof getPetDef === 'function' && save.activePet) ? getPetDef(save.activePet) : null;
 
@@ -5519,9 +5588,11 @@ setInterval(checkLiveGameUpdate, 90000);
 
 function sendGroupChat() {
   const inp = document.getElementById('chat-input');
-  const text = (inp.value || '').trim();
+  if (!inp) return;
+  const text = (inp.value !== undefined ? inp.value : (inp.textContent || '')).replace(/[\r\n]+/g, ' ').trim();
   if (!text) return;
-  inp.value = '';
+  if (inp.value !== undefined) inp.value = '';
+  else inp.textContent = '';
   myChatText = text;
   myChatUntil = Date.now() + 5500;
   appendChatLog(profile.displayName, text, false);
@@ -6087,7 +6158,7 @@ cv.addEventListener('click', e => {
 
 document.addEventListener('keydown', e => {
   if (!isLoggedIn || skinModalOpen || examModalOpen) return;
-  if (document.activeElement && (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT')) return;
+  if (document.activeElement && (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT' || document.activeElement.isContentEditable)) return;
   if (e.code === 'KeyF' && !battleOpen && !dialogueOpen) { toggleFullscreen(); return; }
   if (e.code === 'KeyB' && !battleOpen && !dialogueOpen) {
     const bm = document.getElementById('modal-bag');
@@ -7035,6 +7106,16 @@ function renderBattleEncounter() {
         battleLoseTurn(m, true);
       }
     });
+  } else if (enc.type === 'locate') {
+    tag.innerHTML = `<span class="pill" style="background:#fef08a;color:#854d0e;">🎯 TÔ ĐEN CODE THẬT (${esc(enc.fileKey)})</span>`;
+    if (typeof mountLocateChallenge === 'function') {
+      mountLocateChallenge(body, enc, {
+        maxHeight: 260,
+        showHintBtn: false,
+        onWin: exp => battleWinTurn(exp),
+        onLose: (msg, canRetry) => battleLoseTurn(msg, canRetry)
+      });
+    }
   }
 }
 
@@ -7084,6 +7165,7 @@ document.getElementById('btl-hint').addEventListener('click', () => {
   if (enc.type === 'quiz') [...document.querySelectorAll('.move-btn')].filter(b => Number(b.dataset.i) !== btl.correctIdx).sort(() => Math.random() - 0.5).slice(0, 2).forEach(b => b.classList.add('elim'));
   else if (enc.type === 'cloze') document.querySelectorAll('.cloze-inp').forEach(i => { if (!i.value.trim()) i.placeholder = i.dataset.ans.slice(0, 3) + '...'; });
   else if (enc.type === 'typing') { const h = document.getElementById('tm-hint'); if (h) { h.style.display = 'block'; h.innerHTML = `🔎 <strong>Gợi ý:</strong> ${enc.hint}`; } }
+  else if (enc.type === 'locate' && typeof _activeLocateCtrl !== 'undefined' && _activeLocateCtrl) { _activeLocateCtrl.showRegionHint(); }
 });
 
 // =========================================================================
@@ -8206,7 +8288,17 @@ if (_bgmBtn) {
   });
 }
 document.getElementById('btn-chat-send').addEventListener('click', sendGroupChat);
-document.getElementById('chat-input').addEventListener('keydown', e => { if (e.key === 'Enter') sendGroupChat(); });
+const chatInpEl = document.getElementById('chat-input');
+if (chatInpEl) {
+  chatInpEl.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); sendGroupChat(); }
+  });
+  chatInpEl.addEventListener('paste', e => {
+    e.preventDefault();
+    const txt = (e.clipboardData || window.clipboardData)?.getData('text/plain') || '';
+    document.execCommand('insertText', false, txt.replace(/[\r\n]+/g, ' '));
+  });
+}
 
 // =========================================================================
 // INIT (RESTORE REMEMBERED ACCOUNT SESSION WITH SINGLE-SESSION CLAIM OR LOGIN)
@@ -10827,6 +10919,314 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     window.addEventListener('DOMContentLoaded', initVoiceUi);
   } else {
     initVoiceUi();
+  }
+}
+
+// =========================================================================
+// TECHZONE QUEST — "🎯 TÔ ĐEN CODE THẬT" (FULL-FILE CODE LOCATE ENGINE)
+// Supports BOTH mouse drag text highlighting (window.getSelection) AND
+// clicking / Shift-clicking line numbers inside real full .py files!
+// =========================================================================
+
+let _activeLocateCtrl = null;
+let _locatePracticeFilter = 'all';
+let _locatePracticeIdx = 0;
+
+function escLocateHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function mountLocateChallenge(containerEl, enc, opts = {}) {
+  if (!containerEl || !enc) return null;
+  const files = (typeof window !== 'undefined' && window.LOCATE_FILES) ? window.LOCATE_FILES : {};
+  const fileObj = files[enc.fileKey];
+  if (!fileObj) {
+    containerEl.innerHTML = `<div style="padding:12px;background:#fee2e2;border:2px solid #dc2626;border-radius:10px;font-weight:800;color:#991b1b;">⚠️ Không tìm thấy tệp ${escLocateHtml(enc.fileKey)}.</div>`;
+    return null;
+  }
+
+  const lines = fileObj.content.split('\n');
+  const viewerId = 'loc-viewer-' + Math.random().toString(36).slice(2, 7);
+  const maxH = opts.maxHeight || 275;
+  let selStart = null, selEnd = null, anchorLine = null, locked = false;
+
+  const linesHtml = lines.map((txt, idx) => {
+    const ln = idx + 1;
+    return `<div class="loc-line" data-ln="${ln}"><span class="loc-num" data-ln="${ln}">${ln}</span><span class="loc-code" data-ln="${ln}">${escLocateHtml(txt) || ' '}</span></div>`;
+  }).join('');
+
+  containerEl.innerHTML = `
+    <div class="loc-wrap">
+      <div class="loc-bar">
+        <span style="font-weight:900;color:#fef08a;">📄 ${escLocateHtml(fileObj.title)} <span style="color:#94a3b8;font-weight:700;">(${lines.length} dòng)</span></span>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="loc-sel-pill" id="${viewerId}-pill">💡 Kéo chuột tô đen đoạn code hoặc click chọn dòng!</span>
+          <button type="button" class="c-btn sm white" style="padding:2px 7px;font-size:0.7rem;" id="${viewerId}-clear">🧹 Bỏ chọn</button>
+        </div>
+      </div>
+      <div class="loc-hint-banner" id="${viewerId}-hint" style="display:none;"></div>
+      <div class="loc-scroller" id="${viewerId}" style="max-height:${maxH}px;">${linesHtml}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        <span style="font-size:0.76rem;color:#475569;font-weight:700;">🖱️ Kéo bôi đen trực tiếp chữ code HOẶC click dòng đầu + Shift-click dòng cuối</span>
+        <div style="display:flex;gap:7px;">
+          ${opts.showHintBtn ? `<button type="button" class="c-btn sm blue" id="${viewerId}-hintbtn">🔎 Gợi Ý Vùng</button>` : ''}
+          <button type="button" class="c-btn mint" id="${viewerId}-submit">🎯 Chỉ Đoạn Này Cho Cô Xem!</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const scroller = document.getElementById(viewerId);
+  const pill = document.getElementById(viewerId + '-pill');
+  const hintBox = document.getElementById(viewerId + '-hint');
+  const lineEls = scroller ? Array.from(scroller.querySelectorAll('.loc-line')) : [];
+
+  function paintSelection(mode = 'sel') {
+    lineEls.forEach(el => {
+      const ln = Number(el.dataset.ln);
+      el.classList.remove('sel', 'wrong');
+      if (selStart !== null && selEnd !== null && ln >= selStart && ln <= selEnd) {
+        el.classList.add(mode);
+      }
+    });
+    if (pill) {
+      if (selStart !== null && selEnd !== null) {
+        const cnt = selEnd - selStart + 1;
+        pill.textContent = `✂️ Đã tô đen: Dòng ${selStart} – ${selEnd} (${cnt} dòng)`;
+        pill.style.background = '#fef08a';
+        pill.style.color = '#17152e';
+      } else {
+        pill.textContent = '💡 Kéo chuột tô đen đoạn code hoặc click chọn dòng!';
+        pill.style.background = '#1e293b';
+        pill.style.color = '#cbd5e1';
+      }
+    }
+  }
+
+  function scrollToLine(ln) {
+    const el = lineEls[Math.max(0, Math.min(lineEls.length - 1, ln - 1))];
+    if (el && scroller) {
+      const top = el.offsetTop - Math.floor(scroller.clientHeight * 0.3);
+      scroller.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  }
+
+  function revealCorrect() {
+    locked = true;
+    lineEls.forEach(el => {
+      const ln = Number(el.dataset.ln);
+      el.classList.remove('sel', 'wrong');
+      if (ln >= enc.targetStart && ln <= enc.targetEnd) el.classList.add('correct');
+    });
+    scrollToLine(enc.targetStart);
+    const sb = document.getElementById(viewerId + '-submit');
+    if (sb) sb.disabled = true;
+  }
+
+  function showRegionHint() {
+    const lo = Math.max(1, Math.floor((enc.targetStart - 15) / 10) * 10);
+    const hi = Math.min(lines.length, Math.ceil((enc.targetEnd + 15) / 10) * 10);
+    if (hintBox) {
+      hintBox.style.display = 'block';
+      hintBox.innerHTML = `🔎 <strong>Gợi ý soi file:</strong> Đoạn code cần tìm nằm trong khoảng <strong>Dòng ${lo} – ${hi}</strong>! ${escLocateHtml(enc.hint || '')}`;
+    }
+    scrollToLine(Math.max(1, enc.targetStart - 8));
+  }
+
+  function getLineFromNode(node) {
+    let cur = node;
+    while (cur && cur !== scroller) {
+      if (cur.nodeType === 1 && cur.dataset && cur.dataset.ln) return Number(cur.dataset.ln);
+      cur = cur.parentNode;
+    }
+    return null;
+  }
+
+  // Method 1: Native mouse drag text highlighting (bôi đen trực tiếp!)
+  scroller.addEventListener('mouseup', () => {
+    if (locked) return;
+    const sel = window.getSelection ? window.getSelection() : null;
+    if (!sel || sel.isCollapsed) return;
+    const aLn = getLineFromNode(sel.anchorNode);
+    const fLn = getLineFromNode(sel.focusNode);
+    if (aLn !== null && fLn !== null) {
+      selStart = Math.min(aLn, fLn);
+      selEnd = Math.max(aLn, fLn);
+      anchorLine = selStart;
+      paintSelection('sel');
+    }
+  });
+
+  // Method 2: Click / Shift-click line numbers or lines (tiện cho laptop touchpad & điện thoại!)
+  scroller.addEventListener('click', e => {
+    if (locked) return;
+    const sel = window.getSelection ? window.getSelection() : null;
+    if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
+    const ln = getLineFromNode(e.target);
+    if (ln === null) return;
+    if (e.shiftKey && anchorLine !== null) {
+      selStart = Math.min(anchorLine, ln);
+      selEnd = Math.max(anchorLine, ln);
+    } else {
+      anchorLine = ln;
+      selStart = ln;
+      selEnd = ln;
+    }
+    paintSelection('sel');
+  });
+
+  document.getElementById(viewerId + '-clear').addEventListener('click', () => {
+    if (locked) return;
+    selStart = null; selEnd = null; anchorLine = null;
+    if (window.getSelection) try { window.getSelection().removeAllRanges(); } catch {}
+    paintSelection('sel');
+  });
+
+  const hintBtn = document.getElementById(viewerId + '-hintbtn');
+  if (hintBtn) hintBtn.addEventListener('click', () => { if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin(); showRegionHint(); });
+
+  document.getElementById(viewerId + '-submit').addEventListener('click', () => {
+    if (locked) return;
+    if (selStart === null || selEnd === null) {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      if (hintBox) {
+        hintBox.style.display = 'block';
+        hintBox.innerHTML = '⚠️ Bạn chưa tô đen đoạn code nào! Hãy kéo chuột bôi đen (hoặc click chọn dòng) rồi bấm nộp nhé.';
+      }
+      return;
+    }
+    const selLen = selEnd - selStart + 1;
+    const targetLen = enc.targetEnd - enc.targetStart + 1;
+    const maxAllowed = Math.max(100, Math.min(Math.floor(lines.length * 0.45), targetLen * 3 + 25));
+    if (selLen > maxAllowed) {
+      paintSelection('wrong');
+      if (opts.onLose) opts.onLose(`Bạn tô quá rộng (${selLen} dòng)! Khi bảo vệ trước mặt cô chỉ tô gọn đúng hàm/đoạn xử lý chức năng đề hỏi thôi nhé!`, true);
+      return;
+    }
+    // Check overlap with [enc.targetStart, enc.targetEnd]
+    const ovStart = Math.max(selStart, enc.targetStart);
+    const ovEnd = Math.min(selEnd, enc.targetEnd);
+    const overlap = Math.max(0, ovEnd - ovStart + 1);
+    const hitDefLine = enc.defLine ? (selStart <= enc.defLine && selEnd >= enc.defLine) : false;
+    const hitRouterHeader = selStart <= enc.targetStart + 2 && selEnd >= enc.targetStart;
+    const ratioOfTarget = overlap / Math.max(1, targetLen);
+    const ratioOfSel = overlap / Math.max(1, selLen);
+
+    const passed = (overlap >= 1 && (hitDefLine || hitRouterHeader) && ratioOfSel >= 0.25)
+      || (overlap >= 3 && ratioOfSel >= 0.45)
+      || (ratioOfTarget >= 0.35 && ratioOfSel >= 0.35);
+
+    if (passed) {
+      revealCorrect();
+      if (opts.onWin) opts.onWin(enc.exp);
+    } else {
+      paintSelection('wrong');
+      const dirHint = selEnd < enc.targetStart
+        ? 'Đoạn bạn vừa tô nằm PHÍA TRÊN so với hàm cần tìm — kéo xuống dưới nhé!'
+        : (selStart > enc.targetEnd ? 'Đoạn bạn vừa tô nằm PHÍA DƯỚI so với hàm cần tìm — kéo lên trên nhé!' : 'Tô hơi lệch phạm vi — hãy tô trúng phần khai báo/thân hàm nhé!');
+      if (opts.onLose) opts.onLose(`Bạn vừa chọn Dòng ${selStart}–${selEnd} chưa trúng chức năng đề hỏi. 💡 ${dirHint}`, true);
+    }
+  });
+
+  const ctrl = { showRegionHint, revealCorrect };
+  _activeLocateCtrl = ctrl;
+  return ctrl;
+}
+
+// =========================================================================
+// DEDICATED PRACTICE MODAL: 🎯 LUYỆN TÔ ĐEN CODE THẬT (ALL 16 FULL-FILE CHALLENGES!)
+// =========================================================================
+function getFilteredLocateBank() {
+  const bank = (typeof window !== 'undefined' && Array.isArray(window.LOCATE_BANK)) ? window.LOCATE_BANK : [];
+  if (_locatePracticeFilter === 'all') return bank;
+  return bank.filter(q => q.course === _locatePracticeFilter);
+}
+
+function setLocatePracticeFilter(slug) {
+  _locatePracticeFilter = slug;
+  _locatePracticeIdx = 0;
+  renderLocatePracticeModal();
+}
+
+function openLocatePracticeModal(initialFilter = null) {
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  if (initialFilter) _locatePracticeFilter = initialFilter;
+  else if (typeof getCourse === 'function') _locatePracticeFilter = getCourse().slug;
+  else _locatePracticeFilter = 'all';
+  _locatePracticeIdx = 0;
+  renderLocatePracticeModal();
+  if (typeof openModal === 'function') openModal('modal-locate-practice');
+}
+
+function renderLocatePracticeModal() {
+  const body = document.getElementById('locate-practice-body');
+  if (!body) return;
+  if (typeof save !== 'undefined' && save && !save.solvedLocateIds) save.solvedLocateIds = {};
+  const allBank = (typeof window !== 'undefined' && Array.isArray(window.LOCATE_BANK)) ? window.LOCATE_BANK : [];
+  const solvedTotal = Object.keys((typeof save !== 'undefined' && save?.solvedLocateIds) || {}).length;
+  const list = getFilteredLocateBank();
+  if (_locatePracticeIdx >= list.length) _locatePracticeIdx = 0;
+  const cur = list[_locatePracticeIdx];
+
+  const tabs = [
+    { slug: 'all', lbl: `🌐 Tất Cả (${allBank.length})` },
+    { slug: 'thong_hrm', lbl: '📘 Thông (deps/auth/users)' },
+    { slug: 'hai_hrm', lbl: '📗 Hải (employees.py)' },
+    { slug: 'bao_hrm', lbl: '📙 Bảo (attendances.py)' },
+    { slug: 'kien_hrm', lbl: '📕 Kiên (reports.py)' }
+  ];
+
+  body.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        ${tabs.map(t => `<button type="button" class="c-btn sm ${_locatePracticeFilter === t.slug ? 'blue' : 'white'}" style="padding:4px 9px;font-size:0.74rem;" onclick="setLocatePracticeFilter('${t.slug}')">${t.lbl}</button>`).join('')}
+      </div>
+      <span class="pill gold" style="font-size:0.76rem;">✅ Đã vượt qua: ${solvedTotal}/${allBank.length} bài (+20 Xu/bài mới)</span>
+    </div>
+    ${!cur ? '<div style="padding:18px;text-align:center;font-weight:800;">Chưa có câu hỏi trong mục này.</div>' : `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+        <span class="pill" style="background:#dbeafe;color:#1e3a8a;font-size:0.76rem;">🎯 Câu ${_locatePracticeIdx + 1}/${list.length} ${(save?.solvedLocateIds?.[cur.id]) ? '• ✅ Đã hoàn thành' : '• 🪙 +20 Xu lần đầu'}</span>
+        <div style="display:flex;gap:5px;">
+          <button type="button" class="c-btn sm white" style="padding:3px 9px;font-size:0.74rem;" onclick="_locatePracticeIdx=(_locatePracticeIdx-1+${list.length})%${list.length};renderLocatePracticeModal();">◀ Trước</button>
+          <button type="button" class="c-btn sm white" style="padding:3px 9px;font-size:0.74rem;" onclick="_locatePracticeIdx=(_locatePracticeIdx+1)%${list.length};renderLocatePracticeModal();">Sau ▶</button>
+        </div>
+      </div>
+      <div style="background:#fffbeb;border:2.5px solid var(--ink);border-radius:11px;padding:9px 12px;font-size:0.89rem;font-weight:800;line-height:1.45;margin-bottom:8px;">
+        👩‍🏫 <span style="color:#b91c1c;">Cô Giáo hỏi:</span> ${escLocateHtml(cur.q)}
+      </div>
+      <div id="loc-practice-slot"></div>
+      <div id="loc-practice-fb" style="margin-top:8px;"></div>
+    `}
+  `;
+
+  if (cur) {
+    const slot = document.getElementById('loc-practice-slot');
+    const fb = document.getElementById('loc-practice-fb');
+    mountLocateChallenge(slot, cur, {
+      maxHeight: 310,
+      showHintBtn: true,
+      onWin: (exp) => {
+        const first = !(save && save.solvedLocateIds && save.solvedLocateIds[cur.id]);
+        if (first && typeof save !== 'undefined' && save) {
+          if (!save.solvedLocateIds) save.solvedLocateIds = {};
+          save.solvedLocateIds[cur.id] = true;
+          save.coins = (save.coins || 0) + 20;
+          save.xp = (save.xp || 0) + 30;
+          if (typeof persistSave === 'function') persistSave();
+        }
+        if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+        if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
+        if (typeof VOICE_PLAYER !== 'undefined') VOICE_PLAYER.speak(exp);
+        fb.innerHTML = `<div class="fb-box ok" style="display:block;">🎯 <strong>CHUẨN XÁC 100%! (Dòng ${cur.targetStart}–${cur.targetEnd})</strong> ${first ? '<span style="color:#b45309;">(+20 Xu, +30 XP!)</span>' : ''}<br>${escLocateHtml(exp)}</div>`;
+      },
+      onLose: (msg) => {
+        if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+        fb.innerHTML = `<div class="fb-box bad" style="display:block;">❌ <strong>Chưa đúng đoạn!</strong> ${escLocateHtml(msg)}</div>`;
+      }
+    });
   }
 }
 
