@@ -855,9 +855,28 @@
     /* Hide bottom overlays cleanly whenever NPC Dialogue box is open */
     #pkmn-dialogue.open ~ .ig-dock,
     #pkmn-dialogue.open ~ .ig-chat-drawer,
-    #pkmn-dialogue.open ~ .ig-dpad-overlay {
+    #pkmn-dialogue.open ~ .ig-dpad-overlay,
+    #pkmn-dialogue.open ~ .ig-emote-bar {
       opacity: 0; pointer-events: none;
     }
+
+    /* Floating 16-bit Emote Quick-Strip (Keys 1-6 or Emote Icon) */
+    .ig-emote-bar {
+      position: absolute; right: 10px; bottom: 62px; z-index: 15;
+      display: none; gap: 5px; padding: 6px 8px;
+      background: rgba(15, 23, 42, 0.94); border: 2.5px solid #facc15;
+      border-radius: 12px; box-shadow: 0 4px 0 #020617;
+    }
+    .ig-emote-bar.open { display: flex; flex-wrap: wrap; animation: popIn 0.12s ease; }
+    .ig-emote-btn {
+      background: #1e293b; color: #fef08a; border: 2px solid #475569;
+      border-radius: 8px; padding: 4px 7px; font-family: inherit;
+      font-size: 0.74rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .ig-emote-btn:hover { background: #334155; border-color: #facc15; transform: translateY(-2px); }
+    .peer-chip.clickable { cursor: pointer; transition: transform 0.1s, border-color 0.12s; }
+    .peer-chip.clickable:hover { border-color: #facc15; background: #334155; transform: translateY(-1px); }
 
     /* Settings Gear Modal Grid */
     .settings-grid {
@@ -1058,8 +1077,32 @@
       </div>
     </div>
 
+    <!-- FLOATING 16-BIT EMOTE QUICK-STRIP (PHÍM 1-6) -->
+    <div class="ig-emote-bar" id="ig-emote-bar" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+      <button type="button" class="ig-emote-btn" onclick="triggerEmote(0)">1 👋 Chào</button>
+      <button type="button" class="ig-emote-btn" onclick="triggerEmote(1)">2 🔥 Cố lên</button>
+      <button type="button" class="ig-emote-btn" onclick="triggerEmote(2)">3 ❓ Hỏi bài</button>
+      <button type="button" class="ig-emote-btn" onclick="triggerEmote(3)">4 🎉 Đỉnh</button>
+      <button type="button" class="ig-emote-btn" onclick="triggerEmote(4)">5 ⚔️ Solo</button>
+      <button type="button" class="ig-emote-btn" onclick="triggerEmote(5)">6 🥖 Bánh mì</button>
+    </div>
+
     <!-- IN-GAME BOTTOM-RIGHT 16-BIT PIXEL ICON DOCK -->
     <div class="ig-dock" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+      <!-- Pixel Emote Smile: Biểu cảm 1-6 -->
+      <button type="button" class="px-icon-btn" id="btn-emote-toggle" onclick="document.getElementById('ig-emote-bar').classList.toggle('open')" title="Thả Biểu Cảm Nhanh (Phím 1–6)">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="4" y="2" width="8" height="12" fill="#facc15"/>
+          <rect x="2" y="4" width="12" height="8" fill="#facc15"/>
+          <rect x="3" y="3" width="10" height="10" fill="#fde047"/>
+          <rect x="5" y="6" width="2" height="2" fill="#17152e"/>
+          <rect x="9" y="6" width="2" height="2" fill="#17152e"/>
+          <rect x="5" y="10" width="6" height="1" fill="#17152e"/>
+          <rect x="4" y="9" width="1" height="1" fill="#17152e"/>
+          <rect x="11" y="9" width="1" height="1" fill="#17152e"/>
+        </svg>
+        <span class="px-icon-lbl">Biểu Cảm (1-6)</span>
+      </button>
       <!-- Pixel Notebook: Sổ Tay Kiến Thức & Database -->
       <button type="button" class="px-icon-btn" id="btn-pokedex" title="Sổ Tay Kiến Thức &amp; Database">
         <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
@@ -1479,6 +1522,39 @@
   </div>
 </div>
 
+<!-- ==================== PEER INTERACTION MENU (BREAD THROW, PVP, GIFT, FOLLOW) ==================== -->
+<div class="modal-bg" id="modal-peer-action">
+  <div class="battle-modal small-modal" style="max-width:540px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="margin:0;font-size:1.06rem;">🤝 Tương Tác Với Đồng Đội</h2>
+      <button class="c-btn sm coral" onclick="closeModal('modal-peer-action')">✕</button>
+    </div>
+    <div id="peer-action-body"></div>
+  </div>
+</div>
+
+<!-- ==================== INCOMING PVP 1V1 INVITE MODAL ==================== -->
+<div class="modal-bg" id="modal-pvp-invite" style="z-index:55;">
+  <div class="battle-modal small-modal" style="max-width:440px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h2 style="margin:0;font-size:1.05rem;color:#b91c1c;">⚔️ Lời Mời Thách Đấu 1v1!</h2>
+      <button class="c-btn sm white" onclick="respondPvpInvite(false)">✕</button>
+    </div>
+    <div id="pvp-invite-body"></div>
+  </div>
+</div>
+
+<!-- ==================== REAL-TIME PVP 1V1 DUEL ARENA MODAL ==================== -->
+<div class="modal-bg" id="modal-pvp" style="z-index:56;">
+  <div class="battle-modal rpg-lb-modal" style="max-width:740px;max-height:90vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="margin:0;font-size:1.06rem;color:#fef08a;">⚔️ ĐẤU TRƯỜNG VẤN ĐÁP PVP 1V1</h2>
+      <button class="c-btn sm coral" onclick="closePvpModal(true)">🏳️ Rút Lui</button>
+    </div>
+    <div id="pvp-body"></div>
+  </div>
+</div>
+
 <!-- External Scripts: Supabase JS (optional for Online) + Config + 4 Live Courses + Mock Exam Bank -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./config.js"></script>
@@ -1635,6 +1711,7 @@ const SFX = {
   learn: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.15, 'triangle', 0.26, i * 0.07, 3000)),
   coin: () => { tone(987, 0.08, 'square', 0.2, 0, 3000); tone(1318, 0.18, 'square', 0.22, 0.07, 3200); },
   hit: () => { noiseBurst(0.11, 0.26, 0, 900); tone(300, 0.08, 'sawtooth', 0.26, 0, 1800); tone(140, 0.16, 'square', 0.24, 0.05, 1100); },
+  splat: () => { noiseBurst(0.15, 0.34, 0, 750); tone(260, 0.07, 'triangle', 0.28, 0, 1200); tone(115, 0.14, 'sawtooth', 0.25, 0.05, 800); tone(460, 0.09, 'sine', 0.18, 0.12, 1600); },
   wrong: () => { tone(210, 0.16, 'sawtooth', 0.24, 0, 1100); tone(148, 0.26, 'sawtooth', 0.24, 0.13, 900); },
   wildEncounter: () => [523, 622, 740, 622, 880, 1046, 987, 1046].forEach((f, i) => tone(f, 0.085, 'square', 0.22, i * 0.055, 2600)),
   encounter: () => [330, 392, 494, 587, 659, 784, 987, 1175].forEach((f, i) => tone(f, 0.1, 'sawtooth', 0.24, i * 0.06, 2400)),
@@ -4367,7 +4444,8 @@ function renderOnlineStrip() {
     `<span class="peer-chip me">🟢 ${esc(profile.displayName)} (Z${save.zoneId} • 🏅${badgeMe})</span>`,
     ...peers.map(p => {
       const icon = p.status === 'boss' ? '⚔️' : (p.status === 'wild' ? '🌿' : (p.status === 'code' ? '📚' : '🟢'));
-      return `<span class="peer-chip">${icon} ${esc(p.displayName)} (Z${p.zoneId} • 🏅${p.badges || 0})</span>`;
+      const breadTag = (p.breadUntil && p.breadUntil > Date.now()) ? ' 🥖' : '';
+      return `<span class="peer-chip clickable" title="Bấm để tương tác với ${esc(p.displayName)} (Quăng bánh mì, Solo 1v1, Tặng quà, Đi theo)" onclick="openPeerActionModal(remotePlayers['${esc(p.handle)}'])">${icon} ${esc(p.displayName)}${breadTag} (Z${p.zoneId} • 🏅${p.badges || 0})</span>`;
     })
   ];
   listEl.innerHTML = `<span style="color:#86efac;font-weight:900;">Phòng ${esc(profile.roomCode)} (${peers.length + 1} online):</span> ` + chips.join(' ');
@@ -4399,6 +4477,7 @@ function broadcastMyState(extra = {}) {
     stepIdx: moveAnim.stepIdx || 0,
     status: myActivity,
     badges: Object.values(save.badges).filter(Boolean).length,
+    ...(typeof getSocialExtraState === 'function' ? getSocialExtraState() : {}),
     ...extra
   };
   try {
@@ -4487,7 +4566,9 @@ async function connectMultiplayer() {
           };
         });
         renderOnlineStrip();
-      })
+      });
+    if (typeof registerSocialChannelEvents === 'function') registerSocialChannelEvents(rtChannel);
+    rtChannel
       .subscribe(async status => {
         if (status === 'SUBSCRIBED') {
           onlineConnected = true;
@@ -5158,6 +5239,8 @@ function interactFront() {
   for (const [cx, cy] of list) {
     const npc = z.npcs.find(n => n.x === cx && n.y === cy);
     if (npc) { talkToNpc(npc); return; }
+    const peerHit = Object.values(remotePlayers).find(rp => rp.zoneId === save.zoneId && Date.now() - rp.lastSeen < 45000 && Math.round(rp.rx) === cx && Math.round(rp.ry) === cy);
+    if (peerHit && typeof openPeerActionModal === 'function') { openPeerActionModal(peerHit); return; }
     if (z.boss && z.boss.x === cx && z.boss.y === cy) { triggerBossEncounter(z); return; }
     if (cx >= 0 && cx < cols && cy >= 0 && cy < rows) {
       const ch = z.map[cy][cx];
@@ -5203,6 +5286,18 @@ cv.addEventListener('click', e => {
     if (Math.abs(dx) >= Math.abs(dy)) save.dir = dx >= 0 ? 'right' : 'left';
     else save.dir = dy >= 0 ? 'down' : 'up';
   };
+
+  // Detect clicking directly on an online teammate sprite (including head hitbox!)
+  const clickedPeer = Object.values(remotePlayers).find(rp => {
+    if (rp.zoneId !== save.zoneId || Date.now() - rp.lastSeen > 45000) return false;
+    const px = Math.round(rp.rx), py = Math.round(rp.ry);
+    return (gx === px && (gy === py || gy === py - 1));
+  });
+  if (clickedPeer && typeof openPeerActionModal === 'function') {
+    addClickRipple(Math.round(clickedPeer.rx), Math.round(clickedPeer.ry), '#4ade80');
+    openPeerActionModal(clickedPeer);
+    return;
+  }
 
   // Detect interactive target clicked (NPC + head hitbox, Boss 64x64 visual hitbox, Furniture, Sign, Portal)
   let onArrive = null, acceptAdj = false, col = '#38bdf8';
@@ -5262,7 +5357,14 @@ document.addEventListener('keydown', e => {
   if (e.code === 'KeyF' && !battleOpen && !dialogueOpen) { toggleFullscreen(); return; }
   if (battleOpen) return;
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
-  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) clearAutoPath();
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) {
+    clearAutoPath();
+    if (typeof followTargetHandle !== 'undefined') followTargetHandle = null;
+  }
+  if (!dialogueOpen && /^Digit[1-6]$/.test(e.code) && typeof triggerEmote === 'function') {
+    triggerEmote(Number(e.code.slice(5)) - 1);
+    return;
+  }
   keysHeld[e.code] = true;
   if (e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyE') interactFront();
   else if (e.code === 'Escape' && dialogueOpen) closeDialogue();
@@ -5696,8 +5798,10 @@ function drawWorld(dt60 = 1) {
       const pf = getFramesForAvatar(rp.avatarCfg, rp.preset)[rp.dir || 'down'][rp.stepIdx || 0];
       ctx.drawImage(pf, sx - 4, sy - 18, 40, 48);
       const stIcon = rp.status === 'boss' ? '⚔️ ' : (rp.status === 'wild' ? '🌿 ' : (rp.status === 'code' ? '📚 ' : ''));
+      if (rp.breadUntil && rp.breadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') drawBreadSplatOnFace(ctx, sx, sy, rp.breadUntil, tick);
       drawNameplate(sx + 16, sy - 17, stIcon + rp.displayName.split(' ').slice(-1)[0], 'rgba(16,185,129,0.92)', '#fff');
       if (rp.chatText && Date.now() < rp.chatUntil) drawChatBubble(sx + 16, sy - 18, rp.chatText);
+      if (rp.emote && typeof drawEmoteBubble === 'function') drawEmoteBubble(ctx, sx + 16, sy - 18, rp.emote, tick);
     } else {
       const sx = Math.round(rx * TILE - ox), sy = Math.round(ry * TILE - oy);
       ctx.drawImage(getMyHeroFrames()[save.dir][frame], sx - 4, sy - 18, 40, 48);
@@ -5705,10 +5809,14 @@ function drawWorld(dt60 = 1) {
         const T = ZONE_TILES[z.id], cx = Math.round(rx), cy = Math.round(ry);
         if (cy >= 0 && cy < rows && cx >= 0 && cx < cols && z.map[cy][cx] === '"') ctx.drawImage(T.tallFront[anim3], cx * TILE - ox, cy * TILE - oy, TILE, TILE);
       }
+      if (typeof myBreadUntil !== 'undefined' && myBreadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') drawBreadSplatOnFace(ctx, sx, sy, myBreadUntil, tick);
       drawNameplate(sx + 16, sy - 17, profile.displayName.split(' ').slice(-1)[0], 'rgba(29,78,216,0.9)', '#fef08a');
       if (myChatText && Date.now() < myChatUntil) drawChatBubble(sx + 16, sy - 18, myChatText);
+      if (typeof myEmote !== 'undefined' && myEmote && typeof drawEmoteBubble === 'function') drawEmoteBubble(ctx, sx + 16, sy - 18, myEmote, tick);
     }
   });
+
+  if (typeof drawSocialProjectiles === 'function') drawSocialProjectiles(ctx, ox, oy, dt60);
 
   for (let i = stepParticles.length - 1; i >= 0; i--) {
     const p = stepParticles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.life--;
@@ -5804,6 +5912,7 @@ function gameLoop(ts) {
       onStepFinished();
     }
   }
+  if (typeof updateFollowAi === 'function') updateFollowAi(now);
   if (isLoggedIn && !skinModalOpen && !examModalOpen && !moveAnim.active && !dialogueOpen && !battleOpen && !warping) {
     if (keysHeld['ArrowUp'] || keysHeld['KeyW']) { clearAutoPath(); startStep('up'); }
     else if (keysHeld['ArrowDown'] || keysHeld['KeyS']) { clearAutoPath(); startStep('down'); }
@@ -7242,6 +7351,801 @@ updateTimePill();
   openAuthModal();
 })();
 requestAnimationFrame(gameLoop);
+
+// =========================================================================
+// SOCIAL MULTIPLAYER INTERACTIONS ENGINE (16-BIT REALTIME!)
+// Features:
+//  1. 🥖 Quăng Bánh Mì Vào Mặt (parabolic spinning pixel bread + 30s splat face!)
+//  2. ⚔️ Thách Đấu Vấn Đáp 1v1 (Real-time 5-question PvP Quiz Duel!)
+//  3. 🎭 Biểu Cảm Nhanh (Emotes 1–6 + Dock toggle, visible to whole map)
+//  4. 🧋 Tặng Vật Phẩm / Xu (Trà Sữa, Kính Lúp, Khiên, 20 Xu + flying FX)
+//  5. 🪪 Soi Thẻ Hiệp Sĩ & 👣 Đi Theo Đồng Đội (Auto-BFS Follow)
+// =========================================================================
+
+const SOCIAL_EMOTES = [
+  { key: '1', icon: '👋', text: 'Chào!' },
+  { key: '2', icon: '🔥', text: 'Cố lên!' },
+  { key: '3', icon: '❓', text: 'Hỏi bài' },
+  { key: '4', icon: '🎉', text: 'Đỉnh quá!' },
+  { key: '5', icon: '⚔️', text: 'Solo đi!' },
+  { key: '6', icon: '🥖', text: 'Ăn bánh mì!' }
+];
+
+const BREAD_SPLAT_DURATION_MS = 30000; // Dính bánh mì lên mặt đúng 30 giây!
+const BREAD_COOLDOWN_MS = 4000;
+
+let myBreadUntil = 0;
+let myEmote = null; // { icon, text, until }
+let lastBreadThrowAt = 0;
+let followTargetHandle = null;
+let lastFollowStepAt = 0;
+let socialProjectiles = []; // { kind:'bread'|'gift', fx, fy, tx, ty, targetHandle, fromName, targetName, zoneId, t, dur, icon }
+let socialParticles = [];   // { x, y, vx, vy, col, sz, life, maxLife }
+let activePeerHandle = null;
+let pvpState = null;        // Active 1v1 duel state
+let pendingPvpInvite = null;
+let pvpTimerInterval = null;
+
+// Pre-bake a crisp 16-bit Pixel Bánh Mì Thịt sprite (22x14)
+const BREAD_SPRITE = (() => {
+  const cv = document.createElement('canvas');
+  cv.width = 22; cv.height = 14;
+  const g = cv.getContext('2d');
+  // Outer dark outline
+  g.fillStyle = '#451a03';
+  g.fillRect(3, 1, 16, 12); g.fillRect(1, 3, 20, 8); g.fillRect(0, 4, 22, 6);
+  // Golden crusty loaf body
+  g.fillStyle = '#d97706';
+  g.fillRect(3, 2, 16, 10); g.fillRect(2, 3, 18, 8); g.fillRect(1, 4, 20, 6);
+  // Warm light top crust
+  g.fillStyle = '#fbbf24';
+  g.fillRect(4, 3, 14, 4); g.fillRect(3, 4, 16, 2);
+  // Crisp diagonal baguette score marks
+  g.fillStyle = '#fde68a';
+  g.fillRect(5, 3, 2, 2); g.fillRect(10, 3, 2, 2); g.fillRect(15, 3, 2, 2);
+  // Cilantro (rau ngò) + pickled carrot + chili sauce peeking out!
+  g.fillStyle = '#22c55e';
+  g.fillRect(4, 7, 3, 2); g.fillRect(12, 7, 4, 2);
+  g.fillStyle = '#ef4444';
+  g.fillRect(8, 7, 3, 2); g.fillRect(16, 8, 2, 2);
+  g.fillStyle = '#fb923c';
+  g.fillRect(7, 8, 2, 1); g.fillRect(11, 8, 2, 1);
+  return cv;
+})();
+
+function spawnSocialBurst(wx, wy, cols, count = 16) {
+  for (let i = 0; i < count; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const spd = 1.0 + Math.random() * 2.8;
+    socialParticles.push({
+      x: wx, y: wy,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd - 1.5,
+      col: cols[i % cols.length],
+      sz: 3 + (i % 3),
+      life: 24 + Math.floor(Math.random() * 18),
+      maxLife: 42
+    });
+  }
+}
+
+function getSocialExtraState() {
+  return {
+    breadUntil: myBreadUntil > Date.now() ? myBreadUntil : 0
+  };
+}
+
+// =========================================================================
+// 1. EMOTES (PHÍM 1–6 HOẶC THANH BIỂU CẢM NHANH)
+// =========================================================================
+function triggerEmote(idx) {
+  const em = SOCIAL_EMOTES[idx];
+  if (!em) return;
+  myEmote = { icon: em.icon, text: em.text, until: Date.now() + 4200 };
+  SFX.coin();
+  const bar = document.getElementById('ig-emote-bar');
+  if (bar) bar.classList.remove('open');
+  if (rtChannel && onlineConnected) {
+    rtChannel.send({
+      type: 'broadcast',
+      event: 'player_emote',
+      payload: { handle: profile.handle, displayName: profile.displayName, icon: em.icon, text: em.text, zoneId: save.zoneId }
+    });
+  }
+}
+
+// =========================================================================
+// 2. QUĂNG BÁNH MÌ VÀO MẶT (PARABOLIC FLIGHT + 30s SPLAT FACE!)
+// =========================================================================
+function launchBreadProjectile(fromX, fromY, targetHandle, fromName, targetName, zoneId) {
+  const isMeTarget = targetHandle === profile.handle;
+  const rp = isMeTarget ? null : remotePlayers[targetHandle];
+  const tx = isMeTarget ? save.px : (rp ? rp.rx : fromX + 2);
+  const ty = isMeTarget ? save.py : (rp ? rp.ry : fromY);
+  socialProjectiles.push({
+    kind: 'bread',
+    fx: fromX, fy: fromY,
+    tx, ty,
+    targetHandle, fromName, targetName, zoneId,
+    t: 0, dur: 28
+  });
+  SFX.door();
+}
+
+function applyBreadSplat(targetHandle, fromName, targetName, wx, wy) {
+  const until = Date.now() + BREAD_SPLAT_DURATION_MS;
+  if (typeof SFX.splat === 'function') SFX.splat();
+  else SFX.hit();
+  spawnSocialBurst(wx, wy, ['#fbbf24', '#d97706', '#22c55e', '#ef4444', '#fef08a'], 22);
+
+  if (targetHandle === profile.handle) {
+    myBreadUntil = until;
+    showZoneToast(`🥖 BỐP! ${fromName} vừa quăng nguyên ổ bánh mì vào mặt bạn! (Dính mặt 30 giây 😆)`);
+    broadcastMyState();
+  } else if (remotePlayers[targetHandle]) {
+    remotePlayers[targetHandle].breadUntil = until;
+  }
+}
+
+function throwBreadAtPeer(targetHandle) {
+  const rp = remotePlayers[targetHandle];
+  if (!rp) { showZoneToast('⚠️ Không tìm thấy đồng đội này trên mạng!'); return; }
+  if (rp.zoneId !== save.zoneId) {
+    showZoneToast(`⚠️ ${rp.displayName} đang ở Zone khác — hãy sang cùng Zone mới quăng bánh mì trúng mặt được!`);
+    return;
+  }
+  const now = Date.now();
+  if (now - lastBreadThrowAt < BREAD_COOLDOWN_MS) {
+    const wait = Math.ceil((BREAD_COOLDOWN_MS - (now - lastBreadThrowAt)) / 1000);
+    showZoneToast(`🥖 Đang nướng ổ bánh mì mới... đợi ${wait}s nhé!`);
+    return;
+  }
+  lastBreadThrowAt = now;
+  closeModal('modal-peer-action');
+  launchBreadProjectile(save.px, save.py, rp.handle, profile.displayName, rp.displayName, save.zoneId);
+
+  if (rtChannel && onlineConnected) {
+    rtChannel.send({
+      type: 'broadcast',
+      event: 'bread_throw',
+      payload: {
+        fromHandle: profile.handle,
+        fromName: profile.displayName,
+        fromX: save.px,
+        fromY: save.py,
+        targetHandle: rp.handle,
+        targetName: rp.displayName,
+        zoneId: save.zoneId
+      }
+    });
+    const shortFrom = profile.displayName.split(' ').slice(-1)[0];
+    const shortTo = rp.displayName.split(' ').slice(-1)[0];
+    const msg = `${shortFrom} vừa quăng nguyên ổ bánh mì thịt 🥖 trúng phóc mặt ${shortTo}! (Dính mặt 30s 😆)`;
+    appendChatLog('🥖 BÁNH MÌ', msg, true);
+    rtChannel.send({ type: 'broadcast', event: 'chat_msg', payload: { handle: profile.handle, displayName: '🥖 BÁNH MÌ', text: msg } });
+  }
+}
+
+// =========================================================================
+// 3. TẶNG VẬT PHẨM / TIẾP TẾ ĐỒNG ĐỘI (GIFT)
+// =========================================================================
+function sendGiftToPeer(targetHandle, giftType) {
+  const rp = remotePlayers[targetHandle];
+  if (!rp) return;
+  let label = '', icon = '🎁';
+  if (giftType === 'coins') {
+    if ((save.coins || 0) < 20) { SFX.wrong(); showZoneToast('🪙 Bạn không đủ 20 Xu để tặng!'); return; }
+    save.coins -= 20; label = '20 Xu'; icon = '🪙';
+  } else if (giftType === 'heal' || giftType === 'hint' || giftType === 'shield') {
+    if ((save.items?.[giftType] || 0) <= 0) { SFX.wrong(); showZoneToast('🎒 Bạn không có vật phẩm này trong túi!'); return; }
+    save.items[giftType]--;
+    label = giftType === 'heal' ? '1 🧃 Trà Sữa' : (giftType === 'hint' ? '1 🔎 Kính Lúp' : '1 🛡️ Khiên');
+    icon = giftType === 'heal' ? '🧃' : (giftType === 'hint' ? '🔎' : '🛡️');
+  } else return;
+
+  persistSave();
+  SFX.learn();
+  closeModal('modal-peer-action');
+  if (rp.zoneId === save.zoneId) {
+    socialProjectiles.push({
+      kind: 'gift', icon,
+      fx: save.px, fy: save.py, tx: rp.rx, ty: rp.ry,
+      targetHandle: rp.handle, fromName: profile.displayName, targetName: rp.displayName,
+      zoneId: save.zoneId, t: 0, dur: 26
+    });
+  }
+  showZoneToast(`💝 Đã tặng ${label} cho ${rp.displayName}!`);
+  if (rtChannel && onlineConnected) {
+    rtChannel.send({
+      type: 'broadcast',
+      event: 'peer_gift',
+      payload: {
+        fromHandle: profile.handle, fromName: profile.displayName,
+        targetHandle: rp.handle, targetName: rp.displayName,
+        giftType, label, icon, fromX: save.px, fromY: save.py, zoneId: save.zoneId
+      }
+    });
+    const msg = `${profile.displayName} vừa tiếp tế ${label} cho ${rp.displayName}! 💝`;
+    appendChatLog('💝 TIẾP TẾ', msg, true);
+    rtChannel.send({ type: 'broadcast', event: 'chat_msg', payload: { handle: profile.handle, displayName: '💝 TIẾP TẾ', text: msg } });
+  }
+}
+
+// =========================================================================
+// 4. ĐI THEO ĐỒNG ĐỘI (AUTO-BFS FOLLOW)
+// =========================================================================
+function toggleFollowPeer(targetHandle) {
+  if (followTargetHandle === targetHandle) {
+    followTargetHandle = null;
+    clearAutoPath();
+    showZoneToast('✋ Đã dừng đi theo đồng đội.');
+  } else {
+    const rp = remotePlayers[targetHandle];
+    if (!rp) return;
+    followTargetHandle = targetHandle;
+    showZoneToast(`👣 Đang đi theo ${rp.displayName}! (Bấm WASD để dừng)`);
+    SFX.click();
+  }
+  closeModal('modal-peer-action');
+}
+
+function updateFollowAi(nowMs) {
+  if (!followTargetHandle || !isLoggedIn || battleOpen || dialogueOpen || examModalOpen || skinModalOpen || warping) return;
+  const rp = remotePlayers[followTargetHandle];
+  if (!rp || Date.now() - rp.lastSeen > 45000) {
+    followTargetHandle = null;
+    return;
+  }
+  if (rp.zoneId !== save.zoneId) return;
+  const dist = Math.abs(rp.px - save.px) + Math.abs(rp.py - save.py);
+  if (dist <= 1) { autoPath.steps = []; return; }
+  if (nowMs - lastFollowStepAt < 380) return;
+  lastFollowStepAt = nowMs;
+  const path = findBfsPath(save.px, save.py, Math.round(rp.px), Math.round(rp.py), true);
+  if (path && path.length > 0) {
+    autoPath = { steps: path, goal: { x: Math.round(rp.px), y: Math.round(rp.py) }, color: '#4ade80', onArrive: null };
+  }
+}
+
+// =========================================================================
+// 5. MENU TƯƠNG TÁC ĐỒNG ĐỘI (#modal-peer-action)
+// =========================================================================
+function openPeerActionModal(rp) {
+  if (!rp) return;
+  activePeerHandle = rp.handle;
+  SFX.talk();
+  const box = document.getElementById('peer-action-body');
+  if (!box) return;
+  const sameZone = rp.zoneId === save.zoneId;
+  const isFollowing = followTargetHandle === rp.handle;
+  const breadSec = rp.breadUntil && rp.breadUntil > Date.now() ? Math.ceil((rp.breadUntil - Date.now()) / 1000) : 0;
+  const cObj = COURSES.find(x => x.slug === rp.courseSlug);
+  const cTitle = cObj ? cObj.shortTitle : (rp.courseSlug || 'SGU HRM');
+  const statusTxt = rp.status === 'boss' ? '⚔️ Đang đấu Boss' : (rp.status === 'wild' ? '🌿 Đang săn bụi cỏ' : (rp.status === 'code' ? '📚 Đang soi Code' : '🚶 Đang khám phá map'));
+  let avUrl = '';
+  try { avUrl = getFramesForAvatar(rp.avatarCfg, rp.preset).down[0].toDataURL(); } catch {}
+
+  box.innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#1e293b,#0f172a);border:3px solid #facc15;border-radius:12px;padding:10px 12px;color:#fff;margin-bottom:10px;">
+      <div style="position:relative;flex:none;">
+        ${avUrl ? `<img src="${avUrl}" style="width:54px;height:54px;image-rendering:pixelated;border:2.5px solid #facc15;border-radius:10px;background:linear-gradient(180deg,#bae6fd,#e0f2fe);padding:2px;" />` : ''}
+        ${breadSec > 0 ? `<span style="position:absolute;bottom:-6px;right:-6px;background:#d97706;color:#fff;border:2px solid #0f172a;border-radius:999px;font-size:0.65rem;font-weight:900;padding:1px 5px;">🥖 ${breadSec}s</span>` : ''}
+      </div>
+      <div style="min-width:0;flex:1;">
+        <div style="font-size:1rem;font-weight:900;color:#fef08a;">${esc(rp.displayName)}</div>
+        <div style="font-size:0.76rem;color:#93c5fd;font-weight:800;margin-top:2px;">📘 ${esc(cTitle)}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:0.72rem;font-weight:800;">
+          <span style="background:#14532d;color:#86efac;padding:1px 7px;border-radius:999px;border:1.5px solid #4ade80;">🏅 ${rp.badges || 0}/6 Huy hiệu</span>
+          <span style="background:#312e81;color:#e0e7ff;padding:1px 7px;border-radius:999px;border:1.5px solid #818cf8;">${statusTxt}</span>
+          ${!sameZone ? `<span style="background:#7c2d12;color:#fed7aa;padding:1px 7px;border-radius:999px;">📍 Đang ở Zone ${rp.zoneId}</span>` : ''}
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+      <button type="button" class="c-btn" style="background:#f59e0b;color:#17152e;justify-content:center;" onclick="throwBreadAtPeer('${esc(rp.handle)}')">
+        🥖 Quăng Bánh Mì! (30s)
+      </button>
+      <button type="button" class="c-btn ${isFollowing ? 'coral' : 'mint'}" style="justify-content:center;" onclick="toggleFollowPeer('${esc(rp.handle)}')">
+        ${isFollowing ? '✋ Dừng Đi Theo' : '👣 Đi Theo Bạn Này'}
+      </button>
+    </div>
+
+    <div style="background:#fff1f2;border:2.5px solid #e11d48;border-radius:11px;padding:9px 10px;margin-bottom:10px;">
+      <div style="font-size:0.8rem;font-weight:900;color:#be123c;margin-bottom:6px;">⚔️ Thách Đấu Vấn Đáp 1v1 (5 Câu Real-Time — Thắng +60 Xu, +80 XP)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="c-btn sm coral" onclick="sendPvpInvite('${esc(rp.handle)}','mixed')">🔥 Đề Trộn 4 Tuyến (100%)</button>
+        <button type="button" class="c-btn sm blue" onclick="sendPvpInvite('${esc(rp.handle)}','mine')">📘 Đề Tuyến Mình</button>
+        <button type="button" class="c-btn sm purple" onclick="sendPvpInvite('${esc(rp.handle)}','theirs')">🎓 Đề Tuyến Bạn Này</button>
+      </div>
+    </div>
+
+    <div style="background:#f0fdf4;border:2.5px solid #16a34a;border-radius:11px;padding:9px 10px;">
+      <div style="font-size:0.8rem;font-weight:900;color:#15803d;margin-bottom:6px;">💝 Tiếp Tế / Tặng Vật Phẩm (Từ túi của bạn)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="c-btn sm mint" onclick="sendGiftToPeer('${esc(rp.handle)}','heal')">🧃 Trà Sữa (${save.items.heal || 0})</button>
+        <button type="button" class="c-btn sm blue" onclick="sendGiftToPeer('${esc(rp.handle)}','hint')">🔎 Kính Lúp (${save.items.hint || 0})</button>
+        <button type="button" class="c-btn sm purple" onclick="sendGiftToPeer('${esc(rp.handle)}','shield')">🛡️ Khiên (${save.items.shield || 0})</button>
+        <button type="button" class="c-btn sm" onclick="sendGiftToPeer('${esc(rp.handle)}','coins')">🪙 Tặng 20 Xu</button>
+      </div>
+    </div>
+  `;
+  openModal('modal-peer-action');
+}
+
+// =========================================================================
+// 6. THÁCH ĐẤU VẤN ĐÁP 1v1 REAL-TIME (PvP QUIZ DUEL — 5 CÂU)
+// =========================================================================
+function buildPvpQuizDeck(mode, peerCourseSlug) {
+  let targetCourses = [];
+  if (mode === 'mine') targetCourses = [getCourse()];
+  else if (mode === 'theirs') targetCourses = [COURSES.find(c => c.slug === peerCourseSlug) || getCourse()];
+  else targetCourses = COURSES;
+
+  const pool = [];
+  targetCourses.forEach(c => {
+    c.zones.filter(z => !z.isIndoor).forEach(z => {
+      [...(z.wild?.pool || []), ...(z.boss?.encounters || [])].forEach(q => {
+        if (q.type === 'quiz' && Array.isArray(q.opts) && q.opts.length >= 2) {
+          pool.push({
+            q: q.q,
+            opts: [...q.opts],
+            ans: q.ans,
+            exp: q.exp || '',
+            courseTag: c.shortTitle
+          });
+        }
+      });
+    });
+  });
+  // Shuffle & pick 5 questions
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, 5);
+}
+
+function sendPvpInvite(targetHandle, mode) {
+  const rp = remotePlayers[targetHandle];
+  if (!rp || !rtChannel || !onlineConnected) {
+    showZoneToast('⚠️ Cần kết nối Online để thách đấu 1v1!');
+    return;
+  }
+  if (pvpState) { showZoneToast('⚔️ Bạn đang trong một trận thách đấu rồi!'); return; }
+  const deck = buildPvpQuizDeck(mode, rp.courseSlug);
+  if (deck.length < 3) { showZoneToast('⚠️ Không đủ câu hỏi trắc nghiệm!'); return; }
+
+  const matchId = 'pvp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+  const modeLabel = mode === 'mixed' ? 'Trộn 4 Tuyến (Gói 100%)' : (mode === 'mine' ? getCourse().shortTitle : (COURSES.find(c => c.slug === rp.courseSlug)?.shortTitle || 'Tuyến bạn kia'));
+
+  pvpState = {
+    matchId, status: 'waiting',
+    oppHandle: rp.handle, oppName: rp.displayName,
+    modeLabel, deck,
+    idx: 0, myScore: 0, oppScore: 0, myDone: false, oppDone: false,
+    answeredCurrent: false, timeLeft: 20, rewarded: false
+  };
+  closeModal('modal-peer-action');
+  SFX.encounter();
+  openModal('modal-pvp');
+  renderPvpModal();
+
+  rtChannel.send({
+    type: 'broadcast',
+    event: 'pvp_invite',
+    payload: {
+      matchId,
+      fromHandle: profile.handle,
+      fromName: profile.displayName,
+      targetHandle: rp.handle,
+      modeLabel,
+      deck
+    }
+  });
+}
+
+function showIncomingPvpInvite(payload) {
+  if (pvpState || battleOpen || examModalOpen) return;
+  pendingPvpInvite = payload;
+  SFX.alert();
+  const body = document.getElementById('pvp-invite-body');
+  if (!body) return;
+  body.innerHTML = `
+    <div style="font-size:0.92rem;font-weight:800;line-height:1.5;margin-bottom:12px;">
+      ⚔️ <strong style="color:#b91c1c;">${esc(payload.fromName)}</strong> thách đấu bạn <strong>5 câu Vấn Đáp 1v1</strong>!<br>
+      📘 Bộ đề: <strong style="color:#1d4ed8;">${esc(payload.modeLabel)}</strong><br>
+      🏆 Thưởng người thắng: <strong>+60 Xu • +80 XP</strong>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" class="c-btn sm white" onclick="respondPvpInvite(false)">🙅 Từ Chối</button>
+      <button type="button" class="c-btn sm coral" onclick="respondPvpInvite(true)">⚔️ Nhận Kèo Solo!</button>
+    </div>`;
+  openModal('modal-pvp-invite');
+}
+
+function respondPvpInvite(accept) {
+  closeModal('modal-pvp-invite');
+  const inv = pendingPvpInvite;
+  pendingPvpInvite = null;
+  if (!inv || !rtChannel || !onlineConnected) return;
+
+  if (!accept) {
+    SFX.click();
+    rtChannel.send({ type: 'broadcast', event: 'pvp_decline', payload: { matchId: inv.matchId, fromHandle: profile.handle, fromName: profile.displayName, targetHandle: inv.fromHandle } });
+    return;
+  }
+  pvpState = {
+    matchId: inv.matchId, status: 'playing',
+    oppHandle: inv.fromHandle, oppName: inv.fromName,
+    modeLabel: inv.modeLabel, deck: inv.deck,
+    idx: 0, myScore: 0, oppScore: 0, myDone: false, oppDone: false,
+    answeredCurrent: false, timeLeft: 20, rewarded: false
+  };
+  rtChannel.send({ type: 'broadcast', event: 'pvp_accept', payload: { matchId: inv.matchId, fromHandle: profile.handle, targetHandle: inv.fromHandle } });
+  SFX.encounter();
+  if (typeof BGM !== 'undefined') BGM.setTrack('boss');
+  openModal('modal-pvp');
+  startPvpQuestionTimer();
+  renderPvpModal();
+}
+
+function clearPvpTimer() {
+  if (pvpTimerInterval) { clearInterval(pvpTimerInterval); pvpTimerInterval = null; }
+}
+
+function startPvpQuestionTimer() {
+  clearPvpTimer();
+  if (!pvpState || pvpState.status !== 'playing') return;
+  pvpState.timeLeft = 20;
+  pvpTimerInterval = setInterval(() => {
+    if (!pvpState || pvpState.status !== 'playing' || pvpState.answeredCurrent) return;
+    pvpState.timeLeft--;
+    const tEl = document.getElementById('pvp-timer');
+    if (tEl) tEl.textContent = `⏱️ ${pvpState.timeLeft}s`;
+    if (pvpState.timeLeft <= 0) {
+      answerPvpQuestion(-1);
+    }
+  }, 1000);
+}
+
+function answerPvpQuestion(pickIdx) {
+  if (!pvpState || pvpState.status !== 'playing' || pvpState.answeredCurrent) return;
+  pvpState.answeredCurrent = true;
+  clearPvpTimer();
+  const q = pvpState.deck[pvpState.idx];
+  const isOk = pickIdx === q.ans;
+  if (isOk) {
+    pvpState.myScore += 100 + Math.max(0, pvpState.timeLeft * 3);
+    SFX.hit();
+  } else {
+    SFX.wrong();
+  }
+  pvpState.lastPick = pickIdx;
+  pvpState.lastOk = isOk;
+
+  const isLast = pvpState.idx >= pvpState.deck.length - 1;
+  if (isLast) pvpState.myDone = true;
+
+  if (rtChannel && onlineConnected) {
+    rtChannel.send({
+      type: 'broadcast',
+      event: 'pvp_progress',
+      payload: {
+        matchId: pvpState.matchId,
+        fromHandle: profile.handle,
+        targetHandle: pvpState.oppHandle,
+        score: pvpState.myScore,
+        qDone: pvpState.idx + 1,
+        finished: isLast
+      }
+    });
+  }
+  renderPvpModal();
+}
+
+function nextPvpQuestion() {
+  if (!pvpState) return;
+  if (pvpState.idx < pvpState.deck.length - 1) {
+    pvpState.idx++;
+    pvpState.answeredCurrent = false;
+    pvpState.lastPick = null;
+    startPvpQuestionTimer();
+    renderPvpModal();
+  } else {
+    pvpState.myDone = true;
+    pvpState.status = pvpState.oppDone ? 'finished' : 'waiting_opp';
+    if (pvpState.status === 'finished') settlePvpRewards();
+    renderPvpModal();
+  }
+}
+
+function settlePvpRewards() {
+  if (!pvpState || pvpState.rewarded) return;
+  pvpState.rewarded = true;
+  clearPvpTimer();
+  const won = pvpState.myScore > pvpState.oppScore;
+  const tie = pvpState.myScore === pvpState.oppScore;
+  const c = won ? 60 : (tie ? 30 : 15);
+  const xp = won ? 80 : (tie ? 40 : 20);
+  save.coins += c; save.xp += xp; persistSave();
+  if (won) {
+    SFX.win();
+    burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 40);
+    if (rtChannel && onlineConnected) {
+      const msg = `⚔️ ${profile.displayName} vừa thắng ${pvpState.oppName} (${pvpState.myScore} – ${pvpState.oppScore}đ) ở kèo PvP 1v1 (${pvpState.modeLabel})! 🏆`;
+      appendChatLog('⚔️ PVP 1V1', msg, true);
+      rtChannel.send({ type: 'broadcast', event: 'chat_msg', payload: { handle: profile.handle, displayName: '⚔️ PVP 1V1', text: msg } });
+    }
+  } else if (tie) SFX.learn();
+}
+
+function closePvpModal(forfeit = false) {
+  clearPvpTimer();
+  if (forfeit && pvpState && pvpState.status !== 'finished' && rtChannel && onlineConnected) {
+    rtChannel.send({
+      type: 'broadcast',
+      event: 'pvp_forfeit',
+      payload: { matchId: pvpState.matchId, fromHandle: profile.handle, fromName: profile.displayName, targetHandle: pvpState.oppHandle }
+    });
+  }
+  pvpState = null;
+  closeModal('modal-pvp');
+  if (typeof BGM !== 'undefined') BGM.syncContext({ z: getZone(), battleOpen, btl, examModalOpen, dn: getDayNightState() });
+}
+
+function renderPvpModal() {
+  const box = document.getElementById('pvp-body');
+  if (!box || !pvpState) return;
+  const st = pvpState;
+
+  if (st.status === 'waiting') {
+    box.innerHTML = `
+      <div style="text-align:center;padding:24px 10px;">
+        <div style="font-size:2.6rem;">⚔️</div>
+        <h3 style="margin:8px 0 4px;color:#fef08a;">Đang gửi lời thách đấu tới ${esc(st.oppName)}...</h3>
+        <div style="font-size:0.82rem;color:#93c5fd;margin-bottom:14px;">Bộ đề: <strong>${esc(st.modeLabel)}</strong> (5 câu)</div>
+        <button type="button" class="c-btn sm coral" onclick="closePvpModal(true)">Hủy Lời Mời</button>
+      </div>`;
+    return;
+  }
+
+  const scoreHeader = `
+    <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;background:#0f172a;border:2.5px solid #facc15;border-radius:11px;padding:8px 12px;margin-bottom:10px;color:#fff;">
+      <div>
+        <div style="font-size:0.74rem;color:#7dd3fc;font-weight:800;">BẠN (${esc(profile.displayName.split(' ').slice(-1)[0])})</div>
+        <div style="font-size:1.25rem;font-weight:900;color:#4ade80;">${st.myScore}đ</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:0.72rem;font-weight:900;color:#fef08a;">VS • CÂU ${Math.min(st.idx + 1, st.deck.length)}/${st.deck.length}</div>
+        <div id="pvp-timer" style="font-size:0.9rem;font-weight:900;color:#fda4af;">⏱️ ${st.timeLeft}s</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:0.74rem;color:#fda4af;font-weight:800;">${esc(st.oppName.split(' ').slice(-1)[0])} ${st.oppDone ? '✅' : '⏳'}</div>
+        <div style="font-size:1.25rem;font-weight:900;color:#fde047;">${st.oppScore}đ</div>
+      </div>
+    </div>`;
+
+  if (st.status === 'waiting_opp') {
+    box.innerHTML = `${scoreHeader}
+      <div style="text-align:center;padding:20px 10px;color:#e2e8f0;">
+        <div style="font-size:2rem;">⏳</div>
+        <div style="font-weight:900;font-size:0.98rem;margin:6px 0;">Bạn đã hoàn thành 5/5 câu (${st.myScore}đ)!</div>
+        <div style="font-size:0.82rem;color:#93c5fd;">Đang chờ <strong>${esc(st.oppName)}</strong> trả lời nốt câu cuối...</div>
+      </div>`;
+    return;
+  }
+
+  if (st.status === 'finished') {
+    const won = st.myScore > st.oppScore, tie = st.myScore === st.oppScore;
+    const title = won ? '🏆 CHIẾN THẮNG PVP 1V1!' : (tie ? '🤝 HÒA NHAU CỰC CĂNG!' : '💪 CỐ GẮNG LẦN SAU NHÉ!');
+    const rewardTxt = won ? '+60 Xu • +80 XP' : (tie ? '+30 Xu • +40 XP' : '+15 Xu • +20 XP');
+    box.innerHTML = `${scoreHeader}
+      <div style="text-align:center;padding:16px 10px;background:#1e293b;border:2.5px solid ${won ? '#4ade80' : '#facc15'};border-radius:12px;color:#fff;">
+        <div style="font-size:2.4rem;">${won ? '👑' : (tie ? '🤝' : '⚔️')}</div>
+        <h3 style="margin:6px 0;color:#fef08a;">${title}</h3>
+        <div style="font-size:0.86rem;color:#bbf7d0;font-weight:800;margin-bottom:12px;">Phần thưởng: ${rewardTxt}</div>
+        <button type="button" class="c-btn mint" onclick="closePvpModal(false)">Quay Lại Bản Đồ</button>
+      </div>`;
+    return;
+  }
+
+  const q = st.deck[st.idx];
+  const optsHtml = q.opts.map((o, oi) => {
+    let cls = 'move-btn';
+    if (st.answeredCurrent) {
+      if (oi === q.ans) cls += ' ok';
+      else if (oi === st.lastPick) cls += ' bad';
+    }
+    return `<button type="button" class="${cls}" ${st.answeredCurrent ? 'disabled' : ''} onclick="answerPvpQuestion(${oi})">${String.fromCharCode(65 + oi)}. ${esc(o)}</button>`;
+  }).join('');
+
+  box.innerHTML = `${scoreHeader}
+    <div style="background:#fffbeb;color:#17152e;border:2.5px solid #17152e;border-radius:11px;padding:10px 12px;font-weight:800;font-size:0.9rem;line-height:1.45;margin-bottom:8px;">
+      <span class="pill" style="background:#dbeafe;color:#1e3a8a;font-size:0.7rem;margin-right:6px;">${esc(q.courseTag)}</span>
+      ${esc(q.q)}
+    </div>
+    <div class="moves-grid">${optsHtml}</div>
+    ${st.answeredCurrent ? `
+      <div style="margin-top:8px;padding:8px 10px;border-radius:9px;background:${st.lastOk ? '#dcfce7' : '#ffe4e6'};color:#17152e;font-size:0.8rem;font-weight:700;">
+        ${st.lastOk ? '✅ Chính xác! (+điểm tốc độ)' : (st.lastPick === -1 ? '⏱️ Hết giờ!' : '❌ Chưa chuẩn!')} ${esc(q.exp)}
+      </div>
+      <div style="margin-top:8px;text-align:right;">
+        <button type="button" class="c-btn sm mint" onclick="nextPvpQuestion()">${st.idx < st.deck.length - 1 ? 'Câu tiếp theo →' : '🏁 Xem Kết Quả PvP →'}</button>
+      </div>` : ''}`;
+}
+
+// =========================================================================
+// 7. REALTIME CHANNEL REGISTRATION FOR ALL SOCIAL EVENTS
+// =========================================================================
+function registerSocialChannelEvents(ch) {
+  ch
+    .on('broadcast', { event: 'player_emote' }, ({ payload }) => {
+      if (!payload || payload.handle === profile.handle) return;
+      const rp = remotePlayers[payload.handle];
+      if (rp) {
+        rp.emote = { icon: payload.icon, text: payload.text, until: Date.now() + 4200 };
+        if (rp.zoneId === save.zoneId) SFX.blip(680);
+      }
+    })
+    .on('broadcast', { event: 'bread_throw' }, ({ payload }) => {
+      if (!payload || payload.fromHandle === profile.handle) return;
+      if (payload.zoneId === save.zoneId) {
+        launchBreadProjectile(payload.fromX, payload.fromY, payload.targetHandle, payload.fromName, payload.targetName, payload.zoneId);
+      } else if (payload.targetHandle === profile.handle) {
+        applyBreadSplat(profile.handle, payload.fromName, profile.displayName, save.px * TILE + 16, save.py * TILE);
+      }
+    })
+    .on('broadcast', { event: 'peer_gift' }, ({ payload }) => {
+      if (!payload || payload.targetHandle !== profile.handle) return;
+      if (payload.giftType === 'coins') save.coins = (save.coins || 0) + 20;
+      else if (['heal', 'hint', 'shield'].includes(payload.giftType)) {
+        save.items[payload.giftType] = (save.items[payload.giftType] || 0) + 1;
+      }
+      persistSave();
+      SFX.learn();
+      if (payload.zoneId === save.zoneId) {
+        socialProjectiles.push({
+          kind: 'gift', icon: payload.icon || '💝',
+          fx: payload.fromX, fy: payload.fromY, tx: save.px, ty: save.py,
+          targetHandle: profile.handle, fromName: payload.fromName, targetName: profile.displayName,
+          zoneId: save.zoneId, t: 0, dur: 26
+        });
+      }
+      showZoneToast(`💝 ${payload.fromName} vừa tặng bạn ${payload.label}!`);
+    })
+    .on('broadcast', { event: 'pvp_invite' }, ({ payload }) => {
+      if (!payload || payload.targetHandle !== profile.handle) return;
+      showIncomingPvpInvite(payload);
+    })
+    .on('broadcast', { event: 'pvp_accept' }, ({ payload }) => {
+      if (!payload || payload.targetHandle !== profile.handle) return;
+      if (!pvpState || pvpState.matchId !== payload.matchId) return;
+      pvpState.status = 'playing';
+      SFX.encounter();
+      if (typeof BGM !== 'undefined') BGM.setTrack('boss');
+      startPvpQuestionTimer();
+      renderPvpModal();
+    })
+    .on('broadcast', { event: 'pvp_decline' }, ({ payload }) => {
+      if (!payload || payload.targetHandle !== profile.handle) return;
+      if (!pvpState || pvpState.matchId !== payload.matchId) return;
+      closePvpModal(false);
+      showZoneToast(`🙅 ${payload.fromName} vừa từ chối lời thách đấu 1v1.`);
+    })
+    .on('broadcast', { event: 'pvp_progress' }, ({ payload }) => {
+      if (!payload || payload.targetHandle !== profile.handle) return;
+      if (!pvpState || pvpState.matchId !== payload.matchId) return;
+      pvpState.oppScore = payload.score || 0;
+      if (payload.finished) {
+        pvpState.oppDone = true;
+        if (pvpState.myDone) {
+          pvpState.status = 'finished';
+          settlePvpRewards();
+        }
+      }
+      renderPvpModal();
+    })
+    .on('broadcast', { event: 'pvp_forfeit' }, ({ payload }) => {
+      if (!payload || payload.targetHandle !== profile.handle) return;
+      if (!pvpState || pvpState.matchId !== payload.matchId) return;
+      pvpState.oppDone = true;
+      pvpState.status = 'finished';
+      pvpState.myScore = Math.max(pvpState.myScore, pvpState.oppScore + 100);
+      settlePvpRewards();
+      renderPvpModal();
+      showZoneToast(`🏳️ ${payload.fromName} đã rút lui — bạn thắng PvP 1v1!`);
+    });
+}
+
+// =========================================================================
+// 8. CANVAS RENDERERS (BREAD-ON-FACE 30s, EMOTES, FLYING BREAD & PARTICLES)
+// =========================================================================
+function drawBreadSplatOnFace(ctx, sx, sy, breadUntil, tickNow) {
+  const remMs = breadUntil - Date.now();
+  if (remMs <= 0) return;
+  const sec = Math.ceil(remMs / 1000);
+  const wobble = Math.sin(tickNow * 0.16) * 0.08;
+  ctx.save();
+  ctx.translate(sx + 16, sy - 2);
+  ctx.rotate(-0.18 + wobble);
+  ctx.drawImage(BREAD_SPRITE, -12, -7, 24, 15);
+  ctx.restore();
+  // Cute chili/sauce drip + live 30s countdown badge
+  ctx.fillStyle = '#dc2626';
+  ctx.fillRect(sx + 21, sy + 5 + Math.floor((tickNow * 0.15) % 4), 2, 3);
+  ctx.fillStyle = 'rgba(124, 45, 18, 0.92)';
+  ctx.fillRect(sx + 1, sy - 31, 30, 12);
+  ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.2;
+  ctx.strokeRect(sx + 1, sy - 31, 30, 12);
+  ctx.fillStyle = '#fef08a'; ctx.font = '900 8px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText(`🥖${sec}s`, sx + 16, sy - 22);
+}
+
+function drawEmoteBubble(ctx, cx, cy, em, tickNow) {
+  if (!em || Date.now() >= em.until) return;
+  const bob = Math.sin(tickNow * 0.25) * 3;
+  const label = `${em.icon} ${em.text}`;
+  ctx.font = 'bold 10px Segoe UI, sans-serif';
+  const tw = Math.max(54, ctx.measureText(label).width + 14);
+  const bx = Math.round(cx - tw / 2), by = Math.round(cy - 54 + bob);
+  ctx.fillStyle = '#fefce8';
+  ctx.fillRect(bx, by, tw, 19);
+  ctx.strokeStyle = '#eab308'; ctx.lineWidth = 2;
+  ctx.strokeRect(bx, by, tw, 19);
+  ctx.fillStyle = '#17152e'; ctx.textAlign = 'center';
+  ctx.fillText(label, Math.round(cx), by + 13);
+}
+
+function drawSocialProjectiles(ctx, ox, oy, dt60) {
+  // Update & draw flying bread / gift projectiles
+  for (let i = socialProjectiles.length - 1; i >= 0; i--) {
+    const pr = socialProjectiles[i];
+    pr.t += dt60;
+    const p = Math.min(1, pr.t / pr.dur);
+    // Track live target position for homing impact!
+    if (pr.targetHandle === profile.handle) { pr.tx = save.px; pr.ty = save.py; }
+    else if (remotePlayers[pr.targetHandle]) { pr.tx = remotePlayers[pr.targetHandle].rx; pr.ty = remotePlayers[pr.targetHandle].ry; }
+
+    const wx = (pr.fx + (pr.tx - pr.fx) * p) * TILE + 16;
+    const wy = (pr.fy + (pr.ty - pr.fy) * p) * TILE + 4 - Math.sin(p * Math.PI) * 44;
+
+    if (pr.zoneId === save.zoneId) {
+      const sx = wx - ox, sy = wy - oy;
+      if (pr.kind === 'bread') {
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(pr.t * 0.42);
+        ctx.drawImage(BREAD_SPRITE, -14, -9, 28, 18);
+        ctx.restore();
+      } else {
+        ctx.font = '18px Segoe UI'; ctx.textAlign = 'center';
+        ctx.fillText(pr.icon || '💝', sx, sy + 6);
+      }
+    }
+
+    if (p >= 1) {
+      if (pr.kind === 'bread') {
+        applyBreadSplat(pr.targetHandle, pr.fromName, pr.targetName, pr.tx * TILE + 16, pr.ty * TILE);
+      } else {
+        spawnSocialBurst(pr.tx * TILE + 16, pr.ty * TILE, ['#f43f5e', '#facc15', '#4ade80', '#38bdf8'], 16);
+      }
+      socialProjectiles.splice(i, 1);
+    }
+  }
+
+  // Update & draw crumb / heart particles
+  for (let i = socialParticles.length - 1; i >= 0; i--) {
+    const pt = socialParticles[i];
+    pt.x += pt.vx * dt60; pt.y += pt.vy * dt60; pt.vy += 0.14 * dt60;
+    pt.life -= dt60;
+    if (pt.life <= 0) { socialParticles.splice(i, 1); continue; }
+    ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+    ctx.fillStyle = pt.col;
+    ctx.fillRect(Math.round(pt.x - ox), Math.round(pt.y - oy), pt.sz, pt.sz);
+  }
+  ctx.globalAlpha = 1;
+}
 
 </script>
 </body>
