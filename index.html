@@ -6182,7 +6182,19 @@ async function openLeaderboard() {
     try {
       const { data, error } = await cli.rpc('fn_get_leaderboard', { p_course_slug: null });
       if (!error && data && data.length > 0) {
-        box.innerHTML = `<table class="db-ref-table"><thead><tr><th>#</th><th>Thành viên</th><th>Khóa học</th><th>Huy Hiệu</th><th>XP</th><th>Độ Chính Xác</th></tr></thead><tbody>${data.map((r, i) => `<tr><td><strong>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</strong></td><td><strong>${esc(r.display_name)}</strong></td><td>${esc(r.course_slug)}</td><td>🏅 ${r.badges_count}/6</td><td>✨ ${r.course_xp}</td><td>🎯 ${r.accuracy_pct}%</td></tr>`).join('')}</tbody></table>`;
+        // Deduplicate by (display_name, course_slug) keeping the higher-score/XP entry!
+        const bestMap = new Map();
+        data.forEach(r => {
+          const k = `${String(r.display_name || r.handle || '').trim().toLowerCase()}__${r.course_slug || ''}`;
+          const prev = bestMap.get(k);
+          const sc = (r.badges_count || 0) * 100000 + (r.course_xp || 0);
+          const psc = prev ? ((prev.badges_count || 0) * 100000 + (prev.course_xp || 0)) : -1;
+          if (!prev || sc > psc) bestMap.set(k, r);
+        });
+        const cleanRows = [...bestMap.values()].sort((a, b) =>
+          (b.badges_count - a.badges_count) || (b.course_xp - a.course_xp) || (b.accuracy_pct - a.accuracy_pct)
+        );
+        box.innerHTML = `<table class="db-ref-table"><thead><tr><th>#</th><th>Thành viên</th><th>Khóa học</th><th>Huy Hiệu</th><th>XP</th><th>Độ Chính Xác</th></tr></thead><tbody>${cleanRows.map((r, i) => `<tr><td><strong>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</strong></td><td><strong>${esc(r.display_name)}</strong></td><td>${esc(r.course_slug)}</td><td>🏅 ${r.badges_count}/6</td><td>✨ ${r.course_xp}</td><td>🎯 ${r.accuracy_pct}%</td></tr>`).join('')}</tbody></table>`;
         return;
       }
     } catch {}

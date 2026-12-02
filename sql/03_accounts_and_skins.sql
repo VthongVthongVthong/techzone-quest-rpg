@@ -445,6 +445,81 @@ BEGIN
 END;
 $fn_sync$;
 
+-- 8. Clean up legacy pre-login duplicate guest players (e.g. handle 'huynh_vien_thong' vs 'thong')
+--    Preserves the higher-XP enrollment onto the official account before deleting the duplicate row!
+DO $cleanup_dups$
+DECLARE
+    r_dup RECORD;
+    v_official_id UUID;
+BEGIN
+    FOR r_dup IN
+        SELECT p_old.player_id AS old_pid, p_old.display_name, p_off.player_id AS off_pid
+        FROM players p_old
+        JOIN players p_off
+          ON LOWER(TRIM(p_old.display_name)) = LOWER(TRIM(p_off.display_name))
+         AND p_old.player_id <> p_off.player_id
+        WHERE p_old.password_hash IS NULL
+          AND p_off.password_hash IS NOT NULL
+    LOOP
+        -- Copy any higher-XP course progress from legacy guest row onto official account
+        INSERT INTO enrollments (player_id, course_id, unlocked_zone_order, current_zone_order, course_xp, badges_count, correct_count, wrong_count, state_json, last_played_at)
+        SELECT r_dup.off_pid, course_id, unlocked_zone_order, current_zone_order, course_xp, badges_count, correct_count, wrong_count, state_json, last_played_at
+        FROM enrollments
+        WHERE player_id = r_dup.old_pid
+        ON CONFLICT (player_id, course_id) DO UPDATE SET
+            unlocked_zone_order = GREATEST(enrollments.unlocked_zone_order, EXCLUDED.unlocked_zone_order),
+            course_xp           = GREATEST(enrollments.course_xp, EXCLUDED.course_xp),
+            badges_count        = GREATEST(enrollments.badges_count, EXCLUDED.badges_count),
+            correct_count       = GREATEST(enrollments.correct_count, EXCLUDED.correct_count),
+            state_json          = CASE WHEN EXCLUDED.course_xp > enrollments.course_xp THEN EXCLUDED.state_json ELSE enrollments.state_json END,
+            last_played_at      = GREATEST(enrollments.last_played_at, EXCLUDED.last_played_at);
+
+        -- Remove duplicate legacy guest row (ON DELETE CASCADE cleans its old enrollments)
+        DELETE FROM players WHERE player_id = r_dup.old_pid;
+    END LOOP;
+END $cleanup_dups$;
+
+-- Keep Leaderboard clean (only official accounts with highest entry per player & course)
+CREATE OR REPLACE FUNCTION fn_get_leaderboard(p_course_slug TEXT DEFAULT NULL)
+RETURNS TABLE (
+    handle          VARCHAR,
+    display_name    VARCHAR,
+    member_preset   VARCHAR,
+    course_slug     VARCHAR,
+    course_title    VARCHAR,
+    badges_count    INT,
+    course_xp       INT,
+    accuracy_pct    INT,
+    last_played_at  TIMESTAMPTZ
+)
+LANGUAGE sql
+SECURITY DEFINER
+AS $fn_lb$
+    SELECT * FROM (
+        SELECT DISTINCT ON (LOWER(TRIM(p.display_name)), c.slug)
+            p.handle,
+            p.display_name,
+            p.member_preset,
+            c.slug AS course_slug,
+            c.title AS course_title,
+            e.badges_count,
+            e.course_xp,
+            CASE
+                WHEN (e.correct_count + e.wrong_count) > 0
+                THEN ROUND((e.correct_count::numeric / (e.correct_count + e.wrong_count)) * 100)::int
+                ELSE 100
+            END AS accuracy_pct,
+            e.last_played_at
+        FROM enrollments e
+        JOIN players p ON e.player_id = p.player_id
+        JOIN courses c ON e.course_id = c.course_id
+        WHERE (p_course_slug IS NULL OR c.slug = p_course_slug)
+        ORDER BY LOWER(TRIM(p.display_name)), c.slug, e.badges_count DESC, e.course_xp DESC, e.last_played_at DESC
+    ) dedup
+    ORDER BY dedup.badges_count DESC, dedup.course_xp DESC, dedup.accuracy_pct DESC
+    LIMIT 30;
+$fn_lb$;
+
 -- Grant RPC execution to public game clients (players table remains RLS-protected!)
 GRANT EXECUTE ON FUNCTION fn_login_player(TEXT, TEXT, TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION fn_save_player_skin(TEXT, TEXT, JSONB, BOOLEAN) TO anon, authenticated;
