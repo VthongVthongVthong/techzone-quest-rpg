@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.2.5';
+  const APP_VERSION = '0.2.6';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.2.6',
+      date: '02/12/2026',
+      title: 'Đom Đóm Ban Đêm Rải Rác Theo Tọa Độ Bản Đồ & Ánh Đèn Pet Shop',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Chuyển toàn bộ đom đóm buổi tối sang tọa độ thế giới (world-space) rải rác tự nhiên khắp bụi cỏ, hoa và ven hồ của từng Zone — không còn bám dính trên màn hình khi di chuyển camera!' },
+        { tag: 'CẢI TIẾN', text: 'Thêm ánh đèn vàng-xanh ngọc ấm áp ban đêm cho Cửa Hàng Pet Shop SGU (cả ngoài sân Zone 2 lẫn cửa sổ bên trong).' }
+      ]
+    },
     {
       version: '0.2.5',
       date: '02/12/2026',
       title: 'Vào Trong Nội Thất Pet Shop, Quầy Trà Sữa Ngoài Trời & 🎒 Túi Đồ Bật/Tắt Pet!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Bước thẳng qua cửa 🐾 Pet Shop SGU ở Zone 2 để vào hẳn không gian nội thất 16-bit bên trong: có Cô Chủ Pet Shop đứng quầy lễ tân, chuồng Mèo Trắng/Mèo Đen, đệm Chó Trắng/Chó Đen và cành đậu Chim Vàng Anh sống động!' },
         { tag: 'MỚI', text: 'Thiết kế lại Trà Sữa Mart (Zone 1 & Zone 4) thành 🧋 Quầy Trà Sữa ngoài trời siêu xinh có mái bạt sọc hồng-kem, dây đèn nhấp nháy, logo ly trà sữa trân châu, kệ topping và quầy gỗ phục vụ trực tiếp!' },
