@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.2.7';
+  const APP_VERSION = '0.2.8';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.2.8',
+      date: '02/12/2026',
+      title: 'Giọng Đọc AI Clone Bằng Viterbox Cho Câu Hỏi & Giải Thích Đúng/Sai',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Tích hợp giọng đọc tiếng Việt clone bằng Viterbox cho toàn bộ câu hỏi chiến đấu (Bụi Cỏ, Boss, Phòng Thi Thử) và giải thích chi tiết mỗi khi trả lời Đúng hoặc Sai!' },
+        { tag: 'MỚI', text: 'Thêm nút bật/tắt [🎙️ Giọng Đọc: Bật / Tắt] ngay trong ⚙️ Cài Đặt (lưu tự động), kèm nút [🔊 Nghe] / [🔊 Nghe Giải Thích] để bấm nghe lại bất cứ lúc nào!' },
+        { tag: 'CẢI TIẾN', text: 'Tự động giảm nhẹ âm lượng nhạc nền (BGM Ducking) khi giọng đọc phát để nghe cực rõ, và tự phục hồi nhạc nền ngay khi đọc xong!' }
+      ]
+    },
     {
       version: '0.2.7',
       date: '02/12/2026',
       title: 'Khung Chat Tự Làm Mờ Thông Minh & Danh Sách Người Online Gọn Gàng',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Khung Chat nhóm tự động giảm mờ xuống 34% khi không tương tác để góc nhìn bản đồ thoáng rộng — tự sáng rõ 100% ngay lập tức khi di chuột vào, khi đang gõ tin hoặc khi có ai đó vừa nhắn tin (giữ sáng 6.5 giây rồi mờ lại êm ái)!' },
         { tag: 'MỚI', text: 'Thu gọn danh sách người Online trong khung chat thành 1 dòng cố định kèm nút [👥 X Online ▾] (không bao giờ kéo dài che màn hình dù phòng đông người!).' },
