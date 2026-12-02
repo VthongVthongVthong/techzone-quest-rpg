@@ -787,59 +787,36 @@
   </div>
 </div>
 
-<!-- ==================== ACCOUNT LOGIN MODAL (4 MEMBERS) ==================== -->
+<!-- ==================== ACCOUNT LOGIN MODAL ==================== -->
 <div class="modal-bg auth-overlay" id="modal-auth">
-  <div class="battle-modal" style="max-width:600px;">
+  <div class="battle-modal" style="max-width:440px;">
     <div class="auth-banner">
-      <div style="font-size:1.18rem;font-weight:900;">🔐 TechZone Quest Online — Đăng Nhập Tài Khoản</div>
-      <div style="font-size:0.8rem;opacity:0.92;margin-top:3px;">Đăng nhập đúng tài khoản thành viên của bạn để lưu tiến độ 4 khóa học, tùy chỉnh Skin lần đầu và chơi chung Online trên bản đồ!</div>
+      <div style="font-size:1.15rem;font-weight:900;">🔐 TechZone Quest Online — Đăng Nhập</div>
+      <div style="font-size:0.8rem;opacity:0.92;margin-top:3px;">Đăng nhập bằng tài khoản của bạn để tiếp tục hành trình ôn tập Tuần 15!</div>
     </div>
-
-    <div style="font-weight:900;font-size:0.82rem;margin-bottom:6px;">⚡ Chọn nhanh tài khoản thành viên (tự điền tên đăng nhập):</div>
-    <div class="preset-grid" id="auth-member-cards" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px;"></div>
 
     <div class="auth-err" id="auth-error"></div>
 
     <form id="auth-form" autocomplete="on">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-        <div>
-          <label style="font-size:0.75rem;font-weight:900;display:block;margin-bottom:3px;">👤 Tên đăng nhập hoặc MSSV:</label>
-          <input class="lb-inp" id="auth-username" placeholder="thong / hai / bao / kien" required />
-        </div>
-        <div>
-          <label style="font-size:0.75rem;font-weight:900;display:block;margin-bottom:3px;">🔑 Mật khẩu:</label>
-          <div style="display:flex;gap:4px;">
-            <input class="lb-inp" id="auth-password" type="password" placeholder="Nhập mật khẩu..." required style="flex:1;" />
-            <button type="button" class="c-btn sm white" id="btn-toggle-pw" title="Hiện/Ẩn mật khẩu">👁️</button>
-          </div>
+      <div style="margin-bottom:10px;">
+        <label style="font-size:0.78rem;font-weight:900;display:block;margin-bottom:4px;">👤 Tài khoản:</label>
+        <input class="lb-inp" id="auth-username" placeholder="Nhập tên đăng nhập hoặc MSSV..." autocomplete="username" required />
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label style="font-size:0.78rem;font-weight:900;display:block;margin-bottom:4px;">🔑 Mật khẩu:</label>
+        <div style="display:flex;gap:5px;">
+          <input class="lb-inp" id="auth-password" type="password" placeholder="Nhập mật khẩu..." autocomplete="current-password" required style="flex:1;" />
+          <button type="button" class="c-btn sm white" id="btn-toggle-pw" title="Hiện/Ẩn mật khẩu">👁️</button>
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-bottom:10px;">
-        <div>
-          <label style="font-size:0.75rem;font-weight:900;display:block;margin-bottom:3px;">🌐 Mã Phòng Chơi Chung:</label>
-          <input class="lb-inp" id="auth-room" value="SGU-TEAM15" placeholder="SGU-TEAM15" />
-        </div>
-        <label style="display:flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:800;cursor:pointer;margin-top:16px;">
-          <input type="checkbox" id="auth-remember" checked style="width:16px;height:16px;" />
-          Ghi nhớ đăng nhập trên máy này
-        </label>
-      </div>
+      <label style="display:flex;align-items:center;gap:7px;font-size:0.82rem;font-weight:800;cursor:pointer;margin-bottom:14px;">
+        <input type="checkbox" id="auth-remember" checked style="width:16px;height:16px;" />
+        Ghi nhớ đăng nhập trên máy này
+      </label>
 
-      <details style="background:#f8fafc;border:2px dashed #64748b;border-radius:10px;padding:7px 10px;margin-bottom:12px;font-size:0.77rem;">
-        <summary style="font-weight:900;cursor:pointer;color:#1e3a8a;">📋 Danh sách 4 tài khoản mặc định nhóm SGU TechZone</summary>
-        <div style="margin-top:6px;line-height:1.65;color:#334155;">
-          • <strong>Huỳnh Viễn Thông:</strong> <code>thong</code> (hoặc <code>3123411287</code>) — MK: <code>thong123</code><br>
-          • <strong>Lê Phan Nguyên Hải:</strong> <code>hai</code> (hoặc <code>3121411081</code>) — MK: <code>hai123</code><br>
-          • <strong>Võ Hoàng Bảo:</strong> <code>bao</code> (hoặc <code>3123411030</code>) — MK: <code>bao123</code><br>
-          • <strong>Đoàn Trung Kiên:</strong> <code>kien</code> (hoặc <code>3123411166</code>) — MK: <code>kien123</code><br>
-          <span style="color:#059669;font-weight:700;">💡 Đăng nhập lần đầu sẽ tự mở phòng tùy chỉnh Skin nhân vật! Sau khi vào game bạn có thể đổi mật khẩu riêng bất kỳ lúc nào.</span>
-        </div>
-      </details>
-
-      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
-        <button type="submit" class="c-btn mint" id="btn-auth-submit" style="width:100%;font-size:0.95rem;padding:10px;">🚀 Đăng Nhập &amp; Bắt Đầu Hành Trình!</button>
-      </div>
+      <button type="submit" class="c-btn mint" id="btn-auth-submit" style="width:100%;font-size:0.95rem;padding:10px;">🚀 Đăng Nhập</button>
     </form>
   </div>
 </div>
@@ -5091,44 +5068,15 @@ function setAuthError(msg) {
   else { box.style.display = 'block'; box.textContent = '⚠️ ' + msg; }
 }
 
-function renderAuthMemberCards(selectedHandle = '') {
-  const wrap = document.getElementById('auth-member-cards');
-  if (!wrap) return;
-  wrap.innerHTML = BUILTIN_ACCOUNTS.map(acc => {
-    const meta = readAccountMeta(acc.handle);
-    return `
-      <button type="button" class="preset-card ${selectedHandle === acc.handle ? 'active' : ''}" data-acc="${acc.handle}">
-        <canvas width="44" height="44" id="auth-cv-${acc.handle}" style="image-rendering:pixelated;"></canvas>
-        <div>
-          <strong>${esc(acc.displayName.split(' ').slice(-2).join(' '))}</strong>
-          <div style="font-size:0.71rem;color:#475569;">User: <code>${acc.username}</code> • ${acc.mssv}</div>
-        </div>
-      </button>
-    `;
-  }).join('');
-  BUILTIN_ACCOUNTS.forEach(acc => {
-    const meta = readAccountMeta(acc.handle);
-    drawScaledSprite('auth-cv-' + acc.handle, getFramesForAvatar(meta.avatarCfg, acc.preset).down[0]);
-  });
-  wrap.querySelectorAll('.preset-card').forEach(btn => btn.addEventListener('click', () => {
-    const h = btn.dataset.acc;
-    document.getElementById('auth-username').value = h;
-    document.getElementById('auth-password').focus();
-    renderAuthMemberCards(h);
-    setAuthError('');
-  }));
-}
-
-function openAuthModal(prefillHandle = '') {
+function openAuthModal() {
   isLoggedIn = false;
   clearAutoPath();
   disconnectMultiplayer();
   setAuthError('');
-  document.getElementById('auth-username').value = prefillHandle || profile.username || '';
+  document.getElementById('auth-username').value = '';
   document.getElementById('auth-password').value = '';
-  document.getElementById('auth-room').value = profile.roomCode || 'SGU-TEAM15';
-  renderAuthMemberCards(prefillHandle || profile.handle || '');
   openModal('modal-auth');
+  setTimeout(() => { try { document.getElementById('auth-username').focus(); } catch {} }, 60);
 }
 
 function hydrateCloudEnrollments(handle, enrollments) {
@@ -5174,10 +5122,10 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
       if (!error && data && typeof data.ok === 'boolean') {
         usedCloudRpc = true;
         if (!data.ok) {
-          setAuthError(data.error || 'Sai tên đăng nhập hoặc mật khẩu!');
+          setAuthError('Tài khoản hoặc mật khẩu không đúng! Vui lòng kiểm tra lại.');
           SFX.wrong();
           btn.disabled = false;
-          btn.textContent = '🚀 Đăng Nhập & Bắt Đầu Hành Trình!';
+          btn.textContent = '🚀 Đăng Nhập';
           return;
         }
         authedPlayer = data.player;
@@ -5196,19 +5144,19 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
       a.mssv === ident
     );
     if (!acc) {
-      setAuthError('Tài khoản không tồn tại! Dùng: thong, hai, bao, kien (hoặc MSSV).');
+      setAuthError('Tài khoản hoặc mật khẩu không đúng! Vui lòng kiểm tra lại.');
       SFX.wrong();
       btn.disabled = false;
-      btn.textContent = '🚀 Đăng Nhập & Bắt Đầu Hành Trình!';
+      btn.textContent = '🚀 Đăng Nhập';
       return;
     }
     const localMeta = readAccountMeta(acc.handle);
     const expectedPass = localMeta.localPass || acc.defaultPass;
     if (password !== expectedPass) {
-      setAuthError('Sai mật khẩu! Bấm "Danh sách 4 tài khoản mặc định" bên dưới nếu quên.');
+      setAuthError('Tài khoản hoặc mật khẩu không đúng! Vui lòng kiểm tra lại.');
       SFX.wrong();
       btn.disabled = false;
-      btn.textContent = '🚀 Đăng Nhập & Bắt Đầu Hành Trình!';
+      btn.textContent = '🚀 Đăng Nhập';
       return;
     }
     authedPlayer = {
@@ -5260,7 +5208,7 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
   isLoggedIn = true;
 
   btn.disabled = false;
-  btn.textContent = '🚀 Đăng Nhập & Bắt Đầu Hành Trình!';
+  btn.textContent = '🚀 Đăng Nhập';
   closeModal('modal-auth');
   persistSave(false);
   SFX.win();
@@ -5282,7 +5230,7 @@ function logoutAccount() {
   localStorage.removeItem(SESSION_KEY);
   closeModal('modal-lobby');
   closeModal('modal-skin');
-  openAuthModal(profile.handle);
+  openAuthModal();
 }
 
 document.getElementById('auth-form').addEventListener('submit', e => {
@@ -5290,7 +5238,7 @@ document.getElementById('auth-form').addEventListener('submit', e => {
   performLogin(
     document.getElementById('auth-username').value,
     document.getElementById('auth-password').value,
-    document.getElementById('auth-room').value,
+    profile.roomCode || 'SGU-TEAM15',
     document.getElementById('auth-remember').checked
   );
 });
