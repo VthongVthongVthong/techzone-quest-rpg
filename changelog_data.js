@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.3.6';
+  const APP_VERSION = '0.3.7';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.3.7',
+      date: '03/12/2026',
+      title: '🧩 Khôi Phục & Nâng Cấp Chế Độ Giải Đố Điền Code Vào Ô Trống (64 Bài Thực Chiến)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Bổ sung kho 64 câu đố 🧩 Điền Code Vào Ô Trống chuẩn commit mới nhất (16 bài/thành viên: Thông, Hải, Bảo, Kiên) có nút [🏷️ Gợi ý từ] để bấm điền nhanh trên điện thoại hoặc tự gõ tay + phím Enter nộp ngay!' },
+        { tag: 'MỚI', text: 'Thêm mục [🧩 Luyện Điền Ô Trống Code] ngay trong ⚙️ Cài Đặt (cạnh Luyện Tô Đen Code Thật) với bộ lọc 4 thành viên, lọc Zone 1–6, nhảy nhanh từng câu và thưởng +20 Xu, +30 XP/câu mới!' },
+        { tag: 'CẢI TIẾN', text: 'Tích hợp dày đặc câu đố điền ô trống trở lại trong cả Bụi Cỏ lẫn TOÀN BỘ Boss 6 tầng của cả 4 tuyến (mỗi Boss đảm bảo có 1–2 câu điền ô trống)!' }
+      ]
+    },
     {
       version: '0.3.6',
       date: '03/12/2026',
       title: '📱 Tinh Chỉnh Joystick Xoay Ngang, Chống Nhầm Click-To-Walk & Thu Gọn Chữ Hội Thoại / Battle Mobile!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: 'Nâng vị trí Joystick Pixel & cụm nút A/B cao hơn 36–40px khỏi mép dưới khi xoay ngang điện thoại (thoát hẳn thanh vuốt Home iOS/Android) và giảm vùng chết (deadzone) để kéo đi xuống cực nhạy!' },
         { tag: 'SỬA LỖI', text: 'Chặn triệt để lỗi nhầm cảm ứng Joystick/Nút A với Click-to-Walk trên bản đồ bằng vùng đệm chống nhầm +28px quanh tay cầm và khóa sự kiện click giả trong 420ms sau khi nhả tay!' },

@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.3.6-mx6eyo1v" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.6-mx6eyo1v" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.3.6-mx6eyo1v" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.3.6-mx6eyo1v" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.3.6-mx6eyo1v" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.3.6-mx6eyo1v" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.3.6-mx6eyo1v" />
+  <link rel="manifest" href="./manifest.json?v=0.3.7-mx6yw7tn" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.7-mx6yw7tn" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.3.7-mx6yw7tn" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.3.7-mx6yw7tn" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.3.7-mx6yw7tn" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.3.7-mx6yw7tn" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.3.7-mx6yw7tn" />
   <script>
-    window.APP_BUILD_ID = "0.3.6-mx6eyo1v";
+    window.APP_BUILD_ID = "0.3.7-mx6yw7tn";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2037,6 +2037,7 @@
       <button class="c-btn sm white" id="btn-bgm">🎵 Nhạc: Bật</button>
       <button class="c-btn sm white" id="btn-sfx">🔊 SFX: Bật</button>
       <button class="c-btn sm coral" onclick="closeModal('modal-settings');openLocatePracticeModal()">🎯 Luyện Tô Đen Code Thật</button>
+      <button class="c-btn sm purple" onclick="closeModal('modal-settings');openClozePracticeModal()">🧩 Luyện Điền Ô Trống Code</button>
       <button class="c-btn sm" id="btn-skin" onclick="closeModal('modal-settings')">🎨 Tùy Chỉnh Skin</button>
       <button class="c-btn sm blue" id="btn-lobby" onclick="closeModal('modal-settings')">📘 Khóa Học &amp; Phòng</button>
       <button class="c-btn sm mint" id="btn-shop" onclick="closeModal('modal-settings')">🛒 Tiệm Trà Sữa &amp; Shop</button>
@@ -2338,6 +2339,20 @@
   </div>
 </div>
 
+<!-- ==================== 🧩 LUYỆN GIẢI ĐỐ ĐIỀN CODE VÀO Ô TRỐNG (CLOZE PRACTICE) ==================== -->
+<div class="modal-bg" id="modal-cloze-practice">
+  <div class="battle-modal" style="max-width:860px;max-height:94vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
+      <div>
+        <h2 style="margin:0;font-size:1.1rem;color:#6b21a8;">🧩 Luyện Giải Đố Điền Code Vào Ô Trống (64 Bài Thực Chiến)</h2>
+        <div style="font-size:0.75rem;color:#475569;font-weight:700;">Gõ điền đúng từ khóa, hàm, mã HTTP hoặc bấm <strong>🏷️ Gợi ý từ</strong> để ôn thuộc lòng code thật của từng thành viên!</div>
+      </div>
+      <button class="c-btn sm coral" onclick="closeModal('modal-cloze-practice')">✕</button>
+    </div>
+    <div id="cloze-practice-body"></div>
+  </div>
+</div>
+
 <!-- ==================== PET SHOP MODAL (ZONE 2) ==================== -->
 <div class="modal-bg" id="modal-petshop">
   <div class="battle-modal" style="max-width:600px;">
@@ -2455,16 +2470,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.3.6-mx6eyo1v so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.3.7-mx6yw7tn so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.3.6-mx6eyo1v"></script>
-<script src="./courses_data.js?v=0.3.6-mx6eyo1v"></script>
-<script src="./exam_bank.js?v=0.3.6-mx6eyo1v"></script>
-<script src="./member_db_guides.js?v=0.3.6-mx6eyo1v"></script>
-<script src="./code_previews.js?v=0.3.6-mx6eyo1v"></script>
-<script src="./changelog_data.js?v=0.3.6-mx6eyo1v"></script>
-<script src="./world_map_ui.js?v=0.3.6-mx6eyo1v"></script>
-<script src="./locate_files.js?v=0.3.6-mx6eyo1v"></script>
+<script src="./config.js?v=0.3.7-mx6yw7tn"></script>
+<script src="./courses_data.js?v=0.3.7-mx6yw7tn"></script>
+<script src="./exam_bank.js?v=0.3.7-mx6yw7tn"></script>
+<script src="./member_db_guides.js?v=0.3.7-mx6yw7tn"></script>
+<script src="./code_previews.js?v=0.3.7-mx6yw7tn"></script>
+<script src="./changelog_data.js?v=0.3.7-mx6yw7tn"></script>
+<script src="./world_map_ui.js?v=0.3.7-mx6yw7tn"></script>
+<script src="./locate_files.js?v=0.3.7-mx6yw7tn"></script>
+<script src="./cloze_bank.js?v=0.3.7-mx6yw7tn"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -5507,12 +5523,12 @@ function recordWildWin(zoneId) {
 }
 
 const ZONE_BOSS_TIERS = {
-  1: { stars: '★☆☆☆☆☆', label: 'Tầng 1 • Khởi Đầu',      wildReq: 3, bossQ: 3, locateInBoss: 0, typingMin: 0.70, timerSec: 0,  phase2: false, phase2Dmg: 1, reqPrevBadges: false },
-  2: { stars: '★★☆☆☆☆', label: 'Tầng 2 • Cơ Bản',        wildReq: 4, bossQ: 4, locateInBoss: 1, typingMin: 0.75, timerSec: 0,  phase2: false, phase2Dmg: 1, reqPrevBadges: false },
-  3: { stars: '★★★☆☆☆', label: 'Tầng 3 • Trung Cấp',     wildReq: 5, bossQ: 5, locateInBoss: 1, typingMin: 0.80, timerSec: 75, phase2: false, phase2Dmg: 1, reqPrevBadges: false },
-  4: { stars: '★★★★☆☆', label: 'Tầng 4 • Nâng Cao',      wildReq: 6, bossQ: 6, locateInBoss: 2, typingMin: 0.80, timerSec: 65, phase2: false, phase2Dmg: 1, reqPrevBadges: false },
-  5: { stars: '★★★★★☆', label: 'Tầng 5 • Chuyên Sâu',    wildReq: 7, bossQ: 7, locateInBoss: 2, typingMin: 0.85, timerSec: 55, phase2: true,  phase2Dmg: 1, reqPrevBadges: false },
-  6: { stars: '★★★★★★', label: 'Tầng 6 • HỘI ĐỒNG T15',  wildReq: 8, bossQ: 8, locateInBoss: 3, typingMin: 0.85, timerSec: 50, phase2: true,  phase2Dmg: 2, reqPrevBadges: true  }
+  1: { stars: '★☆☆☆☆☆', label: 'Tầng 1 • Khởi Đầu',      wildReq: 3, bossQ: 3, clozeInBoss: 1, locateInBoss: 0, typingMin: 0.70, timerSec: 0,  phase2: false, phase2Dmg: 1, reqPrevBadges: false },
+  2: { stars: '★★☆☆☆☆', label: 'Tầng 2 • Cơ Bản',        wildReq: 4, bossQ: 4, clozeInBoss: 1, locateInBoss: 1, typingMin: 0.75, timerSec: 0,  phase2: false, phase2Dmg: 1, reqPrevBadges: false },
+  3: { stars: '★★★☆☆☆', label: 'Tầng 3 • Trung Cấp',     wildReq: 5, bossQ: 5, clozeInBoss: 1, locateInBoss: 1, typingMin: 0.80, timerSec: 75, phase2: false, phase2Dmg: 1, reqPrevBadges: false },
+  4: { stars: '★★★★☆☆', label: 'Tầng 4 • Nâng Cao',      wildReq: 6, bossQ: 6, clozeInBoss: 2, locateInBoss: 2, typingMin: 0.80, timerSec: 65, phase2: false, phase2Dmg: 1, reqPrevBadges: false },
+  5: { stars: '★★★★★☆', label: 'Tầng 5 • Chuyên Sâu',    wildReq: 7, bossQ: 7, clozeInBoss: 2, locateInBoss: 2, typingMin: 0.85, timerSec: 55, phase2: true,  phase2Dmg: 1, reqPrevBadges: false },
+  6: { stars: '★★★★★★', label: 'Tầng 6 • HỘI ĐỒNG T15',  wildReq: 8, bossQ: 8, clozeInBoss: 2, locateInBoss: 3, typingMin: 0.85, timerSec: 50, phase2: true,  phase2Dmg: 2, reqPrevBadges: true  }
 };
 
 function getZoneDifficulty(zoneId) {
@@ -6519,7 +6535,10 @@ function triggerWildEncounter(zone) {
   const extraLocate = (typeof getMemberLocateChallenges === 'function')
     ? getMemberLocateChallenges(getCourse().slug, zone.id)
     : [];
-  const pool = [...zone.wild.pool, ...extraLocate];
+  const extraCloze = (typeof getMemberClozeChallenges === 'function')
+    ? getMemberClozeChallenges(getCourse().slug, zone.id)
+    : [];
+  const pool = [...zone.wild.pool, ...extraCloze, ...extraLocate];
   const fresh = pool.filter(q => !save.answeredWildIds[q.id]);
   const pickFrom = fresh.length > 0 ? fresh : pool;
   const challenge = pickFrom[Math.floor(Math.random() * pickFrom.length)];
@@ -7477,7 +7496,25 @@ function buildProgressiveBossDeck(zone) {
     return a;
   };
 
-  // 1. Inject real full-file "🎯 Tô Đen Code Thật" challenges owned by THIS member!
+  // 1. Ensure fill-in-the-blank "🧩 Điền Code Vào Ô Trống" puzzles in EVERY Boss (Zones 1..6)!
+  const existingCloze = deck.filter(q => q.type === 'cloze').length;
+  const needCloze = Math.max(0, (diff.clozeInBoss || 0) - existingCloze);
+  if (needCloze > 0 && typeof getMemberClozeChallenges === 'function') {
+    const slug = getCourse().slug;
+    const sameZoneClz = shuffle(getMemberClozeChallenges(slug, zone.id));
+    const otherZoneClz = shuffle(getMemberClozeChallenges(slug).filter(q => q.zoneId !== zone.id));
+    const clzPool = zone.id === 6 ? shuffle([...sameZoneClz, ...otherZoneClz]) : [...sameZoneClz, ...otherZoneClz];
+    let addedClz = 0;
+    for (const cq of clzPool) {
+      if (addedClz >= needCloze) break;
+      if (usedIds.has(cq.id)) continue;
+      usedIds.add(cq.id);
+      deck.push(cq);
+      addedClz++;
+    }
+  }
+
+  // 2. Inject real full-file "🎯 Tô Đen Code Thật" challenges owned by THIS member!
   if (diff.locateInBoss > 0 && typeof getMemberLocateChallenges === 'function') {
     const slug = getCourse().slug;
     const sameZoneLoc = shuffle(getMemberLocateChallenges(slug, zone.id));
@@ -7701,20 +7738,29 @@ function renderBattleEncounter() {
       else { btn.classList.add('bad'); body.querySelectorAll('.move-btn')[correctIdx].classList.add('ok'); battleLoseTurn(`Bạn chọn "${esc(items[pick].text)}" — trả lời vậy trước mặt cô sẽ bị trừ điểm! Đáp án chuẩn: <strong>${esc(items[correctIdx].text)}</strong>`, false); }
     }));
   } else if (enc.type === 'cloze') {
-    tag.innerHTML = btl.isWild ? `<span class="pill" style="background:#dcfce7;">🌿 ĐIỀN CODE NHANH BỤI CỎ</span>` : `<span class="pill" style="background:#f3e8ff;">🧩 NIỆM CHÚ CODE (${btl.idx + 1}/${btl.bossMax})</span>`;
-    let html = esc(enc.code);
-    enc.blanks.forEach(tok => {
-      const et = esc(tok), p = html.indexOf(et);
-      if (p !== -1) html = html.slice(0, p) + `<input class="cloze-inp" data-ans="${et}" style="width:${Math.max(72, tok.length * 10 + 16)}px" placeholder="???" autocomplete="off" spellcheck="false" />` + html.slice(p + et.length);
-    });
-    body.innerHTML = `<div class="code-box">${html}</div><button class="c-btn mint" id="btl-cast-cloze">✨ Tung Chiêu!</button>`;
-    document.getElementById('btl-cast-cloze').addEventListener('click', () => {
-      if (btl.answered) return;
-      const inps = body.querySelectorAll('.cloze-inp'); let ok = 0;
-      inps.forEach(i => { const m = i.value.trim().toLowerCase() === i.dataset.ans.toLowerCase(); i.classList.toggle('ok', m); i.classList.toggle('err', !m); if (m) ok++; });
-      if (ok === inps.length) battleWinTurn(enc.exp);
-      else battleLoseTurn(`Mới điền đúng ${ok}/${inps.length} ô. Sửa lại các ô viền đỏ rồi tung chiêu lại!`, true);
-    });
+    tag.innerHTML = btl.isWild ? `<span class="pill" style="background:#f3e8ff;color:#6b21a8;">🧩 ĐIỀN CODE VÀO Ô TRỐNG (BỤI CỎ)</span>` : `<span class="pill" style="background:#f3e8ff;color:#6b21a8;">🧩 ĐIỀN CODE VÀO Ô TRỐNG (${btl.idx + 1}/${btl.bossMax})</span>`;
+    if (typeof mountClozeChallenge === 'function') {
+      mountClozeChallenge(body, enc, {
+        showHintBtn: false,
+        autoFocus: true,
+        onWin: exp => battleWinTurn(exp),
+        onLose: (msg, canRetry) => battleLoseTurn(msg, canRetry)
+      });
+    } else {
+      let html = esc(enc.code);
+      enc.blanks.forEach(tok => {
+        const et = esc(tok), p = html.indexOf(et);
+        if (p !== -1) html = html.slice(0, p) + `<input class="cloze-inp" data-ans="${et}" style="width:${Math.max(72, tok.length * 10 + 16)}px" placeholder="???" autocomplete="off" spellcheck="false" />` + html.slice(p + et.length);
+      });
+      body.innerHTML = `<div class="code-box">${html}</div><button class="c-btn mint" id="btl-cast-cloze">✨ Tung Chiêu!</button>`;
+      document.getElementById('btl-cast-cloze').addEventListener('click', () => {
+        if (btl.answered) return;
+        const inps = body.querySelectorAll('.cloze-inp'); let ok = 0;
+        inps.forEach(i => { const m = i.value.trim().toLowerCase() === i.dataset.ans.toLowerCase(); i.classList.toggle('ok', m); i.classList.toggle('err', !m); if (m) ok++; });
+        if (ok === inps.length) battleWinTurn(enc.exp);
+        else battleLoseTurn(`Mới điền đúng ${ok}/${inps.length} ô. Sửa lại các ô viền đỏ rồi tung chiêu lại!`, true);
+      });
+    }
   } else if (enc.type === 'typing') {
     let hardcore = false;
     tag.innerHTML = `<span class="pill" style="background:#fecdd3;">⌨️ ĐÒN KẾT LIỄU GÕ CODE (${enc.lang})</span>`;
@@ -12179,6 +12225,283 @@ function renderLocatePracticeModal() {
       onLose: (msg) => {
         if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
         fb.innerHTML = `<div class="fb-box bad" style="display:block;">❌ <strong>Chưa đúng đoạn!</strong> ${escLocateHtml(msg)}</div>`;
+      }
+    });
+  }
+}
+
+// =========================================================================
+// TECHZONE QUEST — "🧩 GIẢI ĐỐ ĐIỀN CODE VÀO Ô TRỐNG" (CLOZE PUZZLE ENGINE)
+// Powers BOTH Battle Cloze encounters AND the dedicated 64-puzzle Practice
+// Modal (#modal-cloze-practice) with optional Word-Bank chips & Hints!
+// =========================================================================
+
+let _clozePracticeFilter = 'all';
+let _clozePracticeZoneFilter = 'all';
+let _clozePracticeIdx = 0;
+
+function escClozeHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function getMemberClozeChallenges(courseSlug, zoneId = null) {
+  const bank = (typeof window !== 'undefined' && Array.isArray(window.CLOZE_BANK)) ? window.CLOZE_BANK : [];
+  return bank.filter(q => q.course === courseSlug && (zoneId === null || q.zoneId === zoneId));
+}
+
+function mountClozeChallenge(containerEl, enc, opts = {}) {
+  if (!containerEl || !enc) return null;
+  const uid = 'clz-' + Math.random().toString(36).slice(2, 7);
+  let locked = false;
+  let showWordBank = false;
+  let activeInputIdx = 0;
+
+  // Replace each blank occurrence sequentially inside escaped code
+  let html = escClozeHtml(enc.code);
+  const blanks = Array.isArray(enc.blanks) ? enc.blanks : [];
+  let cursor = 0;
+  blanks.forEach((tok, idx) => {
+    const et = escClozeHtml(tok);
+    const p = html.indexOf(et, cursor);
+    if (p !== -1) {
+      const inpHtml = `<input class="cloze-inp" data-idx="${idx}" data-ans="${et}" style="width:${Math.max(76, tok.length * 9.5 + 18)}px" placeholder="ô ${idx + 1}..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />`;
+      html = html.slice(0, p) + inpHtml + html.slice(p + et.length);
+      cursor = p + inpHtml.length;
+    }
+  });
+
+  // Shuffled word bank chips (optional helper, especially handy on mobile!)
+  const shuffledTokens = [...blanks];
+  for (let i = shuffledTokens.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffledTokens[i], shuffledTokens[j]] = [shuffledTokens[j], shuffledTokens[i]];
+  }
+
+  containerEl.innerHTML = `
+    <div class="clz-wrap" id="${uid}-wrap">
+      <div class="loc-bar" style="border-radius:10px 10px 0 0;">
+        <span style="font-weight:900;color:#fef08a;">🧩 ${escClozeHtml(enc.file || 'Đoạn code thực tế')} <span style="color:#94a3b8;font-weight:700;">(${blanks.length} ô trống)</span></span>
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+          <button type="button" class="loc-tool-btn" id="${uid}-wb-toggle" title="Hiện/Ẩn danh sách từ gợi ý để bấm điền nhanh">🏷️ Gợi ý từ</button>
+          ${opts.showHintBtn ? `<button type="button" class="loc-tool-btn accent" id="${uid}-hintbtn">🔎 Gợi Ý</button>` : ''}
+          <button type="button" class="loc-tool-btn" id="${uid}-clear">🧹 Xóa ô</button>
+        </div>
+      </div>
+      <div class="loc-hint-banner" id="${uid}-hint" style="display:none;"></div>
+      <div id="${uid}-wb" style="display:none;padding:6px 10px;background:#1e293b;border-bottom:2px solid #334155;flex-wrap:wrap;gap:6px;align-items:center;">
+        <span style="font-size:0.72rem;color:#93c5fd;font-weight:800;">Bấm để điền vào ô đang chọn:</span>
+        ${shuffledTokens.map(t => `<button type="button" class="loc-tool-btn accent clz-chip" data-tok="${escClozeHtml(t)}">${escClozeHtml(t)}</button>`).join('')}
+      </div>
+      <div class="code-box" id="${uid}-code" style="margin:0;border-radius:0 0 10px 10px;border-top:0;">${html}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        <span style="font-size:0.75rem;color:#475569;font-weight:700;">⌨️ Gõ trực tiếp vào các ô trống (Enter để nộp, Tab sang ô kế tiếp)</span>
+        <button type="button" class="c-btn mint" id="${uid}-submit">✨ Tung Chiêu Điền Code!</button>
+      </div>
+    </div>
+  `;
+
+  const inps = Array.from(containerEl.querySelectorAll('.cloze-inp'));
+  const hintBox = document.getElementById(uid + '-hint');
+  const wbBox = document.getElementById(uid + '-wb');
+  const wbToggle = document.getElementById(uid + '-wb-toggle');
+
+  function revealHint() {
+    inps.forEach(i => {
+      if (!i.value.trim()) i.placeholder = i.dataset.ans.slice(0, Math.min(3, Math.ceil(i.dataset.ans.length / 2))) + '...';
+    });
+    if (hintBox) {
+      hintBox.style.display = 'block';
+      hintBox.innerHTML = `🔎 <strong>Gợi ý:</strong> ${escClozeHtml(enc.hint || 'Hãy quan sát ngữ cảnh câu lệnh xung quanh ô trống!')}`;
+    }
+  }
+
+  function submitCloze() {
+    if (locked) return;
+    let ok = 0;
+    inps.forEach(i => {
+      const m = i.value.trim().toLowerCase() === i.dataset.ans.toLowerCase();
+      i.classList.toggle('ok', m);
+      i.classList.toggle('err', !m);
+      if (m) ok++;
+    });
+    if (ok === inps.length) {
+      locked = true;
+      inps.forEach(i => { i.disabled = true; });
+      const sb = document.getElementById(uid + '-submit');
+      if (sb) sb.disabled = true;
+      if (opts.onWin) opts.onWin(enc.exp);
+    } else {
+      if (opts.onLose) opts.onLose(`Mới điền đúng ${ok}/${inps.length} ô. Sửa lại các ô viền đỏ rồi tung chiêu lại!`, true);
+    }
+  }
+
+  inps.forEach((inp, idx) => {
+    inp.addEventListener('focus', () => { activeInputIdx = idx; });
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); submitCloze(); }
+    });
+  });
+
+  if (wbToggle && wbBox) {
+    wbToggle.addEventListener('click', () => {
+      showWordBank = !showWordBank;
+      wbBox.style.display = showWordBank ? 'flex' : 'none';
+      wbToggle.textContent = showWordBank ? '🙈 Ẩn từ gợi ý' : '🏷️ Gợi ý từ';
+    });
+    wbBox.querySelectorAll('.clz-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        if (locked) return;
+        const target = inps[activeInputIdx] || inps.find(i => !i.value.trim()) || inps[0];
+        if (!target) return;
+        target.value = ch.dataset.tok || '';
+        target.classList.remove('err', 'ok');
+        if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+        // Move focus to next empty blank
+        const nextEmpty = inps.findIndex((x, k) => k > activeInputIdx && !x.value.trim());
+        const fallbackEmpty = inps.findIndex(x => !x.value.trim());
+        const nextIdx = nextEmpty !== -1 ? nextEmpty : fallbackEmpty;
+        if (nextIdx !== -1) { activeInputIdx = nextIdx; inps[nextIdx].focus(); }
+      });
+    });
+  }
+
+  const clearBtn = document.getElementById(uid + '-clear');
+  if (clearBtn) clearBtn.addEventListener('click', () => {
+    if (locked) return;
+    inps.forEach(i => { i.value = ''; i.classList.remove('ok', 'err'); });
+    activeInputIdx = 0;
+    if (inps[0]) inps[0].focus();
+  });
+
+  const hintBtn = document.getElementById(uid + '-hintbtn');
+  if (hintBtn) hintBtn.addEventListener('click', () => {
+    if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+    revealHint();
+  });
+
+  document.getElementById(uid + '-submit').addEventListener('click', submitCloze);
+  if (inps[0] && opts.autoFocus) setTimeout(() => { try { inps[0].focus(); } catch {} }, 60);
+
+  return { revealHint, submitCloze };
+}
+
+// =========================================================================
+// DEDICATED PRACTICE MODAL: 🧩 LUYỆN GIẢI ĐỐ ĐIỀN CODE VÀO Ô TRỐNG (64 BÀI!)
+// =========================================================================
+function getFilteredClozeBank() {
+  const bank = (typeof window !== 'undefined' && Array.isArray(window.CLOZE_BANK)) ? window.CLOZE_BANK : [];
+  return bank.filter(q => {
+    if (_clozePracticeFilter !== 'all' && q.course !== _clozePracticeFilter) return false;
+    if (_clozePracticeZoneFilter !== 'all' && String(q.zoneId) !== String(_clozePracticeZoneFilter)) return false;
+    return true;
+  });
+}
+
+function setClozePracticeFilter(slug) {
+  _clozePracticeFilter = slug;
+  _clozePracticeZoneFilter = 'all';
+  _clozePracticeIdx = 0;
+  renderClozePracticeModal();
+}
+
+function setClozePracticeZoneFilter(zVal) {
+  _clozePracticeZoneFilter = zVal || 'all';
+  _clozePracticeIdx = 0;
+  renderClozePracticeModal();
+}
+
+function openClozePracticeModal(initialFilter = null) {
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  if (initialFilter) _clozePracticeFilter = initialFilter;
+  else if (typeof getCourse === 'function') _clozePracticeFilter = getCourse().slug;
+  else _clozePracticeFilter = 'all';
+  _clozePracticeZoneFilter = 'all';
+  _clozePracticeIdx = 0;
+  renderClozePracticeModal();
+  if (typeof openModal === 'function') openModal('modal-cloze-practice');
+}
+
+function renderClozePracticeModal() {
+  const body = document.getElementById('cloze-practice-body');
+  if (!body) return;
+  if (typeof save !== 'undefined' && save && !save.solvedClozeIds) save.solvedClozeIds = {};
+  const allBank = (typeof window !== 'undefined' && Array.isArray(window.CLOZE_BANK)) ? window.CLOZE_BANK : [];
+  const solvedTotal = Object.keys((typeof save !== 'undefined' && save?.solvedClozeIds) || {}).length;
+  const cntOf = slug => allBank.filter(q => q.course === slug).length;
+
+  const list = getFilteredClozeBank();
+  if (_clozePracticeIdx >= list.length) _clozePracticeIdx = 0;
+  const cur = list[_clozePracticeIdx];
+
+  const tabs = [
+    { slug: 'all', lbl: `🌐 Tất Cả (${allBank.length})` },
+    { slug: 'thong_hrm', lbl: `📘 Thông (${cntOf('thong_hrm')})` },
+    { slug: 'hai_hrm', lbl: `📗 Hải (${cntOf('hai_hrm')})` },
+    { slug: 'bao_hrm', lbl: `📙 Bảo (${cntOf('bao_hrm')})` },
+    { slug: 'kien_hrm', lbl: `📕 Kiên (${cntOf('kien_hrm')})` }
+  ];
+
+  body.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        ${tabs.map(t => `<button type="button" class="c-btn sm ${_clozePracticeFilter === t.slug ? 'blue' : 'white'}" style="padding:4px 8px;font-size:0.72rem;" onclick="setClozePracticeFilter('${t.slug}')">${t.lbl}</button>`).join('')}
+      </div>
+      <span class="pill gold" style="font-size:0.75rem;">✅ Đã giải: ${solvedTotal}/${allBank.length} câu (+20 Xu/câu mới)</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding:6px 9px;background:#f1f5f9;border:2px solid var(--ink);border-radius:10px;">
+      <label style="font-size:0.76rem;font-weight:900;color:#1e3a8a;">🗺️ Lọc tầng:</label>
+      <select onchange="setClozePracticeZoneFilter(this.value)" style="padding:4px 8px;border:2px solid var(--ink);border-radius:8px;font-weight:800;font-size:0.75rem;background:#fff;">
+        <option value="all"${_clozePracticeZoneFilter === 'all' ? ' selected' : ''}>Tất cả Zone 1–6</option>
+        ${[1, 2, 3, 4, 5, 6].map(z => `<option value="${z}"${String(_clozePracticeZoneFilter) === String(z) ? ' selected' : ''}>Zone ${z}</option>`).join('')}
+      </select>
+      ${list.length > 0 ? `
+        <label style="font-size:0.76rem;font-weight:900;color:#1e3a8a;margin-left:auto;">🧩 Nhảy tới câu:</label>
+        <select onchange="_clozePracticeIdx=Number(this.value);renderClozePracticeModal();" style="padding:4px 8px;border:2px solid var(--ink);border-radius:8px;font-weight:800;font-size:0.74rem;max-width:250px;background:#fff;">
+          ${list.map((q, i) => `<option value="${i}"${i === _clozePracticeIdx ? ' selected' : ''}>${(save?.solvedClozeIds?.[q.id]) ? '✅ ' : ''}#${i + 1} [Z${q.zoneId}] ${escClozeHtml((q.file || '').split('/').pop())} — ${escClozeHtml(q.q.slice(0, 38))}...</option>`).join('')}
+        </select>
+      ` : ''}
+    </div>
+    ${!cur ? '<div style="padding:18px;text-align:center;font-weight:800;">Chưa có câu đố điền ô trống trong mục này.</div>' : `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+        <span class="pill" style="background:#f3e8ff;color:#6b21a8;font-size:0.76rem;">🧩 Câu ${_clozePracticeIdx + 1}/${list.length} • Zone ${cur.zoneId} ${(save?.solvedClozeIds?.[cur.id]) ? '• ✅ Đã giải' : '• 🪙 +20 Xu lần đầu'}</span>
+        <div style="display:flex;gap:5px;">
+          <button type="button" class="c-btn sm white" style="padding:3px 9px;font-size:0.74rem;" onclick="_clozePracticeIdx=(_clozePracticeIdx-1+${list.length})%${list.length};renderClozePracticeModal();">◀ Trước</button>
+          <button type="button" class="c-btn sm white" style="padding:3px 9px;font-size:0.74rem;" onclick="_clozePracticeIdx=(_clozePracticeIdx+1)%${list.length};renderClozePracticeModal();">Sau ▶</button>
+        </div>
+      </div>
+      <div style="background:#faf5ff;border:2.5px solid var(--ink);border-radius:11px;padding:9px 12px;font-size:0.88rem;font-weight:800;line-height:1.45;margin-bottom:8px;">
+        🧩 <span style="color:#6b21a8;">Giải đố điền code:</span> ${escClozeHtml(cur.q)}
+      </div>
+      <div id="clz-practice-slot"></div>
+      <div id="clz-practice-fb" style="margin-top:8px;"></div>
+    `}
+  `;
+
+  if (cur) {
+    const slot = document.getElementById('clz-practice-slot');
+    const fb = document.getElementById('clz-practice-fb');
+    mountClozeChallenge(slot, cur, {
+      showHintBtn: true,
+      autoFocus: true,
+      onWin: (exp) => {
+        const first = !(save && save.solvedClozeIds && save.solvedClozeIds[cur.id]);
+        if (first && typeof save !== 'undefined' && save) {
+          if (!save.solvedClozeIds) save.solvedClozeIds = {};
+          save.solvedClozeIds[cur.id] = true;
+          save.coins = (save.coins || 0) + 20;
+          save.xp = (save.xp || 0) + 30;
+          if (typeof persistSave === 'function') persistSave();
+        }
+        if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+        if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
+        fb.innerHTML = `<div class="fb-box ok" style="display:block;">🧩 <strong>CHÍNH XÁC 100%!</strong> ${first ? '<span style="color:#b45309;">(+20 Xu, +30 XP!)</span>' : ''}<br>${escClozeHtml(exp)}</div>`;
+      },
+      onLose: (msg) => {
+        if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+        fb.innerHTML = `<div class="fb-box bad" style="display:block;">❌ <strong>Chưa khớp hết các ô!</strong> ${escClozeHtml(msg)}</div>`;
       }
     });
   }
