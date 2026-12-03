@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.3.7-mx6yw7tn" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.7-mx6yw7tn" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.3.7-mx6yw7tn" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.3.7-mx6yw7tn" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.3.7-mx6yw7tn" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.3.7-mx6yw7tn" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.3.7-mx6yw7tn" />
+  <link rel="manifest" href="./manifest.json?v=0.3.8-mx6z7j9c" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.8-mx6z7j9c" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.3.8-mx6z7j9c" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.3.8-mx6z7j9c" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.3.8-mx6z7j9c" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.3.8-mx6z7j9c" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.3.8-mx6z7j9c" />
   <script>
-    window.APP_BUILD_ID = "0.3.7-mx6yw7tn";
+    window.APP_BUILD_ID = "0.3.8-mx6z7j9c";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2301,6 +2301,9 @@
     <div style="font-weight:900;font-size:0.86rem;color:#065f46;margin:6px 0 5px;">🐾 Thú Cưng (Bật / Tắt / Đổi Pet)</div>
     <div id="bag-pet-status" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;padding:6px 10px;background:#ecfdf5;border:2px solid #10b981;border-radius:9px;font-size:0.81rem;font-weight:800;"></div>
     <div id="bag-pet-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;"></div>
+    <div style="font-weight:900;font-size:0.86rem;color:#6b21a8;margin:6px 0 5px;">✨ Hào Quang &amp; Bóng Mờ (Bật / Tắt / Đổi Hào Quang)</div>
+    <div id="bag-aura-status" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;padding:6px 10px;background:#faf5ff;border:2px solid #a855f7;border-radius:9px;font-size:0.81rem;font-weight:800;"></div>
+    <div id="bag-aura-list" style="margin-bottom:12px;"></div>
     <div style="font-weight:900;font-size:0.86rem;color:#1e3a8a;margin:4px 0 5px;">🧃 Vật Phẩm Chiến Đấu Trong Túi</div>
     <div id="bag-item-list" style="display:flex;flex-direction:column;gap:6px;"></div>
   </div>
@@ -2366,6 +2369,22 @@
     </div>
     <div id="petshop-active-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px;padding:6px 10px;background:#ecfdf5;border:2px solid #10b981;border-radius:9px;font-size:0.82rem;font-weight:800;"></div>
     <div id="petshop-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+  </div>
+</div>
+
+<!-- ==================== AURA SHOP MODAL (ZONE 2 — 6 PIXEL AURAS @ 500 XU!) ==================== -->
+<div class="modal-bg" id="modal-aurashop">
+  <div class="battle-modal" style="max-width:640px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h2 style="margin:0;font-size:1.12rem;color:#6b21a8;">✨ Tiệm Hào Quang 16-Bit (Zone 2)</h2>
+      <button class="c-btn sm coral" onclick="closeModal('modal-aurashop')">✕</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding:7px 10px;background:#fefce8;border:2.5px solid var(--ink);border-radius:10px;">
+      <div style="font-weight:900;font-size:0.88rem;">💰 Ví hiện có: <span id="aurashop-coins" style="color:#b45309;">0 Xu</span></div>
+      <div style="font-size:0.78rem;color:#475569;font-weight:700;">Đồng giá <strong>500 Xu / hào quang</strong> • Kèm bóng mờ khi chạy + Đồng bộ Realtime!</div>
+    </div>
+    <div id="aurashop-active-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px;padding:6px 10px;background:#faf5ff;border:2px solid #a855f7;border-radius:9px;font-size:0.82rem;font-weight:800;"></div>
+    <div id="aurashop-list" style="display:flex;flex-direction:column;gap:7px;"></div>
   </div>
 </div>
 
@@ -2470,17 +2489,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.3.7-mx6yw7tn so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.3.8-mx6z7j9c so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.3.7-mx6yw7tn"></script>
-<script src="./courses_data.js?v=0.3.7-mx6yw7tn"></script>
-<script src="./exam_bank.js?v=0.3.7-mx6yw7tn"></script>
-<script src="./member_db_guides.js?v=0.3.7-mx6yw7tn"></script>
-<script src="./code_previews.js?v=0.3.7-mx6yw7tn"></script>
-<script src="./changelog_data.js?v=0.3.7-mx6yw7tn"></script>
-<script src="./world_map_ui.js?v=0.3.7-mx6yw7tn"></script>
-<script src="./locate_files.js?v=0.3.7-mx6yw7tn"></script>
-<script src="./cloze_bank.js?v=0.3.7-mx6yw7tn"></script>
+<script src="./config.js?v=0.3.8-mx6z7j9c"></script>
+<script src="./courses_data.js?v=0.3.8-mx6z7j9c"></script>
+<script src="./exam_bank.js?v=0.3.8-mx6z7j9c"></script>
+<script src="./member_db_guides.js?v=0.3.8-mx6z7j9c"></script>
+<script src="./code_previews.js?v=0.3.8-mx6z7j9c"></script>
+<script src="./changelog_data.js?v=0.3.8-mx6z7j9c"></script>
+<script src="./world_map_ui.js?v=0.3.8-mx6z7j9c"></script>
+<script src="./locate_files.js?v=0.3.8-mx6z7j9c"></script>
+<script src="./cloze_bank.js?v=0.3.8-mx6z7j9c"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -4001,6 +4020,54 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     ctx.fillStyle = '#92400e'; ctx.fillRect(sx + 77, sy + 81, 26, 46);
     ctx.fillStyle = '#b45309'; ctx.fillRect(sx + 80, sy + 84, 20, 16);
     ctx.fillStyle = '#fde047'; ctx.fillRect(sx + 97, sy + 102, 4, 4);
+  } else if (st.kind === 'shop_aura') {
+    // 4x3 tiles = 128x96 px Radiant 16-Bit Crystal Aura Boutique (Tiệm Hào Quang)!
+    const w = 4 * S, h = 3 * S;
+    const pulse = Math.floor(tick / 12) % 3;
+    ctx.fillStyle = 'rgba(23,21,46,0.32)'; ctx.fillRect(sx + 4, sy + h - 6, w - 4, 10);
+    // Floating Glowing Crystal Prism Spire on Roof!
+    const bob = Math.round(Math.sin(tick * 0.14) * 2);
+    ctx.fillStyle = O; ctx.fillRect(sx + 56, sy - 14 + bob, 16, 20);
+    ctx.fillStyle = pulse === 0 ? '#38bdf8' : (pulse === 1 ? '#c084fc' : '#facc15');
+    ctx.fillRect(sx + 59, sy - 11 + bob, 10, 14);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(sx + 61, sy - 9 + bob, 4, 6);
+    // Deep Violet-Indigo Pagoda Crystal Roof
+    ctx.fillStyle = O; ctx.fillRect(sx - 2, sy + 4, w + 4, 34);
+    ctx.fillStyle = '#4c1d95'; ctx.fillRect(sx + 2, sy + 8, w - 4, 26);
+    ctx.fillStyle = '#7c3aed'; ctx.fillRect(sx + 6, sy + 10, w - 12, 9);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 2, sy + 32, w - 4, 3);
+    // Golden Signboard "✨ HÀO QUANG"
+    ctx.fillStyle = O; ctx.fillRect(sx + 16, sy + 15, 96, 16);
+    ctx.fillStyle = '#1e1b4b'; ctx.fillRect(sx + 18, sy + 17, 92, 12);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('✨ TIỆM HÀO QUANG', sx + 64, sy + 26);
+    // Ivory & Royal Indigo Boutique Wall
+    ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 38, w - 8, h - 38);
+    ctx.fillStyle = '#ede9fe'; ctx.fillRect(sx + 8, sy + 40, w - 16, h - 44);
+    ctx.fillStyle = '#6d28d9';
+    ctx.fillRect(sx + 8, sy + 40, 5, h - 44);
+    ctx.fillRect(sx + w - 13, sy + 40, 5, h - 44);
+    // Purple & Gold Striped Awning
+    for (let i = 0; i < 8; i++) {
+      ctx.fillStyle = i % 2 === 0 ? '#7c3aed' : '#fef08a';
+      ctx.fillRect(sx + 4 + i * 15, sy + 38, 15, 11);
+    }
+    ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 49, w - 8, 2);
+    // Left Magic Showcase Window with 3 pulsing Aura Orbs!
+    ctx.fillStyle = O; ctx.fillRect(sx + 15, sy + 55, 48, 28);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 18, sy + 58, 42, 22);
+    const orbCols = ['#f97316', '#38bdf8', '#f472b6'];
+    orbCols.forEach((col, oi) => {
+      const ox = sx + 22 + oi * 13;
+      const oy = sy + 66 + ((pulse + oi) % 2 === 0 ? -1 : 1);
+      ctx.fillStyle = col; ctx.fillRect(ox, oy, 8, 8);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(ox + 2, oy + 1, 3, 2);
+    });
+    // Right Ornate Doorway (aligned with doorX = x + 2!)
+    ctx.fillStyle = O; ctx.fillRect(sx + 72, sy + 54, 34, 42);
+    ctx.fillStyle = '#312e81'; ctx.fillRect(sx + 75, sy + 57, 28, 38);
+    ctx.fillStyle = '#4f46e5'; ctx.fillRect(sx + 78, sy + 60, 22, 16);
+    ctx.fillStyle = '#fde047'; ctx.fillRect(sx + 96, sy + 76, 4, 4);
   } else if (st.kind === 'exam_hall') {
     // 5x4 tiles = 160x128 px SGU Mock Oral Exam Hall (Phòng Thi Thử)!
     const w = 5 * S, h = 4 * S;
@@ -4327,6 +4394,10 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
         } else if (st.kind === 'shop_pet') {
           lights.push({ x: sx + 40, y: sy + 90, rad: 68, col: '110,231,183', str: 0.82 });
           lights.push({ x: sx + 90, y: sy + 102, rad: 60, col: '254,240,138', str: 0.76 });
+        } else if (st.kind === 'shop_aura') {
+          lights.push({ x: sx + 39, y: sy + 69, rad: 74, col: '192,132,252', str: 0.88 });
+          lights.push({ x: sx + 64, y: sy - 4, rad: 56, col: '56,189,248', str: 0.8 });
+          lights.push({ x: sx + 89, y: sy + 76, rad: 58, col: '254,240,138', str: 0.74 });
         } else if (st.kind === 'exam_hall') {
           lights.push({ x: sx + 33, y: sy + 88, rad: 72, col: '254,240,138', str: 0.9 });
           lights.push({ x: sx + 127, y: sy + 88, rad: 72, col: '254,240,138', str: 0.9 });
@@ -5457,6 +5528,7 @@ function defaultCourseSave() {
     zoneWildWins: {}, zoneWildWinsAt: {}, answeredWildIds: {}, seenWildSpecies: {},
     items: { heal: 1, hint: 1, shield: 1 },
     ownedPets: [], activePet: null,
+    ownedAuras: [], activeAura: null,
     updatedAt: new Date().toLocaleString('vi-VN')
   };
 }
@@ -5576,6 +5648,13 @@ let myActivity = 'idle'; // 'idle' | 'wild' | 'boss' | 'code'
 const remotePlayers = {}; // handle -> { handle, displayName, preset, courseSlug, zoneId, px, py, rx, ry, dir, stepIdx, status, badges, chatText, chatUntil, lastSeen }
 let myChatText = '', myChatUntil = 0;
 let cloudSyncTimer = null;
+let presenceHeartbeatTimer = null;
+
+// Keep AFK/idle teammates visible as long as they remain connected in Supabase Presence (or seen within 3 mins)!
+function isPeerAlive(rp) {
+  if (!rp) return false;
+  return Boolean(rp.inPresence || (Date.now() - (rp.lastSeen || 0) < 180000));
+}
 
 function setOnlineBadge(stateText, ok) {
   const el = document.getElementById('online-pill');
@@ -5624,7 +5703,7 @@ function renderOnlineRosterModal() {
   if (!listEl) return;
 
   const peers = Object.values(remotePlayers)
-    .filter(p => Date.now() - p.lastSeen < 45000)
+    .filter(p => isPeerAlive(p))
     .sort((a, b) => ((b.zoneId === save.zoneId ? 1 : 0) - (a.zoneId === save.zoneId ? 1 : 0)) || (a.displayName || '').localeCompare(b.displayName || ''));
   const sameZoneCount = peers.filter(p => p.zoneId === save.zoneId).length;
   const totalOnline = peers.length + 1;
@@ -5648,6 +5727,7 @@ function renderOnlineRosterModal() {
       avatarCfg: profile.avatarCfg,
       preset: profile.preset,
       activePet: save.activePet || null,
+      activeAura: save.activeAura || null,
       breadUntil: typeof myBreadUntil !== 'undefined' ? myBreadUntil : 0,
       poopUntil: typeof myPoopUntil !== 'undefined' ? myPoopUntil : 0
     },
@@ -5673,9 +5753,10 @@ function renderOnlineRosterModal() {
     const stText = p.status === 'pvp' ? '⚡ Đấu PvP 1v1' : (p.status === 'boss' ? '⚔️ Đánh Boss' : (p.status === 'wild' ? '🌿 Bụi cỏ' : (p.status === 'code' ? '📚 Soi code' : '🟢 Tự do')));
     const zLbl = p.zoneId === 0 ? 'Nhà riêng' : (p.zoneId === 99 ? 'Phòng Thi' : (p.zoneId === 98 ? 'Pet Shop' : `Zone ${p.zoneId}`));
     const petDef = (typeof getPetDef === 'function' && p.activePet) ? getPetDef(p.activePet) : null;
+    const auraDef = (typeof getAuraDef === 'function' && p.activeAura) ? getAuraDef(p.activeAura) : null;
     const breadTag = (p.breadUntil && p.breadUntil > Date.now()) ? ' <span style="color:#fde047;">🥖 Dính bánh mì</span>' : '';
     const poopTag = (p.poopUntil && p.poopUntil > Date.now()) ? ' <span style="color:#a3e635;">💩 Bốc mùi</span>' : '';
-    const petTag = petDef ? ` • ${petDef.icon}` : '';
+    const petTag = (petDef ? ` • ${petDef.icon}` : '') + (auraDef ? ` ${auraDef.icon}` : '');
     const actBtn = p.isMe
       ? `<span style="font-size:0.72rem;font-weight:900;color:#7dd3fc;padding:3px 8px;border:1.5px solid #38bdf8;">BẠN</span>`
       : `<button type="button" class="c-btn sm mint" style="padding:4px 9px;font-size:0.74rem;" onclick="closeModal('modal-online-roster');openPeerActionModal(remotePlayers['${esc(p.handle)}'])">⚡ Tương Tác</button>`;
@@ -5704,7 +5785,7 @@ function renderOnlineRosterModal() {
 function renderOnlineStrip() {
   const listEl = document.getElementById('online-members-list');
   const pillEl = document.getElementById('online-pill');
-  const peers = Object.values(remotePlayers).filter(p => Date.now() - p.lastSeen < 45000);
+  const peers = Object.values(remotePlayers).filter(p => isPeerAlive(p));
   const totalOnline = peers.length + 1;
   const sameZ = peers.filter(p => p.zoneId === save.zoneId).length;
 
@@ -5754,6 +5835,7 @@ function broadcastMyState(extra = {}) {
     status: myActivity,
     badges: Object.values(save.badges).filter(Boolean).length,
     activePet: save.activePet || null,
+    activeAura: save.activeAura || null,
     ...(typeof getSocialExtraState === 'function' ? getSocialExtraState() : {}),
     ...extra
   };
@@ -5777,6 +5859,7 @@ function ensureSbClient() {
 }
 
 function disconnectMultiplayer() {
+  if (presenceHeartbeatTimer) { clearInterval(presenceHeartbeatTimer); presenceHeartbeatTimer = null; }
   if (rtChannel && sbClient) {
     try { sbClient.removeChannel(rtChannel); } catch {}
   }
@@ -5816,6 +5899,7 @@ async function connectMultiplayer() {
           ...payload,
           rx: prev ? prev.rx : payload.px,
           ry: prev ? prev.ry : payload.py,
+          inPresence: true,
           lastSeen: Date.now()
         };
         renderOnlineStrip();
@@ -5839,6 +5923,7 @@ async function connectMultiplayer() {
             ...p,
             rx: prev ? prev.rx : (p.px || 6),
             ry: prev ? prev.ry : (p.py || 6),
+            inPresence: true,
             lastSeen: Date.now()
           };
         });
@@ -5860,9 +5945,15 @@ async function connectMultiplayer() {
             px: save.px, py: save.py, dir: save.dir,
             status: myActivity,
             badges: Object.values(save.badges).filter(Boolean).length,
-            activePet: save.activePet || null
+            activePet: save.activePet || null,
+            activeAura: save.activeAura || null
           });
           broadcastMyState();
+          // Periodic 15s keep-alive heartbeat so AFK/idle players NEVER disappear from map!
+          if (presenceHeartbeatTimer) clearInterval(presenceHeartbeatTimer);
+          presenceHeartbeatTimer = setInterval(() => {
+            if (onlineConnected && rtChannel) broadcastMyState();
+          }, 15000);
           appendChatLog('', `Đã vào phòng ${profile.roomCode}! Bạn bè cùng phòng sẽ xuất hiện ngay trên bản đồ.`, true);
           renderOnlineStrip();
           queueCloudSync();
@@ -6588,9 +6679,13 @@ function interactFront() {
   for (const [cx, cy] of list) {
     const npc = z.npcs.find(n => n.x === cx && n.y === cy);
     if (npc) { talkToNpc(npc); return; }
-    const peerHit = Object.values(remotePlayers).find(rp => rp.zoneId === save.zoneId && Date.now() - rp.lastSeen < 45000 && Math.round(rp.rx) === cx && Math.round(rp.ry) === cy);
+    const peerHit = Object.values(remotePlayers).find(rp => rp.zoneId === save.zoneId && isPeerAlive(rp) && Math.round(rp.rx) === cx && Math.round(rp.ry) === cy);
     if (peerHit && typeof openPeerActionModal === 'function') { openPeerActionModal(peerHit); return; }
     if (z.boss && z.boss.x === cx && z.boss.y === cy) { triggerBossEncounter(z); return; }
+    if (z.structures) {
+      const auraSt = z.structures.find(st => st.kind === 'shop_aura' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
+      if (auraSt && typeof openAuraShopModal === 'function') { openAuraShopModal(); return; }
+    }
     if (cx >= 0 && cx < cols && cy >= 0 && cy < rows) {
       const ch = z.map[cy][cx];
       if (z.isIndoor && interactIndoorTile(ch)) return;
@@ -6642,13 +6737,27 @@ cv.addEventListener('click', e => {
 
   // Detect clicking directly on an online teammate sprite (including head hitbox!)
   const clickedPeer = Object.values(remotePlayers).find(rp => {
-    if (rp.zoneId !== save.zoneId || Date.now() - rp.lastSeen > 45000) return false;
+    if (rp.zoneId !== save.zoneId || !isPeerAlive(rp)) return false;
     const px = Math.round(rp.rx), py = Math.round(rp.ry);
     return (gx === px && (gy === py || gy === py - 1));
   });
   if (clickedPeer && typeof openPeerActionModal === 'function') {
     addClickRipple(Math.round(clickedPeer.rx), Math.round(clickedPeer.ry), '#4ade80');
     openPeerActionModal(clickedPeer);
+    return;
+  }
+
+  // Detect clicking directly on Zone 2 ✨ Tiệm Hào Quang (shop_aura) -> walk to door & open Aura Shop!
+  const hitAuraShop = z.structures && z.structures.find(st => st.kind === 'shop_aura' && gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
+  if (hitAuraShop && typeof openAuraShopModal === 'function') {
+    const dx = hitAuraShop.doorX ?? (hitAuraShop.x + 2);
+    const dy = hitAuraShop.doorY ?? (hitAuraShop.y + hitAuraShop.h - 1);
+    const onOpenAura = () => { faceTarget(dx, dy - 1); openAuraShopModal(); };
+    addClickRipple(dx, dy, '#c084fc');
+    const aPath = findBfsPath(save.px, save.py, dx, dy, false);
+    if (aPath === null) { SFX.wrong(); return; }
+    if (aPath.length === 0) { clearAutoPath(); onOpenAura(); return; }
+    SFX.step(); autoPath = { steps: aPath, goal: { x: dx, y: dy }, color: '#c084fc', onArrive: onOpenAura };
     return;
   }
 
@@ -7165,7 +7274,7 @@ function drawWorld(dt60 = 1) {
 
   const zoneActivePeers = [];
   Object.values(remotePlayers).forEach(rp => {
-    if (Date.now() - rp.lastSeen > 45000) return;
+    if (!isPeerAlive(rp)) return;
     rp.rx += (rp.px - rp.rx) * 0.25;
     rp.ry += (rp.py - rp.ry) * 0.25;
     if (rp.zoneId === save.zoneId) {
@@ -7262,14 +7371,21 @@ function drawWorld(dt60 = 1) {
       const peerInBattle = rp.status === 'boss' || rp.status === 'wild';
       const battleBob = peerInBattle ? -Math.round(Math.abs(Math.sin(tick * 0.25)) * 3) : 0;
       const yOff = peerSwim ? 10 : 0;
+      const peerFrame = pFrames[rp.dir || 'down'][rp.stepIdx || 0];
+      if (rp.activeAura && typeof recordAuraMotionGhost === 'function') {
+        recordAuraMotionGhost('peer_' + rp.handle, rp.activeAura, rp.rx, rp.ry, rp.dir || 'down', rp.stepIdx || 0, isPeerMoving, peerFrame);
+        drawAuraAfterimages(ctx, 'peer_' + rp.handle, rp.activeAura, ox, oy, TILE, yOff + battleBob);
+        drawAuraUnder(ctx, rp.activeAura, sx, sy + yOff + battleBob, tick);
+      }
       if (peerInBattle && typeof drawInBattleAuraUnder === 'function') drawInBattleAuraUnder(ctx, sx, sy, rp.status, tick);
       if (peerSwim && typeof drawSwimmingCharacter === 'function') {
         drawSwimmingCharacter(ctx, pFrames, rp.dir || 'down', rp.stepIdx || 0, sx, sy, tick, isPeerMoving);
       } else if (typeof drawCharacterWithPose === 'function') {
         drawCharacterWithPose(ctx, pFrames, rp.dir || 'down', rp.stepIdx || 0, (isPeerMoving || peerInBattle) ? 'idle' : (rp.pose || 'idle'), sx, sy + battleBob, tick);
       } else {
-        ctx.drawImage(pFrames[rp.dir || 'down'][rp.stepIdx || 0], sx - 4, sy - 18 + battleBob, 40, 48);
+        ctx.drawImage(peerFrame, sx - 4, sy - 18 + battleBob, 40, 48);
       }
+      if (rp.activeAura && typeof drawAuraOver === 'function') drawAuraOver(ctx, rp.activeAura, sx, sy + yOff + battleBob, tick);
       const stIcon = rp.status === 'boss' ? '⚔️ ' : (rp.status === 'wild' ? '🌿 ' : (rp.status === 'code' ? '📚 ' : ''));
       if (typeof drawPerchedBirdOnOwner === 'function') drawPerchedBirdOnOwner(ctx, 'peer_' + rp.handle, sx, sy + battleBob, rp.dir || 'down', tick, peerSwim);
       if (rp.breadUntil && rp.breadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') drawBreadSplatOnFace(ctx, sx, sy + yOff + battleBob, rp.breadUntil, tick);
@@ -7288,14 +7404,21 @@ function drawWorld(dt60 = 1) {
       const heroInBattle = myActivity === 'boss' || myActivity === 'wild';
       const battleBob = heroInBattle ? -Math.round(Math.abs(Math.sin(tick * 0.25)) * 3) : 0;
       const yOff = heroSwim ? 10 : 0;
+      const myFrame = getMyHeroFrames()[save.dir][frame];
+      if (save.activeAura && typeof recordAuraMotionGhost === 'function') {
+        recordAuraMotionGhost('hero', save.activeAura, rx, ry, save.dir, frame, moveAnim.active, myFrame);
+        drawAuraAfterimages(ctx, 'hero', save.activeAura, ox, oy, TILE, yOff + battleBob);
+        drawAuraUnder(ctx, save.activeAura, sx, sy + yOff + battleBob, tick);
+      }
       if (heroInBattle && typeof drawInBattleAuraUnder === 'function') drawInBattleAuraUnder(ctx, sx, sy, myActivity, tick);
       if (heroSwim && typeof drawSwimmingCharacter === 'function') {
         drawSwimmingCharacter(ctx, getMyHeroFrames(), save.dir, frame, sx, sy, tick, moveAnim.active);
       } else if (typeof drawCharacterWithPose === 'function') {
         drawCharacterWithPose(ctx, getMyHeroFrames(), save.dir, frame, (moveAnim.active || heroInBattle) ? 'idle' : (typeof myPose !== 'undefined' ? myPose : 'idle'), sx, sy + battleBob, tick);
       } else {
-        ctx.drawImage(getMyHeroFrames()[save.dir][frame], sx - 4, sy - 18 + battleBob, 40, 48);
+        ctx.drawImage(myFrame, sx - 4, sy - 18 + battleBob, 40, 48);
       }
+      if (save.activeAura && typeof drawAuraOver === 'function') drawAuraOver(ctx, save.activeAura, sx, sy + yOff + battleBob, tick);
       if (typeof drawPerchedBirdOnOwner === 'function') drawPerchedBirdOnOwner(ctx, 'hero', sx, sy + battleBob, save.dir, tick, heroSwim);
       if (!z.isIndoor && !heroSwim) {
         const T = ZONE_TILES[z.id], cx = Math.round(rx), cy = Math.round(ry);
@@ -7333,7 +7456,7 @@ function drawWorld(dt60 = 1) {
   // Real-Time Day/Night Atmosphere & Dynamic Lantern/Window Lights (before Mini-Map so HUD stays crisp!)
   const peerLights = [];
   Object.values(remotePlayers).forEach(rp => {
-    if (rp.zoneId === save.zoneId && Date.now() - rp.lastSeen < 45000) {
+    if (rp.zoneId === save.zoneId && isPeerAlive(rp)) {
       peerLights.push({ x: rp.rx * TILE + 16, y: rp.ry * TILE + 12 });
     }
   });
@@ -7358,7 +7481,7 @@ function drawWorld(dt60 = 1) {
       }
     };
     Object.values(remotePlayers).forEach(rp => {
-      if (rp.zoneId === save.zoneId && Date.now() - rp.lastSeen < 45000) {
+      if (rp.zoneId === save.zoneId && isPeerAlive(rp)) {
         const pFrames = getFramesForAvatar(rp.avatarCfg, rp.preset);
         drawMiniAvatar(pFrames && pFrames.down ? pFrames.down[0] : null, mx + rp.rx * ms + 1, my + rp.ry * ms + 1, '#4ade80', '#064e3b', 12);
       }
@@ -9487,7 +9610,7 @@ function toggleFollowPeer(targetHandle) {
 function updateFollowAi(nowMs) {
   if (!followTargetHandle || !isLoggedIn || battleOpen || dialogueOpen || examModalOpen || skinModalOpen || warping) return;
   const rp = remotePlayers[followTargetHandle];
-  if (!rp || Date.now() - rp.lastSeen > 45000) {
+  if (!rp || (!rp.inPresence && Date.now() - rp.lastSeen > 180000)) {
     followTargetHandle = null;
     return;
   }
@@ -11696,6 +11819,7 @@ function renderBagModal() {
       <span style="font-weight:900;font-size:0.88rem;padding:3px 10px;border-radius:999px;background:#fef08a;border:2px solid #17152e;color:#17152e;">x${it.count}</span>
     </div>
   `).join('');
+  if (typeof renderBagAuraSection === 'function') renderBagAuraSection();
 }
 
 function togglePetFromBag(petId) {
@@ -11789,6 +11913,450 @@ function drawPetShopInteriorRoom(ctx, z, cols, rows, ox, oy, tickNow) {
     drawNameplate(7 * TILE - ox, 2 * TILE - oy + 4, '🐾 Quầy Nhận Nuôi Pet (500 Xu)', 'rgba(13,148,136,0.94)', '#fef08a');
     drawNameplate(7 * TILE - ox, 9 * TILE - oy - 4, '🚪 Ra Zone 2', 'rgba(29,78,216,0.9)', '#fff');
   }
+}
+
+// =========================================================================
+// TECHZONE QUEST — 16-BIT PIXEL AURA SHOP (ZONE 2) & MOTION AFTERIMAGE ENGINE
+// 6 Radiant Pixel Auras (500 Xu each): Flame, Lightning, Sakura, Golden,
+// Void, and Emerald — synced Realtime + tinted ghost afterimages when moving!
+// =========================================================================
+
+const AURA_CATALOG = [
+  {
+    id: 'flame',
+    name: 'Hào Quang Hỏa Long',
+    icon: '🔥',
+    price: 500,
+    badge: 'Rực cháy',
+    ringCol: 'rgba(249, 115, 22, 0.42)',
+    rimCol: '#fb923c',
+    trailCol: '#f97316',
+    pCols: ['#ef4444', '#f97316', '#facc15', '#fef08a'],
+    desc: 'Vòng lửa rực sáng dưới chân, đốm tàn lửa bốc lên liên tục và để lại bóng mờ đỏ cam rực cháy mỗi bước chạy!'
+  },
+  {
+    id: 'lightning',
+    name: 'Hào Quang Lôi Thần',
+    icon: '⚡',
+    price: 500,
+    badge: 'Tốc độ',
+    ringCol: 'rgba(56, 189, 248, 0.42)',
+    rimCol: '#38bdf8',
+    trailCol: '#0ea5e9',
+    pCols: ['#06b6d4', '#38bdf8', '#7dd3fc', '#fef08a'],
+    desc: 'Dòng điện thế xanh cyber xoáy quanh người kèm tia sét pixel lóe sáng và bóng mờ xanh điện siêu tốc!'
+  },
+  {
+    id: 'sakura',
+    name: 'Hào Quang Hoa Anh Đào',
+    icon: '🌸',
+    price: 500,
+    badge: 'Mộng mơ',
+    ringCol: 'rgba(244, 114, 182, 0.40)',
+    rimCol: '#f472b6',
+    trailCol: '#ec4899',
+    pCols: ['#f472b6', '#fbcfe8', '#fda4af', '#fff1f2'],
+    desc: 'Vòng sáng hồng pastel dịu mắt với cánh hoa anh đào pixel xoay quanh và bóng mờ hồng phấn cực xinh!'
+  },
+  {
+    id: 'golden',
+    name: 'Hào Quang Thủ Khoa Hoàng Kim',
+    icon: '👑',
+    price: 500,
+    badge: 'Đế vương',
+    ringCol: 'rgba(250, 204, 21, 0.44)',
+    rimCol: '#facc15',
+    trailCol: '#eab308',
+    pCols: ['#eab308', '#facc15', '#fef08a', '#ffffff'],
+    desc: 'Hào quang vàng hoàng kim chuẩn Thủ Khoa Tuần 15, sao 4 cánh lấp lánh và bóng mờ ánh vàng rực rỡ!'
+  },
+  {
+    id: 'void',
+    name: 'Hào Quang Tinh Vân Bóng Đêm',
+    icon: '🌌',
+    price: 500,
+    badge: 'Huyền ảo',
+    ringCol: 'rgba(168, 85, 247, 0.44)',
+    rimCol: '#c084fc',
+    trailCol: '#9333ea',
+    pCols: ['#7c3aed', '#a855f7', '#d8b4fe', '#38bdf8'],
+    desc: 'Vòng xoáy ngân hà tím neon huyền bí, bụi sao tinh vân lơ lửng và bóng mờ tím ma mị mỗi khi di chuyển!'
+  },
+  {
+    id: 'emerald',
+    name: 'Hào Quang Thảo Mộc Rừng Xanh',
+    icon: '🍃',
+    price: 500,
+    badge: 'Tươi mát',
+    ringCol: 'rgba(16, 185, 129, 0.42)',
+    rimCol: '#34d399',
+    trailCol: '#10b981',
+    pCols: ['#059669', '#10b981', '#4ade80', '#bbf7d0'],
+    desc: 'Vòng ánh sáng ngọc lục bảo thanh khiết, lá non pixel xoắn ốc quanh thân và bóng mờ xanh ngọc nhẹ nhàng!'
+  }
+];
+
+function getAuraDef(auraId) {
+  try { return AURA_CATALOG.find(a => a.id === auraId) || null; } catch { return null; }
+}
+
+function ensureSaveAuraFields() {
+  if (typeof save === 'undefined' || !save) return;
+  if (!Array.isArray(save.ownedAuras)) save.ownedAuras = [];
+  if (typeof save.activeAura === 'undefined') save.activeAura = null;
+}
+
+// Per-actor motion afterimage trail store: key -> { lastSampleAt, lastX, lastY, ghosts: [...] }
+const _auraTrails = {};
+let _auraGhostCv = null;
+let _auraGhostCtx = null;
+
+function getAuraGhostBuffer() {
+  if (!_auraGhostCv && typeof document !== 'undefined') {
+    _auraGhostCv = document.createElement('canvas');
+    _auraGhostCv.width = 40;
+    _auraGhostCv.height = 48;
+    _auraGhostCtx = _auraGhostCv.getContext('2d');
+    _auraGhostCtx.imageSmoothingEnabled = false;
+  }
+  return { cv: _auraGhostCv, g: _auraGhostCtx };
+}
+
+function recordAuraMotionGhost(actorKey, auraId, worldX, worldY, dir, stepIdx, isMoving, spriteFrame) {
+  const def = getAuraDef(auraId);
+  const now = Date.now();
+  let st = _auraTrails[actorKey];
+  if (!def || !spriteFrame) {
+    if (st) st.ghosts.length = 0;
+    return;
+  }
+  if (!st) {
+    st = _auraTrails[actorKey] = { lastSampleAt: 0, lastX: worldX, lastY: worldY, ghosts: [] };
+  }
+  // Prune expired ghosts (> 340ms)
+  while (st.ghosts.length && now - st.ghosts[0].bornAt > 340) st.ghosts.shift();
+
+  const movedDist = Math.hypot(worldX - st.lastX, worldY - st.lastY);
+  if ((isMoving || movedDist > 0.12) && movedDist > 0.09 && (now - st.lastSampleAt >= 48)) {
+    st.ghosts.push({
+      wx: st.lastX,
+      wy: st.lastY,
+      frame: spriteFrame,
+      bornAt: now
+    });
+    if (st.ghosts.length > 5) st.ghosts.shift();
+    st.lastSampleAt = now;
+    st.lastX = worldX;
+    st.lastY = worldY;
+  } else if (!isMoving && movedDist < 0.02) {
+    st.lastX = worldX;
+    st.lastY = worldY;
+  }
+}
+
+function drawAuraAfterimages(ctx, actorKey, auraId, ox, oy, TILE = 32, yOff = 0) {
+  const def = getAuraDef(auraId);
+  const st = _auraTrails[actorKey];
+  if (!def || !st || !st.ghosts.length) return;
+  const { cv, g } = getAuraGhostBuffer();
+  if (!cv || !g) return;
+  const now = Date.now();
+
+  ctx.save();
+  for (let i = 0; i < st.ghosts.length; i++) {
+    const gh = st.ghosts[i];
+    const age = now - gh.bornAt;
+    if (age > 340) continue;
+    const life = 1 - age / 340;
+    const alpha = Math.max(0.04, life * 0.36);
+
+    // Tint crisp pixel silhouette into offscreen buffer using source-atop
+    g.globalCompositeOperation = 'source-over';
+    g.clearRect(0, 0, 40, 48);
+    g.drawImage(gh.frame, 0, 0, 40, 48);
+    g.globalCompositeOperation = 'source-atop';
+    g.fillStyle = def.trailCol;
+    g.globalAlpha = 0.78;
+    g.fillRect(0, 0, 40, 48);
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'source-over';
+
+    const sx = Math.round(gh.wx * TILE - ox);
+    const sy = Math.round(gh.wy * TILE - oy + yOff);
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(cv, sx - 4, sy - 18, 40, 48);
+  }
+  ctx.restore();
+}
+
+function drawAuraUnder(ctx, auraId, sx, sy, tickNow) {
+  const def = getAuraDef(auraId);
+  if (!def) return;
+  const cx = Math.round(sx + 16);
+  const cy = Math.round(sy + 24);
+  const pulse = 0.5 + 0.5 * Math.sin(tickNow * 0.14);
+
+  ctx.save();
+  // Soft pulsing pixel halo disk under feet
+  ctx.fillStyle = def.ringCol;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, 17 + pulse * 3, 7 + pulse * 1.4, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Crisp glowing outer pixel ring
+  ctx.strokeStyle = def.rimCol;
+  ctx.globalAlpha = 0.55 + pulse * 0.35;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, 15 + pulse * 2.5, 6 + pulse * 1, 0, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // 4 rotating ground runes/sparks around the ring
+  ctx.globalAlpha = 0.9;
+  for (let i = 0; i < 4; i++) {
+    const a = tickNow * 0.07 + i * (Math.PI / 2);
+    const px = Math.round(cx + Math.cos(a) * 16);
+    const py = Math.round(cy + Math.sin(a) * 6.5);
+    ctx.fillStyle = def.pCols[i % def.pCols.length];
+    ctx.fillRect(px - 1, py - 1, 3, 3);
+  }
+  ctx.restore();
+}
+
+function drawAuraOver(ctx, auraId, sx, sy, tickNow) {
+  const def = getAuraDef(auraId);
+  if (!def) return;
+  const cx = Math.round(sx + 16);
+  const cy = Math.round(sy + 8);
+  ctx.save();
+
+  if (auraId === 'flame') {
+    // Rising fiery pixel embers
+    for (let i = 0; i < 6; i++) {
+      const p = ((tickNow * 0.9 + i * 11) % 44) / 44;
+      const ex = Math.round(cx + Math.sin(p * 6 + i * 2.1) * 14);
+      const ey = Math.round(sy + 22 - p * 38);
+      ctx.globalAlpha = Math.sin(p * Math.PI) * 0.95;
+      ctx.fillStyle = def.pCols[i % def.pCols.length];
+      ctx.fillRect(ex, ey, p < 0.5 ? 3 : 2, p < 0.5 ? 3 : 2);
+    }
+  } else if (auraId === 'lightning') {
+    // Crackling pixel electric bolts flashing around body
+    const flash = Math.floor(tickNow / 4) % 3;
+    ctx.strokeStyle = '#7dd3fc';
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i < 2; i++) {
+      if ((i + flash) % 2 !== 0) continue;
+      const side = i === 0 ? -1 : 1;
+      const bx = cx + side * 14;
+      const by = sy - 6 + ((tickNow * 3 + i * 13) % 18);
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx + side * 4, by + 5);
+      ctx.lineTo(bx - side * 2, by + 9);
+      ctx.lineTo(bx + side * 3, by + 15);
+      ctx.stroke();
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(bx - 1, by, 2, 2);
+    }
+  } else if (auraId === 'sakura') {
+    // Orbiting floating pink sakura petals
+    for (let i = 0; i < 5; i++) {
+      const a = tickNow * 0.055 + i * 1.26;
+      const px = Math.round(cx + Math.cos(a) * 18);
+      const py = Math.round(cy + Math.sin(a * 1.3) * 14 + Math.sin(tickNow * 0.08 + i) * 3);
+      ctx.fillStyle = def.pCols[i % def.pCols.length];
+      ctx.fillRect(px, py, 3, 2);
+      ctx.fillRect(px + 1, py + 1, 2, 2);
+    }
+  } else if (auraId === 'golden') {
+    // Sparkling 4-point golden stars twinkling around champion!
+    for (let i = 0; i < 5; i++) {
+      const p = ((tickNow * 0.65 + i * 13) % 48) / 48;
+      const a = i * 1.25 + tickNow * 0.03;
+      const px = Math.round(cx + Math.cos(a) * 17);
+      const py = Math.round(sy + 18 - p * 34);
+      const tw = Math.sin(p * Math.PI);
+      if (tw > 0.25) {
+        ctx.globalAlpha = tw;
+        ctx.fillStyle = i % 2 === 0 ? '#fef08a' : '#ffffff';
+        ctx.fillRect(px, py - 2, 2, 6);
+        ctx.fillRect(px - 2, py, 6, 2);
+      }
+    }
+  } else if (auraId === 'void') {
+    // Swirling cosmic purple motes
+    for (let i = 0; i < 6; i++) {
+      const a = -tickNow * 0.08 + i * 1.05;
+      const r = 13 + Math.sin(tickNow * 0.09 + i) * 5;
+      const px = Math.round(cx + Math.cos(a) * r);
+      const py = Math.round(cy + Math.sin(a) * 15);
+      ctx.fillStyle = def.pCols[i % def.pCols.length];
+      ctx.fillRect(px, py, 3, 3);
+      ctx.fillStyle = '#020617';
+      ctx.fillRect(px + 1, py + 1, 1, 1);
+    }
+  } else {
+    // Emerald rising pixel leaves spiraling upward
+    for (let i = 0; i < 5; i++) {
+      const p = ((tickNow * 0.7 + i * 12) % 48) / 48;
+      const a = p * 5 + i * 1.3;
+      const px = Math.round(cx + Math.cos(a) * 15);
+      const py = Math.round(sy + 22 - p * 36);
+      ctx.globalAlpha = Math.sin(p * Math.PI) * 0.92;
+      ctx.fillStyle = def.pCols[i % def.pCols.length];
+      ctx.fillRect(px, py, 3, 2);
+      ctx.fillRect(px + 1, py - 1, 2, 2);
+    }
+  }
+  ctx.restore();
+}
+
+// =========================================================================
+// ZONE 2 AURA SHOP MODAL (#modal-aurashop) + LIVE ANIMATED PREVIEW!
+// =========================================================================
+let _auraPreviewTimer = null;
+
+function openAuraShopModal() {
+  ensureSaveAuraFields();
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  renderAuraShopModal();
+  if (typeof openModal === 'function') openModal('modal-aurashop');
+  clearInterval(_auraPreviewTimer);
+  let pt = 0;
+  _auraPreviewTimer = setInterval(() => {
+    const m = document.getElementById('modal-aurashop');
+    if (!m || !m.classList.contains('open')) { clearInterval(_auraPreviewTimer); return; }
+    pt += 2;
+    drawAuraPreviewCanvases(pt);
+  }, 70);
+}
+
+function drawAuraPreviewCanvases(pt) {
+  const heroSp = (typeof getMyHeroFrames === 'function') ? getMyHeroFrames().down[Math.floor(pt / 10) % 4] : null;
+  AURA_CATALOG.forEach(a => {
+    const cv = document.getElementById('aura-prev-' + a.id);
+    if (!cv) return;
+    const g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.clearRect(0, 0, 56, 56);
+    g.fillStyle = '#0f172a';
+    g.fillRect(0, 0, 56, 56);
+    drawAuraUnder(g, a.id, 12, 20, pt);
+    if (heroSp) g.drawImage(heroSp, 10, 6, 36, 42);
+    drawAuraOver(g, a.id, 12, 20, pt);
+  });
+}
+
+function renderAuraShopModal() {
+  ensureSaveAuraFields();
+  const listEl = document.getElementById('aurashop-list');
+  const coinsEl = document.getElementById('aurashop-coins');
+  const actBar = document.getElementById('aurashop-active-bar');
+  if (!listEl) return;
+
+  if (coinsEl) coinsEl.textContent = `${save.coins || 0} Xu`;
+  const curDef = getAuraDef(save.activeAura);
+  if (actBar) {
+    actBar.innerHTML = curDef
+      ? `<span>Đang bật: <strong>${curDef.icon} ${curDef.name}</strong> (có bóng mờ khi đi!)</span><button type="button" class="c-btn sm white" style="padding:3px 9px;font-size:0.74rem;" onclick="unequipAura()">✨ Tắt Hào Quang</button>`
+      : `<span>Hiện chưa bật hào quang nào. Chọn mua hoặc bật 1 hào quang bên dưới nhé!</span>`;
+  }
+
+  listEl.innerHTML = AURA_CATALOG.map(a => {
+    const owned = save.ownedAuras.includes(a.id);
+    const active = save.activeAura === a.id;
+    let actionHtml = '';
+    if (active) {
+      actionHtml = `<button type="button" class="c-btn sm coral" onclick="unequipAura()">✨ Đang Bật (Tắt)</button>`;
+    } else if (owned) {
+      actionHtml = `<button type="button" class="c-btn sm mint" onclick="equipAura('${a.id}')">✨ Trang Bị</button>`;
+    } else {
+      const canBuy = (save.coins || 0) >= a.price;
+      actionHtml = `<button type="button" class="c-btn sm ${canBuy ? 'blue' : 'white'}" onclick="buyAura('${a.id}')">🪙 Mua ${a.price} Xu</button>`;
+    }
+    return `
+      <div class="shop-row" style="align-items:center;border-color:${active ? a.rimCol : 'var(--ink)'};background:${active ? '#faf5ff' : '#fff'};">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+          <canvas id="aura-prev-${a.id}" width="56" height="56" style="width:52px;height:52px;image-rendering:pixelated;border:2.5px solid ${a.rimCol};border-radius:10px;background:#0f172a;flex:none;"></canvas>
+          <div style="min-width:0;">
+            <div style="font-weight:900;font-size:0.9rem;color:#17152e;">${a.icon} ${a.name} <span style="font-size:0.68rem;background:#1e1b4b;color:#fef08a;padding:1px 6px;border-radius:999px;font-weight:800;">${a.badge}</span></div>
+            <div style="font-size:0.76rem;color:#475569;margin-top:2px;line-height:1.35;">${a.desc}</div>
+          </div>
+        </div>
+        <div style="flex:none;">${actionHtml}</div>
+      </div>
+    `;
+  }).join('');
+  drawAuraPreviewCanvases(10);
+}
+
+function buyAura(auraId) {
+  ensureSaveAuraFields();
+  const def = getAuraDef(auraId);
+  if (!def) return;
+  if (save.ownedAuras.includes(auraId)) { equipAura(auraId); return; }
+  if ((save.coins || 0) < def.price) {
+    if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+    alert(`Bạn cần ${def.price} Xu để sở hữu ${def.icon} ${def.name} (Hiện có: ${save.coins || 0} Xu). Hãy luyện Tô Đen Code, Điền Ô Trống, săn Bụi Cỏ hoặc hạ Boss để kiếm Xu nhé!`);
+    return;
+  }
+  save.coins -= def.price;
+  save.ownedAuras.push(auraId);
+  save.activeAura = auraId;
+  if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+  if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
+  if (typeof persistSave === 'function') persistSave();
+  if (typeof broadcastMyState === 'function') broadcastMyState();
+  if (typeof showZoneToast === 'function') showZoneToast(`✨ Chúc mừng! Bạn đã sở hữu & bật ${def.icon} ${def.name}!`);
+  renderAuraShopModal();
+  if (typeof renderBagModal === 'function') renderBagModal();
+}
+
+function equipAura(auraId) {
+  ensureSaveAuraFields();
+  if (!save.ownedAuras.includes(auraId)) return;
+  save.activeAura = auraId;
+  const def = getAuraDef(auraId);
+  if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+  if (typeof persistSave === 'function') persistSave();
+  if (typeof broadcastMyState === 'function') broadcastMyState();
+  if (def && typeof showZoneToast === 'function') showZoneToast(`✨ Đã bật ${def.icon} ${def.name}!`);
+  renderAuraShopModal();
+  if (typeof renderBagModal === 'function') renderBagModal();
+}
+
+function unequipAura() {
+  ensureSaveAuraFields();
+  save.activeAura = null;
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  if (typeof persistSave === 'function') persistSave();
+  if (typeof broadcastMyState === 'function') broadcastMyState();
+  if (typeof showZoneToast === 'function') showZoneToast('✨ Đã tắt hào quang.');
+  renderAuraShopModal();
+  if (typeof renderBagModal === 'function') renderBagModal();
+}
+
+function renderBagAuraSection() {
+  ensureSaveAuraFields();
+  const statusEl = document.getElementById('bag-aura-status');
+  const listEl = document.getElementById('bag-aura-list');
+  if (!statusEl || !listEl) return;
+  const curDef = getAuraDef(save.activeAura);
+  statusEl.innerHTML = curDef
+    ? `<span>✨ Đang bật: <strong>${curDef.icon} ${curDef.name}</strong></span><button type="button" class="c-btn sm white" style="padding:2px 8px;font-size:0.72rem;" onclick="unequipAura()">Tắt</button>`
+    : `<span>✨ Chưa bật hào quang (${save.ownedAuras.length}/${AURA_CATALOG.length} đã sở hữu)</span>`;
+
+  if (save.ownedAuras.length === 0) {
+    listEl.innerHTML = `<div style="padding:8px 10px;background:#f8fafc;border:2px dashed #94a3b8;border-radius:9px;font-size:0.78rem;color:#475569;font-weight:700;">Chưa có hào quang nào! Ghé <strong>✨ Tiệm Hào Quang</strong> ngay giữa <strong>Zone 2</strong> (500 Xu/cái) để mua nhé!</div>`;
+    return;
+  }
+  listEl.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;">${save.ownedAuras.map(id => {
+    const a = getAuraDef(id);
+    if (!a) return '';
+    const on = save.activeAura === id;
+    return `<button type="button" class="c-btn sm ${on ? 'purple' : 'white'}" onclick="${on ? 'unequipAura()' : `equipAura('${id}')`}">${a.icon} ${a.name}${on ? ' ✓' : ''}</button>`;
+  }).join('')}</div>`;
 }
 
 // =========================================================================

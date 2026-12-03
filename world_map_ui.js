@@ -315,7 +315,7 @@
 
       // Draw crisp mini pixel avatars of Online Teammates currently in this zone!
       if (typeof remotePlayers !== 'undefined' && remotePlayers) {
-        const friendsHere = Object.values(remotePlayers).filter(rp => mapZoneToNodeId(rp.zoneId) === node.id && Date.now() - rp.lastSeen < 45000);
+        const friendsHere = Object.values(remotePlayers).filter(rp => mapZoneToNodeId(rp.zoneId) === node.id && (rp.inPresence || (Date.now() - rp.lastSeen < 180000)));
         if (friendsHere.length > 0) {
           const maxShow = Math.min(4, friendsHere.length);
           const bobF = Math.round(Math.sin(_wmTick * 0.14 + node.id) * 2);
@@ -406,7 +406,7 @@
     const unlocked = isZoneUnlockedOnMap(targetId);
 
     const peersAll = (typeof remotePlayers !== 'undefined' && remotePlayers)
-      ? Object.values(remotePlayers).filter(rp => Date.now() - rp.lastSeen < 45000)
+      ? Object.values(remotePlayers).filter(rp => (rp.inPresence || (Date.now() - rp.lastSeen < 180000)))
       : [];
     const peersHere = peersAll.filter(rp => (rp.zoneId === 98 ? 2 : rp.zoneId) === targetId);
     const peersHereHtml = peersHere.length

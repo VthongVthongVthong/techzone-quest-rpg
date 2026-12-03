@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.3.7';
+  const APP_VERSION = '0.3.8';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.3.8',
+      date: '03/12/2026',
+      title: '✨ Tiệm Hào Quang Zone 2 (6 Hào Quang 16-Bit + Bóng Mờ Khi Chạy) & Sửa Lỗi AFK Mất Tích!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Khai trương [✨ Tiệm Hào Quang 16-Bit] ngay quảng trường trung tâm Zone 2 (đồng giá 500 Xu/cái, xem trước hoạt ảnh trực tiếp, đồng bộ Realtime cả phòng cùng thấy và bật/tắt mọi lúc trong 🎒 Túi Đồ [B])!' },
+        { tag: 'MỚI', text: 'Trọn bộ 6 Hào Quang độc quyền kèm bóng mờ sau lưng trùng màu khi di chuyển: 🔥 Hỏa Long (đỏ cam), ⚡ Lôi Thần (xanh điện), 🌸 Hoa Anh Đào (hồng phấn), 👑 Thủ Khoa Hoàng Kim (vàng sao 4 cánh), 🌌 Tinh Vân Bóng Đêm (tím huyền ảo), 🍃 Thảo Mộc Rừng Xanh (xanh ngọc)!' },
+        { tag: 'SỬA LỖI', text: 'Sửa triệt để lỗi người chơi đứng yên/treo máy quá 45 giây bị biến mất khỏi bản đồ và danh sách Online: bổ sung nhịp giữ kết nối (heartbeat 15 giây) và bám sát Supabase Presence nên chỉ khi đóng hẳn tab mới rời phòng!' }
+      ]
+    },
     {
       version: '0.3.7',
       date: '03/12/2026',
       title: '🧩 Khôi Phục & Nâng Cấp Chế Độ Giải Đố Điền Code Vào Ô Trống (64 Bài Thực Chiến)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Bổ sung kho 64 câu đố 🧩 Điền Code Vào Ô Trống chuẩn commit mới nhất (16 bài/thành viên: Thông, Hải, Bảo, Kiên) có nút [🏷️ Gợi ý từ] để bấm điền nhanh trên điện thoại hoặc tự gõ tay + phím Enter nộp ngay!' },
         { tag: 'MỚI', text: 'Thêm mục [🧩 Luyện Điền Ô Trống Code] ngay trong ⚙️ Cài Đặt (cạnh Luyện Tô Đen Code Thật) với bộ lọc 4 thành viên, lọc Zone 1–6, nhảy nhanh từng câu và thưởng +20 Xu, +30 XP/câu mới!' },

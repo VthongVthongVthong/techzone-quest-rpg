@@ -491,7 +491,7 @@ window.RPG_COURSES = [
         "story": {
           "chapter": "🐾 CỬA HÀNG THÚ CƯNG SGU (ZONE 2)",
           "crisis": "Không gian ấm cúng trưng bày 5 bé thú cưng pixel 16-bit: Mèo Trắng, Mèo Đen, Chó Trắng, Chó Đen và Chim Vàng Anh (đậu lên vai khi bạn đứng yên!).",
-          "whyWild": "Nhấn vào Cô Chủ Pet Shop hoặc quầy lễ tân / chuồng thú cưng để nhận nuôi (500 Xu/bé)!",
+          "whyWild": "Nhấn vào Cô Chủ Pet Shop hoặc các chuồng thú cưng / quầy lễ tân để nhận nuôi (500 Xu/bé)!",
           "whyBoss": "Sau khi nhận nuôi, mở 🎒 Túi Đồ (phím B) để bật/tắt hoặc đổi Pet bất cứ lúc nào!"
         },
         "theme": {
@@ -547,7 +547,7 @@ window.RPG_COURSES = [
         "structures": [],
         "npcs": [
           {
-            "id": "thong_hrm_npc_petshop_owner",
+            "id": "npc_petshop_owner",
             "name": "Cô Chủ Pet Shop",
             "x": 6,
             "y": 1,
@@ -762,7 +762,7 @@ window.RPG_COURSES = [
               "accent": "#ffffff",
               "apron": true
             },
-            "intro": "Ghé Quầy Trà Sữa mua 🧃 hồi máu, 🔎 Kính Lúp hay 🛡️ Khiên Chống Trừ Điểm trước khi vào bụi cỏ và đánh Boss nha!"
+            "intro": "Ghé Quầy Trà Sữa SGU mua 🧃 hồi máu, 🔎 Kính Lúp hay 🛡️ Khiên Chống Trừ Điểm trước khi vào bụi cỏ và đánh Boss nha!"
           }
         ],
         "wild": {
@@ -1003,6 +1003,15 @@ window.RPG_COURSES = [
         ],
         "structures": [
           {
+            "kind": "shop_aura",
+            "x": 18,
+            "y": 4,
+            "w": 4,
+            "h": 3,
+            "doorX": 20,
+            "doorY": 6
+          },
+          {
             "kind": "shop_pet",
             "x": 24,
             "y": 2,
@@ -1159,17 +1168,6 @@ window.RPG_COURSES = [
               "ans": 1,
               "exp": "Rất chuẩn toàn vẹn dữ liệu! Kết hợp với pg_advisory_xact_lock tạo thành 2 lớp phòng thủ chống trùng lương.",
               "coach": "Lỗi trùng bảng lương là lỗi tài chính cực nặng! Nhớ: ràng buộc <code>UNIQUE (employee_id, salary_period)</code> trên bảng <code>payrolls</code> đảm bảo tầng DB không bao giờ cho phép 1 nhân viên có 2 phiếu lương cùng kỳ <code>YYYY-MM</code>!"
-            },
-            {
-              "id": "loc_auth_login",
-              "type": "locate",
-              "fileKey": "auth.py",
-              "targetStart": 112,
-              "targetEnd": 230,
-              "defLine": 112,
-              "q": "Mở file auth.py full — chỗ nào em xử lý luồng Đăng nhập, kiểm tra mật khẩu và cấp phát JWT Access Token đâu? Tô đen đoạn đó cho cô xem!",
-              "hint": "Tìm hàm async def login ở nửa đầu file auth.py (sau hàm change_password).",
-              "exp": "Chuẩn xác! Hàm login (@router.post(\"/login\")) xác thực thông tin đăng nhập, kiểm tra trạng thái tài khoản và ký JWT token trả về client!"
             }
           ]
         },
@@ -1450,17 +1448,6 @@ window.RPG_COURSES = [
               "ans": 1,
               "exp": "Chuẩn React Context flow! Kết nối mượt giữa AccountPage.tsx → AuthContext.tsx → Topbar/Sidebar!",
               "coach": "Hãy nhớ luồng cập nhật real-time bạn đã code trong <code>AuthContext.tsx</code> và <code>AccountPage.tsx</code>: sau khi upload avatar lên <code>auth.py</code> thành công, Frontend gọi <code>refreshUser()</code> để lấy lại profile từ <code>/auth/me</code>, nhờ đó <code>Topbar.tsx</code> & <code>Sidebar.tsx</code> đổi ảnh ngay lập tức không cần reload!"
-            },
-            {
-              "id": "loc_deps_perm",
-              "type": "locate",
-              "fileKey": "deps.py",
-              "targetStart": 181,
-              "targetEnd": 193,
-              "defLine": 181,
-              "q": "Mở file deps.py full — chỗ nào em viết dependency kiểm tra phân quyền chi tiết theo Permission (RBAC) trước khi cho gọi API đâu? Tô đen đoạn đó!",
-              "hint": "Tìm hàm def require_permissions ở nửa dưới file deps.py (trước record_audit_log).",
-              "exp": "Chuẩn không cần chỉnh! require_permissions(allowed_permissions) kiểm tra quyền cụ thể của user và chặn trả về HTTP 403 nếu thiếu quyền!"
             }
           ]
         },
@@ -1764,17 +1751,6 @@ window.RPG_COURSES = [
               "ans": 1,
               "exp": "Chuẩn hiệu năng thực tế! Kết hợp phân trang ở audit_logs.py giúp trang quản trị luôn mượt mà.",
               "coach": "Nhớ phân biệt rõ: bảng <code>users</code> ít dòng nên lọc nhanh client-side bằng <code>useMemo</code> ở <code>UserAccessPage.tsx</code>, còn <code>audit_logs.py</code> tăng trưởng liên tục theo thời gian nên bắt buộc dùng phân trang & lọc phía Server!"
-            },
-            {
-              "id": "loc_users_roles",
-              "type": "locate",
-              "fileKey": "users.py",
-              "targetStart": 568,
-              "targetEnd": 623,
-              "defLine": 568,
-              "q": "Mở file users.py full — chỗ nào em viết API cập nhật / gán lại danh sách Vai trò (Roles) cho tài khoản nhân viên đâu? Tô đen đoạn đó!",
-              "hint": "Kéo xuống phần cuối file users.py, tìm hàm update_user_roles.",
-              "exp": "Chính xác! Hàm update_user_roles cập nhật bảng trung gian user_roles (tách M-N chuẩn 3NF) và ghi audit log cho tài khoản!"
             }
           ]
         },
@@ -2067,17 +2043,6 @@ window.RPG_COURSES = [
               "ans": 1,
               "exp": "Chuẩn yêu cầu #5 của cô! Có cả AND, OR, NOT và phép so sánh > / >= đánh giá tuần tự bằng reduce().",
               "coach": "Nhớ kiểm tra lại <code>AdvancedSearchModal.tsx</code>! Khi cô kiểm tra Yêu cầu #5, bạn phải demo tạo ít nhất 2 dòng điều kiện nối bằng <code>AND/OR</code>, bật công tắc <code>NOT</code> và chọn phép so sánh <code>&gt;</code> hoặc <code>&gt;=</code> ngay trên Subform của <code>ReportsPage.tsx</code>!"
-            },
-            {
-              "id": "loc_deps_audit",
-              "type": "locate",
-              "fileKey": "deps.py",
-              "targetStart": 196,
-              "targetEnd": 236,
-              "defLine": 196,
-              "q": "Trong file deps.py, chỗ nào em ghi nhật ký kiểm toán hệ thống (audit_logs) mỗi khi có thao tác thay đổi dữ liệu? Tô đen đoạn hàm đó!",
-              "hint": "Nằm ở phần cuối cùng của file deps.py (hàm async def record_audit_log).",
-              "exp": "Chính xác! Hàm record_audit_log ghi lại lịch sử thao tác người dùng vào bảng audit_logs để truy vết bảo mật!"
             }
           ]
         },
@@ -2720,102 +2685,6 @@ window.RPG_COURSES = [
         "portal": null
       },
       {
-        "id": 98,
-        "code": "PET SHOP",
-        "name": "Cửa Hàng Thú Cưng SGU",
-        "badgeName": "",
-        "isIndoor": true,
-        "isPetShopRoom": true,
-        "biome": "indoor",
-        "particle": "none",
-        "story": {
-          "chapter": "🐾 CỬA HÀNG THÚ CƯNG SGU (ZONE 2)",
-          "crisis": "Không gian ấm cúng trưng bày 5 bé thú cưng pixel 16-bit: Mèo Trắng, Mèo Đen, Chó Trắng, Chó Đen và Chim Vàng Anh (đậu lên vai khi bạn đứng yên!).",
-          "whyWild": "Nhấn vào Cô Chủ Pet Shop hoặc quầy lễ tân / chuồng thú cưng để nhận nuôi (500 Xu/bé)!",
-          "whyBoss": "Sau khi nhận nuôi, mở 🎒 Túi Đồ (phím B) để bật/tắt hoặc đổi Pet bất cứ lúc nào!"
-        },
-        "theme": {
-          "grass": "#fef3c7",
-          "grass2": "#fde68a",
-          "grassHi": "#fffbeb",
-          "grassSh": "#fcd34d",
-          "path": "#fef3c7",
-          "pathBorder": "#14b8a6",
-          "tree": "#0f766e",
-          "treeTop": "#14b8a6",
-          "water": "#38bdf8",
-          "waterDeep": "#0284c7",
-          "flower": "#fb7185",
-          "skyTop": "#0f766e",
-          "skyBot": "#2dd4bf",
-          "ground": "#fef3c7"
-        },
-        "map": [
-          "WWIIWWWWWWIIWW",
-          "WP..........PW",
-          "W....MMMM....W",
-          "W.AA......BB.W",
-          "W............W",
-          "W....CCCC....W",
-          "W.T..CCCC.GG.W",
-          "W............W",
-          "W.......P....W",
-          "WWWWWWEEWWWWWW"
-        ],
-        "spawn": {
-          "x": 6,
-          "y": 8
-        },
-        "warps": [
-          {
-            "x": 6,
-            "y": 9,
-            "toZone": 2,
-            "toX": 26,
-            "toY": 6,
-            "toDir": "down"
-          },
-          {
-            "x": 7,
-            "y": 9,
-            "toZone": 2,
-            "toX": 26,
-            "toY": 6,
-            "toDir": "down"
-          }
-        ],
-        "structures": [],
-        "npcs": [
-          {
-            "id": "hai_hrm_npc_petshop_owner",
-            "name": "Cô Chủ Pet Shop",
-            "x": 6,
-            "y": 1,
-            "isShop": true,
-            "isPetShop": true,
-            "spriteCfg": {
-              "skin": "#ffe4d0",
-              "skinSh": "#eebfa0",
-              "hair": "#92400e",
-              "hairHi": "#f59e0b",
-              "longHair": true,
-              "coat": "#10b981",
-              "coatSh": "#047857",
-              "coatHi": "#6ee7b7",
-              "pants": "#064e3b",
-              "boots": "#0f172a",
-              "accent": "#fef08a"
-            },
-            "intro": "Chào mừng đến Cửa Hàng Thú Cưng SGU! Tất cả các bé Mèo, Cún và Chim Vàng Anh (đậu vai) đều đồng giá 500 Xu nhé!",
-            "knowledgeTitle": "Cửa Hàng Thú Cưng SGU",
-            "knowledgeHtml": ""
-          }
-        ],
-        "boss": null,
-        "wild": null,
-        "portal": null
-      },
-      {
         "id": 1,
         "code": "ZONE 1",
         "name": "Làng Tổ Chức & Catalog",
@@ -3273,17 +3142,6 @@ window.RPG_COURSES = [
               ],
               "exp": "Chuẩn bài! Bạn đã sẵn sàng đối đầu Boss Hợp Đồng!",
               "coach": "Ghi nhớ 2 tên hàm lõi của <code>hai_contracts</code>: <code>fn_contract_effective_terms</code> và <code>validate_overlap</code>."
-            },
-            {
-              "id": "loc_emp_advsearch",
-              "type": "locate",
-              "fileKey": "employees.py",
-              "targetStart": 159,
-              "targetEnd": 172,
-              "defLine": 159,
-              "q": "Cô kiểm tra tiêu chí Tìm kiếm nâng cao AND/OR — mở file employees.py full và tô đen hàm build_advanced_search xử lý bộ lọc nhiều điều kiện cho cô xem!",
-              "hint": "Tìm hàm def build_advanced_search ở khoảng phần đầu file employees.py (trước các @router.get).",
-              "exp": "Chuẩn 10 điểm! Hàm build_advanced_search kết hợp nhiều điều kiện lọc AND/OR động an toàn bằng bind parameters (chống SQL Injection)!"
             }
           ]
         },
@@ -3401,6 +3259,15 @@ window.RPG_COURSES = [
           }
         ],
         "structures": [
+          {
+            "kind": "shop_aura",
+            "x": 18,
+            "y": 4,
+            "w": 4,
+            "h": 3,
+            "doorX": 20,
+            "doorY": 6
+          },
           {
             "kind": "shop_pet",
             "x": 24,
@@ -3561,17 +3428,6 @@ window.RPG_COURSES = [
               ],
               "exp": "Chuẩn xác! Giáng chức (DEMOTION) luôn bắt buộc đính kèm biên bản chứng cứ!",
               "coach": "Xem lại <code>hai_promotions</code>: 3 loại là <code>TRANSFER</code>, <code>PROMOTION</code>, <code>DEMOTION</code>; riêng <code>DEMOTION</code> có ràng buộc <code>chk_promotion_demotion_needs_attachment</code>!"
-            },
-            {
-              "id": "loc_emp_create",
-              "type": "locate",
-              "fileKey": "employees.py",
-              "targetStart": 412,
-              "targetEnd": 495,
-              "defLine": 413,
-              "q": "Trong file employees.py, chỗ nào em viết API Thêm nhân sự mới (CRUD Create)? Hãy tô đen đúng đoạn hàm đó cho cô kiểm tra!",
-              "hint": "Tìm @router.post(\"\") và hàm async def create_employee ở nửa sau file employees.py.",
-              "exp": "Chính xác! Hàm create_employee (@router.post(\"\")) thực hiện validate và chèn hồ sơ nhân viên mới vào bảng employees!"
             }
           ]
         },
@@ -3849,17 +3705,6 @@ window.RPG_COURSES = [
               ],
               "exp": "Chính xác! Cốt lõi quản trị nội bộ không ai tự duyệt mình!",
               "coach": "Xem lại <code>hai_resignations</code>: kiểm tra <code>(\"HR_MANAGER\", \"ADMIN\")</code> và yêu cầu <code>is_director</code>!"
-            },
-            {
-              "id": "loc_emp_update",
-              "type": "locate",
-              "fileKey": "employees.py",
-              "targetStart": 497,
-              "targetEnd": 535,
-              "defLine": 498,
-              "q": "Mở file employees.py — chỗ nào em viết API Cập nhật hồ sơ nhân sự (CRUD Update)? Tô đen đoạn code đó!",
-              "hint": "Tìm @router.put(\"/{employee_id}\") — nằm ngay sau create_employee.",
-              "exp": "Chính xác! Hàm update_employee (@router.put(\"/{employee_id}\")) cập nhật thông tin nhân viên và kiểm soát phạm vi quyền truy cập!"
             }
           ]
         },
@@ -4125,17 +3970,6 @@ window.RPG_COURSES = [
               ],
               "exp": "Chuẩn xác! Bạn đã làm chủ cổng bảo trì /admin!",
               "coach": "Xem lại <code>hai_admin</code>: <code>asyncio.to_thread</code> và action <code>DATABASE_BACKUP</code>."
-            },
-            {
-              "id": "loc_emp_delete",
-              "type": "locate",
-              "fileKey": "employees.py",
-              "targetStart": 537,
-              "targetEnd": 570,
-              "defLine": 538,
-              "q": "Trong file employees.py, chỗ nào em xử lý cho Thôi việc / Xóa mềm nhân viên (CRUD Delete)? Hãy tô đen cho cô xem!",
-              "hint": "Tìm @router.delete(\"/{employee_id}\") ở gần cuối file employees.py.",
-              "exp": "Chuẩn xác! Hàm delete_employee (@router.delete(\"/{employee_id}\")) xử lý thôi việc an toàn mà không làm đứt khóa ngoại lịch sử!"
             }
           ]
         },
@@ -4807,102 +4641,6 @@ window.RPG_COURSES = [
         "portal": null
       },
       {
-        "id": 98,
-        "code": "PET SHOP",
-        "name": "Cửa Hàng Thú Cưng SGU",
-        "badgeName": "",
-        "isIndoor": true,
-        "isPetShopRoom": true,
-        "biome": "indoor",
-        "particle": "none",
-        "story": {
-          "chapter": "🐾 CỬA HÀNG THÚ CƯNG SGU (ZONE 2)",
-          "crisis": "Không gian ấm cúng trưng bày 5 bé thú cưng pixel 16-bit: Mèo Trắng, Mèo Đen, Chó Trắng, Chó Đen và Chim Vàng Anh (đậu lên vai khi bạn đứng yên!).",
-          "whyWild": "Nhấn vào Cô Chủ Pet Shop hoặc quầy lễ tân / chuồng thú cưng để nhận nuôi (500 Xu/bé)!",
-          "whyBoss": "Sau khi nhận nuôi, mở 🎒 Túi Đồ (phím B) để bật/tắt hoặc đổi Pet bất cứ lúc nào!"
-        },
-        "theme": {
-          "grass": "#fef3c7",
-          "grass2": "#fde68a",
-          "grassHi": "#fffbeb",
-          "grassSh": "#fcd34d",
-          "path": "#fef3c7",
-          "pathBorder": "#14b8a6",
-          "tree": "#0f766e",
-          "treeTop": "#14b8a6",
-          "water": "#38bdf8",
-          "waterDeep": "#0284c7",
-          "flower": "#fb7185",
-          "skyTop": "#0f766e",
-          "skyBot": "#2dd4bf",
-          "ground": "#fef3c7"
-        },
-        "map": [
-          "WWIIWWWWWWIIWW",
-          "WP..........PW",
-          "W....MMMM....W",
-          "W.AA......BB.W",
-          "W............W",
-          "W....CCCC....W",
-          "W.T..CCCC.GG.W",
-          "W............W",
-          "W.......P....W",
-          "WWWWWWEEWWWWWW"
-        ],
-        "spawn": {
-          "x": 6,
-          "y": 8
-        },
-        "warps": [
-          {
-            "x": 6,
-            "y": 9,
-            "toZone": 2,
-            "toX": 26,
-            "toY": 6,
-            "toDir": "down"
-          },
-          {
-            "x": 7,
-            "y": 9,
-            "toZone": 2,
-            "toX": 26,
-            "toY": 6,
-            "toDir": "down"
-          }
-        ],
-        "structures": [],
-        "npcs": [
-          {
-            "id": "bao_hrm_npc_petshop_owner",
-            "name": "Cô Chủ Pet Shop",
-            "x": 6,
-            "y": 1,
-            "isShop": true,
-            "isPetShop": true,
-            "spriteCfg": {
-              "skin": "#ffe4d0",
-              "skinSh": "#eebfa0",
-              "hair": "#92400e",
-              "hairHi": "#f59e0b",
-              "longHair": true,
-              "coat": "#10b981",
-              "coatSh": "#047857",
-              "coatHi": "#6ee7b7",
-              "pants": "#064e3b",
-              "boots": "#0f172a",
-              "accent": "#fef08a"
-            },
-            "intro": "Chào mừng đến Cửa Hàng Thú Cưng SGU! Tất cả các bé Mèo, Cún và Chim Vàng Anh (đậu vai) đều đồng giá 500 Xu nhé!",
-            "knowledgeTitle": "Cửa Hàng Thú Cưng SGU",
-            "knowledgeHtml": ""
-          }
-        ],
-        "boss": null,
-        "wild": null,
-        "portal": null
-      },
-      {
         "id": 1,
         "code": "ZONE 1",
         "name": "Làng Động Cơ Lương 12 Cấu Phần",
@@ -5360,17 +5098,6 @@ window.RPG_COURSES = [
               ],
               "exp": "Chuẩn công thức giao thoa 2 đoạn thời gian!",
               "coach": "Giao thoa của <code>[A, B]</code> và <code>[C, D]</code> luôn là <code>LEAST(B, D) - GREATEST(A, C)</code>!"
-            },
-            {
-              "id": "loc_att_checkin",
-              "type": "locate",
-              "fileKey": "attendances.py",
-              "targetStart": 603,
-              "targetEnd": 655,
-              "defLine": 604,
-              "q": "Mở file attendances.py full — chỗ nào em viết API Chấm công vào ca (Check-in) đâu? Hãy tô đen đoạn code xử lý check-in cho cô xem!",
-              "hint": "Tìm @router.post(\"/check-in\") ở khoảng 3/4 phía dưới file attendances.py.",
-              "exp": "Chính xác! Hàm check_in (@router.post(\"/check-in\")) mở lượt chấm công mới, ghi thời điểm check-in và kiểm tra trùng ca!"
             }
           ]
         },
@@ -5488,6 +5215,15 @@ window.RPG_COURSES = [
           }
         ],
         "structures": [
+          {
+            "kind": "shop_aura",
+            "x": 18,
+            "y": 4,
+            "w": 4,
+            "h": 3,
+            "doorX": 20,
+            "doorY": 6
+          },
           {
             "kind": "shop_pet",
             "x": 24,
@@ -5648,17 +5384,6 @@ window.RPG_COURSES = [
               ],
               "exp": "Chuẩn bài! Sẵn sàng đập tan Boss Excel!",
               "coach": "Xem lại <code>bao_import_tier</code>: đủ <code>month_days</code> hưởng 100%, nửa tháng trở lên nhân <code>0.5</code>!"
-            },
-            {
-              "id": "loc_att_checkout",
-              "type": "locate",
-              "fileKey": "attendances.py",
-              "targetStart": 658,
-              "targetEnd": 706,
-              "defLine": 659,
-              "q": "Trong file attendances.py, chỗ nào em viết API Đóng lượt chấm công ra ca (Check-out)? Tô đen đúng đoạn hàm đó!",
-              "hint": "Tìm @router.post(\"/check-out\") — nằm ngay sau hàm check_in.",
-              "exp": "Tuyệt vời! Hàm check_out (@router.post(\"/check-out\")) đóng lượt chấm công đang mở và tính số giờ công thực tế!"
             }
           ]
         },
@@ -5936,17 +5661,6 @@ window.RPG_COURSES = [
               ],
               "exp": "Chuẩn xác 100% theo code LIVE!",
               "coach": "Chỉ cộng <code>CONFIRMED</code> và <code>PAID</code> để số liệu thu nhập năm luôn đáng tin cậy!"
-            },
-            {
-              "id": "loc_att_summary",
-              "type": "locate",
-              "fileKey": "attendances.py",
-              "targetStart": 238,
-              "targetEnd": 490,
-              "defLine": 239,
-              "q": "Trong file attendances.py, chỗ nào em viết API Tổng hợp bảng chấm công tháng của nhân viên (my-summary)? Tô đen cho cô kiểm tra!",
-              "hint": "Tìm @router.get(\"/my-summary\") ở nửa đầu file attendances.py.",
-              "exp": "Chính xác! Hàm get_my_attendance_summary tổng hợp số ngày công, đi trễ, về sớm và giờ làm thêm (OT) trong tháng!"
             }
           ]
         },
@@ -6212,17 +5926,6 @@ window.RPG_COURSES = [
               ],
               "exp": "Chuẩn code LIVE 100%!",
               "coach": "Tránh nhầm README cũ (<code>LEVEL1_APPROVED</code>) — code LIVE dùng <code>STORE_APPROVED</code> và <code>HR_APPROVED</code>!"
-            },
-            {
-              "id": "loc_att_assign",
-              "type": "locate",
-              "fileKey": "attendances.py",
-              "targetStart": 720,
-              "targetEnd": 742,
-              "defLine": 721,
-              "q": "Trong file attendances.py, chỗ nào em viết API Phân ca làm việc cho nhân viên (shift-schedules POST)? Hãy tô đen đoạn đó!",
-              "hint": "Nằm ở cuối file attendances.py — tìm @router.post(\"/shift-schedules\").",
-              "exp": "Chuẩn xác! Hàm assign_shift_schedule (@router.post(\"/shift-schedules\")) thực hiện gán lịch ca làm việc cho nhân viên!"
             }
           ]
         },
@@ -6894,102 +6597,6 @@ window.RPG_COURSES = [
         "portal": null
       },
       {
-        "id": 98,
-        "code": "PET SHOP",
-        "name": "Cửa Hàng Thú Cưng SGU",
-        "badgeName": "",
-        "isIndoor": true,
-        "isPetShopRoom": true,
-        "biome": "indoor",
-        "particle": "none",
-        "story": {
-          "chapter": "🐾 CỬA HÀNG THÚ CƯNG SGU (ZONE 2)",
-          "crisis": "Không gian ấm cúng trưng bày 5 bé thú cưng pixel 16-bit: Mèo Trắng, Mèo Đen, Chó Trắng, Chó Đen và Chim Vàng Anh (đậu lên vai khi bạn đứng yên!).",
-          "whyWild": "Nhấn vào Cô Chủ Pet Shop hoặc quầy lễ tân / chuồng thú cưng để nhận nuôi (500 Xu/bé)!",
-          "whyBoss": "Sau khi nhận nuôi, mở 🎒 Túi Đồ (phím B) để bật/tắt hoặc đổi Pet bất cứ lúc nào!"
-        },
-        "theme": {
-          "grass": "#fef3c7",
-          "grass2": "#fde68a",
-          "grassHi": "#fffbeb",
-          "grassSh": "#fcd34d",
-          "path": "#fef3c7",
-          "pathBorder": "#14b8a6",
-          "tree": "#0f766e",
-          "treeTop": "#14b8a6",
-          "water": "#38bdf8",
-          "waterDeep": "#0284c7",
-          "flower": "#fb7185",
-          "skyTop": "#0f766e",
-          "skyBot": "#2dd4bf",
-          "ground": "#fef3c7"
-        },
-        "map": [
-          "WWIIWWWWWWIIWW",
-          "WP..........PW",
-          "W....MMMM....W",
-          "W.AA......BB.W",
-          "W............W",
-          "W....CCCC....W",
-          "W.T..CCCC.GG.W",
-          "W............W",
-          "W.......P....W",
-          "WWWWWWEEWWWWWW"
-        ],
-        "spawn": {
-          "x": 6,
-          "y": 8
-        },
-        "warps": [
-          {
-            "x": 6,
-            "y": 9,
-            "toZone": 2,
-            "toX": 26,
-            "toY": 6,
-            "toDir": "down"
-          },
-          {
-            "x": 7,
-            "y": 9,
-            "toZone": 2,
-            "toX": 26,
-            "toY": 6,
-            "toDir": "down"
-          }
-        ],
-        "structures": [],
-        "npcs": [
-          {
-            "id": "kien_hrm_npc_petshop_owner",
-            "name": "Cô Chủ Pet Shop",
-            "x": 6,
-            "y": 1,
-            "isShop": true,
-            "isPetShop": true,
-            "spriteCfg": {
-              "skin": "#ffe4d0",
-              "skinSh": "#eebfa0",
-              "hair": "#92400e",
-              "hairHi": "#f59e0b",
-              "longHair": true,
-              "coat": "#10b981",
-              "coatSh": "#047857",
-              "coatHi": "#6ee7b7",
-              "pants": "#064e3b",
-              "boots": "#0f172a",
-              "accent": "#fef08a"
-            },
-            "intro": "Chào mừng đến Cửa Hàng Thú Cưng SGU! Tất cả các bé Mèo, Cún và Chim Vàng Anh (đậu vai) đều đồng giá 500 Xu nhé!",
-            "knowledgeTitle": "Cửa Hàng Thú Cưng SGU",
-            "knowledgeHtml": ""
-          }
-        ],
-        "boss": null,
-        "wild": null,
-        "portal": null
-      },
-      {
         "id": 1,
         "code": "ZONE 1",
         "name": "Làng Geofence GPS & Wi-Fi CIDR",
@@ -7448,17 +7055,6 @@ window.RPG_COURSES = [
               ],
               "exp": "Chuẩn xác tuyệt đối!",
               "coach": "Xem lại <code>kien_schedule</code>: cột <code>attendance_context</code> và điều kiện <code>cancelled_at IS NULL</code>!"
-            },
-            {
-              "id": "loc_rep_monthly",
-              "type": "locate",
-              "fileKey": "reports.py",
-              "targetStart": 218,
-              "targetEnd": 521,
-              "defLine": 219,
-              "q": "Mở file reports.py full — chỗ nào em viết API thống kê tình hình nhân viên trong tháng (Đang làm, Nghỉ phép, Thôi việc) đâu? Hãy tô đen đoạn code đó!",
-              "hint": "Tìm route @router.get(\"/monthly-status\") và hàm get_monthly_status_report ở nửa đầu file reports.py.",
-              "exp": "Chuẩn xác! Hàm get_monthly_status_report (@router.get(\"/monthly-status\")) xử lý báo cáo tình hình nhân sự theo tháng (Đang làm, Nghỉ phép, Thôi việc)."
             }
           ]
         },
@@ -7576,6 +7172,15 @@ window.RPG_COURSES = [
           }
         ],
         "structures": [
+          {
+            "kind": "shop_aura",
+            "x": 18,
+            "y": 4,
+            "w": 4,
+            "h": 3,
+            "doorX": 20,
+            "doorY": 6
+          },
           {
             "kind": "shop_pet",
             "x": 24,
@@ -7736,17 +7341,6 @@ window.RPG_COURSES = [
               ],
               "exp": "Chuẩn bài! Tiến tới đấu Boss Pháo Đài Chấm Công!",
               "coach": "Xem lại <code>kien_attendance</code>: <code>ceil</code> và <code>MAX_SESSION_HOURS</code> (24.0)!"
-            },
-            {
-              "id": "loc_rep_headcount",
-              "type": "locate",
-              "fileKey": "reports.py",
-              "targetStart": 1239,
-              "targetEnd": 1291,
-              "defLine": 1240,
-              "q": "Trong file reports.py, chỗ nào em thống kê xu hướng biến động quân số nhân viên và tuyển dụng theo tháng đâu? Tô đen cho cô xem!",
-              "hint": "Tìm route @router.get(\"/headcount-trend\") — nằm sau các route export Excel/CSV (khoảng giữa file).",
-              "exp": "Tuyệt vời! Hàm get_headcount_trend (@router.get(\"/headcount-trend\")) thống kê xu hướng biến động quân số và tuyển dụng theo từng tháng!"
             }
           ]
         },
@@ -8289,17 +7883,6 @@ window.RPG_COURSES = [
               ],
               "exp": "Tuyệt vời! Sẵn sàng hạ Rồng Đối Soát 3 Chiều!",
               "coach": "Xem lại <code>kien_ot_recon</code>: <code>union_intervals</code> rồi <code>subtract_intervals</code>!"
-            },
-            {
-              "id": "loc_rep_quarterly",
-              "type": "locate",
-              "fileKey": "reports.py",
-              "targetStart": 1814,
-              "targetEnd": 2005,
-              "defLine": 1815,
-              "q": "Cô yêu cầu thống kê theo Quý — trong file reports.py, đoạn nào em viết API ma trận chi phí lương & thưởng theo 4 Quý đâu? Tô đen đúng đoạn đó!",
-              "hint": "Tìm nhóm route /matrix/... ở gần cuối file reports.py (get_quarterly_payroll_matrix).",
-              "exp": "Chính xác! Route @router.get(\"/matrix/quarterly-payroll\") — hàm get_quarterly_payroll_matrix đáp ứng tiêu chí thống kê theo Quý của đồ án!"
             }
           ]
         },
@@ -8558,17 +8141,6 @@ window.RPG_COURSES = [
               ],
               "exp": "Chuẩn xác! Bước vào trận chung kết với Cô Giáo thôi!",
               "coach": "Xem lại <code>kien_commission</code>: <code>sp_calculate_monthly_commission</code> và <code>attendance_overtime_approvals</code>!"
-            },
-            {
-              "id": "loc_rep_bystore",
-              "type": "locate",
-              "fileKey": "reports.py",
-              "targetStart": 2008,
-              "targetEnd": 2138,
-              "defLine": 2009,
-              "q": "Trong file reports.py, chỗ nào em viết API thống kê ma trận chi phí lương theo từng Chi nhánh và 4 Quý? Hãy tô đen cho cô kiểm tra!",
-              "hint": "Nằm gần cuối file reports.py, ngay sau quarterly-payroll (/matrix/by-store).",
-              "exp": "Đỉnh quá! Hàm get_payroll_matrix_by_store (@router.get(\"/matrix/by-store\")) tổng hợp ma trận quỹ lương theo từng chi nhánh và 4 Quý!"
             }
           ]
         },
