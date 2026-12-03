@@ -576,6 +576,102 @@ window.RPG_COURSES = [
         "portal": null
       },
       {
+        "id": 97,
+        "code": "AURA SHOP",
+        "name": "Tiệm Hào Quang 16-Bit",
+        "badgeName": "",
+        "isIndoor": true,
+        "isAuraShopRoom": true,
+        "biome": "indoor",
+        "particle": "none",
+        "story": {
+          "chapter": "✨ TIỆM HÀO QUANG 16-BIT (ZONE 3)",
+          "crisis": "Không gian huyền bí trưng bày 6 loại Hào Quang tỏa sáng bao bọc toàn thân nhân vật (250–500 Xu) kèm bóng mờ chuyển động trùng màu cực ngầu!",
+          "whyWild": "Nhấn vào Pháp Sư Hào Quang, quầy pha lê hoặc bất kỳ bệ trưng bày hào quang (1–6) nào để xem trước trực tiếp & mua!",
+          "whyBoss": "Sau khi sở hữu, mở 🎒 Túi Đồ (phím B) để bật/tắt hoặc đổi Hào Quang bất cứ lúc nào!"
+        },
+        "theme": {
+          "grass": "#1e1b4b",
+          "grass2": "#312e81",
+          "grassHi": "#4c1d95",
+          "grassSh": "#0f172a",
+          "path": "#312e81",
+          "pathBorder": "#a855f7",
+          "tree": "#4c1d95",
+          "treeTop": "#7c3aed",
+          "water": "#38bdf8",
+          "waterDeep": "#0284c7",
+          "flower": "#facc15",
+          "skyTop": "#090617",
+          "skyBot": "#4c1d95",
+          "ground": "#1e1b4b"
+        },
+        "map": [
+          "WWIIWWWWWWIIWW",
+          "WP..........PW",
+          "W....MMMM....W",
+          "W.1........4.W",
+          "W....CCCC....W",
+          "W.2..CCCC..5.W",
+          "W....CCCC....W",
+          "W.3........6.W",
+          "W.P........P.W",
+          "WWWWWWEEWWWWWW"
+        ],
+        "spawn": {
+          "x": 6,
+          "y": 8
+        },
+        "warps": [
+          {
+            "x": 6,
+            "y": 9,
+            "toZone": 3,
+            "toX": 26,
+            "toY": 6,
+            "toDir": "down"
+          },
+          {
+            "x": 7,
+            "y": 9,
+            "toZone": 3,
+            "toX": 26,
+            "toY": 6,
+            "toDir": "down"
+          }
+        ],
+        "structures": [],
+        "npcs": [
+          {
+            "id": "npc_aurashop_master",
+            "name": "Pháp Sư Hào Quang",
+            "x": 6,
+            "y": 1,
+            "isShop": true,
+            "isAuraShop": true,
+            "spriteCfg": {
+              "skin": "#ffe4d0",
+              "skinSh": "#eebfa0",
+              "hair": "#e9d5ff",
+              "hairHi": "#ffffff",
+              "longHair": true,
+              "coat": "#6d28d9",
+              "coatSh": "#4c1d95",
+              "coatHi": "#c084fc",
+              "pants": "#1e1b4b",
+              "boots": "#0f172a",
+              "accent": "#facc15"
+            },
+            "intro": "Chào mừng tới Tiệm Hào Quang 16-Bit! Hãy dạo quanh 6 bệ pha lê trưng bày hoặc chọn mua hào quang bao bọc toàn thân (chỉ 250–500 Xu) nhé!",
+            "knowledgeTitle": "Tiệm Hào Quang 16-Bit",
+            "knowledgeHtml": ""
+          }
+        ],
+        "boss": null,
+        "wild": null,
+        "portal": null
+      },
+      {
         "id": 1,
         "code": "ZONE 1",
         "name": "Làng Khởi Đầu SGU",
@@ -1003,15 +1099,6 @@ window.RPG_COURSES = [
         ],
         "structures": [
           {
-            "kind": "shop_aura",
-            "x": 18,
-            "y": 4,
-            "w": 4,
-            "h": 3,
-            "doorX": 20,
-            "doorY": 6
-          },
-          {
             "kind": "shop_pet",
             "x": 24,
             "y": 2,
@@ -1260,9 +1347,9 @@ window.RPG_COURSES = [
           "####################################",
           "#....L....\"\"\"\"\"\"....L....\"\"\"\"\"\"....#",
           "#.........\"\"\"\"\"\".........\"\"\"\"\"\"....#",
-          "#...===================....F.......#",
+          "#...===================............#",
           "#...=.................=............#",
-          "#...=..T...~~~~~......=..L.........#",
+          "#...=..T...~~~~~......=......L.....#",
           "#...=......~O~~~......=======......#",
           "#...=......~~~~~............=......#",
           "#...=............\"\"\"\".......=......#",
@@ -1297,9 +1384,27 @@ window.RPG_COURSES = [
             "toY": 13,
             "toDir": "left",
             "label": "Quay về ZONE 2"
+          },
+          {
+            "x": 26,
+            "y": 5,
+            "toZone": 97,
+            "toX": 6,
+            "toY": 8,
+            "toDir": "up",
+            "label": "Vào Tiệm Hào Quang"
           }
         ],
         "structures": [
+          {
+            "kind": "shop_aura",
+            "x": 24,
+            "y": 3,
+            "w": 4,
+            "h": 3,
+            "doorX": 26,
+            "doorY": 5
+          },
           {
             "kind": "gym_arch",
             "x": 28,
@@ -2781,6 +2886,102 @@ window.RPG_COURSES = [
         "portal": null
       },
       {
+        "id": 97,
+        "code": "AURA SHOP",
+        "name": "Tiệm Hào Quang 16-Bit",
+        "badgeName": "",
+        "isIndoor": true,
+        "isAuraShopRoom": true,
+        "biome": "indoor",
+        "particle": "none",
+        "story": {
+          "chapter": "✨ TIỆM HÀO QUANG 16-BIT (ZONE 3)",
+          "crisis": "Không gian huyền bí trưng bày 6 loại Hào Quang tỏa sáng bao bọc toàn thân nhân vật (250–500 Xu) kèm bóng mờ chuyển động trùng màu cực ngầu!",
+          "whyWild": "Nhấn vào Pháp Sư Hào Quang, quầy pha lê hoặc bất kỳ bệ trưng bày hào quang (1–6) nào để xem trước trực tiếp & mua!",
+          "whyBoss": "Sau khi sở hữu, mở 🎒 Túi Đồ (phím B) để bật/tắt hoặc đổi Hào Quang bất cứ lúc nào!"
+        },
+        "theme": {
+          "grass": "#1e1b4b",
+          "grass2": "#312e81",
+          "grassHi": "#4c1d95",
+          "grassSh": "#0f172a",
+          "path": "#312e81",
+          "pathBorder": "#a855f7",
+          "tree": "#4c1d95",
+          "treeTop": "#7c3aed",
+          "water": "#38bdf8",
+          "waterDeep": "#0284c7",
+          "flower": "#facc15",
+          "skyTop": "#090617",
+          "skyBot": "#4c1d95",
+          "ground": "#1e1b4b"
+        },
+        "map": [
+          "WWIIWWWWWWIIWW",
+          "WP..........PW",
+          "W....MMMM....W",
+          "W.1........4.W",
+          "W....CCCC....W",
+          "W.2..CCCC..5.W",
+          "W....CCCC....W",
+          "W.3........6.W",
+          "W.P........P.W",
+          "WWWWWWEEWWWWWW"
+        ],
+        "spawn": {
+          "x": 6,
+          "y": 8
+        },
+        "warps": [
+          {
+            "x": 6,
+            "y": 9,
+            "toZone": 3,
+            "toX": 26,
+            "toY": 6,
+            "toDir": "down"
+          },
+          {
+            "x": 7,
+            "y": 9,
+            "toZone": 3,
+            "toX": 26,
+            "toY": 6,
+            "toDir": "down"
+          }
+        ],
+        "structures": [],
+        "npcs": [
+          {
+            "id": "npc_aurashop_master",
+            "name": "Pháp Sư Hào Quang",
+            "x": 6,
+            "y": 1,
+            "isShop": true,
+            "isAuraShop": true,
+            "spriteCfg": {
+              "skin": "#ffe4d0",
+              "skinSh": "#eebfa0",
+              "hair": "#e9d5ff",
+              "hairHi": "#ffffff",
+              "longHair": true,
+              "coat": "#6d28d9",
+              "coatSh": "#4c1d95",
+              "coatHi": "#c084fc",
+              "pants": "#1e1b4b",
+              "boots": "#0f172a",
+              "accent": "#facc15"
+            },
+            "intro": "Chào mừng tới Tiệm Hào Quang 16-Bit! Hãy dạo quanh 6 bệ pha lê trưng bày hoặc chọn mua hào quang bao bọc toàn thân (chỉ 250–500 Xu) nhé!",
+            "knowledgeTitle": "Tiệm Hào Quang 16-Bit",
+            "knowledgeHtml": ""
+          }
+        ],
+        "boss": null,
+        "wild": null,
+        "portal": null
+      },
+      {
         "id": 1,
         "code": "ZONE 1",
         "name": "Làng Tổ Chức & Catalog",
@@ -3356,15 +3557,6 @@ window.RPG_COURSES = [
         ],
         "structures": [
           {
-            "kind": "shop_aura",
-            "x": 18,
-            "y": 4,
-            "w": 4,
-            "h": 3,
-            "doorX": 20,
-            "doorY": 6
-          },
-          {
             "kind": "shop_pet",
             "x": 24,
             "y": 2,
@@ -3592,9 +3784,9 @@ window.RPG_COURSES = [
           "####################################",
           "#....L....\"\"\"\"\"\"....L....\"\"\"\"\"\"....#",
           "#.........\"\"\"\"\"\".........\"\"\"\"\"\"....#",
-          "#...===================....F.......#",
+          "#...===================............#",
           "#...=.................=............#",
-          "#...=..T...~~~~~......=..L.........#",
+          "#...=..T...~~~~~......=......L.....#",
           "#...=......~O~~~......=======......#",
           "#...=......~~~~~............=......#",
           "#...=............\"\"\"\".......=......#",
@@ -3629,9 +3821,27 @@ window.RPG_COURSES = [
             "toY": 13,
             "toDir": "left",
             "label": "Quay về ZONE 2"
+          },
+          {
+            "x": 26,
+            "y": 5,
+            "toZone": 97,
+            "toX": 6,
+            "toY": 8,
+            "toDir": "up",
+            "label": "Vào Tiệm Hào Quang"
           }
         ],
         "structures": [
+          {
+            "kind": "shop_aura",
+            "x": 24,
+            "y": 3,
+            "w": 4,
+            "h": 3,
+            "doorX": 26,
+            "doorY": 5
+          },
           {
             "kind": "gym_arch",
             "x": 28,
@@ -4833,6 +5043,102 @@ window.RPG_COURSES = [
         "portal": null
       },
       {
+        "id": 97,
+        "code": "AURA SHOP",
+        "name": "Tiệm Hào Quang 16-Bit",
+        "badgeName": "",
+        "isIndoor": true,
+        "isAuraShopRoom": true,
+        "biome": "indoor",
+        "particle": "none",
+        "story": {
+          "chapter": "✨ TIỆM HÀO QUANG 16-BIT (ZONE 3)",
+          "crisis": "Không gian huyền bí trưng bày 6 loại Hào Quang tỏa sáng bao bọc toàn thân nhân vật (250–500 Xu) kèm bóng mờ chuyển động trùng màu cực ngầu!",
+          "whyWild": "Nhấn vào Pháp Sư Hào Quang, quầy pha lê hoặc bất kỳ bệ trưng bày hào quang (1–6) nào để xem trước trực tiếp & mua!",
+          "whyBoss": "Sau khi sở hữu, mở 🎒 Túi Đồ (phím B) để bật/tắt hoặc đổi Hào Quang bất cứ lúc nào!"
+        },
+        "theme": {
+          "grass": "#1e1b4b",
+          "grass2": "#312e81",
+          "grassHi": "#4c1d95",
+          "grassSh": "#0f172a",
+          "path": "#312e81",
+          "pathBorder": "#a855f7",
+          "tree": "#4c1d95",
+          "treeTop": "#7c3aed",
+          "water": "#38bdf8",
+          "waterDeep": "#0284c7",
+          "flower": "#facc15",
+          "skyTop": "#090617",
+          "skyBot": "#4c1d95",
+          "ground": "#1e1b4b"
+        },
+        "map": [
+          "WWIIWWWWWWIIWW",
+          "WP..........PW",
+          "W....MMMM....W",
+          "W.1........4.W",
+          "W....CCCC....W",
+          "W.2..CCCC..5.W",
+          "W....CCCC....W",
+          "W.3........6.W",
+          "W.P........P.W",
+          "WWWWWWEEWWWWWW"
+        ],
+        "spawn": {
+          "x": 6,
+          "y": 8
+        },
+        "warps": [
+          {
+            "x": 6,
+            "y": 9,
+            "toZone": 3,
+            "toX": 26,
+            "toY": 6,
+            "toDir": "down"
+          },
+          {
+            "x": 7,
+            "y": 9,
+            "toZone": 3,
+            "toX": 26,
+            "toY": 6,
+            "toDir": "down"
+          }
+        ],
+        "structures": [],
+        "npcs": [
+          {
+            "id": "npc_aurashop_master",
+            "name": "Pháp Sư Hào Quang",
+            "x": 6,
+            "y": 1,
+            "isShop": true,
+            "isAuraShop": true,
+            "spriteCfg": {
+              "skin": "#ffe4d0",
+              "skinSh": "#eebfa0",
+              "hair": "#e9d5ff",
+              "hairHi": "#ffffff",
+              "longHair": true,
+              "coat": "#6d28d9",
+              "coatSh": "#4c1d95",
+              "coatHi": "#c084fc",
+              "pants": "#1e1b4b",
+              "boots": "#0f172a",
+              "accent": "#facc15"
+            },
+            "intro": "Chào mừng tới Tiệm Hào Quang 16-Bit! Hãy dạo quanh 6 bệ pha lê trưng bày hoặc chọn mua hào quang bao bọc toàn thân (chỉ 250–500 Xu) nhé!",
+            "knowledgeTitle": "Tiệm Hào Quang 16-Bit",
+            "knowledgeHtml": ""
+          }
+        ],
+        "boss": null,
+        "wild": null,
+        "portal": null
+      },
+      {
         "id": 1,
         "code": "ZONE 1",
         "name": "Làng Động Cơ Lương 12 Cấu Phần",
@@ -5408,15 +5714,6 @@ window.RPG_COURSES = [
         ],
         "structures": [
           {
-            "kind": "shop_aura",
-            "x": 18,
-            "y": 4,
-            "w": 4,
-            "h": 3,
-            "doorX": 20,
-            "doorY": 6
-          },
-          {
             "kind": "shop_pet",
             "x": 24,
             "y": 2,
@@ -5644,9 +5941,9 @@ window.RPG_COURSES = [
           "####################################",
           "#....L....\"\"\"\"\"\"....L....\"\"\"\"\"\"....#",
           "#.........\"\"\"\"\"\".........\"\"\"\"\"\"....#",
-          "#...===================....F.......#",
+          "#...===================............#",
           "#...=.................=............#",
-          "#...=..T...~~~~~......=..L.........#",
+          "#...=..T...~~~~~......=......L.....#",
           "#...=......~O~~~......=======......#",
           "#...=......~~~~~............=......#",
           "#...=............\"\"\"\".......=......#",
@@ -5681,9 +5978,27 @@ window.RPG_COURSES = [
             "toY": 13,
             "toDir": "left",
             "label": "Quay về ZONE 2"
+          },
+          {
+            "x": 26,
+            "y": 5,
+            "toZone": 97,
+            "toX": 6,
+            "toY": 8,
+            "toDir": "up",
+            "label": "Vào Tiệm Hào Quang"
           }
         ],
         "structures": [
+          {
+            "kind": "shop_aura",
+            "x": 24,
+            "y": 3,
+            "w": 4,
+            "h": 3,
+            "doorX": 26,
+            "doorY": 5
+          },
           {
             "kind": "gym_arch",
             "x": 28,
@@ -6885,6 +7200,102 @@ window.RPG_COURSES = [
         "portal": null
       },
       {
+        "id": 97,
+        "code": "AURA SHOP",
+        "name": "Tiệm Hào Quang 16-Bit",
+        "badgeName": "",
+        "isIndoor": true,
+        "isAuraShopRoom": true,
+        "biome": "indoor",
+        "particle": "none",
+        "story": {
+          "chapter": "✨ TIỆM HÀO QUANG 16-BIT (ZONE 3)",
+          "crisis": "Không gian huyền bí trưng bày 6 loại Hào Quang tỏa sáng bao bọc toàn thân nhân vật (250–500 Xu) kèm bóng mờ chuyển động trùng màu cực ngầu!",
+          "whyWild": "Nhấn vào Pháp Sư Hào Quang, quầy pha lê hoặc bất kỳ bệ trưng bày hào quang (1–6) nào để xem trước trực tiếp & mua!",
+          "whyBoss": "Sau khi sở hữu, mở 🎒 Túi Đồ (phím B) để bật/tắt hoặc đổi Hào Quang bất cứ lúc nào!"
+        },
+        "theme": {
+          "grass": "#1e1b4b",
+          "grass2": "#312e81",
+          "grassHi": "#4c1d95",
+          "grassSh": "#0f172a",
+          "path": "#312e81",
+          "pathBorder": "#a855f7",
+          "tree": "#4c1d95",
+          "treeTop": "#7c3aed",
+          "water": "#38bdf8",
+          "waterDeep": "#0284c7",
+          "flower": "#facc15",
+          "skyTop": "#090617",
+          "skyBot": "#4c1d95",
+          "ground": "#1e1b4b"
+        },
+        "map": [
+          "WWIIWWWWWWIIWW",
+          "WP..........PW",
+          "W....MMMM....W",
+          "W.1........4.W",
+          "W....CCCC....W",
+          "W.2..CCCC..5.W",
+          "W....CCCC....W",
+          "W.3........6.W",
+          "W.P........P.W",
+          "WWWWWWEEWWWWWW"
+        ],
+        "spawn": {
+          "x": 6,
+          "y": 8
+        },
+        "warps": [
+          {
+            "x": 6,
+            "y": 9,
+            "toZone": 3,
+            "toX": 26,
+            "toY": 6,
+            "toDir": "down"
+          },
+          {
+            "x": 7,
+            "y": 9,
+            "toZone": 3,
+            "toX": 26,
+            "toY": 6,
+            "toDir": "down"
+          }
+        ],
+        "structures": [],
+        "npcs": [
+          {
+            "id": "npc_aurashop_master",
+            "name": "Pháp Sư Hào Quang",
+            "x": 6,
+            "y": 1,
+            "isShop": true,
+            "isAuraShop": true,
+            "spriteCfg": {
+              "skin": "#ffe4d0",
+              "skinSh": "#eebfa0",
+              "hair": "#e9d5ff",
+              "hairHi": "#ffffff",
+              "longHair": true,
+              "coat": "#6d28d9",
+              "coatSh": "#4c1d95",
+              "coatHi": "#c084fc",
+              "pants": "#1e1b4b",
+              "boots": "#0f172a",
+              "accent": "#facc15"
+            },
+            "intro": "Chào mừng tới Tiệm Hào Quang 16-Bit! Hãy dạo quanh 6 bệ pha lê trưng bày hoặc chọn mua hào quang bao bọc toàn thân (chỉ 250–500 Xu) nhé!",
+            "knowledgeTitle": "Tiệm Hào Quang 16-Bit",
+            "knowledgeHtml": ""
+          }
+        ],
+        "boss": null,
+        "wild": null,
+        "portal": null
+      },
+      {
         "id": 1,
         "code": "ZONE 1",
         "name": "Làng Geofence GPS & Wi-Fi CIDR",
@@ -7461,15 +7872,6 @@ window.RPG_COURSES = [
         ],
         "structures": [
           {
-            "kind": "shop_aura",
-            "x": 18,
-            "y": 4,
-            "w": 4,
-            "h": 3,
-            "doorX": 20,
-            "doorY": 6
-          },
-          {
             "kind": "shop_pet",
             "x": 24,
             "y": 2,
@@ -7697,9 +8099,9 @@ window.RPG_COURSES = [
           "####################################",
           "#....L....\"\"\"\"\"\"....L....\"\"\"\"\"\"....#",
           "#.........\"\"\"\"\"\".........\"\"\"\"\"\"....#",
-          "#...===================....F.......#",
+          "#...===================............#",
           "#...=.................=............#",
-          "#...=..T...~~~~~......=..L.........#",
+          "#...=..T...~~~~~......=......L.....#",
           "#...=......~O~~~......=======......#",
           "#...=......~~~~~............=......#",
           "#...=............\"\"\"\".......=......#",
@@ -7734,9 +8136,27 @@ window.RPG_COURSES = [
             "toY": 13,
             "toDir": "left",
             "label": "Quay về ZONE 2"
+          },
+          {
+            "x": 26,
+            "y": 5,
+            "toZone": 97,
+            "toX": 6,
+            "toY": 8,
+            "toDir": "up",
+            "label": "Vào Tiệm Hào Quang"
           }
         ],
         "structures": [
+          {
+            "kind": "shop_aura",
+            "x": 24,
+            "y": 3,
+            "w": 4,
+            "h": 3,
+            "doorX": 26,
+            "doorY": 5
+          },
           {
             "kind": "gym_arch",
             "x": 28,

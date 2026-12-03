@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.3.9';
+  const APP_VERSION = '0.4.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.4.0',
+      date: '03/12/2026',
+      title: '✨ Tiệm Hào Quang Zone 3 (Có Nội Thất Riêng • 250–500 Xu) & Hào Quang Tỏa Bao Bọc Toàn Thân!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Di chuyển [✨ Tiệm Hào Quang 16-Bit] sang mặt tiền đại lộ Zone 3 và mở thêm không gian nội thất riêng bên trong (Zone 97) với Pháp Sư Hào Quang cùng 6 bệ pha lê trưng bày sống động từng hiệu ứng hào quang!' },
+        { tag: 'CẢI TIẾN', text: 'Thiết kế lại hoàn toàn 6 hiệu ứng Hào Quang: thay vòng tròn dưới đất bằng luồng linh khí tỏa sáng bao bọc toàn thân nhân vật (ngọn lửa Hỏa Long, dòng điện Lôi Thần, cánh hoa Anh Đào, thánh quang Thủ Khoa Hoàng Kim, tinh vân Bóng Đêm, linh khí Thảo Mộc) kèm bóng mờ trùng màu khi di chuyển!' },
+        { tag: 'CẢI TIẾN', text: 'Điều chỉnh giá bán hợp lý theo cấp độ từ 250 Xu đến 500 Xu (🍃 250 • 🌸 300 • 🔥 350 • ⚡ 400 • 🌌 450 • 👑 500 Xu).' }
+      ]
+    },
     {
       version: '0.3.9',
       date: '03/12/2026',
       title: '👣 Nâng Cấp Auto-Follow: Tự Động Đi Theo Qua Zone Khác & Chạy Ngầm Cả Khi Đổi Tab!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Tính năng [👣 Đi Theo Bạn Này] nay tự động dịch chuyển theo đồng đội khi họ chuyển Zone, vào Pet Shop, Phòng Thi Thử hay về Nhà Riêng (nếu bạn đã mở khóa vùng đó)!' },
         { tag: 'SỬA LỖI', text: 'Bổ sung vòng lặp nền chạy độc lập với requestAnimationFrame: ngay cả khi người đang follow chuyển sang tab khác (hoặc thu nhỏ trình duyệt), nhân vật vẫn tự bước theo đồng đội và tự qua Zone theo thời gian thực!' },
