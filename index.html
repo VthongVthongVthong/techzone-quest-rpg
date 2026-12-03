@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.3.8-mx6z8fue" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.8-mx6z8fue" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.3.8-mx6z8fue" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.3.8-mx6z8fue" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.3.8-mx6z8fue" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.3.8-mx6z8fue" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.3.8-mx6z8fue" />
+  <link rel="manifest" href="./manifest.json?v=0.3.9-mx6zc0q5" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.3.9-mx6zc0q5" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.3.9-mx6zc0q5" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.3.9-mx6zc0q5" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.3.9-mx6zc0q5" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.3.9-mx6zc0q5" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.3.9-mx6zc0q5" />
   <script>
-    window.APP_BUILD_ID = "0.3.8-mx6z8fue";
+    window.APP_BUILD_ID = "0.3.9-mx6zc0q5";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2489,17 +2489,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.3.8-mx6z8fue so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.3.9-mx6zc0q5 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.3.8-mx6z8fue"></script>
-<script src="./courses_data.js?v=0.3.8-mx6z8fue"></script>
-<script src="./exam_bank.js?v=0.3.8-mx6z8fue"></script>
-<script src="./member_db_guides.js?v=0.3.8-mx6z8fue"></script>
-<script src="./code_previews.js?v=0.3.8-mx6z8fue"></script>
-<script src="./changelog_data.js?v=0.3.8-mx6z8fue"></script>
-<script src="./world_map_ui.js?v=0.3.8-mx6z8fue"></script>
-<script src="./locate_files.js?v=0.3.8-mx6z8fue"></script>
-<script src="./cloze_bank.js?v=0.3.8-mx6z8fue"></script>
+<script src="./config.js?v=0.3.9-mx6zc0q5"></script>
+<script src="./courses_data.js?v=0.3.9-mx6zc0q5"></script>
+<script src="./exam_bank.js?v=0.3.9-mx6zc0q5"></script>
+<script src="./member_db_guides.js?v=0.3.9-mx6zc0q5"></script>
+<script src="./code_previews.js?v=0.3.9-mx6zc0q5"></script>
+<script src="./changelog_data.js?v=0.3.9-mx6zc0q5"></script>
+<script src="./world_map_ui.js?v=0.3.9-mx6zc0q5"></script>
+<script src="./locate_files.js?v=0.3.9-mx6zc0q5"></script>
+<script src="./cloze_bank.js?v=0.3.9-mx6zc0q5"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -6601,6 +6601,7 @@ function startStep(dir) {
 function onStepFinished() {
   const z = getZone();
   if (z.isIndoor || !z.wild) return;
+  if (typeof followTargetHandle !== 'undefined' && followTargetHandle && document.hidden) return;
   const ch = z.map[save.py][save.px];
   stepsSinceWild++;
   if (ch === '"') {
@@ -9590,19 +9591,81 @@ function sendGiftToPeer(targetHandle, giftType) {
 }
 
 // =========================================================================
-// 4. ĐI THEO ĐỒNG ĐỘI (AUTO-BFS FOLLOW)
+// 4. ĐI THEO ĐỒNG ĐỘI (CROSS-ZONE & BACKGROUND-TAB AUTO-BFS FOLLOW!)
 // =========================================================================
+let _lastFollowWarpAt = 0;
+let _lastFollowLockedWarnZone = null;
+let _bgFollowTimer = null;
+
+function pickFollowLandingTile(tz, targetX, targetY) {
+  const { cols, rows } = getZoneDims(tz);
+  const solidSet = tz.isClassroom
+    ? new Set(['W', 'I', 'C', 'M', 'D', 'P', 'S'])
+    : (tz.isPetShopRoom ? new Set(['W', 'I', 'M', 'P', 'A', 'B', 'T', 'G'])
+      : (tz.isIndoor ? new Set(['W', 'I', 'B', 'K', 'S', 'V', 'P']) : new Set(['#', '-', 'L', 'T'])));
+  const isOk = (x, y) => {
+    if (x < 0 || x >= cols || y < 0 || y >= rows) return false;
+    if (solidSet.has(tz.map[y][x])) return false;
+    if (typeof isStructureBlocking === 'function' && isStructureBlocking(tz, x, y)) return false;
+    if (tz.npcs && tz.npcs.some(n => n.x === x && n.y === y)) return false;
+    if (tz.boss && tz.boss.x === x && tz.boss.y === y) return false;
+    return true;
+  };
+  const tx = Math.round(targetX || tz.spawn.x);
+  const ty = Math.round(targetY || tz.spawn.y);
+  const candidates = [[tx, ty + 1], [tx - 1, ty], [tx + 1, ty], [tx, ty - 1], [tx, ty]];
+  for (const [cx, cy] of candidates) {
+    if (isOk(cx, cy)) return { x: cx, y: cy };
+  }
+  return { x: tz.spawn.x, y: tz.spawn.y };
+}
+
+function followTargetToZone(rp, instantSilent = false) {
+  const now = Date.now();
+  if (now - _lastFollowWarpAt < 900) return;
+  const tz = getZones().find(z => z.id === rp.zoneId);
+  if (!tz) return;
+  const locked = tz.isPetShopRoom ? (save.unlockedZone < 2) : (!tz.isIndoor && tz.id > save.unlockedZone);
+  if (locked) {
+    if (_lastFollowLockedWarnZone !== tz.id) {
+      _lastFollowLockedWarnZone = tz.id;
+      showZoneToast(`🔒 ${rp.displayName} vừa vào ${tz.name} (bạn chưa mở khóa Zone này — đang chờ họ quay lại!)`);
+    }
+    return;
+  }
+  _lastFollowLockedWarnZone = null;
+  _lastFollowWarpAt = now;
+  const land = pickFollowLandingTile(tz, rp.px, rp.py);
+  clearAutoPath();
+  if (instantSilent || document.hidden) {
+    save.zoneId = tz.id;
+    save.px = land.x;
+    save.py = land.y;
+    save.dir = rp.dir || 'down';
+    moveAnim = { active: false, fromX: land.x, fromY: land.y, toX: land.x, toY: land.y, t: 0, dur: 140, stepIdx: (moveAnim.stepIdx + 1) % 4 };
+    cam.snap = true;
+    persistSave(false);
+    broadcastMyState();
+  } else {
+    showZoneToast(`🌀 Đi theo ${rp.displayName} sang ${tz.name}!`);
+    warpToZone(tz.id, land.x, land.y, rp.dir || 'down');
+  }
+}
+
 function toggleFollowPeer(targetHandle) {
   if (followTargetHandle === targetHandle) {
     followTargetHandle = null;
+    _lastFollowLockedWarnZone = null;
     clearAutoPath();
     showZoneToast('✋ Đã dừng đi theo đồng đội.');
   } else {
     const rp = remotePlayers[targetHandle];
     if (!rp) return;
     followTargetHandle = targetHandle;
-    showZoneToast(`👣 Đang đi theo ${rp.displayName}! (Bấm WASD để dừng)`);
+    _lastFollowLockedWarnZone = null;
+    showZoneToast(`👣 Đang đi theo ${rp.displayName} (tự qua Zone & chạy cả khi đổi tab — bấm WASD để dừng)!`);
     SFX.click();
+    if (rp.zoneId !== save.zoneId) followTargetToZone(rp, false);
   }
   closeModal('modal-peer-action');
 }
@@ -9614,15 +9677,68 @@ function updateFollowAi(nowMs) {
     followTargetHandle = null;
     return;
   }
-  if (rp.zoneId !== save.zoneId) return;
+  if (rp.zoneId !== save.zoneId) {
+    followTargetToZone(rp, false);
+    return;
+  }
+  _lastFollowLockedWarnZone = null;
   const dist = Math.abs(rp.px - save.px) + Math.abs(rp.py - save.py);
   if (dist <= 1) { autoPath.steps = []; return; }
-  if (nowMs - lastFollowStepAt < 380) return;
+  if (nowMs - lastFollowStepAt < 340) return;
   lastFollowStepAt = nowMs;
   const path = findBfsPath(save.px, save.py, Math.round(rp.px), Math.round(rp.py), true);
   if (path && path.length > 0) {
     autoPath = { steps: path, goal: { x: Math.round(rp.px), y: Math.round(rp.py) }, color: '#4ade80', onArrive: null };
   }
+}
+
+// Background-tab follow worker: keeps following step-by-step & across zones even when rAF is paused in another tab!
+let _lastBgTickAt = Date.now();
+function tickBackgroundFollow() {
+  const now = Date.now();
+  const dt = now - _lastBgTickAt;
+  _lastBgTickAt = now;
+  if (!document.hidden) return;
+  if (!followTargetHandle || !isLoggedIn || battleOpen || dialogueOpen || examModalOpen || skinModalOpen || warping) return;
+  const rp = remotePlayers[followTargetHandle];
+  if (!rp || (!rp.inPresence && now - rp.lastSeen > 180000)) {
+    followTargetHandle = null;
+    return;
+  }
+  if (rp.zoneId !== save.zoneId) {
+    followTargetToZone(rp, true);
+    return;
+  }
+  const tx = Math.round(rp.px), ty = Math.round(rp.py);
+  const dist = Math.abs(tx - save.px) + Math.abs(ty - save.py);
+  if (dist <= 1) return;
+  const path = findBfsPath(save.px, save.py, tx, ty, true);
+  if (!path || path.length === 0) return;
+  // When Chrome throttles background setInterval to ~1000ms, take proportional steps (up to 4) so follower stays right behind!
+  const stepsToTake = Math.max(1, Math.min(path.length, Math.min(4, Math.round(dt / 220))));
+  for (let i = 0; i < stepsToTake; i++) {
+    const st = path[i];
+    save.px = st.x;
+    save.py = st.y;
+    save.dir = st.dir;
+  }
+  moveAnim = { active: false, fromX: save.px, fromY: save.py, toX: save.px, toY: save.py, t: 0, dur: 140, stepIdx: (moveAnim.stepIdx + 1) % 4 };
+  cam.snap = true;
+  if (typeof clearMyPoseOnMove === 'function') clearMyPoseOnMove();
+  broadcastMyState();
+}
+
+if (!_bgFollowTimer && typeof window !== 'undefined') {
+  _bgFollowTimer = setInterval(tickBackgroundFollow, 260);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && isLoggedIn && onlineConnected) {
+      broadcastMyState();
+      if (followTargetHandle) {
+        cam.snap = true;
+        updateFollowAi(Date.now());
+      }
+    }
+  });
 }
 
 // =========================================================================

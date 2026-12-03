@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.3.8';
+  const APP_VERSION = '0.3.9';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.3.9',
+      date: '03/12/2026',
+      title: '👣 Nâng Cấp Auto-Follow: Tự Động Đi Theo Qua Zone Khác & Chạy Ngầm Cả Khi Đổi Tab!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Tính năng [👣 Đi Theo Bạn Này] nay tự động dịch chuyển theo đồng đội khi họ chuyển Zone, vào Pet Shop, Phòng Thi Thử hay về Nhà Riêng (nếu bạn đã mở khóa vùng đó)!' },
+        { tag: 'SỬA LỖI', text: 'Bổ sung vòng lặp nền chạy độc lập với requestAnimationFrame: ngay cả khi người đang follow chuyển sang tab khác (hoặc thu nhỏ trình duyệt), nhân vật vẫn tự bước theo đồng đội và tự qua Zone theo thời gian thực!' },
+        { tag: 'CẢI TIẾN', text: 'Tự động tránh kích hoạt trận bụi cỏ làm kẹt nhân vật khi đang follow ở tab nền.' }
+      ]
+    },
     {
       version: '0.3.8',
       date: '03/12/2026',
       title: '✨ Tiệm Hào Quang Zone 2 (6 Hào Quang 16-Bit + Bóng Mờ Khi Chạy) & Sửa Lỗi AFK Mất Tích!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Khai trương [✨ Tiệm Hào Quang 16-Bit] ngay quảng trường trung tâm Zone 2 (đồng giá 500 Xu/cái, xem trước hoạt ảnh trực tiếp, đồng bộ Realtime cả phòng cùng thấy và bật/tắt mọi lúc trong 🎒 Túi Đồ [B])!' },
         { tag: 'MỚI', text: 'Trọn bộ 6 Hào Quang độc quyền kèm bóng mờ sau lưng trùng màu khi di chuyển: 🔥 Hỏa Long (đỏ cam), ⚡ Lôi Thần (xanh điện), 🌸 Hoa Anh Đào (hồng phấn), 👑 Thủ Khoa Hoàng Kim (vàng sao 4 cánh), 🌌 Tinh Vân Bóng Đêm (tím huyền ảo), 🍃 Thảo Mộc Rừng Xanh (xanh ngọc)!' },
