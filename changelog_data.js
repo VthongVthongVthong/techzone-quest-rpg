@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.4.0';
+  const APP_VERSION = '0.4.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.4.1',
+      date: '03/12/2026',
+      title: '🎯 Nâng Cấp Tô Đen Code Thật: Kéo Chuột Mượt Như IDE (PC) + Chạm 2 Điểm & Vuốt Cột Số Dòng (Mobile)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: 'Sửa triệt để lỗi không nắm kéo tô nhiều dòng được bằng chuột: nay giữ chuột trái kéo trực tiếp trên bất kỳ dòng code hay số dòng nào đều tô đen ngay theo thời gian thực + tự động cuộn mượt khi kéo sát mép trên/dưới!' },
+        { tag: 'MỚI', text: 'Giải pháp riêng cực mượt cho điện thoại: (1) Mặc định bật sẵn chế độ [📍 Đầu→Cuối] — chạm dòng đầu để ghim xanh, cuộn thoải mái bằng 1 ngón rồi chạm dòng cuối để nối toàn bộ đoạn code; (2) Vuốt dọc trực tiếp trên cột số dòng bên trái để tô liên tục mà không cản thao tác cuộn đọc code!' },
+        { tag: 'CẢI TIẾN', text: 'Bổ sung cặp nút [▲ +1 trên] / [▼ +1 dưới] để nới rộng vùng tô từng dòng cực chuẩn trên màn hình nhỏ.' }
+      ]
+    },
     {
       version: '0.4.0',
       date: '03/12/2026',
       title: '✨ Tiệm Hào Quang Zone 3 (Có Nội Thất Riêng • 250–500 Xu) & Hào Quang Tỏa Bao Bọc Toàn Thân!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Di chuyển [✨ Tiệm Hào Quang 16-Bit] sang mặt tiền đại lộ Zone 3 và mở thêm không gian nội thất riêng bên trong (Zone 97) với Pháp Sư Hào Quang cùng 6 bệ pha lê trưng bày sống động từng hiệu ứng hào quang!' },
         { tag: 'CẢI TIẾN', text: 'Thiết kế lại hoàn toàn 6 hiệu ứng Hào Quang: thay vòng tròn dưới đất bằng luồng linh khí tỏa sáng bao bọc toàn thân nhân vật (ngọn lửa Hỏa Long, dòng điện Lôi Thần, cánh hoa Anh Đào, thánh quang Thủ Khoa Hoàng Kim, tinh vân Bóng Đêm, linh khí Thảo Mộc) kèm bóng mờ trùng màu khi di chuyển!' },

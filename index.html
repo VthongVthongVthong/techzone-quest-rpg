@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.4.0-mx6zlvun" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.4.0-mx6zlvun" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.4.0-mx6zlvun" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.4.0-mx6zlvun" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.4.0-mx6zlvun" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.4.0-mx6zlvun" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.4.0-mx6zlvun" />
+  <link rel="manifest" href="./manifest.json?v=0.4.1-mx705anw" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.4.1-mx705anw" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.4.1-mx705anw" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.4.1-mx705anw" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.4.1-mx705anw" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.4.1-mx705anw" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.4.1-mx705anw" />
   <script>
-    window.APP_BUILD_ID = "0.4.0-mx6zlvun";
+    window.APP_BUILD_ID = "0.4.1-mx705anw";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -921,6 +921,9 @@
       background: #1d4ed8; border-color: #93c5fd; color: #fef08a;
     }
     .loc-tool-btn.accent:hover { background: #2563eb; }
+    .loc-tool-btn.active {
+      background: #ca8a04; border-color: #fef08a; color: #0f172a;
+    }
     .loc-sel-pill {
       padding: 2px 8px; border-radius: 6px; background: #0f172a; color: #cbd5e1;
       border: 1.5px solid #475569; font-weight: 800; font-size: 0.72rem;
@@ -930,10 +933,11 @@
       border-bottom: 2px solid #eab308; font-size: 0.78rem; font-weight: 700; flex: none;
     }
     .loc-scroller {
+      position: relative;
       overflow: auto; background: #0b1120; color: #e2e8f0;
       font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
       font-size: 13px; line-height: 1.5; padding: 6px 0;
-      user-select: text; -webkit-user-select: text;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
       scrollbar-width: thin; scrollbar-color: #facc15 #0b1120;
     }
     .inspector-modal.insp-zoomed {
@@ -965,21 +969,30 @@
     }
     .loc-line {
       display: flex; align-items: flex-start; padding: 0 8px 0 0;
-      transition: background 0.08s;
+      transition: background 0.06s; cursor: pointer;
     }
-    .loc-line:hover { background: rgba(148, 163, 184, 0.1); }
+    .loc-line:hover { background: rgba(148, 163, 184, 0.12); }
     .loc-line.sel { background: rgba(250, 204, 21, 0.28) !important; }
+    .loc-line.anchor-pin {
+      background: rgba(56, 189, 248, 0.28) !important;
+      box-shadow: inset 3px 0 0 #38bdf8;
+    }
     .loc-line.correct { background: rgba(34, 197, 94, 0.34) !important; }
     .loc-line.wrong { background: rgba(244, 63, 94, 0.32) !important; }
     .loc-num {
-      flex: none; width: 44px; text-align: right; padding-right: 10px;
-      color: #64748b; user-select: none; -webkit-user-select: none;
-      cursor: pointer; border-right: 1px solid #1e293b; margin-right: 10px;
+      flex: none; width: 46px; text-align: right; padding-right: 10px;
+      color: #94a3b8; background: rgba(15, 23, 42, 0.55);
+      user-select: none; -webkit-user-select: none; touch-action: none;
+      cursor: ns-resize; border-right: 1.5px solid #334155; margin-right: 10px;
     }
-    .loc-line.sel .loc-num { color: #fef08a; font-weight: 900; }
+    .loc-line.sel .loc-num { color: #fef08a; font-weight: 900; background: rgba(250, 204, 21, 0.18); }
+    .loc-line.anchor-pin .loc-num { color: #7dd3fc; font-weight: 900; background: rgba(56, 189, 248, 0.22); }
     .loc-line.correct .loc-num { color: #4ade80; font-weight: 900; }
     .loc-code {
-      white-space: pre; flex: 1; cursor: text;
+      white-space: pre; flex: 1; cursor: crosshair;
+    }
+    .loc-nudge-group {
+      display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap;
     }
     .ig-chat-drawer #btn-chat-send {
       border-radius: 0; border: 2px solid #020617;
@@ -2489,17 +2502,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.4.0-mx6zlvun so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.4.1-mx705anw so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.4.0-mx6zlvun"></script>
-<script src="./courses_data.js?v=0.4.0-mx6zlvun"></script>
-<script src="./exam_bank.js?v=0.4.0-mx6zlvun"></script>
-<script src="./member_db_guides.js?v=0.4.0-mx6zlvun"></script>
-<script src="./code_previews.js?v=0.4.0-mx6zlvun"></script>
-<script src="./changelog_data.js?v=0.4.0-mx6zlvun"></script>
-<script src="./world_map_ui.js?v=0.4.0-mx6zlvun"></script>
-<script src="./locate_files.js?v=0.4.0-mx6zlvun"></script>
-<script src="./cloze_bank.js?v=0.4.0-mx6zlvun"></script>
+<script src="./config.js?v=0.4.1-mx705anw"></script>
+<script src="./courses_data.js?v=0.4.1-mx705anw"></script>
+<script src="./exam_bank.js?v=0.4.1-mx705anw"></script>
+<script src="./member_db_guides.js?v=0.4.1-mx705anw"></script>
+<script src="./code_previews.js?v=0.4.1-mx705anw"></script>
+<script src="./changelog_data.js?v=0.4.1-mx705anw"></script>
+<script src="./world_map_ui.js?v=0.4.1-mx705anw"></script>
+<script src="./locate_files.js?v=0.4.1-mx705anw"></script>
+<script src="./cloze_bank.js?v=0.4.1-mx705anw"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -12768,15 +12781,23 @@ function renderBagAuraSection() {
 
 // =========================================================================
 // TECHZONE QUEST — "🎯 TÔ ĐEN CODE THẬT" (FULL-FILE CODE LOCATE ENGINE)
-// Supports BOTH mouse drag text highlighting (window.getSelection) AND
-// clicking / Shift-clicking line numbers inside 29 real full .py files!
-// Includes: ↕ Cao hơn, ⛶ Phóng to toàn màn hình, A-/A+ Font Zoom!
+// Desktop: Live IDE Mouse Click-and-Drag across lines (+ edge auto-scroll)
+//          AND Click + Shift-Click!
+// Mobile:  1) Auto-enabled 2-Tap Range Mode (Chạm dòng đầu → Cuộn → Chạm dòng cuối)
+//          2) Touch-Drag on Left Line-Number Gutter (.loc-num) without blocking scroll!
+//          3) Quick ↑/↓ Range Nudge buttons + ⛶ Fullscreen & A-/A+ Font Zoom!
 // =========================================================================
 
 let _activeLocateCtrl = null;
 let _locatePracticeFilter = 'all';
 let _locatePracticeFileFilter = 'all';
 let _locatePracticeIdx = 0;
+
+function isLocateTouchDevice() {
+  try {
+    return window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
+  } catch { return false; }
+}
 
 function getSavedCodeFontPx() {
   try {
@@ -12804,6 +12825,9 @@ function getMemberLocateChallenges(courseSlug, zoneId = null) {
 
 function mountLocateChallenge(containerEl, enc, opts = {}) {
   if (!containerEl || !enc) return null;
+  if (_activeLocateCtrl && typeof _activeLocateCtrl.destroy === 'function') {
+    try { _activeLocateCtrl.destroy(); } catch {}
+  }
   const files = (typeof window !== 'undefined' && window.LOCATE_FILES) ? window.LOCATE_FILES : {};
   const fileObj = files[enc.fileKey];
   if (!fileObj) {
@@ -12814,15 +12838,22 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
   const lines = fileObj.content.split('\n');
   const viewerId = 'loc-viewer-' + Math.random().toString(36).slice(2, 7);
   const baseH = opts.maxHeight || 290;
+  const isTouch = isLocateTouchDevice();
   let fontPx = getSavedCodeFontPx();
   let tallMode = false;
   let fullMode = false;
+  let twoTapMode = isTouch; // Mobile defaults to effortless 2-Tap Range (Chạm đầu → Cuộn → Chạm cuối)
+  let awaitingSecondTap = false;
   let selStart = null, selEnd = null, anchorLine = null, locked = false;
 
   const linesHtml = lines.map((txt, idx) => {
     const ln = idx + 1;
     return `<div class="loc-line" data-ln="${ln}"><span class="loc-num" data-ln="${ln}">${ln}</span><span class="loc-code" data-ln="${ln}">${escLocateHtml(txt) || ' '}</span></div>`;
   }).join('');
+
+  const defaultHintText = isTouch
+    ? '👆 Chạm dòng đầu → Cuộn → Chạm dòng cuối (hoặc vuốt dọc cột số dòng bên trái)'
+    : '🖱️ Giữ chuột kéo tô nhiều dòng • Hoặc Click + Shift-Click • Hoặc bật 📍 Đầu→Cuối';
 
   containerEl.innerHTML = `
     <div class="loc-wrap" id="${viewerId}-wrap">
@@ -12833,7 +12864,8 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
       <div class="loc-bar">
         <span style="font-weight:900;color:#fef08a;">📄 ${escLocateHtml(fileObj.title)} <span style="color:#94a3b8;font-weight:700;">(${lines.length} dòng)</span></span>
         <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
-          <span class="loc-sel-pill" id="${viewerId}-pill">💡 Kéo chuột tô đen hoặc click chọn dòng!</span>
+          <span class="loc-sel-pill" id="${viewerId}-pill">${isTouch ? '👆 Chạm dòng đầu để bắt đầu tô!' : '🖱️ Kéo chuột tô đen hoặc chọn dòng!'}</span>
+          <button type="button" class="loc-tool-btn ${twoTapMode ? 'active' : ''}" id="${viewerId}-twotap" title="Chế độ chạm 2 điểm: chạm dòng đầu rồi cuộn chạm dòng cuối (rất tiện cho điện thoại!)">📍 Đầu→Cuối</button>
           <button type="button" class="loc-tool-btn" id="${viewerId}-fdec" title="Thu nhỏ cỡ chữ">A-</button>
           <button type="button" class="loc-tool-btn" id="${viewerId}-finc" title="Phóng to cỡ chữ">A+</button>
           <button type="button" class="loc-tool-btn" id="${viewerId}-tall" title="Làm ô code cao hơn ngay tại chỗ">↕ Cao hơn</button>
@@ -12845,7 +12877,13 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
       <div class="loc-scroller" id="${viewerId}" style="max-height:${baseH}px;font-size:${fontPx}px;">${linesHtml}</div>
       <div class="loc-fs-fb" id="${viewerId}-fsfb" style="display:none;"></div>
       <div class="loc-foot">
-        <span style="font-size:0.75rem;color:#cbd5e1;font-weight:700;">🖱️ Kéo bôi đen chữ code HOẶC click dòng đầu + Shift-click dòng cuối</span>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;">
+          <span id="${viewerId}-guide" style="font-size:0.74rem;color:#cbd5e1;font-weight:700;">${defaultHintText}</span>
+          <span class="loc-nudge-group" id="${viewerId}-nudge" style="display:none;">
+            <button type="button" class="loc-tool-btn" id="${viewerId}-ext-up" title="Mở rộng vùng tô lên 1 dòng">▲ +1 trên</button>
+            <button type="button" class="loc-tool-btn" id="${viewerId}-ext-dn" title="Mở rộng vùng tô xuống 1 dòng">▼ +1 dưới</button>
+          </span>
+        </div>
         <div style="display:flex;gap:7px;flex-wrap:wrap;">
           ${opts.showHintBtn ? `<button type="button" class="c-btn sm blue" id="${viewerId}-hintbtn">🔎 Gợi Ý Vùng</button>` : ''}
           <button type="button" class="c-btn mint" id="${viewerId}-submit">🎯 Chỉ Đoạn Này Cho Cô Xem!</button>
@@ -12862,6 +12900,8 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
   const fsFb = document.getElementById(viewerId + '-fsfb');
   const tallBtn = document.getElementById(viewerId + '-tall');
   const fullBtn = document.getElementById(viewerId + '-full');
+  const twoTapBtn = document.getElementById(viewerId + '-twotap');
+  const nudgeGroup = document.getElementById(viewerId + '-nudge');
   const lineEls = scroller ? Array.from(scroller.querySelectorAll('.loc-line')) : [];
 
   function applyLayout() {
@@ -12916,25 +12956,44 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
     fullMode = !fullMode;
     applyLayout();
   });
+  if (twoTapBtn) {
+    twoTapBtn.addEventListener('click', () => {
+      twoTapMode = !twoTapMode;
+      awaitingSecondTap = false;
+      twoTapBtn.classList.toggle('active', twoTapMode);
+      paintSelection('sel');
+    });
+  }
   document.getElementById(viewerId + '-fsclose').addEventListener('click', exitFullscreen);
 
   function paintSelection(mode = 'sel') {
     lineEls.forEach(el => {
       const ln = Number(el.dataset.ln);
-      el.classList.remove('sel', 'wrong');
-      if (selStart !== null && selEnd !== null && ln >= selStart && ln <= selEnd) {
+      el.classList.remove('sel', 'wrong', 'anchor-pin');
+      if (awaitingSecondTap && anchorLine === ln) {
+        el.classList.add('anchor-pin');
+      } else if (selStart !== null && selEnd !== null && ln >= selStart && ln <= selEnd) {
         el.classList.add(mode);
       }
     });
+    if (nudgeGroup) {
+      nudgeGroup.style.display = (selStart !== null && selEnd !== null && !locked) ? 'inline-flex' : 'none';
+    }
     if (pill) {
-      if (selStart !== null && selEnd !== null) {
+      if (awaitingSecondTap && anchorLine !== null) {
+        pill.textContent = `📍 Đã ghim dòng ${anchorLine} → Chạm dòng cuối để tô vùng!`;
+        pill.style.background = '#38bdf8';
+        pill.style.color = '#0f172a';
+      } else if (selStart !== null && selEnd !== null) {
         const cnt = selEnd - selStart + 1;
         pill.textContent = `✂️ Đã tô đen: Dòng ${selStart} – ${selEnd} (${cnt} dòng)`;
         pill.style.background = '#fef08a';
         pill.style.color = '#17152e';
       } else {
-        pill.textContent = '💡 Kéo chuột tô đen hoặc click chọn dòng!';
-        pill.style.background = '#1e293b';
+        pill.textContent = twoTapMode
+          ? '👆 Chạm dòng đầu → Cuộn → Chạm dòng cuối!'
+          : '🖱️ Giữ chuột kéo tô đen hoặc chọn dòng!';
+        pill.style.background = '#0f172a';
         pill.style.color = '#cbd5e1';
       }
     }
@@ -12950,11 +13009,14 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
 
   function revealCorrect() {
     locked = true;
+    awaitingSecondTap = false;
+    stopDrag();
     lineEls.forEach(el => {
       const ln = Number(el.dataset.ln);
-      el.classList.remove('sel', 'wrong');
+      el.classList.remove('sel', 'wrong', 'anchor-pin');
       if (ln >= enc.targetStart && ln <= enc.targetEnd) el.classList.add('correct');
     });
+    if (nudgeGroup) nudgeGroup.style.display = 'none';
     scrollToLine(enc.targetStart);
     const sb = document.getElementById(viewerId + '-submit');
     if (sb) sb.disabled = true;
@@ -12988,42 +13050,204 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
     return null;
   }
 
-  // Method 1: Native mouse drag text highlighting
-  scroller.addEventListener('mouseup', () => {
-    if (locked) return;
-    const sel = window.getSelection ? window.getSelection() : null;
-    if (!sel || sel.isCollapsed) return;
-    const aLn = getLineFromNode(sel.anchorNode);
-    const fLn = getLineFromNode(sel.focusNode);
-    if (aLn !== null && fLn !== null) {
-      selStart = Math.min(aLn, fLn);
-      selEnd = Math.max(aLn, fLn);
-      anchorLine = selStart;
-      paintSelection('sel');
-    }
-  });
+  function getLineFromClientY(clientY) {
+    if (!scroller || !lineEls.length) return null;
+    const rect = scroller.getBoundingClientRect();
+    const relY = clientY - rect.top + scroller.scrollTop;
+    const firstTop = lineEls[0].offsetTop;
+    const lh = lineEls.length > 1 ? (lineEls[1].offsetTop - firstTop) : (lineEls[0].offsetHeight || 20);
+    const idx = Math.floor((relY - firstTop) / Math.max(10, lh));
+    return Math.max(1, Math.min(lineEls.length, idx + 1));
+  }
 
-  // Method 2: Click / Shift-click line numbers or lines
-  scroller.addEventListener('click', e => {
-    if (locked) return;
-    const sel = window.getSelection ? window.getSelection() : null;
-    if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
+  // =========================================================================
+  // LIVE DRAG HIGHLIGHTER (Desktop Mouse Drag + Mobile Left-Gutter Touch Drag)
+  // + Smooth Auto-Scroll when dragging near top/bottom edge!
+  // =========================================================================
+  let isDragging = false;
+  let dragStartLine = null;
+  let didDragMove = false;
+  let lastDragClientY = 0;
+  let autoScrollTimer = null;
+
+  function updateDragToClientY(clientY) {
+    lastDragClientY = clientY;
+    const curLn = getLineFromClientY(clientY);
+    if (curLn === null || dragStartLine === null) return;
+    if (curLn !== dragStartLine) didDragMove = true;
+    selStart = Math.min(dragStartLine, curLn);
+    selEnd = Math.max(dragStartLine, curLn);
+    anchorLine = dragStartLine;
+    awaitingSecondTap = false;
+    paintSelection('sel');
+  }
+
+  function ensureAutoScroll() {
+    if (autoScrollTimer) return;
+    autoScrollTimer = setInterval(() => {
+      if (!isDragging || !scroller) { stopAutoScroll(); return; }
+      const rect = scroller.getBoundingClientRect();
+      const edge = 34;
+      let delta = 0;
+      if (lastDragClientY < rect.top + edge) {
+        delta = -Math.max(4, Math.min(18, Math.round((rect.top + edge - lastDragClientY) * 0.45)));
+      } else if (lastDragClientY > rect.bottom - edge) {
+        delta = Math.max(4, Math.min(18, Math.round((lastDragClientY - (rect.bottom - edge)) * 0.45)));
+      }
+      if (delta !== 0) {
+        scroller.scrollTop += delta;
+        updateDragToClientY(lastDragClientY);
+      }
+    }, 30);
+  }
+
+  function stopAutoScroll() {
+    if (autoScrollTimer) { clearInterval(autoScrollTimer); autoScrollTimer = null; }
+  }
+
+  function stopDrag() {
+    isDragging = false;
+    dragStartLine = null;
+    stopAutoScroll();
+  }
+
+  // Desktop Mouse Drag: Press & drag on ANY line (code text or line number!) to highlight smoothly!
+  scroller.addEventListener('mousedown', e => {
+    if (locked || e.button !== 0) return;
     const ln = getLineFromNode(e.target);
     if (ln === null) return;
+    // Shift+Click extends from existing anchor immediately
+    if (e.shiftKey && anchorLine !== null) {
+      e.preventDefault();
+      selStart = Math.min(anchorLine, ln);
+      selEnd = Math.max(anchorLine, ln);
+      awaitingSecondTap = false;
+      didDragMove = true;
+      paintSelection('sel');
+      return;
+    }
+    e.preventDefault();
+    isDragging = true;
+    dragStartLine = ln;
+    didDragMove = false;
+    lastDragClientY = e.clientY;
+    // If Two-Tap mode is active and we are waiting for the 2nd click, let single click complete range unless user actually drags!
+    if (!(twoTapMode && awaitingSecondTap && anchorLine !== null)) {
+      selStart = ln;
+      selEnd = ln;
+      paintSelection('sel');
+    }
+    ensureAutoScroll();
+  });
+
+  const onWindowMouseMove = (e) => {
+    if (!isDragging || locked) return;
+    updateDragToClientY(e.clientY);
+  };
+  const onWindowMouseUp = () => {
+    if (!isDragging) return;
+    stopDrag();
+  };
+  window.addEventListener('mousemove', onWindowMouseMove);
+  window.addEventListener('mouseup', onWindowMouseUp);
+
+  // Mobile Left-Gutter Touch-Drag: Swipe vertically on line numbers (.loc-num) to paint lines live,
+  // while swiping on code text (.loc-code) scrolls the file natively with zero interference!
+  let gutterTouchId = null;
+  scroller.addEventListener('touchstart', e => {
+    if (locked) return;
+    const t = e.changedTouches[0];
+    if (!t) return;
+    const isNum = e.target && e.target.classList && e.target.classList.contains('loc-num');
+    if (!isNum) return;
+    const ln = getLineFromNode(e.target);
+    if (ln === null) return;
+    e.preventDefault();
+    gutterTouchId = t.identifier;
+    isDragging = true;
+    dragStartLine = ln;
+    didDragMove = false;
+    lastDragClientY = t.clientY;
+    selStart = ln;
+    selEnd = ln;
+    anchorLine = ln;
+    awaitingSecondTap = false;
+    paintSelection('sel');
+    ensureAutoScroll();
+  }, { passive: false });
+
+  scroller.addEventListener('touchmove', e => {
+    if (gutterTouchId === null || !isDragging || locked) return;
+    const t = Array.from(e.touches).find(x => x.identifier === gutterTouchId);
+    if (!t) return;
+    e.preventDefault();
+    updateDragToClientY(t.clientY);
+  }, { passive: false });
+
+  const onTouchEndGutter = (e) => {
+    if (gutterTouchId === null) return;
+    const ended = Array.from(e.changedTouches).some(x => x.identifier === gutterTouchId);
+    if (!ended) return;
+    gutterTouchId = null;
+    stopDrag();
+  };
+  scroller.addEventListener('touchend', onTouchEndGutter);
+  scroller.addEventListener('touchcancel', onTouchEndGutter);
+
+  // Click / Tap handler: handles 2-Tap Range (Mobile default & optional Desktop) + Shift-Click + single line tap
+  scroller.addEventListener('click', e => {
+    if (locked) return;
+    if (didDragMove) { didDragMove = false; return; }
+    const ln = getLineFromNode(e.target);
+    if (ln === null) return;
+
     if (e.shiftKey && anchorLine !== null) {
       selStart = Math.min(anchorLine, ln);
       selEnd = Math.max(anchorLine, ln);
-    } else {
-      anchorLine = ln;
-      selStart = ln;
-      selEnd = ln;
+      awaitingSecondTap = false;
+      paintSelection('sel');
+      return;
     }
+
+    if (twoTapMode) {
+      if (!awaitingSecondTap || anchorLine === null) {
+        anchorLine = ln;
+        selStart = ln;
+        selEnd = ln;
+        awaitingSecondTap = true;
+      } else {
+        selStart = Math.min(anchorLine, ln);
+        selEnd = Math.max(anchorLine, ln);
+        awaitingSecondTap = false;
+      }
+      paintSelection('sel');
+      return;
+    }
+
+    anchorLine = ln;
+    selStart = ln;
+    selEnd = ln;
+    awaitingSecondTap = false;
+    paintSelection('sel');
+  });
+
+  // Quick Nudge buttons (±1 line expand on top/bottom — super handy on phones!)
+  document.getElementById(viewerId + '-ext-up').addEventListener('click', () => {
+    if (locked || selStart === null) return;
+    selStart = Math.max(1, selStart - 1);
+    awaitingSecondTap = false;
+    paintSelection('sel');
+  });
+  document.getElementById(viewerId + '-ext-dn').addEventListener('click', () => {
+    if (locked || selEnd === null) return;
+    selEnd = Math.min(lines.length, selEnd + 1);
+    awaitingSecondTap = false;
     paintSelection('sel');
   });
 
   document.getElementById(viewerId + '-clear').addEventListener('click', () => {
     if (locked) return;
-    selStart = null; selEnd = null; anchorLine = null;
+    selStart = null; selEnd = null; anchorLine = null; awaitingSecondTap = false;
     if (window.getSelection) try { window.getSelection().removeAllRanges(); } catch {}
     paintSelection('sel');
   });
@@ -13037,10 +13261,13 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
       if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
       if (hintBox) {
         hintBox.style.display = 'block';
-        hintBox.innerHTML = '⚠️ Bạn chưa tô đen đoạn code nào! Hãy kéo chuột bôi đen (hoặc click chọn dòng) rồi bấm nộp nhé.';
+        hintBox.innerHTML = isTouch
+          ? '⚠️ Bạn chưa chọn đoạn code nào! Chạm dòng đầu rồi chạm dòng cuối (hoặc vuốt dọc cột số dòng bên trái) rồi bấm nộp nhé.'
+          : '⚠️ Bạn chưa tô đen đoạn code nào! Giữ chuột kéo chọn nhiều dòng (hoặc bật 📍 Đầu→Cuối) rồi bấm nộp nhé.';
       }
       return;
     }
+    awaitingSecondTap = false;
     const selLen = selEnd - selStart + 1;
     const targetLen = enc.targetEnd - enc.targetStart + 1;
     const maxAllowed = Math.max(100, Math.min(Math.floor(lines.length * 0.45), targetLen * 3 + 25));
@@ -13078,7 +13305,14 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
     }
   });
 
-  const ctrl = { showRegionHint, revealCorrect, exitFullscreen };
+  function destroy() {
+    stopDrag();
+    window.removeEventListener('keydown', onEscKey);
+    window.removeEventListener('mousemove', onWindowMouseMove);
+    window.removeEventListener('mouseup', onWindowMouseUp);
+  }
+
+  const ctrl = { showRegionHint, revealCorrect, exitFullscreen, destroy };
   _activeLocateCtrl = ctrl;
   return ctrl;
 }
