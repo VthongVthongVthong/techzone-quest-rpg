@@ -2685,6 +2685,102 @@ window.RPG_COURSES = [
         "portal": null
       },
       {
+        "id": 98,
+        "code": "PET SHOP",
+        "name": "Cửa Hàng Thú Cưng SGU",
+        "badgeName": "",
+        "isIndoor": true,
+        "isPetShopRoom": true,
+        "biome": "indoor",
+        "particle": "none",
+        "story": {
+          "chapter": "🐾 CỬA HÀNG THÚ CƯNG SGU (ZONE 2)",
+          "crisis": "Không gian ấm cúng trưng bày 5 bé thú cưng pixel 16-bit: Mèo Trắng, Mèo Đen, Chó Trắng, Chó Đen và Chim Vàng Anh (đậu lên vai khi bạn đứng yên!).",
+          "whyWild": "Nhấn vào Cô Chủ Pet Shop hoặc các chuồng thú cưng / quầy lễ tân để nhận nuôi (500 Xu/bé)!",
+          "whyBoss": "Sau khi nhận nuôi, mở 🎒 Túi Đồ (phím B) để bật/tắt hoặc đổi Pet bất cứ lúc nào!"
+        },
+        "theme": {
+          "grass": "#fef3c7",
+          "grass2": "#fde68a",
+          "grassHi": "#fffbeb",
+          "grassSh": "#fcd34d",
+          "path": "#fef3c7",
+          "pathBorder": "#14b8a6",
+          "tree": "#0f766e",
+          "treeTop": "#14b8a6",
+          "water": "#38bdf8",
+          "waterDeep": "#0284c7",
+          "flower": "#fb7185",
+          "skyTop": "#0f766e",
+          "skyBot": "#2dd4bf",
+          "ground": "#fef3c7"
+        },
+        "map": [
+          "WWIIWWWWWWIIWW",
+          "WP..........PW",
+          "W....MMMM....W",
+          "W.AA......BB.W",
+          "W............W",
+          "W....CCCC....W",
+          "W.T..CCCC.GG.W",
+          "W............W",
+          "W.......P....W",
+          "WWWWWWEEWWWWWW"
+        ],
+        "spawn": {
+          "x": 6,
+          "y": 8
+        },
+        "warps": [
+          {
+            "x": 6,
+            "y": 9,
+            "toZone": 2,
+            "toX": 26,
+            "toY": 6,
+            "toDir": "down"
+          },
+          {
+            "x": 7,
+            "y": 9,
+            "toZone": 2,
+            "toX": 26,
+            "toY": 6,
+            "toDir": "down"
+          }
+        ],
+        "structures": [],
+        "npcs": [
+          {
+            "id": "npc_petshop_owner",
+            "name": "Cô Chủ Pet Shop",
+            "x": 6,
+            "y": 1,
+            "isShop": true,
+            "isPetShop": true,
+            "spriteCfg": {
+              "skin": "#ffe4d0",
+              "skinSh": "#eebfa0",
+              "hair": "#92400e",
+              "hairHi": "#f59e0b",
+              "longHair": true,
+              "coat": "#10b981",
+              "coatSh": "#047857",
+              "coatHi": "#6ee7b7",
+              "pants": "#064e3b",
+              "boots": "#0f172a",
+              "accent": "#fef08a"
+            },
+            "intro": "Chào mừng đến Cửa Hàng Thú Cưng SGU! Tất cả các bé Mèo, Cún và Chim Vàng Anh (đậu vai) đều đồng giá 500 Xu nhé!",
+            "knowledgeTitle": "Cửa Hàng Thú Cưng SGU",
+            "knowledgeHtml": ""
+          }
+        ],
+        "boss": null,
+        "wild": null,
+        "portal": null
+      },
+      {
         "id": 1,
         "code": "ZONE 1",
         "name": "Làng Tổ Chức & Catalog",
@@ -4641,6 +4737,102 @@ window.RPG_COURSES = [
         "portal": null
       },
       {
+        "id": 98,
+        "code": "PET SHOP",
+        "name": "Cửa Hàng Thú Cưng SGU",
+        "badgeName": "",
+        "isIndoor": true,
+        "isPetShopRoom": true,
+        "biome": "indoor",
+        "particle": "none",
+        "story": {
+          "chapter": "🐾 CỬA HÀNG THÚ CƯNG SGU (ZONE 2)",
+          "crisis": "Không gian ấm cúng trưng bày 5 bé thú cưng pixel 16-bit: Mèo Trắng, Mèo Đen, Chó Trắng, Chó Đen và Chim Vàng Anh (đậu lên vai khi bạn đứng yên!).",
+          "whyWild": "Nhấn vào Cô Chủ Pet Shop hoặc các chuồng thú cưng / quầy lễ tân để nhận nuôi (500 Xu/bé)!",
+          "whyBoss": "Sau khi nhận nuôi, mở 🎒 Túi Đồ (phím B) để bật/tắt hoặc đổi Pet bất cứ lúc nào!"
+        },
+        "theme": {
+          "grass": "#fef3c7",
+          "grass2": "#fde68a",
+          "grassHi": "#fffbeb",
+          "grassSh": "#fcd34d",
+          "path": "#fef3c7",
+          "pathBorder": "#14b8a6",
+          "tree": "#0f766e",
+          "treeTop": "#14b8a6",
+          "water": "#38bdf8",
+          "waterDeep": "#0284c7",
+          "flower": "#fb7185",
+          "skyTop": "#0f766e",
+          "skyBot": "#2dd4bf",
+          "ground": "#fef3c7"
+        },
+        "map": [
+          "WWIIWWWWWWIIWW",
+          "WP..........PW",
+          "W....MMMM....W",
+          "W.AA......BB.W",
+          "W............W",
+          "W....CCCC....W",
+          "W.T..CCCC.GG.W",
+          "W............W",
+          "W.......P....W",
+          "WWWWWWEEWWWWWW"
+        ],
+        "spawn": {
+          "x": 6,
+          "y": 8
+        },
+        "warps": [
+          {
+            "x": 6,
+            "y": 9,
+            "toZone": 2,
+            "toX": 26,
+            "toY": 6,
+            "toDir": "down"
+          },
+          {
+            "x": 7,
+            "y": 9,
+            "toZone": 2,
+            "toX": 26,
+            "toY": 6,
+            "toDir": "down"
+          }
+        ],
+        "structures": [],
+        "npcs": [
+          {
+            "id": "npc_petshop_owner",
+            "name": "Cô Chủ Pet Shop",
+            "x": 6,
+            "y": 1,
+            "isShop": true,
+            "isPetShop": true,
+            "spriteCfg": {
+              "skin": "#ffe4d0",
+              "skinSh": "#eebfa0",
+              "hair": "#92400e",
+              "hairHi": "#f59e0b",
+              "longHair": true,
+              "coat": "#10b981",
+              "coatSh": "#047857",
+              "coatHi": "#6ee7b7",
+              "pants": "#064e3b",
+              "boots": "#0f172a",
+              "accent": "#fef08a"
+            },
+            "intro": "Chào mừng đến Cửa Hàng Thú Cưng SGU! Tất cả các bé Mèo, Cún và Chim Vàng Anh (đậu vai) đều đồng giá 500 Xu nhé!",
+            "knowledgeTitle": "Cửa Hàng Thú Cưng SGU",
+            "knowledgeHtml": ""
+          }
+        ],
+        "boss": null,
+        "wild": null,
+        "portal": null
+      },
+      {
         "id": 1,
         "code": "ZONE 1",
         "name": "Làng Động Cơ Lương 12 Cấu Phần",
@@ -6590,6 +6782,102 @@ window.RPG_COURSES = [
             "intro": "Chào em! Đã tải sẵn DB Local xuống máy và sẵn sàng vào bàn kiểm tra vấn đáp thử đồ án SGU TechZone HRM chưa?",
             "knowledgeTitle": "Quy Trình Chấm Đồ Án Thực Tế (vandap.html)",
             "knowledgeHtml": "• <strong>Gói Deal (50% / 70% / 100%):</strong> 12 câu hỏi (mốc tối đa 12 điểm chia theo %).<br>• <strong>Gói Challenge:</strong> Nâng mức điểm sau Deal (được quyền từ chối không mất điểm!).<br>• <strong>Viết Code Tay:</strong> Hoàn thành vấn đáp sẽ code tay phần vừa trả lời và chấm trực tiếp bằng AI Groq!"
+          }
+        ],
+        "boss": null,
+        "wild": null,
+        "portal": null
+      },
+      {
+        "id": 98,
+        "code": "PET SHOP",
+        "name": "Cửa Hàng Thú Cưng SGU",
+        "badgeName": "",
+        "isIndoor": true,
+        "isPetShopRoom": true,
+        "biome": "indoor",
+        "particle": "none",
+        "story": {
+          "chapter": "🐾 CỬA HÀNG THÚ CƯNG SGU (ZONE 2)",
+          "crisis": "Không gian ấm cúng trưng bày 5 bé thú cưng pixel 16-bit: Mèo Trắng, Mèo Đen, Chó Trắng, Chó Đen và Chim Vàng Anh (đậu lên vai khi bạn đứng yên!).",
+          "whyWild": "Nhấn vào Cô Chủ Pet Shop hoặc các chuồng thú cưng / quầy lễ tân để nhận nuôi (500 Xu/bé)!",
+          "whyBoss": "Sau khi nhận nuôi, mở 🎒 Túi Đồ (phím B) để bật/tắt hoặc đổi Pet bất cứ lúc nào!"
+        },
+        "theme": {
+          "grass": "#fef3c7",
+          "grass2": "#fde68a",
+          "grassHi": "#fffbeb",
+          "grassSh": "#fcd34d",
+          "path": "#fef3c7",
+          "pathBorder": "#14b8a6",
+          "tree": "#0f766e",
+          "treeTop": "#14b8a6",
+          "water": "#38bdf8",
+          "waterDeep": "#0284c7",
+          "flower": "#fb7185",
+          "skyTop": "#0f766e",
+          "skyBot": "#2dd4bf",
+          "ground": "#fef3c7"
+        },
+        "map": [
+          "WWIIWWWWWWIIWW",
+          "WP..........PW",
+          "W....MMMM....W",
+          "W.AA......BB.W",
+          "W............W",
+          "W....CCCC....W",
+          "W.T..CCCC.GG.W",
+          "W............W",
+          "W.......P....W",
+          "WWWWWWEEWWWWWW"
+        ],
+        "spawn": {
+          "x": 6,
+          "y": 8
+        },
+        "warps": [
+          {
+            "x": 6,
+            "y": 9,
+            "toZone": 2,
+            "toX": 26,
+            "toY": 6,
+            "toDir": "down"
+          },
+          {
+            "x": 7,
+            "y": 9,
+            "toZone": 2,
+            "toX": 26,
+            "toY": 6,
+            "toDir": "down"
+          }
+        ],
+        "structures": [],
+        "npcs": [
+          {
+            "id": "npc_petshop_owner",
+            "name": "Cô Chủ Pet Shop",
+            "x": 6,
+            "y": 1,
+            "isShop": true,
+            "isPetShop": true,
+            "spriteCfg": {
+              "skin": "#ffe4d0",
+              "skinSh": "#eebfa0",
+              "hair": "#92400e",
+              "hairHi": "#f59e0b",
+              "longHair": true,
+              "coat": "#10b981",
+              "coatSh": "#047857",
+              "coatHi": "#6ee7b7",
+              "pants": "#064e3b",
+              "boots": "#0f172a",
+              "accent": "#fef08a"
+            },
+            "intro": "Chào mừng đến Cửa Hàng Thú Cưng SGU! Tất cả các bé Mèo, Cún và Chim Vàng Anh (đậu vai) đều đồng giá 500 Xu nhé!",
+            "knowledgeTitle": "Cửa Hàng Thú Cưng SGU",
+            "knowledgeHtml": ""
           }
         ],
         "boss": null,
