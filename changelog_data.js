@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.14.4';
+  const APP_VERSION = '0.14.5';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.14.5',
+      date: '05/12/2026',
+      title: '🎬 Phối Cảnh 3D `matrix3d` Gắn Chặt Màn Chiếu Rạp Phim Lên Tường + 🌾 Chỉnh Thời Gian Lúa Chín Thực Tế 2 Tiếng!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: '🎬 Nâng cấp màn hình Video Player trong **👁️ Góc Nhìn 1P Rạp Phim** lên phép chiếu phối cảnh 3D chuẩn (`matrix3d`): 4 góc khung video nay **dính sát tuyệt đối vào đúng mặt tường Bắc của rạp** — ngồi ghế trái, ghế phải, hàng đầu hay hàng cuối sẽ thấy góc nhìn 3D tự nhiên khác nhau đúng như rạp thật, và xoay 360° không bao giờ bị trượt lệch khỏi tường!' },
+        { tag: 'CẢI TIẾN', text: '🌾 Điều chỉnh tốc độ chín của **Lúa** ở Khu Vườn Nhà Tôi thành **2 tiếng** (tưới nước bằng 💧 Bình Tưới giảm còn **1 tiếng**), tính theo thời gian thực nên lúa vẫn tự lớn khi offline & hiển thị rõ thời gian còn lại khi bấm kiểm tra!' }
+      ]
+    },
     {
       version: '0.14.4',
       date: '05/12/2026',
       title: '🤝 Tích Hợp Tab [🤝 Bạn Bè] Ngay Trong Khung Chat (Tab Chính Mặc Định Là [💬 Chat])!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: '🤝 Thêm tab **[🤝 Bạn Bè]** (kèm chấm đỏ báo lời mời kết bạn mới) ngay trên thanh tiêu đề khung Chat góc dưới trái — tab mặc định vẫn là **[💬 Chat]**, bấm sang **[🤝 Bạn Bè]** để duyệt lời mời kết bạn, xem trạng thái Online/Zone và bấm **🏡 Thăm Nhà** hoặc **⚡ Tương Tác** tức thì chỉ với 1 click!' }
       ]

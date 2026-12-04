@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.14.4-mx990hlu" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.4-mx990hlu" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.4-mx990hlu" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.4-mx990hlu" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.4-mx990hlu" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.4-mx990hlu" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.4-mx990hlu" />
+  <link rel="manifest" href="./manifest.json?v=0.14.5-mx994dfo" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.5-mx994dfo" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.5-mx994dfo" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.5-mx994dfo" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.5-mx994dfo" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.5-mx994dfo" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.5-mx994dfo" />
   <script>
-    window.APP_BUILD_ID = "0.14.4-mx990hlu";
+    window.APP_BUILD_ID = "0.14.5-mx994dfo";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3321,17 +3321,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.14.4-mx990hlu so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.14.5-mx994dfo so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.14.4-mx990hlu"></script>
-<script src="./courses_data.js?v=0.14.4-mx990hlu"></script>
-<script src="./exam_bank.js?v=0.14.4-mx990hlu"></script>
-<script src="./member_db_guides.js?v=0.14.4-mx990hlu"></script>
-<script src="./code_previews.js?v=0.14.4-mx990hlu"></script>
-<script src="./changelog_data.js?v=0.14.4-mx990hlu"></script>
-<script src="./world_map_ui.js?v=0.14.4-mx990hlu"></script>
-<script src="./locate_files.js?v=0.14.4-mx990hlu"></script>
-<script src="./cloze_bank.js?v=0.14.4-mx990hlu"></script>
+<script src="./config.js?v=0.14.5-mx994dfo"></script>
+<script src="./courses_data.js?v=0.14.5-mx994dfo"></script>
+<script src="./exam_bank.js?v=0.14.5-mx994dfo"></script>
+<script src="./member_db_guides.js?v=0.14.5-mx994dfo"></script>
+<script src="./code_previews.js?v=0.14.5-mx994dfo"></script>
+<script src="./changelog_data.js?v=0.14.5-mx994dfo"></script>
+<script src="./world_map_ui.js?v=0.14.5-mx994dfo"></script>
+<script src="./locate_files.js?v=0.14.5-mx994dfo"></script>
+<script src="./cloze_bank.js?v=0.14.5-mx994dfo"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -26577,15 +26577,17 @@ function _drawCinemaFpvOverlay() {
   bgCtx.fillStyle = flrG;
   bgCtx.fillRect(0, Math.max(0, hy), W, H - Math.max(0, hy));
 
-  // 4 Real Acoustic Burgundy Theater Walls (x=1..19, y=1.5..13.5, height 4.6)
-  _cinDrawWallQuad(bgCtx, 1, 1.5, 19, 1.5, 0, 4.6, cam, W, hy, '#1b0b1e', '#facc15', '#7f1d1d'); // North Screen Wall
-  _cinDrawWallQuad(bgCtx, 19, 1.5, 19, 13.5, 0, 4.6, cam, W, hy, '#280d22', '#facc15', '#7f1d1d'); // East Wall
-  _cinDrawWallQuad(bgCtx, 19, 13.5, 1, 13.5, 0, 4.6, cam, W, hy, '#210a1c', '#facc15', '#7f1d1d'); // South Exit Wall
-  _cinDrawWallQuad(bgCtx, 1, 13.5, 1, 1.5, 0, 4.6, cam, W, hy, '#280d22', '#facc15', '#7f1d1d');   // West Wall
+  // 4 Real Acoustic Burgundy Theater Walls (x=1..19, y=1.5..13.5, height 5.6)
+  _cinDrawWallQuad(bgCtx, 1, 1.5, 19, 1.5, 0, 5.6, cam, W, hy, '#1b0b1e', '#facc15', '#7f1d1d'); // North Screen Wall
+  _cinDrawWallQuad(bgCtx, 19, 1.5, 19, 13.5, 0, 5.6, cam, W, hy, '#280d22', '#facc15', '#7f1d1d'); // East Wall
+  _cinDrawWallQuad(bgCtx, 19, 13.5, 1, 13.5, 0, 5.6, cam, W, hy, '#210a1c', '#facc15', '#7f1d1d'); // South Exit Wall
+  _cinDrawWallQuad(bgCtx, 1, 13.5, 1, 1.5, 0, 5.6, cam, W, hy, '#280d22', '#facc15', '#7f1d1d');   // West Wall
 
-  // Plush Crimson Curtains flanking the giant screen on North Wall (x=1..4.4 & x=15.6..19)
-  _cinDrawWallQuad(bgCtx, 1, 1.55, 4.4, 1.55, 0, 4.5, cam, W, hy, '#6b0f22', '#facc15', '#4c0519');
-  _cinDrawWallQuad(bgCtx, 15.6, 1.55, 19, 1.55, 0, 4.5, cam, W, hy, '#6b0f22', '#facc15', '#4c0519');
+  // Plush Crimson Curtains flanking the exact 16:9 Cinema Screen on North Wall (x=1..6.0 & x=14.0..19)
+  _cinDrawWallQuad(bgCtx, 1, 1.54, 6.0, 1.54, 0, 5.5, cam, W, hy, '#6b0f22', '#facc15', '#4c0519');
+  _cinDrawWallQuad(bgCtx, 14.0, 1.54, 19, 1.54, 0, 5.5, cam, W, hy, '#6b0f22', '#facc15', '#4c0519');
+  // Cinema Screen Backing Frame bolted solidly to North Wall (x=6.0..14.0, y=1.55, z=0.70..5.20 -> exact 16:9!)
+  _cinDrawWallQuad(bgCtx, 6.0, 1.55, 14.0, 1.55, 0.70, 5.20, cam, W, hy, '#020617', '#facc15', '#facc15');
 
   // Glowing Green EXIT Door on South Wall (x=9..11, y=13.45, z=0..2.4)
   const exitQ = _cinDrawWallQuad(bgCtx, 11, 13.42, 9, 13.42, 0, 2.35, cam, W, hy, '#14532d', '#4ade80', '#052e16');
@@ -26632,42 +26634,60 @@ function _drawCinemaFpvOverlay() {
   });
 
   // =========================================================================
-  // LAYER 2 (#wp-video-mount, z=2): FIXED FLAT VIDEO PLAYER (ZERO ROTATE-Y DISTORTION!)
+  // LAYER 2 (#wp-video-mount, z=2): EXACT 3D WALL HOMOGRAPHY (matrix3d) BOLTED TO NORTH WALL!
+  //   Every seat has its own real 3D viewing angle into the screen, and rotating 360° keeps
+  //   all 4 corners physically glued flush onto the North wall (x=6..14, y=1.56, z=0.70..5.20)!
   // =========================================================================
   const mount = document.getElementById('wp-video-mount');
-  if (mount) {
+  const stageBox = document.getElementById('wp-stage-box');
+  if (mount && stageBox) {
     if (_wpFpvPinVideo) {
-      // Pinned mode: Video Player stays completely stationary while you look 360° around the theater!
+      // Optional Pinned HUD mode
       mount.style.opacity = '1';
       mount.style.pointerEvents = 'auto';
+      mount.style.transformOrigin = 'center center';
       mount.style.left = '15%';
       mount.style.top = '7%';
       mount.style.width = '70%';
       mount.style.height = '62%';
       mount.style.transform = 'none';
     } else {
-      // Wall-fixed flat mode: Video Player sits fixed flat on the North wall (no swivel / rotateY distortion!)
-      const scrCenter = _cinProject(10.0, 1.55, 2.35, cam, W, hy, 0.5);
-      const facingNorth = Math.cos(_wpFpvYaw) > 0.25;
-      if (facingNorth && scrCenter) {
-        const pxW = Math.max(140, Math.min(W * 0.90, scrCenter.scale * 11.2));
-        const pxH = pxW * (9 / 16);
-        const cxPct = (scrCenter.sx / W) * 100;
-        const cyPct = (scrCenter.sy / H) * 100;
-        const wPct = (pxW / W) * 100;
-        const hPct = (pxH / H) * 100;
+      const xL = 6.0, screenW = 8.0, yScr = 1.56, zTop = 5.20, screenH = 4.50;
+      const W0 = 640, H0 = 360; // exact 16:9 local element space
+      const dx0 = xL - cam.x, dy0 = yScr - cam.y, down0 = cam.z - zTop;
+      const fwd0 = dx0 * cam.cosY + dy0 * cam.sinY;
+      const fwdR = (xL + screenW - cam.x) * cam.cosY + dy0 * cam.sinY;
+      if (fwd0 > 0.25 && fwdR > 0.25) {
+        const right0 = -dx0 * cam.sinY + dy0 * cam.cosY;
+        const dFwdDu = (screenW / W0) * cam.cosY;
+        const dRightDu = -(screenW / W0) * cam.sinY;
+        const dDownDv = screenH / H0;
+        const stageW = stageBox.clientWidth || W;
+        const stageH = stageBox.clientHeight || H;
+        const kx = stageW / W, ky = stageH / H;
+        const fx = 255 * kx, fy = 255 * ky;
+        const cx = stageW / 2, cy = hy * ky;
+        const inv = 1 / fwd0;
+
+        const m11 = (cx * dFwdDu + fx * dRightDu) * inv;
+        const m12 = (cy * dFwdDu) * inv;
+        const m14 = dFwdDu * inv;
+        const m22 = (fy * dDownDv) * inv;
+        const m41 = (cx * fwd0 + fx * right0) * inv;
+        const m42 = (cy * fwd0 + fy * down0) * inv;
+
         mount.style.opacity = '1';
         mount.style.pointerEvents = 'auto';
-        mount.style.left = (cxPct - wPct / 2).toFixed(2) + '%';
-        mount.style.top = (cyPct - hPct / 2).toFixed(2) + '%';
-        mount.style.width = wPct.toFixed(2) + '%';
-        mount.style.height = hPct.toFixed(2) + '%';
-        mount.style.transform = 'none';
+        mount.style.transformOrigin = '0 0';
+        mount.style.left = '0px';
+        mount.style.top = '0px';
+        mount.style.width = W0 + 'px';
+        mount.style.height = H0 + 'px';
+        mount.style.transform = `matrix3d(${m11.toFixed(6)},${m12.toFixed(6)},0,${m14.toFixed(7)},0,${m22.toFixed(6)},0,0,0,0,1,0,${m41.toFixed(3)},${m42.toFixed(3)},0,1)`;
       } else {
-        // Smoothly hide video element while looking at back/side of room (keeps audio playing!)
+        // Screen is behind camera or edge-clipped while looking away (audio keeps playing!)
         mount.style.opacity = '0';
         mount.style.pointerEvents = 'none';
-        mount.style.transform = 'none';
       }
     }
   }
@@ -26819,6 +26839,7 @@ function _stopCinemaFpvLoop() {
   if (mount) {
     mount.style.opacity = '';
     mount.style.pointerEvents = '';
+    mount.style.transformOrigin = '';
     mount.style.left = '';
     mount.style.top = '';
     mount.style.width = '100%';
@@ -26945,7 +26966,7 @@ function registerCinemaWatchPartyChannelEvents(ch) {
 // -------------------------------------------------------------------------
 const CITY_TOOLS = [
   { id: 'hoe_wood',     icon: '⛏️', name: 'Cuốc Gỗ (Mặc Định)', price: 0,   kind: 'hoe',   radius: 0, desc: 'Công cụ miễn phí mặc định! Cuốc đất trồng lúa & gặt lúa chín (1 ô).' },
-  { id: 'watering_can', icon: '💧', name: 'Bình Tưới Nước',     price: 80,  kind: 'water', radius: 0, desc: 'Tưới nước lên ruộng lúa giúp lúa lớn & chín vàng nhanh gấp 2 lần (22 giây)!' },
+  { id: 'watering_can', icon: '💧', name: 'Bình Tưới Nước',     price: 80,  kind: 'water', radius: 0, desc: 'Tưới nước lên ruộng lúa giúp lúa lớn & chín vàng nhanh gấp 2 lần (còn 1 tiếng)!' },
   { id: 'hoe_iron',     icon: '⚒️', name: 'Cuốc Sắt SGU',       price: 180, kind: 'hoe',   radius: 1, desc: 'Cuốc đất & gặt lúa chín cùng lúc 3 ô ngang siêu nhanh!' },
   { id: 'hoe_gold',     icon: '✨', name: 'Cuốc Hoàng Kim',     price: 450, kind: 'hoe',   radius: 2, desc: 'Cuốc/gặt diện rộng 3×3 ô & +25% cơ hội rơi thưởng thêm 1 bó lúa vàng!' }
 ];
@@ -26980,9 +27001,19 @@ const HOME_FURNITURE_CATALOG = [
   { id: 'out_pond',       cat: 'outdoor', icon: '🐟', name: 'Hồ Cá Koi Mini',    price: 150, walkable: false, desc: 'Hồ nước nhỏ có cá Koi cam bơi tung tăng!' }
 ];
 
-const RICE_GROW_MS = 45000;        // 45s normal growth (22.5s if watered!)
-const RICE_SELL_PRICE = 25;        // 25 Xu per harvested rice bundle
-const RICE_SEED_BUY_PRICE = 10;    // 10 Xu per extra seed if player wants more
+const RICE_GROW_MS = 2 * 60 * 60 * 1000; // 2 hours normal growth (1 hour if watered!)
+const RICE_SELL_PRICE = 25;              // 25 Xu per harvested rice bundle
+const RICE_SEED_BUY_PRICE = 10;          // 10 Xu per extra seed if player wants more
+
+function formatRiceRemainText(plot, nowMs) {
+  if (!plot || plot.state !== 'planted') return '';
+  const dur = plot.watered ? (RICE_GROW_MS * 0.5) : RICE_GROW_MS;
+  const remMs = Math.max(0, dur - ((nowMs || Date.now()) - (plot.plantedAt || 0)));
+  if (remMs <= 0) return 'sẵn sàng gặt!';
+  const totMin = Math.ceil(remMs / 60000);
+  const h = Math.floor(totMin / 60), m = totMin % 60;
+  return h > 0 ? `còn ~${h}g ${m}p` : `còn ~${m} phút`;
+}
 
 function getFurnDef(itemId) {
   return HOME_FURNITURE_CATALOG.find(x => x.id === itemId) || null;
@@ -27181,7 +27212,7 @@ const SGU_CITY_ZONE_TEMPLATE = {
       spriteCfg: { hair: '#451a03', skin: '#fed7aa', coat: '#16a34a', trim: '#fef08a', pants: '#14532d', hat: 'cap', glasses: 'none' },
       intro: 'Lúa mới gặt đây con ơi! Sạp cô thu mua Lúa chín giá 25 Xu/bó không giới hạn, ai chăm trồng lúa ở vườn là giàu to luôn nha!',
       knowledgeTitle: '🌾 Hướng Dẫn Trồng Lúa Kiếm Xu',
-      knowledgeHtml: '• Về <strong>🏡 Khu Vườn Nhà Tôi</strong> (cổng Tây Thành Phố): bạn có sẵn miễn phí <strong>⛏️ Cuốc Gỗ</strong> và <strong>5 🌱 Hạt Giống Lúa</strong>.<br>• Dùng Cuốc cày ô đất nâu → Gieo hạt → Chờ chín vàng (45s, tưới nước còn 22s) → Gặt ra <strong>+1 🌾 Bó Lúa (bán 25 Xu) &amp; rơi +2 🌱 Hạt Giống</strong>!'
+      knowledgeHtml: '• Về <strong>🏡 Khu Vườn Nhà Tôi</strong> (cổng Tây Thành Phố): bạn có sẵn miễn phí <strong>⛏️ Cuốc Gỗ</strong> và <strong>5 🌱 Hạt Giống Lúa</strong>.<br>• Dùng Cuốc cày ô đất nâu → Gieo hạt → Chờ chín vàng (<strong>2 tiếng</strong>, tưới nước còn <strong>1 tiếng</strong> — vẫn tự lớn khi offline!) → Gặt ra <strong>+1 🌾 Bó Lúa (bán 25 Xu) &amp; rơi +2 🌱 Hạt Giống</strong>!'
     },
     {
       id: 'npc_city_tool', name: 'Thợ Rèn Minh', x: 32, y: 7, cityShopKind: 'tools',
@@ -27813,7 +27844,7 @@ function handleHomeTileAction(gx, gy) {
       const p0 = hd.farmPlots[gx + ',' + gy];
       if (p0 && p0.state === 'planted') {
         const pct = Math.floor(getFarmPlotProgress(p0, now) * 100);
-        if (typeof showZoneToast === 'function') showZoneToast(`🌿 Lúa đang lớn (${pct}%) — chờ chín vàng 100% để gặt nhé!`);
+        if (typeof showZoneToast === 'function') showZoneToast(`🌿 Lúa đang lớn (${pct}% • ${formatRiceRemainText(p0, now)}) — vẫn tự lớn kể cả khi offline!`);
       } else {
         if (typeof showZoneToast === 'function') showZoneToast('🌱 Đất đã cuốc sẵn rồi — chuyển sang [🌱 Trồng Lúa] để gieo hạt!');
       }
@@ -27833,7 +27864,7 @@ function handleHomeTileAction(gx, gy) {
         if (pct >= 100) {
           if (typeof showZoneToast === 'function') showZoneToast('✨ Lúa đã chín vàng 100%! Chuyển sang [⛏️ Cuốc / Gặt] để thu hoạch!');
         } else {
-          if (typeof showZoneToast === 'function') showZoneToast(`🌱 Ô này đã trồng lúa (${pct}%)!`);
+          if (typeof showZoneToast === 'function') showZoneToast(`🌱 Ô này đã trồng lúa (${pct}% • ${formatRiceRemainText(plot, now)})!`);
         }
         return true;
       }
