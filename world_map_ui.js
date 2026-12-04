@@ -11,19 +11,21 @@
 
   // Hand-crafted 8-node TechZone Continent layout (pixel coordinates on 680x350)
   const NODE_LAYOUT = [
-    { id: 0,  x: 84,  y: 266, r: 24, kind: 'home',   short: 'NHÀ RIÊNG',    biomeCol: '#4ade80' },
-    { id: 1,  x: 158, y: 196, r: 28, kind: 'z1',     short: 'ZONE 1',       biomeCol: '#22c55e' },
-    { id: 95, x: 244, y: 266, r: 26, kind: 'park',   short: '🎡 SGU LAND',  biomeCol: '#ec4899' },
-    { id: 99, x: 112, y: 108, r: 24, kind: 'exam',   short: 'PHÒNG THI',    biomeCol: '#f59e0b' },
+    { id: 0,  x: 68,  y: 236, r: 22, kind: 'home',   short: 'PHÒNG KTX',    biomeCol: '#4ade80' },
+    { id: 90, x: 108, y: 304, r: 24, kind: 'myhome', short: '🏡 NHÀ TÔI',   biomeCol: '#84cc16' },
+    { id: 89, x: 196, y: 304, r: 26, kind: 'city',   short: '🏙️ TP SGU',    biomeCol: '#0ea5e9' },
+    { id: 1,  x: 158, y: 190, r: 28, kind: 'z1',     short: 'ZONE 1',       biomeCol: '#22c55e' },
+    { id: 95, x: 264, y: 262, r: 26, kind: 'park',   short: '🎡 SGU LAND',  biomeCol: '#ec4899' },
+    { id: 99, x: 112, y: 102, r: 24, kind: 'exam',   short: 'PHÒNG THI',    biomeCol: '#f59e0b' },
     { id: 2,  x: 266, y: 112, r: 28, kind: 'z2',     short: 'ZONE 2',       biomeCol: '#d97706' },
     { id: 3,  x: 382, y: 118, r: 28, kind: 'z3',     short: 'ZONE 3',       biomeCol: '#8b5cf6' },
-    { id: 4,  x: 368, y: 242, r: 28, kind: 'z4',     short: 'ZONE 4',       biomeCol: '#ea580c' },
+    { id: 4,  x: 374, y: 242, r: 28, kind: 'z4',     short: 'ZONE 4',       biomeCol: '#ea580c' },
     { id: 5,  x: 514, y: 120, r: 28, kind: 'z5',     short: 'ZONE 5',       biomeCol: '#38bdf8' },
     { id: 6,  x: 576, y: 238, r: 30, kind: 'z6',     short: 'CHUNG KẾT',    biomeCol: '#e11d48' }
   ];
 
   const ROADS = [
-    [0, 1], [1, 95], [1, 99], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]
+    [0, 1], [1, 89], [95, 89], [89, 90], [1, 95], [1, 99], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]
   ];
 
   let _wmHoverId = null;
@@ -38,7 +40,7 @@
   }
 
   function isZoneUnlockedOnMap(id) {
-    if (id === 0 || id === 99 || id === 95 || id === 94 || id === 93 || id === 92 || id === 1) return true;
+    if (id === 0 || id === 89 || id === 90 || id === 91 || id === 99 || id === 95 || id === 94 || id === 93 || id === 92 || id === 1) return true;
     const unl = (typeof save !== 'undefined' && save) ? (save.unlockedZone || 1) : 1;
     return id <= unl;
   }
@@ -64,7 +66,8 @@
     // 2. Continent silhouette mask (chunky pixel island)
     const blobs = [
       { cx: 120, cy: 236, rx: 88, ry: 74, col: '#22c55e', hi: '#4ade80' }, // Home + Z1 lush green
-      { cx: 244, cy: 266, rx: 56, ry: 48, col: '#db2777', hi: '#f472b6' }, // SGU Land Park Island!
+      { cx: 148, cy: 302, rx: 86, ry: 44, col: '#0284c7', hi: '#38bdf8' }, // SGU City & My Home Peninsula!
+      { cx: 264, cy: 262, rx: 56, ry: 48, col: '#db2777', hi: '#f472b6' }, // SGU Land Park Island!
       { cx: 124, cy: 116, rx: 64, ry: 56, col: '#16a34a', hi: '#4ade80' }, // Exam Hill
       { cx: 264, cy: 122, rx: 84, ry: 68, col: '#b45309', hi: '#d97706' }, // Z2 Canyon/Cave
       { cx: 382, cy: 124, rx: 82, ry: 66, col: '#4c1d95', hi: '#6d28d9' }, // Z3 RBAC Fortress
@@ -187,6 +190,20 @@
         g.fillStyle = '#fef3c7'; g.fillRect(x - 9, y - 2, 18, 12);
         g.fillStyle = '#92400e'; g.fillRect(x - 3, y + 3, 6, 7);
         g.fillStyle = '#38bdf8'; g.fillRect(x + 4, y + 1, 4, 4);
+      } else if (kind === 'myhome') {
+        // Charming Garden Cottage + Golden Rice Field icon!
+        g.fillStyle = '#84cc16'; g.fillRect(x - 12, y + 3, 24, 8);
+        g.fillStyle = '#facc15'; g.fillRect(x - 11, y + 5, 8, 5);
+        g.fillStyle = '#dc2626'; g.fillRect(x - 4, y - 10, 15, 6); g.fillRect(x - 1, y - 13, 9, 3);
+        g.fillStyle = '#fef3c7'; g.fillRect(x - 2, y - 4, 11, 10);
+        g.fillStyle = '#78350f'; g.fillRect(x + 2, y + 1, 4, 5);
+      } else if (kind === 'city') {
+        // SGU City Skyline icon!
+        g.fillStyle = '#0284c7'; g.fillRect(x - 11, y - 8, 7, 18);
+        g.fillStyle = '#38bdf8'; g.fillRect(x - 3, y - 12, 8, 22);
+        g.fillStyle = '#6366f1'; g.fillRect(x + 6, y - 5, 6, 15);
+        g.fillStyle = '#fef08a';
+        g.fillRect(x - 9, y - 5, 3, 3); g.fillRect(x - 1, y - 9, 4, 3); g.fillRect(x - 1, y - 3, 4, 3); g.fillRect(x + 8, y - 2, 2, 3);
       } else if (kind === 'exam') {
         g.fillStyle = '#1d4ed8'; g.fillRect(x - 12, y - 10, 24, 6); g.fillRect(x - 8, y - 13, 16, 3);
         g.fillStyle = '#fffbeb'; g.fillRect(x - 10, y - 4, 20, 14);
@@ -295,7 +312,7 @@
     }
 
     // Helper: Map Zone 98 (Pet Shop interior) onto Zone 2 node on the continent map
-    const mapZoneToNodeId = zid => (zid === 98 ? 2 : zid);
+    const mapZoneToNodeId = zid => (zid === 98 ? 2 : (zid === 97 ? 3 : (zid === 96 ? 4 : (zid === 94 || zid === 93 || zid === 92 ? 95 : (zid === 91 ? 90 : zid)))));
     const drawMiniFacePin = (spr, cx, cy, borderCol, bgCol, sz, nameShort) => {
       const x0 = Math.round(cx - sz / 2), y0 = Math.round(cy - sz / 2);
       g.fillStyle = '#020617'; g.fillRect(x0 - 2, y0 - 2, sz + 4, sz + 4);
@@ -391,6 +408,13 @@
       if (typeof showZoneToast === 'function') showZoneToast(`🔒 ${rp.displayName} đang ở Zone ${targetZoneId} (chưa mở khóa)!`);
       return;
     }
+    if (targetZoneId === 90 || targetZoneId === 91) {
+      if (typeof visitPlayerHome === 'function') {
+        if (typeof closeModal === 'function') closeModal('modal-questmap');
+        visitPlayerHome(rp.homeOwner || rp.handle, rp.displayName);
+        return;
+      }
+    }
     const zones = getZonesSafe();
     const z = zones.find(x => x.id === targetZoneId);
     if (!z) return;
@@ -429,7 +453,7 @@
       ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #334155;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <span style="font-size:0.72rem;color:#94a3b8;font-weight:900;">🌀 Bay tới đồng đội:</span>
           ${peersAll.map(rp => {
-            const zLbl = rp.zoneId === 0 ? 'Nhà' : (rp.zoneId === 99 ? 'Phòng Thi' : (rp.zoneId === 98 ? 'Pet Shop' : (rp.zoneId === 97 ? 'Hào Quang' : (rp.zoneId === 96 ? 'Tiệm Xe' : (rp.zoneId === 95 ? '🎡 SGU Land' : (rp.zoneId === 94 ? '👻 Nhà Ma' : (rp.zoneId === 93 ? '🪩 Bar Club' : (rp.zoneId === 92 ? '🎬 Rạp Phim' : 'Z' + rp.zoneId))))))));
+            const zLbl = rp.zoneId === 0 ? 'KTX' : (rp.zoneId === 89 ? '🏙️ TP SGU' : (rp.zoneId === 90 ? '🏡 Vườn Nhà' : (rp.zoneId === 91 ? '🛋️ Trong Nhà' : (rp.zoneId === 99 ? 'Phòng Thi' : (rp.zoneId === 98 ? 'Pet Shop' : (rp.zoneId === 97 ? 'Hào Quang' : (rp.zoneId === 96 ? 'Tiệm Xe' : (rp.zoneId === 95 ? '🎡 SGU Land' : (rp.zoneId === 94 ? '👻 Nhà Ma' : (rp.zoneId === 93 ? '🪩 Bar Club' : (rp.zoneId === 92 ? '🎬 Rạp Phim' : 'Z' + rp.zoneId)))))))))));
             const ok = rp.zoneId === 98 ? isZoneUnlockedOnMap(2) : (rp.zoneId === 97 ? isZoneUnlockedOnMap(3) : (rp.zoneId === 96 ? isZoneUnlockedOnMap(4) : isZoneUnlockedOnMap(rp.zoneId)));
             const nm = (rp.displayName || '').split(' ').slice(-1)[0];
             return `<button type="button" class="c-btn sm ${ok ? 'mint' : 'white'}" style="padding:2px 8px;font-size:0.72rem;${ok ? '' : 'opacity:0.6;'}" onclick="teleportToOnlinePeer('${rp.handle}')">${ok ? '🟢' : '🔒'} ${nm} (${zLbl})</button>`;
@@ -497,9 +521,10 @@
         return;
       }
 
+      if (hit.id === 90 || hit.id === 91) window.visitingHome = null;
       if (typeof closeModal === 'function') closeModal('modal-questmap');
       if (typeof warpToZone === 'function') {
-        const dir = (z.isClassroom || z.isParkZone) ? 'up' : (z.isIndoor ? 'down' : 'right');
+        const dir = (z.isClassroom || z.isParkZone || z.isCityZone || z.isHomeGarden) ? 'up' : (z.isIndoor ? 'down' : 'right');
         warpToZone(z.id, z.spawn.x, z.spawn.y, dir);
       }
     });

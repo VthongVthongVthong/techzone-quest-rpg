@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.13.5';
+  const APP_VERSION = '0.14.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.14.0',
+      date: '05/12/2026',
+      title: '🏙️ ĐẠI CẬP NHẬT: Thành Phố SGU (Zone 89) + 🏡 Nhà & Khu Vườn Của Tôi (Zone 90–91) + 🌾 Trồng Lúa Bán Xu + 🤝 Kết Bạn & Thăm Nhà!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: '🏙️ Mở khóa vùng đất mới **[🏙️ Thành Phố SGU — Zone 89]** đi trực tiếp từ **Zone 1** hoặc **Công Viên SGU Land (Zone 95)** (và hiển thị trên Bản Đồ Thế Giới): gồm **🪑 Siêu Thị Nội & Ngoại Thất (24 món)**, **🌾 Sạp Thu Mua Lúa & Hạt Giống (25 Xu/bó)**, **⚒️ Tiệm Công Cụ Nông Trại** & **🏡 Cổng Khu Dân Cư**!' },
+        { tag: 'MỚI', text: '🏡 Ra mắt **[🏡 Khu Vườn Nhà Tôi — Zone 90]** & **[🛋️ Bên Trong Nhà Tôi — Zone 91]**: có mảnh ruộng riêng để trồng lúa, sân vườn ngoài trời và không gian phòng riêng bên trong — hỗ trợ **đặt, xoay 4 hướng (`🔄 Xoay` / phím `R`) và cất đồ Nội/Ngoại thất** lưu thẳng lên Cloud!' },
+        { tag: 'MỚI', text: '🌾 Hệ thống Nông Trại & Công Cụ: tặng miễn phí mặc định **⛏️ Cuốc Gỗ** + **5 🌱 Hạt Giống Lúa**! Cuốc đất → Gieo hạt → Chờ lúa chín vàng → Gặt nhận **+1 🌾 Bó Lúa (bán 25 Xu ở Thành Phố SGU) & rơi ra +2 🌱 Hạt Giống**! Có thể mua thêm **💧 Bình Tưới (chín nhanh 2x)**, **⚒️ Cuốc Sắt (3 ô)** & **✨ Cuốc Hoàng Kim (3×3)**!' },
+        { tag: 'MỚI', text: '🤝 Hệ thống **Kết Bạn & Thăm Nhà**: nhấn vào người chơi trên bản đồ, danh sách Online, Bảng Xếp Hạng hoặc mục **[🤝 Bạn Bè]** để gửi/chấp nhận lời mời kết bạn và bấm **[🏡 Thăm Nhà]** ghé thăm khu vườn, ruộng lúa & nội thất nhà bạn bè (kể cả khi họ đang Offline)!' }
+      ]
+    },
     {
       version: '0.13.5',
       date: '04/12/2026',
       title: '👁️ Nâng Cấp Góc Nhìn 1P Rạp Phim Lên 3D Xoay 360° Toàn Phòng + Thấy Bạn Bè Di Chuyển Real-Time!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: '🔄 Xoay góc nhìn tự do **360° toàn phòng chiếu phim** bằng cách kéo chuột/vuốt tay trên khung rạp, giữ nút **`◀ Trái` / `Phải ▶`** hoặc phím **`A / D` (`← / →`)**, bấm **`🎯 Màn Hình`** (hoặc phím **`R`**) để nhìn thẳng lại màn chiếu — màn hình video YouTube/MP4 xoay nghiêng theo phối cảnh 3D chuẩn trên tường Bắc!' },
         { tag: 'MỚI', text: '🚶 Hiển thị **tất cả người chơi khác trong Zone 92 di chuyển & ngồi ghế theo thời gian thực (Real-Time 3D)**: thấy bạn bè bước vào cửa EXIT, đi dọc thảm đỏ, quay trái/phải/ngồi ghế, có đủ chuyển động bước chân, hướng mặt chuẩn 4 chiều theo góc nhìn, Hào Quang Aura, tên & bong bóng chat trực tiếp ngay trong không gian 3D rạp chiếu!' }
