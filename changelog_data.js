@@ -5,14 +5,27 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.6.3';
+  const APP_VERSION = '0.7.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.7.0',
+      date: '04/12/2026',
+      title: '🎪 ĐẠI TIỆC SGU LAND 64×40: Xe Điện Đụng, Nhà Ma Đèn Pin 16-Bit, Sàn Nhảy Disco Audition, Đạp Vịt Thiên Nga, Tàu Cướp Biển, Tháp Rơi Tự Do, Bóng Rổ, Đo Lực & Arcade 2P Online!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: '🗺️ Mở rộng toàn bộ Công Viên Giải Trí SGU Land lên 64×40 siêu rộng rãi với đường ray Tàu Lượn uốn quanh trọn chu vi 64×40!' },
+        { tag: 'MỚI', text: '🏴‍☠️ Tàu Cướp Biển Đung Đưa (±68°) & 🗼 Tháp Rơi Tự Do 65m (kéo chậm → nín thở đỉnh tháp → rơi tự do rung màn hình!) — tư thế ngồi chuẩn hướng, không bị mờ, bấm [Q] xuống sớm & [K] chụp ảnh!' },
+        { tag: 'MỚI', text: '🚗 Sân Xe Điện Đụng Neon (đi thẳng vào tự lên xe lái, đụng 2 xe robot & đụng đồng đội online bắn tia lửa BOING cực vui!) & 🦢 Bến Đạp Vịt Thiên Nga lượn quanh hồ Tây Nam!' },
+        { tag: 'MỚI', text: '👻 Nhà Ma 16-Bit (Zone 94): mê cung tối om chỉ soi sáng bằng đèn pin, 3 con ma pixel đi tuần hù "BÙ!" vui nhộn & đồng hồ đua kỷ lục thoát hiểm!' },
+        { tag: 'MỚI', text: '💃 Sàn Nhảy Disco LED tự động nhảy múa + 🎧 Bàn DJ mở mini-game Audition 16-Bit (mũi tên/WASD + 4 nút mobile), kèm 🏀 Ném Bóng Rổ & 🥊 Máy Đấm Đo Lực 0–999 KG (tất cả đua Kỷ Lục & XP, chống lạm phát Xu!).' },
+        { tag: 'MỚI', text: '🎮 Góc Arcade 2 Người Chơi Chung Realtime: ❌⭕ Cờ Caro 11×11 (5 ô thắng) & ✊✋✌️ Oẳn Tù Tì Online — đấu được cả với Bot SGU lẫn rủ đồng đội chơi trực tiếp!' }
+      ]
+    },
     {
       version: '0.6.3',
       date: '04/12/2026',
       title: '🪑 Chăm Chút Trải Nghiệm Công Viên: Tư Thế Ngồi Chuẩn Hướng Khi Đi Tàu Lượn/Đu Quay/Ngựa Gỗ, Xuống Bằng Phím [Q] & Không Làm Mờ Trò Chơi!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: 'Nhân vật nay tự động chuyển sang tư thế NGỒI (sit) và xoay ĐÚNG HƯỚNG di chuyển khi lên Tàu Lượn Siêu Tốc, Ngựa Gỗ Hoàng Gia & Đu Quay Khổng Lồ!' },
         { tag: 'CẢI TIẾN', text: 'Đổi phím xuống trò chơi sớm sang phím [Q] (nhấn WASD sẽ không bị rớt khỏi trò chơi ngoài ý muốn).' },

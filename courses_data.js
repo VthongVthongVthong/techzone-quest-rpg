@@ -777,10 +777,10 @@ window.RPG_COURSES = [
         "biome": "village",
         "particle": "petal",
         "story": {
-          "chapter": "🎡 CÔNG VIÊN GIẢI TRÍ SGU LAND (MIỄN PHÍ CHO CẢ NHÓM!)",
-          "crisis": "Khu vui chơi giải trí 16-bit mở cửa tự do cho cả 4 thành viên xả stress sau giờ ôn thi: Tàu Lượn Siêu Tốc chạy vòng quanh TOÀN BỘ Zone, Đu Quay Khổng Lồ 12 cabin, Ngựa Gỗ Hoàng Gia & 4 Gian Hàng Mini-Game giải trí!",
-          "whyWild": "Click hoặc bấm Space vào 🎡 Đu Quay Khổng Lồ, 🎢 Ga Tàu Lượn Vòng Zone, 🎠 Ngựa Gỗ Hoàng Gia, 🍿 Bắp Rang & 🎆 Pháo Hoa!",
-          "whyBoss": "Chơi xả stress ở 4 gian hàng Hội Chợ phía Nam: 🔨 Đập Bug & 🎯 Bắn Bóng Bay (đua kỷ lục), 🕹️ Gắp Thú sưu tầm & 🎰 Vòng Quay vật phẩm!"
+          "chapter": "🎡 CÔNG VIÊN GIẢI TRÍ SGU LAND (64x40 SIÊU RỘNG • 14 TRÒ CHƠI!)",
+          "crisis": "Khu vui chơi 16-bit mở rộng 64x40 với đầy đủ cảm giác mạnh & giải trí cùng bạn bè: Đu Quay Khổng Lồ, Tàu Cướp Biển, Tàu Lượn Vòng Quanh Công Viên, Ngựa Gỗ Hoàng Gia, Tháp Rơi Tự Do, Xe Điện Đụng, Sàn Disco Audition, Đạp Vịt Thiên Nga, Nhà Ma 16-Bit & Góc Arcade 2 Người Chơi Realtime!",
+          "whyWild": "Click hoặc bấm Space vào bất kỳ trò chơi nào! Lái Xe Điện Đụng, nhảy Disco LED, ngồi Tàu Cướp Biển, Tháp Rơi Tự Do, Đạp Vịt hoặc vào Nhà Ma 16-Bit!",
+          "whyBoss": "Khu Hội Chợ phía Nam có 7 gian hàng: 🔨 Đập Bug, 🕹️ Gắp Thú, 🎰 Vòng Quay, 🎯 Bắn Bóng, 🏀 Ném Bóng Rổ, 🥊 Máy Đấm Đo Lực & 🎮 Arcade 2P (Cờ Caro • Oẳn Tù Tì)!"
         },
         "theme": {
           "grass": "#86efac",
@@ -805,46 +805,56 @@ window.RPG_COURSES = [
           "ground": "#86efac"
         },
         "map": [
-          "################################################",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#.............F..................F.............#",
-          "#..L.........L....................L.........L..#",
-          "#...========================================...#",
-          "#...........=....L=============L...=...........#",
-          "#.~~~~~.....=.....=============....=.....~~~~~.#",
-          "#.~~O~~.....=.....=============....=.....~~~~~.#",
-          "#.~~~~~.....=.....=============....=.....~~O~~.#",
-          "#.~~~~~.....=.....=============....=.....~~~~~.#",
-          "#..........L=.....=============....=L..........#",
-          "#...========================================...#",
-          "#..F........=.........=====........=........F..#",
-          "#...........=.........=====........=...........#",
-          "#...........=.........=====........=...........#",
-          "#...........=.........=====........=...........#",
-          "#...........=.........=====........=...........#",
-          "#...========================================...#",
-          "#..........L..........=====.........L..........#",
-          "#.....................=====....................#",
-          "#.......F......F......=====.....F.......F......#",
-          "#....................L=====L...................#",
-          "#.....................=====....................#",
-          "#######################===######################"
+          "################################################################",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#............F....................F..........F.................#",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#..L.........L..........L.........L..........L........L.....L..#",
+          "#..==========================================================..#",
+          "#.............==.........===........==.......==................#",
+          "#..F..........==.........===........==.......==.......F........#",
+          "#.............==============........===========..........~~~~~.#",
+          "#.............==============........===========..........~~~~~.#",
+          "#.............==============........===========..........~~O~~.#",
+          "#..F..........==============........===========.......F..~~~~~.#",
+          "#.............==============........===========..........~~~~~.#",
+          "#.............==============........===========..........~~~~~.#",
+          "#.............==============........===========........L.......#",
+          "#..==========================================================..#",
+          "#...................==................................===......#",
+          "#...F...............==................................===......#",
+          "#....~~~~~~~~~~~~~~.==................................===......#",
+          "#....~~~~~~~~~~~~~~.==................................===......#",
+          "#....~~O~~~~~~~~~~~.==.............L.................L===......#",
+          "#....~~~~~~~~~~~~~~.=====================================......#",
+          "#....~~~~~~~~~~~~~~.=====================================......#",
+          "#....~~~~~~~~~~~~~~.==................................===......#",
+          "#....~~~~~~~~~~~O~~.==................................===......#",
+          "#....~~~~~~O~~~~~~~.==................................===......#",
+          "#...F~~~~~~~~~~~~~~F==................................===......#",
+          "#...................==.............L.................L===......#",
+          "#...=========================================================..#",
+          "#...=========================================================..#",
+          "#..............................===.............................#",
+          "#......F......F.......F.......L===L.......F.......F......F.....#",
+          "#..............................===.............................#",
+          "#.............................L===L............................#",
+          "###############################===##############################"
         ],
         "spawn": {
-          "x": 24,
-          "y": 27
+          "x": 32,
+          "y": 37
         },
         "portal": null,
         "warps": [
           {
-            "x": 23,
-            "y": 29,
+            "x": 31,
+            "y": 39,
             "toZone": 1,
             "toX": 37,
             "toY": 7,
@@ -852,8 +862,8 @@ window.RPG_COURSES = [
             "label": "Ra ZONE 1"
           },
           {
-            "x": 24,
-            "y": 29,
+            "x": 32,
+            "y": 39,
             "toZone": 1,
             "toX": 37,
             "toY": 7,
@@ -861,140 +871,230 @@ window.RPG_COURSES = [
             "label": "Ra ZONE 1"
           },
           {
-            "x": 25,
-            "y": 29,
+            "x": 33,
+            "y": 39,
             "toZone": 1,
             "toX": 37,
             "toY": 7,
             "toDir": "down",
             "label": "Ra ZONE 1"
+          },
+          {
+            "x": 49,
+            "y": 15,
+            "toZone": 94,
+            "toX": 2,
+            "toY": 14,
+            "toDir": "up",
+            "label": "Vào Nhà Ma 16-Bit"
           }
         ],
         "structures": [
           {
             "kind": "ferris_wheel",
-            "x": 5,
+            "x": 4,
             "y": 2,
             "w": 8,
             "h": 8
           },
           {
+            "kind": "pirate_ship",
+            "x": 15,
+            "y": 3,
+            "w": 6,
+            "h": 5
+          },
+          {
             "kind": "coaster_station",
-            "x": 21,
+            "x": 26,
             "y": 3,
             "w": 5,
             "h": 3
           },
           {
             "kind": "carousel",
-            "x": 35,
+            "x": 36,
             "y": 3,
             "w": 7,
             "h": 6
           },
           {
-            "kind": "firework",
-            "x": 15,
-            "y": 9,
-            "w": 2,
-            "h": 1
+            "kind": "drop_tower",
+            "x": 48,
+            "y": 2,
+            "w": 4,
+            "h": 7
           },
           {
-            "kind": "firework",
-            "x": 31,
-            "y": 9,
-            "w": 2,
-            "h": 1
-          },
-          {
-            "kind": "fountain",
-            "x": 23,
+            "kind": "bumper_arena",
+            "x": 5,
             "y": 12,
+            "w": 8,
+            "h": 5,
+            "walkable": true
+          },
+          {
+            "kind": "firework",
+            "x": 20,
+            "y": 11,
             "w": 2,
-            "h": 2
+            "h": 1
+          },
+          {
+            "kind": "firework",
+            "x": 41,
+            "y": 11,
+            "w": 2,
+            "h": 1
           },
           {
             "kind": "popcorn_cart",
-            "x": 18,
-            "y": 12,
+            "x": 16,
+            "y": 14,
             "w": 2,
             "h": 2
           },
           {
-            "kind": "vending",
+            "kind": "fountain",
+            "x": 21,
+            "y": 14,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "kind": "dj_booth",
+            "x": 30,
+            "y": 13,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "kind": "disco_floor",
             "x": 29,
-            "y": 12,
+            "y": 15,
+            "w": 6,
+            "h": 4,
+            "walkable": true
+          },
+          {
+            "kind": "vending",
+            "x": 39,
+            "y": 14,
             "w": 1,
             "h": 2
           },
           {
+            "kind": "haunted_house",
+            "x": 47,
+            "y": 12,
+            "w": 5,
+            "h": 4,
+            "doorX": 49,
+            "doorY": 15
+          },
+          {
             "kind": "bench",
-            "x": 14,
-            "y": 15,
+            "x": 16,
+            "y": 18,
             "w": 2,
             "h": 1,
             "walkable": true
           },
           {
             "kind": "bench",
-            "x": 32,
-            "y": 15,
+            "x": 22,
+            "y": 18,
             "w": 2,
             "h": 1,
             "walkable": true
           },
           {
             "kind": "bench",
-            "x": 20,
-            "y": 15,
+            "x": 39,
+            "y": 18,
             "w": 2,
             "h": 1,
             "walkable": true
           },
           {
             "kind": "bench",
-            "x": 27,
-            "y": 15,
+            "x": 46,
+            "y": 18,
             "w": 2,
             "h": 1,
             "walkable": true
+          },
+          {
+            "kind": "swan_dock",
+            "x": 10,
+            "y": 21,
+            "w": 3,
+            "h": 2
           },
           {
             "kind": "booth_mole",
-            "x": 6,
-            "y": 20,
+            "x": 23,
+            "y": 23,
             "w": 3,
             "h": 2
           },
           {
             "kind": "booth_claw",
-            "x": 15,
-            "y": 20,
+            "x": 31,
+            "y": 23,
             "w": 3,
             "h": 2
           },
           {
             "kind": "booth_wheel",
-            "x": 30,
-            "y": 20,
+            "x": 39,
+            "y": 23,
             "w": 3,
             "h": 2
           },
           {
             "kind": "booth_shoot",
-            "x": 39,
-            "y": 20,
+            "x": 47,
+            "y": 23,
             "w": 3,
             "h": 2
+          },
+          {
+            "kind": "booth_hoops",
+            "x": 23,
+            "y": 29,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "kind": "booth_punch",
+            "x": 31,
+            "y": 29,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "kind": "booth_arcade",
+            "x": 38,
+            "y": 29,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "kind": "firework",
+            "x": 48,
+            "y": 29,
+            "w": 2,
+            "h": 1
           }
         ],
-        "signText": "🎡 Chào mừng đến SGU LAND! Lên Đu Quay, Tàu Lượn, Ngựa Gỗ ở phía Bắc hoặc chơi 4 Mini-Game kiếm Xu ở khu Hội Chợ phía Nam!",
+        "signText": "🎡 Chào mừng đến SGU LAND 64x40! Phía Bắc: Đu Quay, Tàu Cướp Biển, Tàu Lượn, Ngựa Gỗ, Tháp Rơi Tự Do • Trung Tâm: Xe Điện Đụng, Sàn Disco Audition, Nhà Ma 16-Bit • Tây Nam: Bến Đạp Vịt • Phía Nam: 7 Gian Hàng Hội Chợ & Arcade 2P!",
         "npcs": [
           {
             "id": "npc_park_host",
             "name": "Chú Hề SGU Land",
-            "x": 21,
-            "y": 25,
+            "x": 28,
+            "y": 35,
             "isShop": false,
             "spriteCfg": {
               "skin": "#fff1f2",
@@ -1009,11 +1109,102 @@ window.RPG_COURSES = [
               "boots": "#facc15",
               "accent": "#38bdf8"
             },
-            "intro": "Chào mừng tới Công Viên Giải Trí SGU Land! 🎡 Phía trên có Đu Quay Khổng Lồ 12 cabin, Ga Tàu Lượn chạy vòng quanh TOÀN BỘ công viên & Ngựa Gỗ Hoàng Gia; phía Nam có 4 gian hàng giải trí đua kỷ lục & gắp thú sưu tầm nhé!",
-            "knowledgeTitle": "Bản Đồ Trò Chơi SGU Land",
-            "knowledgeHtml": "• <strong>Phía Bắc:</strong> 🎡 Vòng Đu Quay Khổng Lồ, 🎢 Tàu Lượn Siêu Tốc, 🎠 Vòng Xoay Ngựa Gỗ (click vào để ngồi chơi!).<br>• <strong>Trung Tâm:</strong> ⛲ Đài Phun Nước, 🍿 Xe Bắp Rang, 🥤 Máy Bán Nước, 🎆 2 Bệ Pháo Hoa.<br>• <strong>Phía Nam:</strong> 4 Gian Hàng Mini-Game: 🔨 Đập Bug, 🕹️ Máy Gắp Thú, 🎰 Vòng Quay May Mắn, 🎯 Bắn Bóng Bay!"
+            "intro": "Chào mừng tới SGU LAND bản Đại Tiệc 64x40! 🎡 Mới mở thêm 🏴‍☠️ Tàu Cướp Biển, 🗼 Tháp Rơi Tự Do, 🚗 Sân Xe Điện Đụng, 💃 Sàn Disco Audition, 🦢 Đạp Vịt Thiên Nga, 👻 Nhà Ma 16-Bit, 🏀 Bóng Rổ, 🥊 Máy Đấm Đo Lực & 🎮 Arcade 2P đấu Caro/Oẳn Tù Tì chung với đồng đội đó!",
+            "knowledgeTitle": "Bản Đồ Đại Tiệc SGU Land (64x40)",
+            "knowledgeHtml": "• <strong>Dãy Cảm Giác Mạnh (Bắc):</strong> 🎡 Đu Quay Khổng Lồ, 🏴‍☠️ Tàu Cướp Biển, 🎢 Tàu Lượn Vòng Quanh Công Viên, 🎠 Ngựa Gỗ Hoàng Gia, 🗼 Tháp Rơi Tự Do.<br>• <strong>Quảng Trường Trung Tâm:</strong> 🚗 Sân Xe Điện Đụng (đi thẳng vào lái & đụng bạn bè!), 💃 Sàn Nhảy Disco LED + 🎧 DJ Audition, 👻 Nhà Ma 16-Bit (mê cung đèn pin!), 🍿 Bắp Rang & 🎆 Pháo Hoa.<br>• <strong>Hồ Thiên Nga (Tây Nam):</strong> 🦢 Bến Đạp Vịt Thiên Nga lượn vòng hồ.<br>• <strong>Phố Hội Chợ (Nam):</strong> 🔨 Đập Bug, 🕹️ Gắp Thú, 🎰 Vòng Quay, 🎯 Bắn Bóng, 🏀 Bóng Rổ, 🥊 Đo Lực & 🎮 Arcade 2P (Cờ Caro & Oẳn Tù Tì Realtime!)."
           }
         ],
+        "boss": null,
+        "wild": null
+      },
+      {
+        "id": 94,
+        "code": "NHÀ MA",
+        "name": "Nhà Ma 16-Bit SGU Land",
+        "badgeName": "",
+        "isIndoor": true,
+        "isHauntedRoom": true,
+        "biome": "indoor",
+        "particle": "none",
+        "story": {
+          "chapter": "👻 NHÀ MA 16-BIT — MÊ CUNG ĐÈN PIN!",
+          "crisis": "Bóng tối bao trùm! Chỉ có vòng ánh sáng đèn pin quanh người bạn và 3 con ma pixel đang lảng vảng hù \"BÙ!\" khắp hành lang!",
+          "whyWild": "Tìm lối thoát EXIT màu xanh lá ở góc Đông Bắc (trên cùng bên phải) nhanh nhất có thể để lập Kỷ Lục Thoát Hiểm!",
+          "whyBoss": "Hoặc đi xuống cửa EXIT phía Nam (2,15) nếu muốn quay ra SGU Land sớm!"
+        },
+        "theme": {
+          "grass": "#1e1b2e",
+          "grass2": "#1e1b2e",
+          "grassHi": "#312e81",
+          "grassSh": "#0f172a",
+          "path": "#26213b",
+          "pathBorder": "#581c87",
+          "tree": "#3b0764",
+          "treeTop": "#581c87",
+          "water": "#0f172a",
+          "waterDeep": "#020617",
+          "flower": "#f97316",
+          "skyTop": "#020617",
+          "skyBot": "#1e1b4b",
+          "ground": "#1e1b2e"
+        },
+        "map": [
+          "WWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWEEW",
+          "WWW.....PWWWWW.......W",
+          "WWW.WWWWWWWWWW.WWWW..W",
+          "WWW............WWWW..W",
+          "WWWWWWWWWW.WWW.WWWP..W",
+          "WWWWWWWWWW.WWW.WWWW..W",
+          "WW.........WWW.WWWWWWW",
+          "WW.WWW.WWW.WWW.W....WW",
+          "WW.WWW.WWW.WWW.WPWW.WW",
+          "WW.WWW.PWW.WWW.WWWW.WW",
+          "WW.WWWWWWWWWWW.WWWW.WW",
+          "WW..................WW",
+          "WW..PWWWWWWWWWWWWWWWWW",
+          "WW..WWWWWWWWWWWWWWWWWW",
+          "WWEWWWWWWWWWWWWWWWWWWW"
+        ],
+        "spawn": {
+          "x": 2,
+          "y": 14
+        },
+        "portal": null,
+        "warps": [
+          {
+            "x": 19,
+            "y": 1,
+            "toZone": 95,
+            "toX": 49,
+            "toY": 16,
+            "toDir": "down",
+            "label": "Thoát Nhà Ma (Thắng!)",
+            "isHauntedWin": true
+          },
+          {
+            "x": 20,
+            "y": 1,
+            "toZone": 95,
+            "toX": 49,
+            "toY": 16,
+            "toDir": "down",
+            "label": "Thoát Nhà Ma (Thắng!)",
+            "isHauntedWin": true
+          },
+          {
+            "x": 2,
+            "y": 15,
+            "toZone": 95,
+            "toX": 49,
+            "toY": 16,
+            "toDir": "down",
+            "label": "Quay ra SGU Land"
+          }
+        ],
+        "structures": [],
+        "signText": "👻 Mê cung Nhà Ma 16-Bit! Tìm cửa EXIT góc Đông Bắc để lập kỷ lục!",
+        "npcs": [],
         "boss": null,
         "wild": null
       },
@@ -1121,8 +1312,8 @@ window.RPG_COURSES = [
             "x": 37,
             "y": 6,
             "toZone": 95,
-            "toX": 24,
-            "toY": 27,
+            "toX": 32,
+            "toY": 37,
             "toDir": "up",
             "label": "Vào Công Viên SGU Land"
           }
@@ -3981,10 +4172,10 @@ window.RPG_COURSES = [
         "biome": "village",
         "particle": "petal",
         "story": {
-          "chapter": "🎡 CÔNG VIÊN GIẢI TRÍ SGU LAND (MIỄN PHÍ CHO CẢ NHÓM!)",
-          "crisis": "Khu vui chơi giải trí 16-bit mở cửa tự do cho cả 4 thành viên xả stress sau giờ ôn thi: Tàu Lượn Siêu Tốc chạy vòng quanh TOÀN BỘ Zone, Đu Quay Khổng Lồ 12 cabin, Ngựa Gỗ Hoàng Gia & 4 Gian Hàng Mini-Game giải trí!",
-          "whyWild": "Click hoặc bấm Space vào 🎡 Đu Quay Khổng Lồ, 🎢 Ga Tàu Lượn Vòng Zone, 🎠 Ngựa Gỗ Hoàng Gia, 🍿 Bắp Rang & 🎆 Pháo Hoa!",
-          "whyBoss": "Chơi xả stress ở 4 gian hàng Hội Chợ phía Nam: 🔨 Đập Bug & 🎯 Bắn Bóng Bay (đua kỷ lục), 🕹️ Gắp Thú sưu tầm & 🎰 Vòng Quay vật phẩm!"
+          "chapter": "🎡 CÔNG VIÊN GIẢI TRÍ SGU LAND (64x40 SIÊU RỘNG • 14 TRÒ CHƠI!)",
+          "crisis": "Khu vui chơi 16-bit mở rộng 64x40 với đầy đủ cảm giác mạnh & giải trí cùng bạn bè: Đu Quay Khổng Lồ, Tàu Cướp Biển, Tàu Lượn Vòng Quanh Công Viên, Ngựa Gỗ Hoàng Gia, Tháp Rơi Tự Do, Xe Điện Đụng, Sàn Disco Audition, Đạp Vịt Thiên Nga, Nhà Ma 16-Bit & Góc Arcade 2 Người Chơi Realtime!",
+          "whyWild": "Click hoặc bấm Space vào bất kỳ trò chơi nào! Lái Xe Điện Đụng, nhảy Disco LED, ngồi Tàu Cướp Biển, Tháp Rơi Tự Do, Đạp Vịt hoặc vào Nhà Ma 16-Bit!",
+          "whyBoss": "Khu Hội Chợ phía Nam có 7 gian hàng: 🔨 Đập Bug, 🕹️ Gắp Thú, 🎰 Vòng Quay, 🎯 Bắn Bóng, 🏀 Ném Bóng Rổ, 🥊 Máy Đấm Đo Lực & 🎮 Arcade 2P (Cờ Caro • Oẳn Tù Tì)!"
         },
         "theme": {
           "grass": "#86efac",
@@ -4009,46 +4200,56 @@ window.RPG_COURSES = [
           "ground": "#86efac"
         },
         "map": [
-          "################################################",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#.............F..................F.............#",
-          "#..L.........L....................L.........L..#",
-          "#...========================================...#",
-          "#...........=....L=============L...=...........#",
-          "#.~~~~~.....=.....=============....=.....~~~~~.#",
-          "#.~~O~~.....=.....=============....=.....~~~~~.#",
-          "#.~~~~~.....=.....=============....=.....~~O~~.#",
-          "#.~~~~~.....=.....=============....=.....~~~~~.#",
-          "#..........L=.....=============....=L..........#",
-          "#...========================================...#",
-          "#..F........=.........=====........=........F..#",
-          "#...........=.........=====........=...........#",
-          "#...........=.........=====........=...........#",
-          "#...........=.........=====........=...........#",
-          "#...........=.........=====........=...........#",
-          "#...========================================...#",
-          "#..........L..........=====.........L..........#",
-          "#.....................=====....................#",
-          "#.......F......F......=====.....F.......F......#",
-          "#....................L=====L...................#",
-          "#.....................=====....................#",
-          "#######################===######################"
+          "################################################################",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#............F....................F..........F.................#",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#..L.........L..........L.........L..........L........L.....L..#",
+          "#..==========================================================..#",
+          "#.............==.........===........==.......==................#",
+          "#..F..........==.........===........==.......==.......F........#",
+          "#.............==============........===========..........~~~~~.#",
+          "#.............==============........===========..........~~~~~.#",
+          "#.............==============........===========..........~~O~~.#",
+          "#..F..........==============........===========.......F..~~~~~.#",
+          "#.............==============........===========..........~~~~~.#",
+          "#.............==============........===========..........~~~~~.#",
+          "#.............==============........===========........L.......#",
+          "#..==========================================================..#",
+          "#...................==................................===......#",
+          "#...F...............==................................===......#",
+          "#....~~~~~~~~~~~~~~.==................................===......#",
+          "#....~~~~~~~~~~~~~~.==................................===......#",
+          "#....~~O~~~~~~~~~~~.==.............L.................L===......#",
+          "#....~~~~~~~~~~~~~~.=====================================......#",
+          "#....~~~~~~~~~~~~~~.=====================================......#",
+          "#....~~~~~~~~~~~~~~.==................................===......#",
+          "#....~~~~~~~~~~~O~~.==................................===......#",
+          "#....~~~~~~O~~~~~~~.==................................===......#",
+          "#...F~~~~~~~~~~~~~~F==................................===......#",
+          "#...................==.............L.................L===......#",
+          "#...=========================================================..#",
+          "#...=========================================================..#",
+          "#..............................===.............................#",
+          "#......F......F.......F.......L===L.......F.......F......F.....#",
+          "#..............................===.............................#",
+          "#.............................L===L............................#",
+          "###############################===##############################"
         ],
         "spawn": {
-          "x": 24,
-          "y": 27
+          "x": 32,
+          "y": 37
         },
         "portal": null,
         "warps": [
           {
-            "x": 23,
-            "y": 29,
+            "x": 31,
+            "y": 39,
             "toZone": 1,
             "toX": 37,
             "toY": 7,
@@ -4056,8 +4257,8 @@ window.RPG_COURSES = [
             "label": "Ra ZONE 1"
           },
           {
-            "x": 24,
-            "y": 29,
+            "x": 32,
+            "y": 39,
             "toZone": 1,
             "toX": 37,
             "toY": 7,
@@ -4065,140 +4266,230 @@ window.RPG_COURSES = [
             "label": "Ra ZONE 1"
           },
           {
-            "x": 25,
-            "y": 29,
+            "x": 33,
+            "y": 39,
             "toZone": 1,
             "toX": 37,
             "toY": 7,
             "toDir": "down",
             "label": "Ra ZONE 1"
+          },
+          {
+            "x": 49,
+            "y": 15,
+            "toZone": 94,
+            "toX": 2,
+            "toY": 14,
+            "toDir": "up",
+            "label": "Vào Nhà Ma 16-Bit"
           }
         ],
         "structures": [
           {
             "kind": "ferris_wheel",
-            "x": 5,
+            "x": 4,
             "y": 2,
             "w": 8,
             "h": 8
           },
           {
+            "kind": "pirate_ship",
+            "x": 15,
+            "y": 3,
+            "w": 6,
+            "h": 5
+          },
+          {
             "kind": "coaster_station",
-            "x": 21,
+            "x": 26,
             "y": 3,
             "w": 5,
             "h": 3
           },
           {
             "kind": "carousel",
-            "x": 35,
+            "x": 36,
             "y": 3,
             "w": 7,
             "h": 6
           },
           {
-            "kind": "firework",
-            "x": 15,
-            "y": 9,
-            "w": 2,
-            "h": 1
+            "kind": "drop_tower",
+            "x": 48,
+            "y": 2,
+            "w": 4,
+            "h": 7
           },
           {
-            "kind": "firework",
-            "x": 31,
-            "y": 9,
-            "w": 2,
-            "h": 1
-          },
-          {
-            "kind": "fountain",
-            "x": 23,
+            "kind": "bumper_arena",
+            "x": 5,
             "y": 12,
+            "w": 8,
+            "h": 5,
+            "walkable": true
+          },
+          {
+            "kind": "firework",
+            "x": 20,
+            "y": 11,
             "w": 2,
-            "h": 2
+            "h": 1
+          },
+          {
+            "kind": "firework",
+            "x": 41,
+            "y": 11,
+            "w": 2,
+            "h": 1
           },
           {
             "kind": "popcorn_cart",
-            "x": 18,
-            "y": 12,
+            "x": 16,
+            "y": 14,
             "w": 2,
             "h": 2
           },
           {
-            "kind": "vending",
+            "kind": "fountain",
+            "x": 21,
+            "y": 14,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "kind": "dj_booth",
+            "x": 30,
+            "y": 13,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "kind": "disco_floor",
             "x": 29,
-            "y": 12,
+            "y": 15,
+            "w": 6,
+            "h": 4,
+            "walkable": true
+          },
+          {
+            "kind": "vending",
+            "x": 39,
+            "y": 14,
             "w": 1,
             "h": 2
           },
           {
+            "kind": "haunted_house",
+            "x": 47,
+            "y": 12,
+            "w": 5,
+            "h": 4,
+            "doorX": 49,
+            "doorY": 15
+          },
+          {
             "kind": "bench",
-            "x": 14,
-            "y": 15,
+            "x": 16,
+            "y": 18,
             "w": 2,
             "h": 1,
             "walkable": true
           },
           {
             "kind": "bench",
-            "x": 32,
-            "y": 15,
+            "x": 22,
+            "y": 18,
             "w": 2,
             "h": 1,
             "walkable": true
           },
           {
             "kind": "bench",
-            "x": 20,
-            "y": 15,
+            "x": 39,
+            "y": 18,
             "w": 2,
             "h": 1,
             "walkable": true
           },
           {
             "kind": "bench",
-            "x": 27,
-            "y": 15,
+            "x": 46,
+            "y": 18,
             "w": 2,
             "h": 1,
             "walkable": true
+          },
+          {
+            "kind": "swan_dock",
+            "x": 10,
+            "y": 21,
+            "w": 3,
+            "h": 2
           },
           {
             "kind": "booth_mole",
-            "x": 6,
-            "y": 20,
+            "x": 23,
+            "y": 23,
             "w": 3,
             "h": 2
           },
           {
             "kind": "booth_claw",
-            "x": 15,
-            "y": 20,
+            "x": 31,
+            "y": 23,
             "w": 3,
             "h": 2
           },
           {
             "kind": "booth_wheel",
-            "x": 30,
-            "y": 20,
+            "x": 39,
+            "y": 23,
             "w": 3,
             "h": 2
           },
           {
             "kind": "booth_shoot",
-            "x": 39,
-            "y": 20,
+            "x": 47,
+            "y": 23,
             "w": 3,
             "h": 2
+          },
+          {
+            "kind": "booth_hoops",
+            "x": 23,
+            "y": 29,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "kind": "booth_punch",
+            "x": 31,
+            "y": 29,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "kind": "booth_arcade",
+            "x": 38,
+            "y": 29,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "kind": "firework",
+            "x": 48,
+            "y": 29,
+            "w": 2,
+            "h": 1
           }
         ],
-        "signText": "🎡 Chào mừng đến SGU LAND! Lên Đu Quay, Tàu Lượn, Ngựa Gỗ ở phía Bắc hoặc chơi 4 Mini-Game kiếm Xu ở khu Hội Chợ phía Nam!",
+        "signText": "🎡 Chào mừng đến SGU LAND 64x40! Phía Bắc: Đu Quay, Tàu Cướp Biển, Tàu Lượn, Ngựa Gỗ, Tháp Rơi Tự Do • Trung Tâm: Xe Điện Đụng, Sàn Disco Audition, Nhà Ma 16-Bit • Tây Nam: Bến Đạp Vịt • Phía Nam: 7 Gian Hàng Hội Chợ & Arcade 2P!",
         "npcs": [
           {
             "id": "npc_park_host",
             "name": "Chú Hề SGU Land",
-            "x": 21,
-            "y": 25,
+            "x": 28,
+            "y": 35,
             "isShop": false,
             "spriteCfg": {
               "skin": "#fff1f2",
@@ -4213,11 +4504,102 @@ window.RPG_COURSES = [
               "boots": "#facc15",
               "accent": "#38bdf8"
             },
-            "intro": "Chào mừng tới Công Viên Giải Trí SGU Land! 🎡 Phía trên có Đu Quay Khổng Lồ 12 cabin, Ga Tàu Lượn chạy vòng quanh TOÀN BỘ công viên & Ngựa Gỗ Hoàng Gia; phía Nam có 4 gian hàng giải trí đua kỷ lục & gắp thú sưu tầm nhé!",
-            "knowledgeTitle": "Bản Đồ Trò Chơi SGU Land",
-            "knowledgeHtml": "• <strong>Phía Bắc:</strong> 🎡 Vòng Đu Quay Khổng Lồ, 🎢 Tàu Lượn Siêu Tốc, 🎠 Vòng Xoay Ngựa Gỗ (click vào để ngồi chơi!).<br>• <strong>Trung Tâm:</strong> ⛲ Đài Phun Nước, 🍿 Xe Bắp Rang, 🥤 Máy Bán Nước, 🎆 2 Bệ Pháo Hoa.<br>• <strong>Phía Nam:</strong> 4 Gian Hàng Mini-Game: 🔨 Đập Bug, 🕹️ Máy Gắp Thú, 🎰 Vòng Quay May Mắn, 🎯 Bắn Bóng Bay!"
+            "intro": "Chào mừng tới SGU LAND bản Đại Tiệc 64x40! 🎡 Mới mở thêm 🏴‍☠️ Tàu Cướp Biển, 🗼 Tháp Rơi Tự Do, 🚗 Sân Xe Điện Đụng, 💃 Sàn Disco Audition, 🦢 Đạp Vịt Thiên Nga, 👻 Nhà Ma 16-Bit, 🏀 Bóng Rổ, 🥊 Máy Đấm Đo Lực & 🎮 Arcade 2P đấu Caro/Oẳn Tù Tì chung với đồng đội đó!",
+            "knowledgeTitle": "Bản Đồ Đại Tiệc SGU Land (64x40)",
+            "knowledgeHtml": "• <strong>Dãy Cảm Giác Mạnh (Bắc):</strong> 🎡 Đu Quay Khổng Lồ, 🏴‍☠️ Tàu Cướp Biển, 🎢 Tàu Lượn Vòng Quanh Công Viên, 🎠 Ngựa Gỗ Hoàng Gia, 🗼 Tháp Rơi Tự Do.<br>• <strong>Quảng Trường Trung Tâm:</strong> 🚗 Sân Xe Điện Đụng (đi thẳng vào lái & đụng bạn bè!), 💃 Sàn Nhảy Disco LED + 🎧 DJ Audition, 👻 Nhà Ma 16-Bit (mê cung đèn pin!), 🍿 Bắp Rang & 🎆 Pháo Hoa.<br>• <strong>Hồ Thiên Nga (Tây Nam):</strong> 🦢 Bến Đạp Vịt Thiên Nga lượn vòng hồ.<br>• <strong>Phố Hội Chợ (Nam):</strong> 🔨 Đập Bug, 🕹️ Gắp Thú, 🎰 Vòng Quay, 🎯 Bắn Bóng, 🏀 Bóng Rổ, 🥊 Đo Lực & 🎮 Arcade 2P (Cờ Caro & Oẳn Tù Tì Realtime!)."
           }
         ],
+        "boss": null,
+        "wild": null
+      },
+      {
+        "id": 94,
+        "code": "NHÀ MA",
+        "name": "Nhà Ma 16-Bit SGU Land",
+        "badgeName": "",
+        "isIndoor": true,
+        "isHauntedRoom": true,
+        "biome": "indoor",
+        "particle": "none",
+        "story": {
+          "chapter": "👻 NHÀ MA 16-BIT — MÊ CUNG ĐÈN PIN!",
+          "crisis": "Bóng tối bao trùm! Chỉ có vòng ánh sáng đèn pin quanh người bạn và 3 con ma pixel đang lảng vảng hù \"BÙ!\" khắp hành lang!",
+          "whyWild": "Tìm lối thoát EXIT màu xanh lá ở góc Đông Bắc (trên cùng bên phải) nhanh nhất có thể để lập Kỷ Lục Thoát Hiểm!",
+          "whyBoss": "Hoặc đi xuống cửa EXIT phía Nam (2,15) nếu muốn quay ra SGU Land sớm!"
+        },
+        "theme": {
+          "grass": "#1e1b2e",
+          "grass2": "#1e1b2e",
+          "grassHi": "#312e81",
+          "grassSh": "#0f172a",
+          "path": "#26213b",
+          "pathBorder": "#581c87",
+          "tree": "#3b0764",
+          "treeTop": "#581c87",
+          "water": "#0f172a",
+          "waterDeep": "#020617",
+          "flower": "#f97316",
+          "skyTop": "#020617",
+          "skyBot": "#1e1b4b",
+          "ground": "#1e1b2e"
+        },
+        "map": [
+          "WWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWEEW",
+          "WWW.....PWWWWW.......W",
+          "WWW.WWWWWWWWWW.WWWW..W",
+          "WWW............WWWW..W",
+          "WWWWWWWWWW.WWW.WWWP..W",
+          "WWWWWWWWWW.WWW.WWWW..W",
+          "WW.........WWW.WWWWWWW",
+          "WW.WWW.WWW.WWW.W....WW",
+          "WW.WWW.WWW.WWW.WPWW.WW",
+          "WW.WWW.PWW.WWW.WWWW.WW",
+          "WW.WWWWWWWWWWW.WWWW.WW",
+          "WW..................WW",
+          "WW..PWWWWWWWWWWWWWWWWW",
+          "WW..WWWWWWWWWWWWWWWWWW",
+          "WWEWWWWWWWWWWWWWWWWWWW"
+        ],
+        "spawn": {
+          "x": 2,
+          "y": 14
+        },
+        "portal": null,
+        "warps": [
+          {
+            "x": 19,
+            "y": 1,
+            "toZone": 95,
+            "toX": 49,
+            "toY": 16,
+            "toDir": "down",
+            "label": "Thoát Nhà Ma (Thắng!)",
+            "isHauntedWin": true
+          },
+          {
+            "x": 20,
+            "y": 1,
+            "toZone": 95,
+            "toX": 49,
+            "toY": 16,
+            "toDir": "down",
+            "label": "Thoát Nhà Ma (Thắng!)",
+            "isHauntedWin": true
+          },
+          {
+            "x": 2,
+            "y": 15,
+            "toZone": 95,
+            "toX": 49,
+            "toY": 16,
+            "toDir": "down",
+            "label": "Quay ra SGU Land"
+          }
+        ],
+        "structures": [],
+        "signText": "👻 Mê cung Nhà Ma 16-Bit! Tìm cửa EXIT góc Đông Bắc để lập kỷ lục!",
+        "npcs": [],
         "boss": null,
         "wild": null
       },
@@ -4513,8 +4895,8 @@ window.RPG_COURSES = [
             "x": 37,
             "y": 6,
             "toZone": 95,
-            "toX": 24,
-            "toY": 27,
+            "toX": 32,
+            "toY": 37,
             "toDir": "up",
             "label": "Vào Công Viên SGU Land"
           }
@@ -7032,10 +7414,10 @@ window.RPG_COURSES = [
         "biome": "village",
         "particle": "petal",
         "story": {
-          "chapter": "🎡 CÔNG VIÊN GIẢI TRÍ SGU LAND (MIỄN PHÍ CHO CẢ NHÓM!)",
-          "crisis": "Khu vui chơi giải trí 16-bit mở cửa tự do cho cả 4 thành viên xả stress sau giờ ôn thi: Tàu Lượn Siêu Tốc chạy vòng quanh TOÀN BỘ Zone, Đu Quay Khổng Lồ 12 cabin, Ngựa Gỗ Hoàng Gia & 4 Gian Hàng Mini-Game giải trí!",
-          "whyWild": "Click hoặc bấm Space vào 🎡 Đu Quay Khổng Lồ, 🎢 Ga Tàu Lượn Vòng Zone, 🎠 Ngựa Gỗ Hoàng Gia, 🍿 Bắp Rang & 🎆 Pháo Hoa!",
-          "whyBoss": "Chơi xả stress ở 4 gian hàng Hội Chợ phía Nam: 🔨 Đập Bug & 🎯 Bắn Bóng Bay (đua kỷ lục), 🕹️ Gắp Thú sưu tầm & 🎰 Vòng Quay vật phẩm!"
+          "chapter": "🎡 CÔNG VIÊN GIẢI TRÍ SGU LAND (64x40 SIÊU RỘNG • 14 TRÒ CHƠI!)",
+          "crisis": "Khu vui chơi 16-bit mở rộng 64x40 với đầy đủ cảm giác mạnh & giải trí cùng bạn bè: Đu Quay Khổng Lồ, Tàu Cướp Biển, Tàu Lượn Vòng Quanh Công Viên, Ngựa Gỗ Hoàng Gia, Tháp Rơi Tự Do, Xe Điện Đụng, Sàn Disco Audition, Đạp Vịt Thiên Nga, Nhà Ma 16-Bit & Góc Arcade 2 Người Chơi Realtime!",
+          "whyWild": "Click hoặc bấm Space vào bất kỳ trò chơi nào! Lái Xe Điện Đụng, nhảy Disco LED, ngồi Tàu Cướp Biển, Tháp Rơi Tự Do, Đạp Vịt hoặc vào Nhà Ma 16-Bit!",
+          "whyBoss": "Khu Hội Chợ phía Nam có 7 gian hàng: 🔨 Đập Bug, 🕹️ Gắp Thú, 🎰 Vòng Quay, 🎯 Bắn Bóng, 🏀 Ném Bóng Rổ, 🥊 Máy Đấm Đo Lực & 🎮 Arcade 2P (Cờ Caro • Oẳn Tù Tì)!"
         },
         "theme": {
           "grass": "#86efac",
@@ -7060,46 +7442,56 @@ window.RPG_COURSES = [
           "ground": "#86efac"
         },
         "map": [
-          "################################################",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#.............F..................F.............#",
-          "#..L.........L....................L.........L..#",
-          "#...========================================...#",
-          "#...........=....L=============L...=...........#",
-          "#.~~~~~.....=.....=============....=.....~~~~~.#",
-          "#.~~O~~.....=.....=============....=.....~~~~~.#",
-          "#.~~~~~.....=.....=============....=.....~~O~~.#",
-          "#.~~~~~.....=.....=============....=.....~~~~~.#",
-          "#..........L=.....=============....=L..........#",
-          "#...========================================...#",
-          "#..F........=.........=====........=........F..#",
-          "#...........=.........=====........=...........#",
-          "#...........=.........=====........=...........#",
-          "#...........=.........=====........=...........#",
-          "#...........=.........=====........=...........#",
-          "#...========================================...#",
-          "#..........L..........=====.........L..........#",
-          "#.....................=====....................#",
-          "#.......F......F......=====.....F.......F......#",
-          "#....................L=====L...................#",
-          "#.....................=====....................#",
-          "#######################===######################"
+          "################################################################",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#............F....................F..........F.................#",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#..L.........L..........L.........L..........L........L.....L..#",
+          "#..==========================================================..#",
+          "#.............==.........===........==.......==................#",
+          "#..F..........==.........===........==.......==.......F........#",
+          "#.............==============........===========..........~~~~~.#",
+          "#.............==============........===========..........~~~~~.#",
+          "#.............==============........===========..........~~O~~.#",
+          "#..F..........==============........===========.......F..~~~~~.#",
+          "#.............==============........===========..........~~~~~.#",
+          "#.............==============........===========..........~~~~~.#",
+          "#.............==============........===========........L.......#",
+          "#..==========================================================..#",
+          "#...................==................................===......#",
+          "#...F...............==................................===......#",
+          "#....~~~~~~~~~~~~~~.==................................===......#",
+          "#....~~~~~~~~~~~~~~.==................................===......#",
+          "#....~~O~~~~~~~~~~~.==.............L.................L===......#",
+          "#....~~~~~~~~~~~~~~.=====================================......#",
+          "#....~~~~~~~~~~~~~~.=====================================......#",
+          "#....~~~~~~~~~~~~~~.==................................===......#",
+          "#....~~~~~~~~~~~O~~.==................................===......#",
+          "#....~~~~~~O~~~~~~~.==................................===......#",
+          "#...F~~~~~~~~~~~~~~F==................................===......#",
+          "#...................==.............L.................L===......#",
+          "#...=========================================================..#",
+          "#...=========================================================..#",
+          "#..............................===.............................#",
+          "#......F......F.......F.......L===L.......F.......F......F.....#",
+          "#..............................===.............................#",
+          "#.............................L===L............................#",
+          "###############################===##############################"
         ],
         "spawn": {
-          "x": 24,
-          "y": 27
+          "x": 32,
+          "y": 37
         },
         "portal": null,
         "warps": [
           {
-            "x": 23,
-            "y": 29,
+            "x": 31,
+            "y": 39,
             "toZone": 1,
             "toX": 37,
             "toY": 7,
@@ -7107,8 +7499,8 @@ window.RPG_COURSES = [
             "label": "Ra ZONE 1"
           },
           {
-            "x": 24,
-            "y": 29,
+            "x": 32,
+            "y": 39,
             "toZone": 1,
             "toX": 37,
             "toY": 7,
@@ -7116,140 +7508,230 @@ window.RPG_COURSES = [
             "label": "Ra ZONE 1"
           },
           {
-            "x": 25,
-            "y": 29,
+            "x": 33,
+            "y": 39,
             "toZone": 1,
             "toX": 37,
             "toY": 7,
             "toDir": "down",
             "label": "Ra ZONE 1"
+          },
+          {
+            "x": 49,
+            "y": 15,
+            "toZone": 94,
+            "toX": 2,
+            "toY": 14,
+            "toDir": "up",
+            "label": "Vào Nhà Ma 16-Bit"
           }
         ],
         "structures": [
           {
             "kind": "ferris_wheel",
-            "x": 5,
+            "x": 4,
             "y": 2,
             "w": 8,
             "h": 8
           },
           {
+            "kind": "pirate_ship",
+            "x": 15,
+            "y": 3,
+            "w": 6,
+            "h": 5
+          },
+          {
             "kind": "coaster_station",
-            "x": 21,
+            "x": 26,
             "y": 3,
             "w": 5,
             "h": 3
           },
           {
             "kind": "carousel",
-            "x": 35,
+            "x": 36,
             "y": 3,
             "w": 7,
             "h": 6
           },
           {
-            "kind": "firework",
-            "x": 15,
-            "y": 9,
-            "w": 2,
-            "h": 1
+            "kind": "drop_tower",
+            "x": 48,
+            "y": 2,
+            "w": 4,
+            "h": 7
           },
           {
-            "kind": "firework",
-            "x": 31,
-            "y": 9,
-            "w": 2,
-            "h": 1
-          },
-          {
-            "kind": "fountain",
-            "x": 23,
+            "kind": "bumper_arena",
+            "x": 5,
             "y": 12,
+            "w": 8,
+            "h": 5,
+            "walkable": true
+          },
+          {
+            "kind": "firework",
+            "x": 20,
+            "y": 11,
             "w": 2,
-            "h": 2
+            "h": 1
+          },
+          {
+            "kind": "firework",
+            "x": 41,
+            "y": 11,
+            "w": 2,
+            "h": 1
           },
           {
             "kind": "popcorn_cart",
-            "x": 18,
-            "y": 12,
+            "x": 16,
+            "y": 14,
             "w": 2,
             "h": 2
           },
           {
-            "kind": "vending",
+            "kind": "fountain",
+            "x": 21,
+            "y": 14,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "kind": "dj_booth",
+            "x": 30,
+            "y": 13,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "kind": "disco_floor",
             "x": 29,
-            "y": 12,
+            "y": 15,
+            "w": 6,
+            "h": 4,
+            "walkable": true
+          },
+          {
+            "kind": "vending",
+            "x": 39,
+            "y": 14,
             "w": 1,
             "h": 2
           },
           {
+            "kind": "haunted_house",
+            "x": 47,
+            "y": 12,
+            "w": 5,
+            "h": 4,
+            "doorX": 49,
+            "doorY": 15
+          },
+          {
             "kind": "bench",
-            "x": 14,
-            "y": 15,
+            "x": 16,
+            "y": 18,
             "w": 2,
             "h": 1,
             "walkable": true
           },
           {
             "kind": "bench",
-            "x": 32,
-            "y": 15,
+            "x": 22,
+            "y": 18,
             "w": 2,
             "h": 1,
             "walkable": true
           },
           {
             "kind": "bench",
-            "x": 20,
-            "y": 15,
+            "x": 39,
+            "y": 18,
             "w": 2,
             "h": 1,
             "walkable": true
           },
           {
             "kind": "bench",
-            "x": 27,
-            "y": 15,
+            "x": 46,
+            "y": 18,
             "w": 2,
             "h": 1,
             "walkable": true
+          },
+          {
+            "kind": "swan_dock",
+            "x": 10,
+            "y": 21,
+            "w": 3,
+            "h": 2
           },
           {
             "kind": "booth_mole",
-            "x": 6,
-            "y": 20,
+            "x": 23,
+            "y": 23,
             "w": 3,
             "h": 2
           },
           {
             "kind": "booth_claw",
-            "x": 15,
-            "y": 20,
+            "x": 31,
+            "y": 23,
             "w": 3,
             "h": 2
           },
           {
             "kind": "booth_wheel",
-            "x": 30,
-            "y": 20,
+            "x": 39,
+            "y": 23,
             "w": 3,
             "h": 2
           },
           {
             "kind": "booth_shoot",
-            "x": 39,
-            "y": 20,
+            "x": 47,
+            "y": 23,
             "w": 3,
             "h": 2
+          },
+          {
+            "kind": "booth_hoops",
+            "x": 23,
+            "y": 29,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "kind": "booth_punch",
+            "x": 31,
+            "y": 29,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "kind": "booth_arcade",
+            "x": 38,
+            "y": 29,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "kind": "firework",
+            "x": 48,
+            "y": 29,
+            "w": 2,
+            "h": 1
           }
         ],
-        "signText": "🎡 Chào mừng đến SGU LAND! Lên Đu Quay, Tàu Lượn, Ngựa Gỗ ở phía Bắc hoặc chơi 4 Mini-Game kiếm Xu ở khu Hội Chợ phía Nam!",
+        "signText": "🎡 Chào mừng đến SGU LAND 64x40! Phía Bắc: Đu Quay, Tàu Cướp Biển, Tàu Lượn, Ngựa Gỗ, Tháp Rơi Tự Do • Trung Tâm: Xe Điện Đụng, Sàn Disco Audition, Nhà Ma 16-Bit • Tây Nam: Bến Đạp Vịt • Phía Nam: 7 Gian Hàng Hội Chợ & Arcade 2P!",
         "npcs": [
           {
             "id": "npc_park_host",
             "name": "Chú Hề SGU Land",
-            "x": 21,
-            "y": 25,
+            "x": 28,
+            "y": 35,
             "isShop": false,
             "spriteCfg": {
               "skin": "#fff1f2",
@@ -7264,11 +7746,102 @@ window.RPG_COURSES = [
               "boots": "#facc15",
               "accent": "#38bdf8"
             },
-            "intro": "Chào mừng tới Công Viên Giải Trí SGU Land! 🎡 Phía trên có Đu Quay Khổng Lồ 12 cabin, Ga Tàu Lượn chạy vòng quanh TOÀN BỘ công viên & Ngựa Gỗ Hoàng Gia; phía Nam có 4 gian hàng giải trí đua kỷ lục & gắp thú sưu tầm nhé!",
-            "knowledgeTitle": "Bản Đồ Trò Chơi SGU Land",
-            "knowledgeHtml": "• <strong>Phía Bắc:</strong> 🎡 Vòng Đu Quay Khổng Lồ, 🎢 Tàu Lượn Siêu Tốc, 🎠 Vòng Xoay Ngựa Gỗ (click vào để ngồi chơi!).<br>• <strong>Trung Tâm:</strong> ⛲ Đài Phun Nước, 🍿 Xe Bắp Rang, 🥤 Máy Bán Nước, 🎆 2 Bệ Pháo Hoa.<br>• <strong>Phía Nam:</strong> 4 Gian Hàng Mini-Game: 🔨 Đập Bug, 🕹️ Máy Gắp Thú, 🎰 Vòng Quay May Mắn, 🎯 Bắn Bóng Bay!"
+            "intro": "Chào mừng tới SGU LAND bản Đại Tiệc 64x40! 🎡 Mới mở thêm 🏴‍☠️ Tàu Cướp Biển, 🗼 Tháp Rơi Tự Do, 🚗 Sân Xe Điện Đụng, 💃 Sàn Disco Audition, 🦢 Đạp Vịt Thiên Nga, 👻 Nhà Ma 16-Bit, 🏀 Bóng Rổ, 🥊 Máy Đấm Đo Lực & 🎮 Arcade 2P đấu Caro/Oẳn Tù Tì chung với đồng đội đó!",
+            "knowledgeTitle": "Bản Đồ Đại Tiệc SGU Land (64x40)",
+            "knowledgeHtml": "• <strong>Dãy Cảm Giác Mạnh (Bắc):</strong> 🎡 Đu Quay Khổng Lồ, 🏴‍☠️ Tàu Cướp Biển, 🎢 Tàu Lượn Vòng Quanh Công Viên, 🎠 Ngựa Gỗ Hoàng Gia, 🗼 Tháp Rơi Tự Do.<br>• <strong>Quảng Trường Trung Tâm:</strong> 🚗 Sân Xe Điện Đụng (đi thẳng vào lái & đụng bạn bè!), 💃 Sàn Nhảy Disco LED + 🎧 DJ Audition, 👻 Nhà Ma 16-Bit (mê cung đèn pin!), 🍿 Bắp Rang & 🎆 Pháo Hoa.<br>• <strong>Hồ Thiên Nga (Tây Nam):</strong> 🦢 Bến Đạp Vịt Thiên Nga lượn vòng hồ.<br>• <strong>Phố Hội Chợ (Nam):</strong> 🔨 Đập Bug, 🕹️ Gắp Thú, 🎰 Vòng Quay, 🎯 Bắn Bóng, 🏀 Bóng Rổ, 🥊 Đo Lực & 🎮 Arcade 2P (Cờ Caro & Oẳn Tù Tì Realtime!)."
           }
         ],
+        "boss": null,
+        "wild": null
+      },
+      {
+        "id": 94,
+        "code": "NHÀ MA",
+        "name": "Nhà Ma 16-Bit SGU Land",
+        "badgeName": "",
+        "isIndoor": true,
+        "isHauntedRoom": true,
+        "biome": "indoor",
+        "particle": "none",
+        "story": {
+          "chapter": "👻 NHÀ MA 16-BIT — MÊ CUNG ĐÈN PIN!",
+          "crisis": "Bóng tối bao trùm! Chỉ có vòng ánh sáng đèn pin quanh người bạn và 3 con ma pixel đang lảng vảng hù \"BÙ!\" khắp hành lang!",
+          "whyWild": "Tìm lối thoát EXIT màu xanh lá ở góc Đông Bắc (trên cùng bên phải) nhanh nhất có thể để lập Kỷ Lục Thoát Hiểm!",
+          "whyBoss": "Hoặc đi xuống cửa EXIT phía Nam (2,15) nếu muốn quay ra SGU Land sớm!"
+        },
+        "theme": {
+          "grass": "#1e1b2e",
+          "grass2": "#1e1b2e",
+          "grassHi": "#312e81",
+          "grassSh": "#0f172a",
+          "path": "#26213b",
+          "pathBorder": "#581c87",
+          "tree": "#3b0764",
+          "treeTop": "#581c87",
+          "water": "#0f172a",
+          "waterDeep": "#020617",
+          "flower": "#f97316",
+          "skyTop": "#020617",
+          "skyBot": "#1e1b4b",
+          "ground": "#1e1b2e"
+        },
+        "map": [
+          "WWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWEEW",
+          "WWW.....PWWWWW.......W",
+          "WWW.WWWWWWWWWW.WWWW..W",
+          "WWW............WWWW..W",
+          "WWWWWWWWWW.WWW.WWWP..W",
+          "WWWWWWWWWW.WWW.WWWW..W",
+          "WW.........WWW.WWWWWWW",
+          "WW.WWW.WWW.WWW.W....WW",
+          "WW.WWW.WWW.WWW.WPWW.WW",
+          "WW.WWW.PWW.WWW.WWWW.WW",
+          "WW.WWWWWWWWWWW.WWWW.WW",
+          "WW..................WW",
+          "WW..PWWWWWWWWWWWWWWWWW",
+          "WW..WWWWWWWWWWWWWWWWWW",
+          "WWEWWWWWWWWWWWWWWWWWWW"
+        ],
+        "spawn": {
+          "x": 2,
+          "y": 14
+        },
+        "portal": null,
+        "warps": [
+          {
+            "x": 19,
+            "y": 1,
+            "toZone": 95,
+            "toX": 49,
+            "toY": 16,
+            "toDir": "down",
+            "label": "Thoát Nhà Ma (Thắng!)",
+            "isHauntedWin": true
+          },
+          {
+            "x": 20,
+            "y": 1,
+            "toZone": 95,
+            "toX": 49,
+            "toY": 16,
+            "toDir": "down",
+            "label": "Thoát Nhà Ma (Thắng!)",
+            "isHauntedWin": true
+          },
+          {
+            "x": 2,
+            "y": 15,
+            "toZone": 95,
+            "toX": 49,
+            "toY": 16,
+            "toDir": "down",
+            "label": "Quay ra SGU Land"
+          }
+        ],
+        "structures": [],
+        "signText": "👻 Mê cung Nhà Ma 16-Bit! Tìm cửa EXIT góc Đông Bắc để lập kỷ lục!",
+        "npcs": [],
         "boss": null,
         "wild": null
       },
@@ -7564,8 +8137,8 @@ window.RPG_COURSES = [
             "x": 37,
             "y": 6,
             "toZone": 95,
-            "toX": 24,
-            "toY": 27,
+            "toX": 32,
+            "toY": 37,
             "toDir": "up",
             "label": "Vào Công Viên SGU Land"
           }
@@ -10083,10 +10656,10 @@ window.RPG_COURSES = [
         "biome": "village",
         "particle": "petal",
         "story": {
-          "chapter": "🎡 CÔNG VIÊN GIẢI TRÍ SGU LAND (MIỄN PHÍ CHO CẢ NHÓM!)",
-          "crisis": "Khu vui chơi giải trí 16-bit mở cửa tự do cho cả 4 thành viên xả stress sau giờ ôn thi: Tàu Lượn Siêu Tốc chạy vòng quanh TOÀN BỘ Zone, Đu Quay Khổng Lồ 12 cabin, Ngựa Gỗ Hoàng Gia & 4 Gian Hàng Mini-Game giải trí!",
-          "whyWild": "Click hoặc bấm Space vào 🎡 Đu Quay Khổng Lồ, 🎢 Ga Tàu Lượn Vòng Zone, 🎠 Ngựa Gỗ Hoàng Gia, 🍿 Bắp Rang & 🎆 Pháo Hoa!",
-          "whyBoss": "Chơi xả stress ở 4 gian hàng Hội Chợ phía Nam: 🔨 Đập Bug & 🎯 Bắn Bóng Bay (đua kỷ lục), 🕹️ Gắp Thú sưu tầm & 🎰 Vòng Quay vật phẩm!"
+          "chapter": "🎡 CÔNG VIÊN GIẢI TRÍ SGU LAND (64x40 SIÊU RỘNG • 14 TRÒ CHƠI!)",
+          "crisis": "Khu vui chơi 16-bit mở rộng 64x40 với đầy đủ cảm giác mạnh & giải trí cùng bạn bè: Đu Quay Khổng Lồ, Tàu Cướp Biển, Tàu Lượn Vòng Quanh Công Viên, Ngựa Gỗ Hoàng Gia, Tháp Rơi Tự Do, Xe Điện Đụng, Sàn Disco Audition, Đạp Vịt Thiên Nga, Nhà Ma 16-Bit & Góc Arcade 2 Người Chơi Realtime!",
+          "whyWild": "Click hoặc bấm Space vào bất kỳ trò chơi nào! Lái Xe Điện Đụng, nhảy Disco LED, ngồi Tàu Cướp Biển, Tháp Rơi Tự Do, Đạp Vịt hoặc vào Nhà Ma 16-Bit!",
+          "whyBoss": "Khu Hội Chợ phía Nam có 7 gian hàng: 🔨 Đập Bug, 🕹️ Gắp Thú, 🎰 Vòng Quay, 🎯 Bắn Bóng, 🏀 Ném Bóng Rổ, 🥊 Máy Đấm Đo Lực & 🎮 Arcade 2P (Cờ Caro • Oẳn Tù Tì)!"
         },
         "theme": {
           "grass": "#86efac",
@@ -10111,46 +10684,56 @@ window.RPG_COURSES = [
           "ground": "#86efac"
         },
         "map": [
-          "################################################",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#..............................................#",
-          "#.............F..................F.............#",
-          "#..L.........L....................L.........L..#",
-          "#...========================================...#",
-          "#...........=....L=============L...=...........#",
-          "#.~~~~~.....=.....=============....=.....~~~~~.#",
-          "#.~~O~~.....=.....=============....=.....~~~~~.#",
-          "#.~~~~~.....=.....=============....=.....~~O~~.#",
-          "#.~~~~~.....=.....=============....=.....~~~~~.#",
-          "#..........L=.....=============....=L..........#",
-          "#...========================================...#",
-          "#..F........=.........=====........=........F..#",
-          "#...........=.........=====........=...........#",
-          "#...........=.........=====........=...........#",
-          "#...........=.........=====........=...........#",
-          "#...........=.........=====........=...........#",
-          "#...========================================...#",
-          "#..........L..........=====.........L..........#",
-          "#.....................=====....................#",
-          "#.......F......F......=====.....F.......F......#",
-          "#....................L=====L...................#",
-          "#.....................=====....................#",
-          "#######################===######################"
+          "################################################################",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#............F....................F..........F.................#",
+          "#..............................................................#",
+          "#..............................................................#",
+          "#..L.........L..........L.........L..........L........L.....L..#",
+          "#..==========================================================..#",
+          "#.............==.........===........==.......==................#",
+          "#..F..........==.........===........==.......==.......F........#",
+          "#.............==============........===========..........~~~~~.#",
+          "#.............==============........===========..........~~~~~.#",
+          "#.............==============........===========..........~~O~~.#",
+          "#..F..........==============........===========.......F..~~~~~.#",
+          "#.............==============........===========..........~~~~~.#",
+          "#.............==============........===========..........~~~~~.#",
+          "#.............==============........===========........L.......#",
+          "#..==========================================================..#",
+          "#...................==................................===......#",
+          "#...F...............==................................===......#",
+          "#....~~~~~~~~~~~~~~.==................................===......#",
+          "#....~~~~~~~~~~~~~~.==................................===......#",
+          "#....~~O~~~~~~~~~~~.==.............L.................L===......#",
+          "#....~~~~~~~~~~~~~~.=====================================......#",
+          "#....~~~~~~~~~~~~~~.=====================================......#",
+          "#....~~~~~~~~~~~~~~.==................................===......#",
+          "#....~~~~~~~~~~~O~~.==................................===......#",
+          "#....~~~~~~O~~~~~~~.==................................===......#",
+          "#...F~~~~~~~~~~~~~~F==................................===......#",
+          "#...................==.............L.................L===......#",
+          "#...=========================================================..#",
+          "#...=========================================================..#",
+          "#..............................===.............................#",
+          "#......F......F.......F.......L===L.......F.......F......F.....#",
+          "#..............................===.............................#",
+          "#.............................L===L............................#",
+          "###############################===##############################"
         ],
         "spawn": {
-          "x": 24,
-          "y": 27
+          "x": 32,
+          "y": 37
         },
         "portal": null,
         "warps": [
           {
-            "x": 23,
-            "y": 29,
+            "x": 31,
+            "y": 39,
             "toZone": 1,
             "toX": 37,
             "toY": 7,
@@ -10158,8 +10741,8 @@ window.RPG_COURSES = [
             "label": "Ra ZONE 1"
           },
           {
-            "x": 24,
-            "y": 29,
+            "x": 32,
+            "y": 39,
             "toZone": 1,
             "toX": 37,
             "toY": 7,
@@ -10167,140 +10750,230 @@ window.RPG_COURSES = [
             "label": "Ra ZONE 1"
           },
           {
-            "x": 25,
-            "y": 29,
+            "x": 33,
+            "y": 39,
             "toZone": 1,
             "toX": 37,
             "toY": 7,
             "toDir": "down",
             "label": "Ra ZONE 1"
+          },
+          {
+            "x": 49,
+            "y": 15,
+            "toZone": 94,
+            "toX": 2,
+            "toY": 14,
+            "toDir": "up",
+            "label": "Vào Nhà Ma 16-Bit"
           }
         ],
         "structures": [
           {
             "kind": "ferris_wheel",
-            "x": 5,
+            "x": 4,
             "y": 2,
             "w": 8,
             "h": 8
           },
           {
+            "kind": "pirate_ship",
+            "x": 15,
+            "y": 3,
+            "w": 6,
+            "h": 5
+          },
+          {
             "kind": "coaster_station",
-            "x": 21,
+            "x": 26,
             "y": 3,
             "w": 5,
             "h": 3
           },
           {
             "kind": "carousel",
-            "x": 35,
+            "x": 36,
             "y": 3,
             "w": 7,
             "h": 6
           },
           {
-            "kind": "firework",
-            "x": 15,
-            "y": 9,
-            "w": 2,
-            "h": 1
+            "kind": "drop_tower",
+            "x": 48,
+            "y": 2,
+            "w": 4,
+            "h": 7
           },
           {
-            "kind": "firework",
-            "x": 31,
-            "y": 9,
-            "w": 2,
-            "h": 1
-          },
-          {
-            "kind": "fountain",
-            "x": 23,
+            "kind": "bumper_arena",
+            "x": 5,
             "y": 12,
+            "w": 8,
+            "h": 5,
+            "walkable": true
+          },
+          {
+            "kind": "firework",
+            "x": 20,
+            "y": 11,
             "w": 2,
-            "h": 2
+            "h": 1
+          },
+          {
+            "kind": "firework",
+            "x": 41,
+            "y": 11,
+            "w": 2,
+            "h": 1
           },
           {
             "kind": "popcorn_cart",
-            "x": 18,
-            "y": 12,
+            "x": 16,
+            "y": 14,
             "w": 2,
             "h": 2
           },
           {
-            "kind": "vending",
+            "kind": "fountain",
+            "x": 21,
+            "y": 14,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "kind": "dj_booth",
+            "x": 30,
+            "y": 13,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "kind": "disco_floor",
             "x": 29,
-            "y": 12,
+            "y": 15,
+            "w": 6,
+            "h": 4,
+            "walkable": true
+          },
+          {
+            "kind": "vending",
+            "x": 39,
+            "y": 14,
             "w": 1,
             "h": 2
           },
           {
+            "kind": "haunted_house",
+            "x": 47,
+            "y": 12,
+            "w": 5,
+            "h": 4,
+            "doorX": 49,
+            "doorY": 15
+          },
+          {
             "kind": "bench",
-            "x": 14,
-            "y": 15,
+            "x": 16,
+            "y": 18,
             "w": 2,
             "h": 1,
             "walkable": true
           },
           {
             "kind": "bench",
-            "x": 32,
-            "y": 15,
+            "x": 22,
+            "y": 18,
             "w": 2,
             "h": 1,
             "walkable": true
           },
           {
             "kind": "bench",
-            "x": 20,
-            "y": 15,
+            "x": 39,
+            "y": 18,
             "w": 2,
             "h": 1,
             "walkable": true
           },
           {
             "kind": "bench",
-            "x": 27,
-            "y": 15,
+            "x": 46,
+            "y": 18,
             "w": 2,
             "h": 1,
             "walkable": true
+          },
+          {
+            "kind": "swan_dock",
+            "x": 10,
+            "y": 21,
+            "w": 3,
+            "h": 2
           },
           {
             "kind": "booth_mole",
-            "x": 6,
-            "y": 20,
+            "x": 23,
+            "y": 23,
             "w": 3,
             "h": 2
           },
           {
             "kind": "booth_claw",
-            "x": 15,
-            "y": 20,
+            "x": 31,
+            "y": 23,
             "w": 3,
             "h": 2
           },
           {
             "kind": "booth_wheel",
-            "x": 30,
-            "y": 20,
+            "x": 39,
+            "y": 23,
             "w": 3,
             "h": 2
           },
           {
             "kind": "booth_shoot",
-            "x": 39,
-            "y": 20,
+            "x": 47,
+            "y": 23,
             "w": 3,
             "h": 2
+          },
+          {
+            "kind": "booth_hoops",
+            "x": 23,
+            "y": 29,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "kind": "booth_punch",
+            "x": 31,
+            "y": 29,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "kind": "booth_arcade",
+            "x": 38,
+            "y": 29,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "kind": "firework",
+            "x": 48,
+            "y": 29,
+            "w": 2,
+            "h": 1
           }
         ],
-        "signText": "🎡 Chào mừng đến SGU LAND! Lên Đu Quay, Tàu Lượn, Ngựa Gỗ ở phía Bắc hoặc chơi 4 Mini-Game kiếm Xu ở khu Hội Chợ phía Nam!",
+        "signText": "🎡 Chào mừng đến SGU LAND 64x40! Phía Bắc: Đu Quay, Tàu Cướp Biển, Tàu Lượn, Ngựa Gỗ, Tháp Rơi Tự Do • Trung Tâm: Xe Điện Đụng, Sàn Disco Audition, Nhà Ma 16-Bit • Tây Nam: Bến Đạp Vịt • Phía Nam: 7 Gian Hàng Hội Chợ & Arcade 2P!",
         "npcs": [
           {
             "id": "npc_park_host",
             "name": "Chú Hề SGU Land",
-            "x": 21,
-            "y": 25,
+            "x": 28,
+            "y": 35,
             "isShop": false,
             "spriteCfg": {
               "skin": "#fff1f2",
@@ -10315,11 +10988,102 @@ window.RPG_COURSES = [
               "boots": "#facc15",
               "accent": "#38bdf8"
             },
-            "intro": "Chào mừng tới Công Viên Giải Trí SGU Land! 🎡 Phía trên có Đu Quay Khổng Lồ 12 cabin, Ga Tàu Lượn chạy vòng quanh TOÀN BỘ công viên & Ngựa Gỗ Hoàng Gia; phía Nam có 4 gian hàng giải trí đua kỷ lục & gắp thú sưu tầm nhé!",
-            "knowledgeTitle": "Bản Đồ Trò Chơi SGU Land",
-            "knowledgeHtml": "• <strong>Phía Bắc:</strong> 🎡 Vòng Đu Quay Khổng Lồ, 🎢 Tàu Lượn Siêu Tốc, 🎠 Vòng Xoay Ngựa Gỗ (click vào để ngồi chơi!).<br>• <strong>Trung Tâm:</strong> ⛲ Đài Phun Nước, 🍿 Xe Bắp Rang, 🥤 Máy Bán Nước, 🎆 2 Bệ Pháo Hoa.<br>• <strong>Phía Nam:</strong> 4 Gian Hàng Mini-Game: 🔨 Đập Bug, 🕹️ Máy Gắp Thú, 🎰 Vòng Quay May Mắn, 🎯 Bắn Bóng Bay!"
+            "intro": "Chào mừng tới SGU LAND bản Đại Tiệc 64x40! 🎡 Mới mở thêm 🏴‍☠️ Tàu Cướp Biển, 🗼 Tháp Rơi Tự Do, 🚗 Sân Xe Điện Đụng, 💃 Sàn Disco Audition, 🦢 Đạp Vịt Thiên Nga, 👻 Nhà Ma 16-Bit, 🏀 Bóng Rổ, 🥊 Máy Đấm Đo Lực & 🎮 Arcade 2P đấu Caro/Oẳn Tù Tì chung với đồng đội đó!",
+            "knowledgeTitle": "Bản Đồ Đại Tiệc SGU Land (64x40)",
+            "knowledgeHtml": "• <strong>Dãy Cảm Giác Mạnh (Bắc):</strong> 🎡 Đu Quay Khổng Lồ, 🏴‍☠️ Tàu Cướp Biển, 🎢 Tàu Lượn Vòng Quanh Công Viên, 🎠 Ngựa Gỗ Hoàng Gia, 🗼 Tháp Rơi Tự Do.<br>• <strong>Quảng Trường Trung Tâm:</strong> 🚗 Sân Xe Điện Đụng (đi thẳng vào lái & đụng bạn bè!), 💃 Sàn Nhảy Disco LED + 🎧 DJ Audition, 👻 Nhà Ma 16-Bit (mê cung đèn pin!), 🍿 Bắp Rang & 🎆 Pháo Hoa.<br>• <strong>Hồ Thiên Nga (Tây Nam):</strong> 🦢 Bến Đạp Vịt Thiên Nga lượn vòng hồ.<br>• <strong>Phố Hội Chợ (Nam):</strong> 🔨 Đập Bug, 🕹️ Gắp Thú, 🎰 Vòng Quay, 🎯 Bắn Bóng, 🏀 Bóng Rổ, 🥊 Đo Lực & 🎮 Arcade 2P (Cờ Caro & Oẳn Tù Tì Realtime!)."
           }
         ],
+        "boss": null,
+        "wild": null
+      },
+      {
+        "id": 94,
+        "code": "NHÀ MA",
+        "name": "Nhà Ma 16-Bit SGU Land",
+        "badgeName": "",
+        "isIndoor": true,
+        "isHauntedRoom": true,
+        "biome": "indoor",
+        "particle": "none",
+        "story": {
+          "chapter": "👻 NHÀ MA 16-BIT — MÊ CUNG ĐÈN PIN!",
+          "crisis": "Bóng tối bao trùm! Chỉ có vòng ánh sáng đèn pin quanh người bạn và 3 con ma pixel đang lảng vảng hù \"BÙ!\" khắp hành lang!",
+          "whyWild": "Tìm lối thoát EXIT màu xanh lá ở góc Đông Bắc (trên cùng bên phải) nhanh nhất có thể để lập Kỷ Lục Thoát Hiểm!",
+          "whyBoss": "Hoặc đi xuống cửa EXIT phía Nam (2,15) nếu muốn quay ra SGU Land sớm!"
+        },
+        "theme": {
+          "grass": "#1e1b2e",
+          "grass2": "#1e1b2e",
+          "grassHi": "#312e81",
+          "grassSh": "#0f172a",
+          "path": "#26213b",
+          "pathBorder": "#581c87",
+          "tree": "#3b0764",
+          "treeTop": "#581c87",
+          "water": "#0f172a",
+          "waterDeep": "#020617",
+          "flower": "#f97316",
+          "skyTop": "#020617",
+          "skyBot": "#1e1b4b",
+          "ground": "#1e1b2e"
+        },
+        "map": [
+          "WWWWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWWWWWWWWWWWWWWEEW",
+          "WWW.....PWWWWW.......W",
+          "WWW.WWWWWWWWWW.WWWW..W",
+          "WWW............WWWW..W",
+          "WWWWWWWWWW.WWW.WWWP..W",
+          "WWWWWWWWWW.WWW.WWWW..W",
+          "WW.........WWW.WWWWWWW",
+          "WW.WWW.WWW.WWW.W....WW",
+          "WW.WWW.WWW.WWW.WPWW.WW",
+          "WW.WWW.PWW.WWW.WWWW.WW",
+          "WW.WWWWWWWWWWW.WWWW.WW",
+          "WW..................WW",
+          "WW..PWWWWWWWWWWWWWWWWW",
+          "WW..WWWWWWWWWWWWWWWWWW",
+          "WWEWWWWWWWWWWWWWWWWWWW"
+        ],
+        "spawn": {
+          "x": 2,
+          "y": 14
+        },
+        "portal": null,
+        "warps": [
+          {
+            "x": 19,
+            "y": 1,
+            "toZone": 95,
+            "toX": 49,
+            "toY": 16,
+            "toDir": "down",
+            "label": "Thoát Nhà Ma (Thắng!)",
+            "isHauntedWin": true
+          },
+          {
+            "x": 20,
+            "y": 1,
+            "toZone": 95,
+            "toX": 49,
+            "toY": 16,
+            "toDir": "down",
+            "label": "Thoát Nhà Ma (Thắng!)",
+            "isHauntedWin": true
+          },
+          {
+            "x": 2,
+            "y": 15,
+            "toZone": 95,
+            "toX": 49,
+            "toY": 16,
+            "toDir": "down",
+            "label": "Quay ra SGU Land"
+          }
+        ],
+        "structures": [],
+        "signText": "👻 Mê cung Nhà Ma 16-Bit! Tìm cửa EXIT góc Đông Bắc để lập kỷ lục!",
+        "npcs": [],
         "boss": null,
         "wild": null
       },
@@ -10616,8 +11380,8 @@ window.RPG_COURSES = [
             "x": 37,
             "y": 6,
             "toZone": 95,
-            "toX": 24,
-            "toY": 27,
+            "toX": 32,
+            "toY": 37,
             "toDir": "up",
             "label": "Vào Công Viên SGU Land"
           }

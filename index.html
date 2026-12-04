@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.6.3-mx8o1rjz" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.6.3-mx8o1rjz" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.6.3-mx8o1rjz" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.6.3-mx8o1rjz" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.6.3-mx8o1rjz" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.6.3-mx8o1rjz" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.6.3-mx8o1rjz" />
+  <link rel="manifest" href="./manifest.json?v=0.7.0-mx8ogir3" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.7.0-mx8ogir3" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.7.0-mx8ogir3" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.7.0-mx8ogir3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.7.0-mx8ogir3" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.7.0-mx8ogir3" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.7.0-mx8ogir3" />
   <script>
-    window.APP_BUILD_ID = "0.6.3-mx8o1rjz";
+    window.APP_BUILD_ID = "0.7.0-mx8ogir3";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2105,7 +2105,7 @@
         <button class="c-btn sm coral" onclick="closeModal('modal-settings');openCoopRaidModal()">🐉 Raid Boss 4P</button>
         <button class="c-btn sm" style="background:#facc15;color:#17152e;" onclick="closeModal('modal-settings');openKahootModal()">🔔 Rung Chuông Vàng</button>
         <button class="c-btn sm blue" onclick="closeModal('modal-settings');openPhotoModeModal()">📸 Chụp Ảnh (K)</button>
-        <button class="c-btn sm" style="background:#ec4899;color:#fff;grid-column:span 3;" onclick="closeModal('modal-settings');warpToZone(95,24,27,'up')">🎡 Vào Ngay Công Viên Giải Trí SGU Land (Đu Quay • Tàu Lượn • 4 Mini-Game!)</button>
+        <button class="c-btn sm" style="background:#ec4899;color:#fff;grid-column:span 3;" onclick="closeModal('modal-settings');warpToZone(95,32,37,'up')">🎡 Vào Ngay Công Viên SGU Land 64x40 (14 Trò Chơi • Nhà Ma • Arcade 2P!)</button>
       </div>
     </div>
 
@@ -2560,6 +2560,17 @@
   </div>
 </div>
 
+<!-- ==================== 2-PLAYER REALTIME ARCADE MODAL (CARO & OẲN TÙ TÌ) ==================== -->
+<div class="modal-bg" id="modal-arcade-2p" style="z-index:57;">
+  <div class="battle-modal small-modal" style="max-width:540px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h2 style="margin:0;font-size:1.06rem;color:#4f46e5;">🎮 GÓC ARCADE 2P • CỜ CARO &amp; OẲN TÙ TÌ</h2>
+      <button class="c-btn sm coral" onclick="closeModal('modal-arcade-2p')">✕</button>
+    </div>
+    <div id="arcade-2p-body"></div>
+  </div>
+</div>
+
 <!-- ==================== SAVE MODAL ==================== -->
 <div class="modal-bg" id="modal-save">
   <div class="battle-modal small-modal">
@@ -2661,17 +2672,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.6.3-mx8o1rjz so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.7.0-mx8ogir3 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.6.3-mx8o1rjz"></script>
-<script src="./courses_data.js?v=0.6.3-mx8o1rjz"></script>
-<script src="./exam_bank.js?v=0.6.3-mx8o1rjz"></script>
-<script src="./member_db_guides.js?v=0.6.3-mx8o1rjz"></script>
-<script src="./code_previews.js?v=0.6.3-mx8o1rjz"></script>
-<script src="./changelog_data.js?v=0.6.3-mx8o1rjz"></script>
-<script src="./world_map_ui.js?v=0.6.3-mx8o1rjz"></script>
-<script src="./locate_files.js?v=0.6.3-mx8o1rjz"></script>
-<script src="./cloze_bank.js?v=0.6.3-mx8o1rjz"></script>
+<script src="./config.js?v=0.7.0-mx8ogir3"></script>
+<script src="./courses_data.js?v=0.7.0-mx8ogir3"></script>
+<script src="./exam_bank.js?v=0.7.0-mx8ogir3"></script>
+<script src="./member_db_guides.js?v=0.7.0-mx8ogir3"></script>
+<script src="./code_previews.js?v=0.7.0-mx8ogir3"></script>
+<script src="./changelog_data.js?v=0.7.0-mx8ogir3"></script>
+<script src="./world_map_ui.js?v=0.7.0-mx8ogir3"></script>
+<script src="./locate_files.js?v=0.7.0-mx8ogir3"></script>
+<script src="./cloze_bank.js?v=0.7.0-mx8ogir3"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -4658,6 +4669,313 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
       ctx.fillStyle = (i % 3 === bl) ? '#ffffff' : cfg.c2;
       ctx.fillRect(sx + 16 + i * 18, sy + 32, 8, 6);
     }
+  } else if (st.kind === 'pirate_ship') {
+    // 6x5 tiles = 192x160 px SWINGING VIKING PIRATE SHIP (Pendulum ±68°!)
+    const w = 6 * S, h = 5 * S;
+    const cx = sx + w / 2, pivotY = sy + 28, baseY = sy + h - 14;
+    const ang = Math.sin(tick * 0.055) * 1.12;
+    const armLen = 84;
+    // Platform dock & shadow
+    ctx.fillStyle = 'rgba(15,23,42,0.28)'; ctx.fillRect(sx + 10, baseY + 2, w - 20, 12);
+    ctx.fillStyle = O; ctx.fillRect(sx + 12, baseY - 8, w - 24, 16);
+    ctx.fillStyle = '#92400e'; ctx.fillRect(sx + 15, baseY - 5, w - 30, 10);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 15, baseY - 5, w - 30, 2);
+    // Back A-Frame Steel Support Legs
+    ctx.strokeStyle = O; ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.moveTo(cx, pivotY); ctx.lineTo(sx + 26, baseY); ctx.moveTo(cx, pivotY); ctx.lineTo(sx + w - 26, baseY); ctx.stroke();
+    ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(cx, pivotY); ctx.lineTo(sx + 26, baseY); ctx.moveTo(cx, pivotY); ctx.lineTo(sx + w - 26, baseY); ctx.stroke();
+    // Swinging Pendulum Arm + Detailed 16-Bit Pirate Galleon!
+    ctx.save();
+    ctx.translate(cx, pivotY);
+    ctx.rotate(ang);
+    // Iron suspension beams
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-22, armLen - 6); ctx.moveTo(0, 0); ctx.lineTo(22, armLen - 6); ctx.stroke();
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-22, armLen - 6); ctx.moveTo(0, 0); ctx.lineTo(22, armLen - 6); ctx.stroke();
+    // Mast & Skull Sail
+    ctx.fillStyle = '#78350f'; ctx.fillRect(-3, armLen - 52, 6, 48);
+    ctx.fillStyle = O; ctx.fillRect(-16, armLen - 48, 32, 24);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(-14, armLen - 46, 28, 20);
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(-5, armLen - 42, 10, 8); ctx.fillRect(-3, armLen - 34, 6, 3); // pixel skull
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(-3, armLen - 39, 2, 2); ctx.fillRect(1, armLen - 39, 2, 2);
+    // Ornate Galleon Hull
+    ctx.fillStyle = O;
+    ctx.beginPath();
+    ctx.moveTo(-54, armLen - 14); ctx.lineTo(-42, armLen + 14); ctx.lineTo(42, armLen + 14); ctx.lineTo(54, armLen - 14);
+    ctx.lineTo(38, armLen - 6); ctx.lineTo(-38, armLen - 6); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#92400e';
+    ctx.beginPath();
+    ctx.moveTo(-48, armLen - 11); ctx.lineTo(-38, armLen + 11); ctx.lineTo(38, armLen + 11); ctx.lineTo(48, armLen - 11);
+    ctx.lineTo(36, armLen - 4); ctx.lineTo(-36, armLen - 4); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#d97706'; ctx.fillRect(-36, armLen - 2, 72, 6);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(-44, armLen - 11, 8, 5); ctx.fillRect(36, armLen - 11, 8, 5); // dragon prow & stern gold
+    // Warm deck lanterns
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(-48, armLen - 16, 5, 5); ctx.fillRect(43, armLen - 16, 5, 5);
+    ctx.restore();
+    // Pivot Hub Cap
+    ctx.fillStyle = O; ctx.beginPath(); ctx.arc(cx, pivotY, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(cx, pivotY, 8, 0, Math.PI * 2); ctx.fill();
+    // Signboard
+    ctx.fillStyle = O; ctx.fillRect(cx - 56, sy + h - 22, 112, 16);
+    ctx.fillStyle = '#1e1b4b'; ctx.fillRect(cx - 54, sy + h - 20, 108, 12);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8.5px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('🏴‍☠️ TÀU CƯỚP BIỂN', cx, sy + h - 11);
+  } else if (st.kind === 'drop_tower') {
+    // 4x7 tiles = 128x224 px THRILL FREEFALL DROP TOWER!
+    const w = 4 * S, h = 7 * S;
+    const cx = sx + w / 2, baseY = sy + h - 18, topY = sy + 18;
+    const stPhase = getDropTowerState(Date.now());
+    const blink = Math.floor(tick / 8) % 2;
+    // Shadow & Base Boarding Platform
+    ctx.fillStyle = 'rgba(15,23,42,0.28)'; ctx.fillRect(sx + 10, baseY + 2, w - 20, 12);
+    ctx.fillStyle = O; ctx.fillRect(sx + 12, baseY - 12, w - 24, 20);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 15, baseY - 9, w - 30, 14);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 15, baseY - 9, w - 30, 3);
+    // Tall Steel Lattice Spire Column
+    ctx.fillStyle = O; ctx.fillRect(cx - 18, topY, 36, baseY - topY - 10);
+    ctx.fillStyle = '#334155'; ctx.fillRect(cx - 15, topY + 2, 30, baseY - topY - 12);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(cx - 10, topY + 4, 20, baseY - topY - 16);
+    // Diagonal X-bracing & Vertical Chase LEDs
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+    for (let y = topY + 8; y < baseY - 26; y += 20) {
+      ctx.beginPath(); ctx.moveTo(cx - 12, y); ctx.lineTo(cx + 12, y + 18); ctx.moveTo(cx + 12, y); ctx.lineTo(cx - 12, y + 18); ctx.stroke();
+      const lit = (Math.floor(y / 20) + Math.floor(tick / 6)) % 3 === 0;
+      ctx.fillStyle = stPhase.phase === 'hold' ? '#ef4444' : (lit ? '#38bdf8' : '#f472b6');
+      ctx.fillRect(cx - 14, y + 6, 3, 5); ctx.fillRect(cx + 11, y + 6, 3, 5);
+    }
+    // Crown Cap & Flashing Aviation Beacon at Peak!
+    ctx.fillStyle = O; ctx.fillRect(cx - 24, topY - 8, 48, 16);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(cx - 21, topY - 5, 42, 10);
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(cx - 2, topY - 22, 4, 15);
+    ctx.fillStyle = blink ? '#ef4444' : '#fef08a';
+    ctx.beginPath(); ctx.arc(cx, topY - 22, 5, 0, Math.PI * 2); ctx.fill();
+    // Moving 6-Seat Safety Gondola Car!
+    const travel = (baseY - 26) - (topY + 14);
+    const carY = Math.round((baseY - 26) - stPhase.normH * travel);
+    ctx.fillStyle = O; ctx.fillRect(cx - 34, carY - 12, 68, 22);
+    ctx.fillStyle = stPhase.phase === 'drop' ? '#f43f5e' : '#facc15';
+    ctx.fillRect(cx - 31, carY - 9, 62, 16);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(cx - 26, carY - 5, 52, 8);
+    // 4 Safety Harness Bars
+    for (let i = 0; i < 4; i++) {
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(cx - 22 + i * 14, carY - 6, 4, 10);
+    }
+    // Signboard
+    ctx.fillStyle = O; ctx.fillRect(cx - 50, baseY - 6, 100, 15);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(cx - 48, baseY - 4, 96, 11);
+    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 8px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('🗼 THÁP RƠI TỰ DO', cx, baseY + 4);
+  } else if (st.kind === 'bumper_arena') {
+    // 8x5 tiles = 256x160 px WALKABLE NEON BUMPER CAR RINK!
+    const w = 8 * S, h = 5 * S;
+    const blink = Math.floor(tick / 10) % 2;
+    ctx.fillStyle = O; ctx.fillRect(sx - 2, sy - 2, w + 4, h + 4);
+    // Metallic checkerboard floor
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 8; c++) {
+        ctx.fillStyle = (r + c) % 2 === 0 ? '#1e293b' : '#273549';
+        ctx.fillRect(sx + c * S, sy + r * S, S, S);
+        ctx.fillStyle = 'rgba(56,189,248,0.08)';
+        ctx.fillRect(sx + c * S + 2, sy + r * S + 2, S - 4, 2);
+      }
+    }
+    // Neon rubber bumper walls with entrance gaps (south & east)
+    ctx.strokeStyle = blink ? '#38bdf8' : '#f472b6'; ctx.lineWidth = 4;
+    ctx.strokeRect(sx + 2, sy + 2, w - 4, h - 4);
+    // Corner disco pylons
+    [[sx + 4, sy + 4], [sx + w - 12, sy + 4], [sx + 4, sy + h - 12], [sx + w - 12, sy + h - 12]].forEach(([pxX, pyY], idx) => {
+      ctx.fillStyle = O; ctx.fillRect(pxX, pyY, 8, 8);
+      ctx.fillStyle = ((idx + blink) % 2 === 0) ? '#facc15' : '#38bdf8'; ctx.fillRect(pxX + 2, pyY + 2, 4, 4);
+    });
+    // Top Neon Sign Arch
+    ctx.fillStyle = O; ctx.fillRect(sx + 38, sy - 14, w - 76, 18);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 40, sy - 12, w - 80, 14);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('🚗 SÂN XE ĐIỆN ĐỤNG (ĐI VÀO ĐỂ LÁI!)', sx + w / 2, sy - 2);
+  } else if (st.kind === 'disco_floor') {
+    // 6x4 tiles = 192x128 px WALKABLE PULSING RAINBOW LED DISCO FLOOR!
+    const w = 6 * S, h = 4 * S;
+    const beat = Math.floor(tick / 12);
+    const palette = ['#ec4899', '#38bdf8', '#a855f7', '#facc15', '#4ade80', '#f97316'];
+    ctx.fillStyle = O; ctx.fillRect(sx - 2, sy - 2, w + 4, h + 4);
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 6; c++) {
+        const col = palette[(r * 2 + c + beat) % palette.length];
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + c * S, sy + r * S, S, S);
+        ctx.fillStyle = col; ctx.globalAlpha = 0.72;
+        ctx.fillRect(sx + c * S + 2, sy + r * S + 2, S - 4, S - 4);
+        ctx.fillStyle = '#ffffff'; ctx.globalAlpha = 0.28;
+        ctx.fillRect(sx + c * S + 4, sy + r * S + 4, S - 10, 4);
+      }
+    }
+    ctx.globalAlpha = 1;
+    // Rotating spotlight beams from corners
+    ctx.fillStyle = 'rgba(255,255,255,0.14)';
+    const beamX = sx + w / 2 + Math.sin(tick * 0.06) * 58;
+    ctx.beginPath(); ctx.moveTo(sx + 4, sy + 4); ctx.lineTo(beamX - 18, sy + h - 6); ctx.lineTo(beamX + 18, sy + h - 6); ctx.closePath(); ctx.fill();
+  } else if (st.kind === 'dj_booth') {
+    // 3x2 tiles = 96x64 px NEON DJ STAGE + THUMPING SPEAKERS!
+    const w = 3 * S, h = 2 * S;
+    const thump = (Math.floor(tick / 8) % 2 === 0) ? 1 : 0;
+    ctx.fillStyle = 'rgba(15,23,42,0.32)'; ctx.fillRect(sx + 4, sy + h - 6, w - 8, 8);
+    // Twin Subwoofer Towers Left & Right
+    [sx + 2, sx + w - 22].forEach(bx => {
+      ctx.fillStyle = O; ctx.fillRect(bx, sy + 10, 20, 46);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(bx + 2, sy + 12, 16, 42);
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.arc(bx + 10, sy + 24, 5 + thump, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(bx + 10, sy + 42, 6 + thump, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ec4899'; ctx.fillRect(bx + 8, sy + 22, 4, 4); ctx.fillStyle = '#38bdf8'; ctx.fillRect(bx + 8, sy + 40, 4, 4);
+    });
+    // Center DJ Console & Equalizer Bars
+    ctx.fillStyle = O; ctx.fillRect(sx + 20, sy + 22, 56, 36);
+    ctx.fillStyle = '#312e81'; ctx.fillRect(sx + 23, sy + 25, 50, 30);
+    // Turntables
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.arc(sx + 36, sy + 33, 8, 0, Math.PI * 2); ctx.arc(sx + 60, sy + 33, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 35, sy + 32, 2, 2); ctx.fillRect(sx + 59, sy + 32, 2, 2);
+    // Animated Neon Equalizer Bars on front
+    for (let i = 0; i < 6; i++) {
+      const bh = 4 + Math.abs(Math.round(Math.sin(tick * 0.25 + i * 1.1) * 9));
+      ctx.fillStyle = i % 2 === 0 ? '#4ade80' : '#f472b6';
+      ctx.fillRect(sx + 26 + i * 8, sy + 53 - bh, 5, bh);
+    }
+    // Overhead Neon Marquee
+    ctx.fillStyle = O; ctx.fillRect(sx + 8, sy + 2, w - 16, 15);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 10, sy + 4, w - 20, 11);
+    ctx.fillStyle = '#f472b6'; ctx.font = 'bold 8.5px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('🎧 DJ AUDITION', sx + w / 2, sy + 12);
+  } else if (st.kind === 'haunted_house') {
+    // 5x4 tiles = 160x128 px SPOOKY 16-BIT VICTORIAN HAUNTED MANSION!
+    const w = 5 * S, h = 4 * S;
+    const flick = Math.floor(tick / 14) % 3 !== 0;
+    ctx.fillStyle = 'rgba(15,23,42,0.42)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 12);
+    // Steep Gothic Purple Mansard Roof & Twin Spires
+    ctx.fillStyle = O;
+    ctx.beginPath(); ctx.moveTo(sx + w / 2, sy - 10); ctx.lineTo(sx + w + 2, sy + 52); ctx.lineTo(sx - 2, sy + 52); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#3b0764';
+    ctx.beginPath(); ctx.moveTo(sx + w / 2, sy - 4); ctx.lineTo(sx + w - 4, sy + 49); ctx.lineTo(sx + 4, sy + 49); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#581c87'; ctx.fillRect(sx + 18, sy + 30, w - 36, 18);
+    // Haunted Manor Facade
+    ctx.fillStyle = O; ctx.fillRect(sx + 6, sy + 50, w - 12, h - 50);
+    ctx.fillStyle = '#1e1b4b'; ctx.fillRect(sx + 10, sy + 54, w - 20, h - 58);
+    ctx.fillStyle = '#312e81'; ctx.fillRect(sx + 10, sy + 54, w - 20, 8);
+    // Glowing Spooky Orange Windows
+    [sx + 20, sx + w - 48].forEach(wx => {
+      ctx.fillStyle = O; ctx.fillRect(wx, sy + 68, 28, 28);
+      ctx.fillStyle = flick ? '#f97316' : '#7c2d12'; ctx.fillRect(wx + 3, sy + 71, 22, 22);
+      ctx.fillStyle = '#fef08a'; if (flick) ctx.fillRect(wx + 6, sy + 74, 8, 8);
+      ctx.fillStyle = O; ctx.fillRect(wx + 13, sy + 71, 2, 22); ctx.fillRect(wx + 3, sy + 81, 22, 2);
+    });
+    // Creepy Arched Entry Door (at doorX = st.x + 2, doorY = st.y + 3)
+    ctx.fillStyle = O; ctx.fillRect(sx + 60, sy + 74, 40, 54);
+    ctx.fillStyle = '#09090b'; ctx.fillRect(sx + 64, sy + 78, 32, 48);
+    ctx.fillStyle = '#a855f7'; ctx.fillRect(sx + 66, sy + 82, 28, 3);
+    // Cute Floating Pixel Ghost bobbing above roof!
+    const gy = sy + 2 + Math.round(Math.sin(tick * 0.1) * 5);
+    ctx.fillStyle = 'rgba(226,232,240,0.88)'; ctx.fillRect(sx + w - 32, gy, 14, 14);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + w - 29, gy + 4, 3, 3); ctx.fillRect(sx + w - 23, gy + 4, 3, 3);
+    // Signboard
+    ctx.fillStyle = O; ctx.fillRect(sx + 24, sy + 26, 112, 18);
+    ctx.fillStyle = '#09090b'; ctx.fillRect(sx + 26, sy + 28, 108, 14);
+    ctx.fillStyle = '#c084fc'; ctx.font = 'bold 9.5px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('👻 NHÀ MA 16-BIT', sx + w / 2, sy + 38);
+  } else if (st.kind === 'swan_dock') {
+    // 3x2 tiles = 96x64 px WOODEN LAGOON PIER + DOCKED SWAN BOAT!
+    const w = 3 * S, h = 2 * S;
+    ctx.fillStyle = 'rgba(15,23,42,0.22)'; ctx.fillRect(sx + 6, sy + h - 4, w - 12, 8);
+    // Wooden pier planks
+    ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 14, w - 8, h - 16);
+    for (let y = 0; y < 5; y++) {
+      ctx.fillStyle = y % 2 === 0 ? '#b45309' : '#d97706';
+      ctx.fillRect(sx + 7, sy + 17 + y * 9, w - 14, 7);
+    }
+    // Mooring posts
+    [sx + 6, sx + w - 14].forEach(pxX => {
+      ctx.fillStyle = O; ctx.fillRect(pxX, sy + 10, 8, 14);
+      ctx.fillStyle = '#fef08a'; ctx.fillRect(pxX + 2, sy + 12, 4, 4);
+    });
+    // Cute Miniature Pixel White Swan waiting at dock
+    const bob = Math.round(Math.sin(tick * 0.12) * 2);
+    ctx.fillStyle = O; ctx.fillRect(sx + 34, sy + 26 + bob, 28, 16);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(sx + 36, sy + 28 + bob, 24, 12);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(sx + 54, sy + 18 + bob, 6, 12);
+    ctx.fillStyle = '#f97316'; ctx.fillRect(sx + 60, sy + 20 + bob, 5, 3);
+    // Pier Banner
+    ctx.fillStyle = O; ctx.fillRect(sx + 8, sy + 1, w - 16, 14);
+    ctx.fillStyle = '#0c4a6e'; ctx.fillRect(sx + 10, sy + 3, w - 20, 10);
+    ctx.fillStyle = '#bae6fd'; ctx.font = 'bold 8.5px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('🦢 BẾN ĐẠP VỊT', sx + w / 2, sy + 11);
+  } else if (st.kind === 'booth_hoops') {
+    // 3x2 tiles = 96x64 px CARNIVAL BASKETBALL HOOPS BOOTH!
+    const w = 3 * S, h = 2 * S;
+    ctx.fillStyle = 'rgba(15,23,42,0.28)'; ctx.fillRect(sx + 4, sy + h - 6, w - 8, 8);
+    ctx.fillStyle = O; ctx.fillRect(sx + 2, sy + 2, w - 4, 22);
+    for (let i = 0; i < 6; i++) {
+      ctx.fillStyle = i % 2 === 0 ? '#ea580c' : '#fef08a';
+      ctx.fillRect(sx + 5 + i * 14, sy + 5, 14, 16);
+    }
+    ctx.fillStyle = O; ctx.fillRect(sx + 6, sy + 22, w - 12, h - 24);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 9, sy + 24, w - 18, 22);
+    // Twin Backboards & Orange Hoops
+    [sx + 20, sx + 54].forEach(hx => {
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(hx, sy + 26, 20, 13);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(hx + 5, sy + 31, 10, 5);
+      ctx.fillStyle = '#f97316'; ctx.fillRect(hx + 5, sy + 37, 10, 2);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(hx + 7, sy + 39, 6, 5);
+    });
+    ctx.fillStyle = '#ea580c'; ctx.fillRect(sx + 9, sy + 46, w - 18, 14);
+    ctx.fillStyle = O; ctx.fillRect(sx + 10, sy + 8, w - 20, 14);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 12, sy + 10, w - 24, 10);
+    ctx.fillStyle = '#fdba74'; ctx.font = 'bold 8.5px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('🏀 BÓNG RỔ', sx + w / 2, sy + 18);
+  } else if (st.kind === 'booth_punch') {
+    // 2x2 tiles = 64x64 px ARCADE BOXING STRENGTH MACHINE!
+    const w = 2 * S, h = 2 * S;
+    const sw = Math.round(Math.sin(tick * 0.1) * 2);
+    ctx.fillStyle = 'rgba(15,23,42,0.3)'; ctx.fillRect(sx + 6, sy + h - 6, w - 12, 8);
+    ctx.fillStyle = O; ctx.fillRect(sx + 8, sy + 2, w - 16, h - 4);
+    ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 11, sy + 5, w - 22, h - 10);
+    // Digital 999 LED Marquee
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 14, sy + 8, w - 28, 14);
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 9px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('999', sx + w / 2, sy + 18);
+    // Hanging Speed Punching Bag
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 14, sy + 24, w - 28, 22);
+    ctx.fillStyle = '#94a3b8'; ctx.fillRect(sx + 31 + sw, sy + 24, 2, 6);
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(sx + 32 + sw, sy + 35, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fca5a5'; ctx.fillRect(sx + 29 + sw, sy + 31, 3, 4);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 7.5px Consolas, monospace';
+    ctx.fillText('🥊 ĐO LỰC', sx + w / 2, sy + 56);
+  } else if (st.kind === 'booth_arcade') {
+    // 4x2 tiles = 128x64 px 2-PLAYER REALTIME ARCADE CABINETS (CARO & RPS!)
+    const w = 4 * S, h = 2 * S;
+    const bl = Math.floor(tick / 9) % 2;
+    ctx.fillStyle = 'rgba(15,23,42,0.32)'; ctx.fillRect(sx + 4, sy + h - 6, w - 8, 8);
+    // Neon Cyber Canopy
+    ctx.fillStyle = O; ctx.fillRect(sx + 2, sy + 2, w - 4, 20);
+    ctx.fillStyle = '#3b0764'; ctx.fillRect(sx + 5, sy + 5, w - 10, 14);
+    ctx.fillStyle = bl ? '#38bdf8' : '#f472b6'; ctx.fillRect(sx + 5, sy + 5, w - 10, 2);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('🎮 ARCADE 2P (CARO • OẲN TÙ TÌ)', sx + w / 2, sy + 15);
+    // Twin Side-by-Side Arcade Cabinets (P1 Cyan & P2 Pink)
+    [sx + 8, sx + 68].forEach((cx0, idx) => {
+      const col = idx === 0 ? '#0284c7' : '#db2777';
+      ctx.fillStyle = O; ctx.fillRect(cx0, sy + 22, 52, 40);
+      ctx.fillStyle = col; ctx.fillRect(cx0 + 3, sy + 24, 46, 36);
+      // Glowing CRT screen
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(cx0 + 7, sy + 27, 38, 18);
+      ctx.fillStyle = idx === 0 ? '#38bdf8' : '#facc15';
+      ctx.font = 'bold 9px Consolas, monospace';
+      ctx.fillText(idx === 0 ? '❌⭕' : '✊✌️', cx0 + 26, sy + 39);
+      // Joystick & Buttons Deck
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(cx0 + 7, sy + 47, 38, 9);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(cx0 + 12, sy + 49, 4, 4);
+      ctx.fillStyle = '#4ade80'; ctx.fillRect(cx0 + 32, sy + 50, 3, 3);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(cx0 + 37, sy + 49, 3, 3);
+    });
   } else if (st.kind === 'exam_hall') {
     // 5x4 tiles = 160x128 px SGU Mock Oral Exam Hall (Phòng Thi Thử)!
     const w = 5 * S, h = 4 * S;
@@ -4716,6 +5034,29 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     ctx.fillStyle = readyCol; ctx.font = 'bold 10px Segoe UI, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText(bossReady ? '⚔️ ĐẤU TRƯỜNG BOSS (MỞ)' : '🔒 CỔNG BOSS (TÍCH LŨY)', sx + w / 2, sy + 14);
   }
+}
+
+// Shared Drop Tower 11-second Thrill Cycle (Climb -> Suspense Hold -> Fast Freefall -> Cushion!)
+function getDropTowerState(nowMs) {
+  const cyc = ((nowMs || Date.now()) % 11000) / 1000; // 0..11s
+  if (cyc < 6.5) {
+    // Slow ratchet climb to peak
+    return { normH: cyc / 6.5, phase: 'climb', altM: Math.round((cyc / 6.5) * 65), speedKmh: 18 };
+  } else if (cyc < 8.0) {
+    // Heart-pounding suspense hold at 65m peak!
+    return { normH: 1.0, phase: 'hold', altM: 65, speedKmh: 0 };
+  } else if (cyc < 8.85) {
+    // Blazing gravity freefall!
+    const t = (cyc - 8.0) / 0.85;
+    const h = Math.max(0, 1 - t * t);
+    return { normH: h, phase: 'drop', altM: Math.round(h * 65), speedKmh: Math.round(35 + t * 95) };
+  } else if (cyc < 9.45) {
+    // Pneumatic air-brake bounce
+    const t = (cyc - 8.85) / 0.6;
+    const h = Math.sin(t * Math.PI) * 0.08;
+    return { normH: h, phase: 'bounce', altM: Math.round(h * 65), speedKmh: 22 };
+  }
+  return { normH: 0, phase: 'dock', altM: 2, speedKmh: 0 };
 }
 
 let _structFadeCv = null;
@@ -4900,6 +5241,7 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
 
   // Indoor room (Home, Classroom, Pet Shop, Aura Shop or Mount Shop): cozy lighting + real-time sky light through windows!
   if (z.isIndoor) {
+    if (z.isHauntedRoom) return dn; // Zone 94 Haunted House uses its own pitch-black flashlight overlay!
     const winX = z.isClassroom ? [2, 12] : ((z.isPetShopRoom || z.isAuraShopRoom || z.isMountShopRoom) ? [2, 10] : [2, 9]);
     const winCol = dn.dark > 0.55
       ? `rgba(15, 23, 72, ${0.45 + dn.dark * 0.35})`
@@ -5011,8 +5353,21 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
           lights.push({ x: sx + 80, y: sy + 40, rad: 120, col: '244,63,94', str: 0.9 });
         } else if (st.kind === 'carousel') {
           lights.push({ x: sx + 112, y: sy + 92, rad: 165, col: '254,240,138', str: 0.95 });
+        } else if (st.kind === 'pirate_ship') {
+          lights.push({ x: sx + 96, y: sy + 80, rad: 155, col: '251,146,60', str: 0.92 });
+        } else if (st.kind === 'drop_tower') {
+          lights.push({ x: sx + 64, y: sy + 40, rad: 120, col: '244,63,94', str: 0.9 });
+          lights.push({ x: sx + 64, y: sy + 140, rad: 135, col: '56,189,248', str: 0.9 });
+        } else if (st.kind === 'bumper_arena') {
+          lights.push({ x: sx + 128, y: sy + 80, rad: 175, col: '56,189,248', str: 0.92 });
+        } else if (st.kind === 'disco_floor' || st.kind === 'dj_booth') {
+          lights.push({ x: sx + 96, y: sy + 64, rad: 165, col: '236,72,153', str: 0.95 });
+        } else if (st.kind === 'haunted_house') {
+          lights.push({ x: sx + 80, y: sy + 72, rad: 115, col: '168,85,247', str: 0.85 });
+        } else if (st.kind === 'swan_dock') {
+          lights.push({ x: sx + 48, y: sy + 32, rad: 96, col: '125,211,252', str: 0.78 });
         } else if (st.kind && st.kind.startsWith('booth_')) {
-          lights.push({ x: sx + 48, y: sy + 32, rad: 78, col: '254,240,138', str: 0.82 });
+          lights.push({ x: sx + (st.w || 3) * 16, y: sy + 32, rad: 88, col: '254,240,138', str: 0.84 });
         } else if (st.kind === 'exam_hall') {
           lights.push({ x: sx + 33, y: sy + 88, rad: 72, col: '254,240,138', str: 0.9 });
           lights.push({ x: sx + 127, y: sy + 88, rad: 72, col: '254,240,138', str: 0.9 });
@@ -6548,6 +6903,7 @@ async function connectMultiplayer() {
       });
     if (typeof registerSocialChannelEvents === 'function') registerSocialChannelEvents(rtChannel);
     if (typeof registerCoopArenaChannelEvents === 'function') registerCoopArenaChannelEvents(rtChannel);
+    if (typeof registerParkArcadeChannelEvents === 'function') registerParkArcadeChannelEvents(rtChannel);
     rtChannel
       .subscribe(async status => {
         if (status === 'SUBSCRIBED') {
@@ -6884,7 +7240,7 @@ function updateHUD() {
 
   const energyPill = document.getElementById('hud-energy');
   const ttlSuffix = (!z.isIndoor && m.nextExpireMs !== null) ? ` (⏳ ${formatEnergyTtl(m.nextExpireMs)})` : '';
-  energyPill.textContent = z.isClassroom ? '🏫 Phòng Thi Thử' : (z.isPetShopRoom ? '🐾 Cửa Hàng Pet' : (z.isAuraShopRoom ? '✨ Tiệm Hào Quang' : (z.isMountShopRoom ? '🛹 Tiệm Phương Tiện' : (z.isParkZone ? '🎡 SGU Land' : (z.isIndoor ? '🏠 Trong Nhà' : `⚡ ${Math.min(m.wildDone, m.wildReq)}/${m.wildReq} Bụi Cỏ${ttlSuffix}`)))));
+  energyPill.textContent = z.isClassroom ? '🏫 Phòng Thi Thử' : (z.isPetShopRoom ? '🐾 Cửa Hàng Pet' : (z.isAuraShopRoom ? '✨ Tiệm Hào Quang' : (z.isMountShopRoom ? '🛹 Tiệm Phương Tiện' : (z.isParkZone ? '🎡 SGU Land' : (z.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (z.isIndoor ? '🏠 Trong Nhà' : `⚡ ${Math.min(m.wildDone, m.wildReq)}/${m.wildReq} Bụi Cỏ${ttlSuffix}`))))));
   energyPill.title = 'Mỗi ⚡ năng lượng bụi cỏ có hiệu lực 8 tiếng kể từ lúc săn để giúp bạn ôn lại kiến thức chống quên!';
 
   const ql = document.getElementById('quest-log');
@@ -6927,10 +7283,18 @@ function updateHUD() {
   } else if (z.isParkZone) {
     ql.innerHTML = `
       ${storyBox}
-      <div>🎡 Phía Bắc: Click vào <strong>Đu Quay Khổng Lồ</strong>, <strong>Tàu Lượn Siêu Tốc</strong>, <strong>Ngựa Gỗ</strong> để ngồi chơi!</div>
-      <div>🎪 Phía Nam: 4 Gian Hàng Mini-Game kiếm Xu: <strong>🔨 Đập Bug</strong>, <strong>🕹️ Gắp Thú</strong>, <strong>🎰 Vòng Quay</strong>, <strong>🎯 Bắn Bóng</strong>!</div>
-      <div>🎆 Trung Tâm: <strong>2 Bệ Pháo Hoa</strong>, <strong>🍿 Xe Bắp Rang</strong>, <strong>⛲ Đài Ước Nguyện</strong> &amp; <strong>Ghế Đá</strong> chụp ảnh (phím K)!</div>
+      <div>🎢 Phía Bắc: <strong>🎡 Đu Quay</strong>, <strong>🏴‍☠️ Tàu Cướp Biển</strong>, <strong>🎢 Tàu Lượn 64×40</strong>, <strong>🎠 Ngựa Gỗ</strong> &amp; <strong>🗼 Tháp Rơi Tự Do</strong>!</div>
+      <div>🚗 Trung Tâm: <strong>🚗 Sân Xe Điện Đụng</strong>, <strong>💃 Sàn Disco LED + 🎧 DJ Audition</strong>, <strong>👻 Nhà Ma 16-Bit</strong> &amp; <strong>🦢 Bến Đạp Vịt</strong>!</div>
+      <div>🎮 Phía Nam: 7 Gian Hàng Hội Chợ: <strong>🔨 Đập Bug</strong>, <strong>🕹️ Gắp Thú</strong>, <strong>🎰 Vòng Quay</strong>, <strong>🎯 Bắn Bóng</strong>, <strong>🏀 Bóng Rổ</strong>, <strong>🥊 Đo Lực</strong> &amp; <strong>🎮 Arcade 2P (Caro/Oẳn Tù Tì)</strong>!</div>
       <div>🚪 Cổng phía Nam quay lại <strong>ZONE 1</strong>.</div>
+    `;
+  } else if (z.isHauntedRoom) {
+    const best = save.parkRecords && save.parkRecords.hauntedBestSec ? `${save.parkRecords.hauntedBestSec.toFixed(1)}s` : 'Chưa có';
+    ql.innerHTML = `
+      ${storyBox}
+      <div>🔦 Đèn pin chỉ soi sáng xung quanh nhân vật — né 3 con ma pixel đang đi tuần!</div>
+      <div>🏆 Kỷ lục thoát hiểm nhanh nhất: <strong>${best}</strong></div>
+      <div>🚪 Tìm cửa <strong>EXIT xanh lá</strong> góc Đông Bắc để thắng (hoặc cửa EXIT phía Nam để ra sớm).</div>
     `;
   } else if (z.isIndoor) {
     const momId = z.npcs[0].id;
@@ -6977,8 +7341,8 @@ function updateHUD() {
     b.className = 'zj-btn' + (zn.id === save.zoneId ? ' active' : '');
     const locked = zn.isPetShopRoom ? (save.unlockedZone < 2) : (zn.isAuraShopRoom ? (save.unlockedZone < 3) : (zn.isMountShopRoom ? (save.unlockedZone < 4) : (!zn.isIndoor && !zn.isParkZone && zn.id > save.unlockedZone)));
     b.disabled = locked;
-    b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isPetShopRoom ? (locked ? '🔒 🐾 Pet Shop (Z2)' : '🐾 Pet Shop (Z2)') : (zn.isAuraShopRoom ? (locked ? '🔒 ✨ Hào Quang (Z3)' : '✨ Hào Quang (Z3)') : (zn.isMountShopRoom ? (locked ? '🔒 🛹 Tiệm Xe (Z4)' : '🛹 Tiệm Xe (Z4)') : (zn.isParkZone ? '🎡 Công Viên SGU Land' : (zn.isIndoor ? '🏠 Phòng Riêng' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' '))))));
-    b.addEventListener('click', () => { closeModal('modal-questmap'); warpToZone(zn.id, zn.spawn.x, zn.spawn.y, (zn.isClassroom || zn.isPetShopRoom || zn.isAuraShopRoom || zn.isMountShopRoom || zn.isParkZone) ? 'up' : (zn.isIndoor ? 'down' : 'right')); });
+    b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isPetShopRoom ? (locked ? '🔒 🐾 Pet Shop (Z2)' : '🐾 Pet Shop (Z2)') : (zn.isAuraShopRoom ? (locked ? '🔒 ✨ Hào Quang (Z3)' : '✨ Hào Quang (Z3)') : (zn.isMountShopRoom ? (locked ? '🔒 🛹 Tiệm Xe (Z4)' : '🛹 Tiệm Xe (Z4)') : (zn.isParkZone ? '🎡 Công Viên SGU Land' : (zn.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (zn.isIndoor ? '🏠 Phòng Riêng' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' ')))))));
+    b.addEventListener('click', () => { closeModal('modal-questmap'); warpToZone(zn.id, zn.spawn.x, zn.spawn.y, (zn.isClassroom || zn.isPetShopRoom || zn.isAuraShopRoom || zn.isMountShopRoom || zn.isParkZone || zn.isHauntedRoom) ? 'up' : (zn.isIndoor ? 'down' : 'right')); });
     zjl.appendChild(b);
   });
 
@@ -7099,9 +7463,14 @@ function spawnStepParticles(wx, wy, terrain, theme) {
   }
 }
 
-function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true) {
+function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true, warpMeta = null) {
   const target = getZones().find(x => x.id === zoneId);
   if (!target || (!target.isIndoor && !target.isParkZone && zoneId > save.unlockedZone) || warping) return;
+  const leavingHauntedWin = Boolean(warpMeta && warpMeta.isHauntedWin && getZone().isHauntedRoom);
+  const hauntedElapsedSec = (leavingHauntedWin && typeof _hauntedEnteredAt !== 'undefined' && _hauntedEnteredAt)
+    ? Math.max(1, (Date.now() - _hauntedEnteredAt) / 1000)
+    : 0;
+  if (typeof _hauntedEnteredAt !== 'undefined') _hauntedEnteredAt = (zoneId === 94) ? Date.now() : 0;
   warping = true; closeDialogue(); clearAutoPath();
   if (playDoorSfx) SFX.door();
   const fade = document.getElementById('fade-overlay');
@@ -7113,9 +7482,19 @@ function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true) {
     save.dir = dir;
     moveAnim.active = false; cam.snap = true;
     stepsSinceWild = 0; tallGrassStreak = 0;
+    if (leavingHauntedWin && hauntedElapsedSec > 0) {
+      if (typeof ensureSaveParkRecords === 'function') ensureSaveParkRecords();
+      const prev = save.parkRecords.hauntedBestSec || 0;
+      const isRec = !prev || hauntedElapsedSec < prev;
+      if (isRec) save.parkRecords.hauntedBestSec = Number(hauntedElapsedSec.toFixed(1));
+      save.xp = (save.xp || 0) + 25;
+      if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+      if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
+      setTimeout(() => showZoneToast(`🏆 THOÁT KHỎI NHÀ MA 16-BIT TRONG ${hauntedElapsedSec.toFixed(1)}s!! ${isRec ? '🔥 KỶ LỤC MỚI!' : ''} (+25 XP)`), 260);
+    }
     persistSave();
     broadcastMyState();
-    showZoneToast(`${target.code} • ${target.name}`);
+    if (!leavingHauntedWin) showZoneToast(`${target.code} • ${target.name}`);
     setTimeout(() => {
       fade.classList.remove('active');
       warping = false;
@@ -7198,6 +7577,7 @@ function isSolid(x, y) {
   else if (z.isPetShopRoom) { if (['W', 'I', 'M', 'P', 'A', 'B', 'T', 'G'].includes(ch)) return true; }
   else if (z.isAuraShopRoom) { if (['W', 'I', 'M', 'P', '1', '2', '3', '4', '5', '6'].includes(ch)) return true; }
   else if (z.isMountShopRoom) { if (['W', 'I', 'M', 'P', '1', '2', '3', '4'].includes(ch)) return true; }
+  else if (z.isHauntedRoom) { if (['W', 'P'].includes(ch)) return true; }
   else if (z.isIndoor) { if (['W', 'I', 'B', 'K', 'S', 'V', 'P'].includes(ch)) return true; }
   else {
     if (['#', '-', 'L', 'T'].includes(ch)) return true;
@@ -7221,7 +7601,7 @@ function startStep(dir) {
 
   if (z.warps) {
     const wp = z.warps.find(w => w.x === nx && w.y === ny);
-    if (wp) { warpToZone(wp.toZone, wp.toX, wp.toY, wp.toDir); return; }
+    if (wp) { warpToZone(wp.toZone, wp.toX, wp.toY, wp.toDir, true, wp); return; }
   }
   if (z.portal && nx === z.portal.x && ny === z.portal.y) {
     const nextZ = getZones().find(x => x.id === z.id + 1);
@@ -7358,10 +7738,11 @@ function interactFront() {
       const mountSt = z.structures.find(st => st.kind === 'shop_mount' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (mountSt) { warpToZone(96, 6, 8, 'up'); return; }
       const parkGateSt = z.structures.find(st => st.kind === 'park_gate' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
-      if (parkGateSt) { warpToZone(95, 24, 27, 'up'); return; }
+      if (parkGateSt) { warpToZone(95, 32, 37, 'up'); return; }
       const raidSt = z.structures.find(st => st.kind === 'raid_altar' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (raidSt && typeof openCoopRaidModal === 'function') { openCoopRaidModal(); return; }
-      const parkSt = z.structures.find(st => ['ferris_wheel', 'coaster_station', 'carousel', 'popcorn_cart', 'booth_mole', 'booth_claw', 'booth_wheel', 'booth_shoot'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
+      const PARK_INTERACT_KINDS = ['ferris_wheel', 'coaster_station', 'carousel', 'pirate_ship', 'drop_tower', 'swan_dock', 'dj_booth', 'haunted_house', 'popcorn_cart', 'booth_mole', 'booth_claw', 'booth_wheel', 'booth_shoot', 'booth_hoops', 'booth_punch', 'booth_arcade'];
+      const parkSt = z.structures.find(st => PARK_INTERACT_KINDS.includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (parkSt && typeof interactParkAttraction === 'function' && interactParkAttraction(parkSt)) return;
       const propSt = z.structures.find(st => ['fountain', 'bench', 'campfire', 'vending', 'firework', 'waypoint'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (propSt && typeof interactWorldProp === 'function' && interactWorldProp(propSt)) return;
@@ -7372,7 +7753,7 @@ function interactFront() {
       if (!z.isIndoor && ch === 'T') { openSimpleDialogue('Bảng Chỉ Dẫn Gỗ', z.signText, ZONE_TILES[z.id].sign); return; }
       if (z.warps) {
         const wp = z.warps.find(w => w.x === cx && w.y === cy);
-        if (wp) { warpToZone(wp.toZone, wp.toX, wp.toY, wp.toDir); return; }
+        if (wp) { warpToZone(wp.toZone, wp.toX, wp.toY, wp.toDir, true, wp); return; }
       }
       if (z.portal && z.portal.x === cx && z.portal.y === cy) {
         const nextZ = getZones().find(x => x.id === z.id + 1);
@@ -7460,7 +7841,7 @@ cv.addEventListener('click', e => {
   if (hitParkGate) {
     const dx = hitParkGate.doorX ?? (hitParkGate.x + 2);
     const dy = hitParkGate.doorY ?? (hitParkGate.y + hitParkGate.h - 1);
-    const onEnterPark = () => { warpToZone(95, 24, 27, 'up'); };
+    const onEnterPark = () => { warpToZone(95, 32, 37, 'up'); };
     addClickRipple(dx, dy, '#ec4899');
     const gPath = findBfsPath(save.px, save.py, dx, dy, false);
     if (gPath === null) { SFX.wrong(); return; }
@@ -7469,13 +7850,16 @@ cv.addEventListener('click', e => {
     return;
   }
 
-  // Detect clicking on SGU Land Rides & Mini-Game Booths!
-  const hitParkRide = z.structures && z.structures.find(st => ['ferris_wheel', 'coaster_station', 'carousel', 'popcorn_cart', 'booth_mole', 'booth_claw', 'booth_wheel', 'booth_shoot'].includes(st.kind) && gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
+  // Detect clicking on SGU Land Rides, Haunted House, DJ Stage & Carnival Mini-Game Booths!
+  const PARK_CLICK_KINDS = ['ferris_wheel', 'coaster_station', 'carousel', 'pirate_ship', 'drop_tower', 'swan_dock', 'dj_booth', 'haunted_house', 'popcorn_cart', 'booth_mole', 'booth_claw', 'booth_wheel', 'booth_shoot', 'booth_hoops', 'booth_punch', 'booth_arcade'];
+  const hitParkRide = z.structures && z.structures.find(st => PARK_CLICK_KINDS.includes(st.kind) && gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
   if (hitParkRide && typeof interactParkAttraction === 'function') {
-    const tx = hitParkRide.x + Math.floor(hitParkRide.w / 2);
-    const ty = hitParkRide.y + hitParkRide.h - 1;
+    const isSwan = hitParkRide.kind === 'swan_dock';
+    const isHaunt = hitParkRide.kind === 'haunted_house';
+    const tx = isHaunt ? (hitParkRide.doorX ?? hitParkRide.x + 2) : (hitParkRide.x + Math.floor(hitParkRide.w / 2));
+    const ty = isSwan ? (hitParkRide.y - 1) : (isHaunt ? (hitParkRide.doorY ?? hitParkRide.y + hitParkRide.h - 1) : (hitParkRide.y + hitParkRide.h - 1));
     addClickRipple(tx, ty, '#ec4899');
-    const rPath = findBfsPath(save.px, save.py, tx, ty, true);
+    const rPath = findBfsPath(save.px, save.py, tx, ty, !(isSwan || isHaunt));
     if (rPath === null) { interactParkAttraction(hitParkRide); return; }
     if (rPath.length === 0) { clearAutoPath(); interactParkAttraction(hitParkRide); return; }
     SFX.step(); autoPath = { steps: rPath, goal: { x: tx, y: ty }, color: '#ec4899', onArrive: () => interactParkAttraction(hitParkRide) };
@@ -7860,6 +8244,14 @@ function drawWorld(dt60 = 1) {
   ctx.fillStyle = z.isIndoor ? '#1c1917' : '#0b1120';
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
 
+  // Brief Drop Tower freefall camera shake!
+  const _hasShake = (window._parkScreenShake || 0) > 0.25;
+  if (_hasShake) {
+    ctx.save();
+    ctx.translate(Math.round((Math.random() - 0.5) * window._parkScreenShake * 2), Math.round((Math.random() - 0.5) * window._parkScreenShake * 2));
+    window._parkScreenShake *= 0.84;
+  }
+
   const startC = Math.max(0, Math.floor(ox / TILE) - 1), endC = Math.min(cols - 1, Math.ceil((ox + VIEW_W) / TILE) + 1);
   const startR = Math.max(0, Math.floor(oy / TILE) - 1), endR = Math.min(rows - 1, Math.ceil((oy + VIEW_H) / TILE) + 1);
 
@@ -7869,6 +8261,8 @@ function drawWorld(dt60 = 1) {
     if (typeof drawAuraShopInteriorRoom === 'function') drawAuraShopInteriorRoom(ctx, z, cols, rows, ox, oy, tick);
   } else if (z.isMountShopRoom) {
     if (typeof drawMountShopInteriorRoom === 'function') drawMountShopInteriorRoom(ctx, z, cols, rows, ox, oy, tick);
+  } else if (z.isHauntedRoom) {
+    if (typeof drawHauntedHouseRoom === 'function') drawHauntedHouseRoom(ctx, z, cols, rows, ox, oy, tick);
   } else if (z.isClassroom) {
     const rx0 = -ox, ry0 = -oy, rw = cols * TILE, rh = rows * TILE;
     ctx.fillStyle = '#0f172a'; ctx.fillRect(rx0 - 8, ry0 - 8, rw + 16, rh + 16);
@@ -7993,9 +8387,10 @@ function drawWorld(dt60 = 1) {
     }
   }
 
-  // Layer 3.5: Speed-Boost Pads + Full-Perimeter Park Coaster + Click-to-Walk Planned Route Highlight!
+  // Layer 3.5: Speed-Boost Pads + Full-Perimeter Park Coaster + Bumper Arena AI Cars + Click-to-Walk Route!
   if (typeof drawBoulevardBoostPads === 'function') drawBoulevardBoostPads(ctx, z, ox, oy, tick, TILE);
   if (z.isParkZone && typeof drawParkPerimeterCoaster === 'function') drawParkPerimeterCoaster(ctx, z, ox, oy, tick, TILE);
+  if (z.isParkZone && typeof updateAndDrawBumperArenaCars === 'function') updateAndDrawBumperArenaCars(ctx, z, ox, oy, rx, ry, tick, TILE);
   if (autoPath.steps.length > 0 && autoPath.goal) {
     const col = autoPath.color || '#38bdf8';
     const pulse = 0.55 + 0.35 * Math.sin(tick * 0.2);
@@ -8122,7 +8517,7 @@ function drawWorld(dt60 = 1) {
       if (typeof drawSingleTreasureChest === 'function') drawSingleTreasureChest(ctx, ent.obj, ox, oy, tick, TILE);
     } else if (ent.type === 'struct') {
       const st = ent.obj;
-      const neverFade = ['ferris_wheel', 'carousel', 'coaster_station'].includes(st.kind);
+      const neverFade = ['ferris_wheel', 'carousel', 'coaster_station', 'pirate_ship', 'drop_tower', 'swan_dock'].includes(st.kind);
       const heroBehind = !neverFade && !ridePos && isEntityBehindStructure(st, rx, ry);
       const peerBehind = !neverFade && !heroBehind && activePeers.some(rp => isEntityBehindStructure(st, rp.rx, rp.ry));
       const targetA = heroBehind ? 0.38 : (peerBehind ? 0.56 : 1.0);
@@ -8177,12 +8572,16 @@ function drawWorld(dt60 = 1) {
         drawAuraAfterimages(ctx, 'peer_' + rp.handle, rp.activeAura, ox, oy, TILE, yOff + battleBob);
         drawAuraUnder(ctx, rp.activeAura, sx, sy + yOff + battleBob, tick);
       }
-      if (peerMount && typeof drawMountUnder === 'function') drawMountUnder(ctx, peerMount, sx, sy, rp.dir || 'down', tick, isPeerMoving);
+      const peerInBumper = typeof isPointInBumperArena === 'function' && isPointInBumperArena(z, rp.rx, rp.ry);
+      const peerOnDisco = !peerInBumper && typeof isPointOnDiscoFloor === 'function' && isPointOnDiscoFloor(z, rp.rx, rp.ry);
+      if (peerInBumper && typeof drawBumperCarSprite === 'function') drawBumperCarSprite(ctx, sx, sy, '#22c55e', '#fef08a', rp.dir || 'down', tick, isPeerMoving);
+      else if (peerMount && typeof drawMountUnder === 'function') drawMountUnder(ctx, peerMount, sx, sy, rp.dir || 'down', tick, isPeerMoving);
       if (peerInBattle && typeof drawInBattleAuraUnder === 'function') drawInBattleAuraUnder(ctx, sx, sy, rp.status, tick);
       if (peerSwim && typeof drawSwimmingCharacter === 'function') {
         drawSwimmingCharacter(ctx, pFrames, rp.dir || 'down', rp.stepIdx || 0, sx, sy, tick, isPeerMoving);
       } else if (typeof drawCharacterWithPose === 'function') {
-        drawCharacterWithPose(ctx, pFrames, rp.dir || 'down', rp.stepIdx || 0, (isPeerMoving || peerInBattle || peerMount) ? 'idle' : (rp.pose || 'idle'), sx, sy + battleBob, tick);
+        const peerPoseNow = peerInBumper ? 'sit' : ((isPeerMoving || peerInBattle || peerMount) ? 'idle' : (peerOnDisco ? 'dance' : (rp.pose || 'idle')));
+        drawCharacterWithPose(ctx, pFrames, rp.dir || 'down', rp.stepIdx || 0, peerPoseNow, sx, sy + battleBob, tick);
       } else {
         ctx.drawImage(peerFrame, sx - 4, sy - 18 + battleBob, 40, 48);
       }
@@ -8214,12 +8613,17 @@ function drawWorld(dt60 = 1) {
         drawAuraAfterimages(ctx, 'hero', save.activeAura, ox, oy, TILE, yOff + battleBob);
         drawAuraUnder(ctx, save.activeAura, sx, sy + yOff + battleBob, tick);
       }
-      if (heroMount && typeof drawMountUnder === 'function') drawMountUnder(ctx, heroMount, sx, sy, save.dir, tick, moveAnim.active);
+      const heroInSwan = Boolean(ridePos && typeof myParkRide !== 'undefined' && myParkRide && myParkRide.kind === 'swan_dock');
+      const heroInBumper = !ridePos && typeof isPointInBumperArena === 'function' && isPointInBumperArena(z, rx, ry);
+      const heroOnDisco = !ridePos && !heroInBumper && typeof isPointOnDiscoFloor === 'function' && isPointOnDiscoFloor(z, rx, ry);
+      if (heroInSwan && typeof drawSwanBoatSprite === 'function') drawSwanBoatSprite(ctx, sx, sy, save.dir, tick);
+      else if (heroInBumper && typeof drawBumperCarSprite === 'function') drawBumperCarSprite(ctx, sx, sy, '#2563eb', '#fef08a', save.dir, tick, moveAnim.active);
+      else if (heroMount && typeof drawMountUnder === 'function') drawMountUnder(ctx, heroMount, sx, sy, save.dir, tick, moveAnim.active);
       if (heroInBattle && typeof drawInBattleAuraUnder === 'function') drawInBattleAuraUnder(ctx, sx, sy, myActivity, tick);
       if (heroSwim && typeof drawSwimmingCharacter === 'function') {
         drawSwimmingCharacter(ctx, getMyHeroFrames(), save.dir, frame, sx, sy, tick, moveAnim.active);
       } else if (typeof drawCharacterWithPose === 'function') {
-        const heroPoseNow = ridePos ? 'sit' : ((moveAnim.active || heroInBattle || heroMount) ? 'idle' : (typeof myPose !== 'undefined' ? myPose : 'idle'));
+        const heroPoseNow = (ridePos || heroInBumper) ? 'sit' : ((moveAnim.active || heroInBattle || heroMount) ? 'idle' : (heroOnDisco ? 'dance' : (typeof myPose !== 'undefined' ? myPose : 'idle')));
         drawCharacterWithPose(ctx, getMyHeroFrames(), save.dir, frame, heroPoseNow, sx, sy + battleBob, tick);
       } else {
         ctx.drawImage(myFrame, sx - 4, sy - 18 + battleBob, 40, 48);
@@ -8275,6 +8679,11 @@ function drawWorld(dt60 = 1) {
   drawDayNightAtmosphere(ctx, z, ox, oy, rx, ry, tick, VIEW_W, VIEW_H, TILE, peerLights);
   // Render luminous fireworks AFTER night darkness overlay so they blaze brilliantly against the night sky!
   if (typeof drawMapFireworks === 'function') drawMapFireworks(ctx, ox, oy);
+  // Zone 94 Haunted House pitch-black flashlight cutout + cute jump-scare flash!
+  if (z.isHauntedRoom && typeof drawHauntedFlashlightOverlay === 'function') {
+    drawHauntedFlashlightOverlay(ctx, z, ox, oy, rx, ry, VIEW_W, VIEW_H, tick, TILE);
+  }
+  if (_hasShake) ctx.restore();
 
   // Mini-Map (static terrain cached per zone + live online friends!)
   if (!z.isIndoor) {
@@ -10426,7 +10835,8 @@ function pickFollowLandingTile(tz, targetX, targetY) {
     : (tz.isPetShopRoom ? new Set(['W', 'I', 'M', 'P', 'A', 'B', 'T', 'G'])
     : (tz.isAuraShopRoom ? new Set(['W', 'I', 'M', 'P', '1', '2', '3', '4', '5', '6'])
     : (tz.isMountShopRoom ? new Set(['W', 'I', 'M', 'P', '1', '2', '3', '4'])
-      : (tz.isIndoor ? new Set(['W', 'I', 'B', 'K', 'S', 'V', 'P']) : new Set(['#', '-', 'L', 'T'])))));
+    : (tz.isHauntedRoom ? new Set(['W', 'P'])
+      : (tz.isIndoor ? new Set(['W', 'I', 'B', 'K', 'S', 'V', 'P']) : new Set(['#', '-', 'L', 'T']))))));
   const isOk = (x, y) => {
     if (x < 0 || x >= cols || y < 0 || y >= rows) return false;
     if (solidSet.has(tz.map[y][x])) return false;
@@ -15875,26 +16285,27 @@ function showArenaInviteBanner(text, btnLabel, onAccept) {
 //     - 🎰 Lucky Wheel (15 Xu -> Study Items, Fireworks & XP)
 // =========================================================================
 
-// Full-perimeter closed roller coaster loop around Zone 95 (48x30)!
+// Full-perimeter closed roller coaster loop around Zone 95 (64x40)!
 // Each waypoint: { x, y (in tiles), elev (visual height in px above ground), spd (speed factor) }
 const PARK_COASTER_NODES = [
-  { x: 23.5, y: 4.3,  elev: 10, spd: 0.75 }, // Boarding Station (North Center)
-  { x: 30.0, y: 3.2,  elev: 28, spd: 0.72 }, // Climb East Ridge
-  { x: 38.0, y: 2.3,  elev: 42, spd: 0.68 }, // Peak above Royal Carousel
-  { x: 45.2, y: 3.4,  elev: 34, spd: 1.05 }, // NE Banked Turn
-  { x: 45.8, y: 10.5, elev: 12, spd: 1.55 }, // Thrill Drop 1 (East Side!)
-  { x: 45.8, y: 17.0, elev: 32, spd: 1.00 }, // East Camelback Hill
-  { x: 45.6, y: 23.5, elev: 10, spd: 1.50 }, // Thrill Drop 2 (East Lagoon)
-  { x: 44.5, y: 27.6, elev: 20, spd: 1.15 }, // SE Sweeping Curve
-  { x: 35.0, y: 27.8, elev: 34, spd: 0.95 }, // South Midway Crest
-  { x: 24.0, y: 26.8, elev: 14, spd: 1.45 }, // Dip over Main Entrance!
-  { x: 13.0, y: 27.8, elev: 34, spd: 0.95 }, // SW Camelback Crest
-  { x: 3.4,  y: 27.4, elev: 18, spd: 1.25 }, // SW Sweeping Curve
-  { x: 2.2,  y: 20.5, elev: 10, spd: 1.50 }, // Fast Straight past West Lagoon
-  { x: 2.2,  y: 13.0, elev: 36, spd: 0.85 }, // Climb West Ridge
-  { x: 2.8,  y: 4.5,  elev: 40, spd: 0.90 }, // NW Peak behind Giant Ferris Wheel!
-  { x: 11.5, y: 2.3,  elev: 26, spd: 1.25 }, // Swoop down behind Ferris Wheel
-  { x: 18.0, y: 3.8,  elev: 14, spd: 1.05 }  // Return glide to Station
+  { x: 28.5, y: 4.3,  elev: 10, spd: 0.75 }, // Boarding Station (North Center)
+  { x: 36.0, y: 2.8,  elev: 28, spd: 0.72 }, // Climb above Carousel
+  { x: 46.0, y: 2.0,  elev: 44, spd: 0.68 }, // Peak beside Drop Tower
+  { x: 56.5, y: 2.4,  elev: 38, spd: 0.95 }, // NE High Ridge
+  { x: 61.5, y: 5.0,  elev: 30, spd: 1.15 }, // NE Banked Turn
+  { x: 61.8, y: 14.0, elev: 10, spd: 1.60 }, // Thrill Drop 1 (East Side!)
+  { x: 61.8, y: 23.0, elev: 34, spd: 1.00 }, // East Camelback Hill
+  { x: 61.5, y: 32.5, elev: 10, spd: 1.55 }, // Thrill Drop 2 (SE Corner!)
+  { x: 58.5, y: 37.6, elev: 22, spd: 1.20 }, // SE Sweeping Curve
+  { x: 45.0, y: 37.8, elev: 36, spd: 0.95 }, // South Midway High Crest
+  { x: 32.0, y: 36.5, elev: 14, spd: 1.50 }, // Dip over Grand Entrance Gate!
+  { x: 18.0, y: 37.8, elev: 34, spd: 0.95 }, // SW Camelback above Swan Lagoon
+  { x: 4.5,  y: 37.2, elev: 20, spd: 1.25 }, // SW Sweeping Curve
+  { x: 2.2,  y: 28.0, elev: 10, spd: 1.55 }, // Fast Straight past Swan Lagoon
+  { x: 2.2,  y: 17.5, elev: 32, spd: 0.95 }, // Climb past Bumper Cars
+  { x: 2.4,  y: 5.2,  elev: 42, spd: 0.88 }, // NW Peak behind Giant Ferris Wheel!
+  { x: 12.5, y: 2.1,  elev: 32, spd: 1.18 }, // Swoop behind Ferris Wheel & Pirate Ship
+  { x: 22.0, y: 3.6,  elev: 14, spd: 1.05 }  // Return glide to Station
 ];
 
 let _coasterLut = null;
@@ -15953,7 +16364,45 @@ function sampleCoasterAt(u) {
 // Continuous background coaster train progress + player ride state
 let _bgCoasterU = 0;
 let _lastCoasterTickMs = Date.now();
-let myParkRide = null; // { kind:'ferris_wheel'|'coaster_station'|'carousel', st, startedAt, durationMs, exitX, exitY, coasterU, lastChimeAt }
+let myParkRide = null; // { kind:'ferris_wheel'|'coaster_station'|'carousel'|'pirate_ship'|'drop_tower'|'swan_dock', st, startedAt, durationMs, exitX, exitY, coasterU, lastChimeAt }
+window._parkScreenShake = 0;
+
+// 16-Bit White Swan Pedal Boat Sprite drawn underneath seated hero on Lagoon!
+function drawSwanBoatSprite(ctx, sx, sy, dir, tickNow) {
+  const cx = Math.round(sx + 16), cy = Math.round(sy + 21);
+  const bob = Math.round(Math.sin(tickNow * 0.14) * 1.5);
+  const O = '#0f172a';
+  ctx.save();
+  // Animated water ripples & wake under boat
+  ctx.strokeStyle = 'rgba(224,242,254,0.8)';
+  ctx.lineWidth = 2;
+  const rip = (tickNow % 24) / 24;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + 7, 19 + rip * 8, 6 + rip * 3, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  // Boat hull shadow
+  ctx.fillStyle = 'rgba(2,132,199,0.45)';
+  ctx.beginPath(); ctx.ellipse(cx, cy + 5, 20, 7, 0, 0, Math.PI * 2); ctx.fill();
+  // White Swan Body (flips neck left/right cleanly with travel direction!)
+  const faceRight = (dir !== 'left');
+  ctx.fillStyle = O; ctx.fillRect(cx - 17, cy - 6 + bob, 34, 14);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(cx - 15, cy - 4 + bob, 30, 10);
+  ctx.fillStyle = '#e0f2fe'; ctx.fillRect(cx - 13, cy + 2 + bob, 26, 4);
+  // Sculpted folded wings
+  ctx.fillStyle = '#cbd5e1'; ctx.fillRect(cx - 11, cy - 3 + bob, 18, 4);
+  ctx.fillStyle = '#f8fafc'; ctx.fillRect(cx - 10, cy - 5 + bob, 16, 4);
+  // Graceful Swan Neck, Head & Orange Beak
+  const nx = faceRight ? cx + 10 : cx - 16;
+  ctx.fillStyle = O; ctx.fillRect(nx, cy - 22 + bob, 8, 19);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(nx + 1, cy - 21 + bob, 6, 17);
+  // Eye & Beak
+  ctx.fillStyle = O; ctx.fillRect(faceRight ? nx + 4 : nx + 2, cy - 19 + bob, 2, 2);
+  ctx.fillStyle = '#f97316';
+  ctx.fillRect(faceRight ? nx + 7 : nx - 5, cy - 18 + bob, 6, 4);
+  // Pink ribbon bow on neck
+  ctx.fillStyle = '#ec4899'; ctx.fillRect(nx + 1, cy - 10 + bob, 6, 3);
+  ctx.restore();
+}
 
 function stopParkRide(silent = false) {
   if (!myParkRide) return;
@@ -16003,7 +16452,14 @@ function getHeroRideWorldPos(tickNow) {
     stopParkRide(true);
     if (typeof save !== 'undefined' && save) { save.xp = (save.xp || 0) + 20; if (typeof persistSave === 'function') persistSave(); }
     if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
-    if (typeof showZoneToast === 'function') showZoneToast(k === 'ferris_wheel' ? '🎡 Kết thúc vòng Đu Quay ngắm toàn cảnh SGU Land! (+20 XP)' : '🎠 Kết thúc điệu nhạc Ngựa Gỗ Hoàng Gia! (+20 XP)');
+    const finishMsgs = {
+      ferris_wheel: '🎡 Kết thúc vòng Đu Quay ngắm toàn cảnh SGU Land! (+20 XP)',
+      carousel: '🎠 Kết thúc điệu nhạc Ngựa Gỗ Hoàng Gia! (+20 XP)',
+      pirate_ship: '🏴‍☠️ Quá đã!! Vừa lắc lư cực phê trên Tàu Cướp Biển! (+20 XP)',
+      drop_tower: '🗼 TIM ĐẬP THÌNH THỊCH!! Đã chinh phục Tháp Rơi Tự Do 65m! (+20 XP)',
+      swan_dock: '🦢 Chuyến dạo hồ Đạp Vịt Thiên Nga thật chill! (+20 XP)'
+    };
+    if (typeof showZoneToast === 'function') showZoneToast(finishMsgs[k] || '🎡 Kết thúc trò chơi! (+20 XP)');
     return null;
   }
 
@@ -16037,6 +16493,65 @@ function getHeroRideWorldPos(tickNow) {
     const hy = cy + Math.sin(ang) * 0.44 + Math.sin(tickNow * 0.16) * 0.22;
     const dir = Math.sin(ang) >= 0 ? 'left' : 'right';
     return { rx: hx - 0.5, ry: hy - 0.62, dir };
+  }
+
+  if (myParkRide.kind === 'pirate_ship') {
+    // 6x5 Swinging Pirate Ship — 100% locked to drawStructure('pirate_ship') pendulum math!
+    const cx = st.x + 3.0, pivotY = st.y + 28 / 32;
+    const ang = Math.sin(tickNow * 0.055) * 1.12;
+    const armTiles = 84 / 32;
+    const hx = cx - Math.sin(ang) * armTiles;
+    const hy = pivotY + Math.cos(ang) * armTiles;
+    const velX = -Math.cos(ang) * Math.cos(tickNow * 0.055);
+    myParkRide.angleDeg = Math.round(Math.abs(ang * 180 / Math.PI));
+    if (myParkRide.angleDeg > 58 && now - (myParkRide.lastWhooshAt || 0) > 1300) {
+      myParkRide.lastWhooshAt = now;
+      if (typeof tone === 'function') tone(320, 0.12, 'triangle', 0.09, 0, 700);
+    }
+    return { rx: hx - 0.5, ry: hy - 0.55, dir: velX >= 0 ? 'right' : 'left' };
+  }
+
+  if (myParkRide.kind === 'drop_tower') {
+    // 4x7 Drop Tower — 100% locked to getDropTowerState() gondola position!
+    const dtState = typeof getDropTowerState === 'function' ? getDropTowerState(now) : { normH: 0.5, phase: 'climb', altM: 32, speedKmh: 20 };
+    const cx = st.x + 2.0;
+    const baseY = st.y + 7 - 18 / 32;
+    const topY = st.y + 18 / 32;
+    const travel = (baseY - 26 / 32) - (topY + 14 / 32);
+    const carY = (baseY - 26 / 32) - dtState.normH * travel;
+    myParkRide.altM = dtState.altM;
+    myParkRide.speedKmh = dtState.speedKmh;
+    myParkRide.dropPhase = dtState.phase;
+    if (dtState.phase === 'drop') {
+      window._parkScreenShake = 6;
+      if (now - (myParkRide.lastWhooshAt || 0) > 1200) {
+        myParkRide.lastWhooshAt = now;
+        if (typeof tone === 'function') {
+          tone(880, 0.28, 'sawtooth', 0.14, 0, 220);
+          tone(180, 0.25, 'square', 0.14, 0.16, 400);
+        }
+      }
+    } else if (dtState.phase === 'climb' && now - (myParkRide.lastChimeAt || 0) > 650) {
+      myParkRide.lastChimeAt = now;
+      if (typeof tone === 'function') tone(260 + dtState.normH * 180, 0.05, 'square', 0.05, 0, 900);
+    }
+    return { rx: cx - 0.5, ry: carY - 0.45, dir: 'down' };
+  }
+
+  if (myParkRide.kind === 'swan_dock') {
+    // Smooth figure-8 / oval cruise around the Southwest Swan Lagoon (x: 5..18, y: 23..31)!
+    const t = (elapsed / myParkRide.durationMs) * Math.PI * 2;
+    const cx = 11.5, cy = 27.0;
+    const rx = cx + Math.sin(t) * 5.0;
+    const ry = cy - Math.cos(t) * 2.5 + Math.sin(t * 2) * 0.55;
+    const nx = cx + Math.sin(t + 0.05) * 5.0;
+    const ny = cy - Math.cos(t + 0.05) * 2.5 + Math.sin((t + 0.05) * 2) * 0.55;
+    const ddx = nx - rx, ddy = ny - ry;
+    const dir = Math.abs(ddx) >= Math.abs(ddy) ? (ddx >= 0 ? 'right' : 'left') : (ddy >= 0 ? 'down' : 'up');
+    if (Math.random() < 0.08 && typeof spawnSocialBurst === 'function') {
+      spawnSocialBurst(rx * 32 + 16, ry * 32 + 24, ['#e0f2fe', '#bae6fd', '#ffffff'], 2);
+    }
+    return { rx: rx - 0.5, ry: ry - 0.5, dir };
   }
   return null;
 }
@@ -16125,7 +16640,7 @@ function drawParkRideHud(ctx, VIEW_W, VIEW_H, tickNow) {
   if (!myParkRide) return;
   ctx.save();
 
-  // Dynamic thrill wind streaks during fast Roller Coaster drops!
+  // Dynamic thrill wind streaks during fast Roller Coaster drops OR Drop Tower freefall!
   if (myParkRide.kind === 'coaster_station' && (myParkRide.speedKmh || 0) > 85) {
     ctx.strokeStyle = 'rgba(254, 249, 195, 0.45)';
     ctx.lineWidth = 2;
@@ -16133,6 +16648,14 @@ function drawParkRideHud(ctx, VIEW_W, VIEW_H, tickNow) {
       const lx = ((tickNow * 19 + i * 113) % (VIEW_W + 80)) - 40;
       const ly = 60 + ((i * 57) % (VIEW_H - 120));
       ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx - 44, ly); ctx.stroke();
+    }
+  } else if (myParkRide.kind === 'drop_tower' && myParkRide.dropPhase === 'drop') {
+    ctx.strokeStyle = 'rgba(244, 63, 94, 0.55)';
+    ctx.lineWidth = 2.5;
+    for (let i = 0; i < 10; i++) {
+      const lx = 40 + ((i * 79) % (VIEW_W - 80));
+      const ly = ((tickNow * 28 + i * 63) % (VIEW_H + 80)) - 40;
+      ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly - 52); ctx.stroke();
     }
   }
 
@@ -16146,6 +16669,13 @@ function drawParkRideHud(ctx, VIEW_W, VIEW_H, tickNow) {
     label = `🎢 TÀU LƯỢN VÒNG QUANH SGU LAND • ⚡ ${myParkRide.speedKmh || 72} km/h • 📏 Cao ${myParkRide.altM || 15}m`;
   } else if (myParkRide.kind === 'ferris_wheel') {
     label = `🎡 ĐU QUAY KHỔNG LỒ • 📏 Độ cao: ${myParkRide.altM || 18}m • Ngắm toàn cảnh SGU Land!`;
+  } else if (myParkRide.kind === 'pirate_ship') {
+    label = `🏴‍☠️ TÀU CƯỚP BIỂN • ⚓ Góc nghiêng cực đại: ${myParkRide.angleDeg || 0}° • Bám chắc tay nhé!`;
+  } else if (myParkRide.kind === 'drop_tower') {
+    const phTxt = myParkRide.dropPhase === 'hold' ? '⚠️ SẮP RƠI!!' : (myParkRide.dropPhase === 'drop' ? '💥 RƠI TỰ DO!!' : '⬆️ Đang kéo lên...');
+    label = `🗼 THÁP RƠI TỰ DO • 📏 Cao: ${myParkRide.altM || 0}m • ${phTxt}`;
+  } else if (myParkRide.kind === 'swan_dock') {
+    label = `🦢 ĐẠP VỊT THIÊN NGA • 🌊 Dạo mát quanh Hồ SGU Land cực chill!`;
   } else {
     label = `🎠 VÒNG XOAY NGỰA GỖ HOÀNG GIA • ♪ Nhạc hộp cổ tích ♫`;
   }
@@ -16167,8 +16697,10 @@ function drawParkRideHud(ctx, VIEW_W, VIEW_H, tickNow) {
 
 function interactParkAttraction(st) {
   if (!st) return false;
-  if (st.kind === 'ferris_wheel' || st.kind === 'coaster_station' || st.kind === 'carousel') {
+  const rideKinds = ['ferris_wheel', 'coaster_station', 'carousel', 'pirate_ship', 'drop_tower', 'swan_dock'];
+  if (rideKinds.includes(st.kind)) {
     if (typeof clearAutoPath === 'function') clearAutoPath();
+    const durs = { ferris_wheel: 14000, carousel: 10000, pirate_ship: 12000, drop_tower: 11500, swan_dock: 16000, coaster_station: 20000 };
     myParkRide = {
       kind: st.kind,
       st,
@@ -16177,20 +16709,34 @@ function interactParkAttraction(st) {
       coasterU: 0,
       speedKmh: 65,
       altM: 12,
-      durationMs: st.kind === 'ferris_wheel' ? 14000 : 10000,
-      exitX: st.x + Math.floor(st.w / 2),
-      exitY: st.y + st.h
+      angleDeg: 0,
+      dropPhase: 'climb',
+      durationMs: durs[st.kind] || 12000,
+      exitX: st.kind === 'swan_dock' ? st.x + 1 : st.x + Math.floor(st.w / 2),
+      exitY: st.kind === 'swan_dock' ? st.y - 1 : st.y + st.h
     };
     if (typeof recordMapPropInteraction === 'function') recordMapPropInteraction();
     if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
     const names = {
       ferris_wheel: '🎡 Đang ngồi cabin VIP Đu Quay Khổng Lồ! (Bấm [K] chụp ảnh • Bấm [Q] xuống sớm)',
-      coaster_station: '🎢 BÁM CHẮC NÀO!! Tàu Lượn xuất phát vòng quanh SGU Land! (Bấm [Q] xuống sớm)',
-      carousel: '🎠 Đang ngồi Ngựa Gỗ Hoàng Gia nghe nhạc hộp cổ tích! (Bấm [Q] xuống sớm)'
+      coaster_station: '🎢 BÁM CHẮC NÀO!! Tàu Lượn xuất phát vòng quanh SGU Land 64x40! (Bấm [Q] xuống sớm)',
+      carousel: '🎠 Đang ngồi Ngựa Gỗ Hoàng Gia nghe nhạc hộp cổ tích! (Bấm [Q] xuống sớm)',
+      pirate_ship: '🏴‍☠️ LÊN TÀU CƯỚP BIỂN!! Chuẩn bị lắc lư ±68° cực mạnh! (Bấm [Q] xuống sớm)',
+      drop_tower: '🗼 Đã cài đai an toàn Tháp Rơi Tự Do 65m! Hít thở sâu nhé! (Bấm [Q] xuống sớm)',
+      swan_dock: '🦢 Đang đạp thuyền Thiên Nga dạo mát trên Hồ SGU Land! (Bấm [K] chụp ảnh • Bấm [Q] lên bờ)'
     };
     if (typeof showZoneToast === 'function') showZoneToast(names[st.kind]);
     return true;
   }
+
+  if (st.kind === 'haunted_house') {
+    if (typeof warpToZone === 'function') warpToZone(94, 2, 14, 'up');
+    return true;
+  }
+  if (st.kind === 'dj_booth')     { openParkMiniGame('dance'); return true; }
+  if (st.kind === 'booth_hoops')  { openParkMiniGame('hoops'); return true; }
+  if (st.kind === 'booth_punch')  { openParkMiniGame('punch'); return true; }
+  if (st.kind === 'booth_arcade') { if (typeof openArcade2PModal === 'function') openArcade2PModal(); return true; }
 
   if (st.kind === 'popcorn_cart') {
     if ((save.coins || 0) < 10) {
@@ -16224,13 +16770,16 @@ let _activeParkGame = null;
 
 function ensureSaveParkRecords() {
   if (typeof save === 'undefined' || !save) return;
-  if (!save.parkRecords || typeof save.parkRecords !== 'object') save.parkRecords = { mole: 0, shoot: 0 };
+  if (!save.parkRecords || typeof save.parkRecords !== 'object') {
+    save.parkRecords = { mole: 0, shoot: 0, dance: 0, hoops: 0, punch: 0, hauntedBestSec: 0 };
+  }
   if (!Array.isArray(save.plushies)) save.plushies = [];
 }
 
 function closeParkMiniGame() {
   clearInterval(_parkGameTimer); _parkGameTimer = null;
   cancelAnimationFrame(_parkGameRaf); _parkGameRaf = null;
+  if (typeof window._discoKeyCleanup === 'function') { window._discoKeyCleanup(); window._discoKeyCleanup = null; }
   _activeParkGame = null;
   if (typeof closeModal === 'function') closeModal('modal-park-game');
 }
@@ -16245,7 +16794,10 @@ function openParkMiniGame(kind) {
     mole:  '🔨 Đập Bug 16-Bit (Giải Trí • Kỷ Lục Cá Nhân)',
     claw:  '🕹️ Máy Gắp Thú Nhồi Bông Sưu Tầm (10 Xu/lượt)',
     wheel: '🎰 Vòng Quay Vật Phẩm & Pháo Hoa (15 Xu/lượt)',
-    shoot: '🎯 Bắn Bóng Bay Hội Chợ (Giải Trí • Kỷ Lục Cá Nhân)'
+    shoot: '🎯 Bắn Bóng Bay Hội Chợ (Giải Trí • Kỷ Lục Cá Nhân)',
+    dance: '💃 Audition 16-Bit • Nhảy Nhịp Điệu Disco LED!',
+    hoops: '🏀 Ném Bóng Rổ Hội Chợ (30s • Kỷ Lục Cá Nhân)',
+    punch: '🥊 Máy Đấm Đo Lực 16-Bit (0 – 999 KG!)'
   };
   if (titleEl) titleEl.textContent = titles[kind] || '🎪 Trò Chơi Công Viên';
   if (typeof openModal === 'function') openModal('modal-park-game');
@@ -16253,6 +16805,9 @@ function openParkMiniGame(kind) {
   if (kind === 'claw')  startClawMachineGame();
   if (kind === 'wheel') startLuckyWheelGame();
   if (kind === 'shoot') startBalloonPopGame();
+  if (kind === 'dance' && typeof startDiscoDanceGame === 'function') startDiscoDanceGame();
+  if (kind === 'hoops' && typeof startBasketballGame === 'function') startBasketballGame();
+  if (kind === 'punch' && typeof startPunchMachineGame === 'function') startPunchMachineGame();
 }
 
 // -------------------------------------------------------------------------
@@ -16656,6 +17211,828 @@ function startBalloonPopGame() {
     _parkGameRaf = requestAnimationFrame(loop);
   };
   _parkGameRaf = requestAnimationFrame(loop);
+}
+
+// =========================================================================
+// TECHZONE QUEST — 🎡 SGU LAND GRAND ATTRACTIONS & 2P ARCADE ENGINE (v0.7.0)
+//  1. 🚗 Bumper Cars Neon Arena (Auto-board + AI & Realtime Peer Bump Physics!)
+//  2. 👻 Zone 94 Haunted House 16-Bit Flashlight Maze (22x16 + 3 Ghosts + Jump-Scare!)
+//  3. 💃 Audition 16-Bit Rhythm Dance Mini-Game (Arrow/WASD + Mobile Tap Pads!)
+//  4. 🏀 Carnival Basketball Hoops & 🥊 Punching Bag Strength Tester (0-999 KG!)
+//  5. 🎮 2-Player Realtime Arcade: ❌⭕ Cờ Caro (5-in-a-row) & ✊✋✌️ Oẳn Tù Tì BO5!
+//  (100% Anti-Inflation: pure fun, High Scores & XP — coins stay study-focused!)
+// =========================================================================
+
+// =========================================================================
+// 1. 🚗 BUMPER CARS NEON ARENA (x:5..13, y:12..17 in Zone 95)
+// =========================================================================
+const BUMPER_ARENA_RECT = { x0: 5, y0: 12, x1: 12, y1: 16 };
+const _aiBumperCars = [
+  { id: 'ai1', rx: 7.0, ry: 13.5, vx: 0.055, vy: 0.032, col: '#f43f5e', trim: '#fef08a', dir: 'right', bumpCd: 0 },
+  { id: 'ai2', rx: 10.5, ry: 15.0, vx: -0.048, vy: -0.04, col: '#38bdf8', trim: '#ffffff', dir: 'left', bumpCd: 0 }
+];
+let _lastHeroBumpAt = 0;
+
+function isPointInBumperArena(z, rx, ry) {
+  if (!z || !z.isParkZone) return false;
+  return rx >= BUMPER_ARENA_RECT.x0 - 0.3 && rx <= BUMPER_ARENA_RECT.x1 + 0.3 &&
+         ry >= BUMPER_ARENA_RECT.y0 - 0.3 && ry <= BUMPER_ARENA_RECT.y1 + 0.3;
+}
+
+function isPointOnDiscoFloor(z, rx, ry) {
+  if (!z || !z.isParkZone) return false;
+  return rx >= 28.5 && rx <= 34.5 && ry >= 14.5 && ry <= 18.5;
+}
+
+function drawBumperCarSprite(ctx, sx, sy, col, trim, dir, tickNow, isMoving) {
+  const cx = Math.round(sx + 16), cy = Math.round(sy + 20);
+  const O = '#020617';
+  ctx.save();
+  // Heavy black rubber bumper ring around bottom
+  ctx.fillStyle = O;
+  ctx.fillRect(cx - 17, cy - 3, 34, 11);
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(cx - 15, cy - 1, 30, 7);
+  // Colored metal car shell
+  ctx.fillStyle = O; ctx.fillRect(cx - 14, cy - 9, 28, 10);
+  ctx.fillStyle = col; ctx.fillRect(cx - 12, cy - 7, 24, 7);
+  ctx.fillStyle = trim; ctx.fillRect(cx - 8, cy - 6, 16, 2);
+  // Glowing headlights matching facing direction
+  ctx.fillStyle = '#fef08a';
+  if (dir === 'left') ctx.fillRect(cx - 14, cy - 5, 3, 4);
+  else if (dir === 'right') ctx.fillRect(cx + 11, cy - 5, 3, 4);
+  else ctx.fillRect(cx - 8, cy - 2, 4, 3), ctx.fillRect(cx + 4, cy - 2, 4, 3);
+  // Tall electric power pole + crackling cyan spark at top!
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(cx + 10, cy - 8); ctx.lineTo(cx + 12, cy - 34); ctx.stroke();
+  if ((isMoving || Math.floor(tickNow / 7) % 3 === 0)) {
+    ctx.fillStyle = (Math.floor(tickNow / 3) % 2 === 0) ? '#38bdf8' : '#fef08a';
+    ctx.fillRect(cx + 10, cy - 37, 4, 4);
+  }
+  ctx.restore();
+}
+
+function updateAndDrawBumperArenaCars(ctx, z, ox, oy, heroRx, heroRy, tickNow, TILE = 32) {
+  if (!z || !z.isParkZone) return;
+  const heroIn = isPointInBumperArena(z, heroRx, heroRy);
+  const now = Date.now();
+
+  for (const ai of _aiBumperCars) {
+    ai.rx += ai.vx;
+    ai.ry += ai.vy;
+    if (ai.rx < BUMPER_ARENA_RECT.x0 + 0.4) { ai.rx = BUMPER_ARENA_RECT.x0 + 0.4; ai.vx = Math.abs(ai.vx); }
+    if (ai.rx > BUMPER_ARENA_RECT.x1 - 0.4) { ai.rx = BUMPER_ARENA_RECT.x1 - 0.4; ai.vx = -Math.abs(ai.vx); }
+    if (ai.ry < BUMPER_ARENA_RECT.y0 + 0.4) { ai.ry = BUMPER_ARENA_RECT.y0 + 0.4; ai.vy = Math.abs(ai.vy); }
+    if (ai.ry > BUMPER_ARENA_RECT.y1 - 0.4) { ai.ry = BUMPER_ARENA_RECT.y1 - 0.4; ai.vy = -Math.abs(ai.vy); }
+    ai.dir = Math.abs(ai.vx) >= Math.abs(ai.vy) ? (ai.vx >= 0 ? 'right' : 'left') : (ai.vy >= 0 ? 'down' : 'up');
+
+    // Check hilarious BOING collision with hero!
+    if (heroIn && now - _lastHeroBumpAt > 850 && Math.hypot(ai.rx - heroRx, ai.ry - heroRy) < 1.05) {
+      _lastHeroBumpAt = now;
+      ai.vx = -ai.vx; ai.vy = -ai.vy;
+      triggerBumperBoing(heroRx, heroRy, ai.rx, ai.ry, 'Xe Điện Robot');
+    }
+
+    const sx = Math.round(ai.rx * TILE - ox), sy = Math.round(ai.ry * TILE - oy);
+    if (sx > -50 && sx < 820 && sy > -50 && sy < 530) {
+      drawBumperCarSprite(ctx, sx, sy, ai.col, ai.trim, ai.dir, tickNow, true);
+      // Cute mini robot driver head
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 10, sy - 2, 12, 10);
+      ctx.fillStyle = ai.trim; ctx.fillRect(sx + 11, sy - 1, 10, 8);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 13, sy + 2, 2, 2); ctx.fillRect(sx + 17, sy + 2, 2, 2);
+    }
+  }
+
+  // Also check Realtime peer-to-peer bumper car collisions!
+  if (heroIn && now - _lastHeroBumpAt > 950 && typeof remotePlayers !== 'undefined') {
+    for (const rp of Object.values(remotePlayers)) {
+      if (!rp || rp.zoneId !== save.zoneId || !isPeerAlive(rp)) continue;
+      if (isPointInBumperArena(z, rp.rx, rp.ry) && Math.hypot(rp.rx - heroRx, rp.ry - heroRy) < 1.05) {
+        _lastHeroBumpAt = now;
+        const shortN = (rp.displayName || 'Đồng đội').split(' ').slice(-1)[0];
+        triggerBumperBoing(heroRx, heroRy, rp.rx, rp.ry, shortN);
+        break;
+      }
+    }
+  }
+}
+
+function triggerBumperBoing(hx, hy, ox, oy, otherName) {
+  if (typeof tone === 'function') {
+    tone(220, 0.08, 'square', 0.16, 0, 1200);
+    tone(480, 0.12, 'triangle', 0.18, 0.05, 1600);
+  }
+  if (typeof spawnSocialBurst === 'function') {
+    spawnSocialBurst(((hx + ox) / 2) * 32 + 16, ((hy + oy) / 2) * 32 + 16, ['#facc15', '#38bdf8', '#f43f5e', '#ffffff'], 20);
+  }
+  // Gentle 1-tile knockback inside arena bounds!
+  const dx = hx >= ox ? 1 : -1;
+  const dy = hy >= oy ? 1 : -1;
+  const nx = Math.max(BUMPER_ARENA_RECT.x0, Math.min(BUMPER_ARENA_RECT.x1, Math.round(hx + (Math.abs(hx - ox) >= Math.abs(hy - oy) ? dx : 0))));
+  const ny = Math.max(BUMPER_ARENA_RECT.y0, Math.min(BUMPER_ARENA_RECT.y1, Math.round(hy + (Math.abs(hy - oy) > Math.abs(hx - ox) ? dy : 0))));
+  if (typeof save !== 'undefined' && save) {
+    save.px = nx; save.py = ny;
+    if (typeof moveAnim !== 'undefined') moveAnim = { active: false, fromX: nx, fromY: ny, toX: nx, toY: ny, t: 0, dur: 120, stepIdx: 0 };
+    if (typeof broadcastMyState === 'function') broadcastMyState();
+  }
+  if (typeof showZoneToast === 'function') showZoneToast(`💥 BOING!! Bạn vừa đụng xe điện cực mạnh với ${otherName}! 😂`);
+}
+
+// =========================================================================
+// 2. 👻 ZONE 94: HAUNTED HOUSE 16-BIT FLASHLIGHT MAZE (22x16)
+// =========================================================================
+let HAUNTED_TILES = null;
+const _hauntedGhosts = [
+  { x: 6,  y: 4,  vx: 0.045, vy: 0,     minX: 3,  maxX: 11, minY: 4,  maxY: 4,  label: '👻 BÙ!' },
+  { x: 14, y: 7,  vx: 0,     vy: 0.042, minX: 14, maxX: 14, minY: 3,  maxY: 12, label: '👻 HÙ NÈ!' },
+  { x: 10, y: 12, vx: -0.05, vy: 0,     minX: 5,  maxX: 18, minY: 12, maxY: 12, label: '👻 CHẠY ĐI!' }
+];
+let _hauntedEnteredAt = 0;
+let _hauntedScareUntil = 0;
+let _hauntedScareText = '👻 BÙ!!';
+
+function ensureHauntedTiles() {
+  if (HAUNTED_TILES || typeof document === 'undefined') return HAUNTED_TILES;
+  const mk = (w, h, fn) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+    fn((x, y, rw, rh, col) => { g.fillStyle = col; g.fillRect(x, y, rw, rh); });
+    return c;
+  };
+  const O = '#020617';
+  HAUNTED_TILES = {
+    floor: mk(16, 16, p => {
+      p(0, 0, 16, 16, '#1e1b2e');
+      p(0, 0, 8, 8, '#26213b'); p(8, 8, 8, 8, '#26213b');
+      p(0, 15, 16, 1, 'rgba(0,0,0,0.35)');
+    }),
+    wall: mk(16, 16, p => {
+      p(0, 0, 16, 16, '#3b0764');
+      p(0, 0, 16, 3, '#1e1b4b');
+      p(1, 4, 6, 5, '#4c1d95'); p(9, 4, 6, 5, '#4c1d95');
+      p(4, 10, 7, 5, '#581c87'); p(0, 15, 16, 1, O);
+    }),
+    pumpkin: mk(16, 16, p => {
+      p(0, 0, 16, 16, '#1e1b2e');
+      p(7, 2, 2, 3, '#16a34a');
+      p(3, 5, 10, 9, O); p(4, 6, 8, 7, '#ea580c'); p(5, 6, 6, 7, '#f97316');
+      p(5, 8, 2, 2, '#fef08a'); p(9, 8, 2, 2, '#fef08a'); p(6, 11, 4, 1, '#fef08a');
+    }),
+    exitMat: mk(16, 16, p => {
+      p(0, 0, 16, 16, '#1e1b2e');
+      p(1, 2, 14, 12, O); p(2, 3, 12, 10, '#15803d'); p(3, 4, 10, 8, '#4ade80');
+      p(6, 6, 4, 4, '#fef08a');
+    })
+  };
+  return HAUNTED_TILES;
+}
+
+function drawHauntedHouseRoom(ctx, z, cols, rows, ox, oy, tickNow) {
+  const HT = ensureHauntedTiles();
+  if (!HT) return;
+  if (!_hauntedEnteredAt) _hauntedEnteredAt = Date.now();
+  const TILE = 32;
+  ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, 768, 480);
+
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
+    if (ch === 'W') ctx.drawImage(HT.wall, sx, sy, TILE, TILE);
+    else if (ch === 'P') ctx.drawImage(HT.pumpkin, sx, sy, TILE, TILE);
+    else if (ch === 'E') {
+      ctx.drawImage(HT.exitMat, sx, sy, TILE, TILE);
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 11px Consolas'; ctx.textAlign = 'center';
+      ctx.fillText('EXIT', sx + 16, sy + 20);
+    } else ctx.drawImage(HT.floor, sx, sy, TILE, TILE);
+  }
+
+  // Update & Draw 3 Cute Patrolling Pixel Ghosts!
+  const now = Date.now();
+  for (const gh of _hauntedGhosts) {
+    gh.x += gh.vx; gh.y += gh.vy;
+    if (gh.x < gh.minX) { gh.x = gh.minX; gh.vx = Math.abs(gh.vx); }
+    if (gh.x > gh.maxX) { gh.x = gh.maxX; gh.vx = -Math.abs(gh.vx); }
+    if (gh.y < gh.minY) { gh.y = gh.minY; gh.vy = Math.abs(gh.vy); }
+    if (gh.y > gh.maxY) { gh.y = gh.maxY; gh.vy = -Math.abs(gh.vy); }
+
+    const sx = Math.round(gh.x * TILE - ox), sy = Math.round(gh.y * TILE - oy + Math.sin(tickNow * 0.14 + gh.x) * 4);
+    ctx.save();
+    ctx.globalAlpha = 0.88;
+    ctx.fillStyle = '#e0e7ff';
+    ctx.fillRect(sx + 6, sy + 4, 20, 18); ctx.fillRect(sx + 9, sy + 1, 14, 5);
+    ctx.fillRect(sx + 6, sy + 22, 5, 4); ctx.fillRect(sx + 14, sy + 22, 4, 4); ctx.fillRect(sx + 21, sy + 22, 5, 4);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 10, sy + 9, 4, 5); ctx.fillRect(sx + 18, sy + 9, 4, 5);
+    ctx.fillStyle = '#f43f5e'; ctx.fillRect(sx + 13, sy + 16, 6, 3);
+    ctx.restore();
+
+    if (now > _hauntedScareUntil && typeof save !== 'undefined' && Math.hypot(gh.x - save.px, gh.y - save.py) < 0.95) {
+      _hauntedScareUntil = now + 1700;
+      _hauntedScareText = gh.label;
+      if (typeof tone === 'function') {
+        tone(180, 0.14, 'sawtooth', 0.22, 0, 800);
+        tone(640, 0.18, 'square', 0.18, 0.06, 1600);
+      }
+      if (typeof showZoneToast === 'function') showZoneToast(`${gh.label} Con ma pixel vừa hù bạn giật mình! 😂`);
+    }
+  }
+}
+
+// Pitch-Black Flashlight Cutout Overlay drawn ON TOP of Zone 94 Haunted House!
+function drawHauntedFlashlightOverlay(ctx, z, ox, oy, heroRx, heroRy, VIEW_W, VIEW_H, tickNow, TILE = 32) {
+  if (!z || !z.isHauntedRoom) return;
+  const hx = Math.round(heroRx * TILE + 16 - ox);
+  const hy = Math.round(heroRy * TILE + 8 - oy);
+
+  ctx.save();
+  // Smooth radial flashlight cone centered on hero!
+  const rad = 112 + Math.sin(tickNow * 0.12) * 4;
+  const g = ctx.createRadialGradient(hx, hy, 26, hx, hy, rad);
+  g.addColorStop(0, 'rgba(2, 6, 23, 0)');
+  g.addColorStop(0.65, 'rgba(2, 6, 23, 0.72)');
+  g.addColorStop(1, 'rgba(2, 6, 23, 0.96)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+
+  // Cute Cartoon Jump-Scare Flash when a Ghost says "BÙ!"
+  const now = Date.now();
+  if (now < _hauntedScareUntil) {
+    const rem = (_hauntedScareUntil - now) / 1700;
+    const shake = rem > 0.7 ? Math.round(Math.sin(now * 0.1) * 7) : 0;
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, rem * 1.4);
+    ctx.translate(shake, 0);
+    ctx.fillStyle = 'rgba(124, 58, 237, 0.22)'; ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    ctx.font = '86px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText('👻', VIEW_W / 2, VIEW_H / 2 + 12);
+    ctx.fillStyle = '#fef08a'; ctx.font = '900 22px Consolas, monospace';
+    ctx.fillText(_hauntedScareText, VIEW_W / 2, VIEW_H / 2 + 54);
+    ctx.restore();
+  }
+
+  // Top Maze Timer Pill
+  const sec = ((now - (_hauntedEnteredAt || now)) / 1000).toFixed(1);
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.88)'; ctx.fillRect(VIEW_W / 2 - 150, 50, 300, 24);
+  ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 2; ctx.strokeRect(VIEW_W / 2 - 150, 50, 300, 24);
+  ctx.fillStyle = '#e9d5ff'; ctx.font = 'bold 11px Consolas, monospace'; ctx.textAlign = 'center';
+  ctx.fillText(`🔦 NHÀ MA 16-BIT • Tìm cửa EXIT xanh! (${sec}s)`, VIEW_W / 2, 66);
+  ctx.restore();
+}
+
+// =========================================================================
+// 3. 💃 AUDITION 16-BIT RHYTHM DANCE MINI-GAME (ARROW/WASD + MOBILE BUTTONS!)
+// =========================================================================
+function startDiscoDanceGame() {
+  ensureSaveParkRecords();
+  const box = document.getElementById('park-game-body');
+  if (!box) return;
+  let score = 0, combo = 0, maxCombo = 0, timeLeft = 22;
+  const lanes = [
+    { key: 'ArrowLeft',  alt: 'KeyA', sym: '◀', col: '#ec4899', x: 75 },
+    { key: 'ArrowDown',  alt: 'KeyS', sym: '▼', col: '#38bdf8', x: 170 },
+    { key: 'ArrowUp',    alt: 'KeyW', sym: '▲', col: '#4ade80', x: 265 },
+    { key: 'ArrowRight', alt: 'KeyD', sym: '▶', col: '#facc15', x: 360 }
+  ];
+  const notes = [];
+  let judgeTxt = 'Bấm đúng mũi tên khi nốt rơi trúng vạch vàng!', judgeCol = '#fef08a';
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;padding:6px 10px;background:#1e1b4b;color:#fef08a;border:2px solid #facc15;border-radius:9px;font-weight:900;font-size:0.82rem;">
+      <span>💃 Điểm: <span id="dn-score">0</span> • Combo: <span id="dn-combo">0</span>x</span>
+      <span>Kỷ lục: ${save.parkRecords.dance || 0}</span>
+      <span class="btl-timer-pill" id="dn-timer">⏱️ 22s</span>
+    </div>
+    <canvas id="danceCanvas" width="440" height="225" style="width:100%;max-width:440px;display:block;margin:0 auto 8px;border:3px solid #facc15;border-radius:12px;background:#090617;"></canvas>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:0 auto 8px;">
+      ${lanes.map((l, i) => `<button type="button" class="c-btn" id="dn-pad-${i}" style="background:${l.col};color:#0f172a;justify-content:center;font-size:1.15rem;padding:8px 0;">${l.sym}</button>`).join('')}
+    </div>
+    <div id="dn-res" style="text-align:center;font-weight:800;font-size:0.82rem;min-height:22px;">Dùng phím Mũi tên / WASD hoặc bấm 4 nút màu bên trên theo nhịp!</div>
+  `;
+
+  const cvD = document.getElementById('danceCanvas');
+  const g = cvD.getContext('2d');
+  const hitY = 185;
+
+  const hitLane = (laneIdx) => {
+    if (timeLeft <= 0) return;
+    let bestI = -1, bestDist = 999;
+    notes.forEach((n, i) => {
+      if (n.lane === laneIdx && Math.abs(n.y - hitY) < bestDist) { bestDist = Math.abs(n.y - hitY); bestI = i; }
+    });
+    if (bestI >= 0 && bestDist <= 34) {
+      notes.splice(bestI, 1);
+      const perf = bestDist <= 15;
+      combo++; if (combo > maxCombo) maxCombo = combo;
+      score += (perf ? 30 : 15) + Math.min(20, combo * 2);
+      judgeTxt = perf ? `✨ PERFECT!! (${combo}x)` : `👍 GREAT! (${combo}x)`;
+      judgeCol = perf ? '#4ade80' : '#38bdf8';
+      if (typeof tone === 'function') tone(perf ? 880 : 660, 0.08, 'triangle', 0.14, 0, 2000);
+    } else {
+      combo = 0; judgeTxt = '💨 MISS!'; judgeCol = '#f43f5e';
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+    }
+    document.getElementById('dn-score').textContent = String(score);
+    document.getElementById('dn-combo').textContent = String(combo);
+  };
+
+  lanes.forEach((l, i) => {
+    const b = document.getElementById('dn-pad-' + i);
+    if (b) b.onpointerdown = (e) => { e.preventDefault(); hitLane(i); };
+  });
+
+  const onKey = (e) => {
+    if (_activeParkGame !== 'dance') { window.removeEventListener('keydown', onKey); return; }
+    const idx = lanes.findIndex(l => l.key === e.code || l.alt === e.code);
+    if (idx >= 0) { e.preventDefault(); hitLane(idx); }
+  };
+  window.addEventListener('keydown', onKey);
+  window._discoKeyCleanup = () => window.removeEventListener('keydown', onKey);
+
+  let spawnCd = 0;
+  _parkGameTimer = setInterval(() => {
+    timeLeft--;
+    const tEl = document.getElementById('dn-timer');
+    if (tEl) tEl.textContent = `⏱️ ${timeLeft}s`;
+    if (timeLeft <= 0) {
+      clearInterval(_parkGameTimer); _parkGameTimer = null;
+      window.removeEventListener('keydown', onKey);
+      const isRec = score > (save.parkRecords.dance || 0);
+      if (isRec) save.parkRecords.dance = score;
+      save.xp = (save.xp || 0) + 20;
+      if (typeof persistSave === 'function') persistSave();
+      if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+      if (isRec && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
+      document.getElementById('dn-res').innerHTML = `<div style="padding:8px;background:#dcfce7;border:2px solid #16a34a;border-radius:10px;color:#14532d;">💃 KẾT THÚC BÀI NHẢY! Điểm: <strong>${score}đ</strong> (Max Combo: ${maxCombo}x) ${isRec ? '🏆 KỶ LỤC MỚI!' : ''} • +20 XP!<br><button type="button" class="c-btn sm mint" style="margin-top:6px;" onclick="startDiscoDanceGame()">🔁 Nhảy Bài Mới!</button></div>`;
+    }
+  }, 1000);
+
+  const loop = () => {
+    if (_activeParkGame !== 'dance') { window.removeEventListener('keydown', onKey); return; }
+    if (timeLeft > 0) {
+      spawnCd--;
+      if (spawnCd <= 0) {
+        notes.push({ lane: Math.floor(Math.random() * 4), y: -12 });
+        spawnCd = 22 + Math.floor(Math.random() * 14);
+      }
+      for (let i = notes.length - 1; i >= 0; i--) {
+        notes[i].y += 3.2;
+        if (notes[i].y > 225) { notes.splice(i, 1); combo = 0; document.getElementById('dn-combo').textContent = '0'; }
+      }
+    }
+    g.fillStyle = '#090617'; g.fillRect(0, 0, 440, 225);
+    // Disco lane columns & golden hit line
+    lanes.forEach(l => {
+      g.fillStyle = 'rgba(255,255,255,0.05)'; g.fillRect(l.x - 28, 0, 56, 225);
+      g.strokeStyle = l.col; g.lineWidth = 2.5; g.strokeRect(l.x - 22, hitY - 16, 44, 32);
+      g.fillStyle = 'rgba(255,255,255,0.35)'; g.font = 'bold 18px Segoe UI'; g.textAlign = 'center'; g.fillText(l.sym, l.x, hitY + 6);
+    });
+    g.fillStyle = 'rgba(250,204,21,0.22)'; g.fillRect(0, hitY - 16, 440, 32);
+    notes.forEach(n => {
+      const l = lanes[n.lane];
+      g.fillStyle = l.col; g.fillRect(l.x - 20, Math.round(n.y) - 14, 40, 28);
+      g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.strokeRect(l.x - 20, Math.round(n.y) - 14, 40, 28);
+      g.fillStyle = '#0f172a'; g.font = 'bold 18px Segoe UI'; g.textAlign = 'center'; g.fillText(l.sym, l.x, Math.round(n.y) + 6);
+    });
+    g.fillStyle = judgeCol; g.font = 'bold 12px Consolas, monospace'; g.textAlign = 'center';
+    g.fillText(judgeTxt, 220, 22);
+    _parkGameRaf = requestAnimationFrame(loop);
+  };
+  _parkGameRaf = requestAnimationFrame(loop);
+}
+
+// =========================================================================
+// 4. 🏀 CARNIVAL BASKETBALL HOOPS (25s STREAK!) & 🥊 PUNCHING BAG (0-999 KG!)
+// =========================================================================
+function startBasketballGame() {
+  ensureSaveParkRecords();
+  const box = document.getElementById('park-game-body');
+  if (!box) return;
+  let score = 0, streak = 0, timeLeft = 25, meter = 15, mDir = 1, ball = null, msg = 'Canh kim ở vùng XANH/VÀNG rồi bấm NÉM BÓNG!';
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;padding:6px 10px;background:#fefce8;border:2px solid var(--ink);border-radius:9px;font-weight:900;font-size:0.84rem;">
+      <span>🏀 Điểm: <span id="hp-score" style="color:#ea580c;">0</span> (Kỷ lục: ${save.parkRecords.hoops || 0})</span>
+      <span class="btl-timer-pill" id="hp-timer">⏱️ 25s</span>
+    </div>
+    <canvas id="hoopsCanvas" width="440" height="220" style="width:100%;max-width:440px;display:block;margin:0 auto 8px;border:3px solid #17152e;border-radius:12px;background:#1e293b;"></canvas>
+    <div id="hp-res" style="text-align:center;font-weight:800;font-size:0.82rem;margin-bottom:8px;">${msg}</div>
+    <div style="text-align:center;">
+      <button type="button" class="c-btn coral" id="hp-shoot" style="font-size:0.95rem;padding:8px 26px;">🏀 NÉM BÓNG! (SPACE)</button>
+    </div>
+  `;
+
+  const cvH = document.getElementById('hoopsCanvas');
+  const g = cvH.getContext('2d');
+
+  const shoot = () => {
+    if (timeLeft <= 0 || ball) return;
+    const swish = Math.abs(meter - 50) <= 7;
+    const inRim = Math.abs(meter - 50) <= 17;
+    ball = { t: 0, swish, inRim };
+    if (typeof SFX !== 'undefined' && SFX.door) SFX.door();
+  };
+  document.getElementById('hp-shoot').onclick = shoot;
+  const onKey = (e) => {
+    if (_activeParkGame !== 'hoops') { window.removeEventListener('keydown', onKey); return; }
+    if (e.code === 'Space') { e.preventDefault(); shoot(); }
+  };
+  window.addEventListener('keydown', onKey);
+  window._discoKeyCleanup = () => window.removeEventListener('keydown', onKey);
+
+  _parkGameTimer = setInterval(() => {
+    timeLeft--;
+    const tEl = document.getElementById('hp-timer');
+    if (tEl) tEl.textContent = `⏱️ ${timeLeft}s`;
+    if (timeLeft <= 0) {
+      clearInterval(_parkGameTimer); _parkGameTimer = null;
+      window.removeEventListener('keydown', onKey);
+      const isRec = score > (save.parkRecords.hoops || 0);
+      if (isRec) save.parkRecords.hoops = score;
+      save.xp = (save.xp || 0) + 15;
+      if (typeof persistSave === 'function') persistSave();
+      if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+      document.getElementById('hp-res').innerHTML = `<div style="padding:8px;background:#dcfce7;border:2px solid #16a34a;border-radius:10px;color:#14532d;">🏀 HẾT GIỜ! Tổng điểm: <strong>${score}đ</strong> ${isRec ? '🏆 KỶ LỤC MỚI!' : ''} • +15 XP!<br><button type="button" class="c-btn sm mint" style="margin-top:6px;" onclick="startBasketballGame()">🔁 Ném Tiếp!</button></div>`;
+    }
+  }, 1000);
+
+  const loop = () => {
+    if (_activeParkGame !== 'hoops') { window.removeEventListener('keydown', onKey); return; }
+    if (!ball && timeLeft > 0) {
+      meter += mDir * (2.6 + Math.min(2.2, streak * 0.35));
+      if (meter >= 94) { meter = 94; mDir = -1; }
+      if (meter <= 6) { meter = 6; mDir = 1; }
+    }
+    if (ball) {
+      ball.t += 0.045;
+      if (ball.t >= 1) {
+        if (ball.inRim) {
+          streak++;
+          score += ball.swish ? 3 : 2;
+          msg = ball.swish ? `🔥 SWISH +3đ! (Chuỗi ${streak} quả!)` : `🏀 VÀO RỔ +2đ! (Chuỗi ${streak})`;
+          if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+        } else {
+          streak = 0; msg = '💨 Trượt vành rổ rồi! Thử canh lại nhé!';
+          if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+        }
+        document.getElementById('hp-score').textContent = String(score);
+        if (timeLeft > 0) document.getElementById('hp-res').textContent = msg;
+        ball = null;
+      }
+    }
+
+    g.fillStyle = '#0f172a'; g.fillRect(0, 0, 440, 220);
+    // Backboard & Orange Rim
+    g.fillStyle = '#e2e8f0'; g.fillRect(342, 34, 16, 68);
+    g.strokeStyle = '#ef4444'; g.lineWidth = 3; g.strokeRect(344, 52, 12, 26);
+    g.fillStyle = '#f97316'; g.fillRect(306, 78, 38, 6);
+    // Net lines
+    g.strokeStyle = '#f8fafc'; g.lineWidth = 1.5;
+    for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(310 + k * 9, 84); g.lineTo(314 + k * 7, 114); g.stroke(); }
+
+    // Ball trajectory
+    const bx = ball ? (70 + ball.t * (ball.inRim ? 254 : 230)) : 70;
+    const by = ball ? (168 - Math.sin(ball.t * Math.PI) * 135 - ball.t * (ball.inRim ? 72 : 55)) : 168;
+    g.fillStyle = '#ea580c'; g.beginPath(); g.arc(bx, by, 13, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#020617'; g.lineWidth = 2; g.stroke();
+
+    // Power Meter Bar at bottom
+    g.fillStyle = '#1e293b'; g.fillRect(30, 192, 380, 18);
+    g.fillStyle = '#22c55e'; g.fillRect(30 + 380 * 0.33, 192, 380 * 0.34, 18);
+    g.fillStyle = '#facc15'; g.fillRect(30 + 380 * 0.43, 192, 380 * 0.14, 18);
+    g.fillStyle = '#ffffff'; g.fillRect(30 + 380 * (meter / 100) - 3, 188, 6, 26);
+    _parkGameRaf = requestAnimationFrame(loop);
+  };
+  _parkGameRaf = requestAnimationFrame(loop);
+}
+
+function startPunchMachineGame() {
+  ensureSaveParkRecords();
+  const box = document.getElementById('park-game-body');
+  if (!box) return;
+  let phase = 'ready', clicks = 0, timeLeft = 4.0, powerKg = 0;
+
+  const render = () => {
+    const pct = Math.min(100, Math.round((powerKg / 999) * 100));
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:6px 10px;background:#fefce8;border:2px solid var(--ink);border-radius:9px;font-weight:900;font-size:0.84rem;">
+        <span>🥊 Kỷ lục lực đấm: <strong style="color:#be123c;">${save.parkRecords.punch || 0} KG</strong></span>
+        <span id="pn-time" class="btl-timer-pill">${phase === 'charge' ? `⏱️ ${timeLeft.toFixed(1)}s` : 'Sẵn sàng!'}</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:22px;margin:10px 0;">
+        <div style="width:44px;height:170px;background:#0f172a;border:3px solid #17152e;border-radius:10px;position:relative;overflow:hidden;">
+          <div id="pn-bar" style="position:absolute;bottom:0;left:0;right:0;height:${pct}%;background:linear-gradient(0deg,#22c55e,#facc15,#ef4444);transition:height 0.15s;"></div>
+        </div>
+        <div style="text-align:center;">
+          <div id="pn-bag" style="font-size:4.2rem;transition:transform 0.12s;">🥊</div>
+          <div id="pn-kg" style="font-size:1.7rem;font-weight:900;color:#be123c;">${powerKg} KG</div>
+          <div style="font-size:0.78rem;font-weight:800;color:#475569;">${powerKg >= 850 ? '🔥 CÚ ĐẤM HUYỀN THOẠI!' : (powerKg >= 600 ? '💪 SIÊU MẠNH!' : 'Nhấp điên cuồng 4 giây để tụ lực!')}</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:8px;">
+        <button type="button" class="c-btn coral" id="pn-btn" style="font-size:1rem;padding:10px 26px;">
+          ${phase === 'done' ? '🔁 ĐẤM LƯỢT MỚI!' : (phase === 'charge' ? `💥 ĐẤM LIÊN TỤC!! (${clicks} cú)` : '🥊 BẮT ĐẦU TỤ LỰC (4 GIÂY)!')}
+        </button>
+      </div>
+    `;
+    document.getElementById('pn-btn').onclick = () => {
+      if (phase === 'done') { startPunchMachineGame(); return; }
+      if (phase === 'ready') {
+        phase = 'charge'; clicks = 1; timeLeft = 4.0;
+        if (typeof SFX !== 'undefined' && SFX.hit) SFX.hit();
+        _parkGameTimer = setInterval(() => {
+          timeLeft = Math.max(0, timeLeft - 0.1);
+          const tl = document.getElementById('pn-time');
+          if (tl) tl.textContent = `⏱️ ${timeLeft.toFixed(1)}s`;
+          if (timeLeft <= 0) {
+            clearInterval(_parkGameTimer); _parkGameTimer = null;
+            phase = 'done';
+            powerKg = Math.min(999, Math.round(clicks * 29 + Math.random() * 45));
+            const isRec = powerKg > (save.parkRecords.punch || 0);
+            if (isRec) save.parkRecords.punch = powerKg;
+            save.xp = (save.xp || 0) + 15;
+            if (typeof persistSave === 'function') persistSave();
+            if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+            if (powerKg >= 750 && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
+            render();
+          }
+        }, 100);
+        render();
+      } else if (phase === 'charge') {
+        clicks++;
+        powerKg = Math.min(999, clicks * 26);
+        if (typeof SFX !== 'undefined' && SFX.blip) SFX.blip(300 + clicks * 15);
+        const btn = document.getElementById('pn-btn');
+        const kgEl = document.getElementById('pn-kg');
+        const barEl = document.getElementById('pn-bar');
+        const bag = document.getElementById('pn-bag');
+        if (btn) btn.textContent = `💥 ĐẤM LIÊN TỤC!! (${clicks} cú)`;
+        if (kgEl) kgEl.textContent = `${powerKg} KG`;
+        if (barEl) barEl.style.height = Math.min(100, Math.round((powerKg / 999) * 100)) + '%';
+        if (bag) { bag.style.transform = `rotate(${(clicks % 2 ? 18 : -18)}deg) scale(1.12)`; setTimeout(() => { if (bag) bag.style.transform = ''; }, 80); }
+      }
+    };
+  };
+  render();
+}
+
+// =========================================================================
+// 5. 🎮 2-PLAYER REALTIME ARCADE: ❌⭕ CỜ CARO (11x11, 5-IN-A-ROW) & ✊✋✌️ OẲN TÙ TÌ!
+// Works BOTH vs AI Bot (instant!) AND 2-Player Realtime vs Online Teammates!
+// =========================================================================
+let arcadeState = { tab: 'caro', mode: 'ai', roomId: null, oppHandle: null, oppName: 'Bot SGU', myMark: 'X', turn: 'X', board: [], winner: null, winCells: [], rpsMe: 0, rpsOpp: 0, myPick: null, oppPick: null, rpsMsg: '' };
+
+function openArcade2PModal() {
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  if (!arcadeState.board.length) resetCaroBoard('ai');
+  renderArcade2PModal();
+  if (typeof openModal === 'function') openModal('modal-arcade-2p');
+}
+
+function resetCaroBoard(mode = 'ai', oppHandle = null, oppName = 'Bot SGU', roomId = null, myMark = 'X') {
+  arcadeState.tab = 'caro';
+  arcadeState.mode = mode;
+  arcadeState.oppHandle = oppHandle;
+  arcadeState.oppName = oppName;
+  arcadeState.roomId = roomId;
+  arcadeState.myMark = myMark;
+  arcadeState.turn = 'X';
+  arcadeState.board = Array.from({ length: 11 * 11 }, () => '');
+  arcadeState.winner = null;
+  arcadeState.winCells = [];
+}
+
+function checkCaroWinner(bd) {
+  const N = 11;
+  const dirs = [[1, 0], [0, 1], [1, 1], [1, -1]];
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const v = bd[r * N + c];
+    if (!v) continue;
+    for (const [dc, dr] of dirs) {
+      const cells = [r * N + c];
+      for (let k = 1; k < 5; k++) {
+        const nr = r + dr * k, nc = c + dc * k;
+        if (nr < 0 || nr >= N || nc < 0 || nc >= N || bd[nr * N + nc] !== v) break;
+        cells.push(nr * N + nc);
+      }
+      if (cells.length === 5) return { winner: v, cells };
+    }
+  }
+  return null;
+}
+
+function invitePeerArcade(handle, gameType) {
+  const rp = (typeof remotePlayers !== 'undefined') ? remotePlayers[handle] : null;
+  if (!rp) return;
+  const rid = 'arc_' + Date.now().toString(36);
+  if (gameType === 'caro') {
+    resetCaroBoard('pvp', rp.handle, rp.displayName, rid, 'X');
+  } else {
+    arcadeState.tab = 'rps'; arcadeState.mode = 'pvp'; arcadeState.roomId = rid;
+    arcadeState.oppHandle = rp.handle; arcadeState.oppName = rp.displayName;
+    arcadeState.rpsMe = 0; arcadeState.rpsOpp = 0; arcadeState.myPick = null; arcadeState.oppPick = null;
+    arcadeState.rpsMsg = `⏳ Đã gửi lời mời Oẳn Tù Tì tới ${rp.displayName}! Chọn ✊/✋/✌️ trước đi!`;
+  }
+  if (typeof rtChannel !== 'undefined' && rtChannel && onlineConnected) {
+    rtChannel.send({
+      type: 'broadcast', event: 'arcade_invite',
+      payload: { roomId: rid, gameType, fromHandle: profile.handle, fromName: profile.displayName, targetHandle: rp.handle }
+    });
+  }
+  renderArcade2PModal();
+}
+
+function clickCaroCell(idx) {
+  if (arcadeState.winner || arcadeState.board[idx]) return;
+  if (arcadeState.mode === 'pvp' && arcadeState.turn !== arcadeState.myMark) return;
+  if (arcadeState.mode === 'ai' && arcadeState.turn !== 'X') return;
+
+  arcadeState.board[idx] = arcadeState.turn;
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  const res = checkCaroWinner(arcadeState.board);
+  if (res) {
+    arcadeState.winner = res.winner; arcadeState.winCells = res.cells;
+    if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+    if (res.winner === arcadeState.myMark && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
+  } else {
+    arcadeState.turn = arcadeState.turn === 'X' ? 'O' : 'X';
+  }
+
+  if (arcadeState.mode === 'pvp' && typeof rtChannel !== 'undefined' && rtChannel && onlineConnected) {
+    rtChannel.send({ type: 'broadcast', event: 'arcade_caro_move', payload: { roomId: arcadeState.roomId, idx, mark: arcadeState.myMark } });
+  }
+  renderArcade2PModal();
+
+  // Smart quick AI response for Solo Caro!
+  if (arcadeState.mode === 'ai' && !arcadeState.winner && arcadeState.turn === 'O') {
+    setTimeout(() => {
+      if (arcadeState.mode !== 'ai' || arcadeState.winner || arcadeState.turn !== 'O') return;
+      const move = pickSmartCaroAiMove(arcadeState.board);
+      if (move >= 0) {
+        arcadeState.board[move] = 'O';
+        const r2 = checkCaroWinner(arcadeState.board);
+        if (r2) { arcadeState.winner = r2.winner; arcadeState.winCells = r2.cells; }
+        else arcadeState.turn = 'X';
+        renderArcade2PModal();
+      }
+    }, 280);
+  }
+}
+
+function pickSmartCaroAiMove(bd) {
+  const N = 11;
+  let best = -1, bestScore = -1;
+  const dirs = [[1, 0], [0, 1], [1, 1], [1, -1]];
+  const scoreCell = (idx, mark) => {
+    const r = Math.floor(idx / N), c = idx % N;
+    let total = 0;
+    for (const [dc, dr] of dirs) {
+      let cnt = 1;
+      for (const s of [-1, 1]) {
+        for (let k = 1; k < 5; k++) {
+          const nr = r + dr * k * s, nc = c + dc * k * s;
+          if (nr < 0 || nr >= N || nc < 0 || nc >= N || bd[nr * N + nc] !== mark) break;
+          cnt++;
+        }
+      }
+      if (cnt >= 5) total += 10000;
+      else if (cnt === 4) total += 800;
+      else if (cnt === 3) total += 90;
+      else if (cnt === 2) total += 12;
+    }
+    return total;
+  };
+  for (let i = 0; i < N * N; i++) {
+    if (bd[i]) continue;
+    const sc = scoreCell(i, 'O') * 1.15 + scoreCell(i, 'X') + (5 - Math.abs(Math.floor(i / N) - 5)) + (5 - Math.abs((i % N) - 5)) * 0.5;
+    if (sc > bestScore) { bestScore = sc; best = i; }
+  }
+  return best;
+}
+
+function pickRpsMove(mv) {
+  if (arcadeState.myPick) return;
+  arcadeState.myPick = mv;
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  if (arcadeState.mode === 'ai') {
+    const opts = ['rock', 'paper', 'scissors'];
+    arcadeState.oppPick = opts[Math.floor(Math.random() * 3)];
+    resolveRpsRound();
+  } else {
+    arcadeState.rpsMsg = `✅ Bạn đã chọn! Đang chờ ${arcadeState.oppName} ra tay...`;
+    if (typeof rtChannel !== 'undefined' && rtChannel && onlineConnected) {
+      rtChannel.send({ type: 'broadcast', event: 'arcade_rps_pick', payload: { roomId: arcadeState.roomId, handle: profile.handle, pick: mv } });
+    }
+    if (arcadeState.oppPick) resolveRpsRound();
+    else renderArcade2PModal();
+  }
+}
+
+function resolveRpsRound() {
+  const map = { rock: '✊ Búa', paper: '✋ Bao', scissors: '✌️ Kéo' };
+  const a = arcadeState.myPick, b = arcadeState.oppPick;
+  if (a === b) {
+    arcadeState.rpsMsg = `🤝 HÒA! Cả 2 cùng ra ${map[a]}!`;
+  } else if ((a === 'rock' && b === 'scissors') || (a === 'paper' && b === 'rock') || (a === 'scissors' && b === 'paper')) {
+    arcadeState.rpsMe++;
+    arcadeState.rpsMsg = `🎉 BẠN THẮNG VÁN NÀY! (${map[a]} thắng ${map[b]})`;
+    if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+  } else {
+    arcadeState.rpsOpp++;
+    arcadeState.rpsMsg = `😆 ${arcadeState.oppName} THẮNG VÁN NÀY! (${map[b]} thắng ${map[a]})`;
+    if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+  }
+  arcadeState.myPick = null; arcadeState.oppPick = null;
+  renderArcade2PModal();
+}
+
+function renderArcade2PModal() {
+  const box = document.getElementById('arcade-2p-body');
+  if (!box) return;
+  const peers = (typeof remotePlayers !== 'undefined') ? Object.values(remotePlayers).filter(rp => rp && isPeerAlive(rp)) : [];
+  const inviteBar = peers.length
+    ? `<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:8px;padding:6px 8px;background:#f0fdf4;border:2px solid #16a34a;border-radius:9px;font-size:0.74rem;font-weight:800;">
+        <span>🌐 Rủ đồng đội chơi chung:</span>
+        ${peers.map(rp => `<button type="button" class="c-btn sm mint" style="padding:2px 8px;font-size:0.72rem;" onclick="invitePeerArcade('${esc(rp.handle)}','${arcadeState.tab}')">⚔️ ${esc(rp.displayName.split(' ').slice(-1)[0])}</button>`).join('')}
+      </div>`
+    : '';
+
+  const tabsHtml = `
+    <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+      <button type="button" class="c-btn sm ${arcadeState.tab === 'caro' ? 'blue' : 'white'}" onclick="arcadeState.tab='caro';renderArcade2PModal();">❌⭕ Cờ Caro (5 ô thắng)</button>
+      <button type="button" class="c-btn sm ${arcadeState.tab === 'rps' ? 'coral' : 'white'}" onclick="arcadeState.tab='rps';renderArcade2PModal();">✊✋✌️ Oẳn Tù Tì Online</button>
+      <button type="button" class="c-btn sm white" style="margin-left:auto;" onclick="resetCaroBoard('ai');arcadeState.rpsMe=0;arcadeState.rpsOpp=0;arcadeState.rpsMsg='';renderArcade2PModal();">🤖 Chơi Với Bot SGU</button>
+    </div>
+    ${inviteBar}
+  `;
+
+  if (arcadeState.tab === 'caro') {
+    const statusTxt = arcadeState.winner
+      ? (arcadeState.winner === arcadeState.myMark ? '🏆 BẠN ĐÃ CHIẾN THẮNG CỜ CARO 5 Ô!' : `😎 ${esc(arcadeState.oppName)} ĐÃ THẮNG!`)
+      : (arcadeState.turn === arcadeState.myMark ? `🟢 Tới lượt BẠN (${arcadeState.myMark})` : `⏳ Đang chờ ${esc(arcadeState.oppName)} (${arcadeState.turn})...`);
+    box.innerHTML = `
+      ${tabsHtml}
+      <div style="text-align:center;font-weight:900;font-size:0.86rem;margin-bottom:7px;color:#1e3a8a;">${statusTxt}</div>
+      <div style="display:grid;grid-template-columns:repeat(11,1fr);gap:2px;max-width:352px;margin:0 auto 9px;background:#78350f;padding:4px;border:3px solid #17152e;border-radius:8px;">
+        ${arcadeState.board.map((v, i) => {
+          const isWin = arcadeState.winCells.includes(i);
+          return `<button type="button" onclick="clickCaroCell(${i})" style="aspect-ratio:1;border:1px solid #d97706;background:${isWin ? '#fef08a' : '#fef3c7'};font-weight:900;font-size:0.85rem;color:${v === 'X' ? '#dc2626' : '#2563eb'};cursor:pointer;padding:0;">${v}</button>`;
+        }).join('')}
+      </div>
+      <div style="text-align:center;"><button type="button" class="c-btn sm mint" onclick="resetCaroBoard('${arcadeState.mode}',${arcadeState.oppHandle ? `'${esc(arcadeState.oppHandle)}'` : 'null'},'${esc(arcadeState.oppName)}',${arcadeState.roomId ? `'${esc(arcadeState.roomId)}'` : 'null'},'${arcadeState.myMark}');renderArcade2PModal();">🔁 Ván Mới</button></div>
+    `;
+  } else {
+    box.innerHTML = `
+      ${tabsHtml}
+      <div style="display:flex;justify-content:space-around;align-items:center;padding:10px;background:#0f172a;color:#fef08a;border:3px solid #facc15;border-radius:12px;margin-bottom:10px;font-weight:900;">
+        <div>👤 BẠN: <span style="font-size:1.3rem;color:#4ade80;">${arcadeState.rpsMe}</span></div>
+        <div style="font-size:1.1rem;">VS</div>
+        <div>🎮 ${esc(arcadeState.oppName)}: <span style="font-size:1.3rem;color:#fb7185;">${arcadeState.rpsOpp}</span></div>
+      </div>
+      <div style="text-align:center;font-weight:900;font-size:0.88rem;margin-bottom:10px;min-height:24px;">${arcadeState.rpsMsg || 'Chọn Kéo, Búa hoặc Bao để đấu trí!'}</div>
+      <div style="display:flex;justify-content:center;gap:10px;">
+        <button type="button" class="c-btn coral" style="font-size:1.1rem;padding:10px 18px;" onclick="pickRpsMove('rock')">✊ Búa</button>
+        <button type="button" class="c-btn blue" style="font-size:1.1rem;padding:10px 18px;" onclick="pickRpsMove('paper')">✋ Bao</button>
+        <button type="button" class="c-btn mint" style="font-size:1.1rem;padding:10px 18px;" onclick="pickRpsMove('scissors')">✌️ Kéo</button>
+      </div>
+    `;
+  }
+}
+
+function registerParkArcadeChannelEvents(ch) {
+  ch
+    .on('broadcast', { event: 'arcade_invite' }, ({ payload }) => {
+      if (!payload || payload.targetHandle !== profile.handle) return;
+      const gName = payload.gameType === 'caro' ? '❌⭕ Cờ Caro 5 Ô' : '✊✋✌️ Oẳn Tù Tì';
+      if (typeof showArenaInviteBanner === 'function') {
+        showArenaInviteBanner(`🎮 ${payload.fromName} rủ bạn chơi ${gName}!`, '🕹️ Vào Chơi Ngay!', () => {
+          if (payload.gameType === 'caro') resetCaroBoard('pvp', payload.fromHandle, payload.fromName, payload.roomId, 'O');
+          else {
+            arcadeState.tab = 'rps'; arcadeState.mode = 'pvp'; arcadeState.roomId = payload.roomId;
+            arcadeState.oppHandle = payload.fromHandle; arcadeState.oppName = payload.fromName;
+            arcadeState.rpsMe = 0; arcadeState.rpsOpp = 0; arcadeState.myPick = null; arcadeState.oppPick = null;
+            arcadeState.rpsMsg = `🎮 Đang đấu Oẳn Tù Tì với ${payload.fromName}!`;
+          }
+          renderArcade2PModal();
+          openModal('modal-arcade-2p');
+        });
+      }
+    })
+    .on('broadcast', { event: 'arcade_caro_move' }, ({ payload }) => {
+      if (!payload || payload.roomId !== arcadeState.roomId || payload.mark === arcadeState.myMark) return;
+      arcadeState.board[payload.idx] = payload.mark;
+      const res = checkCaroWinner(arcadeState.board);
+      if (res) { arcadeState.winner = res.winner; arcadeState.winCells = res.cells; }
+      else arcadeState.turn = arcadeState.myMark;
+      if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+      renderArcade2PModal();
+    })
+    .on('broadcast', { event: 'arcade_rps_pick' }, ({ payload }) => {
+      if (!payload || payload.roomId !== arcadeState.roomId || payload.handle === profile.handle) return;
+      arcadeState.oppPick = payload.pick;
+      if (arcadeState.myPick) resolveRpsRound();
+      else {
+        arcadeState.rpsMsg = `⚡ ${arcadeState.oppName} đã khóa nước đi! Tới lượt bạn chọn ✊/✋/✌️!`;
+        renderArcade2PModal();
+      }
+    });
 }
 
 // =========================================================================
