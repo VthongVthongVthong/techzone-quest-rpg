@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.12.4-mx971ibe" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.12.4-mx971ibe" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.12.4-mx971ibe" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.12.4-mx971ibe" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.12.4-mx971ibe" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.12.4-mx971ibe" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.12.4-mx971ibe" />
+  <link rel="manifest" href="./manifest.json?v=0.13.0-mx97gnm0" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.13.0-mx97gnm0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.13.0-mx97gnm0" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.13.0-mx97gnm0" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.13.0-mx97gnm0" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.13.0-mx97gnm0" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.13.0-mx97gnm0" />
   <script>
-    window.APP_BUILD_ID = "0.12.4-mx971ibe";
+    window.APP_BUILD_ID = "0.13.0-mx97gnm0";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2077,6 +2077,37 @@
     .arc-chess-coord.fl { bottom: 2px; right: 2px; }
     .arc-chess-cell.light .arc-chess-coord { color: #78350f; }
     .arc-chess-cell.dark  .arc-chess-coord { color: #fef3c7; }
+    /* ==================== SGU CINEMA WATCH PARTY THEATER MODAL (v0.13.0) ==================== */
+    @keyframes wpFloatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      15% { opacity: 1; transform: translateY(-18px) scale(1.1); }
+      100% { transform: translateY(-190px) scale(1); opacity: 0; }
+    }
+    .wp-float-react {
+      position: absolute; bottom: 16px; display: flex; flex-direction: column; align-items: center;
+      pointer-events: none; animation: wpFloatUp 2.2s ease-out forwards; z-index: 6;
+    }
+    .wp-layout {
+      display: grid; grid-template-columns: 1fr 270px; gap: 10px; align-items: stretch;
+    }
+    @media (max-width: 820px) { .wp-layout { grid-template-columns: 1fr; } }
+    .wp-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #020617;
+      border: 3px solid #facc15; box-shadow: 0 0 0 3px #020617; overflow: hidden;
+    }
+    .wp-react-layer {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5;
+    }
+    .wp-sidebar {
+      display: flex; flex-direction: column; gap: 8px; min-height: 0;
+    }
+    .wp-panel {
+      background: #090617; border: 2px solid #334155; padding: 7px 8px;
+    }
+    .wp-chat-box {
+      height: 145px; overflow-y: auto; background: #04030d; border: 2px solid #1e293b;
+      padding: 6px; margin-bottom: 6px;
+    }
     .arc-mole-hole {
       height: 80px; border: 3px solid #38bdf8; border-radius: 0;
       background: #0b1120; font-size: 2rem; cursor: pointer;
@@ -3041,6 +3072,81 @@
   </div>
 </div>
 
+<!-- ==================== SGU CINEMA WATCH PARTY MODAL (v0.13.0) ==================== -->
+<div class="modal-bg" id="modal-cinema-wp" style="z-index:57;">
+  <div class="battle-modal" style="max-width:960px;width:96vw;max-height:94vh;overflow-y:auto;background:#070514;border:4px solid #facc15;border-radius:0;color:#f8fafc;font-family:Consolas,'Courier New',monospace;padding:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:7px;border-bottom:2px solid #334155;">
+      <div>
+        <div id="wp-now-title" style="font-size:1.02rem;font-weight:900;color:#fef08a;text-shadow:2px 2px 0 #b91c1c;">🎬 SGU CINEMA • WATCH PARTY</div>
+        <div id="wp-viewers-bar" style="font-size:0.72rem;color:#7dd3fc;font-weight:800;margin-top:3px;">👥 Đang trong rạp...</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="arc-px-btn lb sm" id="wp-btn-lock" onclick="cinemaToggleHostLock()">🌐 Mọi Người ĐK</button>
+        <button type="button" class="arc-px-btn mint sm" onclick="cinemaForceSyncNow()">🔄 Đồng Bộ Ngay</button>
+        <button type="button" class="arc-px-btn coral sm" onclick="closeCinemaWatchPartyModal()">✕ Đóng Rạp</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.5fr 1fr auto auto;gap:6px;margin-bottom:8px;">
+      <input class="lb-inp" id="wp-url-inp" placeholder="Dán link YouTube, MP4/WebM, HLS (.m3u8), Google Drive..." style="background:#0f172a;color:#fff;border-color:#38bdf8;font-size:0.78rem;" />
+      <input class="lb-inp" id="wp-title-inp" placeholder="Tên phim (tuỳ chọn)..." style="background:#0f172a;color:#fff;border-color:#475569;font-size:0.78rem;" />
+      <button type="button" class="arc-px-btn start sm" onclick="loadCinemaVideoNow(document.getElementById('wp-url-inp').value, document.getElementById('wp-title-inp').value);document.getElementById('wp-url-inp').value='';document.getElementById('wp-title-inp').value='';">▶ CHIẾU NGAY</button>
+      <button type="button" class="arc-px-btn purple sm" onclick="addCinemaUrlToQueue()">➕ HÀNG CHỜ</button>
+    </div>
+
+    <div class="wp-layout">
+      <div>
+        <div class="wp-stage">
+          <div id="wp-video-mount" style="width:100%;height:100%;"></div>
+          <div id="wp-react-layer" class="wp-react-layer"></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:7px;padding:6px 8px;background:#090617;border:2px solid #334155;">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="arc-px-btn start sm" id="wp-btn-play" onclick="cinemaTogglePlayPause()">▶ Phát</button>
+            <button type="button" class="arc-px-btn back sm" onclick="cinemaSeekDelta(-10)">⏪ -10s</button>
+            <button type="button" class="arc-px-btn back sm" onclick="cinemaSeekDelta(10)">+10s ⏩</button>
+            <button type="button" class="arc-px-btn lb sm" onclick="playNextInCinemaQueue()">⏭️ Bài Tiếp</button>
+            <select id="wp-rate-sel" onchange="cinemaSetRate(this.value)" style="background:#1e293b;color:#fef08a;border:2px solid #facc15;font-family:Consolas;font-weight:900;font-size:0.74rem;padding:4px 5px;">
+              <option value="0.5">0.5x</option>
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2.0x</option>
+            </select>
+            <span id="wp-time-lbl" style="font-size:0.78rem;font-weight:900;color:#4ade80;margin-left:4px;">⏱ 00:00</span>
+          </div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <button type="button" class="arc-px-btn back sm" style="padding:3px 6px !important;" onclick="sendCinemaReaction('😂')">😂</button>
+            <button type="button" class="arc-px-btn back sm" style="padding:3px 6px !important;" onclick="sendCinemaReaction('😍')">😍</button>
+            <button type="button" class="arc-px-btn back sm" style="padding:3px 6px !important;" onclick="sendCinemaReaction('🔥')">🔥</button>
+            <button type="button" class="arc-px-btn back sm" style="padding:3px 6px !important;" onclick="sendCinemaReaction('👏')">👏</button>
+            <button type="button" class="arc-px-btn back sm" style="padding:3px 6px !important;" onclick="sendCinemaReaction('😱')">😱</button>
+            <button type="button" class="arc-px-btn back sm" style="padding:3px 6px !important;" onclick="sendCinemaReaction('🍿')">🍿</button>
+            <button type="button" class="arc-px-btn back sm" style="padding:3px 6px !important;" onclick="sendCinemaReaction('❤️')">❤️</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wp-sidebar">
+        <div class="wp-panel">
+          <div style="font-size:0.76rem;font-weight:900;color:#facc15;margin-bottom:5px;">🎞️ DANH SÁCH CHỜ (QUEUE)</div>
+          <div id="wp-queue-list" style="max-height:110px;overflow-y:auto;"></div>
+        </div>
+        <div class="wp-panel" style="flex:1;display:flex;flex-direction:column;">
+          <div style="font-size:0.76rem;font-weight:900;color:#38bdf8;margin-bottom:5px;">💬 CHAT TRONG RẠP</div>
+          <div id="wp-chat-log" class="wp-chat-box" style="flex:1;"></div>
+          <div style="display:flex;gap:5px;">
+            <input class="lb-inp" id="wp-chat-inp" placeholder="Nhắn trong rạp..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendCinemaChatMsg();}" style="flex:1;background:#0f172a;color:#fff;border-color:#475569;font-size:0.76rem;padding:5px 8px;" />
+            <button type="button" class="arc-px-btn mint sm" onclick="sendCinemaChatMsg()">GỬI</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== REAL-TIME PVP 1V1 DUEL ARENA MODAL ==================== -->
 <div class="modal-bg" id="modal-pvp" style="z-index:56;">
   <div class="battle-modal rpg-lb-modal" style="max-width:740px;max-height:90vh;overflow-y:auto;">
@@ -3052,17 +3158,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.12.4-mx971ibe so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.13.0-mx97gnm0 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.12.4-mx971ibe"></script>
-<script src="./courses_data.js?v=0.12.4-mx971ibe"></script>
-<script src="./exam_bank.js?v=0.12.4-mx971ibe"></script>
-<script src="./member_db_guides.js?v=0.12.4-mx971ibe"></script>
-<script src="./code_previews.js?v=0.12.4-mx971ibe"></script>
-<script src="./changelog_data.js?v=0.12.4-mx971ibe"></script>
-<script src="./world_map_ui.js?v=0.12.4-mx971ibe"></script>
-<script src="./locate_files.js?v=0.12.4-mx971ibe"></script>
-<script src="./cloze_bank.js?v=0.12.4-mx971ibe"></script>
+<script src="./config.js?v=0.13.0-mx97gnm0"></script>
+<script src="./courses_data.js?v=0.13.0-mx97gnm0"></script>
+<script src="./exam_bank.js?v=0.13.0-mx97gnm0"></script>
+<script src="./member_db_guides.js?v=0.13.0-mx97gnm0"></script>
+<script src="./code_previews.js?v=0.13.0-mx97gnm0"></script>
+<script src="./changelog_data.js?v=0.13.0-mx97gnm0"></script>
+<script src="./world_map_ui.js?v=0.13.0-mx97gnm0"></script>
+<script src="./locate_files.js?v=0.13.0-mx97gnm0"></script>
+<script src="./cloze_bank.js?v=0.13.0-mx97gnm0"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -5334,6 +5440,50 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     ctx.fillStyle = '#09090b'; ctx.fillRect(sx + 18, sy + 26, w - 36, 15);
     ctx.fillStyle = beat ? '#f472b6' : '#fef08a'; ctx.font = 'bold 9.5px Consolas, monospace';
     ctx.fillText('🪩 SGU CLUB • AUDITION', sx + w / 2, sy + 37);
+  } else if (st.kind === 'cinema_hall') {
+    // 6x4 tiles = 192x128 px GRAND ART-DECO 16-BIT SGU CINEMA & WATCH PARTY THEATER!
+    const w = 6 * S, h = 4 * S;
+    const bulb = Math.floor(tick / 10) % 2;
+    ctx.fillStyle = 'rgba(15,23,42,0.45)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 12);
+    // Art-Deco Crimson & Gold Crown Roof
+    ctx.fillStyle = O; ctx.fillRect(sx - 2, sy + 4, w + 4, 46);
+    ctx.fillStyle = '#7f1d1d'; ctx.fillRect(sx + 2, sy + 8, w - 4, 38);
+    ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 6, sy + 12, w - 12, 30);
+    // Flashing Golden Cinema Marquee Bulbs all around roof sign!
+    for (let i = 0; i < 15; i++) {
+      ctx.fillStyle = ((i + bulb) % 2 === 0) ? '#fef08a' : '#f59e0b';
+      ctx.fillRect(sx + 6 + i * 12, sy + 10, 5, 5);
+      ctx.fillRect(sx + 6 + i * 12, sy + 41, 5, 5);
+    }
+    // Glowing Marquee Screen
+    ctx.fillStyle = O; ctx.fillRect(sx + 16, sy + 18, w - 32, 20);
+    ctx.fillStyle = '#090617'; ctx.fillRect(sx + 18, sy + 20, w - 36, 16);
+    ctx.fillStyle = bulb ? '#fef08a' : '#38bdf8';
+    ctx.font = 'bold 10px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('🎬 SGU CINEMA • WATCH PARTY', sx + w / 2, sy + 32);
+    // Main Theater Facade + Golden Art-Deco Columns
+    ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 48, w - 8, h - 48);
+    ctx.fillStyle = '#1e1026'; ctx.fillRect(sx + 8, sy + 52, w - 16, h - 56);
+    ctx.fillStyle = '#d97706';
+    ctx.fillRect(sx + 10, sy + 52, 6, h - 56);
+    ctx.fillRect(sx + w - 16, sy + 52, 6, h - 56);
+    // Illuminated Movie Poster Displays (Left & Right)
+    [sx + 22, sx + w - 52].forEach((px, pi) => {
+      ctx.fillStyle = '#facc15'; ctx.fillRect(px, sy + 64, 30, 38);
+      ctx.fillStyle = pi === 0 ? '#1d4ed8' : '#9d174d'; ctx.fillRect(px + 2, sy + 66, 26, 34);
+      ctx.fillStyle = '#fef08a'; ctx.fillRect(px + 6, sy + 72, 18, 6);
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(px + 8, sy + 82, 14, 12);
+    });
+    // Red-Carpet Double Entrance Doors (doorX = st.x + 2, doorY = st.y + 3)
+    ctx.fillStyle = O; ctx.fillRect(sx + 68, sy + 70, 56, 58);
+    ctx.fillStyle = '#090617'; ctx.fillRect(sx + 72, sy + 74, 48, 52);
+    ctx.fillStyle = '#dc2626'; ctx.fillRect(sx + 74, sy + 112, 44, 16);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 74, sy + 112, 2, 16); ctx.fillRect(sx + 116, sy + 112, 2, 16);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8.5px Consolas, monospace';
+    ctx.fillText('🍿 VÀO RẠP ▲', sx + w / 2, sy + 104);
+    if (typeof drawCinemaBoothWorldStatus === 'function') {
+      drawCinemaBoothWorldStatus(ctx, sx + w / 2, sy - 16);
+    }
   } else if (st.kind === 'disco_floor') {
     // 6x4 tiles = 192x128 px WALKABLE PULSING RAINBOW LED DISCO FLOOR!
     const w = 6 * S, h = 4 * S;
@@ -5788,7 +5938,7 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
 
   // Indoor room (Home, Classroom, Pet Shop, Aura Shop or Mount Shop): cozy lighting + real-time sky light through windows!
   if (z.isIndoor) {
-    if (z.isHauntedRoom || z.isDiscoClubRoom) return dn; // Haunted House & Disco Club use custom lighting!
+    if (z.isHauntedRoom || z.isDiscoClubRoom || z.isCinemaRoom) return dn; // Haunted House, Disco Club & Cinema use custom lighting!
     const winX = z.isClassroom ? [2, 12] : ((z.isPetShopRoom || z.isAuraShopRoom || z.isMountShopRoom) ? [2, 10] : [2, 9]);
     const winCol = dn.dark > 0.55
       ? `rgba(15, 23, 72, ${0.45 + dn.dark * 0.35})`
@@ -5909,6 +6059,9 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
           lights.push({ x: sx + (st.w || 12) * 16, y: sy + (st.h || 7) * 16, rad: 215, col: '56,189,248', str: 0.92 });
         } else if (st.kind === 'disco_club' || st.kind === 'disco_floor' || st.kind === 'dj_booth') {
           lights.push({ x: sx + 80, y: sy + 64, rad: 175, col: '236,72,153', str: 0.96 });
+        } else if (st.kind === 'cinema_hall') {
+          lights.push({ x: sx + 96, y: sy + 52, rad: 185, col: '250,204,21', str: 0.96 });
+          lights.push({ x: sx + 96, y: sy + 108, rad: 120, col: '244,63,94', str: 0.85 });
         } else if (st.kind === 'haunted_house') {
           lights.push({ x: sx + 80, y: sy + 72, rad: 115, col: '168,85,247', str: 0.85 });
         } else if (st.kind === 'swan_dock') {
@@ -6903,10 +7056,68 @@ const BRANCH_GUIDE_NPC_TEMPLATE = {
     glasses: true, apron: false
   }
 };
+// Inject Zone 92 (SGU Cinema Watch Party Theater) & Zone 95 cinema_hall building across ALL 4 courses!
+const SGU_CINEMA_ZONE_TEMPLATE = {
+  id: 92,
+  code: 'SGU CINEMA',
+  name: 'Rạp Chiếu Phim SGU • Watch Party',
+  badgeName: '🎬 Rạp Chiếu Phim',
+  isIndoor: true,
+  isCinemaRoom: true,
+  biome: 'indoor',
+  particle: 'none',
+  spawn: { x: 9, y: 12 },
+  map: [
+    'WWWWWWWWWWWWWWWWWWWW',
+    'WWWSSSSSSSSSSSSSSWWW',
+    'WWWSSSSSSSSSSSSSSWWW',
+    'W..................W',
+    'W..................W',
+    'W.CCCCCC..CCCCCC...W',
+    'W..................W',
+    'W.CCCCCC..CCCCCC...W',
+    'W..................W',
+    'W.CCCCCC..CCCCCC...W',
+    'W..................W',
+    'W.KKK.........PP...W',
+    'W..................W',
+    'WWWWWWWWWEEWWWWWWWWW'
+  ],
+  warps: [
+    { x: 9,  y: 13, toZone: 95, toX: 40, toY: 17, toDir: 'down' },
+    { x: 10, y: 13, toZone: 95, toX: 41, toY: 17, toDir: 'down' }
+  ],
+  npcs: [],
+  structures: [],
+  story: {
+    chapter: '🎬 Rạp Chiếu Phim SGU Cinema',
+    crisis: 'Ngồi ghế nhung đỏ cùng bạn bè, dán link YouTube / MP4 / HLS và xem phim đồng bộ Realtime Watch Party!',
+    whyWild: '',
+    whyBoss: ''
+  }
+};
+
 COURSES.forEach(c => {
   const z1 = c.zones.find(z => z.id === 1);
   if (z1 && !z1.npcs.some(n => n.isBranchGuide)) {
     z1.npcs.push({ ...BRANCH_GUIDE_NPC_TEMPLATE });
+  }
+  const z95 = c.zones.find(z => z.id === 95);
+  if (z95) {
+    if (Array.isArray(z95.structures)) {
+      const vend = z95.structures.find(s => s.kind === 'vending' && s.x === 39);
+      if (vend) vend.x = 36;
+      if (!z95.structures.some(s => s.kind === 'cinema_hall')) {
+        z95.structures.push({ kind: 'cinema_hall', x: 38, y: 13, w: 6, h: 4, doorX: 40, doorY: 16 });
+      }
+    }
+    if (Array.isArray(z95.warps) && !z95.warps.some(w => w.toZone === 92)) {
+      z95.warps.push({ x: 40, y: 16, toZone: 92, toX: 9, toY: 12, toDir: 'up' });
+      z95.warps.push({ x: 41, y: 16, toZone: 92, toX: 10, toY: 12, toDir: 'up' });
+    }
+  }
+  if (!c.zones.some(z => z.id === 92)) {
+    c.zones.push({ ...SGU_CINEMA_ZONE_TEMPLATE, npcs: [], structures: [] });
   }
   c.zones.forEach(z => {
     z.npcs.forEach(n => {
@@ -7527,6 +7738,7 @@ async function connectMultiplayer() {
     if (typeof registerParkRideChannelEvents === 'function') registerParkRideChannelEvents(rtChannel);
     if (typeof registerParkArcadeChannelEvents === 'function') registerParkArcadeChannelEvents(rtChannel);
     if (typeof registerParkV090ChannelEvents === 'function') registerParkV090ChannelEvents(rtChannel);
+    if (typeof registerCinemaWatchPartyChannelEvents === 'function') registerCinemaWatchPartyChannelEvents(rtChannel);
     rtChannel
       .subscribe(async status => {
         if (status === 'SUBSCRIBED') {
@@ -7553,6 +7765,7 @@ async function connectMultiplayer() {
             if (rtChannel && onlineConnected) {
               rtChannel.send({ type: 'broadcast', event: 'park_ride_req_state', payload: {} });
               rtChannel.send({ type: 'broadcast', event: 'arcade_table_req', payload: {} });
+              rtChannel.send({ type: 'broadcast', event: 'cinema_wp_req', payload: { handle: profile.handle } });
             }
           }, 350);
           // Periodic 15s keep-alive heartbeat so AFK/idle players NEVER disappear from map!
@@ -7620,6 +7833,7 @@ function forceKickLogout(reasonMsg) {
   stopSessionGuard();
   clearAutoPath();
   if (typeof stopExamSpeech === 'function') stopExamSpeech();
+  if (typeof closeCinemaWatchPartyModal === 'function') closeCinemaWatchPartyModal();
   closeDialogue();
   ['modal-battle', 'modal-exam', 'modal-skin', 'modal-branch-picker', 'modal-lobby', 'modal-inspector', 'modal-pokedex', 'modal-shop', 'modal-petshop', 'modal-bag', 'modal-save', 'modal-leaderboard'].forEach(id => {
     try { closeModal(id); } catch {}
@@ -7871,7 +8085,7 @@ function updateHUD() {
 
   const energyPill = document.getElementById('hud-energy');
   const ttlSuffix = (!z.isIndoor && m.nextExpireMs !== null) ? ` (⏳ ${formatEnergyTtl(m.nextExpireMs)})` : '';
-  energyPill.textContent = z.isClassroom ? '🏫 Phòng Thi Thử' : (z.isPetShopRoom ? '🐾 Cửa Hàng Pet' : (z.isAuraShopRoom ? '✨ Tiệm Hào Quang' : (z.isMountShopRoom ? '🛹 Tiệm Phương Tiện' : (z.isParkZone ? '🎡 SGU Land' : (z.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (z.isDiscoClubRoom ? '🪩 Bar Club' : (z.isIndoor ? '🏠 Trong Nhà' : (isNoBranchMode() ? '🌿 Không Nhánh • Tự Do' : `⚡ ${Math.min(m.wildDone, m.wildReq)}/${m.wildReq} Bụi Cỏ${ttlSuffix}`))))))));
+  energyPill.textContent = z.isClassroom ? '🏫 Phòng Thi Thử' : (z.isPetShopRoom ? '🐾 Cửa Hàng Pet' : (z.isAuraShopRoom ? '✨ Tiệm Hào Quang' : (z.isMountShopRoom ? '🛹 Tiệm Phương Tiện' : (z.isParkZone ? '🎡 SGU Land' : (z.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (z.isDiscoClubRoom ? '🪩 Bar Club' : (z.isCinemaRoom ? '🎬 SGU Cinema' : (z.isIndoor ? '🏠 Trong Nhà' : (isNoBranchMode() ? '🌿 Không Nhánh • Tự Do' : `⚡ ${Math.min(m.wildDone, m.wildReq)}/${m.wildReq} Bụi Cỏ${ttlSuffix}`)))))))));
   energyPill.title = 'Mỗi ⚡ năng lượng bụi cỏ có hiệu lực 8 tiếng kể từ lúc săn để giúp bạn ôn lại kiến thức chống quên!';
 
   const ql = document.getElementById('quest-log');
@@ -7934,6 +8148,13 @@ function updateHUD() {
       <div>💃 Đứng lên <strong>Sàn Nhảy LED Cầu Vồng</strong> ở giữa để tự động nhảy múa theo nhạc Club riêng!</div>
       <div>🍸 Ghé <strong>Quầy Bar SGU</strong> bên trái gọi Mocktail Neon miễn phí cùng đồng đội!</div>
     `;
+  } else if (z.isCinemaRoom) {
+    ql.innerHTML = `
+      ${storyBox}
+      <div>🎬 Click vào <strong>Màn Hình Lớn / Máy Chiếu</strong> (hoặc ngồi lên ghế đỏ bấm <strong>Space</strong>) để mở phòng <strong>Watch Party</strong> xem phim YouTube / MP4 / HLS đồng bộ cùng cả nhóm!</div>
+      <div>🍿 Ghé <strong>Quầy Bắp Nước</strong> bên trái lấy bắp rang &amp; nước ngọt miễn phí!</div>
+      <div>🚪 Bước xuống <strong>Thảm EXIT</strong> phía dưới để ra lại <strong>Công Viên SGU Land</strong>.</div>
+    `;
   } else if (z.isIndoor) {
     const momId = z.npcs[0].id;
     const talkedMom = Boolean(save.talkedNpcs[momId]);
@@ -7985,8 +8206,8 @@ function updateHUD() {
     b.className = 'zj-btn' + (zn.id === save.zoneId ? ' active' : '');
     const locked = zn.isPetShopRoom ? (save.unlockedZone < 2) : (zn.isAuraShopRoom ? (save.unlockedZone < 3) : (zn.isMountShopRoom ? (save.unlockedZone < 4) : (!zn.isIndoor && !zn.isParkZone && zn.id > save.unlockedZone)));
     b.disabled = locked;
-    b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isPetShopRoom ? (locked ? '🔒 🐾 Pet Shop (Z2)' : '🐾 Pet Shop (Z2)') : (zn.isAuraShopRoom ? (locked ? '🔒 ✨ Hào Quang (Z3)' : '✨ Hào Quang (Z3)') : (zn.isMountShopRoom ? (locked ? '🔒 🛹 Tiệm Xe (Z4)' : '🛹 Tiệm Xe (Z4)') : (zn.isParkZone ? '🎡 Công Viên SGU Land' : (zn.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (zn.isDiscoClubRoom ? '🪩 SGU Bar Club' : (zn.isIndoor ? '🏠 Phòng Riêng' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' '))))))));
-    b.addEventListener('click', () => { closeModal('modal-questmap'); warpToZone(zn.id, zn.spawn.x, zn.spawn.y, (zn.isClassroom || zn.isPetShopRoom || zn.isAuraShopRoom || zn.isMountShopRoom || zn.isParkZone || zn.isHauntedRoom || zn.isDiscoClubRoom) ? 'up' : (zn.isIndoor ? 'down' : 'right')); });
+    b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isPetShopRoom ? (locked ? '🔒 🐾 Pet Shop (Z2)' : '🐾 Pet Shop (Z2)') : (zn.isAuraShopRoom ? (locked ? '🔒 ✨ Hào Quang (Z3)' : '✨ Hào Quang (Z3)') : (zn.isMountShopRoom ? (locked ? '🔒 🛹 Tiệm Xe (Z4)' : '🛹 Tiệm Xe (Z4)') : (zn.isParkZone ? '🎡 Công Viên SGU Land' : (zn.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (zn.isDiscoClubRoom ? '🪩 SGU Bar Club' : (zn.isCinemaRoom ? '🎬 SGU Cinema' : (zn.isIndoor ? '🏠 Phòng Riêng' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' ')))))))));
+    b.addEventListener('click', () => { closeModal('modal-questmap'); warpToZone(zn.id, zn.spawn.x, zn.spawn.y, (zn.isClassroom || zn.isPetShopRoom || zn.isAuraShopRoom || zn.isMountShopRoom || zn.isParkZone || zn.isHauntedRoom || zn.isDiscoClubRoom || zn.isCinemaRoom) ? 'up' : (zn.isIndoor ? 'down' : 'right')); });
     zjl.appendChild(b);
   });
 
@@ -8026,6 +8247,10 @@ function addClickRipple(gx, gy, color = '#38bdf8') {
 
 function findBfsPath(sx, sy, gx, gy, acceptAdjacent = false) {
   const z = getZone(), { cols, rows } = getZoneDims(z);
+  // Standing/sitting on a Cinema velvet seat & pressing Space opens the Watch Party screen directly!
+  if (z.isCinemaRoom && z.map[save.py] && z.map[save.py][save.px] === 'C') {
+    if (typeof openCinemaWatchPartyModal === 'function') { openCinemaWatchPartyModal(); return; }
+  }
   const isGoal = (x, y) => acceptAdjacent ? (Math.abs(x - gx) + Math.abs(y - gy) === 1) : (x === gx && y === gy);
   if (isGoal(sx, sy)) return [];
   const vis = new Set([sx + ',' + sy]);
@@ -8228,6 +8453,10 @@ function isEntityBehindStructure(st, ex, ey) {
 
 function isSolid(x, y) {
   const z = getZone(), { cols, rows } = getZoneDims(z);
+  // Standing/sitting on a Cinema velvet seat & pressing Space opens the Watch Party screen directly!
+  if (z.isCinemaRoom && z.map[save.py] && z.map[save.py][save.px] === 'C') {
+    if (typeof openCinemaWatchPartyModal === 'function') { openCinemaWatchPartyModal(); return; }
+  }
   if (x < 0 || x >= cols || y < 0 || y >= rows) return true;
   const ch = z.map[y][x];
   if (z.isClassroom) { if (['W', 'I', 'C', 'M', 'D', 'P', 'S'].includes(ch)) return true; }
@@ -8236,6 +8465,7 @@ function isSolid(x, y) {
   else if (z.isMountShopRoom) { if (['W', 'I', 'M', 'P', '1', '2', '3', '4'].includes(ch)) return true; }
   else if (z.isHauntedRoom) { if (['W', 'P'].includes(ch)) return true; }
   else if (z.isDiscoClubRoom) { if (['W', 'S', 'J', 'B', 'C'].includes(ch)) return true; }
+  else if (z.isCinemaRoom) { if (['W', 'S', 'K', 'P'].includes(ch)) return true; }
   else if (z.isIndoor) { if (['W', 'I', 'B', 'K', 'S', 'V', 'P'].includes(ch)) return true; }
   else {
     if (['#', '-', 'L', 'T'].includes(ch)) return true;
@@ -8352,6 +8582,20 @@ function interactIndoorTile(ch) {
     }
     return false;
   }
+  if (z.isCinemaRoom) {
+    if (ch === 'S' || ch === 'P' || ch === 'C') {
+      if (typeof openCinemaWatchPartyModal === 'function') openCinemaWatchPartyModal();
+      return true;
+    }
+    if (ch === 'K') {
+      if (typeof myEmote !== 'undefined') myEmote = { icon: '🍿', text: 'Bắp Nước Cinema!', until: Date.now() + 4500 };
+      if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+      if (typeof showZoneToast === 'function') showZoneToast('🍿🥤 Nhân viên rạp tặng bạn combo Bắp Rang Bơ & Pepsi miễn phí! Ngồi ghế xem phim thôi!');
+      if (typeof broadcastMyState === 'function') broadcastMyState();
+      return true;
+    }
+    return false;
+  }
   if (z.isDiscoClubRoom) {
     if (ch === 'J') {
       if (typeof openParkMiniGame === 'function') openParkMiniGame('dance');
@@ -8394,6 +8638,10 @@ function interactFront() {
     closeDialogue(); return;
   }
   const z = getZone(), { cols, rows } = getZoneDims(z);
+  // Standing/sitting on a Cinema velvet seat & pressing Space opens the Watch Party screen directly!
+  if (z.isCinemaRoom && z.map[save.py] && z.map[save.py][save.px] === 'C') {
+    if (typeof openCinemaWatchPartyModal === 'function') { openCinemaWatchPartyModal(); return; }
+  }
   const dx = save.dir === 'left' ? -1 : save.dir === 'right' ? 1 : 0;
   const dy = save.dir === 'up' ? -1 : save.dir === 'down' ? 1 : 0;
   const list = [[save.px + dx, save.py + dy], [save.px + 1, save.py], [save.px - 1, save.py], [save.px, save.py + 1], [save.px, save.py - 1]];
@@ -8416,7 +8664,7 @@ function interactFront() {
       if (parkGateSt) { warpToZone(95, 32, 37, 'up'); return; }
       const raidSt = z.structures.find(st => st.kind === 'raid_altar' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (raidSt && typeof openCoopRaidModal === 'function') { openCoopRaidModal(); return; }
-      const PARK_INTERACT_KINDS = ['ferris_wheel', 'coaster_station', 'carousel', 'pirate_ship', 'drop_tower', 'swan_dock', 'bumper_arena', 'disco_club', 'dj_booth', 'haunted_house', 'popcorn_cart', 'booth_mole', 'booth_claw', 'booth_wheel', 'booth_shoot', 'booth_hoops', 'booth_punch', 'booth_arcade'];
+      const PARK_INTERACT_KINDS = ['ferris_wheel', 'coaster_station', 'carousel', 'pirate_ship', 'drop_tower', 'swan_dock', 'bumper_arena', 'disco_club', 'cinema_hall', 'dj_booth', 'haunted_house', 'popcorn_cart', 'booth_mole', 'booth_claw', 'booth_wheel', 'booth_shoot', 'booth_hoops', 'booth_punch', 'booth_arcade'];
       const parkSt = z.structures.find(st => PARK_INTERACT_KINDS.includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (parkSt && typeof interactParkAttraction === 'function' && interactParkAttraction(parkSt)) return;
       const propSt = z.structures.find(st => ['fountain', 'bench', 'campfire', 'vending', 'firework', 'waypoint'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
@@ -8449,6 +8697,10 @@ cv.addEventListener('click', e => {
   const vx = ((e.clientX - r.left) / r.width) * VIEW_W;
   const vy = ((e.clientY - r.top) / r.height) * VIEW_H;
   const z = getZone(), { cols, rows } = getZoneDims(z);
+  // Standing/sitting on a Cinema velvet seat & pressing Space opens the Watch Party screen directly!
+  if (z.isCinemaRoom && z.map[save.py] && z.map[save.py][save.px] === 'C') {
+    if (typeof openCinemaWatchPartyModal === 'function') { openCinemaWatchPartyModal(); return; }
+  }
 
   // Clicking on the top-right Mini-Map opens the Fast-Travel Map & Quest modal!
   if (!z.isIndoor) {
@@ -8527,12 +8779,12 @@ cv.addEventListener('click', e => {
   }
 
   // Detect clicking on SGU Land Rides, Bar Club, Bumper Arena, Haunted House & Carnival Mini-Game Booths!
-  const PARK_CLICK_KINDS = ['ferris_wheel', 'coaster_station', 'carousel', 'pirate_ship', 'drop_tower', 'swan_dock', 'bumper_arena', 'disco_club', 'dj_booth', 'haunted_house', 'popcorn_cart', 'booth_mole', 'booth_claw', 'booth_wheel', 'booth_shoot', 'booth_hoops', 'booth_punch', 'booth_arcade'];
+  const PARK_CLICK_KINDS = ['ferris_wheel', 'coaster_station', 'carousel', 'pirate_ship', 'drop_tower', 'swan_dock', 'bumper_arena', 'disco_club', 'cinema_hall', 'dj_booth', 'haunted_house', 'popcorn_cart', 'booth_mole', 'booth_claw', 'booth_wheel', 'booth_shoot', 'booth_hoops', 'booth_punch', 'booth_arcade'];
   const hitParkRide = z.structures && z.structures.find(st => PARK_CLICK_KINDS.includes(st.kind) && gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
   if (hitParkRide && typeof interactParkAttraction === 'function') {
     if (hitParkRide.kind === 'bumper_arena' && window.myFreeBumper) return;
     const isSwan = hitParkRide.kind === 'swan_dock';
-    const isDoor = hitParkRide.kind === 'haunted_house' || hitParkRide.kind === 'disco_club';
+    const isDoor = hitParkRide.kind === 'haunted_house' || hitParkRide.kind === 'disco_club' || hitParkRide.kind === 'cinema_hall';
     const isBumper = hitParkRide.kind === 'bumper_arena';
     const tx = isDoor ? (hitParkRide.doorX ?? hitParkRide.x + 2) : (hitParkRide.x + Math.floor(hitParkRide.w / 2));
     const ty = isSwan ? (hitParkRide.y - 1) : (isDoor ? (hitParkRide.doorY ?? hitParkRide.y + hitParkRide.h - 1) : (isBumper ? (hitParkRide.y + hitParkRide.h) : (hitParkRide.y + hitParkRide.h - 1)));
@@ -8619,7 +8871,16 @@ cv.addEventListener('click', e => {
     acceptAdj = true; col = '#ec4899';
     const ch = z.map[gy][gx];
     onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
-  } else if (z.isIndoor && !z.isClassroom && !z.isPetShopRoom && !z.isAuraShopRoom && !z.isMountShopRoom && !z.isDiscoClubRoom && !z.isHauntedRoom && ['K', 'S', 'B', 'V'].includes(z.map[gy][gx])) {
+  } else if (z.isCinemaRoom && ['S', 'P', 'K'].includes(z.map[gy][gx])) {
+    const ch = z.map[gy][gx];
+    if (ch === 'S') {
+      // Clicking anywhere on the Giant Cinema Screen opens Watch Party immediately!
+      if (typeof openCinemaWatchPartyModal === 'function') openCinemaWatchPartyModal();
+      return;
+    }
+    acceptAdj = true; col = '#facc15';
+    onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
+  } else if (z.isIndoor && !z.isClassroom && !z.isPetShopRoom && !z.isAuraShopRoom && !z.isMountShopRoom && !z.isDiscoClubRoom && !z.isCinemaRoom && !z.isHauntedRoom && ['K', 'S', 'B', 'V'].includes(z.map[gy][gx])) {
     acceptAdj = true; col = '#facc15';
     const ch = z.map[gy][gx];
     onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
@@ -8664,9 +8925,11 @@ document.addEventListener('keydown', e => {
       const mPark = document.getElementById('modal-park-game');
       const mArc = document.getElementById('modal-arcade-2p');
       const mFish = document.getElementById('modal-fishing');
+      const mCin = document.getElementById('modal-cinema-wp');
       if (mPark && mPark.classList.contains('open') && typeof closeParkMiniGame === 'function') closeParkMiniGame();
       else if (mArc && mArc.classList.contains('open') && typeof closeArcade2PModal === 'function') closeArcade2PModal();
       else if (mFish && mFish.classList.contains('open') && typeof closeFishingModal === 'function') closeFishingModal();
+      else if (mCin && mCin.classList.contains('open') && typeof closeCinemaWatchPartyModal === 'function') closeCinemaWatchPartyModal();
     }
     return;
   }
@@ -8966,6 +9229,10 @@ function drawChatBubble(cx, cy, text) {
 
 function drawWorld(dt60 = 1) {
   const z = getZone(), { cols, rows } = getZoneDims(z);
+  // Standing/sitting on a Cinema velvet seat & pressing Space opens the Watch Party screen directly!
+  if (z.isCinemaRoom && z.map[save.py] && z.map[save.py][save.px] === 'C') {
+    if (typeof openCinemaWatchPartyModal === 'function') { openCinemaWatchPartyModal(); return; }
+  }
   const m = getZoneMastery(z);
   const anim2 = Math.floor(tick / 22) % 2, anim3 = Math.floor(tick / 18) % 3;
   let rx = save.px, ry = save.py, frame = 0;
@@ -9019,6 +9286,8 @@ function drawWorld(dt60 = 1) {
     if (typeof drawHauntedHouseRoom === 'function') drawHauntedHouseRoom(ctx, z, cols, rows, ox, oy, tick);
   } else if (z.isDiscoClubRoom) {
     if (typeof drawDiscoClubInteriorRoom === 'function') drawDiscoClubInteriorRoom(ctx, z, cols, rows, ox, oy, tick);
+  } else if (z.isCinemaRoom) {
+    if (typeof drawCinemaInteriorRoom === 'function') drawCinemaInteriorRoom(ctx, z, cols, rows, ox, oy, tick);
   } else if (z.isClassroom) {
     const rx0 = -ox, ry0 = -oy, rw = cols * TILE, rh = rows * TILE;
     ctx.fillStyle = '#0f172a'; ctx.fillRect(rx0 - 8, ry0 - 8, rw + 16, rh + 16);
@@ -9342,12 +9611,13 @@ function drawWorld(dt60 = 1) {
         drawAuraUnder(ctx, rp.activeAura, sx, sy + yOff + battleBob, tick);
       }
       const peerOnDisco = typeof isPointOnDiscoFloor === 'function' && isPointOnDiscoFloor(z, rp.rx, rp.ry);
+      const peerOnCinemaSeat = typeof isPointOnCinemaSeat === 'function' && isPointOnCinemaSeat(z, rp.rx, rp.ry);
       if (peerMount && typeof drawMountUnder === 'function') drawMountUnder(ctx, peerMount, sx, sy, rp.dir || 'down', tick, isPeerMoving);
       if (peerInBattle && typeof drawInBattleAuraUnder === 'function') drawInBattleAuraUnder(ctx, sx, sy, rp.status, tick);
       if (peerSwim && typeof drawSwimmingCharacter === 'function') {
         drawSwimmingCharacter(ctx, pFrames, rp.dir || 'down', rp.stepIdx || 0, sx, sy, tick, isPeerMoving);
       } else if (typeof drawCharacterWithPose === 'function') {
-        const peerPoseNow = (isPeerMoving || peerInBattle || peerMount) ? 'idle' : (peerOnDisco ? 'dance' : (rp.pose || 'idle'));
+        const peerPoseNow = (isPeerMoving || peerInBattle || peerMount) ? 'idle' : (peerOnCinemaSeat ? 'sit' : (peerOnDisco ? 'dance' : (rp.pose || 'idle')));
         drawCharacterWithPose(ctx, pFrames, rp.dir || 'down', rp.stepIdx || 0, peerPoseNow, sx, sy + battleBob, tick);
       } else {
         ctx.drawImage(peerFrame, sx - 4, sy - 18 + battleBob, 40, 48);
@@ -9381,12 +9651,13 @@ function drawWorld(dt60 = 1) {
         drawAuraUnder(ctx, save.activeAura, sx, sy + yOff + battleBob, tick);
       }
       const heroOnDisco = !ridePos && typeof isPointOnDiscoFloor === 'function' && isPointOnDiscoFloor(z, rx, ry);
+      const heroOnCinemaSeat = !ridePos && typeof isPointOnCinemaSeat === 'function' && isPointOnCinemaSeat(z, rx, ry);
       if (heroMount && typeof drawMountUnder === 'function') drawMountUnder(ctx, heroMount, sx, sy, save.dir, tick, moveAnim.active);
       if (heroInBattle && typeof drawInBattleAuraUnder === 'function') drawInBattleAuraUnder(ctx, sx, sy, myActivity, tick);
       if (heroSwim && typeof drawSwimmingCharacter === 'function') {
         drawSwimmingCharacter(ctx, getMyHeroFrames(), save.dir, frame, sx, sy, tick, moveAnim.active);
       } else if (typeof drawCharacterWithPose === 'function') {
-        const heroPoseNow = ridePos ? 'sit' : ((moveAnim.active || heroInBattle || heroMount) ? 'idle' : (heroOnDisco ? 'dance' : (typeof myPose !== 'undefined' ? myPose : 'idle')));
+        const heroPoseNow = (ridePos || (heroOnCinemaSeat && !moveAnim.active)) ? 'sit' : ((moveAnim.active || heroInBattle || heroMount) ? 'idle' : (heroOnDisco ? 'dance' : (typeof myPose !== 'undefined' ? myPose : 'idle')));
         drawCharacterWithPose(ctx, getMyHeroFrames(), save.dir, frame, heroPoseNow, sx, sy + battleBob, tick);
       } else {
         ctx.drawImage(myFrame, sx - 4, sy - 18 + battleBob, 40, 48);
@@ -12015,7 +12286,8 @@ function pickFollowLandingTile(tz, targetX, targetY) {
     : (tz.isMountShopRoom ? new Set(['W', 'I', 'M', 'P', '1', '2', '3', '4'])
     : (tz.isHauntedRoom ? new Set(['W', 'P'])
     : (tz.isDiscoClubRoom ? new Set(['W', 'S', 'J', 'B', 'C'])
-      : (tz.isIndoor ? new Set(['W', 'I', 'B', 'K', 'S', 'V', 'P']) : new Set(['#', '-', 'L', 'T'])))))));
+    : (tz.isCinemaRoom ? new Set(['W', 'S', 'K', 'P'])
+      : (tz.isIndoor ? new Set(['W', 'I', 'B', 'K', 'S', 'V', 'P']) : new Set(['#', '-', 'L', 'T']))))))));
   const isOk = (x, y) => {
     if (x < 0 || x >= cols || y < 0 || y >= rows) return false;
     if (solidSet.has(tz.map[y][x])) return false;
@@ -15227,15 +15499,15 @@ function drawAuraAfterimages(ctx, actorKey, auraId, ox, oy, TILE = 32, yOff = 0)
   if (!cv || !g) return;
   const now = Date.now();
   const dn = typeof getDayNightState === 'function' ? getDayNightState() : { glow: 0 };
-  const nightBoost = 1 + (dn.glow || 0) * 0.45;
+  const nightBoost = 1 + (dn.glow || 0) * 0.22;
 
   ctx.save();
   for (let i = 0; i < st.ghosts.length; i++) {
     const gh = st.ghosts[i];
     const age = now - gh.bornAt;
-    if (age > 460) continue;
-    const life = 1 - age / 460;
-    const alpha = Math.min(0.84, Math.max(0.08, life * 0.66 * nightBoost));
+    if (age > 420) continue;
+    const life = 1 - age / 420;
+    const alpha = Math.min(0.56, Math.max(0.06, life * 0.44 * nightBoost));
 
     // Tint crisp pixel silhouette into offscreen buffer using source-atop
     g.globalCompositeOperation = 'source-over';
@@ -15243,7 +15515,7 @@ function drawAuraAfterimages(ctx, actorKey, auraId, ox, oy, TILE = 32, yOff = 0)
     g.drawImage(gh.frame, 0, 0, 40, 48);
     g.globalCompositeOperation = 'source-atop';
     g.fillStyle = life > 0.55 ? def.rimCol : def.trailCol;
-    g.globalAlpha = 0.86;
+    g.globalAlpha = 0.80;
     g.fillRect(0, 0, 40, 48);
     g.globalAlpha = 1;
     g.globalCompositeOperation = 'source-over';
@@ -15251,12 +15523,12 @@ function drawAuraAfterimages(ctx, actorKey, auraId, ox, oy, TILE = 32, yOff = 0)
     const sx = Math.round(gh.wx * TILE - ox);
     const sy = Math.round(gh.wy * TILE - oy + yOff);
 
-    // Glowing aura splash bloom behind each motion afterimage!
+    // Subtle soft aura glow behind each motion afterimage (never blinding!)
     if (typeof getCachedGlowStamp === 'function') {
-      const r = Math.round(18 + life * 16);
+      const r = Math.round(14 + life * 10);
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = Math.min(0.55, life * (0.28 + (dn.glow || 0) * 0.28));
+      ctx.globalAlpha = Math.min(0.20, life * (0.11 + (dn.glow || 0) * 0.09));
       ctx.drawImage(getCachedGlowStamp(def.glowRgb), sx + 16 - r, sy + 6 - r, r * 2, r * 2);
       ctx.restore();
     }
@@ -15265,32 +15537,32 @@ function drawAuraAfterimages(ctx, actorKey, auraId, ox, oy, TILE = 32, yOff = 0)
     ctx.drawImage(cv, sx - 4, sy - 18, 40, 48);
 
     // Crisp pixel energy splash sparks trailing behind!
-    ctx.globalAlpha = Math.min(0.92, life * 0.88);
+    ctx.globalAlpha = Math.min(0.75, life * 0.68);
     ctx.fillStyle = def.pCols[i % def.pCols.length] || def.rimCol;
     const spOff = Math.round((1 - life) * 10);
-    ctx.fillRect(sx + 8 + ((i * 7) % 14), sy + 14 - spOff, 3, 3);
+    ctx.fillRect(sx + 8 + ((i * 7) % 14), sy + 14 - spOff, 2, 2);
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(sx + 15 - ((i * 5) % 10), sy + 6 - spOff, 2, 2);
   }
   ctx.restore();
 }
 
-// Dynamic Colored Night Light Sources for Equipped Auras + Running Splash Afterimage Trails!
+// Balanced Colored Night Light Sources for Equipped Auras + Running Splash Afterimage Trails!
 function getActiveAuraNightLights(heroRx, heroRy, TILE = 32, tickNow = 0) {
   const out = [];
   const now = Date.now();
   const pulse = 0.5 + 0.5 * Math.sin(tickNow * 0.16);
 
-  // 1. Hero's active Aura -> wide luminous colored light pool on dark ground!
+  // 1. Hero's active Aura -> soft colored ground illumination (clearly shows hero!)
   if (typeof save !== 'undefined' && save && save.activeAura) {
     const def = getAuraDef(save.activeAura);
     if (def) {
       out.push({
         x: heroRx * TILE + 16,
-        y: heroRy * TILE + 8,
-        rad: Math.round(134 + pulse * 14),
+        y: heroRy * TILE + 12,
+        rad: Math.round(98 + pulse * 8),
         col: def.glowRgb,
-        str: 1.05
+        str: 0.62
       });
     }
   }
@@ -15304,41 +15576,41 @@ function getActiveAuraNightLights(heroRx, heroRy, TILE = 32, tickNow = 0) {
       if (def) {
         out.push({
           x: rp.rx * TILE + 16,
-          y: rp.ry * TILE + 8,
-          rad: Math.round(122 + pulse * 12),
+          y: rp.ry * TILE + 12,
+          rad: Math.round(88 + pulse * 6),
           col: def.glowRgb,
-          str: 0.96
+          str: 0.55
         });
       }
     });
   }
 
-  // 3. Every active Splash Afterimage Ghost illuminates the night path like a glowing neon trail!
+  // 3. Soft light along active Splash Afterimage Ghosts (gentle glow, zero white-out!)
   Object.values(_auraTrails).forEach(st => {
     if (!st || !st.ghosts || !st.ghosts.length) return;
-    for (let i = 0; i < st.ghosts.length; i++) {
+    for (let i = 0; i < st.ghosts.length; i += 2) {
       const gh = st.ghosts[i];
       const age = now - gh.bornAt;
-      if (age > 460) continue;
+      if (age > 420) continue;
       const def = getAuraDef(gh.auraId);
       if (!def) continue;
-      const life = 1 - age / 460;
+      const life = 1 - age / 420;
       out.push({
         x: gh.wx * TILE + 16,
-        y: gh.wy * TILE + 8,
-        rad: Math.max(24, Math.round(62 * life)),
+        y: gh.wy * TILE + 12,
+        rad: Math.max(18, Math.round(38 * life)),
         col: def.glowRgb,
-        str: Math.min(0.92, life * 0.88)
+        str: Math.min(0.42, life * 0.38)
       });
     }
   });
   return out;
 }
 
-// Post-Darkness Additive Luminous Pass (drawn AFTER drawDayNightAtmosphere so Auras & Splash Trails BLAZE at night!)
+// Tasteful Post-Darkness Luminous Pass (gentle outer glow + sparks, keeps character sprite 100% sharp!)
 function drawLuminousAuraNightOverlay(ctx, ox, oy, heroRx, heroRy, tickNow, TILE = 32) {
   const dn = typeof getDayNightState === 'function' ? getDayNightState() : null;
-  if (!dn || dn.glow <= 0.1) return;
+  if (!dn || dn.glow <= 0.12) return;
   const gPow = Math.min(1, dn.glow);
   const pulse = 0.5 + 0.5 * Math.sin(tickNow * 0.16);
   const now = Date.now();
@@ -15351,54 +15623,49 @@ function drawLuminousAuraNightOverlay(ctx, ox, oy, heroRx, heroRy, tickNow, TILE
     const def = getAuraDef(auraId);
     if (!def) return;
     const sx = Math.round(wx * TILE + 16 - ox);
-    const sy = Math.round(wy * TILE + 6 - oy);
-    if (sx < -120 || sx > 890 || sy < -120 || sy > 600) return;
+    const sy = Math.round(wy * TILE + 8 - oy);
+    if (sx < -100 || sx > 870 || sy < -100 || sy > 580) return;
 
+    // Gentle outer colored tint ONLY (no bright white core obscuring character face!)
     if (typeof getCachedGlowStamp === 'function') {
-      const rOut = Math.round((52 + pulse * 10) * scale);
-      ctx.globalAlpha = 0.34 * gPow;
+      const rOut = Math.round((38 + pulse * 6) * scale);
+      ctx.globalAlpha = 0.12 * gPow;
       ctx.drawImage(getCachedGlowStamp(def.glowRgb), sx - rOut, sy - rOut, rOut * 2, rOut * 2);
-
-      const rCore = Math.round((26 + pulse * 5) * scale);
-      ctx.globalAlpha = 0.38 * gPow;
-      ctx.drawImage(getCachedGlowStamp(def.coreRgb), sx - rCore, sy - rCore, rCore * 2, rCore * 2);
     }
 
     // Crisp luminous orbiting pixel sparks on top of darkness!
     for (let k = 0; k < 4; k++) {
       const ang = tickNow * 0.085 + k * (Math.PI / 2);
-      const px = Math.round(sx + Math.cos(ang) * (15 + pulse * 4));
-      const py = Math.round(sy + Math.sin(ang * 1.3) * 18);
-      ctx.globalAlpha = 0.72 * gPow;
+      const px = Math.round(sx + Math.cos(ang) * (15 + pulse * 3));
+      const py = Math.round(sy + Math.sin(ang * 1.3) * 17);
+      ctx.globalAlpha = 0.55 * gPow;
       ctx.fillStyle = def.pCols[k % def.pCols.length] || def.rimCol;
-      ctx.fillRect(px - 1, py - 1, 3, 3);
+      ctx.fillRect(px - 1, py - 1, 2, 2);
     }
   };
 
-  // Hero luminous aura
   if (typeof save !== 'undefined' && save && save.activeAura) {
-    drawActorGlow(save.activeAura, heroRx, heroRy, 1.05);
+    drawActorGlow(save.activeAura, heroRx, heroRy, 1.0);
   }
-  // Peers luminous auras
   if (typeof remotePlayers !== 'undefined' && typeof save !== 'undefined' && save) {
     Object.values(remotePlayers).forEach(rp => {
       if (!rp || rp.zoneId !== save.zoneId || !rp.activeAura) return;
       if (typeof isPeerAlive === 'function' && !isPeerAlive(rp)) return;
-      drawActorGlow(rp.activeAura, rp.rx, rp.ry, 0.95);
+      drawActorGlow(rp.activeAura, rp.rx, rp.ry, 0.92);
     });
   }
 
-  // Luminous Splash Afterimage Trail Echo ON TOP of Night Darkness!
+  // Gentle Luminous Splash Afterimage Trail Echo ON TOP of Night Darkness!
   if (cv && g) {
     Object.values(_auraTrails).forEach(st => {
       if (!st || !st.ghosts || !st.ghosts.length) return;
       for (let i = 0; i < st.ghosts.length; i++) {
         const gh = st.ghosts[i];
         const age = now - gh.bornAt;
-        if (age > 460) continue;
+        if (age > 420) continue;
         const def = getAuraDef(gh.auraId);
         if (!def) continue;
-        const life = 1 - age / 460;
+        const life = 1 - age / 420;
         const sx = Math.round(gh.wx * TILE - ox);
         const sy = Math.round(gh.wy * TILE - oy);
         if (sx < -60 || sx > 830 || sy < -60 || sy > 540) continue;
@@ -15408,12 +15675,12 @@ function drawLuminousAuraNightOverlay(ctx, ox, oy, heroRx, heroRy, tickNow, TILE
         g.drawImage(gh.frame, 0, 0, 40, 48);
         g.globalCompositeOperation = 'source-atop';
         g.fillStyle = def.rimCol;
-        g.globalAlpha = 0.95;
+        g.globalAlpha = 0.85;
         g.fillRect(0, 0, 40, 48);
         g.globalAlpha = 1;
         g.globalCompositeOperation = 'source-over';
 
-        ctx.globalAlpha = Math.min(0.62, life * 0.56 * gPow);
+        ctx.globalAlpha = Math.min(0.28, life * 0.25 * gPow);
         ctx.drawImage(cv, sx - 4, sy - 18, 40, 48);
       }
     });
@@ -18899,6 +19166,10 @@ function interactParkAttraction(st) {
   }
   if (st.kind === 'disco_club') {
     if (typeof warpToZone === 'function') warpToZone(93, 9, 11, 'up');
+    return true;
+  }
+  if (st.kind === 'cinema_hall') {
+    if (typeof warpToZone === 'function') warpToZone(92, 9, 12, 'up');
     return true;
   }
   const rideKinds = Object.keys(PARK_RIDE_META);
@@ -23608,11 +23879,11 @@ function _fpvDrawPeer3D(ctx, rp, pr, tag, camYaw, tickNow) {
   if (rp.activeAura && typeof getAuraDef === 'function' && typeof getCachedGlowStamp === 'function') {
     const adef = getAuraDef(rp.activeAura);
     if (adef) {
-      const ar = Math.round(dh * 0.95);
+      const ar = Math.round(dh * 0.78);
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = 0.55;
-      ctx.drawImage(getCachedGlowStamp(adef.glowRgb), sx - ar, Math.round(sy - dh * 0.55) - ar, ar * 2, ar * 2);
+      ctx.globalAlpha = 0.24;
+      ctx.drawImage(getCachedGlowStamp(adef.glowRgb), sx - ar, Math.round(sy - dh * 0.45) - ar, ar * 2, ar * 2);
       ctx.restore();
     }
   }
@@ -24703,6 +24974,852 @@ function drawParkFirstPersonView(ctx, z, VIEW_W, VIEW_H, tickNow) {
 
   ctx.restore();
   return true;
+}
+
+// =========================================================================
+// TECHZONE QUEST — 🎬 ZONE 92: SGU CINEMA & REALTIME WATCH PARTY ENGINE
+//  - Cozy 20x14 16-Bit Pixel Movie Theater Interior (walkable velvet seats!)
+//  - Multi-Source Watch Party Player: YouTube (YT IFrame API), Direct MP4/WebM,
+//    HLS (.m3u8 via hls.js), Vimeo / Google Drive Embed + Quick-Pick Presets
+//  - Clock-Skew-Proof Realtime Sync (Play / Pause / Seek / Speed / Drift Fix / Late-Join)
+//  - Shared Playlist Queue + Host/Open Control Toggle + Live Floating Emoji Reactions
+//  - Integrated In-Cinema Live Chat & Viewer List!
+// =========================================================================
+
+// -------------------------------------------------------------------------
+// 1. 🎬 ZONE 92 INTERIOR RENDERER (20x14 16-BIT MOVIE THEATER)
+// -------------------------------------------------------------------------
+function drawCinemaInteriorRoom(ctx, z, cols, rows, ox, oy, tickNow) {
+  const TILE = 32;
+  const O = '#020617';
+  const wp = window.cinemaWpState;
+  const isPlaying = Boolean(wp && wp.url && wp.playing);
+  const flicker = 0.85 + 0.15 * Math.sin(tickNow * 0.24);
+
+  ctx.fillStyle = '#05040b';
+  ctx.fillRect(0, 0, 768, 480);
+
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
+    // Plush dark cinema carpet with red-gold aisle carpet in center (c = 9, 10)
+    const isAisle = (c === 9 || c === 10) && r >= 4 && r <= 12;
+    if (isAisle) {
+      ctx.fillStyle = '#7f1d1d'; ctx.fillRect(sx, sy, TILE, TILE);
+      ctx.fillStyle = '#facc15';
+      if (c === 9) ctx.fillRect(sx, sy, 2, TILE);
+      if (c === 10) ctx.fillRect(sx + TILE - 2, sy, 2, TILE);
+      // Tiny glowing LED aisle step guide lights!
+      if (r % 2 === 1) {
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.75)';
+        ctx.fillRect(c === 9 ? sx + 3 : sx + TILE - 6, sy + 13, 3, 5);
+      }
+    } else {
+      ctx.fillStyle = (r + c) % 2 === 0 ? '#110b1c' : '#160f24';
+      ctx.fillRect(sx, sy, TILE, TILE);
+    }
+
+    if (ch === 'W') {
+      // Acoustic burgundy & dark velvet theater walls + golden sconces
+      ctx.fillStyle = '#1e1026'; ctx.fillRect(sx, sy, TILE, TILE);
+      ctx.fillStyle = '#3b1028'; ctx.fillRect(sx + 2, sy + 3, TILE - 4, TILE - 8);
+      if ((c === 0 || c === cols - 1) && (r === 4 || r === 8)) {
+        ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 12, sy + 10, 8, 12);
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 14, sy + 12, 4, 7);
+      }
+    } else if (ch === 'S') {
+      // Giant Widescreen Cinema Screen Frame across North Wall!
+      ctx.fillStyle = '#090617'; ctx.fillRect(sx, sy, TILE, TILE);
+      ctx.fillStyle = isPlaying ? '#1e293b' : '#111827';
+      ctx.fillRect(sx, sy + (r === 1 ? 4 : 0), TILE, TILE - (r === 1 ? 4 : 4));
+      if (r === 1) { ctx.fillStyle = '#facc15'; ctx.fillRect(sx, sy + 2, TILE, 2); }
+      if (r === 2) { ctx.fillStyle = '#facc15'; ctx.fillRect(sx, sy + TILE - 4, TILE, 2); }
+    } else if (ch === 'C') {
+      // Walkable Plush Red Velvet Cinema Seat (armrests + cushioned backrest)
+      ctx.fillStyle = O; ctx.fillRect(sx + 3, sy + 5, 26, 22);
+      ctx.fillStyle = '#991b1b'; ctx.fillRect(sx + 5, sy + 7, 22, 18);
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(sx + 7, sy + 9, 18, 10);
+      ctx.fillStyle = '#7f1d1d'; ctx.fillRect(sx + 4, sy + 14, 3, 12); ctx.fillRect(sx + 25, sy + 14, 3, 12);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 7, sy + 7, 18, 2);
+    } else if (ch === 'K') {
+      // Popcorn & Soda Concession Counter
+      ctx.fillStyle = O; ctx.fillRect(sx + 1, sy + 2, TILE - 2, TILE - 4);
+      ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 3, sy + 4, TILE - 6, TILE - 8);
+      ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 5, sy + 6, 8, 10);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 18, sy + 7, 7, 9);
+    } else if (ch === 'P') {
+      // Vintage 16-Bit Film Projector Console in Rear Booth
+      ctx.fillStyle = O; ctx.fillRect(sx + 2, sy + 3, TILE - 4, TILE - 6);
+      ctx.fillStyle = '#334155'; ctx.fillRect(sx + 4, sy + 5, TILE - 8, TILE - 10);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(sx + 6, sy + 7, 7, 7); ctx.fillRect(sx + 18, sy + 7, 7, 7);
+      ctx.fillStyle = (Math.floor(tickNow / 8) % 2 === 0) ? '#38bdf8' : '#fef08a';
+      ctx.fillRect(sx + 13, sy + 3, 6, 4);
+    } else if (ch === 'E') {
+      ctx.fillStyle = '#15803d'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 6);
+      ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 4, sy + 6, TILE - 8, TILE - 10);
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px Consolas'; ctx.textAlign = 'center';
+      ctx.fillText('EXIT', sx + 16, sy + 20);
+    }
+  }
+
+  // Animated Pixel Cinema Screen Art + Live Movie Title Banner on the Big Screen!
+  const scrX = 3 * TILE - ox, scrY = 1 * TILE - oy + 4, scrW = 14 * TILE, scrH = 2 * TILE - 8;
+  ctx.save();
+  const grad = ctx.createLinearGradient(scrX, scrY, scrX + scrW, scrY + scrH);
+  if (isPlaying) {
+    const hueShift = Math.floor(tickNow * 0.6) % 3;
+    grad.addColorStop(0, hueShift === 0 ? '#1e3a8a' : (hueShift === 1 ? '#581c87' : '#831843'));
+    grad.addColorStop(0.5, '#0f172a');
+    grad.addColorStop(1, hueShift === 0 ? '#0369a1' : (hueShift === 1 ? '#be185d' : '#1d4ed8'));
+  } else {
+    grad.addColorStop(0, '#0f172a');
+    grad.addColorStop(0.5, '#1e1b4b');
+    grad.addColorStop(1, '#0f172a');
+  }
+  ctx.fillStyle = grad;
+  ctx.fillRect(scrX + 2, scrY + 2, scrW - 4, scrH - 4);
+  // Subtle scanlines on big cinema screen
+  ctx.fillStyle = 'rgba(255,255,255,0.05)';
+  for (let sy2 = scrY + 4; sy2 < scrY + scrH - 4; sy2 += 4) ctx.fillRect(scrX + 2, sy2, scrW - 4, 1);
+
+  ctx.textAlign = 'center';
+  const titleNow = (wp && wp.url) ? (wp.title || 'Đang chiếu Watch Party') : '🎬 SGU CINEMA • WATCH PARTY';
+  const subNow = (wp && wp.url)
+    ? `${wp.playing ? '▶ ĐANG CHIẾU LIVE' : '⏸ ĐANG TẠM DỪNG'} • CLICK MÀN HÌNH HOẶC BẤM [SPACE] ĐỂ XEM CHUNG!`
+    : 'CLICK MÀN HÌNH / MÁY CHIẾU HOẶC NGỒI GHẾ BẤM [SPACE] ĐỂ MỞ PHÒNG XEM PHIM!';
+  ctx.fillStyle = '#fef08a';
+  ctx.font = 'bold 13px Consolas, monospace';
+  ctx.fillText(titleNow.slice(0, 48), scrX + scrW / 2, scrY + 24);
+  ctx.fillStyle = isPlaying ? '#4ade80' : '#7dd3fc';
+  ctx.font = 'bold 9.5px Consolas, monospace';
+  ctx.fillText(subNow, scrX + scrW / 2, scrY + 42);
+  ctx.restore();
+
+  // Volumetric Projector Light Cone from rear booth (10,12) onto the giant screen!
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.fillStyle = isPlaying
+    ? `rgba(186, 230, 253, ${(0.08 * flicker).toFixed(3)})`
+    : 'rgba(148, 163, 184, 0.04)';
+  ctx.beginPath();
+  ctx.moveTo(10 * TILE - ox, 12 * TILE - oy + 6);
+  ctx.lineTo(scrX + 8, scrY + scrH);
+  ctx.lineTo(scrX + scrW - 8, scrY + scrH);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  if (typeof drawNameplate === 'function') {
+    drawNameplate(10 * TILE - ox, 3 * TILE - oy + 6, '🎬 MÀN HÌNH WATCH PARTY (CLICK XEM!)', 'rgba(185,28,28,0.92)', '#fef08a');
+    drawNameplate(4 * TILE - ox, 11 * TILE - oy - 4, '🍿 Quầy Bắp Nước', 'rgba(180,83,9,0.92)', '#fef08a');
+    drawNameplate(10 * TILE - ox, 12 * TILE - oy - 4, '📽️ Máy Chiếu', 'rgba(30,58,138,0.92)', '#bae6fd');
+  }
+}
+
+function isPointOnCinemaSeat(z, rx, ry) {
+  if (!z || !z.isCinemaRoom || !z.map) return false;
+  const gx = Math.round(rx), gy = Math.round(ry);
+  return Boolean(z.map[gy] && z.map[gy][gx] === 'C');
+}
+
+// Live Overhead Badge above cinema_hall building in Zone 95!
+function drawCinemaBoothWorldStatus(ctx, cx, topY) {
+  const wp = window.cinemaWpState;
+  if (!wp || !wp.url) return;
+  const viewers = getCinemaViewerList().length;
+  const blink = Math.floor(Date.now() / 480) % 2 === 0;
+  const shortT = (wp.title || 'Phim Watch Party').slice(0, 22);
+  const text = `${wp.playing ? (blink ? '🔴' : '🎬') : '⏸️'} ${shortT} (${Math.max(1, viewers)} xem) • VÀO RẠP!`;
+  ctx.save();
+  ctx.font = 'bold 9.5px Consolas, monospace';
+  const tw = Math.ceil(ctx.measureText(text).width) + 14;
+  const x0 = Math.round(cx - tw / 2), y0 = Math.round(topY);
+  ctx.fillStyle = wp.playing ? 'rgba(127,29,29,0.94)' : 'rgba(30,27,75,0.94)';
+  ctx.fillRect(x0, y0, tw, 18);
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.8; ctx.strokeRect(x0, y0, tw, 18);
+  ctx.fillStyle = '#fef08a'; ctx.textAlign = 'center';
+  ctx.fillText(text, Math.round(cx), y0 + 12.5);
+  ctx.restore();
+}
+
+// -------------------------------------------------------------------------
+// 2. 🎥 WATCH PARTY STATE, VIDEO PARSER & REALTIME SYNC (watchparty.js style!)
+// -------------------------------------------------------------------------
+window.cinemaWpState = {
+  url: '',
+  kind: 'none',       // 'youtube' | 'video' | 'hls' | 'iframe' | 'none'
+  mediaId: '',        // YouTube video ID or embed URL
+  title: '',
+  playing: false,
+  time: 0,            // seconds at localUpdatedAt
+  rate: 1,
+  localUpdatedAt: 0,
+  hostHandle: null,
+  hostName: '',
+  hostOnlyControl: false, // false = mọi người cùng điều khiển (default thân thiện nhóm bạn!)
+  queue: []           // [{ url, title, addedBy }]
+};
+
+const CINEMA_PRESETS = [
+  { title: '🎵 Lofi Hip Hop Chill Study & Relax', url: 'https://www.youtube.com/watch?v=jfKfPfyJRdk' },
+  { title: '🎮 16-Bit Retro Synthwave Night Drive', url: 'https://www.youtube.com/watch?v=4xDzrJKXOOY' },
+  { title: '🎬 Big Buck Bunny (MP4 Direct HD Demo)', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4' },
+  { title: '🍿 Sintel Short Film (MP4 Direct HD)', url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4' }
+];
+
+let _wpModalOpen = false;
+let _wpYtPlayer = null;
+let _wpYtReady = false;
+let _wpYtApiLoading = false;
+let _wpHlsInst = null;
+let _wpHtmlVideo = null;
+let _wpActiveUrlRendered = '';
+let _wpActiveKindRendered = '';
+let _wpSuppressEventsUntil = 0;
+let _wpDriftTimer = null;
+let _wpChatLog = [];
+let _wpWasBgmPlaying = false;
+
+function parseWatchPartyUrl(rawUrl) {
+  const url = String(rawUrl || '').trim();
+  if (!url) return { kind: 'none', mediaId: '', url: '', title: '' };
+
+  // 1. YouTube (watch?v=, youtu.be/, shorts/, live/, embed/)
+  const ytPatterns = [
+    /(?:youtube\.com\/watch\?.*v=)([a-zA-Z0-9_-]{11})/,
+    /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
+    /(?:youtube\.com\/(?:embed|shorts|live)\/)([a-zA-Z0-9_-]{11})/
+  ];
+  for (const re of ytPatterns) {
+    const m = url.match(re);
+    if (m && m[1]) {
+      return { kind: 'youtube', mediaId: m[1], url, title: `YouTube (${m[1]})` };
+    }
+  }
+
+  // 2. HLS Stream (.m3u8)
+  if (/\.m3u8(\?|$)/i.test(url)) {
+    return { kind: 'hls', mediaId: url, url, title: 'HLS Stream (.m3u8)' };
+  }
+
+  // 3. Direct HTML5 Video (.mp4, .webm, .ogg, .mov)
+  if (/\.(mp4|webm|ogg|mov)(\?|$)/i.test(url)) {
+    const fname = decodeURIComponent(url.split('/').pop().split('?')[0] || 'Video MP4');
+    return { kind: 'video', mediaId: url, url, title: fname };
+  }
+
+  // 4. Google Drive /file/d/<ID>/view -> /preview
+  const gd = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (gd && gd[1]) {
+    return { kind: 'iframe', mediaId: `https://drive.google.com/file/d/${gd[1]}/preview`, url, title: 'Google Drive Video' };
+  }
+
+  // 5. Vimeo
+  const vm = url.match(/vimeo\.com\/(\d+)/);
+  if (vm && vm[1]) {
+    return { kind: 'iframe', mediaId: `https://player.vimeo.com/video/${vm[1]}?autoplay=1`, url, title: `Vimeo #${vm[1]}` };
+  }
+
+  // 6. Generic Embed / Direct URL fallback
+  if (/^https?:\/\//i.test(url)) {
+    return { kind: 'iframe', mediaId: url, url, title: 'Web Embed Video' };
+  }
+  return { kind: 'none', mediaId: '', url: '', title: '' };
+}
+
+function getCinemaExpectedTime() {
+  const wp = window.cinemaWpState;
+  if (!wp || !wp.url) return 0;
+  if (!wp.playing || !wp.localUpdatedAt) return Math.max(0, wp.time || 0);
+  const dt = Math.max(0, (Date.now() - wp.localUpdatedAt) / 1000);
+  return Math.max(0, (wp.time || 0) + dt * (wp.rate || 1));
+}
+
+function canControlWatchParty() {
+  const wp = window.cinemaWpState;
+  const myH = (typeof profile !== 'undefined' && profile) ? profile.handle : 'local_hero';
+  if (!wp.hostOnlyControl || !wp.hostHandle) return true;
+  return wp.hostHandle === myH;
+}
+
+function getCinemaViewerList() {
+  const list = [];
+  if (typeof save !== 'undefined' && save && (save.zoneId === 92 || _wpModalOpen)) {
+    list.push({ handle: profile.handle, name: profile.displayName, isMe: true });
+  }
+  if (typeof remotePlayers !== 'undefined') {
+    Object.values(remotePlayers).forEach(rp => {
+      if (!rp || rp.zoneId !== 92) return;
+      if (typeof isPeerAlive === 'function' && !isPeerAlive(rp)) return;
+      list.push({ handle: rp.handle, name: rp.displayName || rp.handle, isMe: false });
+    });
+  }
+  return list;
+}
+
+function broadcastCinemaWatchParty(actionLabel = '') {
+  const wp = window.cinemaWpState;
+  const now = Date.now();
+  const curT = getCinemaExpectedTime();
+  wp.time = curT;
+  wp.localUpdatedAt = now;
+  if (typeof rtChannel !== 'undefined' && rtChannel && typeof onlineConnected !== 'undefined' && onlineConnected) {
+    rtChannel.send({
+      type: 'broadcast',
+      event: 'cinema_wp_sync',
+      payload: {
+        url: wp.url,
+        kind: wp.kind,
+        mediaId: wp.mediaId,
+        title: wp.title,
+        playing: wp.playing,
+        time: curT,
+        rate: wp.rate || 1,
+        hostHandle: wp.hostHandle,
+        hostName: wp.hostName,
+        hostOnlyControl: Boolean(wp.hostOnlyControl),
+        queue: wp.queue.slice(0, 20),
+        actorName: (typeof profile !== 'undefined' && profile) ? profile.displayName : 'Bạn',
+        actionLabel,
+        sentAt: now
+      }
+    });
+  }
+}
+
+function appendCinemaChat(sender, text, isSys = false) {
+  _wpChatLog.push({ sender, text, isSys, at: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) });
+  if (_wpChatLog.length > 40) _wpChatLog.shift();
+  renderCinemaChatBox();
+}
+
+function renderCinemaChatBox() {
+  const box = document.getElementById('wp-chat-log');
+  if (!box) return;
+  box.innerHTML = _wpChatLog.map(m => m.isSys
+    ? `<div style="color:#7dd3fc;font-size:0.72rem;margin-bottom:3px;">⚡ ${esc(m.text)}</div>`
+    : `<div style="font-size:0.76rem;margin-bottom:3px;"><span style="color:#94a3b8;font-size:0.66rem;">[${m.at}]</span> <strong style="color:#fde047;">${esc(m.sender)}:</strong> <span style="color:#f8fafc;">${esc(m.text)}</span></div>`
+  ).join('') || '<div style="color:#64748b;font-size:0.73rem;">💬 Nhắn tin hoặc thả cảm xúc khi xem phim cùng bạn bè...</div>';
+  box.scrollTop = box.scrollHeight;
+}
+
+function spawnCinemaReactionFloat(emoji, senderName) {
+  const stage = document.getElementById('wp-react-layer');
+  if (!stage) return;
+  const el = document.createElement('div');
+  el.className = 'wp-float-react';
+  el.style.left = (12 + Math.random() * 76) + '%';
+  el.innerHTML = `<span style="font-size:1.55rem;">${emoji}</span><span style="font-size:0.62rem;background:rgba(2,6,23,0.82);color:#fef08a;padding:1px 5px;border:1px solid #facc15;margin-top:2px;">${esc((senderName || '').split(' ').slice(-1)[0])}</span>`;
+  stage.appendChild(el);
+  setTimeout(() => { try { el.remove(); } catch {} }, 2300);
+}
+
+window.sendCinemaReaction = function (emoji) {
+  if (typeof SFX !== 'undefined' && SFX.blip) SFX.blip(680);
+  const myName = (typeof profile !== 'undefined' && profile) ? profile.displayName : 'Bạn';
+  spawnCinemaReactionFloat(emoji, myName);
+  if (typeof rtChannel !== 'undefined' && rtChannel && typeof onlineConnected !== 'undefined' && onlineConnected) {
+    rtChannel.send({ type: 'broadcast', event: 'cinema_wp_react', payload: { emoji, sender: myName } });
+  }
+};
+
+window.sendCinemaChatMsg = function () {
+  const inp = document.getElementById('wp-chat-inp');
+  if (!inp) return;
+  const txt = (inp.value || '').trim();
+  if (!txt) return;
+  inp.value = '';
+  const myName = (typeof profile !== 'undefined' && profile) ? profile.displayName : 'Bạn';
+  appendCinemaChat(myName, txt, false);
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  if (typeof rtChannel !== 'undefined' && rtChannel && typeof onlineConnected !== 'undefined' && onlineConnected) {
+    rtChannel.send({ type: 'broadcast', event: 'cinema_wp_chat', payload: { sender: myName, text: txt } });
+  }
+};
+
+// -------------------------------------------------------------------------
+// 3. PLAYER LIFECYCLE (YOUTUBE IFRAME API + HTML5 VIDEO + HLS.JS + IFRAME)
+// -------------------------------------------------------------------------
+function _destroyWpPlayers() {
+  if (_wpDriftTimer) { clearInterval(_wpDriftTimer); _wpDriftTimer = null; }
+  if (_wpHlsInst) { try { _wpHlsInst.destroy(); } catch {} _wpHlsInst = null; }
+  if (_wpYtPlayer) { try { _wpYtPlayer.destroy(); } catch {} _wpYtPlayer = null; }
+  _wpHtmlVideo = null;
+  _wpActiveUrlRendered = '';
+  _wpActiveKindRendered = '';
+}
+
+function _ensureYouTubeIframeApi(cb) {
+  if (window.YT && window.YT.Player) { _wpYtReady = true; cb(); return; }
+  const prevCb = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = () => {
+    _wpYtReady = true;
+    if (typeof prevCb === 'function') prevCb();
+    cb();
+  };
+  if (!_wpYtApiLoading) {
+    _wpYtApiLoading = true;
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  }
+}
+
+function _ensureHlsJs(cb) {
+  if (window.Hls) { cb(); return; }
+  const s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js';
+  s.onload = () => cb();
+  s.onerror = () => cb();
+  document.head.appendChild(s);
+}
+
+function _getPlayerCurrentTime() {
+  try {
+    if (_wpActiveKindRendered === 'youtube' && _wpYtPlayer && typeof _wpYtPlayer.getCurrentTime === 'function') {
+      return Number(_wpYtPlayer.getCurrentTime() || 0);
+    }
+    if (_wpHtmlVideo) return Number(_wpHtmlVideo.currentTime || 0);
+  } catch {}
+  return getCinemaExpectedTime();
+}
+
+function _applyStateToActivePlayer(forceSeek = false) {
+  const wp = window.cinemaWpState;
+  if (!_wpModalOpen || !wp.url) return;
+  const expT = getCinemaExpectedTime();
+  _wpSuppressEventsUntil = Date.now() + 900;
+
+  if (_wpActiveKindRendered === 'youtube' && _wpYtPlayer && typeof _wpYtPlayer.getPlayerState === 'function') {
+    try {
+      const curT = Number(_wpYtPlayer.getCurrentTime() || 0);
+      if (forceSeek || Math.abs(curT - expT) > 1.8) {
+        _wpYtPlayer.seekTo(expT, true);
+      }
+      if (typeof _wpYtPlayer.setPlaybackRate === 'function' && wp.rate) {
+        _wpYtPlayer.setPlaybackRate(wp.rate);
+      }
+      const st = _wpYtPlayer.getPlayerState();
+      if (wp.playing && st !== 1 && st !== 3) _wpYtPlayer.playVideo();
+      else if (!wp.playing && st === 1) _wpYtPlayer.pauseVideo();
+    } catch {}
+  } else if (_wpHtmlVideo) {
+    try {
+      if (forceSeek || Math.abs((_wpHtmlVideo.currentTime || 0) - expT) > 1.6) {
+        _wpHtmlVideo.currentTime = expT;
+      }
+      _wpHtmlVideo.playbackRate = wp.rate || 1;
+      if (wp.playing && _wpHtmlVideo.paused) {
+        _wpHtmlVideo.play().catch(() => {});
+      } else if (!wp.playing && !_wpHtmlVideo.paused) {
+        _wpHtmlVideo.pause();
+      }
+    } catch {}
+  }
+  updateCinemaControlsBar();
+}
+
+function _mountWpPlayerIfNeeded() {
+  const host = document.getElementById('wp-video-mount');
+  if (!host) return;
+  const wp = window.cinemaWpState;
+
+  if (!wp.url || wp.kind === 'none') {
+    _destroyWpPlayers();
+    host.innerHTML = `
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:18px;text-align:center;color:#cbd5e1;">
+        <div style="font-size:2.4rem;margin-bottom:6px;">🎬🍿</div>
+        <div style="font-weight:900;color:#fef08a;font-size:0.98rem;margin-bottom:4px;">PHÒNG CHIẾU WATCH PARTY ĐANG TRỐNG</div>
+        <div style="font-size:0.76rem;max-width:390px;line-height:1.45;margin-bottom:12px;">
+          Dán link <strong>YouTube</strong>, <strong>MP4 / WebM</strong>, <strong>HLS (.m3u8)</strong> hoặc <strong>Google Drive</strong> vào ô phía trên — cả phòng sẽ tự động đồng bộ Play / Pause / Tua theo từng giây!
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+          ${CINEMA_PRESETS.map((p, idx) => `<button type="button" class="arc-px-btn lb sm" onclick="loadCinemaPreset(${idx})">${esc(p.title)}</button>`).join('')}
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (_wpActiveUrlRendered === wp.url && _wpActiveKindRendered === wp.kind) {
+    _applyStateToActivePlayer(false);
+    return;
+  }
+
+  _destroyWpPlayers();
+  _wpActiveUrlRendered = wp.url;
+  _wpActiveKindRendered = wp.kind;
+
+  if (wp.kind === 'youtube') {
+    host.innerHTML = '<div id="wp-yt-slot" style="width:100%;height:100%;"></div>';
+    _ensureYouTubeIframeApi(() => {
+      if (!_wpModalOpen || window.cinemaWpState.url !== wp.url) return;
+      const startSec = Math.floor(getCinemaExpectedTime());
+      _wpSuppressEventsUntil = Date.now() + 1400;
+      _wpYtPlayer = new window.YT.Player('wp-yt-slot', {
+        width: '100%',
+        height: '100%',
+        videoId: wp.mediaId,
+        playerVars: { autoplay: wp.playing ? 1 : 0, start: startSec, rel: 0, modestbranding: 1, playsinline: 1 },
+        events: {
+          onReady: (ev) => {
+            _applyStateToActivePlayer(true);
+            try { if (wp.playing) ev.target.playVideo(); } catch {}
+          },
+          onStateChange: (ev) => {
+            if (Date.now() < _wpSuppressEventsUntil) return;
+            const st = ev.data;
+            if (st === 0) { // Ended -> auto-next in queue!
+              if (canControlWatchParty() && window.cinemaWpState.queue.length > 0) {
+                playNextInCinemaQueue();
+              }
+              return;
+            }
+            if (!canControlWatchParty()) {
+              setTimeout(() => _applyStateToActivePlayer(false), 250);
+              return;
+            }
+            if (st === 1 || st === 2) {
+              const wantPlay = st === 1;
+              const nowT = _getPlayerCurrentTime();
+              const changed = (window.cinemaWpState.playing !== wantPlay) || (Math.abs(nowT - getCinemaExpectedTime()) > 1.5);
+              if (changed) {
+                window.cinemaWpState.playing = wantPlay;
+                window.cinemaWpState.time = nowT;
+                window.cinemaWpState.localUpdatedAt = Date.now();
+                broadcastCinemaWatchParty(wantPlay ? '▶ Tiếp tục phát' : '⏸ Tạm dừng');
+                updateCinemaControlsBar();
+              }
+            }
+          }
+        }
+      });
+    });
+  } else if (wp.kind === 'video' || wp.kind === 'hls') {
+    host.innerHTML = `<video id="wp-html5-vid" controls playsinline style="width:100%;height:100%;background:#000;"></video>`;
+    const vid = document.getElementById('wp-html5-vid');
+    _wpHtmlVideo = vid;
+    const attachEvents = () => {
+      vid.addEventListener('loadedmetadata', () => _applyStateToActivePlayer(true));
+      const emitLocalChange = (label) => {
+        if (Date.now() < _wpSuppressEventsUntil) return;
+        if (!canControlWatchParty()) { _applyStateToActivePlayer(true); return; }
+        window.cinemaWpState.playing = !vid.paused;
+        window.cinemaWpState.time = Number(vid.currentTime || 0);
+        window.cinemaWpState.rate = Number(vid.playbackRate || 1);
+        window.cinemaWpState.localUpdatedAt = Date.now();
+        broadcastCinemaWatchParty(label);
+        updateCinemaControlsBar();
+      };
+      vid.addEventListener('play', () => emitLocalChange('▶ Phát'));
+      vid.addEventListener('pause', () => emitLocalChange('⏸ Tạm dừng'));
+      vid.addEventListener('seeked', () => emitLocalChange('⏩ Tua video'));
+      vid.addEventListener('ratechange', () => emitLocalChange(`⚡ Tốc độ ${vid.playbackRate}x`));
+      vid.addEventListener('ended', () => {
+        if (canControlWatchParty() && window.cinemaWpState.queue.length > 0) playNextInCinemaQueue();
+      });
+    };
+
+    if (wp.kind === 'hls') {
+      if (vid.canPlayType('application/vnd.apple.mpegurl')) {
+        vid.src = wp.url;
+        attachEvents();
+      } else {
+        _ensureHlsJs(() => {
+          if (!_wpModalOpen || !document.getElementById('wp-html5-vid')) return;
+          if (window.Hls && window.Hls.isSupported()) {
+            _wpHlsInst = new window.Hls();
+            _wpHlsInst.loadSource(wp.url);
+            _wpHlsInst.attachMedia(vid);
+          } else {
+            vid.src = wp.url;
+          }
+          attachEvents();
+        });
+      }
+    } else {
+      vid.src = wp.url;
+      attachEvents();
+    }
+  } else if (wp.kind === 'iframe') {
+    host.innerHTML = `<iframe src="${esc(wp.mediaId)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen style="width:100%;height:100%;border:0;background:#000;"></iframe>`;
+  }
+
+  // Periodic drift correction every 2.5s so everyone stays tight within 1.8s!
+  _wpDriftTimer = setInterval(() => {
+    if (!_wpModalOpen || !window.cinemaWpState.url || !window.cinemaWpState.playing) return;
+    if (Date.now() < _wpSuppressEventsUntil) return;
+    const expT = getCinemaExpectedTime();
+    const curT = _getPlayerCurrentTime();
+    if (Math.abs(curT - expT) > 2.2) {
+      _applyStateToActivePlayer(true);
+    }
+    updateCinemaControlsBar();
+  }, 2500);
+}
+
+// -------------------------------------------------------------------------
+// 4. USER ACTIONS (LOAD / QUEUE / PLAY-PAUSE / SEEK / SPEED / SYNC / MODAL)
+// -------------------------------------------------------------------------
+function _formatWpTime(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+  return h > 0
+    ? `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`
+    : `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
+
+window.loadCinemaVideoNow = function (rawUrl, customTitle = '') {
+  if (!canControlWatchParty()) {
+    if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+    appendCinemaChat('', `Chỉ chủ phòng (${window.cinemaWpState.hostName || 'Host'}) mới đang có quyền đổi phim!`, true);
+    return;
+  }
+  const parsed = parseWatchPartyUrl(rawUrl);
+  if (parsed.kind === 'none') {
+    if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+    appendCinemaChat('', '⚠️ Link video không hợp lệ! Hãy dán link YouTube, MP4/WebM, HLS (.m3u8) hoặc Google Drive.', true);
+    return;
+  }
+  const wp = window.cinemaWpState;
+  const myH = (typeof profile !== 'undefined' && profile) ? profile.handle : 'local_hero';
+  const myN = (typeof profile !== 'undefined' && profile) ? profile.displayName : 'Bạn';
+  wp.url = parsed.url;
+  wp.kind = parsed.kind;
+  wp.mediaId = parsed.mediaId;
+  wp.title = (customTitle || '').trim() || parsed.title;
+  wp.playing = true;
+  wp.time = 0;
+  wp.rate = 1;
+  wp.localUpdatedAt = Date.now();
+  if (!wp.hostHandle) { wp.hostHandle = myH; wp.hostName = myN; }
+
+  broadcastCinemaWatchParty(`🎬 Đã bật: ${wp.title}`);
+  appendCinemaChat('', `${myN} đã chiếu: ${wp.title}`, true);
+  if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+  _mountWpPlayerIfNeeded();
+  renderCinemaQueueAndMeta();
+};
+
+window.loadCinemaPreset = function (idx) {
+  const p = CINEMA_PRESETS[idx];
+  if (p) window.loadCinemaVideoNow(p.url, p.title);
+};
+
+window.addCinemaUrlToQueue = function () {
+  const uInp = document.getElementById('wp-url-inp');
+  const tInp = document.getElementById('wp-title-inp');
+  if (!uInp) return;
+  const parsed = parseWatchPartyUrl(uInp.value);
+  if (parsed.kind === 'none') {
+    if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+    appendCinemaChat('', '⚠️ Dán link YouTube / MP4 / HLS hợp lệ để thêm vào hàng chờ!', true);
+    return;
+  }
+  const title = (tInp && tInp.value.trim()) || parsed.title;
+  const myN = (typeof profile !== 'undefined' && profile) ? profile.displayName : 'Bạn';
+  uInp.value = '';
+  if (tInp) tInp.value = '';
+  if (!window.cinemaWpState.url) {
+    window.loadCinemaVideoNow(parsed.url, title);
+    return;
+  }
+  window.cinemaWpState.queue.push({ url: parsed.url, title, addedBy: myN });
+  broadcastCinemaWatchParty(`➕ Thêm vào hàng chờ: ${title}`);
+  appendCinemaChat('', `${myN} thêm vào hàng chờ: ${title}`, true);
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  renderCinemaQueueAndMeta();
+};
+
+window.playNextInCinemaQueue = function () {
+  if (!canControlWatchParty()) return;
+  const next = window.cinemaWpState.queue.shift();
+  if (!next) {
+    appendCinemaChat('', 'Hàng chờ đã hết phim rồi!', true);
+    return;
+  }
+  window.loadCinemaVideoNow(next.url, next.title);
+};
+
+window.removeCinemaQueueItem = function (idx) {
+  if (!canControlWatchParty()) return;
+  window.cinemaWpState.queue.splice(idx, 1);
+  broadcastCinemaWatchParty('🗑️ Cập nhật hàng chờ');
+  renderCinemaQueueAndMeta();
+};
+
+window.cinemaTogglePlayPause = function () {
+  if (!window.cinemaWpState.url || !canControlWatchParty()) return;
+  const wp = window.cinemaWpState;
+  wp.time = _getPlayerCurrentTime();
+  wp.playing = !wp.playing;
+  wp.localUpdatedAt = Date.now();
+  broadcastCinemaWatchParty(wp.playing ? '▶ Tiếp tục phát' : '⏸ Tạm dừng');
+  _applyStateToActivePlayer(false);
+};
+
+window.cinemaSeekDelta = function (deltaSec) {
+  if (!window.cinemaWpState.url || !canControlWatchParty()) return;
+  const wp = window.cinemaWpState;
+  wp.time = Math.max(0, _getPlayerCurrentTime() + deltaSec);
+  wp.localUpdatedAt = Date.now();
+  broadcastCinemaWatchParty(deltaSec > 0 ? `⏩ Tua tới +${deltaSec}s` : `⏪ Tua lùi ${deltaSec}s`);
+  _applyStateToActivePlayer(true);
+};
+
+window.cinemaSetRate = function (rateVal) {
+  if (!window.cinemaWpState.url || !canControlWatchParty()) return;
+  const wp = window.cinemaWpState;
+  wp.time = _getPlayerCurrentTime();
+  wp.rate = Number(rateVal) || 1;
+  wp.localUpdatedAt = Date.now();
+  broadcastCinemaWatchParty(`⚡ Tốc độ ${wp.rate}x`);
+  _applyStateToActivePlayer(false);
+};
+
+window.cinemaForceSyncNow = function () {
+  if (typeof rtChannel !== 'undefined' && rtChannel && typeof onlineConnected !== 'undefined' && onlineConnected) {
+    rtChannel.send({ type: 'broadcast', event: 'cinema_wp_req', payload: { handle: profile.handle } });
+  }
+  _applyStateToActivePlayer(true);
+  if (typeof SFX !== 'undefined' && SFX.blip) SFX.blip(740);
+  appendCinemaChat('', '🔄 Đã đồng bộ lại thời gian phát với phòng chiếu!', true);
+};
+
+window.cinemaToggleHostLock = function () {
+  const wp = window.cinemaWpState;
+  const myH = (typeof profile !== 'undefined' && profile) ? profile.handle : 'local_hero';
+  const myN = (typeof profile !== 'undefined' && profile) ? profile.displayName : 'Bạn';
+  if (!wp.hostHandle) { wp.hostHandle = myH; wp.hostName = myN; }
+  if (wp.hostHandle !== myH) {
+    appendCinemaChat('', `Chỉ chủ phòng (${wp.hostName}) mới đổi được chế độ khóa điều khiển!`, true);
+    return;
+  }
+  wp.hostOnlyControl = !wp.hostOnlyControl;
+  broadcastCinemaWatchParty(wp.hostOnlyControl ? '👑 Khóa: Chỉ chủ phòng điều khiển' : '🌐 Mở: Mọi người cùng điều khiển');
+  renderCinemaQueueAndMeta();
+};
+
+function updateCinemaControlsBar() {
+  const wp = window.cinemaWpState;
+  const btnPlay = document.getElementById('wp-btn-play');
+  const timeEl = document.getElementById('wp-time-lbl');
+  const rateSel = document.getElementById('wp-rate-sel');
+  if (btnPlay) btnPlay.textContent = wp.playing ? '⏸ Tạm Dừng' : '▶ Phát';
+  if (timeEl) timeEl.textContent = `⏱ ${_formatWpTime(getCinemaExpectedTime())}`;
+  if (rateSel) rateSel.value = String(wp.rate || 1);
+}
+
+function renderCinemaQueueAndMeta() {
+  const wp = window.cinemaWpState;
+  const titleEl = document.getElementById('wp-now-title');
+  const viewersEl = document.getElementById('wp-viewers-bar');
+  const lockBtn = document.getElementById('wp-btn-lock');
+  const qBox = document.getElementById('wp-queue-list');
+
+  if (titleEl) {
+    titleEl.textContent = wp.url ? `🎬 ${wp.title}` : '🎬 SGU CINEMA • CHƯA CHỌN PHIM';
+  }
+  if (viewersEl) {
+    const viewers = getCinemaViewerList();
+    viewersEl.innerHTML = `👥 Đang trong rạp (${viewers.length}): ` + viewers.map(v => `<span style="background:${v.isMe ? '#0c4a6e' : '#1e293b'};border:1px solid #38bdf8;padding:1px 6px;margin:0 2px;">${esc(v.name.split(' ').slice(-1)[0])}</span>`).join('');
+  }
+  if (lockBtn) {
+    lockBtn.textContent = wp.hostOnlyControl ? '👑 Chỉ Chủ Phòng' : '🌐 Mọi Người ĐK';
+  }
+  if (qBox) {
+    if (!wp.queue.length) {
+      qBox.innerHTML = '<div style="color:#64748b;font-size:0.72rem;padding:4px 0;">Chưa có phim trong hàng chờ — bấm [➕ Hàng Chờ] để xếp lịch chiếu!</div>';
+    } else {
+      qBox.innerHTML = wp.queue.map((it, idx) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 6px;background:#110d24;border:1.5px solid #334155;margin-bottom:4px;font-size:0.73rem;">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>#${idx + 1}</strong> ${esc(it.title)} <span style="color:#94a3b8;">(${esc((it.addedBy || '').split(' ').slice(-1)[0])})</span></span>
+          <span style="display:flex;gap:4px;flex-shrink:0;">
+            <button type="button" class="arc-px-btn mint sm" style="padding:2px 6px !important;font-size:0.64rem !important;" onclick="const it=window.cinemaWpState.queue.splice(${idx},1)[0];if(it)loadCinemaVideoNow(it.url,it.title);">▶</button>
+            <button type="button" class="arc-px-btn coral sm" style="padding:2px 6px !important;font-size:0.64rem !important;" onclick="removeCinemaQueueItem(${idx})">✕</button>
+          </span>
+        </div>
+      `).join('');
+    }
+  }
+  updateCinemaControlsBar();
+  renderCinemaChatBox();
+}
+
+window.openCinemaWatchPartyModal = function () {
+  _wpModalOpen = true;
+  if (typeof clearAutoPath === 'function') clearAutoPath();
+  // Auto-pause 16-bit BGM so movie audio plays cleanly!
+  _wpWasBgmPlaying = Boolean(typeof bgmOn !== 'undefined' && bgmOn);
+  if (_wpWasBgmPlaying && typeof BGM !== 'undefined' && BGM.stop) {
+    try { BGM.stop(); } catch {}
+  }
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  if (typeof openModal === 'function') openModal('modal-cinema-wp');
+
+  // Ask the room for the latest movie timestamp on open!
+  if (typeof rtChannel !== 'undefined' && rtChannel && typeof onlineConnected !== 'undefined' && onlineConnected) {
+    rtChannel.send({ type: 'broadcast', event: 'cinema_wp_req', payload: { handle: profile.handle } });
+  }
+  _mountWpPlayerIfNeeded();
+  renderCinemaQueueAndMeta();
+};
+
+window.closeCinemaWatchPartyModal = function () {
+  _wpModalOpen = false;
+  _destroyWpPlayers();
+  if (typeof closeModal === 'function') closeModal('modal-cinema-wp');
+  if (_wpWasBgmPlaying && typeof bgmOn !== 'undefined' && bgmOn && typeof BGM !== 'undefined' && typeof getZone === 'function') {
+    try { BGM.syncContext({ z: getZone(), battleOpen, btl, examModalOpen, dn: getDayNightState() }); } catch {}
+  }
+};
+
+function registerCinemaWatchPartyChannelEvents(ch) {
+  ch
+    .on('broadcast', { event: 'cinema_wp_sync' }, ({ payload }) => {
+      if (!payload) return;
+      const wp = window.cinemaWpState;
+      const now = Date.now();
+      const netLagSec = payload.sentAt ? Math.max(0, Math.min(3, (now - payload.sentAt) / 1000)) : 0;
+      const urlChanged = wp.url !== (payload.url || '');
+
+      wp.url = payload.url || '';
+      wp.kind = payload.kind || 'none';
+      wp.mediaId = payload.mediaId || '';
+      wp.title = payload.title || '';
+      wp.playing = Boolean(payload.playing);
+      wp.rate = Number(payload.rate || 1);
+      wp.time = Math.max(0, Number(payload.time || 0) + (wp.playing ? netLagSec * wp.rate : 0));
+      wp.localUpdatedAt = now;
+      wp.hostHandle = payload.hostHandle || wp.hostHandle;
+      wp.hostName = payload.hostName || wp.hostName;
+      wp.hostOnlyControl = Boolean(payload.hostOnlyControl);
+      if (Array.isArray(payload.queue)) wp.queue = payload.queue;
+
+      if (payload.actionLabel) {
+        appendCinemaChat('', `${payload.actorName || 'Đồng đội'}: ${payload.actionLabel}`, true);
+      }
+      if (_wpModalOpen) {
+        if (urlChanged) _mountWpPlayerIfNeeded();
+        else _applyStateToActivePlayer(true);
+        renderCinemaQueueAndMeta();
+      }
+    })
+    .on('broadcast', { event: 'cinema_wp_req' }, () => {
+      const wp = window.cinemaWpState;
+      const myH = (typeof profile !== 'undefined' && profile) ? profile.handle : 'local_hero';
+      if (wp.url && (wp.hostHandle === myH || _wpModalOpen)) {
+        broadcastCinemaWatchParty('');
+      }
+    })
+    .on('broadcast', { event: 'cinema_wp_react' }, ({ payload }) => {
+      if (!payload || !payload.emoji) return;
+      if (_wpModalOpen) spawnCinemaReactionFloat(payload.emoji, payload.sender || 'Bạn');
+    })
+    .on('broadcast', { event: 'cinema_wp_chat' }, ({ payload }) => {
+      if (!payload || !payload.text) return;
+      appendCinemaChat(payload.sender || 'Bạn', payload.text, false);
+    });
 }
 
 // =========================================================================

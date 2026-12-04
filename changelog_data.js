@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.12.4';
+  const APP_VERSION = '0.13.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.13.0',
+      date: '04/12/2026',
+      title: '🎬 Ra Mắt Rạp Chiếu Phim SGU Cinema (Watch Party Đồng Bộ Real-Time) + Cân Bằng Ánh Sáng Aura Ban Đêm Dịu Mắt!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: '🎬 Thêm công trình [🎬 SGU CINEMA] phong cách Art-Deco cổ điển ngay quảng trường trung tâm SGU Land (bên cạnh Bar Club) dẫn vào Phòng Chiếu Phim riêng (Zone 92) với màn chiếu lớn, máy chiếu luồng sáng, quầy bắp nước & 3 dãy ghế nhung đỏ (đi vào ghế nhân vật tự ngồi xem phim cùng bạn bè)!' },
+        { tag: 'MỚI', text: '🍿 Tích hợp trọn bộ Watch Party Đồng Bộ Real-Time: dán link YouTube, video MP4/WebM trực tiếp, stream HLS (.m3u8), Google Drive/Vimeo hoặc chọn phim mẫu — đồng bộ Play/Pause/Tua/Tốc độ tức thì theo thời gian thực giữa mọi thành viên trong phòng (tự bù lệch đồng hồ & tự bắt nhịp khi vào trễ), kèm Hàng Đợi Playlist chung, công tắc Host-Only/Mở quyền chung, thả cảm xúc bay (😂🔥❤️😮👏🍿) và Chat trực tiếp trong rạp!' },
+        { tag: 'CẢI TIẾN', text: '✨ Hạ dịu độ sáng Hào Quang Aura & vệt bóng mờ vào buổi tối (gỡ bỏ lõi trắng chói đè lên mặt nhân vật, giảm cường độ đèn nền & hào quang 1P) — nhân vật nay hiển thị sắc nét rõ mặt 100% mà vẫn có ánh sáng màu dịu nhẹ lung linh ban đêm!' }
+      ]
+    },
     {
       version: '0.12.4',
       date: '04/12/2026',
       title: '✨ Hào Quang Aura & Vệt Splash Bóng Mờ Phát Sáng Rực Rỡ Vào Buổi Tối / Hoàng Hôn!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: '🌟 Toàn bộ 6 Hào Quang Aura (🍃 Thảo Mộc, 🌸 Anh Đào, 🔥 Hỏa Long, ⚡ Lôi Thần, 🌌 Tinh Vân, 👑 Hoàng Kim) nay tỏa nguồn sáng động đúng màu chiếu sáng mặt đất xung quanh vào buổi tối & hoàng hôn, đồng thời vẽ thêm lớp hào quang phát sáng (Additive Glow) phía trên màn đêm để không bao giờ bị chìm!' },
         { tag: 'CẢI TIẾN', text: '💫 Nâng cấp Vệt Splash Bóng Mờ khi chạy/lướt xe rõ nét và lung linh hơn hẳn: kéo dài thành 7 bóng mờ mượt (460ms), tăng độ đậm, thêm quầng sáng tỏa màu + tia sao pixel rực sáng dọc đường chạy vào ban đêm (áp dụng cho cả bạn và đồng đội, kể cả góc nhìn 1P)!' }
