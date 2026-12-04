@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.12.2';
+  const APP_VERSION = '0.12.3';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.12.3',
+      date: '04/12/2026',
+      title: '🎢 Sửa Thứ Tự Lớp Đường Ray & Toa Tàu Lượn 1P (Toa Tàu Luôn Nằm Chuẩn Phía Trên Đường Ray)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: '🎢 Đưa lớp vẽ đường ray đỏ-vàng cận cảnh (cả phía trước lẫn phía sau khi ngoái đầu 360°) xuống vẽ TRƯỚC các toa tàu & nâng nhẹ độ cao toa lên mặt ray — các toa tàu và bạn bè giờ luôn nằm gọn phía trên đường ray, không còn bị thanh ray vẽ đè lên!' }
+      ]
+    },
     {
       version: '0.12.2',
       date: '04/12/2026',
       title: '♟️ Tân Trang Bàn Cờ Vua 8×8 Vuông Đều Tuyệt Đối + Bộ Quân Cờ Pixel SVG 16-Bit Sắc Nét!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: '♟️ Khóa cứng lưới bàn cờ 8×8 vuông đều 100% (`grid-template-rows: repeat(8, minmax(0,1fr))`) trong khung gỗ óc chó – ngà kem cổ điển kèm tọa độ `a–h` / `1–8` sắc nét, không còn bị lệch chiều cao hàng trống so với hàng có quân!' },
         { tag: 'MỚI', text: '🎨 Vẽ riêng trọn bộ 6 quân cờ Vua – Hậu – Xe – Tượng – Mã – Tốt bằng SVG Pixel 16×16 sắc nét (Trắng ngà & Đen hoàng gia đính vàng), hiển thị chuẩn đồng đều trên mọi máy tính & điện thoại!' }

@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.12.2-mx96sch5" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.12.2-mx96sch5" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.12.2-mx96sch5" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.12.2-mx96sch5" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.12.2-mx96sch5" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.12.2-mx96sch5" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.12.2-mx96sch5" />
+  <link rel="manifest" href="./manifest.json?v=0.12.3-mx96vhev" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.12.3-mx96vhev" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.12.3-mx96vhev" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.12.3-mx96vhev" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.12.3-mx96vhev" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.12.3-mx96vhev" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.12.3-mx96vhev" />
   <script>
-    window.APP_BUILD_ID = "0.12.2-mx96sch5";
+    window.APP_BUILD_ID = "0.12.3-mx96vhev";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3052,17 +3052,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.12.2-mx96sch5 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.12.3-mx96vhev so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.12.2-mx96sch5"></script>
-<script src="./courses_data.js?v=0.12.2-mx96sch5"></script>
-<script src="./exam_bank.js?v=0.12.2-mx96sch5"></script>
-<script src="./member_db_guides.js?v=0.12.2-mx96sch5"></script>
-<script src="./code_previews.js?v=0.12.2-mx96sch5"></script>
-<script src="./changelog_data.js?v=0.12.2-mx96sch5"></script>
-<script src="./world_map_ui.js?v=0.12.2-mx96sch5"></script>
-<script src="./locate_files.js?v=0.12.2-mx96sch5"></script>
-<script src="./cloze_bank.js?v=0.12.2-mx96sch5"></script>
+<script src="./config.js?v=0.12.3-mx96vhev"></script>
+<script src="./courses_data.js?v=0.12.3-mx96vhev"></script>
+<script src="./exam_bank.js?v=0.12.3-mx96vhev"></script>
+<script src="./member_db_guides.js?v=0.12.3-mx96vhev"></script>
+<script src="./code_previews.js?v=0.12.3-mx96vhev"></script>
+<script src="./changelog_data.js?v=0.12.3-mx96vhev"></script>
+<script src="./world_map_ui.js?v=0.12.3-mx96vhev"></script>
+<script src="./locate_files.js?v=0.12.3-mx96vhev"></script>
+<script src="./cloze_bank.js?v=0.12.3-mx96vhev"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -23775,6 +23775,30 @@ function drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, opts = {}
     ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 4; ctx.stroke();
     ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.stroke();
 
+    if (opts.activeRideKind === 'coaster_station' && typeof opts.coasterMyU === 'number' && typeof sampleCoasterAt === 'function') {
+      // Draw Heavy Red/Gold Coaster Track UNDERNEATH all coaster cars (both ahead & behind when looking 360°!)
+      const drawCloseRail = (dirSign) => {
+        const railPts = [];
+        for (let k = 18; k >= 1; k--) {
+          const pk = sampleCoasterAt(opts.coasterMyU + dirSign * k * 0.005);
+          const pr = _fpvProject(pk.x, pk.y, pk.elev / 12, cam, W, hy, 0.35);
+          if (pr) railPts.push(pr);
+        }
+        for (let i = 0; i < railPts.length - 1; i++) {
+          const a = railPts[i], b = railPts[i + 1];
+          const hwA = a.scale * 0.36, hwB = b.scale * 0.36;
+          ctx.strokeStyle = '#facc15'; ctx.lineWidth = Math.max(1.5, b.scale * 0.08);
+          ctx.beginPath(); ctx.moveTo(b.sx - hwB, b.sy); ctx.lineTo(b.sx + hwB, b.sy); ctx.stroke();
+          ctx.strokeStyle = '#e11d48'; ctx.lineWidth = Math.max(2, b.scale * 0.14);
+          ctx.beginPath();
+          ctx.moveTo(a.sx - hwA, a.sy); ctx.lineTo(b.sx - hwB, b.sy);
+          ctx.moveTo(a.sx + hwA, a.sy); ctx.lineTo(b.sx + hwB, b.sy);
+          ctx.stroke();
+        }
+      };
+      drawCloseRail(1);
+      drawCloseRail(-1);
+    }
     if (opts.activeRideKind !== 'coaster_station' && typeof sampleCoasterAt === 'function') {
       const sess = typeof PARK_RIDE_SESSIONS !== 'undefined' ? PARK_RIDE_SESSIONS.coaster_station : null;
       const meta = typeof PARK_RIDE_META !== 'undefined' ? PARK_RIDE_META.coaster_station : { durationMs: 18500 };
@@ -23897,7 +23921,7 @@ function drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, opts = {}
       for (let c = 0; c < 4; c++) {
         if (c === myS) continue;
         const pt = sampleCoasterAt(leadU - c * 0.013);
-        const pr = _fpvProject(pt.x, pt.y, pt.elev / 12, cam, W, hy, 0.25);
+        const pr = _fpvProject(pt.x, pt.y, pt.elev / 12 + 0.08, cam, W, hy, 0.25);
         if (pr && pr.sx > -160 && pr.sx < W + 160) {
           drawList.push({ type: 'ride_mount', fwd: pr.fwd, kind: 'coaster_station', seatIdx: c, rp: peerBySeat[c] || null, pr });
         }
@@ -24134,28 +24158,7 @@ function drawFpvRollerCoaster(ctx, z, W, H, tickNow) {
   ctx.rotate(_fpvCoasterRoll * Math.cos(_fpvLookYaw));
   ctx.translate(-W / 2, -H / 2);
 
-  const atm = drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, { drawCoasterTrack: true, activeRideKind: 'coaster_station', mySeatIdx: seatIdx, rideSt: (myParkRide && myParkRide.st) || { x: 25, y: 3 } });
-
-  // Heavy Red/Gold Coaster Track directly ahead of your car!
-  if (typeof sampleCoasterAt === 'function') {
-    const railPts = [];
-    for (let k = 18; k >= 1; k--) {
-      const pk = sampleCoasterAt(myU + k * 0.005);
-      const pr = _fpvProject(pk.x, pk.y, pk.elev / 12, cam, W, horizonY, 0.35);
-      if (pr) railPts.push(pr);
-    }
-    for (let i = 0; i < railPts.length - 1; i++) {
-      const a = railPts[i], b = railPts[i + 1];
-      const hwA = a.scale * 0.36, hwB = b.scale * 0.36;
-      ctx.strokeStyle = '#facc15'; ctx.lineWidth = Math.max(1.5, b.scale * 0.08);
-      ctx.beginPath(); ctx.moveTo(b.sx - hwB, b.sy); ctx.lineTo(b.sx + hwB, b.sy); ctx.stroke();
-      ctx.strokeStyle = '#e11d48'; ctx.lineWidth = Math.max(2, b.scale * 0.14);
-      ctx.beginPath();
-      ctx.moveTo(a.sx - hwA, a.sy); ctx.lineTo(b.sx - hwB, b.sy);
-      ctx.moveTo(a.sx + hwA, a.sy); ctx.lineTo(b.sx + hwB, b.sy);
-      ctx.stroke();
-    }
-  }
+  const atm = drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, { drawCoasterTrack: true, activeRideKind: 'coaster_station', mySeatIdx: seatIdx, coasterMyU: myU, rideSt: (myParkRide && myParkRide.st) || { x: 25, y: 3 } });
   ctx.restore();
 
   const carCols = ['#facc15', '#38bdf8', '#f472b6', '#4ade80'];
