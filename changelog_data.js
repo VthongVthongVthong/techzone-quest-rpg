@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.12.0';
+  const APP_VERSION = '0.12.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.12.1',
+      date: '04/12/2026',
+      title: '🎠 Góc Nhìn 1P Hiển Thị Đủ 3 Lớp Ngựa Gỗ, Toa Tàu, Khoang Đu Quay, Thuyền Vịt & Xe Điện Của Bạn Bè (Ngồi Đúng Chỗ, Không Che Phương Tiện)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: '🎠 Trên Ngựa Gỗ Hoàng Gia (1P POV): hiển thị trọn vẹn cả 7 chú ngựa pastel + cột đồng vàng xung quanh đang nhấp nhô 3D; bạn bè ngồi chuẩn 3 lớp trên yên (không che đầu/cổ/bờm ngựa)!' },
+        { tag: 'MỚI', text: '🎡🎢🗼🏴‍☠️🦢🚗 Áp dụng đồng bộ hiển thị 3 lớp (Lưng phương tiện → Bạn bè ngồi bên trong → Mũi/Thanh chắn/Kính phía trước) cho toàn bộ 7 trò chơi 1P: thấy 11 khoang Đu Quay, 3 toa Tàu Lượn (kèm thanh chắn vàng), 3 ghế Tháp Rơi (khung vai cam), 3 băng ghế gỗ Tàu Cướp Biển, cổ/mỏ Thiên Nga & đầu Xe Điện Đụng phát tia lửa của bạn bè rõ nét!' }
+      ]
+    },
     {
       version: '0.12.0',
       date: '04/12/2026',
       title: '📱 Tối Ưu Giao Diện Điện Thoại 1P POV Siêu Gọn + Follow Tự Lên/Xuống Mọi Trò Chơi + ♟️ Cờ Vua 16-Bit Ngay Máy Arcade 2P!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: '📱 Dọn sạch giao diện chướng mắt trên điện thoại khi bật Góc Nhìn 1P: tự động ẩn HUD trên trái, thanh quickbar & khung chat, thu gọn thanh nút điều khiển thành 1 dải nhỏ nằm sát mép dưới (5 trò tự chạy ẩn luôn tay cầm để xoay 360° toàn màn hình, riêng Đạp Vịt & Xe Điện giữ joystick gọn để lái)!' },
         { tag: 'MỚI', text: '👣 Nâng cấp tính năng Đi Theo Đồng Đội (Follow): khi người dẫn đầu lên Tàu Lượn, Đu Quay, Tháp Rơi, Tàu Cướp Biển, Ngựa Gỗ, Đạp Vịt hay Xe Điện Đụng, bạn sẽ TỰ ĐỘNG lên chung trò chơi/phương tiện và khi họ xuống bạn cũng TỰ ĐỘNG xuống đi theo tiếp!' },
