@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.15.1';
+  const APP_VERSION = '0.15.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.15.2',
+      date: '05/12/2026',
+      title: '📱 Sửa Lỗi Đăng Nhập Trên Điện Thoại: Báo Đúng Nguyên Nhân & Tự Dự Phòng Khi Mạng/Chặn Quảng Cáo!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: '📱 Khi điện thoại không kết nối được máy chủ (mạng yếu, trình duyệt chặn thư viện), game giờ báo rõ nguyên nhân thay vì báo nhầm "sai mật khẩu".' },
+        { tag: 'SỬA LỖI', text: '⌨️ Tự thử lại với mật khẩu đã cắt khoảng trắng thừa do bàn phím điện thoại tự chèn, và tự nạp thư viện Supabase từ nguồn dự phòng (unpkg) nếu jsDelivr bị chặn.' }
+      ]
+    },
     {
       version: '0.15.1',
       date: '05/12/2026',
       title: '🔑 Sửa Lỗi Báo "Đã Đăng Nhập Trên Thiết Bị Khác" Nhầm Khi Đăng Nhập!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: '🔑 Mọi tín hiệu "đá phiên" (từ tab khác cùng máy, Realtime hay nhịp kiểm tra 8 giây) giờ đều phải được **Database xác nhận 2 lần liên tiếp** mới đăng xuất — loại bỏ hoàn toàn các lần bị đá nhầm do trễ mạng hoặc 2 tab cùng mở.' },
         { tag: 'SỬA LỖI', text: '📴 Phiên chơi offline / dự phòng (không có token máy chủ) không còn gọi đồng bộ Cloud hay kiểm tra phiên, nên không thể bị báo đăng nhập ở thiết bị khác nữa. Thông báo đá phiên có thêm mã (hb / sync / rt / tab) để dễ chẩn đoán.' }

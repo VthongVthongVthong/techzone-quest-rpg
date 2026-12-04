@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.15.1-mx9bkiou" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.15.1-mx9bkiou" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.15.1-mx9bkiou" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.15.1-mx9bkiou" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.15.1-mx9bkiou" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.15.1-mx9bkiou" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.15.1-mx9bkiou" />
+  <link rel="manifest" href="./manifest.json?v=0.15.2-mx9d191a" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.15.2-mx9d191a" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.15.2-mx9d191a" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.15.2-mx9d191a" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.15.2-mx9d191a" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.15.2-mx9d191a" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.15.2-mx9d191a" />
   <script>
-    window.APP_BUILD_ID = "0.15.1-mx9bkiou";
+    window.APP_BUILD_ID = "0.15.2-mx9d191a";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3452,17 +3452,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.15.1-mx9bkiou so no Ctrl+F5 needed!) -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.15.1-mx9bkiou"></script>
-<script src="./courses_data.js?v=0.15.1-mx9bkiou"></script>
-<script src="./exam_bank.js?v=0.15.1-mx9bkiou"></script>
-<script src="./member_db_guides.js?v=0.15.1-mx9bkiou"></script>
-<script src="./code_previews.js?v=0.15.1-mx9bkiou"></script>
-<script src="./changelog_data.js?v=0.15.1-mx9bkiou"></script>
-<script src="./world_map_ui.js?v=0.15.1-mx9bkiou"></script>
-<script src="./locate_files.js?v=0.15.1-mx9bkiou"></script>
-<script src="./cloze_bank.js?v=0.15.1-mx9bkiou"></script>
+<!-- External Scripts (auto cache-busted with ?v=0.15.2-mx9d191a so no Ctrl+F5 needed!) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
+<script src="./config.js?v=0.15.2-mx9d191a"></script>
+<script src="./courses_data.js?v=0.15.2-mx9d191a"></script>
+<script src="./exam_bank.js?v=0.15.2-mx9d191a"></script>
+<script src="./member_db_guides.js?v=0.15.2-mx9d191a"></script>
+<script src="./code_previews.js?v=0.15.2-mx9d191a"></script>
+<script src="./changelog_data.js?v=0.15.2-mx9d191a"></script>
+<script src="./world_map_ui.js?v=0.15.2-mx9d191a"></script>
+<script src="./locate_files.js?v=0.15.2-mx9d191a"></script>
+<script src="./cloze_bank.js?v=0.15.2-mx9d191a"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -11390,13 +11390,26 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
 
   // 1. Try Supabase Cloud RPC fn_login_player first (bcrypt verified + mints new single-session token!)
   const cli = ensureSbClient();
+  let cloudErrMsg = '';
+  if (!cli) {
+    cloudErrMsg = window.supabase
+      ? 'Chưa cấu hình kết nối máy chủ'
+      : 'Không tải được thư viện kết nối máy chủ (mạng yếu / trình duyệt chặn quảng cáo)';
+  }
   if (cli) {
     try {
-      const { data, error } = await cli.rpc('fn_login_player', {
+      const callLogin = pw => cli.rpc('fn_login_player', {
         p_username: ident,
-        p_password: password,
+        p_password: pw,
         p_device_label: getDeviceLabel()
       });
+      let res = await callLogin(password);
+      // Mobile keyboards often append an invisible trailing space — retry once with trimmed password
+      if (!res.error && res.data && res.data.ok === false && password.trim() && password !== password.trim()) {
+        res = await callLogin(password.trim());
+      }
+      const { data, error } = res;
+      if (error) cloudErrMsg = error.message || 'Lỗi kết nối máy chủ';
       if (!error && data && typeof data.ok === 'boolean') {
         if (!data.ok) {
           // If this account was registered locally before running SQL migration 05, allow local fallback!
@@ -11419,14 +11432,18 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
       }
     } catch (e) {
       console.warn('Cloud login RPC fallback to local:', e);
+      cloudErrMsg = String((e && e.message) || e || 'Lỗi mạng');
     }
   }
 
   // 2. Graceful Local / Pre-Migration Fallback for built-in + locally registered accounts
   if (!usedCloudRpc) {
+    const netHint = cloudErrMsg
+      ? `Không kết nối được máy chủ để xác thực (${cloudErrMsg}). Hãy kiểm tra mạng / tắt chặn quảng cáo / thử 4G-Wi‑Fi khác rồi đăng nhập lại.`
+      : 'Tài khoản hoặc mật khẩu không đúng! Vui lòng kiểm tra lại.';
     const acc = findLocalAccountByIdent(ident);
     if (!acc) {
-      setAuthError('Tài khoản hoặc mật khẩu không đúng! Vui lòng kiểm tra lại.');
+      setAuthError(netHint);
       SFX.wrong();
       btn.disabled = false;
       btn.textContent = '🚀 Đăng Nhập';
@@ -11435,7 +11452,7 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
     const localMeta = readAccountMeta(acc.handle);
     const expectedPass = localMeta.localPass || acc.localPass || acc.defaultPass;
     if (!expectedPass || password !== expectedPass) {
-      setAuthError('Tài khoản hoặc mật khẩu không đúng! Vui lòng kiểm tra lại.');
+      setAuthError(netHint);
       SFX.wrong();
       btn.disabled = false;
       btn.textContent = '🚀 Đăng Nhập';
