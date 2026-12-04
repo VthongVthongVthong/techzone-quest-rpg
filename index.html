@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.14.15-mx9aqpmw" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.15-mx9aqpmw" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.15-mx9aqpmw" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.15-mx9aqpmw" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.15-mx9aqpmw" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.15-mx9aqpmw" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.15-mx9aqpmw" />
+  <link rel="manifest" href="./manifest.json?v=0.15.0-mx9b3dif" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.15.0-mx9b3dif" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.15.0-mx9b3dif" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.15.0-mx9b3dif" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.15.0-mx9b3dif" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.15.0-mx9b3dif" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.15.0-mx9b3dif" />
   <script>
-    window.APP_BUILD_ID = "0.14.15-mx9aqpmw";
+    window.APP_BUILD_ID = "0.15.0-mx9b3dif";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3452,17 +3452,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.14.15-mx9aqpmw so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.15.0-mx9b3dif so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.14.15-mx9aqpmw"></script>
-<script src="./courses_data.js?v=0.14.15-mx9aqpmw"></script>
-<script src="./exam_bank.js?v=0.14.15-mx9aqpmw"></script>
-<script src="./member_db_guides.js?v=0.14.15-mx9aqpmw"></script>
-<script src="./code_previews.js?v=0.14.15-mx9aqpmw"></script>
-<script src="./changelog_data.js?v=0.14.15-mx9aqpmw"></script>
-<script src="./world_map_ui.js?v=0.14.15-mx9aqpmw"></script>
-<script src="./locate_files.js?v=0.14.15-mx9aqpmw"></script>
-<script src="./cloze_bank.js?v=0.14.15-mx9aqpmw"></script>
+<script src="./config.js?v=0.15.0-mx9b3dif"></script>
+<script src="./courses_data.js?v=0.15.0-mx9b3dif"></script>
+<script src="./exam_bank.js?v=0.15.0-mx9b3dif"></script>
+<script src="./member_db_guides.js?v=0.15.0-mx9b3dif"></script>
+<script src="./code_previews.js?v=0.15.0-mx9b3dif"></script>
+<script src="./changelog_data.js?v=0.15.0-mx9b3dif"></script>
+<script src="./world_map_ui.js?v=0.15.0-mx9b3dif"></script>
+<script src="./locate_files.js?v=0.15.0-mx9b3dif"></script>
+<script src="./cloze_bank.js?v=0.15.0-mx9b3dif"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -6963,6 +6963,7 @@ function finalizeMockExam() {
   if (typeof save !== 'undefined' && save) {
     save.xp = (save.xp || 0) + rewardXp;
     save.coins = (save.coins || 0) + rewardCoins;
+    if (typeof serverEconClaimReward === 'function') serverEconClaimReward('exam_pass', null, Math.max(1, Math.min(3, Math.round(rewardCoins / 50))));
     if (!save.bestExam || finalScore >= save.bestExam.score) {
       save.bestExam = { score: finalScore, rawScore: rawTotal, label, date: new Date().toLocaleString('vi-VN') };
     }
@@ -8394,6 +8395,9 @@ async function pushCloudSaveNow() {
       forceKickLogout(`Tài khoản "${profile.username}" đang được đăng nhập trên ${data.new_device || 'thiết bị/tab khác'}! Phiên cũ đã tự động đăng xuất để không ghi đè dữ liệu mới.`);
       return false;
     }
+    if (data && data.economy && typeof window.applyAuthoritativeEconomy === 'function') {
+      window.applyAuthoritativeEconomy(data.economy, data.furnitureInv || null);
+    }
     if (data && data.enrollment_id) cloudEnrollmentId = data.enrollment_id;
     lastCloudSyncAt = new Date().toLocaleTimeString('vi-VN');
     lastCloudSyncErr = '';
@@ -8421,6 +8425,168 @@ async function _rpcWithSessionFallback(cli, fnName, args) {
   return res;
 }
 
+// =========================================================================
+// SERVER-AUTHORITATIVE ECONOMY BRIDGE (MIGRATION 07 — ANTI-CHEAT WALLET!)
+// =========================================================================
+window._serverClockOffsetMs = 0;
+
+window.applyAuthoritativeEconomy = function (ec, furnitureInvOverride = null) {
+  if (!ec || typeof ec !== 'object' || typeof save === 'undefined' || !save) return;
+  if (typeof ec.serverNowMs === 'number' && ec.serverNowMs > 0) {
+    window._serverClockOffsetMs = ec.serverNowMs - Date.now();
+  }
+  if (typeof ec.coins === 'number') save.coins = Math.max(0, Math.floor(ec.coins));
+  if (typeof ec.xp === 'number') save.xp = Math.max(0, Math.floor(ec.xp));
+  if (Array.isArray(ec.ownedPets)) {
+    save.ownedPets = [...ec.ownedPets];
+    if (save.activePet && !save.ownedPets.includes(save.activePet)) save.activePet = null;
+  }
+  if (Array.isArray(ec.ownedAuras)) {
+    save.ownedAuras = [...ec.ownedAuras];
+    if (save.activeAura && !save.ownedAuras.includes(save.activeAura)) save.activeAura = null;
+  }
+  if (Array.isArray(ec.ownedMounts)) {
+    save.ownedMounts = [...ec.ownedMounts];
+    if (save.activeMount && !save.ownedMounts.includes(save.activeMount)) save.activeMount = null;
+  }
+  if (ec.items && typeof ec.items === 'object') {
+    save.items = {
+      heal: Math.max(0, Number(ec.items.heal || 0)),
+      hint: Math.max(0, Number(ec.items.hint || 0)),
+      shield: Math.max(0, Number(ec.items.shield || 0))
+    };
+  }
+  if (typeof ensureHomeData === 'function') {
+    const hd = ensureHomeData();
+    if (Array.isArray(ec.tools) && ec.tools.length) hd.tools = [...ec.tools];
+    if (ec.seeds && typeof ec.seeds.rice === 'number') hd.seeds.rice = Math.max(0, ec.seeds.rice);
+    if (ec.crops && typeof ec.crops.rice === 'number') hd.crops.rice = Math.max(0, ec.crops.rice);
+    if (ec.farmPlots && typeof ec.farmPlots === 'object') hd.farmPlots = { ...ec.farmPlots };
+    if (typeof ec.totalHarvested === 'number') hd.totalHarvested = Math.max(0, ec.totalHarvested);
+    if (furnitureInvOverride && typeof furnitureInvOverride === 'object') {
+      hd.furnitureInv = { ...furnitureInvOverride };
+    } else if (ec.furnitureOwnedTotal && typeof ec.furnitureOwnedTotal === 'object') {
+      const used = {};
+      (hd.outdoorItems || []).forEach(it => { if (it && it.itemId) used[it.itemId] = (used[it.itemId] || 0) + 1; });
+      (hd.indoorItems || []).forEach(it => { if (it && it.itemId) used[it.itemId] = (used[it.itemId] || 0) + 1; });
+      const inv = {};
+      Object.entries(ec.furnitureOwnedTotal).forEach(([k, v]) => {
+        const rem = Math.max(0, Number(v || 0) - (used[k] || 0));
+        if (rem > 0) inv[k] = rem;
+      });
+      hd.furnitureInv = inv;
+    }
+  }
+  try {
+    if (typeof writeCourseSave === 'function' && profile && profile.handle && profile.courseSlug) {
+      writeCourseSave(profile.handle, profile.courseSlug, save);
+    }
+  } catch {}
+  try { updateHUD(); } catch {}
+  try { if (typeof updateHomeDockBar === 'function') updateHomeDockBar(true); } catch {}
+  try { if (typeof updateBagDockBadge === 'function') updateBagDockBadge(); } catch {}
+};
+
+function _isMissingRpcError(err) {
+  if (!err) return false;
+  return err.code === 'PGRST202' || err.code === '42883' || /Could not find the function/i.test(err.message || '');
+}
+
+window.serverEconBuy = async function (category, itemId, qty = 1) {
+  const cli = ensureSbClient();
+  if (!cli || !isLoggedIn || !activeSessionToken) return { ok: true, fallbackOffline: true };
+  try {
+    const { data, error } = await cli.rpc('fn_econ_buy', {
+      p_handle: profile.handle,
+      p_session_token: activeSessionToken,
+      p_category: category,
+      p_item_id: itemId,
+      p_qty: qty
+    });
+    if (error) {
+      if (_isMissingRpcError(error)) return { ok: true, fallbackOffline: true };
+      return { ok: false, error: error.message || 'Lỗi kết nối máy chủ khi thanh toán!' };
+    }
+    if (data && data.kicked) {
+      forceKickLogout('Phiên đăng nhập không hợp lệ — vui lòng đăng nhập lại!');
+      return { ok: false, error: 'Phiên đăng nhập đã hết hạn.' };
+    }
+    if (data && data.economy) window.applyAuthoritativeEconomy(data.economy);
+    if (!data || !data.ok) return { ok: false, error: (data && data.error) || 'Giao dịch bị từ chối bởi máy chủ!' };
+    return { ok: true, spent: data.spent || 0, economy: data.economy };
+  } catch (e) {
+    return { ok: false, error: 'Không thể kết nối máy chủ thanh toán lúc này!' };
+  }
+};
+
+window.serverEconFarmAction = async function (action, tiles = []) {
+  const cli = ensureSbClient();
+  if (!cli || !isLoggedIn || !activeSessionToken) return { ok: true, fallbackOffline: true };
+  try {
+    const { data, error } = await cli.rpc('fn_econ_farm_action', {
+      p_handle: profile.handle,
+      p_session_token: activeSessionToken,
+      p_action: action,
+      p_tiles: tiles
+    });
+    if (error) {
+      if (_isMissingRpcError(error)) return { ok: true, fallbackOffline: true };
+      return { ok: false, error: error.message || 'Lỗi máy chủ nông trại!' };
+    }
+    if (data && data.kicked) {
+      forceKickLogout('Phiên đăng nhập không hợp lệ — vui lòng đăng nhập lại!');
+      return { ok: false, error: 'Phiên đăng nhập đã hết hạn.' };
+    }
+    if (data && data.economy) window.applyAuthoritativeEconomy(data.economy);
+    if (!data || !data.ok) return { ok: false, error: (data && data.error) || 'Hành động nông trại bị từ chối!' };
+    return { ok: true, ...data };
+  } catch (e) {
+    return { ok: false, error: 'Không thể kết nối máy chủ nông trại lúc này!' };
+  }
+};
+
+window.serverEconClaimReward = async function (source, uniqueKey = null, tier = 1) {
+  const cli = ensureSbClient();
+  if (!cli || !isLoggedIn || !activeSessionToken) return { ok: true, fallbackOffline: true };
+  try {
+    const { data, error } = await cli.rpc('fn_econ_claim_reward', {
+      p_handle: profile.handle,
+      p_session_token: activeSessionToken,
+      p_source: source,
+      p_unique_key: uniqueKey ? String(uniqueKey) : null,
+      p_tier: Number(tier || 1)
+    });
+    if (error) {
+      if (_isMissingRpcError(error)) return { ok: true, fallbackOffline: true };
+      return { ok: false, error: error.message };
+    }
+    if (data && data.economy) window.applyAuthoritativeEconomy(data.economy);
+    return data || { ok: false };
+  } catch {
+    return { ok: false };
+  }
+};
+
+window.serverEconUseBattleItem = async function (itemKey) {
+  const cli = ensureSbClient();
+  if (!cli || !isLoggedIn || !activeSessionToken) return { ok: true, fallbackOffline: true };
+  try {
+    const { data, error } = await cli.rpc('fn_econ_use_battle_item', {
+      p_handle: profile.handle,
+      p_session_token: activeSessionToken,
+      p_item_key: itemKey
+    });
+    if (error) {
+      if (_isMissingRpcError(error)) return { ok: true, fallbackOffline: true };
+      return { ok: false };
+    }
+    if (data && data.economy) window.applyAuthoritativeEconomy(data.economy);
+    return data || { ok: false };
+  } catch {
+    return { ok: false };
+  }
+};
+
 async function pullCloudAccountState(handle, silent = true) {
   const cli = ensureSbClient();
   if (!cli || !handle) return false;
@@ -8442,6 +8608,7 @@ async function pullCloudAccountState(handle, silent = true) {
     });
     hydrateCloudEnrollments(profile.handle, data.enrollments || []);
     save = readCourseSave(profile.handle, profile.courseSlug) || defaultCourseSave();
+    if (data.economy) window.applyAuthoritativeEconomy(data.economy);
     moveAnim.active = false; cam.snap = true;
     updateHUD();
     lastCloudSyncAt = new Date().toLocaleTimeString('vi-VN');
@@ -9667,6 +9834,7 @@ function talkToNpc(npc) {
   const first = !save.talkedNpcs[npc.id];
   if (first) {
     save.talkedNpcs[npc.id] = true; save.xp += 30; save.coins += 20;
+    serverEconClaimReward('npc_talk', `${profile.courseSlug || 'c'}_${npc.id}`, 1);
     if (npc.giftHeal) save.items.heal = (save.items.heal || 0) + 1;
     persistSave(); SFX.learn();
   } else SFX.talk();
@@ -10822,7 +10990,7 @@ function renderBattleEncounter() {
       const minRatio = (!btl.isWild && btl.diff && btl.diff.typingMin) ? btl.diff.typingMin : 0.80;
       const minPct = Math.round(minRatio * 100);
       if (miss.length === 0 && ratio >= minRatio) {
-        let bonus = 0; if (hardcore) { bonus = 40; save.coins += 40; persistSave(); }
+        let bonus = 0; if (hardcore) { bonus = 40; save.coins += 40; serverEconClaimReward('wild_hardcore', null, 1); persistSave(); }
         battleWinTurn(enc.exp, bonus);
       } else {
         const m = miss.length ? `Thiếu từ khóa bắt buộc: ${miss.map(x => `<code>${esc(x)}</code>`).join(', ')}` : `Mới khớp ${Math.round(ratio * 100)}% (Tầng ${btl.zone.id} cần ≥ ${minPct}%!). Gợi ý: ${enc.hint}`;
@@ -10864,13 +11032,13 @@ function concludeBattle(won) {
       SFX.learn(); const prevReady = getZoneMastery(z).ready;
       recordWildWin(z.id);
       if (enc0 && enc0.id) save.answeredWildIds[enc0.id] = true;
-      save.coins += 25; save.xp += 35; persistSave();
+      save.coins += 25; save.xp += 35; serverEconClaimReward('wild_win', null, 1); persistSave();
       const nowM = getZoneMastery(z), spName = btl.species ? btl.species.name : z.wild.name;
       if (!prevReady && nowM.ready) {
         SFX.win(); burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 32);
         openSimpleDialogue('🔥 CỔNG BOSS ĐÃ MỞ KHÓA!', `Bạn đã hạ <strong>${spName}</strong> (+25 Xu, +35 XP, ⚡ ${nowM.wildDone}/${nowM.wildReq} • hiệu lực 8 tiếng) và tích lũy đủ điều kiện!<br>⚔️ Hãy tiến tới <strong>Đấu Trường Boss</strong> khiêu chiến <strong>${z.boss.name}</strong>!`, getMyHeroFrames().down[0]);
       } else showZoneToast(`⚡ Hạ ${spName}! (+25 Xu, +35 XP • Bụi cỏ ${nowM.wildDone}/${nowM.wildReq} • Hiệu lực 8g)`);
-    } else { save.coins += 5; persistSave(); showZoneToast('😵 Rút lui khỏi bụi cỏ (+5 Xu an ủi)'); }
+    } else { save.coins += 5; serverEconClaimReward('wild_flee', null, 1); persistSave(); showZoneToast('😵 Rút lui khỏi bụi cỏ (+5 Xu an ủi)'); }
     return;
   }
   if (won) {
@@ -10880,23 +11048,23 @@ function concludeBattle(won) {
     if (z.id === save.unlockedZone && nextZ) save.unlockedZone = nextZ.id;
     const c = first ? z.boss.rewardCoins : Math.round(z.boss.rewardCoins * 0.4);
     const xp = first ? z.boss.rewardXp : Math.round(z.boss.rewardXp * 0.4);
-    save.coins += c; save.xp += xp; persistSave(); broadcastMyState();
+    save.coins += c; save.xp += xp; serverEconClaimReward('boss_win', null, Math.max(1, Math.min(6, z.id || 1))); persistSave(); broadcastMyState();
     if (rtChannel && onlineConnected) {
       rtChannel.send({ type: 'broadcast', event: 'chat_msg', payload: { handle: profile.handle, displayName: '🏆 HỆ THỐNG', text: `${profile.displayName} vừa hạ gục ${z.boss.name} (${getCourse().shortTitle})!` } });
     }
     openSimpleDialogue(`🏆 CHIẾN THẮNG ${z.boss.name.toUpperCase()}!`, `Nhận Huy Hiệu <strong>${z.badgeName}</strong> (+${c} Xu, +${xp} XP)! ${nextZ ? `<br>🌀 Đã mở sang <strong>${nextZ.name}</strong> &amp; mở khóa <strong>Sổ Kiến Thức + Kho Code ${nextZ.code}</strong>!` : '<br>👑 Chúc mừng bạn đã phá đảo tuyến này và mở khóa 100% tài liệu Tuần 15!'}`, getMyHeroFrames().down[0]);
   } else {
-    save.coins += 15; persistSave();
+    save.coins += 15; serverEconClaimReward('boss_flee', null, 1); persistSave();
     openSimpleDialogue('😵 Hết 3 ❤️ Rồi!', `Nhận +15 Xu an ủi. Hãy mở 📘 Sổ Kiến Thức / 📚 Kho Code ôn lại lỗi vừa gặp rồi phục thù nhé!`, getMyHeroFrames().down[0]);
   }
 }
 
 document.getElementById('btn-flee').addEventListener('click', () => { stopBattleTimer(); if (typeof _activeLocateCtrl !== 'undefined' && _activeLocateCtrl && _activeLocateCtrl.exitFullscreen) _activeLocateCtrl.exitFullscreen(); closeModal('modal-battle'); battleOpen = false; myActivity = 'idle'; broadcastMyState(); });
-document.getElementById('btl-heal').addEventListener('click', () => { if (!btl || save.items.heal <= 0 || btl.heroHp >= MAX_HERO_HP) return; save.items.heal--; btl.heroHp++; SFX.coin(); persistSave(); renderBattleHud(); });
-document.getElementById('btl-shield-btn').addEventListener('click', () => { if (!btl || save.items.shield <= 0 || btl.shield) return; save.items.shield--; btl.shield = true; SFX.coin(); persistSave(); renderBattleHud(); });
+document.getElementById('btl-heal').addEventListener('click', () => { if (!btl || save.items.heal <= 0 || btl.heroHp >= MAX_HERO_HP) return; save.items.heal--; btl.heroHp++; serverEconUseBattleItem('heal'); SFX.coin(); persistSave(); renderBattleHud(); });
+document.getElementById('btl-shield-btn').addEventListener('click', () => { if (!btl || save.items.shield <= 0 || btl.shield) return; save.items.shield--; btl.shield = true; serverEconUseBattleItem('shield'); SFX.coin(); persistSave(); renderBattleHud(); });
 document.getElementById('btl-hint').addEventListener('click', () => {
   if (!btl || save.items.hint <= 0 || btl.answered) return;
-  const enc = btl.encounters[btl.idx]; save.items.hint--; SFX.coin(); persistSave(); renderBattleHud();
+  const enc = btl.encounters[btl.idx]; save.items.hint--; serverEconUseBattleItem('hint'); SFX.coin(); persistSave(); renderBattleHud();
   if (enc.type === 'quiz') [...document.querySelectorAll('.move-btn')].filter(b => Number(b.dataset.i) !== btl.correctIdx).sort(() => Math.random() - 0.5).slice(0, 2).forEach(b => b.classList.add('elim'));
   else if (enc.type === 'cloze') document.querySelectorAll('.cloze-inp').forEach(i => { if (!i.value.trim()) i.placeholder = i.dataset.ans.slice(0, 3) + '...'; });
   else if (enc.type === 'typing') { const h = document.getElementById('tm-hint'); if (h) { h.style.display = 'block'; h.innerHTML = `🔎 <strong>Gợi ý:</strong> ${enc.hint}`; } }
@@ -11093,10 +11261,15 @@ document.getElementById('btn-shop').addEventListener('click', () => {
 });
 const btnBagEl = document.getElementById('btn-bag');
 if (btnBagEl) btnBagEl.addEventListener('click', () => { if (typeof openBagModal === 'function') openBagModal(); });
-function buyItem(k, p) {
+async function buyItem(k, p) {
   if (typeof unlockAudio === 'function') unlockAudio();
   if (save.coins < p) { SFX.wrong(); alert('Chưa đủ Xu! Săn Quái bụi cỏ, nói chuyện NPC hoặc đánh Boss để kiếm Xu nhé.'); return; }
-  save.coins -= p; save.items[k] = (save.items[k] || 0) + 1; SFX.coin(); SFX.learn(); persistSave();
+  const res = await serverEconBuy('battle_item', k, 1);
+  if (!res.ok) { SFX.wrong(); alert(res.error || 'Giao dịch thất bại!'); return; }
+  if (res.fallbackOffline) {
+    save.coins -= p; save.items[k] = (save.items[k] || 0) + 1;
+  }
+  SFX.coin(); SFX.learn(); persistSave();
   if (btl) renderBattleHud();
 }
 
@@ -11297,6 +11470,7 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
   closeModal('modal-auth');
   persistSave(false);
   startSessionGuard(profile.handle, newSessionToken, true);
+  pullCloudAccountState(profile.handle, true);
   SFX.win();
 
   if (profile.supabaseUrl && profile.supabaseKey) {
@@ -12867,6 +13041,7 @@ function sendGiftToPeer(targetHandle, giftType) {
   if (giftType === 'coins') {
     if ((save.coins || 0) < 20) { SFX.wrong(); showZoneToast('🪙 Bạn không đủ 20 Xu để tặng!'); return; }
     save.coins -= 20; label = '20 Xu'; icon = '🪙';
+    if (typeof serverEconBuy === 'function') serverEconBuy('consumable', 'gift_20', 1);
   } else if (giftType === 'heal' || giftType === 'hint' || giftType === 'shield') {
     if ((save.items?.[giftType] || 0) <= 0) { SFX.wrong(); showZoneToast('🎒 Bạn không có vật phẩm này trong túi!'); return; }
     save.items[giftType]--;
@@ -13469,7 +13644,9 @@ function settlePvpRewards() {
   const tie = pvpState.myScore === pvpState.oppScore;
   const c = won ? 60 : (tie ? 30 : 15);
   const xp = won ? 80 : (tie ? 40 : 20);
-  save.coins += c; save.xp += xp; persistSave();
+  save.coins += c; save.xp += xp;
+  if (typeof serverEconClaimReward === 'function') serverEconClaimReward('pvp_win', null, 1);
+  persistSave();
   if (won) {
     SFX.win();
     burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 40);
@@ -13620,7 +13797,10 @@ function registerSocialChannelEvents(ch) {
     })
     .on('broadcast', { event: 'peer_gift' }, ({ payload }) => {
       if (!payload || payload.targetHandle !== profile.handle) return;
-      if (payload.giftType === 'coins') save.coins = (save.coins || 0) + 20;
+      if (payload.giftType === 'coins') {
+        save.coins = (save.coins || 0) + 20;
+        if (typeof serverEconClaimReward === 'function') serverEconClaimReward('gift_received', null, 1);
+      }
       else if (['heal', 'hint', 'shield'].includes(payload.giftType)) {
         save.items[payload.giftType] = (save.items[payload.giftType] || 0) + 1;
       }
@@ -15672,7 +15852,7 @@ function openPetShopModal() {
   if (typeof openModal === 'function') openModal('modal-petshop');
 }
 
-function buyPet(petId) {
+async function buyPet(petId) {
   ensureSavePetFields();
   const pet = getPetDef(petId);
   if (!pet) return;
@@ -15683,8 +15863,22 @@ function buyPet(petId) {
     else alert(`Bạn chưa đủ ${pet.price} Xu để nhận nuôi ${pet.name}!`);
     return;
   }
-  save.coins -= pet.price;
-  save.ownedPets.push(petId);
+  if (typeof serverEconBuy === 'function') {
+    const res = await serverEconBuy('pet', petId, 1);
+    if (!res.ok) {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      if (typeof showZoneToast === 'function') showZoneToast(`⚠️ ${res.error || 'Không đủ Xu trên máy chủ!'}`);
+      renderPetShopModal();
+      return;
+    }
+    if (res.fallbackOffline) {
+      save.coins -= pet.price;
+      save.ownedPets.push(petId);
+    }
+  } else {
+    save.coins -= pet.price;
+    save.ownedPets.push(petId);
+  }
   save.activePet = petId;
   if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
   if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 36);
@@ -16793,7 +16987,7 @@ function renderAuraShopModal() {
   drawAuraPreviewCanvases(10);
 }
 
-function buyAura(auraId) {
+async function buyAura(auraId) {
   ensureSaveAuraFields();
   const def = getAuraDef(auraId);
   if (!def) return;
@@ -16803,8 +16997,22 @@ function buyAura(auraId) {
     alert(`Bạn cần ${def.price} Xu để sở hữu ${def.icon} ${def.name} (Hiện có: ${save.coins || 0} Xu). Hãy luyện Tô Đen Code, Điền Ô Trống, săn Bụi Cỏ hoặc hạ Boss để kiếm Xu nhé!`);
     return;
   }
-  save.coins -= def.price;
-  save.ownedAuras.push(auraId);
+  if (typeof serverEconBuy === 'function') {
+    const res = await serverEconBuy('aura', auraId, 1);
+    if (!res.ok) {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      if (typeof showZoneToast === 'function') showZoneToast(`⚠️ ${res.error || 'Không đủ Xu trên máy chủ!'}`);
+      renderAuraShopModal();
+      return;
+    }
+    if (res.fallbackOffline) {
+      save.coins -= def.price;
+      save.ownedAuras.push(auraId);
+    }
+  } else {
+    save.coins -= def.price;
+    save.ownedAuras.push(auraId);
+  }
   save.activeAura = auraId;
   if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
   if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
@@ -16992,6 +17200,7 @@ function openTreasureChest(chest) {
   save.openedChests[chest.id] = true;
   save.coins = (save.coins || 0) + chest.coins;
   save.xp = (save.xp || 0) + 35;
+  if (typeof serverEconClaimReward === 'function') serverEconClaimReward('treasure_chest', chest.id, 1);
   if (chest.item && save.items) {
     save.items[chest.item] = (save.items[chest.item] || 0) + 1;
   }
@@ -17215,6 +17424,7 @@ function interactWorldProp(st) {
     }
     _lastFountainWishAt = now;
     save.coins -= 5;
+    if (typeof serverEconBuy === 'function') serverEconBuy('consumable', 'arcade_5', 1);
     recordMapPropInteraction();
     if (typeof spawnSocialBurst === 'function') spawnSocialBurst((st.x + 1) * 32, (st.y + 1) * 32, ['#38bdf8', '#fef08a', '#ffffff'], 20);
     const roll = Math.random();
@@ -17273,6 +17483,7 @@ function interactWorldProp(st) {
       return true;
     }
     save.coins -= 25;
+    if (typeof serverEconBuy === 'function') serverEconBuy('consumable', 'gacha_25', 1);
     const bonus = Math.random() < 0.25 ? 2 : 1;
     if (save.items) save.items.heal = (save.items.heal || 0) + bonus;
     recordMapPropInteraction();
@@ -17759,7 +17970,7 @@ function renderMountShopModal() {
   drawMountPreviewCanvases(10);
 }
 
-function buyMount(mountId) {
+async function buyMount(mountId) {
   ensureSaveMountFields();
   const def = getMountDef(mountId);
   if (!def) return;
@@ -17769,8 +17980,22 @@ function buyMount(mountId) {
     alert(`Bạn cần ${def.price} Xu để sở hữu ${def.icon} ${def.name} (Hiện có: ${save.coins || 0} Xu). Hãy mở rương, câu cá, làm nhiệm vụ ngày hoặc giải bài để kiếm Xu nhé!`);
     return;
   }
-  save.coins -= def.price;
-  save.ownedMounts.push(mountId);
+  if (typeof serverEconBuy === 'function') {
+    const res = await serverEconBuy('mount', mountId, 1);
+    if (!res.ok) {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      if (typeof showZoneToast === 'function') showZoneToast(`⚠️ ${res.error || 'Không đủ Xu trên máy chủ!'}`);
+      renderMountShopModal();
+      return;
+    }
+    if (res.fallbackOffline) {
+      save.coins -= def.price;
+      save.ownedMounts.push(mountId);
+    }
+  } else {
+    save.coins -= def.price;
+    save.ownedMounts.push(mountId);
+  }
   save.activeMount = mountId;
   if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
   if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
@@ -17913,6 +18138,7 @@ function claimDailyQuest(qid) {
   save.dailyState.claimed[qid] = true;
   save.coins = (save.coins || 0) + def.rewardCoins;
   save.xp = (save.xp || 0) + def.rewardXp;
+  if (typeof serverEconClaimReward === 'function') serverEconClaimReward('daily_quest', `${save.dailyState.date || 'd'}_${qid}`, 1);
   if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
   if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
   if (typeof persistSave === 'function') persistSave();
@@ -18258,6 +18484,7 @@ function applyRaidDamage(handle, name, dmg, isCrit, isLocal) {
     raidState.status = 'won';
     save.coins = (save.coins || 0) + 150;
     save.xp = (save.xp || 0) + 200;
+    if (typeof serverEconClaimReward === 'function') serverEconClaimReward('raid_win', null, 1);
     if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
     if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 45);
     if (typeof persistSave === 'function') persistSave();
@@ -18427,6 +18654,7 @@ function startKahootRound(qIdx = 0, broadcastIt = true) {
     const rewardCoins = Math.max(30, Math.round(myScore / 40));
     save.coins = (save.coins || 0) + rewardCoins;
     save.xp = (save.xp || 0) + 120;
+    if (typeof serverEconClaimReward === 'function') serverEconClaimReward('kahoot_win', null, Math.max(1, Math.min(3, Math.round(rewardCoins / 35))));
     if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
     if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 45);
     if (typeof persistSave === 'function') persistSave();
@@ -19925,6 +20153,7 @@ function interactParkAttraction(st) {
     }
     save.coins -= 10;
     save.xp = (save.xp || 0) + 15;
+    if (typeof serverEconBuy === 'function') serverEconBuy('consumable', 'park_ticket_10', 1);
     if (typeof myEmote !== 'undefined') myEmote = { icon: '🍿', text: 'Ngon quá!', until: Date.now() + 4500 };
     if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
     if (typeof spawnSocialBurst === 'function') spawnSocialBurst((st.x + 1) * 32, (st.y + 1) * 32, ['#fef08a', '#f472b6', '#ffffff'], 18);
@@ -20264,6 +20493,7 @@ function startClawMachineGame() {
       return;
     }
     save.coins -= 10;
+    if (typeof serverEconBuy === 'function') serverEconBuy('consumable', 'park_ticket_10', 1);
     if (typeof persistSave === 'function') persistSave();
     document.getElementById('claw-coins').textContent = `${save.coins} XU`;
     state = 'drop'; caught = null;
@@ -20406,6 +20636,7 @@ function startLuckyWheelGame() {
       return;
     }
     save.coins -= 15;
+    if (typeof serverEconBuy === 'function') serverEconBuy('consumable', 'park_ticket_15', 1);
     if (typeof persistSave === 'function') persistSave();
     document.getElementById('wheel-coins').textContent = `${save.coins} XU`;
     vel = 0.34 + Math.random() * 0.18;
@@ -20432,7 +20663,10 @@ function startLuckyWheelGame() {
       if (vel < 0.004) {
         spinning = false;
         const win = wedges[seg % wedges.length];
-        if (win.coins) save.coins = (save.coins || 0) + win.coins;
+        if (win.coins) {
+          save.coins = (save.coins || 0) + win.coins;
+          if (typeof serverEconClaimReward === 'function') serverEconClaimReward('park_win', null, Math.max(1, Math.min(4, Math.round(win.coins / 15))));
+        }
         if (win.xp) save.xp = (save.xp || 0) + win.xp;
         if (win.item && save.items) save.items[win.item] = (save.items[win.item] || 0) + (win.qty || 1);
         if (win.firework && typeof launchMapFireworkShow === 'function') {
@@ -23608,6 +23842,7 @@ function buyVendingDrink(drinkId) {
     return;
   }
   save.coins -= d.cost;
+  if (d.cost > 0 && typeof serverEconBuy === 'function') serverEconBuy('consumable', d.id, 1);
   save.xp = (save.xp || 0) + (d.xp || 0);
   if (d.healItem && save.items) save.items.heal = (save.items.heal || 0) + d.healItem;
   if (d.turboMs && typeof window._boostPadUntil !== 'undefined') {
@@ -23700,6 +23935,7 @@ function buyPopcornSnack(snackId) {
     return;
   }
   save.coins -= item.cost;
+  if (item.cost > 0 && typeof serverEconBuy === 'function') serverEconBuy('consumable', item.id, 1);
   save.xp = (save.xp || 0) + (item.xp || 0);
   if (item.healItem && save.items) save.items.heal = (save.items.heal || 0) + item.healItem;
   if (item.turboMs && typeof window._boostPadUntil !== 'undefined') {
@@ -28076,52 +28312,62 @@ function handleHomeTileAction(gx, gy) {
       if (typeof showZoneToast === 'function') showZoneToast('🌾 Hãy thao tác trên mảnh Ruộng Lúa đất nâu bên trái khu vườn nhé!');
       return true;
     }
-    const now = Date.now();
+    const now = Date.now() + (window._serverClockOffsetMs || 0);
     if (_homeMode === 'hoe') {
       const hoe = getBestHoeTool();
-      const tiles = getToolAffectedTiles(gx, gy, hoe.radius);
-      let tilled = 0, harvested = 0, bonusRice = 0;
-      tiles.forEach(([tx, ty]) => {
-        if (tx < 0 || tx >= cols || ty < 0 || ty >= rows || z.map[ty][tx] !== 'D') return;
-        const key = tx + ',' + ty;
-        const plot = hd.farmPlots[key];
-        if (!plot) {
-          hd.farmPlots[key] = { state: 'tilled', crop: null, plantedAt: 0, watered: false };
-          tilled++;
-        } else if (plot.state === 'planted' && getFarmPlotProgress(plot, now) >= 1) {
-          // HARVEST MATURE RICE: +1 Rice Bundle + 2 Rice Seeds!
-          hd.crops.rice = (hd.crops.rice || 0) + 1;
-          hd.seeds.rice = (hd.seeds.rice || 0) + 2;
-          hd.totalHarvested = (hd.totalHarvested || 0) + 1;
-          if (hoe.id === 'hoe_gold' && Math.random() < 0.25) {
-            hd.crops.rice += 1;
-            bonusRice++;
+      const tiles = getToolAffectedTiles(gx, gy, hoe.radius).filter(([tx, ty]) => tx >= 0 && tx < cols && ty >= 0 && ty < rows && z.map[ty][tx] === 'D');
+      if (typeof serverEconFarmAction === 'function') {
+        serverEconFarmAction('hoe', tiles).then(res => {
+          if (!res) return;
+          if (!res.ok) {
+            if (typeof showZoneToast === 'function') showZoneToast(`⚠️ ${res.error || 'Chưa thể thao tác!'}`);
+            return;
           }
-          hd.farmPlots[key] = { state: 'tilled', crop: null, plantedAt: 0, watered: false };
-          harvested++;
-        }
-      });
-      if (harvested > 0) {
-        if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
-        const extra = bonusRice > 0 ? ` (+${bonusRice} Lúa Vàng thưởng!)` : '';
-        if (typeof showZoneToast === 'function') showZoneToast(`🌾 Gặt được +${harvested} Bó Lúa & +${harvested * 2} 🌱 Hạt Giống${extra}! Ra 🏙️ Thành Phố SGU bán lấy Xu nhé!`);
-        broadcastMyHomeLiveUpdate();
-        updateHomeDockBar(true);
+          if (res.fallbackOffline) {
+            let tilled = 0, harvested = 0, bonusRice = 0;
+            tiles.forEach(([tx, ty]) => {
+              const key = tx + ',' + ty;
+              const plot = hd.farmPlots[key];
+              if (!plot) {
+                hd.farmPlots[key] = { state: 'tilled', crop: null, plantedAt: 0, watered: false };
+                tilled++;
+              } else if (plot.state === 'planted' && getFarmPlotProgress(plot, now) >= 1) {
+                hd.crops.rice = (hd.crops.rice || 0) + 1;
+                hd.seeds.rice = (hd.seeds.rice || 0) + 2;
+                hd.totalHarvested = (hd.totalHarvested || 0) + 1;
+                if (hoe.id === 'hoe_gold' && Math.random() < 0.25) { hd.crops.rice += 1; bonusRice++; }
+                hd.farmPlots[key] = { state: 'tilled', crop: null, plantedAt: 0, watered: false };
+                harvested++;
+              }
+            });
+            res = { ok: true, tilled, harvested, bonusRice };
+          }
+          if ((res.harvested || 0) > 0) {
+            if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+            const extra = (res.bonusRice || 0) > 0 ? ` (+${res.bonusRice} Lúa Vàng thưởng!)` : '';
+            if (typeof showZoneToast === 'function') showZoneToast(`🌾 Gặt được +${res.harvested} Bó Lúa & +${res.harvested * 2} 🌱 Hạt Giống${extra}! Ra 🏙️ Thành Phố SGU bán lấy Xu nhé!`);
+            broadcastMyHomeLiveUpdate();
+            updateHomeDockBar(true);
+            return;
+          }
+          if ((res.tilled || 0) > 0) {
+            if (typeof SFX !== 'undefined' && SFX.step) SFX.step();
+            if (typeof showZoneToast === 'function') showZoneToast(`⛏️ Đã cuốc ${res.tilled} ô đất! Chuyển sang [🌱 Trồng Lúa] để gieo hạt!`);
+            broadcastMyHomeLiveUpdate();
+            updateHomeDockBar(true);
+            return;
+          }
+          const curHd = ensureHomeData();
+          const p0 = curHd.farmPlots[gx + ',' + gy];
+          const curNow = Date.now() + (window._serverClockOffsetMs || 0);
+          if (p0 && p0.state === 'planted') {
+            const pct = Math.floor(getFarmPlotProgress(p0, curNow) * 100);
+            if (typeof showZoneToast === 'function') showZoneToast(`🌿 Lúa đang lớn (${pct}% • ${formatRiceRemainText(p0, curNow)}) — vẫn tự lớn kể cả khi offline!`);
+          } else {
+            if (typeof showZoneToast === 'function') showZoneToast('🌱 Đất đã cuốc sẵn rồi — chuyển sang [🌱 Trồng Lúa] để gieo hạt!');
+          }
+        });
         return true;
-      }
-      if (tilled > 0) {
-        if (typeof SFX !== 'undefined' && SFX.step) SFX.step();
-        if (typeof showZoneToast === 'function') showZoneToast(`⛏️ Đã cuốc ${tilled} ô đất! Chuyển sang [🌱 Trồng Lúa] để gieo hạt!`);
-        broadcastMyHomeLiveUpdate();
-        updateHomeDockBar(true);
-        return true;
-      }
-      const p0 = hd.farmPlots[gx + ',' + gy];
-      if (p0 && p0.state === 'planted') {
-        const pct = Math.floor(getFarmPlotProgress(p0, now) * 100);
-        if (typeof showZoneToast === 'function') showZoneToast(`🌿 Lúa đang lớn (${pct}% • ${formatRiceRemainText(p0, now)}) — vẫn tự lớn kể cả khi offline!`);
-      } else {
-        if (typeof showZoneToast === 'function') showZoneToast('🌱 Đất đã cuốc sẵn rồi — chuyển sang [🌱 Trồng Lúa] để gieo hạt!');
       }
       return true;
     }
@@ -28130,7 +28376,6 @@ function handleHomeTileAction(gx, gy) {
       const key = gx + ',' + gy;
       let plot = hd.farmPlots[key];
       if (!plot) {
-        // Convenient auto-check: tell user to till first OR till if they want — keep hoe meaningful!
         if (typeof showZoneToast === 'function') showZoneToast('⛏️ Hãy dùng [⛏️ Cuốc] cày ô đất này trước khi gieo hạt lúa nhé!');
         return true;
       }
@@ -28147,12 +28392,25 @@ function handleHomeTileAction(gx, gy) {
         if (typeof showZoneToast === 'function') showZoneToast('🌾 Hết hạt giống lúa! Gặt lúa chín (rơi 2 hạt/cây) hoặc mua thêm ở Sạp Thành Phố SGU!');
         return true;
       }
-      hd.seeds.rice--;
-      hd.farmPlots[key] = { state: 'planted', crop: 'rice', plantedAt: now, watered: Boolean(plot.watered) };
-      if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
-      if (typeof showZoneToast === 'function') showZoneToast(`🌱 Đã gieo hạt giống lúa! Còn ${hd.seeds.rice} hạt.`);
-      broadcastMyHomeLiveUpdate();
-      updateHomeDockBar(true);
+      if (typeof serverEconFarmAction === 'function') {
+        serverEconFarmAction('seed', [[gx, gy]]).then(res => {
+          if (!res || !res.ok) {
+            if (typeof showZoneToast === 'function') showZoneToast(`⚠️ ${(res && res.error) || 'Không thể gieo hạt lúc này!'}`);
+            return;
+          }
+          if (res.fallbackOffline) {
+            hd.seeds.rice--;
+            hd.farmPlots[key] = { state: 'planted', crop: 'rice', plantedAt: now, watered: Boolean(plot.watered) };
+          }
+          if (res.fallbackOffline || (res.changed || 0) > 0) {
+            if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+            if (typeof showZoneToast === 'function') showZoneToast(`🌱 Đã gieo hạt giống lúa! Còn ${ensureHomeData().seeds.rice} hạt.`);
+            broadcastMyHomeLiveUpdate();
+            updateHomeDockBar(true);
+          }
+        });
+        return true;
+      }
       return true;
     }
 
@@ -28167,10 +28425,19 @@ function handleHomeTileAction(gx, gy) {
         if (typeof showZoneToast === 'function') showZoneToast('⛏️ Hãy cuốc đất trước khi tưới nước!');
         return true;
       }
-      plot.watered = true;
-      if (typeof SFX !== 'undefined' && SFX.splash) SFX.splash();
-      if (typeof showZoneToast === 'function') showZoneToast('💧 Đã tưới nước! Lúa sẽ chín nhanh gấp 2 lần!');
-      broadcastMyHomeLiveUpdate();
+      if (typeof serverEconFarmAction === 'function') {
+        serverEconFarmAction('water', [[gx, gy]]).then(res => {
+          if (!res || !res.ok) {
+            if (typeof showZoneToast === 'function') showZoneToast(`⚠️ ${(res && res.error) || 'Chưa thể tưới ô này!'}`);
+            return;
+          }
+          if (res.fallbackOffline) plot.watered = true;
+          if (typeof SFX !== 'undefined' && SFX.splash) SFX.splash();
+          if (typeof showZoneToast === 'function') showZoneToast('💧 Đã tưới nước! Lúa sẽ chín nhanh gấp 2 lần!');
+          broadcastMyHomeLiveUpdate();
+        });
+        return true;
+      }
       return true;
     }
   }
@@ -28355,7 +28622,7 @@ window.openCityToolShop = function () {
   if (typeof openModal === 'function') openModal('modal-city-shop');
 };
 
-window.buyCityFurniture = function (itemId) {
+window.buyCityFurniture = async function (itemId) {
   const def = getFurnDef(itemId);
   if (!def) return;
   if ((save.coins || 0) < def.price) {
@@ -28364,17 +28631,31 @@ window.buyCityFurniture = function (itemId) {
     return;
   }
   const hd = ensureHomeData();
-  save.coins -= def.price;
-  hd.furnitureInv[itemId] = (hd.furnitureInv[itemId] || 0) + 1;
+  if (typeof serverEconBuy === 'function') {
+    const res = await serverEconBuy('furniture', itemId, 1);
+    if (!res.ok) {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      if (typeof showZoneToast === 'function') showZoneToast(`⚠️ ${res.error || 'Không đủ Xu trên máy chủ!'}`);
+      renderCityShopModal('furniture');
+      return;
+    }
+    if (res.fallbackOffline) {
+      save.coins -= def.price;
+      hd.furnitureInv[itemId] = (hd.furnitureInv[itemId] || 0) + 1;
+    }
+  } else {
+    save.coins -= def.price;
+    hd.furnitureInv[itemId] = (hd.furnitureInv[itemId] || 0) + 1;
+  }
   if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
   if (typeof updateHUD === 'function') updateHUD();
   if (typeof saveGame === 'function') saveGame();
   if (typeof queueCloudSync === 'function') queueCloudSync(false);
-  if (typeof showZoneToast === 'function') showZoneToast(`🛍️ Đã mua ${def.icon} ${def.name}! Về 🏡 Nhà Của Tôi bấm [🪑 Trang Trí] để đặt nhé!`);
+  if (typeof showZoneToast === 'function') showZoneToast(`🛍️ Đã mua ${def.icon} ${def.name}! Về 🏡 Nhà Của Tôi bấm [🪑 Decor] để đặt nhé!`);
   renderCityShopModal('furniture');
 };
 
-window.sellCityRice = function (all = false) {
+window.sellCityRice = async function (all = false) {
   const hd = ensureHomeData();
   const qty = all ? (hd.crops.rice || 0) : Math.min(1, hd.crops.rice || 0);
   if (qty <= 0) {
@@ -28382,18 +28663,35 @@ window.sellCityRice = function (all = false) {
     if (typeof showZoneToast === 'function') showZoneToast('🌾 Bạn chưa có bó lúa nào trong kho — về 🏡 Khu Vườn Nhà Tôi trồng & gặt lúa nhé!');
     return;
   }
-  const earned = qty * RICE_SELL_PRICE;
-  hd.crops.rice -= qty;
-  save.coins = (save.coins || 0) + earned;
+  let soldQty = qty, earned = qty * RICE_SELL_PRICE;
+  if (typeof serverEconFarmAction === 'function') {
+    const res = await serverEconFarmAction(all ? 'sell_rice' : 'sell_rice_one', []);
+    if (!res.ok) {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      if (typeof showZoneToast === 'function') showZoneToast(`⚠️ ${res.error || 'Không thể bán lúa lúc này!'}`);
+      renderCityShopModal('market');
+      return;
+    }
+    if (res.fallbackOffline) {
+      hd.crops.rice -= qty;
+      save.coins = (save.coins || 0) + earned;
+    } else {
+      soldQty = res.sold || qty;
+      earned = res.earned || (soldQty * RICE_SELL_PRICE);
+    }
+  } else {
+    hd.crops.rice -= qty;
+    save.coins = (save.coins || 0) + earned;
+  }
   if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
   if (typeof updateHUD === 'function') updateHUD();
   if (typeof saveGame === 'function') saveGame();
   if (typeof queueCloudSync === 'function') queueCloudSync(false);
-  if (typeof showZoneToast === 'function') showZoneToast(`💰 Đã bán ${qty} 🌾 Bó Lúa nhận +${earned} Xu!`);
+  if (typeof showZoneToast === 'function') showZoneToast(`💰 Đã bán ${soldQty} 🌾 Bó Lúa nhận +${earned} Xu!`);
   renderCityShopModal('market');
 };
 
-window.buyCityRiceSeed = function (qty = 1) {
+window.buyCityRiceSeed = async function (qty = 1) {
   const cost = qty * RICE_SEED_BUY_PRICE;
   if ((save.coins || 0) < cost) {
     if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
@@ -28401,17 +28699,31 @@ window.buyCityRiceSeed = function (qty = 1) {
     return;
   }
   const hd = ensureHomeData();
-  save.coins -= cost;
-  hd.seeds.rice = (hd.seeds.rice || 0) + qty;
+  if (typeof serverEconBuy === 'function') {
+    const res = await serverEconBuy('seed_rice', 'rice', qty);
+    if (!res.ok) {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      if (typeof showZoneToast === 'function') showZoneToast(`⚠️ ${res.error || 'Không đủ Xu trên máy chủ!'}`);
+      renderCityShopModal('market');
+      return;
+    }
+    if (res.fallbackOffline) {
+      save.coins -= cost;
+      hd.seeds.rice = (hd.seeds.rice || 0) + qty;
+    }
+  } else {
+    save.coins -= cost;
+    hd.seeds.rice = (hd.seeds.rice || 0) + qty;
+  }
   if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
   if (typeof updateHUD === 'function') updateHUD();
   if (typeof saveGame === 'function') saveGame();
   if (typeof queueCloudSync === 'function') queueCloudSync(false);
-  if (typeof showZoneToast === 'function') showZoneToast(`🌱 Đã mua +${qty} Hạt Giống Lúa! (Tổng: ${hd.seeds.rice})`);
+  if (typeof showZoneToast === 'function') showZoneToast(`🌱 Đã mua +${qty} Hạt Giống Lúa! (Tổng: ${ensureHomeData().seeds.rice})`);
   renderCityShopModal('market');
 };
 
-window.buyCityTool = function (toolId) {
+window.buyCityTool = async function (toolId) {
   const t = getToolDef(toolId);
   const hd = ensureHomeData();
   if (hd.tools.includes(toolId)) return;
@@ -28420,8 +28732,22 @@ window.buyCityTool = function (toolId) {
     if (typeof showZoneToast === 'function') showZoneToast(`🪙 Cần ${t.price} Xu để mua ${t.name}!`);
     return;
   }
-  save.coins -= t.price;
-  hd.tools.push(toolId);
+  if (typeof serverEconBuy === 'function') {
+    const res = await serverEconBuy('tool', toolId, 1);
+    if (!res.ok) {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      if (typeof showZoneToast === 'function') showZoneToast(`⚠️ ${res.error || 'Không đủ Xu trên máy chủ!'}`);
+      renderCityShopModal('tools');
+      return;
+    }
+    if (res.fallbackOffline) {
+      save.coins -= t.price;
+      hd.tools.push(toolId);
+    }
+  } else {
+    save.coins -= t.price;
+    hd.tools.push(toolId);
+  }
   if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
   if (typeof updateHUD === 'function') updateHUD();
   if (typeof saveGame === 'function') saveGame();
@@ -29685,6 +30011,7 @@ function renderLocatePracticeModal() {
           save.solvedLocateIds[cur.id] = true;
           save.coins = (save.coins || 0) + 20;
           save.xp = (save.xp || 0) + 30;
+          if (typeof serverEconClaimReward === 'function') serverEconClaimReward('locate_win', null, 1);
           if (typeof persistSave === 'function') persistSave();
         }
         if (typeof trackDailyProgress === 'function') trackDailyProgress('locate', 1);
@@ -29964,6 +30291,7 @@ function renderClozePracticeModal() {
           save.solvedClozeIds[cur.id] = true;
           save.coins = (save.coins || 0) + 20;
           save.xp = (save.xp || 0) + 30;
+          if (typeof serverEconClaimReward === 'function') serverEconClaimReward('cloze_win', null, 1);
           if (typeof persistSave === 'function') persistSave();
         }
         if (typeof trackDailyProgress === 'function') trackDailyProgress('cloze', 1);

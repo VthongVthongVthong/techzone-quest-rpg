@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.14.15';
+  const APP_VERSION = '0.15.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.15.0',
+      date: '05/12/2026',
+      title: '🏦 Nâng Cấp Hệ Thống Kinh Tế & Nông Trại Server-Authoritative — Chặn Triệt Để Hack Xu / XP / Đồ Bằng F12!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'BẢO MẬT', text: '🏦 Chuyển toàn bộ **Ví Xu, XP, Thú Cưng, Hào Quang, Ván Trượt, Công Cụ, Nội/Ngoại Thất & Nông Trại Lúa** sang quản lý trực tiếp trên máy chủ Database (`07_server_authoritative_economy.sql`) — client sửa `save.coins` hay `ownedPets` bằng F12 sẽ bị máy chủ tự động xóa bỏ và kéo về số dư thật!' },
+        { tag: 'BẢO MẬT', text: '🌾 Nông trại lúa kiểm tra **đồng hồ máy chủ (Server Clock)** đủ 2 tiếng (1 tiếng khi tưới nước) mới cho gặt & bán lúa (+25 Xu), miễn nhiễm hoàn toàn với việc chỉnh giờ máy tính!' },
+        { tag: 'BẢO MẬT', text: '🛍️ Mọi giao dịch mua sắm tại Thành Phố SGU, Pet Shop, Tiệm Hào Quang, Tiệm Ván Trượt & Quầy Trà Sữa đều do Database trực tiếp kiểm tra giá niêm yết, trừ Xu và cấp vật phẩm!' }
+      ]
+    },
     {
       version: '0.14.15',
       date: '05/12/2026',
       title: '🛡️ Vá Triệt Để XSS Rạp Phim, Chặn Giả Mạo Đá Phiên & Không Truyền Token Qua Realtime!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'BẢO MẬT', text: '🛡️ Escape toàn bộ biểu cảm `emoji` & bọc `sandbox` + `no-referrer` cho iframe trong **🎬 Rạp Chiếu Phim SGU** — chặn hoàn toàn nguy cơ XSS!' },
         { tag: 'BẢO MẬT', text: '🔐 Ngừng gửi `session_token` qua kênh Realtime và bắt buộc đối chiếu trực tiếp với Database (`fn_check_session`) trước khi đá phiên đăng nhập — chặn triệt để nghe lén token và giả mạo gói đá phiên!' },
