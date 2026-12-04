@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.14.6';
+  const APP_VERSION = '0.14.7';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.14.7',
+      date: '05/12/2026',
+      title: '🚧 Chặn Toàn Bộ Cổng & Dịch Chuyển Vào Zone Học Tập Cho Người Chơi Không Nhánh (Tự Do)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: '🚧 Người chơi chế độ **Không Nhánh (Tự Do)** không còn đi lạc sang các Zone học tập qua cổng, Follow đồng đội hay dịch chuyển bản đồ: cổng Nam Công Viên SGU Land tự dẫn về **🏙️ Thành Phố SGU**, cổng Tây về **🏡 Nhà Của Tôi**, cổng Đông sang **🎡 SGU Land** — gói gọn hoàn hảo trong thế giới giải trí!' }
+      ]
+    },
     {
       version: '0.14.6',
       date: '05/12/2026',
       title: '🌿 Ẩn Toàn Bộ UI / Option Học Code & Thi Vấn Đáp Khi Chơi Chế Độ Không Nhánh (Tự Do)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: '🌿 Tự động bật chế độ giao diện thuần giải trí (`free-roam-mode`) khi người chơi không chọn tuyến học tập: ẩn gọn toàn bộ nút **Sổ Tay & DB**, **Kho Code**, **Tô Đen Code**, **Điền Ô Trống**, **Raid Boss 4P**, **Rung Chuông Vàng**, **Hộp Huy Hiệu 6 Vòng**, **Thách Đấu Vấn Đáp 1v1** & **Vật Phẩm Chiến Đấu**, thay bằng phím tắt nhanh tới **🏡 Nhà Của Tôi**, **🏙️ Thành Phố SGU** và **🎡 SGU Land**!' }
       ]
