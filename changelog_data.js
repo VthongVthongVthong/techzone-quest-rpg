@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.14.8';
+  const APP_VERSION = '0.14.9';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.14.9',
+      date: '05/12/2026',
+      title: '🧭 Căn Chuẩn 100% Vị Trí Cổng Nối Zone 1 ↔ Thành Phố SGU ↔ SGU Land Khớp Chính Xác Với Bản Đồ Thế Giới!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: '🧭 Chuyển cổng **🏙️ Thành Phố SGU** (Nam-Giữa) và cổng **🎡 SGU Land** (Đông Nam) xuống đúng bờ Nam của **Zone 1**, đồng thời mở cổng Bắc ở Thành Phố SGU dẫn lên Zone 1 và dời cổng Thành Phố ở SGU Land sang bờ Tây Nam — mọi hướng đi bộ nay khớp chính xác 100% với vị trí các đảo trên Bản Đồ Thế Giới!' }
+      ]
+    },
     {
       version: '0.14.8',
       date: '05/12/2026',
       title: '🛍️ Mở Chi Nhánh 🐾 Pet Shop, ✨ Tiệm Hào Quang & 🛹 Tiệm Ván Trượt Ngay Tại Thành Phố SGU!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: '🏙️ Bổ sung trọn bộ 3 cửa hàng **🐾 Pet Shop**, **✨ Tiệm Hào Quang** & **🛹 Tiệm Phương Tiện (Ván Trượt)** ngay dọc Đại Lộ Phía Nam của **Thành Phố SGU (Zone 89)** — bước ra khỏi tiệm tự động quay lại đúng trước cửa tiệm ở Thành Phố SGU!' },
         { tag: 'CẢI TIẾN', text: '🔒 Giữ nguyên cơ chế mở khóa công bằng: người chơi **Không Nhánh (Tự Do)** vào mua sắm thoải mái tại Thành Phố SGU; người chơi **Có Nhánh Học Tập** vẫn cần mở khóa **Zone 2** (Pet Shop), **Zone 3** (Tiệm Hào Quang) và **Zone 4** (Tiệm Ván Trượt) mới được bước vào!' }
