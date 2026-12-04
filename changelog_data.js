@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.14.11';
+  const APP_VERSION = '0.14.12';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.14.12',
+      date: '05/12/2026',
+      title: '🔒 Ẩn Nút Tải Dữ Liệu Từ DB Thủ Công Trong Cài Đặt Cloud DB',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: '🔒 Ẩn nút **⬇️ Tải Dữ Liệu Từ DB** trong cửa sổ **💾 Cloud DB** (Cài Đặt) để tránh bấm nhầm ghi đè tiến độ cục bộ — dữ liệu vẫn tự động đồng bộ an toàn khi đăng nhập và lưu lên DB!' }
+      ]
+    },
     {
       version: '0.14.11',
       date: '05/12/2026',
       title: '📱 Tối Ưu Giao Diện Nhà Của Tôi Trên Mobile — Thoáng 100% Màn Hình Game, Vuốt Ngang & Thu Gọn 1 Chạm!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: '📱 **Màn hình dọc (Portrait):** Tự động tách thanh công cụ Nông Trại / Decor xuống gọn gàng **bên ngoài màn hình game** (nằm ngay trong khung tay cầm phía dưới), không còn che mất mảnh ruộng hay ngôi nhà của bạn!' },
         { tag: 'CẢI TIẾN', text: '↔️ **Màn hình ngang (Landscape):** Thanh công cụ thu gọn thành 1 hàng ngang duy nhất có thể vuốt ngang, căn lọt thỏm vào khoảng trống giữa Joystick và cụm nút A/B — hoàn toàn không cấn tay khi thao tác!' },
