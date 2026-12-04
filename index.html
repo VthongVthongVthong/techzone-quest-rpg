@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.10.2-mx95db6i" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.10.2-mx95db6i" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.10.2-mx95db6i" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.10.2-mx95db6i" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.10.2-mx95db6i" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.10.2-mx95db6i" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.10.2-mx95db6i" />
+  <link rel="manifest" href="./manifest.json?v=0.11.0-mx95s8qx" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.11.0-mx95s8qx" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.11.0-mx95s8qx" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.11.0-mx95s8qx" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.11.0-mx95s8qx" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.11.0-mx95s8qx" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.11.0-mx95s8qx" />
   <script>
-    window.APP_BUILD_ID = "0.10.2-mx95db6i";
+    window.APP_BUILD_ID = "0.11.0-mx95s8qx";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1747,6 +1747,26 @@
       color: #9f1239; border-radius: 10px; padding: 8px 10px;
       font-size: 0.82rem; font-weight: 800; margin-bottom: 10px;
     }
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 12px;
+    }
+    .auth-tab-btn {
+      padding: 8px 10px; border-radius: 10px; border: 2.5px solid var(--ink);
+      background: #f1f5f9; color: #334155; font-family: inherit; font-size: 0.84rem; font-weight: 900;
+      cursor: pointer; box-shadow: 0 2px 0 var(--ink); transition: transform 0.08s;
+    }
+    .auth-tab-btn.active {
+      background: #fef08a; color: #1e3a8a; border-color: #1d4ed8; box-shadow: 0 3px 0 #1d4ed8;
+    }
+    .branch-card {
+      display: block; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 8px;
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 12px; cursor: pointer;
+      font-family: inherit; box-shadow: 0 3px 0 var(--ink); transition: transform 0.08s, background 0.12s;
+    }
+    .branch-card:hover { transform: translateY(-1px); background: #f8fafc; }
+    .branch-card.active { background: #dbeafe; border-color: #1d4ed8; box-shadow: 0 3px 0 #1d4ed8; }
+    .branch-card.free-card { background: #f0fdf4; border-color: #15803d; }
+    .branch-card.free-card.active { background: #bbf7d0; border-color: #15803d; box-shadow: 0 3px 0 #15803d; }
     .skin-layout {
       display: grid; grid-template-columns: 210px 1fr; gap: 14px; align-items: start;
     }
@@ -2363,12 +2383,17 @@
   </div>
 </div>
 
-<!-- ==================== ACCOUNT LOGIN MODAL ==================== -->
+<!-- ==================== ACCOUNT LOGIN & REGISTER MODAL ==================== -->
 <div class="modal-bg auth-overlay" id="modal-auth">
-  <div class="battle-modal" style="max-width:440px;">
+  <div class="battle-modal" style="max-width:450px;">
     <div class="auth-banner">
-      <div style="font-size:1.15rem;font-weight:900;">🔐 TechZone Quest Online — Đăng Nhập</div>
-      <div style="font-size:0.8rem;opacity:0.92;margin-top:3px;">Đăng nhập bằng tài khoản của bạn để tiếp tục hành trình ôn tập Tuần 15!</div>
+      <div id="auth-banner-title" style="font-size:1.15rem;font-weight:900;">🔐 TechZone Quest Online — Đăng Nhập</div>
+      <div id="auth-banner-sub" style="font-size:0.8rem;opacity:0.92;margin-top:3px;">Đăng nhập bằng tài khoản của bạn hoặc đăng ký mới để vào thế giới 16-bit!</div>
+    </div>
+
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab-btn active" id="tab-auth-login" onclick="switchAuthMode('login')">🚀 Đăng Nhập</button>
+      <button type="button" class="auth-tab-btn" id="tab-auth-register" onclick="switchAuthMode('register')">✨ Đăng Ký</button>
     </div>
 
     <div class="auth-err" id="auth-error"></div>
@@ -2394,6 +2419,59 @@
 
       <button type="submit" class="c-btn mint" id="btn-auth-submit" style="width:100%;font-size:0.95rem;padding:10px;">🚀 Đăng Nhập</button>
     </form>
+
+    <form id="auth-register-form" autocomplete="off" style="display:none;">
+      <div style="margin-bottom:9px;">
+        <label style="font-size:0.78rem;font-weight:900;display:block;margin-bottom:4px;">👤 Tài khoản mới (3–32 ký tự không dấu):</label>
+        <input class="lb-inp" id="reg-username" placeholder="Ví dụ: minh_sgu hoặc 3123411xxx..." maxlength="32" autocomplete="username" required />
+      </div>
+
+      <div style="margin-bottom:9px;">
+        <label style="font-size:0.78rem;font-weight:900;display:block;margin-bottom:4px;">🔑 Mật khẩu (tối thiểu 4 ký tự):</label>
+        <div style="display:flex;gap:5px;">
+          <input class="lb-inp" id="reg-password" type="password" placeholder="Nhập mật khẩu..." autocomplete="new-password" required style="flex:1;" />
+          <button type="button" class="c-btn sm white" id="btn-toggle-reg-pw" title="Hiện/Ẩn mật khẩu">👁️</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label style="font-size:0.78rem;font-weight:900;display:block;margin-bottom:4px;">🔒 Xác nhận mật khẩu:</label>
+        <div style="display:flex;gap:5px;">
+          <input class="lb-inp" id="reg-password-confirm" type="password" placeholder="Nhập lại mật khẩu..." autocomplete="new-password" required style="flex:1;" />
+          <button type="button" class="c-btn sm white" id="btn-toggle-reg-pw2" title="Hiện/Ẩn mật khẩu">👁️</button>
+        </div>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:7px;font-size:0.82rem;font-weight:800;cursor:pointer;margin-bottom:13px;">
+        <input type="checkbox" id="reg-remember" checked style="width:16px;height:16px;" />
+        Ghi nhớ đăng nhập trên máy này
+      </label>
+
+      <button type="submit" class="c-btn blue" id="btn-reg-submit" style="width:100%;font-size:0.95rem;padding:10px;">✨ Đăng Ký &amp; Chọn Skin!</button>
+      <div style="font-size:0.74rem;color:#475569;font-weight:700;text-align:center;margin-top:8px;">
+        Sau khi đăng ký: <strong>Bước 1: Tạo Skin 16-bit</strong> → <strong>Bước 2: Chọn Nhánh Học Tập</strong> (hoặc <em>Không nhánh</em> để chơi giải trí)!
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== STEP 2 ONBOARDING & ZONE 1 NPC: BRANCH PICKER MODAL ==================== -->
+<div class="modal-bg" id="modal-branch-picker" style="z-index:56;">
+  <div class="battle-modal" style="max-width:640px;max-height:90vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+      <div>
+        <h2 style="margin:0;font-size:1.12rem;" id="branch-modal-title">🧭 Chọn Nhánh Học Tập / Chế Độ Chơi</h2>
+        <div style="font-size:0.78rem;color:#475569;font-weight:700;" id="branch-modal-sub">Chọn 1 trong 4 nhánh ôn tập hoặc chọn "Không nhánh" để dạo chơi tự do (không gặp câu hỏi bụi cỏ &amp; không đánh Boss).</div>
+      </div>
+      <button type="button" class="c-btn sm coral" id="btn-branch-close" onclick="closeBranchPickerModal()">✕</button>
+    </div>
+
+    <div id="branch-picker-list" style="margin-bottom:12px;"></div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="c-btn white" id="btn-branch-cancel" onclick="closeBranchPickerModal()" style="display:none;">Để Sau</button>
+      <button type="button" class="c-btn mint" id="btn-branch-confirm" style="font-size:0.92rem;padding:9px 18px;">✅ Xác Nhận Nhánh &amp; Vào Game!</button>
+    </div>
   </div>
 </div>
 
@@ -2870,17 +2948,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.10.2-mx95db6i so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.11.0-mx95s8qx so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.10.2-mx95db6i"></script>
-<script src="./courses_data.js?v=0.10.2-mx95db6i"></script>
-<script src="./exam_bank.js?v=0.10.2-mx95db6i"></script>
-<script src="./member_db_guides.js?v=0.10.2-mx95db6i"></script>
-<script src="./code_previews.js?v=0.10.2-mx95db6i"></script>
-<script src="./changelog_data.js?v=0.10.2-mx95db6i"></script>
-<script src="./world_map_ui.js?v=0.10.2-mx95db6i"></script>
-<script src="./locate_files.js?v=0.10.2-mx95db6i"></script>
-<script src="./cloze_bank.js?v=0.10.2-mx95db6i"></script>
+<script src="./config.js?v=0.11.0-mx95s8qx"></script>
+<script src="./courses_data.js?v=0.11.0-mx95s8qx"></script>
+<script src="./exam_bank.js?v=0.11.0-mx95s8qx"></script>
+<script src="./member_db_guides.js?v=0.11.0-mx95s8qx"></script>
+<script src="./code_previews.js?v=0.11.0-mx95s8qx"></script>
+<script src="./changelog_data.js?v=0.11.0-mx95s8qx"></script>
+<script src="./world_map_ui.js?v=0.11.0-mx95s8qx"></script>
+<script src="./locate_files.js?v=0.11.0-mx95s8qx"></script>
+<script src="./cloze_bank.js?v=0.11.0-mx95s8qx"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -6705,7 +6783,27 @@ const NPC_SPRITES = {};
 COURSES[0].zones.forEach(z => {
   if (!z.isIndoor) ZONE_TILES[z.id] = buildZoneTileset(z.theme, z.biome);
 });
+// Inject dedicated Zone 1 Branch Advisor NPC across ALL 4 courses (x=13, y=6 right along main boulevard!)
+const BRANCH_GUIDE_NPC_TEMPLATE = {
+  id: 'npc_z1_branch',
+  name: 'Cố Vấn Phân Nhánh',
+  x: 13,
+  y: 6,
+  isBranchGuide: true,
+  spriteCfg: {
+    skin: '#fde0c4', skinSh: '#e7b992',
+    hair: '#1e1b4b', hairHi: '#818cf8',
+    longHair: false, hatStyle: 'crown', hatColor: '#facc15', cap: null,
+    coat: '#4f46e5', coatSh: '#312e81', coatHi: '#a5b4fc',
+    pants: '#1e293b', boots: '#78350f', accent: '#facc15', scarf: '#38bdf8',
+    glasses: true, apron: false
+  }
+};
 COURSES.forEach(c => {
+  const z1 = c.zones.find(z => z.id === 1);
+  if (z1 && !z1.npcs.some(n => n.isBranchGuide)) {
+    z1.npcs.push({ ...BRANCH_GUIDE_NPC_TEMPLATE });
+  }
   c.zones.forEach(z => {
     z.npcs.forEach(n => {
       NPC_SPRITES[c.slug + ':' + n.id] = buildChibiSprite(n.spriteCfg, 'down', 0);
@@ -6725,6 +6823,45 @@ const PROFILE_KEY = 'tz_online_profile_v2';
 const SESSION_KEY = 'tz_online_session_v2';
 const ACCOUNT_META_PREFIX = 'tz_online_acc_v2_';
 const COURSE_SAVE_PREFIX = 'tz_online_save_v1_';
+const LOCAL_REG_ACCS_KEY = 'tz_online_reg_accs_v1';
+const FREE_ROAM_SLUG = 'free_roam';
+
+function isNoBranchMode(slug) {
+  const s = slug !== undefined ? slug : (profile && profile.courseSlug);
+  return s === FREE_ROAM_SLUG || s === 'none';
+}
+
+function getBranchShortTitle(slug) {
+  const s = slug !== undefined ? slug : (profile && profile.courseSlug);
+  if (isNoBranchMode(s)) return '🌿 Không Nhánh';
+  const c = COURSES.find(x => x.slug === s);
+  return c ? c.shortTitle : (s || 'TechZone');
+}
+
+function readLocalRegAccounts() {
+  try {
+    const raw = localStorage.getItem(LOCAL_REG_ACCS_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+
+function saveLocalRegAccount(rec) {
+  const list = readLocalRegAccounts().filter(a => a.handle !== rec.handle);
+  list.push(rec);
+  try { localStorage.setItem(LOCAL_REG_ACCS_KEY, JSON.stringify(list)); } catch {}
+}
+
+function findLocalAccountByIdent(identRaw) {
+  const ident = String(identRaw || '').trim().toLowerCase();
+  const builtin = BUILTIN_ACCOUNTS.find(a =>
+    a.username.toLowerCase() === ident || a.handle.toLowerCase() === ident || a.mssv === ident
+  );
+  if (builtin) return builtin;
+  return readLocalRegAccounts().find(a =>
+    String(a.username || '').toLowerCase() === ident || String(a.handle || '').toLowerCase() === ident
+  ) || null;
+}
 
 const BUILTIN_ACCOUNTS = [
   { handle: 'thong', username: 'thong', mssv: '3123411287', displayName: 'Huỳnh Viễn Thông', preset: 'thong', defaultCourse: 'thong_hrm', defaultPass: 'thong123' },
@@ -6761,20 +6898,34 @@ function getFramesForAvatar(avatarCfg, fallbackPreset = 'thong') {
 }
 
 function readAccountMeta(handle) {
-  const acc = BUILTIN_ACCOUNTS.find(a => a.handle === handle) || BUILTIN_ACCOUNTS[0];
-  const def = {
+  const cleanHandle = String(handle || 'thong').trim().toLowerCase();
+  const acc = BUILTIN_ACCOUNTS.find(a => a.handle === cleanHandle)
+    || readLocalRegAccounts().find(a => a.handle === cleanHandle);
+  const def = acc ? {
     handle: acc.handle,
-    username: acc.username,
-    mssv: acc.mssv,
-    displayName: acc.displayName,
-    preset: acc.preset,
-    courseSlug: acc.defaultCourse,
-    avatarCfg: getDefaultHeroCfg(acc.preset),
+    username: acc.username || acc.handle,
+    mssv: acc.mssv || '',
+    displayName: acc.displayName || acc.username || acc.handle,
+    preset: acc.preset || 'custom',
+    courseSlug: acc.defaultCourse || FREE_ROAM_SLUG,
+    avatarCfg: getDefaultHeroCfg(acc.preset || 'thong'),
     firstLoginDone: false,
+    branchPickedDone: Boolean(BUILTIN_ACCOUNTS.some(b => b.handle === acc.handle)),
+    localPass: acc.localPass || null
+  } : {
+    handle: cleanHandle,
+    username: cleanHandle,
+    mssv: '',
+    displayName: cleanHandle,
+    preset: 'custom',
+    courseSlug: FREE_ROAM_SLUG,
+    avatarCfg: getDefaultHeroCfg('thong'),
+    firstLoginDone: false,
+    branchPickedDone: false,
     localPass: null
   };
   try {
-    const raw = localStorage.getItem(ACCOUNT_META_PREFIX + acc.handle);
+    const raw = localStorage.getItem(ACCOUNT_META_PREFIX + cleanHandle);
     if (!raw) return def;
     const parsed = JSON.parse(raw);
     return {
@@ -6811,6 +6962,7 @@ function defaultProfile() {
 
 let isLoggedIn = false;
 let skinModalOpen = false;
+let branchModalOpen = false;
 let profile = (() => {
   try {
     const def = defaultProfile();
@@ -6943,9 +7095,9 @@ function getZoneDifficulty(zoneId) {
 }
 
 function getZoneMastery(z) {
-  if (!z || z.isIndoor || z.isParkZone) return { mentorsTotal: 0, mentorsDone: 0, missingMentors: [], wildDone: 0, wildReq: 0, missingPrevBadges: [], diff: ZONE_BOSS_TIERS[1], nextExpireMs: null, ready: false };
+  if (!z || z.isIndoor || z.isParkZone || isNoBranchMode()) return { mentorsTotal: 0, mentorsDone: 0, missingMentors: [], wildDone: 0, wildReq: 0, missingPrevBadges: [], diff: ZONE_BOSS_TIERS[1], nextExpireMs: null, ready: false };
   const diff = getZoneDifficulty(z.id);
-  const mentors = z.npcs.filter(n => !n.isShop);
+  const mentors = z.npcs.filter(n => !n.isShop && !n.isBranchGuide);
   const missingMentors = mentors.filter(n => !save.talkedNpcs[n.id]);
   const mentorsDone = mentors.length - missingMentors.length;
   const activeTs = getActiveWildTimestamps(z.id);
@@ -7365,11 +7517,12 @@ function forceKickLogout(reasonMsg) {
   clearAutoPath();
   if (typeof stopExamSpeech === 'function') stopExamSpeech();
   closeDialogue();
-  ['modal-battle', 'modal-exam', 'modal-skin', 'modal-lobby', 'modal-inspector', 'modal-pokedex', 'modal-shop', 'modal-petshop', 'modal-bag', 'modal-save', 'modal-leaderboard'].forEach(id => {
+  ['modal-battle', 'modal-exam', 'modal-skin', 'modal-branch-picker', 'modal-lobby', 'modal-inspector', 'modal-pokedex', 'modal-shop', 'modal-petshop', 'modal-bag', 'modal-save', 'modal-leaderboard'].forEach(id => {
     try { closeModal(id); } catch {}
   });
   battleOpen = false;
   skinModalOpen = false;
+  branchModalOpen = false;
   if (typeof examModalOpen !== 'undefined') examModalOpen = false;
   disconnectMultiplayer();
 
@@ -7529,7 +7682,7 @@ async function pullCloudAccountState(handle, silent = true) {
     lastCloudSyncAt = new Date().toLocaleTimeString('vi-VN');
     lastCloudSyncErr = '';
     if (!silent) { SFX.win(); showZoneToast('☁️ Đã tải dữ liệu mới nhất từ Supabase DB!'); }
-    if (isLoggedIn && !skinModalOpen) checkAndShowChangelogModal();
+    if (isLoggedIn && !skinModalOpen && !branchModalOpen) checkAndShowChangelogModal();
     return true;
   } catch {
     return false;
@@ -7600,21 +7753,21 @@ function updateHUD() {
 
   drawScaledSprite('hudHeroIcon', getMyHeroFrames().down[0]);
   document.getElementById('hud-name').textContent = `${profile.displayName} — Lv.${lv}`;
-  document.getElementById('hud-rank').textContent = `${c.shortTitle} • ${RANKS[lv - 1]}`;
+  document.getElementById('hud-rank').textContent = `${getBranchShortTitle()} • ${RANKS[lv - 1]}`;
   document.getElementById('hud-xp').style.width = xpPct + '%';
   document.getElementById('hud-coins').textContent = `🪙 ${save.coins} Xu`;
-  document.getElementById('hud-badges').textContent = `🏅 ${badgeCnt}/6 Huy Hiệu`;
+  document.getElementById('hud-badges').textContent = isNoBranchMode() ? '🌿 Tự Do (Không Nhánh)' : `🏅 ${badgeCnt}/6 Huy Hiệu`;
   document.getElementById('dex-count').textContent = dexCnt;
   document.getElementById('shop-coins').textContent = `${save.coins} Xu`;
   if (typeof updateBagDockBadge === 'function') updateBagDockBadge();
 
   const z = getZone();
   const m = getZoneMastery(z);
-  document.getElementById('zone-label').textContent = `[${c.memberPreset.toUpperCase()}] ${z.code} • ${z.name.toUpperCase()}`;
+  document.getElementById('zone-label').textContent = `[${isNoBranchMode() ? 'TỰ DO' : c.memberPreset.toUpperCase()}] ${z.code} • ${z.name.toUpperCase()}`;
 
   const energyPill = document.getElementById('hud-energy');
   const ttlSuffix = (!z.isIndoor && m.nextExpireMs !== null) ? ` (⏳ ${formatEnergyTtl(m.nextExpireMs)})` : '';
-  energyPill.textContent = z.isClassroom ? '🏫 Phòng Thi Thử' : (z.isPetShopRoom ? '🐾 Cửa Hàng Pet' : (z.isAuraShopRoom ? '✨ Tiệm Hào Quang' : (z.isMountShopRoom ? '🛹 Tiệm Phương Tiện' : (z.isParkZone ? '🎡 SGU Land' : (z.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (z.isDiscoClubRoom ? '🪩 Bar Club' : (z.isIndoor ? '🏠 Trong Nhà' : `⚡ ${Math.min(m.wildDone, m.wildReq)}/${m.wildReq} Bụi Cỏ${ttlSuffix}`)))))));
+  energyPill.textContent = z.isClassroom ? '🏫 Phòng Thi Thử' : (z.isPetShopRoom ? '🐾 Cửa Hàng Pet' : (z.isAuraShopRoom ? '✨ Tiệm Hào Quang' : (z.isMountShopRoom ? '🛹 Tiệm Phương Tiện' : (z.isParkZone ? '🎡 SGU Land' : (z.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (z.isDiscoClubRoom ? '🪩 Bar Club' : (z.isIndoor ? '🏠 Trong Nhà' : (isNoBranchMode() ? '🌿 Không Nhánh • Tự Do' : `⚡ ${Math.min(m.wildDone, m.wildReq)}/${m.wildReq} Bụi Cỏ${ttlSuffix}`))))))));
   energyPill.title = 'Mỗi ⚡ năng lượng bụi cỏ có hiệu lực 8 tiếng kể từ lúc săn để giúp bạn ôn lại kiến thức chống quên!';
 
   const ql = document.getElementById('quest-log');
@@ -7685,6 +7838,12 @@ function updateHUD() {
       <div>${talkedMom ? '✅' : '👩'} Nói chuyện với <strong>${esc(z.npcs[0].name)}</strong> nhận Trà Sữa</div>
       <div>💻 Bấm vào <strong>Bàn Laptop</strong> để soi Code &amp; DB ERD</div>
       <div>🚪 Bước xuống <strong>Thảm Đỏ</strong> phía dưới để ra <strong>ZONE 1</strong>!</div>
+    `;
+  } else if (isNoBranchMode()) {
+    ql.innerHTML = `
+      <div>🌿 Bạn đang ở chế độ <strong>Không Nhánh (Tự Do &amp; Giải Trí)</strong> — đi vào bụi cỏ sẽ <strong>không hiện câu hỏi</strong> và <strong>không đánh Boss</strong>.</div>
+      <div>🎡 Ghé <strong>Công Viên SGU Land</strong> (cổng phía Đông Zone 1) chơi 14 trò chơi, Nhà Ma, Bar Club, Arcade 2P cùng bạn bè!</div>
+      <div>🧭 Muốn ôn tập / đánh Boss? Hãy nói chuyện với <strong>NPC Cố Vấn Phân Nhánh</strong> ngay đại lộ chính Zone 1 để chọn nhánh học tập bất cứ lúc nào!</div>
     `;
   } else {
     const bossDone = Boolean(save.badges[z.id]);
@@ -7884,9 +8043,9 @@ function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true, warpMeta =
     setTimeout(() => {
       fade.classList.remove('active');
       warping = false;
-      if (zoneId === 1 && !save.metProfIntro) {
+      if (zoneId === 1 && !save.metProfIntro && !isNoBranchMode()) {
         triggerProfessorIntroCutscene();
-      } else if (!target.isIndoor && !target.isParkZone && target.story && !save.seenZoneStory[zoneId]) {
+      } else if (!target.isIndoor && !target.isParkZone && target.story && !save.seenZoneStory[zoneId] && !isNoBranchMode()) {
         save.seenZoneStory[zoneId] = true;
         persistSave();
         openZoneStoryBriefing(target);
@@ -8029,6 +8188,7 @@ function onStepFinished() {
   if (typeof checkBoostPadTrigger === 'function') checkBoostPadTrigger(z, save.px, save.py);
   if (typeof followTargetHandle !== 'undefined' && followTargetHandle && document.hidden) return;
   const ch = z.map[save.py][save.px];
+  if (isNoBranchMode()) { tallGrassStreak = 0; return; }
   stepsSinceWild++;
   if (ch === '"') {
     tallGrassStreak++;
@@ -8040,6 +8200,7 @@ function onStepFinished() {
 }
 
 function triggerWildEncounter(zone) {
+  if (isNoBranchMode()) return;
   if (battleOpen || dialogueOpen || warping) return;
   clearAutoPath();
   battleOpen = true; myActivity = 'wild'; broadcastMyState();
@@ -8176,7 +8337,7 @@ function interactFront() {
 }
 
 cv.addEventListener('click', e => {
-  if (!isLoggedIn || skinModalOpen || examModalOpen || dialogueOpen || battleOpen || warping) return;
+  if (!isLoggedIn || skinModalOpen || branchModalOpen || examModalOpen || dialogueOpen || battleOpen || warping) return;
   // Prevent accidental click-to-walk when touching/releasing the mobile pixel joystick or A/B buttons!
   if (window._joyIsDragging || (Date.now() - (window._lastHandheldTouchAt || 0) < 420)) return;
   if (typeof window.isPointNearHandheldControls === 'function' && window.isPointNearHandheldControls(e.clientX, e.clientY)) return;
@@ -8534,6 +8695,11 @@ function openSimpleDialogue(speaker, htmlText, portraitSprite) {
 }
 
 function talkToNpc(npc) {
+  if (npc.isBranchGuide) {
+    SFX.talk();
+    openBranchPickerModal(false);
+    return;
+  }
   if (npc.isExamTeacher) { talkToExamTeacher(npc); return; }
   if (npc.isPetShop) { if (typeof openPetShopModal === 'function') openPetShopModal(); return; }
   if (npc.isAuraShop) { if (typeof openAuraShopModal === 'function') openAuraShopModal(); return; }
@@ -8573,6 +8739,18 @@ function closeDialogue() {
 }
 
 function triggerBossEncounter(zone) {
+  if (isNoBranchMode()) {
+    cutsceneQueue = null; cutsceneOnDone = null; dialogueOpen = true; SFX.talk();
+    setPortrait(BOSS_SPRITES[zone.boss.sprite]);
+    document.getElementById('dlg-speaker').textContent = `🌿 ${zone.boss.name} (Đang Khóa • Không Nhánh)`;
+    runTypewriter(`Bạn đang chọn chế độ "Không nhánh" (Tự do / Giải trí) nên không thể khiêu chiến Boss! Hãy gặp NPC Cố Vấn Phân Nhánh ở Zone 1 để chọn một nhánh học tập nếu muốn đánh Boss và săn Huy hiệu nhé!`, false);
+    const kb = document.getElementById('dlg-knowledge');
+    kb.style.display = 'none';
+    document.getElementById('dlg-reward').textContent = '💡 Bạn có thể đổi nhánh bất cứ lúc nào mà không mất Xu, Pet hay Skin!';
+    document.getElementById('dlg-buttons').innerHTML = `<button class="c-btn sm blue" onclick="closeDialogue();openBranchPickerModal(false)">🧭 Chọn Nhánh Học Tập</button><button class="c-btn sm white" onclick="closeDialogue()">Đóng</button>`;
+    document.getElementById('pkmn-dialogue').classList.add('open');
+    return;
+  }
   const m = getZoneMastery(zone);
   const diff = m.diff || getZoneDifficulty(zone.id);
   cutsceneQueue = null; cutsceneOnDone = null; dialogueOpen = true; SFX.talk();
@@ -9007,15 +9185,21 @@ function drawWorld(dt60 = 1) {
     } else if (ent.type === 'npc') {
       const n = ent.obj, sx = n.x * TILE - ox, sy = n.y * TILE - oy;
       ctx.drawImage(getNpcSprite(n.id), sx - 4, sy - 18, 40, 48);
-      drawNameplate(sx + 16, sy - 17, n.name);
+      if (n.isBranchGuide) {
+        drawNameplate(sx + 16, sy - 17, '🧭 Đổi Nhánh', 'rgba(67,56,202,0.92)', '#fef08a');
+      } else {
+        drawNameplate(sx + 16, sy - 17, n.name);
+      }
       const bob = Math.sin(tick * 0.14 + n.x) * 3;
-      if (z.id === 1 && n.id === z.npcs[0].id && profAlertTimer > 0) {
+      if (n.isBranchGuide) {
+        ctx.font = '15px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('🧭', sx + 16, sy - 32 + bob);
+      } else if (z.id === 1 && n.id === z.npcs[0].id && profAlertTimer > 0) {
         profAlertTimer--;
         ctx.fillStyle = '#fff'; ctx.fillRect(sx + 5, sy - 44, 22, 20);
         ctx.strokeStyle = '#17152e'; ctx.lineWidth = 2; ctx.strokeRect(sx + 5, sy - 44, 22, 20);
         ctx.fillStyle = '#dc2626'; ctx.font = '900 15px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('!', sx + 16, sy - 29);
       } else if (n.isExamTeacher) { ctx.font = '15px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('🎓', sx + 16, sy - 32 + bob); }
-      else if (!n.isShop && !save.talkedNpcs[n.id]) {
+      else if (!n.isShop && !isNoBranchMode() && !save.talkedNpcs[n.id]) {
         ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#17152e'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(sx + 16, sy - 36 + bob, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#17152e'; ctx.font = 'bold 12px Segoe UI'; ctx.textAlign = 'center'; ctx.fillText('!', sx + 16, sy - 32 + bob);
@@ -9177,7 +9361,7 @@ function drawWorld(dt60 = 1) {
     ctx.fillStyle = 'rgba(15, 23, 42, 0.84)'; ctx.fillRect(mx - 4, my - 4, mw + 8, mh + 18);
     ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.strokeRect(mx - 4, my - 4, mw + 8, mh + 18);
     ctx.drawImage(getMiniMapStaticCanvas(z, cols, rows, ms), mx, my);
-    z.npcs.forEach(n => { ctx.fillStyle = n.isShop ? '#fb7185' : (save.talkedNpcs[n.id] ? '#4ade80' : '#facc15'); ctx.fillRect(mx + n.x * ms - 1, my + n.y * ms - 1, 5, 5); });
+    z.npcs.forEach(n => { ctx.fillStyle = n.isBranchGuide ? '#38bdf8' : (n.isShop ? '#fb7185' : (save.talkedNpcs[n.id] ? '#4ade80' : '#facc15')); ctx.fillRect(mx + n.x * ms - 1, my + n.y * ms - 1, 5, 5); });
     if (z.boss && Math.floor(tick / 14) % 2 === 0) { ctx.fillStyle = m.ready ? '#ef4444' : '#94a3b8'; ctx.fillRect(mx + z.boss.x * ms - 1, my + z.boss.y * ms - 1, 6, 6); }
     const drawMiniAvatar = (spr, cx, cy, borderCol, bgCol, sz = 12) => {
       const x0 = Math.round(Math.max(mx, Math.min(mx + mw - sz, cx - sz / 2)));
@@ -9882,7 +10066,7 @@ document.getElementById('btn-pokedex').addEventListener('click', () => {
       const zDocs = docs.filter(d => getDocZone(d.id) === z.id);
       if (zDocs.length) inner.push(`<div style="background:#fefce8;border:2px solid #eab308;border-radius:9px;padding:7px 9px;margin-bottom:8px;font-size:0.79rem;"><strong style="color:#854d0e;">📂 Tệp Code cần nắm ở ${z.code}:</strong><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;">${zDocs.map(d => `<button class="c-btn sm white" style="padding:2px 8px;font-size:0.74rem;" onclick="closeModal('modal-pokedex');openInspector('${d.id}')">📄 ${esc(d.title)}</button>`).join('')}</div></div>`);
     }
-    z.npcs.filter(n => !n.isShop).forEach(n => {
+    z.npcs.filter(n => !n.isShop && !n.isBranchGuide).forEach(n => {
       const ok = Boolean(save.talkedNpcs[n.id]);
       inner.push(`<div class="dex-entry" style="${ok ? '' : 'opacity:0.65;background:#f8fafc;border-style:dashed;'}"><div style="font-weight:900;font-size:0.86rem;color:#1e3a8a;">${ok ? '✅' : '💬'} ${esc(n.name)} — ${ok ? esc(n.knowledgeTitle) : 'Chưa gặp (Đi nói chuyện NPC này trong vùng!)'}</div>${ok ? `<div style="font-size:0.81rem;margin-top:5px;line-height:1.5;">${n.knowledgeHtml}</div>` : ''}</div>`);
     });
@@ -9926,15 +10110,48 @@ function setAuthError(msg) {
   else { box.style.display = 'block'; box.textContent = '⚠️ ' + msg; }
 }
 
-function openAuthModal() {
+let _authMode = 'login';
+window.switchAuthMode = function (mode) {
+  _authMode = mode === 'register' ? 'register' : 'login';
+  const loginForm = document.getElementById('auth-form');
+  const regForm = document.getElementById('auth-register-form');
+  const tLogin = document.getElementById('tab-auth-login');
+  const tReg = document.getElementById('tab-auth-register');
+  const titleEl = document.getElementById('auth-banner-title');
+  const subEl = document.getElementById('auth-banner-sub');
+  if (loginForm) loginForm.style.display = _authMode === 'login' ? 'block' : 'none';
+  if (regForm) regForm.style.display = _authMode === 'register' ? 'block' : 'none';
+  if (tLogin) tLogin.classList.toggle('active', _authMode === 'login');
+  if (tReg) tReg.classList.toggle('active', _authMode === 'register');
+  if (titleEl) titleEl.textContent = _authMode === 'register'
+    ? '✨ TechZone Quest Online — Đăng Ký Tài Khoản'
+    : '🔐 TechZone Quest Online — Đăng Nhập';
+  if (subEl) subEl.textContent = _authMode === 'register'
+    ? 'Tạo tài khoản mới, tự chọn Skin 16-bit và chọn nhánh học tập (hoặc Không nhánh để chơi giải trí)!'
+    : 'Đăng nhập bằng tài khoản của bạn hoặc đăng ký mới để vào thế giới 16-bit!';
+  setAuthError('');
+  setTimeout(() => {
+    try { document.getElementById(_authMode === 'register' ? 'reg-username' : 'auth-username').focus(); } catch {}
+  }, 40);
+};
+
+function openAuthModal(defaultMode = 'login') {
   isLoggedIn = false;
   clearAutoPath();
   disconnectMultiplayer();
   setAuthError('');
-  document.getElementById('auth-username').value = '';
-  document.getElementById('auth-password').value = '';
+  const u1 = document.getElementById('auth-username');
+  const p1 = document.getElementById('auth-password');
+  const ru = document.getElementById('reg-username');
+  const rp1 = document.getElementById('reg-password');
+  const rp2 = document.getElementById('reg-password-confirm');
+  if (u1) u1.value = '';
+  if (p1) p1.value = '';
+  if (ru) ru.value = '';
+  if (rp1) rp1.value = '';
+  if (rp2) rp2.value = '';
+  window.switchAuthMode(defaultMode);
   openModal('modal-auth');
-  setTimeout(() => { try { document.getElementById('auth-username').focus(); } catch {} }, 60);
 }
 
 function hydrateCloudEnrollments(handle, enrollments) {
@@ -9982,29 +10199,33 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
         p_device_label: getDeviceLabel()
       });
       if (!error && data && typeof data.ok === 'boolean') {
-        usedCloudRpc = true;
         if (!data.ok) {
-          setAuthError('Tài khoản hoặc mật khẩu không đúng! Vui lòng kiểm tra lại.');
-          SFX.wrong();
-          btn.disabled = false;
-          btn.textContent = '🚀 Đăng Nhập';
-          return;
+          // If this account was registered locally before running SQL migration 05, allow local fallback!
+          const localOnly = readLocalRegAccounts().find(a =>
+            String(a.username || '').toLowerCase() === ident || String(a.handle || '').toLowerCase() === ident
+          );
+          if (!localOnly) {
+            usedCloudRpc = true;
+            setAuthError('Tài khoản hoặc mật khẩu không đúng! Vui lòng kiểm tra lại.');
+            SFX.wrong();
+            btn.disabled = false;
+            btn.textContent = '🚀 Đăng Nhập';
+            return;
+          }
+        } else {
+          usedCloudRpc = true;
+          authedPlayer = data.player;
+          cloudEnrolls = data.enrollments || [];
         }
-        authedPlayer = data.player;
-        cloudEnrolls = data.enrollments || [];
       }
     } catch (e) {
       console.warn('Cloud login RPC fallback to local:', e);
     }
   }
 
-  // 2. Graceful Local / Pre-Migration Fallback for the 4 built-in member accounts
+  // 2. Graceful Local / Pre-Migration Fallback for built-in + locally registered accounts
   if (!usedCloudRpc) {
-    const acc = BUILTIN_ACCOUNTS.find(a =>
-      a.username.toLowerCase() === ident ||
-      a.handle.toLowerCase() === ident ||
-      a.mssv === ident
-    );
+    const acc = findLocalAccountByIdent(ident);
     if (!acc) {
       setAuthError('Tài khoản hoặc mật khẩu không đúng! Vui lòng kiểm tra lại.');
       SFX.wrong();
@@ -10013,8 +10234,8 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
       return;
     }
     const localMeta = readAccountMeta(acc.handle);
-    const expectedPass = localMeta.localPass || acc.defaultPass;
-    if (password !== expectedPass) {
+    const expectedPass = localMeta.localPass || acc.localPass || acc.defaultPass;
+    if (!expectedPass || password !== expectedPass) {
       setAuthError('Tài khoản hoặc mật khẩu không đúng! Vui lòng kiểm tra lại.');
       SFX.wrong();
       btn.disabled = false;
@@ -10023,11 +10244,11 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
     }
     authedPlayer = {
       handle: acc.handle,
-      username: acc.username,
-      display_name: localMeta.displayName || acc.displayName,
-      mssv: acc.mssv,
-      member_preset: acc.preset,
-      default_course_slug: localMeta.courseSlug || acc.defaultCourse,
+      username: acc.username || acc.handle,
+      display_name: localMeta.displayName || acc.displayName || acc.username,
+      mssv: acc.mssv || '',
+      member_preset: acc.preset || 'custom',
+      default_course_slug: localMeta.courseSlug || acc.defaultCourse || FREE_ROAM_SLUG,
       avatar_cfg: localMeta.avatarCfg,
       first_login_done: Boolean(localMeta.firstLoginDone)
     };
@@ -10039,13 +10260,14 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
     ? { ...getDefaultHeroCfg(authedPlayer.member_preset), ...authedPlayer.avatar_cfg }
     : localMeta.avatarCfg;
   const firstLoginDone = Boolean(authedPlayer.first_login_done || localMeta.firstLoginDone);
+  const resolvedSlug = localMeta.courseSlug || authedPlayer.default_course_slug || (BUILTIN_ACCOUNTS.some(b => b.handle === authedPlayer.handle) ? (authedPlayer.member_preset + '_hrm') : FREE_ROAM_SLUG);
 
   profile.handle = authedPlayer.handle;
   profile.username = authedPlayer.username || authedPlayer.handle;
   profile.mssv = authedPlayer.mssv || localMeta.mssv || '';
-  profile.displayName = authedPlayer.display_name || localMeta.displayName;
-  profile.preset = authedPlayer.member_preset || authedPlayer.handle;
-  profile.courseSlug = localMeta.courseSlug || authedPlayer.default_course_slug || (profile.preset + '_hrm');
+  profile.displayName = authedPlayer.display_name || localMeta.displayName || authedPlayer.username;
+  profile.preset = authedPlayer.member_preset || 'custom';
+  profile.courseSlug = resolvedSlug;
   profile.avatarCfg = effectiveSkin;
   profile.firstLoginDone = firstLoginDone;
   profile.roomCode = (roomCode || profile.roomCode || 'SGU-TEAM15').trim().toUpperCase();
@@ -10082,12 +10304,153 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
   }
 
   // First-time login? Open Character Skin Studio automatically!
+  const needsBranch = !localMeta.branchPickedDone && !BUILTIN_ACCOUNTS.some(b => b.handle === profile.handle);
   if (!firstLoginDone) {
-    openSkinModal(true);
+    openSkinModal(true, needsBranch);
+  } else if (needsBranch) {
+    openBranchPickerModal(true);
   } else {
-    showZoneToast(`Chào mừng trở lại, ${profile.displayName}! (${getCourse().shortTitle})`);
+    showZoneToast(`Chào mừng trở lại, ${profile.displayName}! (${getBranchShortTitle()})`);
     checkAndShowChangelogModal();
   }
+}
+
+async function performRegister(usernameRaw, password, confirmPassword, remember) {
+  const raw = String(usernameRaw || '').trim();
+  const ident = raw.toLowerCase();
+  if (ident.length < 3 || ident.length > 32) {
+    setAuthError('Tên tài khoản phải dài từ 3 đến 32 ký tự!');
+    SFX.wrong();
+    return;
+  }
+  if (!/^[a-z0-9._-]+$/.test(ident)) {
+    setAuthError('Tài khoản chỉ được gồm chữ không dấu (a-z), số (0-9) và ký tự . _ -');
+    SFX.wrong();
+    return;
+  }
+  if (!password || password.length < 4) {
+    setAuthError('Mật khẩu phải có ít nhất 4 ký tự!');
+    SFX.wrong();
+    return;
+  }
+  if (password !== confirmPassword) {
+    setAuthError('Xác nhận mật khẩu chưa khớp! Vui lòng nhập lại.');
+    SFX.wrong();
+    return;
+  }
+
+  const btn = document.getElementById('btn-reg-submit');
+  btn.disabled = true;
+  btn.textContent = '🔄 Đang tạo tài khoản mới...';
+  setAuthError('');
+
+  let regPlayer = null;
+  let usedCloudRpc = false;
+  const cli = ensureSbClient();
+  if (cli) {
+    try {
+      const { data, error } = await cli.rpc('fn_register_player', {
+        p_username: ident,
+        p_password: password,
+        p_display_name: raw,
+        p_device_label: getDeviceLabel()
+      });
+      if (!error && data && typeof data.ok === 'boolean') {
+        usedCloudRpc = true;
+        if (!data.ok) {
+          setAuthError(data.error || 'Không thể đăng ký tài khoản này!');
+          SFX.wrong();
+          btn.disabled = false;
+          btn.textContent = '✨ Đăng Ký & Chọn Skin!';
+          return;
+        }
+        regPlayer = data.player;
+      }
+    } catch (e) {
+      console.warn('Cloud register RPC fallback to local:', e);
+    }
+  }
+
+  if (!usedCloudRpc) {
+    if (findLocalAccountByIdent(ident)) {
+      setAuthError('Tên tài khoản này đã tồn tại! Vui lòng chọn tên khác.');
+      SFX.wrong();
+      btn.disabled = false;
+      btn.textContent = '✨ Đăng Ký & Chọn Skin!';
+      return;
+    }
+    const defSkin = getDefaultHeroCfg('thong');
+    saveLocalRegAccount({
+      handle: ident,
+      username: ident,
+      displayName: raw,
+      preset: 'custom',
+      defaultCourse: FREE_ROAM_SLUG,
+      localPass: password
+    });
+    regPlayer = {
+      handle: ident,
+      username: ident,
+      display_name: raw,
+      mssv: '',
+      member_preset: 'custom',
+      default_course_slug: FREE_ROAM_SLUG,
+      avatar_cfg: defSkin,
+      first_login_done: false
+    };
+  }
+
+  const defSkin = (regPlayer.avatar_cfg && regPlayer.avatar_cfg.coat)
+    ? { ...getDefaultHeroCfg('thong'), ...regPlayer.avatar_cfg }
+    : getDefaultHeroCfg('thong');
+
+  profile.handle = regPlayer.handle;
+  profile.username = regPlayer.username || regPlayer.handle;
+  profile.mssv = regPlayer.mssv || '';
+  profile.displayName = regPlayer.display_name || raw;
+  profile.preset = regPlayer.member_preset || 'custom';
+  profile.courseSlug = regPlayer.default_course_slug || FREE_ROAM_SLUG;
+  profile.avatarCfg = defSkin;
+  profile.firstLoginDone = false;
+  profile.roomCode = (profile.roomCode || 'SGU-TEAM15').trim().toUpperCase();
+  saveProfile();
+  saveAccountMeta(profile.handle, {
+    handle: profile.handle,
+    username: profile.username,
+    displayName: profile.displayName,
+    preset: profile.preset,
+    courseSlug: profile.courseSlug,
+    avatarCfg: profile.avatarCfg,
+    firstLoginDone: false,
+    branchPickedDone: false,
+    localPass: password
+  });
+
+  const newSessionToken = regPlayer.session_token || generateUuid();
+  if (remember) {
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ handle: profile.handle, roomCode: profile.roomCode, sessionToken: newSessionToken, at: Date.now() }));
+  } else {
+    localStorage.removeItem(SESSION_KEY);
+  }
+
+  save = defaultCourseSave();
+  moveAnim.active = false;
+  cam.snap = true;
+  isLoggedIn = true;
+
+  btn.disabled = false;
+  btn.textContent = '✨ Đăng Ký & Chọn Skin!';
+  closeModal('modal-auth');
+  persistSave(true);
+  startSessionGuard(profile.handle, newSessionToken, true);
+  SFX.win();
+
+  if (profile.supabaseUrl && profile.supabaseKey) {
+    connectMultiplayer();
+  }
+
+  // Step 1 of Onboarding: Choose 16-bit Skin -> Step 2: Choose Learning Branch (or "Không nhánh")!
+  openSkinModal(true, true);
 }
 
 let _changelogCheckedThisSession = false;
@@ -10108,7 +10471,7 @@ function checkAndShowChangelogModal() {
   if (window.compareSemver(window.APP_VERSION, seen) > 0) {
     _changelogCheckedThisSession = true;
     setTimeout(() => {
-      if (isLoggedIn && !skinModalOpen && !battleOpen && !examModalOpen) {
+      if (isLoggedIn && !skinModalOpen && !branchModalOpen && !battleOpen && !examModalOpen) {
         window.openChangelogModal(true);
       }
     }, 350);
@@ -10155,6 +10518,8 @@ async function logoutAccount() {
   }
   closeModal('modal-lobby');
   closeModal('modal-skin');
+  closeModal('modal-branch-picker');
+  branchModalOpen = false;
   openAuthModal();
 }
 
@@ -10167,8 +10532,30 @@ document.getElementById('auth-form').addEventListener('submit', e => {
     document.getElementById('auth-remember').checked
   );
 });
+const _regFormEl = document.getElementById('auth-register-form');
+if (_regFormEl) {
+  _regFormEl.addEventListener('submit', e => {
+    e.preventDefault();
+    performRegister(
+      document.getElementById('reg-username').value,
+      document.getElementById('reg-password').value,
+      document.getElementById('reg-password-confirm').value,
+      document.getElementById('reg-remember').checked
+    );
+  });
+}
 document.getElementById('btn-toggle-pw').addEventListener('click', () => {
   const inp = document.getElementById('auth-password');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+});
+const _tRegPw1 = document.getElementById('btn-toggle-reg-pw');
+if (_tRegPw1) _tRegPw1.addEventListener('click', () => {
+  const inp = document.getElementById('reg-password');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+});
+const _tRegPw2 = document.getElementById('btn-toggle-reg-pw2');
+if (_tRegPw2) _tRegPw2.addEventListener('click', () => {
+  const inp = document.getElementById('reg-password-confirm');
   inp.type = inp.type === 'password' ? 'text' : 'password';
 });
 document.getElementById('btn-logout').addEventListener('click', logoutAccount);
@@ -10439,33 +10826,40 @@ function renderSkinControls() {
   }));
 }
 
-function openSkinModal(isFirstLogin = false) {
+let skinNextOpenBranch = false;
+
+function openSkinModal(isFirstLogin = false, nextOpenBranch = false) {
   skinIsFirstLogin = isFirstLogin;
+  skinNextOpenBranch = Boolean(nextOpenBranch);
   skinModalOpen = true;
   skinDirIdx = 0;
   skinDraft = normalizeSkinDraft({ ...getDefaultHeroCfg(profile.preset), ...(profile.avatarCfg || {}) });
   document.getElementById('skin-display-name').value = profile.displayName;
   document.getElementById('skin-modal-title').textContent = isFirstLogin
-    ? `🎉 Chào Mừng Lần Đầu Đăng Nhập, ${profile.displayName}!`
+    ? (skinNextOpenBranch ? `🎨 Bước 1/2: Tạo Skin 16-Bit Cho ${profile.displayName}!` : `🎉 Chào Mừng Lần Đầu Đăng Nhập, ${profile.displayName}!`)
     : '🎨 Phòng Tùy Chỉnh Skin Nhân Vật 16-Bit (Tủ Đồ Mở Rộng)';
   document.getElementById('skin-modal-sub').textContent = isFirstLogin
-    ? 'Thiết kế ngoại hình riêng của bạn (tóc, mũ, kính, trang phục, cánh/áo choàng...) trước khi vào bản đồ!'
+    ? (skinNextOpenBranch ? 'Tạo diện mạo 16-bit & tên hiển thị của bạn — tiếp theo bạn sẽ chọn Nhánh Học Tập (hoặc Không Nhánh)!' : 'Thiết kế ngoại hình riêng của bạn (tóc, mũ, kính, trang phục, cánh/áo choàng...) trước khi vào bản đồ!')
     : 'Hàng chục nghìn cách phối Skin 16-bit — lưu lên DB và hiển thị trực tiếp cho bạn bè Online!';
   document.getElementById('btn-skin-close').style.display = isFirstLogin ? 'none' : 'inline-flex';
   document.getElementById('btn-skin-skip').style.display = isFirstLogin ? 'inline-flex' : 'none';
+  document.getElementById('btn-skin-skip').textContent = skinNextOpenBranch ? 'Giữ Mặc Định → Chọn Nhánh' : 'Giữ Mặc Định & Vào Game';
+  document.getElementById('btn-skin-save').textContent = skinNextOpenBranch ? '✅ Lưu Skin → Bước 2: Chọn Nhánh!' : '✅ Lưu Skin & Vào Bản Đồ!';
   renderSkinControls();
   renderSkinPreviewFrame();
   openModal('modal-skin');
 }
 
-function closeSkinModal() {
+function closeSkinModal(suppressChangelog = false) {
   skinModalOpen = false;
   closeModal('modal-skin');
-  if (isLoggedIn) checkAndShowChangelogModal();
+  if (isLoggedIn && !suppressChangelog && !branchModalOpen) checkAndShowChangelogModal();
 }
 
 async function commitSkinSelection() {
   const newName = (document.getElementById('skin-display-name').value || '').trim() || profile.displayName;
+  const openBranchAfter = skinNextOpenBranch;
+  skinNextOpenBranch = false;
   profile.displayName = newName;
   profile.avatarCfg = { ...skinDraft };
   profile.firstLoginDone = true;
@@ -10489,7 +10883,7 @@ async function commitSkinSelection() {
     } catch {}
   }
 
-  closeSkinModal();
+  closeSkinModal(openBranchAfter);
   updateHUD();
   broadcastMyState();
   if (rtChannel && onlineConnected) {
@@ -10509,8 +10903,161 @@ async function commitSkinSelection() {
   }
   queueCloudSync();
   SFX.win();
-  showZoneToast(`🎨 Đã lưu Skin mới của ${profile.displayName}!`);
+  if (openBranchAfter) {
+    showZoneToast(`🎨 Đã lưu Skin! Tiếp theo hãy chọn Nhánh Học Tập hoặc Không Nhánh!`);
+    openBranchPickerModal(true);
+  } else {
+    showZoneToast(`🎨 Đã lưu Skin mới của ${profile.displayName}!`);
+  }
 }
+
+// =========================================================================
+// STEP 2 ONBOARDING & ZONE 1 NPC: LEARNING BRANCH PICKER (INCLUDES "KHÔNG NHÁNH")
+// =========================================================================
+let _branchPickerDraft = FREE_ROAM_SLUG;
+let _branchPickerOnboarding = false;
+
+function _mergeSharedCosmeticsIntoSave(prevSave, nextSave) {
+  if (!prevSave || !nextSave) return nextSave;
+  const uniq = (a, b) => [...new Set([...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])])];
+  nextSave.coins = Math.max(Number(prevSave.coins || 0), Number(nextSave.coins || 0));
+  nextSave.ownedPets = uniq(prevSave.ownedPets, nextSave.ownedPets);
+  nextSave.activePet = prevSave.activePet || nextSave.activePet || null;
+  nextSave.ownedAuras = uniq(prevSave.ownedAuras, nextSave.ownedAuras);
+  nextSave.activeAura = prevSave.activeAura || nextSave.activeAura || null;
+  nextSave.ownedMounts = uniq(prevSave.ownedMounts, nextSave.ownedMounts);
+  nextSave.activeMount = prevSave.activeMount || nextSave.activeMount || null;
+  nextSave.ownedTitles = uniq(prevSave.ownedTitles, nextSave.ownedTitles);
+  nextSave.activeTitle = prevSave.activeTitle || nextSave.activeTitle || null;
+  if (prevSave.parkRecords && !nextSave.parkRecords) nextSave.parkRecords = { ...prevSave.parkRecords };
+  return nextSave;
+}
+
+function renderBranchPickerList() {
+  const box = document.getElementById('branch-picker-list');
+  if (!box) return;
+  const freeCard = `
+    <button type="button" class="branch-card free-card ${_branchPickerDraft === FREE_ROAM_SLUG ? 'active' : ''}" data-branch="${FREE_ROAM_SLUG}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <strong style="color:#15803d;font-size:0.94rem;">🌿 Không Nhánh — Chế Độ Tự Do &amp; Giải Trí</strong>
+        <span class="pill" style="font-size:0.72rem;background:#dcfce7;color:#166534;">🎡 Giải Trí</span>
+      </div>
+      <div style="font-size:0.77rem;color:#14532d;margin-top:4px;line-height:1.45;">
+        • Đi vào bụi cỏ <strong>KHÔNG hiện câu hỏi</strong> &amp; <strong>KHÔNG đánh Boss</strong>.<br>
+        • Thoải mái dạo chơi Công Viên SGU Land (14 trò chơi, góc nhìn 1P), nuôi Pet, mua Hào Quang/Xe, chat nhóm &amp; chơi Arcade 2P cùng bạn bè!<br>
+        • Có thể đổi sang bất kỳ nhánh học tập nào sau này tại <strong>NPC Cố Vấn Phân Nhánh (Zone 1)</strong>.
+      </div>
+    </button>
+  `;
+  const courseCards = COURSES.map(c => {
+    const cs = readCourseSave(profile.handle, c.slug);
+    const bCnt = cs ? Object.values(cs.badges || {}).filter(Boolean).length : 0;
+    const qCnt = c.zones.filter(z => !z.isIndoor && !z.isParkZone).reduce((acc, z) => acc + (z.wild?.pool?.length || 0) + (z.boss?.encounters?.length || 0), 0);
+    return `
+      <button type="button" class="branch-card ${_branchPickerDraft === c.slug ? 'active' : ''}" data-branch="${c.slug}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <strong style="font-size:0.9rem;">📘 ${esc(c.title)}</strong>
+          <span class="pill" style="font-size:0.72rem;background:${bCnt === 6 ? '#bbf7d0' : '#fef08a'};">🏅 ${bCnt}/6</span>
+        </div>
+        <div style="font-size:0.75rem;color:#475569;margin-top:3px;">${esc(c.description)}</div>
+        <div style="font-size:0.72rem;color:#1d4ed8;font-weight:800;margin-top:3px;">• 6 Vùng • ${qCnt} Thử thách LIVE • Đánh Boss &amp; Săn Huy Hiệu • ${c.docs.length} Tệp Code &amp; ERD</div>
+      </button>
+    `;
+  }).join('');
+
+  box.innerHTML = freeCard + courseCards;
+  box.querySelectorAll('.branch-card').forEach(btn => btn.addEventListener('click', () => {
+    _branchPickerDraft = btn.dataset.branch;
+    SFX.step();
+    renderBranchPickerList();
+  }));
+}
+
+window.openBranchPickerModal = function (isOnboarding = false) {
+  _branchPickerOnboarding = Boolean(isOnboarding);
+  _branchPickerDraft = profile.courseSlug || FREE_ROAM_SLUG;
+  branchModalOpen = true;
+  clearAutoPath();
+  const titleEl = document.getElementById('branch-modal-title');
+  const subEl = document.getElementById('branch-modal-sub');
+  const closeBtn = document.getElementById('btn-branch-close');
+  const cancelBtn = document.getElementById('btn-branch-cancel');
+  const confirmBtn = document.getElementById('btn-branch-confirm');
+  if (titleEl) titleEl.textContent = isOnboarding
+    ? '🧭 Bước 2/2: Chọn Nhánh Học Tập Hoặc "Không Nhánh"'
+    : '🧭 Cố Vấn Phân Nhánh — Chọn / Thay Đổi Nhánh Học Tập';
+  if (subEl) subEl.textContent = isOnboarding
+    ? 'Chọn 1 nhánh ôn tập nếu bạn muốn săn quái bụi cỏ & đánh Boss, hoặc chọn "Không nhánh" để vào chơi giải trí tự do!'
+    : `Nhánh hiện tại của bạn: ${getBranchShortTitle()} — Đổi nhánh bất cứ lúc nào mà vẫn giữ nguyên Skin, Xu, Pet & Phương Tiện!`;
+  if (closeBtn) closeBtn.style.display = isOnboarding ? 'none' : 'inline-flex';
+  if (cancelBtn) cancelBtn.style.display = isOnboarding ? 'none' : 'inline-flex';
+  if (confirmBtn) confirmBtn.textContent = isOnboarding ? '✅ Xác Nhận & Vào Thế Giới!' : '✅ Đổi Sang Nhánh Này!';
+  renderBranchPickerList();
+  openModal('modal-branch-picker');
+};
+
+window.closeBranchPickerModal = function () {
+  if (_branchPickerOnboarding) return;
+  branchModalOpen = false;
+  closeModal('modal-branch-picker');
+};
+
+async function commitBranchSelection() {
+  const wasOnboarding = _branchPickerOnboarding;
+  const prevSave = save ? { ...save } : null;
+  const stayInZone1 = !wasOnboarding && prevSave && prevSave.zoneId === 1;
+  const keepX = prevSave ? prevSave.px : 12;
+  const keepY = prevSave ? prevSave.py : 7;
+  const keepDir = prevSave ? prevSave.dir : 'down';
+
+  profile.courseSlug = _branchPickerDraft || FREE_ROAM_SLUG;
+  saveProfile();
+  saveAccountMeta(profile.handle, {
+    courseSlug: profile.courseSlug,
+    branchPickedDone: true
+  });
+
+  // Persist branch selection on Supabase if migration 05 is installed
+  const cli = ensureSbClient();
+  if (cli) {
+    try {
+      await cli.rpc('fn_set_player_branch', {
+        p_handle: profile.handle,
+        p_course_slug: profile.courseSlug
+      });
+    } catch {}
+  }
+
+  let nextSave = readCourseSave(profile.handle, profile.courseSlug) || defaultCourseSave();
+  nextSave = _mergeSharedCosmeticsIntoSave(prevSave, nextSave);
+  if (stayInZone1) {
+    nextSave.zoneId = 1; nextSave.px = keepX; nextSave.py = keepY; nextSave.dir = keepDir;
+  } else if (wasOnboarding && isNoBranchMode(profile.courseSlug)) {
+    // Spawn Free-Roam new accounts right in Zone 1 boulevard near Branch Guide & SGU Land gate!
+    nextSave.zoneId = 1; nextSave.px = 12; nextSave.py = 7; nextSave.dir = 'right';
+    nextSave.metProfIntro = true;
+  }
+  save = nextSave;
+  moveAnim.active = false;
+  cam.snap = true;
+  _branchPickerOnboarding = false;
+  branchModalOpen = false;
+  closeModal('modal-branch-picker');
+  persistSave(true);
+  broadcastMyState();
+  if (typeof BGM !== 'undefined' && bgmOn) BGM.syncContext({ z: getZone(), battleOpen, btl, examModalOpen, dn: getDayNightState() });
+  SFX.win();
+
+  if (isNoBranchMode()) {
+    showZoneToast('🌿 Đã chọn Không Nhánh (Tự Do)! Đi bụi cỏ không hiện câu hỏi & không đánh Boss.');
+  } else {
+    showZoneToast(`📘 Đã chuyển sang nhánh: ${getBranchShortTitle()}!`);
+  }
+  if (wasOnboarding) checkAndShowChangelogModal();
+}
+
+const _branchConfirmBtn = document.getElementById('btn-branch-confirm');
+if (_branchConfirmBtn) _branchConfirmBtn.addEventListener('click', commitBranchSelection);
 
 document.getElementById('btn-skin').addEventListener('click', () => openSkinModal(false));
 document.getElementById('hudHeroIcon').addEventListener('click', () => openSkinModal(false));
@@ -10597,10 +11144,19 @@ function openLobbyModal() {
 
 function renderLobbyCourses() {
   const cw = document.getElementById('lb-courses');
-  cw.innerHTML = COURSES.map(c => {
+  const freeCard = `
+    <button type="button" class="course-card ${lobbyCourse === FREE_ROAM_SLUG ? 'active' : ''}" data-course="${FREE_ROAM_SLUG}" style="${lobbyCourse === FREE_ROAM_SLUG ? 'background:#bbf7d0;border-color:#15803d;' : 'background:#f0fdf4;'}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <strong style="color:#15803d;">🌿 Không Nhánh — Chế Độ Tự Do &amp; Giải Trí</strong>
+        <span class="pill" style="font-size:0.72rem;background:#dcfce7;color:#166534;">🎡 Free Roam</span>
+      </div>
+      <div style="font-size:0.75rem;color:#166534;margin-top:3px;">Đi vào bụi cỏ không hiện câu hỏi &amp; không đánh Boss — chỉ dạo chơi Công viên SGU Land, nuôi Pet, chơi Mini-Game &amp; chat nhóm!</div>
+    </button>
+  `;
+  cw.innerHTML = freeCard + COURSES.map(c => {
     const cs = readCourseSave(profile.handle, c.slug);
     const bCnt = cs ? Object.values(cs.badges || {}).filter(Boolean).length : 0;
-    const qCnt = c.zones.filter(z => !z.isIndoor).reduce((acc, z) => acc + (z.wild?.pool?.length || 0) + (z.boss?.encounters?.length || 0), 0);
+    const qCnt = c.zones.filter(z => !z.isIndoor && !z.isParkZone).reduce((acc, z) => acc + (z.wild?.pool?.length || 0) + (z.boss?.encounters?.length || 0), 0);
     return `
       <button type="button" class="course-card ${lobbyCourse === c.slug ? 'active' : ''}" data-course="${c.slug}">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
@@ -10619,6 +11175,7 @@ function renderLobbyCourses() {
 }
 
 async function applyLobbyAndStart(goOnline) {
+  const prevSave = save ? { ...save } : null;
   const disp = (document.getElementById('lb-name').value || '').trim() || profile.displayName;
   profile.displayName = disp;
   profile.courseSlug = lobbyCourse;
@@ -10626,14 +11183,19 @@ async function applyLobbyAndStart(goOnline) {
   profile.supabaseUrl = (document.getElementById('lb-sb-url').value || '').trim();
   profile.supabaseKey = (document.getElementById('lb-sb-key').value || '').trim();
   saveProfile();
-  saveAccountMeta(profile.handle, { displayName: profile.displayName, courseSlug: profile.courseSlug });
+  saveAccountMeta(profile.handle, { displayName: profile.displayName, courseSlug: profile.courseSlug, branchPickedDone: true });
 
-  save = readCourseSave(profile.handle, profile.courseSlug) || defaultCourseSave();
+  const cli = ensureSbClient();
+  if (cli) {
+    try { await cli.rpc('fn_set_player_branch', { p_handle: profile.handle, p_course_slug: profile.courseSlug }); } catch {}
+  }
+
+  save = _mergeSharedCosmeticsIntoSave(prevSave, readCourseSave(profile.handle, profile.courseSlug) || defaultCourseSave());
   moveAnim.active = false; cam.snap = true;
   closeModal('modal-lobby');
-  persistSave(false);
+  persistSave(true);
   SFX.learn();
-  showZoneToast(`${getCourse().shortTitle} • ${getZone().name}`);
+  showZoneToast(`${getBranchShortTitle()} • ${getZone().name}`);
 
   if (goOnline && profile.supabaseUrl && profile.supabaseKey) {
     await connectMultiplayer();
@@ -10673,9 +11235,10 @@ document.getElementById('btn-change-pw').addEventListener('click', async () => {
     } catch {}
   }
   if (!cloudHandled) {
-    const acc = BUILTIN_ACCOUNTS.find(a => a.handle === profile.handle);
+    const acc = findLocalAccountByIdent(profile.handle);
     const meta = readAccountMeta(profile.handle);
-    if (oldPw !== (meta.localPass || acc.defaultPass)) {
+    const curPass = meta.localPass || (acc && (acc.localPass || acc.defaultPass));
+    if (!curPass || oldPw !== curPass) {
       msgEl.style.color = '#be123c';
       msgEl.textContent = '⚠️ Mật khẩu hiện tại không đúng!';
       SFX.wrong();
@@ -10683,6 +11246,8 @@ document.getElementById('btn-change-pw').addEventListener('click', async () => {
     }
   }
   saveAccountMeta(profile.handle, { localPass: newPw });
+  const localReg = readLocalRegAccounts().find(a => a.handle === profile.handle);
+  if (localReg) saveLocalRegAccount({ ...localReg, localPass: newPw });
   document.getElementById('pw-old').value = '';
   document.getElementById('pw-new').value = '';
   msgEl.style.color = '#15803d';
@@ -10716,6 +11281,7 @@ function getLeaderboardAvatarUrl(row) {
 }
 
 function getCourseLabel(slug) {
+  if (isNoBranchMode(slug)) return '🌿 Không Nhánh';
   const c = COURSES.find(x => x.slug === slug);
   return c ? c.shortTitle : slug;
 }
@@ -10886,15 +11452,16 @@ setTimeout(async () => {
     const rawSess = localStorage.getItem(SESSION_KEY);
     if (rawSess) {
       const sess = JSON.parse(rawSess);
-      const acc = BUILTIN_ACCOUNTS.find(a => a.handle === sess.handle);
-      if (acc) {
-        const meta = readAccountMeta(acc.handle);
-        profile.handle = acc.handle;
-        profile.username = acc.username;
-        profile.mssv = acc.mssv;
-        profile.displayName = meta.displayName || acc.displayName;
-        profile.preset = acc.preset;
-        profile.courseSlug = meta.courseSlug || acc.defaultCourse;
+      const sessHandle = String(sess.handle || '').trim().toLowerCase();
+      if (sessHandle) {
+        const acc = findLocalAccountByIdent(sessHandle);
+        const meta = readAccountMeta(sessHandle);
+        profile.handle = sessHandle;
+        profile.username = (acc && acc.username) || meta.username || sessHandle;
+        profile.mssv = (acc && acc.mssv) || meta.mssv || '';
+        profile.displayName = meta.displayName || (acc && acc.displayName) || sessHandle;
+        profile.preset = (acc && acc.preset) || meta.preset || 'custom';
+        profile.courseSlug = meta.courseSlug || (acc && acc.defaultCourse) || FREE_ROAM_SLUG;
         profile.avatarCfg = meta.avatarCfg;
         profile.firstLoginDone = Boolean(meta.firstLoginDone);
         if (sess.roomCode) profile.roomCode = sess.roomCode;
@@ -10904,12 +11471,12 @@ setTimeout(async () => {
         const cli = ensureSbClient();
         if (cli && sess.sessionToken) {
           try {
-            const { data: chk } = await _rpcWithTimeout(cli.rpc('fn_check_session', { p_handle: acc.handle, p_session_token: sess.sessionToken }), 3500);
+            const { data: chk } = await _rpcWithTimeout(cli.rpc('fn_check_session', { p_handle: profile.handle, p_session_token: sess.sessionToken }), 3500);
             if (chk && chk.kicked) {
               localStorage.removeItem(SESSION_KEY);
               try { persistSave(false); } catch {}
               openAuthModal();
-              setAuthError(`Tài khoản "${acc.username}" vừa đăng nhập trên ${chk.new_device || 'thiết bị khác'}. Vui lòng đăng nhập lại nếu bạn muốn chuyển phiên sang máy này!`);
+              setAuthError(`Tài khoản "${profile.username}" vừa đăng nhập trên ${chk.new_device || 'thiết bị khác'}. Vui lòng đăng nhập lại nếu bạn muốn chuyển phiên sang máy này!`);
               return;
             }
           } catch {}
@@ -10919,7 +11486,7 @@ setTimeout(async () => {
         let freshToken = generateUuid();
         if (cli) {
           try {
-            const { data: clm } = await _rpcWithTimeout(cli.rpc('fn_claim_session', { p_handle: acc.handle, p_device_label: getDeviceLabel() }), 3500);
+            const { data: clm } = await _rpcWithTimeout(cli.rpc('fn_claim_session', { p_handle: profile.handle, p_device_label: getDeviceLabel() }), 3500);
             if (clm && clm.ok && clm.session_token) freshToken = clm.session_token;
           } catch {}
         }
@@ -10931,8 +11498,10 @@ setTimeout(async () => {
         startSessionGuard(profile.handle, freshToken, true);
         pullCloudAccountState(profile.handle, true);
         if (profile.supabaseUrl && profile.supabaseKey) connectMultiplayer();
-        if (!profile.firstLoginDone) openSkinModal(true);
-        else showZoneToast(`Chào mừng trở lại, ${profile.displayName}! (${getCourse().shortTitle})`);
+        const needsBranch = !meta.branchPickedDone && !BUILTIN_ACCOUNTS.some(b => b.handle === profile.handle);
+        if (!profile.firstLoginDone) openSkinModal(true, needsBranch);
+        else if (needsBranch) openBranchPickerModal(true);
+        else showZoneToast(`Chào mừng trở lại, ${profile.displayName}! (${getBranchShortTitle()})`);
         return;
       }
     }

@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.10.2';
+  const APP_VERSION = '0.11.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.11.0',
+      date: '04/12/2026',
+      title: '✨ Đăng Ký Tài Khoản Mới (Skin → Chọn Nhánh / Không Nhánh) + NPC Cố Vấn Phân Nhánh Tại Zone 1!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: '✨ Thêm tab & nút [✨ Đăng Ký] ngay trên màn hình Đăng Nhập (nhập Tài khoản, Mật khẩu, Xác nhận mật khẩu), kèm file SQL migration 05_register_and_branch.sql (bcrypt trên Supabase + tự động hỗ trợ fallback cục bộ nếu chưa chạy SQL)!' },
+        { tag: 'MỚI', text: '🎨🧭 Luồng khởi tạo 2 bước cho tài khoản mới: Bước 1 tự thiết kế Skin 16-bit & tên hiển thị → Bước 2 chọn 1 trong 4 Nhánh Học Tập (Thông / Hải / Bảo / Kiên) hoặc chọn "🌿 Không Nhánh (Chế Độ Tự Do & Giải Trí)"!' },
+        { tag: 'MỚI', text: '🌿 Chế độ "Không Nhánh" (free_roam): đi vào bụi cỏ cao KHÔNG hiện câu hỏi và KHÔNG được đánh Boss — thoải mái dạo chơi Công Viên SGU Land, nuôi Pet, mua Hào Quang/Xe & chơi Mini-Game cùng bạn bè!' },
+        { tag: 'MỚI', text: '🧭 Thêm NPC [Cố Vấn Phân Nhánh] ngay mặt tiền đại lộ chính Zone 1 (vị trí x=13, y=6) cho phép chọn hoặc đổi nhánh học tập / chuyển qua lại chế độ Không Nhánh bất cứ lúc nào mà vẫn giữ nguyên Skin, Xu, Pet & Phương tiện!' }
+      ]
+    },
     {
       version: '0.10.2',
       date: '04/12/2026',
       title: '🎨 1P POV Pixel Y Hệt Game Gốc (SNES Mode-7 + Sprite Thật 27 Công Trình), Đồng Bộ Thời Tiết & Sáng/Tối Bình Minh-Hoàng Hôn + Sửa Triệt Để Lag Ngựa Gỗ!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: '🎨 Nâng cấp toàn bộ thế giới 1P POV dùng 100% ĐỒ HỌA PIXEL GỐC CỦA GAME: mặt đất SNES Mode-7 dệt trực tiếp từng pixel từ bản đồ Zone 95 (cỏ, lối đi, nước hồ nhấp nhô, hoa sen, sân xe điện 12×7), toàn bộ 27 công trình chụp sống từ pixel-art gốc (Đu Quay, Tháp Rơi, Ngựa Gỗ, Tàu Cướp Biển, Nhà Ma, Bar Club, 7 gian hàng...), cây cối, cột đèn phát sáng ban đêm và nhân vật bạn bè xoay đúng hướng mặt/lưng/nghiêng!' },
         { tag: 'MỚI', text: '🌅🌧️ Đồng bộ hoàn toàn bầu trời, ánh sáng, mây, mặt trời/trăng/sao & đèn lồng trong góc nhìn 1P theo THỜI GIAN THẬT hoặc nút chỉnh giờ (🌅 Bình Minh, ☀️ Sáng, 🌇 Hoàng Hôn, 🌙 Đêm) và THỜI TIẾT THẬT của Zone 95 (☀️ Nắng, 🌧️ Mưa rơi, ❄️ Tuyết rơi, ⛈️ Giông sét chớp pixel)!' },
