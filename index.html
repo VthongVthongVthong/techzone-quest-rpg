@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.14.9-mx99jw02" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.9-mx99jw02" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.9-mx99jw02" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.9-mx99jw02" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.9-mx99jw02" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.9-mx99jw02" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.9-mx99jw02" />
+  <link rel="manifest" href="./manifest.json?v=0.14.10-mx99mw4l" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.10-mx99mw4l" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.10-mx99mw4l" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.10-mx99mw4l" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.10-mx99mw4l" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.10-mx99mw4l" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.10-mx99mw4l" />
   <script>
-    window.APP_BUILD_ID = "0.14.9-mx99jw02";
+    window.APP_BUILD_ID = "0.14.10-mx99mw4l";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3324,17 +3324,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.14.9-mx99jw02 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.14.10-mx99mw4l so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.14.9-mx99jw02"></script>
-<script src="./courses_data.js?v=0.14.9-mx99jw02"></script>
-<script src="./exam_bank.js?v=0.14.9-mx99jw02"></script>
-<script src="./member_db_guides.js?v=0.14.9-mx99jw02"></script>
-<script src="./code_previews.js?v=0.14.9-mx99jw02"></script>
-<script src="./changelog_data.js?v=0.14.9-mx99jw02"></script>
-<script src="./world_map_ui.js?v=0.14.9-mx99jw02"></script>
-<script src="./locate_files.js?v=0.14.9-mx99jw02"></script>
-<script src="./cloze_bank.js?v=0.14.9-mx99jw02"></script>
+<script src="./config.js?v=0.14.10-mx99mw4l"></script>
+<script src="./courses_data.js?v=0.14.10-mx99mw4l"></script>
+<script src="./exam_bank.js?v=0.14.10-mx99mw4l"></script>
+<script src="./member_db_guides.js?v=0.14.10-mx99mw4l"></script>
+<script src="./code_previews.js?v=0.14.10-mx99mw4l"></script>
+<script src="./changelog_data.js?v=0.14.10-mx99mw4l"></script>
+<script src="./world_map_ui.js?v=0.14.10-mx99mw4l"></script>
+<script src="./locate_files.js?v=0.14.10-mx99mw4l"></script>
+<script src="./cloze_bank.js?v=0.14.10-mx99mw4l"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -9021,11 +9021,11 @@ function interactFront() {
       const mountSt = z.structures.find(st => st.kind === 'shop_mount' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (mountSt) { warpToZone(96, 6, 8, 'up'); return; }
       const parkGateSt = z.structures.find(st => st.kind === 'park_gate' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
-      if (parkGateSt) { warpToZone(95, 32, 37, 'up'); return; }
+      if (parkGateSt) { warpToZone(95, z.id === 89 ? 2 : 32, z.id === 89 ? 33 : 37, z.id === 89 ? 'right' : 'up'); return; }
       const cityGateSt = z.structures.find(st => st.kind === 'city_gate' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (cityGateSt) { warpToZone(89, z.id === 95 ? 41 : 21, z.id === 95 ? 16 : 2, z.id === 95 ? 'left' : 'down'); return; }
       const cityHomeGateSt = z.structures.find(st => st.kind === 'city_home_gate' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
-      if (cityHomeGateSt) { window.visitingHome = null; warpToZone(90, 11, 15, 'up'); return; }
+      if (cityHomeGateSt) { window.visitingHome = null; warpToZone(90, 21, 7, 'left'); return; }
       const myHouseSt = z.structures.find(st => st.kind === 'my_home_house' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (myHouseSt) { warpToZone(91, 7, 10, 'up'); return; }
       const cityShopSt = z.structures.find(st => ['city_furniture_shop', 'city_market_stall', 'city_tool_shop', 'city_cafe'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
@@ -9174,7 +9174,7 @@ cv.addEventListener('click', e => {
     const ty = hitCitySt.doorY ?? (hitCitySt.y + hitCitySt.h - 1);
     const runCityAct = () => {
       if (hitCitySt.kind === 'city_gate') warpToZone(89, z.id === 95 ? 41 : 21, z.id === 95 ? 16 : 2, z.id === 95 ? 'left' : 'down');
-      else if (hitCitySt.kind === 'city_home_gate') { window.visitingHome = null; warpToZone(90, 11, 15, 'up'); }
+      else if (hitCitySt.kind === 'city_home_gate') { window.visitingHome = null; warpToZone(90, 21, 7, 'left'); }
       else if (hitCitySt.kind === 'my_home_house') warpToZone(91, 7, 10, 'up');
       else if (hitCitySt.kind === 'city_furniture_shop' && typeof openCityFurnitureShop === 'function') openCityFurnitureShop('indoor');
       else if (hitCitySt.kind === 'city_market_stall' && typeof openCityMarketStall === 'function') openCityMarketStall();
@@ -9812,23 +9812,36 @@ function drawWorld(dt60 = 1) {
     }
     if (z.isHomeGarden && typeof drawHomeGardenExtras === 'function') drawHomeGardenExtras(ctx, z, ox, oy, tick, TILE);
     if (z.structures) z.structures.forEach(st => { if (st.walkable) drawStructure(ctx, st, st.x * TILE - ox, st.y * TILE - oy, tick, m.ready); });
-    // Visible glowing West Return Gate indicator for outdoor warps back to previous Zone
+    // Visible glowing Road Exit Gate indicators on ALL 4 outdoor map borders (N / S / W / E)!
     if (z.warps) {
+      const drawnBorders = new Set();
       z.warps.forEach(wp => {
-        if (wp.x === 0) {
-          const wx = wp.x * TILE - ox, wy = wp.y * TILE - oy;
-          const pulse = 0.5 + 0.4 * Math.sin(tick * 0.12);
-          ctx.save();
-          ctx.fillStyle = `rgba(56, 189, 248, ${(0.22 + pulse * 0.25).toFixed(2)})`;
-          ctx.fillRect(wx + 2, wy + 2, TILE - 4, TILE - 4);
-          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
-          ctx.strokeRect(wx + 2, wy + 2, TILE - 4, TILE - 4);
-          ctx.fillStyle = '#0f172a'; ctx.fillRect(wx + 2, wy - 15, 44, 14);
-          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(wx + 2, wy - 15, 44, 14);
-          ctx.fillStyle = '#fef08a'; ctx.font = '900 9px Segoe UI'; ctx.textAlign = 'left';
-          ctx.fillText(`◀ Z${wp.toZone}`, wx + 6, wy - 5);
-          ctx.restore();
+        const onW = wp.x === 0, onE = wp.x === cols - 1, onN = wp.y === 0, onS = wp.y === rows - 1;
+        if (!onW && !onE && !onN && !onS) return;
+        if (isNoBranchMode() && !FREE_ROAM_ALLOWED_ZONES.has(wp.toZone)) return;
+        const wx = wp.x * TILE - ox, wy = wp.y * TILE - oy;
+        const pulse = 0.5 + 0.4 * Math.sin(tick * 0.12);
+        ctx.save();
+        ctx.fillStyle = `rgba(56, 189, 248, ${(0.22 + pulse * 0.25).toFixed(2)})`;
+        ctx.fillRect(wx + 2, wy + 2, TILE - 4, TILE - 4);
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+        ctx.strokeRect(wx + 2, wy + 2, TILE - 4, TILE - 4);
+        const grpKey = `${onW ? 'W' : (onE ? 'E' : (onN ? 'N' : 'S'))}_${wp.toZone}`;
+        if (!drawnBorders.has(grpKey)) {
+          drawnBorders.add(grpKey);
+          const arrow = onW ? '◀ ' : (onE ? '▶ ' : (onN ? '▲ ' : '▼ '));
+          const dest = wp.toZone === 89 ? 'TP SGU' : (wp.toZone === 90 ? 'NHÀ TÔI' : (wp.toZone === 95 ? 'SGU LAND' : `Z${wp.toZone}`));
+          const txt = arrow + dest;
+          ctx.font = '900 9px Segoe UI';
+          const tw = Math.max(46, Math.ceil(ctx.measureText(txt).width) + 10);
+          const lx = onE ? (wx + TILE - tw - 2) : (onW ? (wx + 2) : Math.round(wx + 16 - tw / 2));
+          const ly = onN ? (wy + TILE + 3) : (wy - 16);
+          ctx.fillStyle = '#0f172a'; ctx.fillRect(lx, ly, tw, 15);
+          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(lx, ly, tw, 15);
+          ctx.fillStyle = '#fef08a'; ctx.textAlign = 'center';
+          ctx.fillText(txt, lx + tw / 2, ly + 11);
         }
+        ctx.restore();
       });
     }
     for (let r = startR; r <= endR; r++) for (let c = startC; c <= endC; c++) {
@@ -27221,29 +27234,26 @@ function buildSguCityMap() {
 
 function buildHomeGardenMap() {
   // 24x18 cozy personal garden: House at North-Center, Fertile Farm Field ('D') on West, Decor Lawn on East!
+  // EAST Exit Road (x=23, y=7..8) leads straight EAST to 🏙️ SGU City — matching World Map 100%!
   const W = 24, H = 18;
   const g = Array.from({ length: H }, () => Array(W).fill('.'));
   const put = (x, y, ch) => { if (x >= 0 && x < W && y >= 0 && y < H) g[y][x] = ch; };
   const fill = (x1, y1, x2, y2, ch) => { for (let y = y1; y <= y2; y++) for (let x = x1; x <= x2; x++) put(x, y, ch); };
 
-  // Lush fence/tree border
+  // Lush fence/tree border all around
   for (let x = 0; x < W; x++) { put(x, 0, '#'); put(x, H - 1, '#'); }
   for (let y = 0; y < H; y++) { put(0, y, '#'); put(W - 1, y, '#'); }
 
-  // Paved stone walkway from front house door (11..12, 6) straight down to South Exit Gate (11..12, 17)
-  fill(11, 6, 12, H - 1, '=');
-  // Cross walkway to farm field & east lawn
-  fill(3, 7, 20, 7, '=');
+  // Paved stone walkway from front house door (11..12, 6) down to cross-avenue (y=7..8) and straight EAST to TP SGU!
+  fill(11, 6, 12, 8, '=');
+  fill(3, 7, W - 1, 8, '=');
 
-  // Fertile Farm Field ('D') on West Yard: 7x7 = 49 farmable rice tiles! (x=3..9, y=9..15)
-  fill(3, 9, 9, 15, 'D');
+  // Fertile Farm Field ('D') on West Yard: 7x7 = 49 farmable rice tiles! (x=3..9, y=10..16)
+  fill(3, 10, 9, 16, 'D');
 
-  // Pretty border flowers around house
+  // Pretty border flowers & gate lamps flanking the East Road Exit!
   put(7, 5, 'F'); put(8, 5, 'F'); put(15, 5, 'F'); put(16, 5, 'F');
-  put(10, 16, 'L'); put(13, 16, 'L');
-
-  // Open South Gate back to SGU City (x=11..12, y=17)
-  put(11, H - 1, '='); put(12, H - 1, '=');
+  put(21, 6, 'L'); put(21, 9, 'L');
   return g.map(r => r.join(''));
 }
 
@@ -27277,14 +27287,14 @@ const SGU_CITY_ZONE_TEMPLATE = {
     { kind: 'vending',             x: 30, y: 25, w: 1, h: 2 }
   ],
   warps: [
-    { x: 21, y: 0,  toZone: 1,  toX: 33, toY: 33, toDir: 'up',    label: 'Về Zone 1 (Sảnh Chính)' },
+    { x: 21, y: 0,  toZone: 1,  toX: 32, toY: 33, toDir: 'up',    label: 'Về Zone 1 (Sảnh Chính)' },
     { x: 22, y: 0,  toZone: 1,  toX: 33, toY: 33, toDir: 'up',    label: 'Về Zone 1 (Sảnh Chính)' },
-    { x: 42, y: 16, toZone: 95, toX: 26, toY: 38, toDir: 'up',    label: 'Sang Công Viên SGU Land' },
-    { x: 43, y: 16, toZone: 95, toX: 26, toY: 38, toDir: 'up',    label: 'Sang Công Viên SGU Land' },
-    { x: 39, y: 14, toZone: 95, toX: 26, toY: 38, toDir: 'up',    label: 'Sang Công Viên SGU Land' },
-    { x: 0,  y: 16, toZone: 90, toX: 11, toY: 15, toDir: 'up',    label: 'Về Khu Vườn Nhà Tôi' },
-    { x: 1,  y: 16, toZone: 90, toX: 11, toY: 15, toDir: 'up',    label: 'Về Khu Vườn Nhà Tôi' },
-    { x: 5,  y: 14, toZone: 90, toX: 11, toY: 15, toDir: 'up',    label: 'Về Khu Vườn Nhà Tôi' },
+    { x: 42, y: 16, toZone: 95, toX: 2,  toY: 33, toDir: 'right', label: 'Sang Công Viên SGU Land' },
+    { x: 43, y: 16, toZone: 95, toX: 2,  toY: 33, toDir: 'right', label: 'Sang Công Viên SGU Land' },
+    { x: 39, y: 14, toZone: 95, toX: 2,  toY: 33, toDir: 'right', label: 'Sang Công Viên SGU Land' },
+    { x: 0,  y: 16, toZone: 90, toX: 21, toY: 7,  toDir: 'left',  label: 'Về Khu Vườn Nhà Tôi' },
+    { x: 1,  y: 16, toZone: 90, toX: 21, toY: 7,  toDir: 'left',  label: 'Về Khu Vườn Nhà Tôi' },
+    { x: 5,  y: 14, toZone: 90, toX: 21, toY: 7,  toDir: 'left',  label: 'Về Khu Vườn Nhà Tôi' },
     { x: 7,  y: 22, toZone: 98, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Pet Shop SGU' },
     { x: 12, y: 22, toZone: 97, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Tiệm Hào Quang' },
     { x: 32, y: 22, toZone: 96, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Tiệm Phương Tiện' }
@@ -27337,16 +27347,16 @@ const SGU_HOME_GARDEN_TEMPLATE = {
   biome: 'meadow',
   theme: { grass1: '#4ade80', grass2: '#22c55e', path1: '#fde68a', path2: '#fcd34d', tree1: '#15803d', tree2: '#22c55e', trunk: '#78350f', accent: '#f59e0b' },
   particle: 'leaf',
-  spawn: { x: 11, y: 14 },
+  spawn: { x: 12, y: 8 },
   map: buildHomeGardenMap(),
   structures: [
     { kind: 'my_home_house', x: 9, y: 2, w: 6, h: 4, doorX: 11, doorY: 5 }
   ],
   warps: [
-    { x: 11, y: 5,  toZone: 91, toX: 7,  toY: 10, toDir: 'up',   label: 'Vào Trong Nhà' },
-    { x: 12, y: 5,  toZone: 91, toX: 8,  toY: 10, toDir: 'up',   label: 'Vào Trong Nhà' },
-    { x: 11, y: 17, toZone: 89, toX: 4,  toY: 16, toDir: 'right', label: 'Ra Thành Phố SGU' },
-    { x: 12, y: 17, toZone: 89, toX: 4,  toY: 16, toDir: 'right', label: 'Ra Thành Phố SGU' }
+    { x: 11, y: 5, toZone: 91, toX: 7, toY: 10, toDir: 'up',    label: 'Vào Trong Nhà' },
+    { x: 12, y: 5, toZone: 91, toX: 8, toY: 10, toDir: 'up',    label: 'Vào Trong Nhà' },
+    { x: 23, y: 7, toZone: 89, toX: 2, toY: 16, toDir: 'right', label: 'Sang Thành Phố SGU' },
+    { x: 23, y: 8, toZone: 89, toX: 2, toY: 16, toDir: 'right', label: 'Sang Thành Phố SGU' }
   ],
   npcs: [],
   signText: '🏡 Khu Vườn Nhà Tôi — Dùng Cuốc cày ô đất nâu, trồng Hạt Giống Lúa, gặt lúa mang ra Thành Phố SGU bán lấy Xu & mua đồ trang trí!',
@@ -28667,41 +28677,61 @@ function registerCityHomeChannelEvents(ch) {
     ZONE_TILES[90] = buildZoneTileset(SGU_HOME_GARDEN_TEMPLATE.theme, 'meadow');
   }
 
+  // Helper: carve paved road tiles ('=') safely into a zone map string array!
+  const carveRoad = (z, x1, y1, x2, y2) => {
+    if (!z || !Array.isArray(z.map)) return;
+    for (let y = y1; y <= y2; y++) {
+      if (!z.map[y]) continue;
+      const arr = z.map[y].split('');
+      for (let x = x1; x <= x2; x++) {
+        if (x >= 0 && x < arr.length) arr[x] = '=';
+      }
+      z.map[y] = arr.join('');
+    }
+  };
+
   COURSES.forEach(c => {
     const z1 = c.zones.find(z => z.id === 1);
     if (z1) {
       if (Array.isArray(z1.structures)) {
-        // Align BOTH gates in Zone 1 to match the Pixel World Map:
-        //  - 🏙️ TP SGU (South-Center: x=31..34, y=30..32)
-        //  - 🎡 SGU Land (South-East: x=39..42, y=30..32)
+        // Align BOTH gates & actual paved South road exits in Zone 1 to match the Pixel World Map:
+        //  - 🏙️ TP SGU (South-Center: gate x=31..34, y=30..32 + road opening x=32..33, y=33..35)
+        //  - 🎡 SGU Land (South-East: gate x=39..42, y=30..32 + road opening x=40..41, y=33..35)
         const pg = z1.structures.find(s => s.kind === 'park_gate');
         if (pg) { pg.x = 39; pg.y = 30; pg.doorX = 41; pg.doorY = 32; }
         if (!z1.structures.some(s => s.kind === 'city_gate')) {
           z1.structures.push({ kind: 'city_gate', x: 31, y: 30, w: 4, h: 3, doorX: 33, doorY: 32 });
         }
       }
+      carveRoad(z1, 32, 33, 33, 35);
+      carveRoad(z1, 40, 33, 41, 35);
       if (!Array.isArray(z1.warps)) z1.warps = [];
-      // Move old Zone 1 -> Zone 95 warps to South-East park_gate (40..41, 32)
       z1.warps = z1.warps.filter(w => w.toZone !== 95 && w.toZone !== 89);
       z1.warps.push({ x: 32, y: 32, toZone: 89, toX: 21, toY: 2,  toDir: 'down', label: 'Vào Thành Phố SGU' });
       z1.warps.push({ x: 33, y: 32, toZone: 89, toX: 22, toY: 2,  toDir: 'down', label: 'Vào Thành Phố SGU' });
+      z1.warps.push({ x: 32, y: 35, toZone: 89, toX: 21, toY: 2,  toDir: 'down', label: 'Vào Thành Phố SGU' });
+      z1.warps.push({ x: 33, y: 35, toZone: 89, toX: 22, toY: 2,  toDir: 'down', label: 'Vào Thành Phố SGU' });
       z1.warps.push({ x: 40, y: 32, toZone: 95, toX: 32, toY: 37, toDir: 'up',   label: 'Vào Công Viên SGU Land' });
       z1.warps.push({ x: 41, y: 32, toZone: 95, toX: 32, toY: 37, toDir: 'up',   label: 'Vào Công Viên SGU Land' });
+      z1.warps.push({ x: 40, y: 35, toZone: 95, toX: 32, toY: 37, toDir: 'up',   label: 'Vào Công Viên SGU Land' });
+      z1.warps.push({ x: 41, y: 35, toZone: 95, toX: 32, toY: 37, toDir: 'up',   label: 'Vào Công Viên SGU Land' });
     }
     const z95 = c.zones.find(z => z.id === 95);
     if (z95) {
-      // Place 🏙️ TP SGU gate on the South-WEST side of SGU Land (x=24..27, y=35..37), matching World Map!
+      // Extend SGU Land's main East-West avenue (y=33..34) straight out the WEST border (x=0..3) into 🏙️ TP SGU!
+      carveRoad(z95, 0, 33, 3, 34);
       if (Array.isArray(z95.structures) && !z95.structures.some(s => s.kind === 'city_gate')) {
-        z95.structures.push({ kind: 'city_gate', x: 24, y: 35, w: 4, h: 3, doorX: 26, doorY: 37 });
+        z95.structures.push({ kind: 'city_gate', x: 2, y: 30, w: 4, h: 3, doorX: 4, doorY: 32 });
       }
       if (!Array.isArray(z95.warps)) z95.warps = [];
-      // Update Zone 95 -> Zone 1 return coordinates to land right in front of Zone 1's South-East park_gate (41, 33)!
       z95.warps.forEach(w => {
-        if (w.toZone === 1) { w.toX = 41; w.toY = 33; w.toDir = 'up'; }
+        if (w.toZone === 1) { w.toX = 40; w.toY = 33; w.toDir = 'up'; }
       });
       if (!z95.warps.some(w => w.toZone === 89)) {
-        z95.warps.push({ x: 25, y: 37, toZone: 89, toX: 41, toY: 16, toDir: 'left', label: 'Sang Thành Phố SGU' });
-        z95.warps.push({ x: 26, y: 37, toZone: 89, toX: 41, toY: 16, toDir: 'left', label: 'Sang Thành Phố SGU' });
+        z95.warps.push({ x: 0, y: 33, toZone: 89, toX: 41, toY: 16, toDir: 'left', label: 'Sang Thành Phố SGU' });
+        z95.warps.push({ x: 0, y: 34, toZone: 89, toX: 41, toY: 16, toDir: 'left', label: 'Sang Thành Phố SGU' });
+        z95.warps.push({ x: 3, y: 32, toZone: 89, toX: 41, toY: 16, toDir: 'left', label: 'Sang Thành Phố SGU' });
+        z95.warps.push({ x: 4, y: 32, toZone: 89, toX: 41, toY: 16, toDir: 'left', label: 'Sang Thành Phố SGU' });
       }
     }
     if (!c.zones.some(z => z.id === 89)) {

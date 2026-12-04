@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.14.9';
+  const APP_VERSION = '0.14.10';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.14.10',
+      date: '05/12/2026',
+      title: '🛣️ Thông Suốt Toàn Bộ Đường Nối Viền Bản Đồ Nhà Tôi ↔ Thành Phố SGU ↔ SGU Land ↔ Zone 1 Chuẩn 100% Minimap!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: '🛣️ Mở thông đường đá & bảng chỉ dẫn phát sáng đúng 4 hướng la bàn trên tất cả các map: **🏡 Nhà Của Tôi** mở lối **phía Đông** (`▶ TP SGU`) sang bờ Tây Thành Phố SGU; **🏙️ Thành Phố SGU** mở lối **phía Tây** (`◀ NHÀ TÔI`), **phía Đông** (`▶ SGU LAND`) & **phía Bắc** (`▲ ZONE 1`); **🎡 SGU Land** thông đại lộ chính ra **bờ Tây** (`◀ TP SGU`) nối thẳng bờ Đông Thành Phố SGU; và **Zone 1** mở thẳng 2 con đường bờ Nam (`▼ TP SGU` & `▼ SGU LAND`)!' }
+      ]
+    },
     {
       version: '0.14.9',
       date: '05/12/2026',
       title: '🧭 Căn Chuẩn 100% Vị Trí Cổng Nối Zone 1 ↔ Thành Phố SGU ↔ SGU Land Khớp Chính Xác Với Bản Đồ Thế Giới!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: '🧭 Chuyển cổng **🏙️ Thành Phố SGU** (Nam-Giữa) và cổng **🎡 SGU Land** (Đông Nam) xuống đúng bờ Nam của **Zone 1**, đồng thời mở cổng Bắc ở Thành Phố SGU dẫn lên Zone 1 và dời cổng Thành Phố ở SGU Land sang bờ Tây Nam — mọi hướng đi bộ nay khớp chính xác 100% với vị trí các đảo trên Bản Đồ Thế Giới!' }
       ]
