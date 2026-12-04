@@ -13,6 +13,7 @@
   const NODE_LAYOUT = [
     { id: 0,  x: 84,  y: 266, r: 24, kind: 'home',   short: 'NHÀ RIÊNG',    biomeCol: '#4ade80' },
     { id: 1,  x: 158, y: 196, r: 28, kind: 'z1',     short: 'ZONE 1',       biomeCol: '#22c55e' },
+    { id: 95, x: 244, y: 266, r: 26, kind: 'park',   short: '🎡 SGU LAND',  biomeCol: '#ec4899' },
     { id: 99, x: 112, y: 108, r: 24, kind: 'exam',   short: 'PHÒNG THI',    biomeCol: '#f59e0b' },
     { id: 2,  x: 266, y: 112, r: 28, kind: 'z2',     short: 'ZONE 2',       biomeCol: '#d97706' },
     { id: 3,  x: 382, y: 118, r: 28, kind: 'z3',     short: 'ZONE 3',       biomeCol: '#8b5cf6' },
@@ -22,7 +23,7 @@
   ];
 
   const ROADS = [
-    [0, 1], [1, 99], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]
+    [0, 1], [1, 95], [1, 99], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]
   ];
 
   let _wmHoverId = null;
@@ -37,7 +38,7 @@
   }
 
   function isZoneUnlockedOnMap(id) {
-    if (id === 0 || id === 99 || id === 1) return true;
+    if (id === 0 || id === 99 || id === 95 || id === 1) return true;
     const unl = (typeof save !== 'undefined' && save) ? (save.unlockedZone || 1) : 1;
     return id <= unl;
   }
@@ -63,6 +64,7 @@
     // 2. Continent silhouette mask (chunky pixel island)
     const blobs = [
       { cx: 120, cy: 236, rx: 88, ry: 74, col: '#22c55e', hi: '#4ade80' }, // Home + Z1 lush green
+      { cx: 244, cy: 266, rx: 56, ry: 48, col: '#db2777', hi: '#f472b6' }, // SGU Land Park Island!
       { cx: 124, cy: 116, rx: 64, ry: 56, col: '#16a34a', hi: '#4ade80' }, // Exam Hill
       { cx: 264, cy: 122, rx: 84, ry: 68, col: '#b45309', hi: '#d97706' }, // Z2 Canyon/Cave
       { cx: 382, cy: 124, rx: 82, ry: 66, col: '#4c1d95', hi: '#6d28d9' }, // Z3 RBAC Fortress
@@ -190,6 +192,15 @@
         g.fillStyle = '#fffbeb'; g.fillRect(x - 10, y - 4, 20, 14);
         g.fillStyle = '#15803d'; g.fillRect(x - 7, y - 2, 14, 6);
         g.fillStyle = '#facc15'; g.fillRect(x - 2, y + 5, 4, 5);
+      } else if (kind === 'park') {
+        // Mini 16-bit Ferris Wheel icon!
+        g.strokeStyle = '#facc15'; g.lineWidth = 2.5;
+        g.beginPath(); g.arc(x, y - 2, 11, 0, Math.PI * 2); g.stroke();
+        g.strokeStyle = '#e2e8f0'; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(x, y - 2); g.lineTo(x - 8, y + 12); g.moveTo(x, y - 2); g.lineTo(x + 8, y + 12); g.stroke();
+        g.fillStyle = '#ec4899'; g.fillRect(x - 3, y - 5, 6, 6);
+        g.fillStyle = '#38bdf8'; g.fillRect(x - 13, y - 4, 4, 4); g.fillRect(x + 9, y - 4, 4, 4);
+        g.fillStyle = '#4ade80'; g.fillRect(x - 2, y - 15, 4, 4);
       } else if (kind === 'z1') {
         g.fillStyle = '#16a34a'; g.fillRect(x - 10, y - 6, 20, 14);
         g.fillStyle = '#ef4444'; g.fillRect(x - 8, y - 10, 16, 5);

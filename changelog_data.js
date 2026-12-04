@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.5.2';
+  const APP_VERSION = '0.6.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.6.0',
+      date: '04/12/2026',
+      title: '🎡 KHAI TRƯƠNG ZONE MỚI: CÔNG VIÊN GIẢI TRÍ SGU LAND (Đu Quay, Tàu Lượn, Ngựa Gỗ & 4 Mini-Game Hội Chợ Kiếm Xu)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Mở cửa tự do Zone 95 [🎡 Công Viên Giải Trí SGU Land (48×30)] cho mọi thành viên ngay từ Zone 1 (qua Cổng 🎡 SGU LAND ở Zone 1, Bản Đồ Thế Giới 🗺️ hoặc nút vào nhanh trong ⚙️ Cài Đặt)!' },
+        { tag: 'MỚI', text: 'Các trò chơi công viên 16-bit có thể NGỒI CHƠI TRỰC TIẾP: 🎡 Vòng Đu Quay Khổng Lồ xoay 8 cabin màu sắc, 🎢 Tàu Lượn Siêu Tốc uốn lượn, 🎠 Vòng Xoay Ngựa Gỗ cổ tích, 🍿 Xe Bắp Rang & Kẹo Bông, ⛲ Đài Phun Nước & 🎆 2 Bệ Pháo Hoa Rực Sáng!' },
+        { tag: 'MỚI', text: '4 Gian Hàng Mini-Game Hội Chợ chơi trực tiếp kiếm Xu thật: 🔨 Đập Bug 16-Bit (Whack-a-Bug), 🕹️ Máy Gắp Thú Nhồi Bông (rinh 👑 +140 Xu), 🎰 Vòng Quay May Mắn SGU (trúng 💰 +130 Xu / Trà Sữa / Khiên) & 🎯 Bắn Bóng Bay Công Viên!' }
+      ]
+    },
     {
       version: '0.5.2',
       date: '04/12/2026',
       title: '🎆 Pháo Hoa Ban Đêm Rực Sáng Lung Linh (Bloom Ánh Sáng & Chiếu Sáng Cả Bầu Trời Đêm)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: 'Đưa lớp pháo hoa lên trên lớp bóng tối ban đêm + thêm hào quang tỏa sáng (sky bloom), tia đuôi lấp lánh 2 vòng và nguồn sáng động chiếu rọi xuống mặt đất khi pháo hoa nổ vào buổi tối!' },
         { tag: 'CẢI TIẾN', text: 'Thêm ánh đèn vàng ấm cho bệ phóng 🎆 Pháo Hoa để dễ nhìn thấy quảng trường pháo hoa vào ban đêm.' }
