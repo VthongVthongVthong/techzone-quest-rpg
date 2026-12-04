@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.14.7-mx99b1nr" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.7-mx99b1nr" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.7-mx99b1nr" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.7-mx99b1nr" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.7-mx99b1nr" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.7-mx99b1nr" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.7-mx99b1nr" />
+  <link rel="manifest" href="./manifest.json?v=0.14.8-mx99dot4" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.8-mx99dot4" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.8-mx99dot4" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.8-mx99dot4" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.8-mx99dot4" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.8-mx99dot4" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.8-mx99dot4" />
   <script>
-    window.APP_BUILD_ID = "0.14.7-mx99b1nr";
+    window.APP_BUILD_ID = "0.14.8-mx99dot4";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3324,17 +3324,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.14.7-mx99b1nr so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.14.8-mx99dot4 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.14.7-mx99b1nr"></script>
-<script src="./courses_data.js?v=0.14.7-mx99b1nr"></script>
-<script src="./exam_bank.js?v=0.14.7-mx99b1nr"></script>
-<script src="./member_db_guides.js?v=0.14.7-mx99b1nr"></script>
-<script src="./code_previews.js?v=0.14.7-mx99b1nr"></script>
-<script src="./changelog_data.js?v=0.14.7-mx99b1nr"></script>
-<script src="./world_map_ui.js?v=0.14.7-mx99b1nr"></script>
-<script src="./locate_files.js?v=0.14.7-mx99b1nr"></script>
-<script src="./cloze_bank.js?v=0.14.7-mx99b1nr"></script>
+<script src="./config.js?v=0.14.8-mx99dot4"></script>
+<script src="./courses_data.js?v=0.14.8-mx99dot4"></script>
+<script src="./exam_bank.js?v=0.14.8-mx99dot4"></script>
+<script src="./member_db_guides.js?v=0.14.8-mx99dot4"></script>
+<script src="./code_previews.js?v=0.14.8-mx99dot4"></script>
+<script src="./changelog_data.js?v=0.14.8-mx99dot4"></script>
+<script src="./world_map_ui.js?v=0.14.8-mx99dot4"></script>
+<script src="./locate_files.js?v=0.14.8-mx99dot4"></script>
+<script src="./cloze_bank.js?v=0.14.8-mx99dot4"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -8503,12 +8503,12 @@ function updateHUD() {
 
   const zjl = document.getElementById('zone-jump-list');
   zjl.innerHTML = '';
-  const freeRoamJumpIds = new Set([89, 90, 91, 92, 93, 94, 95]);
+  const freeRoamJumpIds = new Set([89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
   const jumpZones = isNoBranchMode() ? getZones().filter(zn => freeRoamJumpIds.has(zn.id)) : getZones();
   jumpZones.forEach(zn => {
     const b = document.createElement('button');
     b.className = 'zj-btn' + (zn.id === save.zoneId ? ' active' : '');
-    const locked = zn.isPetShopRoom ? (save.unlockedZone < 2) : (zn.isAuraShopRoom ? (save.unlockedZone < 3) : (zn.isMountShopRoom ? (save.unlockedZone < 4) : (!zn.isIndoor && !zn.isParkZone && !zn.isCityZone && !zn.isHomeGarden && zn.id > save.unlockedZone)));
+    const locked = isNoBranchMode() ? false : (zn.isPetShopRoom ? (save.unlockedZone < 2) : (zn.isAuraShopRoom ? (save.unlockedZone < 3) : (zn.isMountShopRoom ? (save.unlockedZone < 4) : (!zn.isIndoor && !zn.isParkZone && !zn.isCityZone && !zn.isHomeGarden && zn.id > save.unlockedZone))));
     b.disabled = locked;
     b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isPetShopRoom ? (locked ? '🔒 🐾 Pet Shop (Z2)' : '🐾 Pet Shop (Z2)') : (zn.isAuraShopRoom ? (locked ? '🔒 ✨ Hào Quang (Z3)' : '✨ Hào Quang (Z3)') : (zn.isMountShopRoom ? (locked ? '🔒 🛹 Tiệm Xe (Z4)' : '🛹 Tiệm Xe (Z4)') : (zn.isParkZone ? '🎡 Công Viên SGU Land' : (zn.isCityZone ? '🏙️ Thành Phố SGU' : (zn.isHomeGarden ? '🏡 Vườn Nhà Tôi' : (zn.isHomeInterior ? '🛋️ Trong Nhà Tôi' : (zn.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (zn.isDiscoClubRoom ? '🪩 SGU Bar Club' : (zn.isCinemaRoom ? '🎬 SGU Cinema' : (zn.isIndoor ? '🏠 Phòng KTX' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' '))))))))))));
     b.addEventListener('click', () => { if (zn.id === 90 || zn.id === 91) window.visitingHome = null; closeModal('modal-questmap'); warpToZone(zn.id, zn.spawn.x, zn.spawn.y, (zn.isClassroom || zn.isPetShopRoom || zn.isAuraShopRoom || zn.isMountShopRoom || zn.isParkZone || zn.isCityZone || zn.isHomeGarden || zn.isHomeInterior || zn.isHauntedRoom || zn.isDiscoClubRoom || zn.isCinemaRoom) ? 'up' : (zn.isIndoor ? 'down' : 'right')); });
@@ -8634,19 +8634,56 @@ function spawnStepParticles(wx, wy, terrain, theme) {
   }
 }
 
-const FREE_ROAM_ALLOWED_ZONES = new Set([89, 90, 91, 92, 93, 94, 95]);
+const FREE_ROAM_ALLOWED_ZONES = new Set([89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
 
 function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true, warpMeta = null) {
+  // Smart return when exiting Pet/Aura/Mount shop that was entered from SGU City (or in Free-Roam mode!)
+  if ((save.zoneId === 98 || save.zoneId === 97 || save.zoneId === 96) && (zoneId === 2 || zoneId === 3 || zoneId === 4)) {
+    if (window._cityShopReturn || isNoBranchMode()) {
+      const ret = window._cityShopReturn || {
+        zoneId: 89,
+        x: save.zoneId === 98 ? 7 : (save.zoneId === 97 ? 12 : 32),
+        y: 23,
+        dir: 'down'
+      };
+      window._cityShopReturn = null;
+      warpToZone(ret.zoneId, ret.x, ret.y, ret.dir, playDoorSfx);
+      return;
+    }
+  }
+  // Study-branch players MUST unlock Zone 2/3/4 before entering Pet/Aura/Mount shops (even via SGU City!)
+  if (!isNoBranchMode()) {
+    if (zoneId === 98 && (save.unlockedZone || 1) < 2) {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      showZoneToast('🔒 Bạn cần mở khóa Zone 2 (hạ Boss Zone 1) mới vào được 🐾 Pet Shop!');
+      return;
+    }
+    if (zoneId === 97 && (save.unlockedZone || 1) < 3) {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      showZoneToast('🔒 Bạn cần mở khóa Zone 3 (hạ Boss Zone 2) mới vào được ✨ Tiệm Hào Quang!');
+      return;
+    }
+    if (zoneId === 96 && (save.unlockedZone || 1) < 4) {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      showZoneToast('🔒 Bạn cần mở khóa Zone 4 (hạ Boss Zone 3) mới vào được 🛹 Tiệm Phương Tiện!');
+      return;
+    }
+  }
   if (isNoBranchMode() && !FREE_ROAM_ALLOWED_ZONES.has(zoneId)) {
-    // Free-roam players stay strictly in SGU City / My Home / SGU Land!
+    // Free-roam players stay strictly in SGU City / My Home / SGU Land & Shops!
     if (save.zoneId === 95 && zoneId === 1) {
-      // South exit of SGU Land redirects cleanly to SGU City!
       warpToZone(89, 41, 16, 'left', playDoorSfx);
       return;
     }
     if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
     showZoneToast('🌿 Chế độ Tự Do chỉ đi giữa 🏙️ Thành Phố SGU, 🏡 Nhà Của Tôi & 🎡 SGU Land! (Gặp Cố Vấn Phân Nhánh ở quảng trường nếu muốn mở khu học tập)');
     return;
+  }
+  // Remember if player entered Pet/Aura/Mount shop from SGU City so exiting returns to SGU City!
+  if (save.zoneId === 89 && (zoneId === 98 || zoneId === 97 || zoneId === 96)) {
+    window._cityShopReturn = { zoneId: 89, x: zoneId === 98 ? 7 : (zoneId === 97 ? 12 : 32), y: 23, dir: 'down' };
+  } else if (zoneId !== 98 && zoneId !== 97 && zoneId !== 96) {
+    window._cityShopReturn = null;
   }
   const target = getZones().find(x => x.id === zoneId);
   if (!target || (!target.isIndoor && !target.isParkZone && !target.isCityZone && !target.isHomeGarden && zoneId > save.unlockedZone) || warping) return;
@@ -8977,6 +9014,8 @@ function interactFront() {
       if (chObj) { openTreasureChest(chObj); return; }
     }
     if (z.structures) {
+      const petSt = z.structures.find(st => st.kind === 'shop_pet' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
+      if (petSt) { warpToZone(98, 6, 8, 'up'); return; }
       const auraSt = z.structures.find(st => st.kind === 'shop_aura' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (auraSt) { warpToZone(97, 6, 8, 'up'); return; }
       const mountSt = z.structures.find(st => st.kind === 'shop_mount' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
@@ -9064,6 +9103,19 @@ cv.addEventListener('click', e => {
   if (clickedPeer && typeof openPeerActionModal === 'function') {
     addClickRipple(Math.round(clickedPeer.rx), Math.round(clickedPeer.ry), '#4ade80');
     openPeerActionModal(clickedPeer);
+    return;
+  }
+
+  // Detect clicking directly on 🐾 Pet Shop (shop_pet) -> walk into door & enter Zone 98!
+  const hitPetShop = z.structures && z.structures.find(st => st.kind === 'shop_pet' && gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
+  if (hitPetShop) {
+    const tx = hitPetShop.doorX ?? (hitPetShop.x + 2);
+    const ty = hitPetShop.doorY ?? (hitPetShop.y + hitPetShop.h - 1);
+    const onEnterPet = () => { warpToZone(98, 6, 8, 'up'); };
+    addClickRipple(tx, ty, '#4ade80');
+    const pPath = findBfsPath(save.px, save.py, tx, ty, false);
+    if (pPath === null || pPath.length === 0) { clearAutoPath(); onEnterPet(); return; }
+    SFX.step(); autoPath = { steps: pPath, goal: { x: tx, y: ty }, color: '#4ade80', onArrive: onEnterPet };
     return;
   }
 
@@ -12706,8 +12758,9 @@ function followTargetToZone(rp, instantSilent = false) {
   if (now - _lastFollowWarpAt < 900) return;
   const tz = getZones().find(z => z.id === rp.zoneId);
   if (!tz) return;
-  const freeRoamLocked = typeof isNoBranchMode === 'function' && isNoBranchMode() && ![89, 90, 91, 92, 93, 94, 95].includes(tz.id);
-  const locked = freeRoamLocked || (tz.isPetShopRoom ? (save.unlockedZone < 2) : (tz.isAuraShopRoom ? (save.unlockedZone < 3) : (tz.isMountShopRoom ? (save.unlockedZone < 4) : (!tz.isIndoor && !tz.isParkZone && !tz.isCityZone && !tz.isHomeGarden && tz.id > save.unlockedZone))));
+  const isFree = typeof isNoBranchMode === 'function' && isNoBranchMode();
+  const freeRoamLocked = isFree && ![89, 90, 91, 92, 93, 94, 95, 96, 97, 98].includes(tz.id);
+  const locked = freeRoamLocked || (!isFree && (tz.isPetShopRoom ? (save.unlockedZone < 2) : (tz.isAuraShopRoom ? (save.unlockedZone < 3) : (tz.isMountShopRoom ? (save.unlockedZone < 4) : (!tz.isIndoor && !tz.isParkZone && !tz.isCityZone && !tz.isHomeGarden && tz.id > save.unlockedZone)))));
   if (locked) {
     if (_lastFollowLockedWarnZone !== tz.id) {
       _lastFollowLockedWarnZone = tz.id;
@@ -27150,7 +27203,7 @@ function buildSguCityMap() {
   fill(16, 11, 27, 21, '=');
   // Shopping promenade North (y=8..9) & South (y=23..24)
   fill(6, 8, 37, 9, '=');
-  fill(8, 23, 35, 24, '=');
+  fill(4, 23, 38, 24, '=');
 
   // Decorative flowers & street lamps along boulevards
   [[15, 10], [28, 10], [15, 22], [28, 22], [11, 9], [32, 9], [19, 26], [24, 26], [38, 14], [38, 18], [5, 14], [5, 18]].forEach(([x, y]) => put(x, y, 'L'));
@@ -27217,6 +27270,9 @@ const SGU_CITY_ZONE_TEMPLATE = {
     { kind: 'bench',               x: 25, y: 19, w: 2, h: 1, walkable: true },
     { kind: 'city_home_gate',      x: 3,  y: 12, w: 4, h: 3, doorX: 5,  doorY: 14 },
     { kind: 'park_gate',           x: 37, y: 12, w: 4, h: 3, doorX: 39, doorY: 14 },
+    { kind: 'shop_pet',            x: 5,  y: 19, w: 4, h: 4, doorX: 7,  doorY: 22 },
+    { kind: 'shop_aura',           x: 10, y: 20, w: 4, h: 3, doorX: 12, doorY: 22 },
+    { kind: 'shop_mount',          x: 30, y: 20, w: 4, h: 3, doorX: 32, doorY: 22 },
     { kind: 'city_cafe',           x: 9,  y: 25, w: 5, h: 3 },
     { kind: 'vending',             x: 30, y: 25, w: 1, h: 2 }
   ],
@@ -27228,7 +27284,10 @@ const SGU_CITY_ZONE_TEMPLATE = {
     { x: 39, y: 14, toZone: 95, toX: 40, toY: 38, toDir: 'up',   label: 'Sang Công Viên SGU Land' },
     { x: 0,  y: 16, toZone: 90, toX: 11, toY: 15, toDir: 'up',   label: 'Về Khu Vườn Nhà Tôi' },
     { x: 1,  y: 16, toZone: 90, toX: 11, toY: 15, toDir: 'up',   label: 'Về Khu Vườn Nhà Tôi' },
-    { x: 5,  y: 14, toZone: 90, toX: 11, toY: 15, toDir: 'up',   label: 'Về Khu Vườn Nhà Tôi' }
+    { x: 5,  y: 14, toZone: 90, toX: 11, toY: 15, toDir: 'up',   label: 'Về Khu Vườn Nhà Tôi' },
+    { x: 7,  y: 22, toZone: 98, toX: 6,  toY: 8,  toDir: 'up',   label: 'Vào Pet Shop SGU' },
+    { x: 12, y: 22, toZone: 97, toX: 6,  toY: 8,  toDir: 'up',   label: 'Vào Tiệm Hào Quang' },
+    { x: 32, y: 22, toZone: 96, toX: 6,  toY: 8,  toDir: 'up',   label: 'Vào Tiệm Phương Tiện' }
   ],
   npcs: [
     {

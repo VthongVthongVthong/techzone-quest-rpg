@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.14.7';
+  const APP_VERSION = '0.14.8';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.14.8',
+      date: '05/12/2026',
+      title: '🛍️ Mở Chi Nhánh 🐾 Pet Shop, ✨ Tiệm Hào Quang & 🛹 Tiệm Ván Trượt Ngay Tại Thành Phố SGU!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: '🏙️ Bổ sung trọn bộ 3 cửa hàng **🐾 Pet Shop**, **✨ Tiệm Hào Quang** & **🛹 Tiệm Phương Tiện (Ván Trượt)** ngay dọc Đại Lộ Phía Nam của **Thành Phố SGU (Zone 89)** — bước ra khỏi tiệm tự động quay lại đúng trước cửa tiệm ở Thành Phố SGU!' },
+        { tag: 'CẢI TIẾN', text: '🔒 Giữ nguyên cơ chế mở khóa công bằng: người chơi **Không Nhánh (Tự Do)** vào mua sắm thoải mái tại Thành Phố SGU; người chơi **Có Nhánh Học Tập** vẫn cần mở khóa **Zone 2** (Pet Shop), **Zone 3** (Tiệm Hào Quang) và **Zone 4** (Tiệm Ván Trượt) mới được bước vào!' }
+      ]
+    },
     {
       version: '0.14.7',
       date: '05/12/2026',
       title: '🚧 Chặn Toàn Bộ Cổng & Dịch Chuyển Vào Zone Học Tập Cho Người Chơi Không Nhánh (Tự Do)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: '🚧 Người chơi chế độ **Không Nhánh (Tự Do)** không còn đi lạc sang các Zone học tập qua cổng, Follow đồng đội hay dịch chuyển bản đồ: cổng Nam Công Viên SGU Land tự dẫn về **🏙️ Thành Phố SGU**, cổng Tây về **🏡 Nhà Của Tôi**, cổng Đông sang **🎡 SGU Land** — gói gọn hoàn hảo trong thế giới giải trí!' }
       ]

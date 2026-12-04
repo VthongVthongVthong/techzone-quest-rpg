@@ -47,7 +47,7 @@
     return [];
   }
 
-  const FREE_ROAM_ALL_ZONES = new Set([89, 90, 91, 92, 93, 94, 95]);
+  const FREE_ROAM_ALL_ZONES = new Set([89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
 
   function isZoneUnlockedOnMap(id) {
     if (isFreeRoamMapMode()) return FREE_ROAM_ALL_ZONES.has(id);
