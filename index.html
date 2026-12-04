@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.11.2-mx962yye" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.11.2-mx962yye" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.11.2-mx962yye" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.11.2-mx962yye" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.11.2-mx962yye" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.11.2-mx962yye" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.11.2-mx962yye" />
+  <link rel="manifest" href="./manifest.json?v=0.11.3-mx965hxo" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.11.3-mx965hxo" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.11.3-mx965hxo" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.11.3-mx965hxo" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.11.3-mx965hxo" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.11.3-mx965hxo" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.11.3-mx965hxo" />
   <script>
-    window.APP_BUILD_ID = "0.11.2-mx962yye";
+    window.APP_BUILD_ID = "0.11.3-mx965hxo";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2948,17 +2948,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.11.2-mx962yye so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.11.3-mx965hxo so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.11.2-mx962yye"></script>
-<script src="./courses_data.js?v=0.11.2-mx962yye"></script>
-<script src="./exam_bank.js?v=0.11.2-mx962yye"></script>
-<script src="./member_db_guides.js?v=0.11.2-mx962yye"></script>
-<script src="./code_previews.js?v=0.11.2-mx962yye"></script>
-<script src="./changelog_data.js?v=0.11.2-mx962yye"></script>
-<script src="./world_map_ui.js?v=0.11.2-mx962yye"></script>
-<script src="./locate_files.js?v=0.11.2-mx962yye"></script>
-<script src="./cloze_bank.js?v=0.11.2-mx962yye"></script>
+<script src="./config.js?v=0.11.3-mx965hxo"></script>
+<script src="./courses_data.js?v=0.11.3-mx965hxo"></script>
+<script src="./exam_bank.js?v=0.11.3-mx965hxo"></script>
+<script src="./member_db_guides.js?v=0.11.3-mx965hxo"></script>
+<script src="./code_previews.js?v=0.11.3-mx965hxo"></script>
+<script src="./changelog_data.js?v=0.11.3-mx965hxo"></script>
+<script src="./world_map_ui.js?v=0.11.3-mx965hxo"></script>
+<script src="./locate_files.js?v=0.11.3-mx965hxo"></script>
+<script src="./cloze_bank.js?v=0.11.3-mx965hxo"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -17530,10 +17530,13 @@ window._parkScreenShake = 0;
 function getMyParkRideSyncPayload() {
   if (!myParkRide) return null;
   const sess = PARK_RIDE_SESSIONS[myParkRide.kind];
+  const now = Date.now();
+  const isRun = Boolean(sess && sess.state === 'running' && sess.startedAt);
   return {
     kind: myParkRide.kind,
     seatIdx: myParkRide.seatIdx || 0,
     state: sess ? sess.state : 'running',
+    elapsedMs: isRun ? Math.max(0, now - sess.startedAt) : 0,
     startedAt: sess ? (sess.startedAt || 0) : 0,
     hostHandle: sess ? sess.hostHandle : null
   };
@@ -17543,6 +17546,8 @@ function broadcastParkRideSession(kind) {
   const sess = PARK_RIDE_SESSIONS[kind];
   if (!sess) return;
   if (typeof rtChannel !== 'undefined' && rtChannel && typeof onlineConnected !== 'undefined' && onlineConnected) {
+    const now = Date.now();
+    const isRun = Boolean(sess.state === 'running' && sess.startedAt);
     rtChannel.send({
       type: 'broadcast',
       event: 'park_ride_sync',
@@ -17551,6 +17556,7 @@ function broadcastParkRideSession(kind) {
         state: sess.state,
         hostHandle: sess.hostHandle,
         hostName: sess.hostName,
+        elapsedMs: isRun ? Math.max(0, now - sess.startedAt) : 0,
         startedAt: sess.startedAt,
         riders: sess.riders.map(r => ({
           handle: r.handle,
@@ -17560,7 +17566,7 @@ function broadcastParkRideSession(kind) {
           activePet: r.activePet || null,
           seatIdx: r.seatIdx
         })),
-        sentAt: Date.now()
+        sentAt: now
       }
     });
   }
@@ -17606,7 +17612,14 @@ function pruneAndTickParkRideSessions(nowMs = Date.now()) {
               sess.state = rp.parkRide.state || (meta.scheduled ? 'boarding' : 'running');
               sess.hostHandle = rp.parkRide.hostHandle || rp.handle;
               sess.hostName = rp.displayName || 'Đồng đội';
-              sess.startedAt = rp.parkRide.startedAt || 0;
+              if (sess.state === 'running') {
+                const peerEl = (typeof rp.parkRide.elapsedMs === 'number' && rp.parkRide.elapsedMs >= 0)
+                  ? Math.min(meta.durationMs - 500, rp.parkRide.elapsedMs)
+                  : 0;
+                sess.startedAt = nowMs - peerEl;
+              } else {
+                sess.startedAt = 0;
+              }
             }
           }
         }
@@ -17653,7 +17666,8 @@ function pruneAndTickParkRideSessions(nowMs = Date.now()) {
 }
 
 function finishMyParkRideWithReward(k) {
-  stopParkRide(true);
+  // Suppress broadcasting idle/empty wipe on natural completion so other riders finish smoothly on their own timer!
+  stopParkRide(true, true);
   if (typeof save !== 'undefined' && save) {
     save.xp = (save.xp || 0) + (k === 'coaster_station' ? 25 : 20);
     if (typeof persistSave === 'function') persistSave();
@@ -18126,7 +18140,7 @@ function startScheduledParkRide() {
   updateParkRideControlsUi();
 }
 
-function stopParkRide(silent = false) {
+function stopParkRide(silent = false, suppressBroadcast = false) {
   if (!myParkRide) return;
   const kind = myParkRide.kind;
   const ex = myParkRide.exitX, ey = myParkRide.exitY;
@@ -18147,7 +18161,7 @@ function stopParkRide(silent = false) {
     } else if (sess.riders.length === 0) {
       sess.state = 'idle';
     }
-    broadcastParkRideSession(kind);
+    if (!suppressBroadcast) broadcastParkRideSession(kind);
   }
   if (typeof save !== 'undefined' && save) {
     save.px = ex; save.py = ey; save.dir = 'down';
@@ -18599,22 +18613,62 @@ function registerParkRideChannelEvents(ch) {
     .on('broadcast', { event: 'park_ride_sync' }, ({ payload }) => {
       if (!payload || !payload.kind || !PARK_RIDE_SESSIONS[payload.kind]) return;
       const sess = PARK_RIDE_SESSIONS[payload.kind];
+      const meta = PARK_RIDE_META[payload.kind];
       const prevState = sess.state;
-      sess.state = payload.state || 'idle';
+      const myHandle = (typeof profile !== 'undefined' && profile) ? profile.handle : 'local_hero';
+      const amRidingThis = Boolean(myParkRide && myParkRide.kind === payload.kind);
+      const nextState = payload.state || 'idle';
+
+      // Never allow a stray/early 'idle' broadcast from another client to yank us out mid-ride!
+      if (amRidingThis && prevState === 'running' && nextState === 'idle') {
+        return;
+      }
+
+      const now = Date.now();
+      sess.state = nextState;
       sess.hostHandle = payload.hostHandle || null;
       sess.hostName = payload.hostName || '';
-      sess.startedAt = payload.startedAt || 0;
-      sess.riders = Array.isArray(payload.riders) ? payload.riders : [];
 
-      const myHandle = (typeof profile !== 'undefined' && profile) ? profile.handle : 'local_hero';
-      if (myParkRide && myParkRide.kind === payload.kind) {
+      // Clock-skew-proof elapsed sync: convert sender's elapsedMs onto OUR local clock!
+      if (nextState === 'running') {
+        let elapsedMs = 0;
+        if (typeof payload.elapsedMs === 'number' && payload.elapsedMs >= 0) {
+          elapsedMs = payload.elapsedMs;
+        } else if (payload.startedAt && payload.sentAt) {
+          elapsedMs = Math.max(0, payload.sentAt - payload.startedAt);
+        }
+        if (meta && meta.durationMs) elapsedMs = Math.min(Math.max(0, elapsedMs), meta.durationMs - 200);
+        const computedStart = now - elapsedMs;
+        // Only overwrite startedAt on transition to running or if drift > 800ms (prevents micro-stutter!)
+        if (prevState !== 'running' || !sess.startedAt || Math.abs(computedStart - sess.startedAt) > 800) {
+          sess.startedAt = computedStart;
+        }
+      } else {
+        sess.startedAt = 0;
+      }
+
+      const incomingRiders = Array.isArray(payload.riders) ? payload.riders : [];
+      // Preserve self in riders list if we are actively riding and sender hadn't seen us yet
+      if (amRidingThis && !incomingRiders.some(r => r.handle === myHandle)) {
+        incomingRiders.push({
+          handle: myHandle,
+          displayName: (typeof profile !== 'undefined' && profile) ? profile.displayName : 'Bạn',
+          preset: (typeof profile !== 'undefined' && profile) ? profile.preset : 'thong',
+          avatarCfg: (typeof profile !== 'undefined' && profile) ? profile.avatarCfg : null,
+          activePet: (typeof save !== 'undefined' && save) ? (save.activePet || null) : null,
+          seatIdx: myParkRide.seatIdx || 0
+        });
+      }
+      sess.riders = incomingRiders;
+
+      if (amRidingThis) {
         const myEntry = sess.riders.find(r => r.handle === myHandle);
         if (myEntry) {
           myParkRide.seatIdx = myEntry.seatIdx;
           if (prevState === 'boarding' && sess.state === 'running') {
-            myParkRide.startedAt = sess.startedAt || Date.now();
+            myParkRide.startedAt = sess.startedAt || now;
             if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
-            if (typeof showZoneToast === 'function') showZoneToast(`🚀 ${PARK_RIDE_META[payload.kind].name} ĐÃ KHỞI HÀNH! Bám chắc nhé!`);
+            if (typeof showZoneToast === 'function') showZoneToast(`🚀 ${meta.name} ĐÃ KHỞI HÀNH! Bám chắc nhé!`);
           }
         }
         updateParkRideControlsUi();
