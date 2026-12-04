@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.7.0';
+  const APP_VERSION = '0.8.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.8.0',
+      date: '04/12/2026',
+      title: '🪑 Nâng Cấp Trò Chơi Công Viên Chuẩn Multiplayer: Ngồi Đúng Ghế Có Che Khuất 3D, Trưởng Chuyến Bắt Đầu & Chế Độ Khán Giả Xem Trực Tiếp Arcade 2P!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: '🪑 Sửa triệt để góc ngồi & lớp che khuất 3D cho cả 6 trò chơi: Ngựa Gỗ Hoàng Gia (đi vòng RA SAU trụ gương giữa khi quay phía sau và RA TRƯỚC khi quay phía trước!), Tàu Cướp Biển (ngồi gọn trong lòng thuyền nghiêng ±68°), Tháp Rơi Tự Do (ngồi đúng 4 ghế cài thanh an toàn ngang người), Tàu Lượn Siêu Tốc (ngồi đúng trong từng toa xe), Đu Quay Khổng Lồ (ngồi trong cabin kính) & Thuyền Thiên Nga!' },
+        { tag: 'MỚI', text: '👥 Chơi Chung & Nhìn Thấy Nhau Realtime trên mọi trò chơi SGU Land! Ngựa Gỗ & Tàu Cướp Biển cho phép lên chơi chung tự do mọi lúc; còn Tàu Lượn, Tháp Rơi, Đu Quay & Đạp Vịt dùng cơ chế Phiên Chơi: người lên đầu tiên làm Trưởng Chuyến có nút [🚀 BẮT ĐẦU CHẠY!], bạn bè vào sau nhận ghế trống, và nếu chuyến đang chạy sẽ hiện đồng hồ đợi hết lượt!' },
+        { tag: 'MỚI', text: '👀 Góc Arcade 2P (Cờ Caro 11×11 & Oẳn Tù Tì BO5 chạm 3 thắng) nay hiện trạng thái 🔴 ĐANG CHƠI ngay trên máy ở bản đồ; người vào sau xem trực tiếp từng nước đi / từng hiệp đấu ở Chế Độ Khán Giả và hiện rõ màn hình 🏁 VÁN CHƠI KẾT THÚC! khi phân thắng bại!' }
+      ]
+    },
     {
       version: '0.7.0',
       date: '04/12/2026',
       title: '🎪 ĐẠI TIỆC SGU LAND 64×40: Xe Điện Đụng, Nhà Ma Đèn Pin 16-Bit, Sàn Nhảy Disco Audition, Đạp Vịt Thiên Nga, Tàu Cướp Biển, Tháp Rơi Tự Do, Bóng Rổ, Đo Lực & Arcade 2P Online!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: '🗺️ Mở rộng toàn bộ Công Viên Giải Trí SGU Land lên 64×40 siêu rộng rãi với đường ray Tàu Lượn uốn quanh trọn chu vi 64×40!' },
         { tag: 'MỚI', text: '🏴‍☠️ Tàu Cướp Biển Đung Đưa (±68°) & 🗼 Tháp Rơi Tự Do 65m (kéo chậm → nín thở đỉnh tháp → rơi tự do rung màn hình!) — tư thế ngồi chuẩn hướng, không bị mờ, bấm [Q] xuống sớm & [K] chụp ảnh!' },
