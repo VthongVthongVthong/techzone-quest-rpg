@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.5.1';
+  const APP_VERSION = '0.5.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.5.2',
+      date: '04/12/2026',
+      title: '🎆 Pháo Hoa Ban Đêm Rực Sáng Lung Linh (Bloom Ánh Sáng & Chiếu Sáng Cả Bầu Trời Đêm)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: 'Đưa lớp pháo hoa lên trên lớp bóng tối ban đêm + thêm hào quang tỏa sáng (sky bloom), tia đuôi lấp lánh 2 vòng và nguồn sáng động chiếu rọi xuống mặt đất khi pháo hoa nổ vào buổi tối!' },
+        { tag: 'CẢI TIẾN', text: 'Thêm ánh đèn vàng ấm cho bệ phóng 🎆 Pháo Hoa để dễ nhìn thấy quảng trường pháo hoa vào ban đêm.' }
+      ]
+    },
     {
       version: '0.5.1',
       date: '04/12/2026',
       title: '🌍 Map Siêu Rộng 64×36 + 7 Tương Tác Mới (Pháo Hoa, Lửa Trại, Máy Bán Nước, Đài Ước Nguyện, Trụ Dịch Chuyển), Sửa Rương Đè Người & Cài Đặt Gọn Đẹp!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Mở rộng siêu bản đồ toàn bộ 6 Zone lên 64×36 (gần gấp 3 lần bản gốc!) kèm 30 Rương Kho Báu ẩn (5 rương/Zone) và Mini-Map tự căn gọn!' },
         { tag: 'MỚI', text: '7 vật thể tương tác trực tiếp ngay trên bản đồ (Click hoặc Space): ⛲ Đài Phun Nước Ước Nguyện (tung 5 Xu trúng lộc Xu/Trà Sữa), 🪑 Ghế Đá Ngồi Chill, 🔥 Lửa Trại Nướng Kẹo, 🥤 Máy Bán Nước SGU (25% trúng x2 Trà Sữa), 🎆 Bệ Pháo Hoa Quảng Trường (bắn pháo hoa Realtime cả phòng xem!), 🌀 2 Trụ Dịch Chuyển Nhanh nội Zone & ⚡ Tấm Tăng Tốc Turbo trên đại lộ!' },

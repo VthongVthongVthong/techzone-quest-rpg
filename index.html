@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.5.1-mx8mztah" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.5.1-mx8mztah" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.5.1-mx8mztah" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.5.1-mx8mztah" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.5.1-mx8mztah" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.5.1-mx8mztah" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.5.1-mx8mztah" />
+  <link rel="manifest" href="./manifest.json?v=0.5.2-mx8n6lwh" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.5.2-mx8n6lwh" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.5.2-mx8n6lwh" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.5.2-mx8n6lwh" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.5.2-mx8n6lwh" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.5.2-mx8n6lwh" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.5.2-mx8n6lwh" />
   <script>
-    window.APP_BUILD_ID = "0.5.1-mx8mztah";
+    window.APP_BUILD_ID = "0.5.2-mx8n6lwh";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2649,17 +2649,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.5.1-mx8mztah so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.5.2-mx8n6lwh so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.5.1-mx8mztah"></script>
-<script src="./courses_data.js?v=0.5.1-mx8mztah"></script>
-<script src="./exam_bank.js?v=0.5.1-mx8mztah"></script>
-<script src="./member_db_guides.js?v=0.5.1-mx8mztah"></script>
-<script src="./code_previews.js?v=0.5.1-mx8mztah"></script>
-<script src="./changelog_data.js?v=0.5.1-mx8mztah"></script>
-<script src="./world_map_ui.js?v=0.5.1-mx8mztah"></script>
-<script src="./locate_files.js?v=0.5.1-mx8mztah"></script>
-<script src="./cloze_bank.js?v=0.5.1-mx8mztah"></script>
+<script src="./config.js?v=0.5.2-mx8n6lwh"></script>
+<script src="./courses_data.js?v=0.5.2-mx8n6lwh"></script>
+<script src="./exam_bank.js?v=0.5.2-mx8n6lwh"></script>
+<script src="./member_db_guides.js?v=0.5.2-mx8n6lwh"></script>
+<script src="./code_previews.js?v=0.5.2-mx8n6lwh"></script>
+<script src="./changelog_data.js?v=0.5.2-mx8n6lwh"></script>
+<script src="./world_map_ui.js?v=0.5.2-mx8n6lwh"></script>
+<script src="./locate_files.js?v=0.5.2-mx8n6lwh"></script>
+<script src="./cloze_bank.js?v=0.5.2-mx8n6lwh"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -4674,9 +4674,9 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
   if (dn.glow > 0.08) {
     // Player warm lantern halo
     lights.push({ x: heroRx * TILE + 16 - ox, y: heroRy * TILE + 12 - oy, rad: 82, col: '254,240,138', str: 0.72 });
-    // Remote friends lantern halos
+    // Remote friends & dynamic firework sky-burst halos
     for (const el of extraLights) {
-      lights.push({ x: el.x - ox, y: el.y - oy, rad: 66, col: '134,239,172', str: 0.58 });
+      lights.push({ x: el.x - ox, y: el.y - oy, rad: el.rad || 66, col: el.col || '134,239,172', str: el.str || 0.58 });
     }
     // Street lamps ('L') & Zone Portal ('G') in visible bounds
     const rows = z.map.length, cols = z.map[0].length;
@@ -4726,6 +4726,8 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
           lights.push({ x: sx + 16, y: sy + 28, rad: 68, col: '186,230,253', str: 0.78 });
         } else if (st.kind === 'waypoint') {
           lights.push({ x: sx + 16, y: sy + 16, rad: 64, col: '56,189,248', str: 0.82 });
+        } else if (st.kind === 'firework') {
+          lights.push({ x: sx + 32, y: sy + 14, rad: 62, col: '250,204,21', str: 0.78 });
         } else if (st.kind === 'exam_hall') {
           lights.push({ x: sx + 33, y: sy + 88, rad: 72, col: '254,240,138', str: 0.9 });
           lights.push({ x: sx + 127, y: sy + 88, rad: 72, col: '254,240,138', str: 0.9 });
@@ -7906,7 +7908,6 @@ function drawWorld(dt60 = 1) {
 
   if (typeof drawSocialProjectiles === 'function') drawSocialProjectiles(ctx, ox, oy, dt60);
   if (typeof drawMapPings === 'function') drawMapPings(ctx, ox, oy, VIEW_W, VIEW_H, tick);
-  if (typeof drawMapFireworks === 'function') drawMapFireworks(ctx, ox, oy);
 
   for (let i = stepParticles.length - 1; i >= 0; i--) {
     const p = stepParticles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.life--;
@@ -7934,7 +7935,12 @@ function drawWorld(dt60 = 1) {
       peerLights.push({ x: rp.rx * TILE + 16, y: rp.ry * TILE + 12 });
     }
   });
+  if (typeof getActiveFireworkLights === 'function') {
+    getActiveFireworkLights().forEach(fl => peerLights.push(fl));
+  }
   drawDayNightAtmosphere(ctx, z, ox, oy, rx, ry, tick, VIEW_W, VIEW_H, TILE, peerLights);
+  // Render luminous fireworks AFTER night darkness overlay so they blaze brilliantly against the night sky!
+  if (typeof drawMapFireworks === 'function') drawMapFireworks(ctx, ox, oy);
 
   // Mini-Map (static terrain cached per zone + live online friends!)
   if (!z.isIndoor) {
@@ -13912,21 +13918,45 @@ function recordMapPropInteraction() {
   if (typeof checkTitleUnlocks === 'function') checkTitleUnlocks();
 }
 
+function getActiveFireworkLights() {
+  const out = [];
+  for (const fw of _activeFireworks) {
+    if (fw.zoneId !== save.zoneId) continue;
+    if (!fw.exploded) {
+      out.push({ x: fw.x, y: fw.y, rad: 65, col: '254,240,138', str: 0.78 });
+    } else if (fw.flashLife > 0) {
+      out.push({ x: fw.x, y: fw.y, rad: 180, col: fw.rgb || '254,240,138', str: Math.min(1, fw.flashLife / 14) });
+    }
+  }
+  return out;
+}
+
 function launchMapFireworkShow(wx, wy, zoneId, broadcastIt = true) {
-  const palette = ['#f43f5e', '#facc15', '#38bdf8', '#4ade80', '#c084fc', '#fb923c'];
-  for (let i = 0; i < 3; i++) {
+  const palette = [
+    { col: '#fb7185', rgb: '251,113,133' },
+    { col: '#facc15', rgb: '250,204,21' },
+    { col: '#38bdf8', rgb: '56,189,248' },
+    { col: '#4ade80', rgb: '74,222,128' },
+    { col: '#e879f9', rgb: '232,121,249' },
+    { col: '#fb923c', rgb: '251,146,60' }
+  ];
+  for (let i = 0; i < 4; i++) {
     setTimeout(() => {
+      const pick = palette[(Math.floor(Math.random() * palette.length) + i) % palette.length];
       _activeFireworks.push({
         zoneId,
-        x: wx + (i - 1) * 42 + (Math.random() - 0.5) * 20,
+        x: wx + (i - 1.5) * 38 + (Math.random() - 0.5) * 20,
         y: wy,
-        ty: wy - 110 - Math.random() * 55,
-        col: palette[(Math.floor(Math.random() * palette.length) + i) % palette.length],
+        ty: wy - 105 - Math.random() * 60,
+        col: pick.col,
+        rgb: pick.rgb,
         exploded: false,
+        flashLife: 0,
+        trail: [],
         particles: []
       });
       if (typeof SFX !== 'undefined' && SFX.door) SFX.door();
-    }, i * 240);
+    }, i * 220);
   }
   if (broadcastIt && typeof rtChannel !== 'undefined' && rtChannel && onlineConnected) {
     rtChannel.send({
@@ -13938,42 +13968,88 @@ function launchMapFireworkShow(wx, wy, zoneId, broadcastIt = true) {
 }
 
 function drawMapFireworks(ctx, ox, oy) {
+  if (!_activeFireworks.length) return;
+  ctx.save();
   for (let i = _activeFireworks.length - 1; i >= 0; i--) {
     const fw = _activeFireworks[i];
     if (fw.zoneId !== save.zoneId) { _activeFireworks.splice(i, 1); continue; }
     if (!fw.exploded) {
-      fw.y -= 6.5;
-      ctx.fillStyle = '#fef08a';
-      ctx.fillRect(Math.round(fw.x - ox) - 2, Math.round(fw.y - oy) - 4, 4, 8);
+      fw.trail.push({ x: fw.x, y: fw.y });
+      if (fw.trail.length > 7) fw.trail.shift();
+      fw.y -= 6.8;
+      // Glowing ascending rocket tail
+      fw.trail.forEach((tr, ti) => {
+        ctx.globalAlpha = (ti + 1) / (fw.trail.length + 1) * 0.85;
+        ctx.fillStyle = ti > 4 ? '#ffffff' : '#facc15';
+        ctx.fillRect(Math.round(tr.x - ox) - 1, Math.round(tr.y - oy) - 1, 3, 4);
+      });
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(Math.round(fw.x - ox) - 2, Math.round(fw.y - oy) - 4, 4, 9);
       if (fw.y <= fw.ty) {
         fw.exploded = true;
+        fw.flashLife = 18;
         if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
         const cols = [fw.col, '#ffffff', '#fef08a'];
-        for (let k = 0; k < 26; k++) {
-          const ang = (k / 26) * Math.PI * 2 + Math.random() * 0.2;
-          const spd = 1.4 + Math.random() * 3.1;
+        // Outer luminous ring + inner star ring!
+        for (let k = 0; k < 34; k++) {
+          const inner = k >= 22;
+          const ang = (k / (inner ? 12 : 22)) * Math.PI * 2 + Math.random() * 0.16;
+          const spd = inner ? (1.1 + Math.random() * 1.4) : (2.2 + Math.random() * 2.5);
           fw.particles.push({
             x: fw.x, y: fw.y,
+            px: fw.x, py: fw.y,
             vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
-            col: cols[k % cols.length], life: 36 + Math.floor(Math.random() * 14), maxLife: 50
+            col: inner ? '#fef08a' : cols[k % cols.length],
+            sz: inner ? 3 : 4,
+            life: 40 + Math.floor(Math.random() * 16), maxLife: 56
           });
         }
       }
     } else {
+      // Luminous radiant sky-bloom flash right at burst center (looks dazzling at night!)
+      if (fw.flashLife > 0) {
+        const bx = Math.round(fw.x - ox), by = Math.round(fw.y - oy);
+        const a = fw.flashLife / 18;
+        const rad = 36 + (1 - a) * 68;
+        const g = ctx.createRadialGradient(bx, by, 4, bx, by, rad);
+        g.addColorStop(0, `rgba(255,255,255,${(a * 0.92).toFixed(2)})`);
+        g.addColorStop(0.35, `rgba(${fw.rgb || '250,204,21'},${(a * 0.65).toFixed(2)})`);
+        g.addColorStop(1, `rgba(${fw.rgb || '250,204,21'},0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(bx, by, rad, 0, Math.PI * 2); ctx.fill();
+        fw.flashLife--;
+      }
+
       let alive = 0;
       for (const p of fw.particles) {
-        p.x += p.vx; p.y += p.vy; p.vy += 0.055; p.vx *= 0.97; p.life--;
+        p.px = p.x; p.py = p.y;
+        p.x += p.vx; p.y += p.vy; p.vy += 0.052; p.vx *= 0.968; p.life--;
         if (p.life > 0) {
           alive++;
-          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          const ratio = p.life / p.maxLife;
+          const twinkle = (p.life < 16 && (p.life % 4 < 2)) ? 0.35 : 1;
+          // Bright colored streak tail
+          ctx.globalAlpha = Math.max(0, ratio * 0.65 * twinkle);
+          ctx.strokeStyle = p.col;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(Math.round(p.px - ox), Math.round(p.py - oy));
+          ctx.lineTo(Math.round(p.x - ox), Math.round(p.y - oy));
+          ctx.stroke();
+          // Crisp luminous pixel spark head + white-hot core
+          ctx.globalAlpha = Math.max(0, Math.min(1, ratio * 1.25) * twinkle);
           ctx.fillStyle = p.col;
-          ctx.fillRect(Math.round(p.x - ox), Math.round(p.y - oy), 4, 4);
+          ctx.fillRect(Math.round(p.x - ox) - 2, Math.round(p.y - oy) - 2, p.sz, p.sz);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(Math.round(p.x - ox) - 1, Math.round(p.y - oy) - 1, 2, 2);
         }
       }
       ctx.globalAlpha = 1;
       if (alive === 0) _activeFireworks.splice(i, 1);
     }
   }
+  ctx.restore();
 }
 
 function interactWorldProp(st) {
