@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.15.3';
+  const APP_VERSION = '0.15.4';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.15.4',
+      date: '05/12/2026',
+      title: '🍎 Tối Ưu Đăng Nhập Trên Safari / iPhone',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: '🍎 Ô tên tài khoản tắt tự viết hoa, tự sửa chính tả & gợi ý của Safari/iOS (hay biến "thongclone1" thành "Thongclone1" hoặc thêm dấu cách), và thông báo lỗi hiển thị đúng tên tài khoản game đã nhận để dễ phát hiện gõ nhầm.' }
+      ]
+    },
     {
       version: '0.15.3',
       date: '05/12/2026',
       title: '🔓 Sửa Lỗi Nick Tự Đăng Ký Không Đăng Nhập Được Trên Thiết Bị Khác!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: '🔓 Nick tự đăng ký lúc máy chủ chưa sẵn sàng chỉ nằm trên 1 máy nên điện thoại báo "sai mật khẩu". Giờ đăng nhập lại trên máy gốc một lần, mật khẩu sẽ tự đồng bộ lên máy chủ (cần chạy 08_claim_orphan_accounts.sql) để đăng nhập được ở mọi thiết bị.' }
       ]
