@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.14.10';
+  const APP_VERSION = '0.14.11';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.14.11',
+      date: '05/12/2026',
+      title: '📱 Tối Ưu Giao Diện Nhà Của Tôi Trên Mobile — Thoáng 100% Màn Hình Game, Vuốt Ngang & Thu Gọn 1 Chạm!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: '📱 **Màn hình dọc (Portrait):** Tự động tách thanh công cụ Nông Trại / Decor xuống gọn gàng **bên ngoài màn hình game** (nằm ngay trong khung tay cầm phía dưới), không còn che mất mảnh ruộng hay ngôi nhà của bạn!' },
+        { tag: 'CẢI TIẾN', text: '↔️ **Màn hình ngang (Landscape):** Thanh công cụ thu gọn thành 1 hàng ngang duy nhất có thể vuốt ngang, căn lọt thỏm vào khoảng trống giữa Joystick và cụm nút A/B — hoàn toàn không cấn tay khi thao tác!' },
+        { tag: 'MỚI', text: '▾ Bổ sung nút **Thu Gọn / Mở Rộng (`▾` / `🧰 Công Cụ ▴`)** 1 chạm ngay trên thanh công cụ Nhà Của Tôi và cân lại hàng nút nhanh Mobile (`mh-quickbar`) tự dàn đều đẹp mắt ở cả chế độ Học Tập lẫn Không Nhánh!' }
+      ]
+    },
     {
       version: '0.14.10',
       date: '05/12/2026',
       title: '🛣️ Thông Suốt Toàn Bộ Đường Nối Viền Bản Đồ Nhà Tôi ↔ Thành Phố SGU ↔ SGU Land ↔ Zone 1 Chuẩn 100% Minimap!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: '🛣️ Mở thông đường đá & bảng chỉ dẫn phát sáng đúng 4 hướng la bàn trên tất cả các map: **🏡 Nhà Của Tôi** mở lối **phía Đông** (`▶ TP SGU`) sang bờ Tây Thành Phố SGU; **🏙️ Thành Phố SGU** mở lối **phía Tây** (`◀ NHÀ TÔI`), **phía Đông** (`▶ SGU LAND`) & **phía Bắc** (`▲ ZONE 1`); **🎡 SGU Land** thông đại lộ chính ra **bờ Tây** (`◀ TP SGU`) nối thẳng bờ Đông Thành Phố SGU; và **Zone 1** mở thẳng 2 con đường bờ Nam (`▼ TP SGU` & `▼ SGU LAND`)!' }
       ]
