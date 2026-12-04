@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.14.2-mx98ssnh" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.2-mx98ssnh" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.2-mx98ssnh" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.2-mx98ssnh" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.2-mx98ssnh" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.2-mx98ssnh" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.2-mx98ssnh" />
+  <link rel="manifest" href="./manifest.json?v=0.14.3-mx98wbc1" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.3-mx98wbc1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.3-mx98wbc1" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.3-mx98wbc1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.3-mx98wbc1" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.3-mx98wbc1" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.3-mx98wbc1" />
   <script>
-    window.APP_BUILD_ID = "0.14.2-mx98ssnh";
+    window.APP_BUILD_ID = "0.14.3-mx98wbc1";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3283,17 +3283,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.14.2-mx98ssnh so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.14.3-mx98wbc1 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.14.2-mx98ssnh"></script>
-<script src="./courses_data.js?v=0.14.2-mx98ssnh"></script>
-<script src="./exam_bank.js?v=0.14.2-mx98ssnh"></script>
-<script src="./member_db_guides.js?v=0.14.2-mx98ssnh"></script>
-<script src="./code_previews.js?v=0.14.2-mx98ssnh"></script>
-<script src="./changelog_data.js?v=0.14.2-mx98ssnh"></script>
-<script src="./world_map_ui.js?v=0.14.2-mx98ssnh"></script>
-<script src="./locate_files.js?v=0.14.2-mx98ssnh"></script>
-<script src="./cloze_bank.js?v=0.14.2-mx98ssnh"></script>
+<script src="./config.js?v=0.14.3-mx98wbc1"></script>
+<script src="./courses_data.js?v=0.14.3-mx98wbc1"></script>
+<script src="./exam_bank.js?v=0.14.3-mx98wbc1"></script>
+<script src="./member_db_guides.js?v=0.14.3-mx98wbc1"></script>
+<script src="./code_previews.js?v=0.14.3-mx98wbc1"></script>
+<script src="./changelog_data.js?v=0.14.3-mx98wbc1"></script>
+<script src="./world_map_ui.js?v=0.14.3-mx98wbc1"></script>
+<script src="./locate_files.js?v=0.14.3-mx98wbc1"></script>
+<script src="./cloze_bank.js?v=0.14.3-mx98wbc1"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -9394,14 +9394,29 @@ function talkToNpc(npc) {
   } else SFX.talk();
 
   setPortrait(getNpcSprite(npc.id));
-  document.getElementById('dlg-speaker').textContent = `🧑‍🏫 ${npc.name}`;
-  runTypewriter(npc.intro, false);
+  document.getElementById('dlg-speaker').textContent = `${npc.cityShopKind ? '🏙️' : '🧑‍🏫'} ${npc.name}`;
+  const introText = npc.intro || (Array.isArray(npc.lines) ? npc.lines.join(' ') : 'Xin chào bạn!');
+  runTypewriter(introText, false);
   const kb = document.getElementById('dlg-knowledge');
-  kb.style.display = 'block';
-  kb.innerHTML = `<div style="font-weight:900;color:#1e3a8a;margin-bottom:4px;">📘 ${npc.knowledgeTitle} <span style="font-size:0.74rem;color:#2563eb;font-weight:700;">(Bấm chữ xanh ↗ để soi Code thật!)</span></div>${npc.knowledgeHtml}`;
-  linkifyCodeChips(kb);
-  document.getElementById('dlg-reward').textContent = first ? (npc.giftHeal ? '🎁 Mẹ tặng +1 🧃 Trà Sữa (+30 XP, +20 Xu)!' : '✨ Đã lưu vào Pokédex! (+30 XP, +20 Xu)') : '✅ Đã lưu trong Pokédex';
-  document.getElementById('dlg-buttons').innerHTML = `<button class="c-btn sm mint" onclick="closeDialogue()">Đã Hiểu! (Space)</button>`;
+  if (npc.knowledgeTitle || npc.knowledgeHtml) {
+    kb.style.display = 'block';
+    const hintSpan = npc.cityShopKind ? '' : ` <span style="font-size:0.74rem;color:#2563eb;font-weight:700;">(Bấm chữ xanh ↗ để soi Code thật!)</span>`;
+    kb.innerHTML = `<div style="font-weight:900;color:#1e3a8a;margin-bottom:4px;">📘 ${npc.knowledgeTitle || npc.name}${hintSpan}</div>${npc.knowledgeHtml || ''}`;
+    if (!npc.cityShopKind) linkifyCodeChips(kb);
+  } else {
+    kb.style.display = 'none';
+  }
+  document.getElementById('dlg-reward').textContent = npc.cityShopKind
+    ? '🏙️ Bấm nút bên phải để mở ngay quầy hàng!'
+    : (first ? (npc.giftHeal ? '🎁 Mẹ tặng +1 🧃 Trà Sữa (+30 XP, +20 Xu)!' : '✨ Đã lưu vào Pokédex! (+30 XP, +20 Xu)') : '✅ Đã lưu trong Pokédex');
+  const cityBtn = npc.cityShopKind === 'furniture'
+    ? `<button class="c-btn sm blue" onclick="closeDialogue();openCityFurnitureShop('indoor')">🪑 Mở Siêu Thị Nội Thất</button>`
+    : (npc.cityShopKind === 'market'
+      ? `<button class="c-btn sm mint" onclick="closeDialogue();openCityMarketStall()">🌾 Mở Sạp Bán Lúa</button>`
+      : (npc.cityShopKind === 'tools'
+        ? `<button class="c-btn sm" style="background:#f59e0b;color:#17152e;" onclick="closeDialogue();openCityToolShop()">⚒️ Mở Tiệm Công Cụ</button>`
+        : ''));
+  document.getElementById('dlg-buttons').innerHTML = `${cityBtn}<button class="c-btn sm ${cityBtn ? 'white' : 'mint'}" onclick="closeDialogue()">${cityBtn ? 'Đóng' : 'Đã Hiểu! (Space)'}</button>`;
   document.getElementById('pkmn-dialogue').classList.add('open');
 }
 
@@ -27115,34 +27130,32 @@ const SGU_CITY_ZONE_TEMPLATE = {
   ],
   npcs: [
     {
-      id: 'npc_city_furn', name: 'Kiến Trúc Sư An', x: 10, y: 7,
+      id: 'npc_city_furn', name: 'Kiến Trúc Sư An', x: 10, y: 7, cityShopKind: 'furniture',
       spriteCfg: { hair: '#1e293b', skin: '#fde68a', coat: '#6366f1', trim: '#facc15', pants: '#0f172a', hat: 'none', glasses: 'round' },
-      lines: [
-        'Chào mừng đến <strong>🪑 Siêu Thị Nội &amp; Ngoại Thất SGU</strong>!',
-        'Click thẳng vào tiệm phía sau mình để mua giường, sofa, PC Gaming, hồ cá Koi, đèn vườn... về <strong>🏡 Nhà Của Tôi</strong> trang trí &amp; xoay 4 hướng nhé!'
-      ]
+      intro: 'Chào mừng bạn đến Siêu Thị Nội & Ngoại Thất SGU! Mình có 24 món đồ 16-bit cực đẹp để bạn trang trí Khu Vườn & Phòng Riêng (xoay đủ 4 hướng)!',
+      knowledgeTitle: '🪑 Mẹo Trang Trí Nhà Của Tôi (Zone 90–91)',
+      knowledgeHtml: '• Mua <strong>🛋️ Nội Thất</strong> để đặt bên trong nhà (Zone 91) và <strong>🌳 Ngoại Thất</strong> để trang trí sân vườn (Zone 90).<br>• Bấm nút <strong>[🪑 Trang Trí]</strong> ở thanh phía dưới, nhấn phím <strong>R</strong> (hoặc click lại món đã đặt) để xoay 4 hướng 0°/90°/180°/270°!'
     },
     {
-      id: 'npc_city_market', name: 'Cô Ba Chợ Lúa', x: 21, y: 7,
+      id: 'npc_city_market', name: 'Cô Ba Chợ Lúa', x: 21, y: 7, cityShopKind: 'market',
       spriteCfg: { hair: '#451a03', skin: '#fed7aa', coat: '#16a34a', trim: '#fef08a', pants: '#14532d', hat: 'cap', glasses: 'none' },
-      lines: [
-        'Lúa tươi mới gặt đây! Sạp cô thu mua <strong>🌾 Lúa giá 25 Xu/bó</strong> không giới hạn!',
-        'Mỗi người mới đều có sẵn <strong>⛏️ Cuốc Gỗ + 5 🌱 Hạt Giống Lúa</strong> miễn phí ở <strong>🏡 Khu Vườn Nhà Tôi</strong>. Cứ 1 cây lúa chín gặt ra <strong>2 hạt giống + 1 bó lúa</strong>!'
-      ]
+      intro: 'Lúa mới gặt đây con ơi! Sạp cô thu mua Lúa chín giá 25 Xu/bó không giới hạn, ai chăm trồng lúa ở vườn là giàu to luôn nha!',
+      knowledgeTitle: '🌾 Hướng Dẫn Trồng Lúa Kiếm Xu',
+      knowledgeHtml: '• Về <strong>🏡 Khu Vườn Nhà Tôi</strong> (cổng Tây Thành Phố): bạn có sẵn miễn phí <strong>⛏️ Cuốc Gỗ</strong> và <strong>5 🌱 Hạt Giống Lúa</strong>.<br>• Dùng Cuốc cày ô đất nâu → Gieo hạt → Chờ chín vàng (45s, tưới nước còn 22s) → Gặt ra <strong>+1 🌾 Bó Lúa (bán 25 Xu) &amp; rơi +2 🌱 Hạt Giống</strong>!'
     },
     {
-      id: 'npc_city_tool', name: 'Thợ Rèn Minh', x: 32, y: 7,
+      id: 'npc_city_tool', name: 'Thợ Rèn Minh', x: 32, y: 7, cityShopKind: 'tools',
       spriteCfg: { hair: '#7c2d12', skin: '#fdba74', coat: '#ea580c', trim: '#cbd5e1', pants: '#1e293b', hat: 'none', glasses: 'none' },
-      lines: [
-        'Muốn làm nông siêu tốc? Ghé <strong>⚒️ Tiệm Công Cụ</strong> mua <strong>💧 Bình Tưới</strong> (lúa chín nhanh gấp 2x) hoặc <strong>⚒️ Cuốc Sắt / ✨ Cuốc Hoàng Kim</strong> gặt cả mảnh ruộng!'
-      ]
+      intro: 'Muốn làm nông nhanh gấp nhiều lần? Ghé tiệm mình nâng cấp Bình Tưới Nước, Cuốc Sắt hoặc Cuốc Hoàng Kim 3×3 nhé!',
+      knowledgeTitle: '⚒️ Bảng Nâng Cấp Công Cụ Nông Trại',
+      knowledgeHtml: '• <strong>⛏️ Cuốc Gỗ:</strong> Miễn phí mặc định (cuốc &amp; gặt 1 ô).<br>• <strong>💧 Bình Tưới (80 Xu):</strong> Tưới ruộng giúp lúa chín nhanh gấp 2 lần!<br>• <strong>⚒️ Cuốc Sắt (180 Xu):</strong> Cuốc/gặt 3 ô ngang • <strong>✨ Cuốc Hoàng Kim (450 Xu):</strong> Quét 3×3 ô &amp; thưởng thêm lúa vàng!'
     },
     {
       id: 'npc_city_branch', name: 'Cố Vấn Phân Nhánh', x: 24, y: 18, isBranchGuide: true,
       spriteCfg: { hair: '#1e1b4b', skin: '#fde0c4', coat: '#4f46e5', trim: '#facc15', pants: '#1e293b', hat: 'none', glasses: 'round' },
-      lines: [
-        'Chào bạn đến Thành Phố SGU! Nói chuyện với mình bất cứ lúc nào nếu muốn chuyển đổi giữa chế độ Tự Do & các tuyến học tập HRM!'
-      ]
+      intro: 'Chào bạn đến Thành Phố SGU! Nói chuyện với mình bất cứ lúc nào nếu muốn chuyển đổi giữa chế độ Tự Do & các tuyến học tập HRM!',
+      knowledgeTitle: '🧭 Đổi Chế Độ Chơi',
+      knowledgeHtml: '• Bạn có thể chuyển đổi tự do giữa <strong>🌿 Không Nhánh (Giải trí)</strong> và 4 tuyến học tập HRM mà không mất Xu, Pet, Nhà hay Đồ trang trí!'
     }
   ],
   signText: '🏙️ Thành Phố SGU: Phía Tây về 🏡 Nhà Của Tôi • Phía Đông sang 🎡 Công Viên SGU Land • Phía Nam về Zone 1!',

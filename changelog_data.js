@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.14.2';
+  const APP_VERSION = '0.14.3';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.14.3',
+      date: '05/12/2026',
+      title: '💬 Sửa Lỗi Hội Thoại NPC Thành Phố SGU Bị Undefined + Thêm Nút Mở Thẳng Cửa Hàng Ngay Khung Thoại!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: '💬 Sửa toàn bộ lời thoại & khung hướng dẫn của **Kiến Trúc Sư An**, **Cô Ba Chợ Lúa**, **Thợ Rèn Minh** trong Thành Phố SGU (`intro` / `knowledgeTitle` / `knowledgeHtml`) hết hẳn lỗi `undefined`, kèm nút mở thẳng **🪑 Siêu Thị Nội Thất**, **🌾 Sạp Bán Lúa** & **⚒️ Tiệm Công Cụ** ngay trong khung nói chuyện!' }
+      ]
+    },
     {
       version: '0.14.2',
       date: '05/12/2026',
       title: '🗺️ Sửa Dịch Chuyển TP SGU & Nhà Tôi Trên Bản Đồ + Ẩn Zone Học Tập & Spawn Ngay Thành Phố Cho Chế Độ Tự Do!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: '🗺️ Sửa lỗi `warpToZone()` chặn dịch chuyển sang **🏙️ Thành Phố SGU (Zone 89)** và **🏡 Nhà Của Tôi (Zone 90)**: nay bấm trực tiếp trên Bản Đồ Thế Giới, Danh Sách Nhảy Khu, Cổng Thành Phố hay nút Thăm Nhà đều dịch chuyển tức thì!' },
         { tag: 'CẢI TIẾN', text: '🌿 Tối ưu trải nghiệm cho người chơi **Không Tuyến Học Tập (Tự Do)**: tự động **ẩn toàn bộ các Zone học tập (Zone 1–6, Phòng Thi, KTX)** trên Bản Đồ Thế Giới & danh sách dịch chuyển (chỉ hiện **🏡 Nhà Tôi**, **🏙️ TP SGU**, **🎡 SGU Land**), đồng thời tài khoản mới chọn Tự Do sẽ **spawn ngay giữa quảng trường Thành Phố SGU** (có NPC Cố Vấn Phân Nhánh nếu sau này muốn đổi tuyến)!' }
