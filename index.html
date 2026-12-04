@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.9.3-mx93wp7c" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.9.3-mx93wp7c" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.9.3-mx93wp7c" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.9.3-mx93wp7c" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.9.3-mx93wp7c" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.9.3-mx93wp7c" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.9.3-mx93wp7c" />
+  <link rel="manifest" href="./manifest.json?v=0.9.4-mx945h50" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.9.4-mx945h50" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.9.4-mx945h50" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.9.4-mx945h50" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.9.4-mx945h50" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.9.4-mx945h50" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.9.4-mx945h50" />
   <script>
-    window.APP_BUILD_ID = "0.9.3-mx93wp7c";
+    window.APP_BUILD_ID = "0.9.4-mx945h50";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2870,17 +2870,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.9.3-mx93wp7c so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.9.4-mx945h50 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.9.3-mx93wp7c"></script>
-<script src="./courses_data.js?v=0.9.3-mx93wp7c"></script>
-<script src="./exam_bank.js?v=0.9.3-mx93wp7c"></script>
-<script src="./member_db_guides.js?v=0.9.3-mx93wp7c"></script>
-<script src="./code_previews.js?v=0.9.3-mx93wp7c"></script>
-<script src="./changelog_data.js?v=0.9.3-mx93wp7c"></script>
-<script src="./world_map_ui.js?v=0.9.3-mx93wp7c"></script>
-<script src="./locate_files.js?v=0.9.3-mx93wp7c"></script>
-<script src="./cloze_bank.js?v=0.9.3-mx93wp7c"></script>
+<script src="./config.js?v=0.9.4-mx945h50"></script>
+<script src="./courses_data.js?v=0.9.4-mx945h50"></script>
+<script src="./exam_bank.js?v=0.9.4-mx945h50"></script>
+<script src="./member_db_guides.js?v=0.9.4-mx945h50"></script>
+<script src="./code_previews.js?v=0.9.4-mx945h50"></script>
+<script src="./changelog_data.js?v=0.9.4-mx945h50"></script>
+<script src="./world_map_ui.js?v=0.9.4-mx945h50"></script>
+<script src="./locate_files.js?v=0.9.4-mx945h50"></script>
+<script src="./cloze_bank.js?v=0.9.4-mx945h50"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -4719,9 +4719,13 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
       ctx.fillStyle = O; ctx.fillRect(gx - 15 + sway, gy + 3, 30, 26);
       ctx.fillStyle = '#1e293b'; ctx.fillRect(gx - 13 + sway, gy + 5, 26, 22);
       ctx.fillStyle = '#fef08a'; ctx.fillRect(gx - 13 + sway, gy + 5, 26, 3); // roof cap
-      // 2. Seated Rider snugly INSIDE the panoramic glass cabin (full head + jacket clearly visible!)
+      // 2. Seated Rider snugly INSIDE the panoramic glass cabin + Mini Pet Basket hanging right beside!
       if (cabinRider && typeof drawSeatedRidePassenger === 'function') {
-        drawSeatedRidePassenger(ctx, cabinRider, gx + sway, gy + 24, 'down', { scale: 0.74, crop: 0.82, yBias: 1 });
+        drawSeatedRidePassenger(ctx, cabinRider, gx + sway, gy + 24, 'down', { scale: 0.74, crop: 0.82, yBias: 1, petMode: 'custom' });
+        if (typeof getRiderGroundPetId === 'function' && typeof drawPetMiniSideVehicle === 'function') {
+          const gPet = getRiderGroundPetId(cabinRider);
+          if (gPet) drawPetMiniSideVehicle(ctx, gPet, gx + 23 + sway, gy + 16, 'ferris', 'down', tick, { col: gCols[i], armToX: gx + 12 + sway });
+        }
       }
       // 3. Semi-transparent panoramic glass + solid colored lower cabin base OVER rider's lap!
       ctx.fillStyle = cabinRider ? 'rgba(224,242,254,0.22)' : '#e0f2fe';
@@ -4814,11 +4818,19 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
       ctx.fillStyle = saddleCols[i % 4]; ctx.fillRect(hx - 4, hy - 7, 8, 6);
       ctx.fillStyle = '#facc15'; ctx.fillRect(hx - 3, hy - 6, 6, 2);
       ctx.fillStyle = hCols[i]; ctx.fillRect(hx - 8, hy + 4, 3, 6); ctx.fillRect(hx + 5, hy + 4, 3, 6);
-      // 3. Seated Rider STRADDLING THIS EXACT HORSE SADDLE (full head + jacket + bent leg riding the saddle!)
+      // 3. Seated Rider STRADDLING THIS EXACT HORSE SADDLE + Mini Carousel Pony right beside for their Pet!
       if (rider && typeof drawSeatedRidePassenger === 'function') {
         drawSeatedRidePassenger(ctx, rider, hx, hy - 2, facing > 0 ? 'right' : 'left', {
-          scale: 0.86, crop: 0.83, straddleLeg: true, yBias: 2
+          scale: 0.86, crop: 0.83, straddleLeg: true, yBias: 2, petMode: 'custom'
         });
+        if (typeof getRiderGroundPetId === 'function' && typeof drawPetMiniSideVehicle === 'function') {
+          const gPet = getRiderGroundPetId(rider);
+          if (gPet) {
+            drawPetMiniSideVehicle(ctx, gPet, hx + (facing > 0 ? -19 : 19), hy + 5, 'carousel', facing > 0 ? 'right' : 'left', tick, {
+              poleTopY: sy + 64, poleBotY: baseY + Math.round(depth * 14) + 2
+            });
+          }
+        }
       }
     };
 
@@ -4963,11 +4975,21 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     // 1. Dark Interior Wooden Deck Back Wall (BEHIND seated riders!)
     ctx.fillStyle = '#451a03';
     ctx.fillRect(-42, armLen - 11, 84, 10);
-    // 2. Seated Riders inside the 4 Deck Seats (full head + full torso/jacket above wooden gunwale, tilting WITH ship!)
+    // 2. Seated Riders inside the 4 Deck Seats + Mini Pirate Dinghies swinging alongside the Galleon for their Pets!
+    let pLeftCnt = 0, pRightCnt = 0;
     shipRiders.forEach(r => {
       const seatX = -24 + (r.seatIdx % 4) * 16;
       if (typeof drawSeatedRidePassenger === 'function') {
-        drawSeatedRidePassenger(ctx, r, seatX, armLen + 1, velX >= 0 ? 'right' : 'left', { scale: 0.82, crop: 0.82, yBias: 1 });
+        drawSeatedRidePassenger(ctx, r, seatX, armLen + 1, velX >= 0 ? 'right' : 'left', { scale: 0.82, crop: 0.82, yBias: 1, petMode: 'custom' });
+      }
+      if (typeof getRiderGroundPetId === 'function' && typeof drawPetMiniSideVehicle === 'function') {
+        const gPet = getRiderGroundPetId(r);
+        if (gPet) {
+          const onLeft = (r.seatIdx % 4) < 2;
+          const slotOff = onLeft ? (pLeftCnt++) * 22 : (pRightCnt++) * 22;
+          const sideX = onLeft ? (-62 - slotOff) : (62 + slotOff);
+          drawPetMiniSideVehicle(ctx, gPet, sideX, armLen - 2, 'pirate', velX >= 0 ? 'right' : 'left', tick);
+        }
       }
     });
     // 3. FRONT Ornate Galleon Hull & Gunwale Plank (OVER riders' lower bodies so they sit snugly INSIDE!)
@@ -5027,11 +5049,24 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     // 1. Gondola Backrest Frame (BEHIND seated riders!)
     ctx.fillStyle = O; ctx.fillRect(cx - 36, carY - 20, 72, 29);
     ctx.fillStyle = '#1e293b'; ctx.fillRect(cx - 33, carY - 17, 66, 23);
-    // 2. Seated Riders in their exact 4 Seat Slots (full head + full jacket + dangling legs below seat!)
+    // 2. Seated Riders in their exact 4 Seat Slots + Mini Side Drop Pods bolted onto the gondola wings for their Pets!
+    let dtLeftCnt = 0, dtRightCnt = 0;
     dtRiders.forEach(r => {
       const seatX = cx - 22 + (r.seatIdx % 4) * 15;
       if (typeof drawSeatedRidePassenger === 'function') {
-        drawSeatedRidePassenger(ctx, r, seatX, carY + 3, 'down', { scale: 0.82, crop: 0.82, danglingLegs: true, yBias: 1 });
+        drawSeatedRidePassenger(ctx, r, seatX, carY + 3, 'down', { scale: 0.82, crop: 0.82, danglingLegs: true, yBias: 1, petMode: 'custom' });
+      }
+      if (typeof getRiderGroundPetId === 'function' && typeof drawPetMiniSideVehicle === 'function') {
+        const gPet = getRiderGroundPetId(r);
+        if (gPet) {
+          const onLeft = (r.seatIdx % 4) < 2;
+          const idxSide = onLeft ? (dtLeftCnt++) : (dtRightCnt++);
+          const podX = onLeft ? (cx - 46 - idxSide * 20) : (cx + 46 + idxSide * 20);
+          drawPetMiniSideVehicle(ctx, gPet, podX, carY + 3, 'drop', 'down', tick, {
+            armToX: onLeft ? (cx - 34) : (cx + 34),
+            dropping: stPhase.phase === 'drop'
+          });
+        }
       }
     });
     // 3. Front Safety Lap Bar & Yellow Gondola Cushion Trim across riders' waists!
@@ -7912,9 +7947,13 @@ function isStructureBlocking(z, x, y) {
     }
     if (st.walkable) continue;
     if (st.doorX === x && st.doorY === y) continue;
-    // Allow walking further behind the tall Carousel canopy (2 rows) and regular buildings (1 row)!
-    const blockStartY = st.kind === 'carousel' ? (st.y + 2) : (st.h >= 3 ? st.y + 1 : st.y);
-    if (x >= st.x && x < st.x + st.w && y >= blockStartY && y < st.y + st.h) return true;
+    // Allow wide rear walkways behind tall SGU Land rides (Ferris Wheel, Drop Tower, Pirate Ship, Carousel) & regular buildings!
+    let blockStartY = st.h >= 3 ? st.y + 1 : st.y;
+    let blockEndY = st.y + st.h;
+    if (st.kind === 'carousel' || st.kind === 'pirate_ship') blockStartY = st.y + 2;
+    else if (st.kind === 'drop_tower') blockStartY = st.y + 4;
+    else if (st.kind === 'ferris_wheel') { blockStartY = st.y + 4; blockEndY = st.y + st.h - 1; }
+    if (x >= st.x && x < st.x + st.w && y >= blockStartY && y < blockEndY) return true;
   }
   return false;
 }
@@ -8900,7 +8939,7 @@ function drawWorld(dt60 = 1) {
     const hidePeerGroundPet = (peerOnParkRide || peerPlayingBooth) && rp.activePet && rp.activePet !== 'bird';
     if (!hidePeerGroundPet && typeof updatePetCompanion === 'function') {
       const isPeerMov = Math.abs(rp.px - rp.rx) + Math.abs(rp.py - rp.ry) > 0.08;
-      const pPet = updatePetCompanion('peer_' + rp.handle, rp.activePet, rp.rx, rp.ry, rp.dir || 'down', isPeerMov, dt60);
+      const pPet = updatePetCompanion('peer_' + rp.handle, rp.activePet, rp.rx, rp.ry, rp.dir || 'down', isPeerMov, dt60, rp.activeMount || null);
       if (pPet && !pPet.perched) entities.push({ type: 'pet', y: pPet.y, obj: pPet });
     }
   });
@@ -8910,7 +8949,7 @@ function drawWorld(dt60 = 1) {
   const heroPlayingBooth = Boolean(window.myBoothAnim && Date.now() < window.myBoothAnim.until);
   const hideHeroGroundPet = (Boolean(activeRideOrVeh) || heroPlayingBooth) && save.activePet && save.activePet !== 'bird';
   if (!hideHeroGroundPet && typeof updatePetCompanion === 'function') {
-    const heroPet = updatePetCompanion('hero', save.activePet, rx, ry, save.dir, moveAnim.active, dt60);
+    const heroPet = updatePetCompanion('hero', save.activePet, rx, ry, save.dir, moveAnim.active, dt60, save.activeMount || null);
     if (heroPet && !heroPet.perched) entities.push({ type: 'pet', y: heroPet.y, obj: heroPet });
   }
   entities.sort((a, b) => a.y - b.y);
@@ -8926,10 +8965,10 @@ function drawWorld(dt60 = 1) {
     } else if (ent.type === 'struct') {
       const st = ent.obj;
       const isHeroRidingThis = Boolean(ridePos && typeof myParkRide !== 'undefined' && myParkRide && myParkRide.kind === st.kind);
-      const neverFade = isHeroRidingThis || ['ferris_wheel', 'coaster_station', 'pirate_ship', 'drop_tower', 'swan_dock'].includes(st.kind);
+      const neverFade = isHeroRidingThis || ['coaster_station', 'swan_dock'].includes(st.kind);
+      // Local-only fade: ONLY when THIS player walks behind a structure/ride (never triggers from other players!)
       const heroBehind = !neverFade && !activeRideOrVeh && isEntityBehindStructure(st, rx, ry);
-      const peerBehind = !neverFade && !heroBehind && activePeers.some(rp => isEntityBehindStructure(st, rp.rx, rp.ry));
-      const targetA = heroBehind ? 0.38 : (peerBehind ? 0.56 : 1.0);
+      const targetA = heroBehind ? 0.38 : 1.0;
       if (typeof st._alpha !== 'number') st._alpha = 1.0;
       st._alpha += (targetA - st._alpha) * Math.min(1, 0.22 * dt60);
       if (Math.abs(st._alpha - targetA) < 0.01) st._alpha = targetA;
@@ -13597,7 +13636,7 @@ function getPetDef(petId) {
   return PET_CATALOG.find(x => x.id === petId) || null;
 }
 
-function updatePetCompanion(key, petId, ownerRx, ownerRy, ownerDir, ownerMoving, dt60) {
+function updatePetCompanion(key, petId, ownerRx, ownerRy, ownerDir, ownerMoving, dt60, ownerMount = null) {
   if (!petId || !getPetDef(petId)) {
     delete petStates[key];
     return null;
@@ -13612,10 +13651,12 @@ function updatePetCompanion(key, petId, ownerRx, ownerRy, ownerDir, ownerMoving,
       facing: ownerDir === 'left' ? -1 : 1,
       idleMs: 0,
       perched: false,
-      moving: false
+      moving: false,
+      ownerMount: ownerMount || null
     };
     petStates[key] = st;
   }
+  st.ownerMount = ownerMount || null;
   const distToOwner = Math.hypot(ownerRx - st.x, ownerRy - st.y);
   if (distToOwner > 7) {
     st.x = ownerRx - 0.85;
@@ -13737,9 +13778,34 @@ function drawWorldPet(ctx, st, z, ox, oy, tickNow) {
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(sx + 8, sy + 21, 5, 2); ctx.fillRect(sx + 18, sy + 22, 6, 2);
   } else {
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
-    ctx.beginPath(); ctx.ellipse(sx + 16, sy + 26, 10, 4, 0, 0, Math.PI * 2); ctx.fill();
-    drawPetSpriteFlipped(ctx, img, sx + 16, sy + 14 + hop, 28, st.facing);
+    const mId = st.ownerMount;
+    if (mId) {
+      // Cute 16-bit Mini Mount right beneath the Pet's paws matching owner's equipped vehicle!
+      const bobM = (mId === 'cloud' || mId === 'hoverboard') ? Math.round(Math.sin(tickNow * 0.2) * 2) : 0;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+      ctx.beginPath(); ctx.ellipse(sx + 16, sy + 27, 11, 4, 0, 0, Math.PI * 2); ctx.fill();
+      if (mId === 'cloud') {
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 4, sy + 18 + bobM, 24, 9);
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 6, sy + 19 + bobM, 20, 7);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(sx + 8, sy + 17 + bobM, 14, 4);
+      } else if (mId === 'hoverboard') {
+        ctx.fillStyle = 'rgba(56,189,248,0.45)'; ctx.fillRect(sx + 5, sy + 24 + bobM, 22, 3);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 5, sy + 19 + bobM, 22, 6);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 7, sy + 20 + bobM, 18, 4);
+        ctx.fillStyle = '#f472b6'; ctx.fillRect(sx + 10, sy + 21 + bobM, 12, 2);
+      } else {
+        // Mini Skateboard / Scooter / Mini Kart matching skateboard/scooter/bike!
+        const bCol = mId === 'scooter' ? '#22c55e' : (mId === 'bike' ? '#3b82f6' : '#f97316');
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 5, sy + 20, 22, 5);
+        ctx.fillStyle = bCol; ctx.fillRect(sx + 7, sy + 21, 18, 3);
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 8, sy + 25, 4, 3); ctx.fillRect(sx + 20, sy + 25, 4, 3);
+      }
+      drawPetSpriteFlipped(ctx, sp.sit, sx + 16, sy + 11 + bobM, 26, st.facing);
+    } else {
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+      ctx.beginPath(); ctx.ellipse(sx + 16, sy + 26, 10, 4, 0, 0, Math.PI * 2); ctx.fill();
+      drawPetSpriteFlipped(ctx, img, sx + 16, sy + 14 + hop, 28, st.facing);
+    }
     // Occasional tiny heart when sitting happily next to owner!
     if (!st.moving && st.idleMs > 2500 && Math.floor(tickNow / 90) % 4 === 0) {
       const hY = (tickNow % 90) * 0.14;
@@ -17063,9 +17129,10 @@ function drawSeatedRidePassenger(ctx, rider, seatX, seatY, dir, opts = {}) {
     ctx.fillRect(Math.round(seatX - 5), Math.round(seatY + 8), 3, 2);
     ctx.fillRect(Math.round(seatX + 2), Math.round(seatY + 8), 3, 2);
   }
-  // Draw Equipped Companion Pet riding WITH the player!
-  //  - 'bird' perches on the rider's shoulder as usual
-  //  - Ground pets (cats & dogs) sit happily right beside the rider on the ride/vehicle!
+  // Draw Equipped Companion Pet:
+  //  - 'bird' always perches on the rider's shoulder as usual
+  //  - Ground pets (cats & dogs) ride in their OWN dedicated Mini Side-Vehicle beside the rider
+  //    (rendered either via drawPetMiniSideVehicle by the ride itself when opts.petMode==='custom', or fallback beside seat!)
   const petId = rider.activePet || (rider.isMe && typeof save !== 'undefined' && save ? save.activePet : null);
   if (petId && typeof ensurePetSprites === 'function') {
     const pSprites = ensurePetSprites();
@@ -17077,13 +17144,8 @@ function drawSeatedRidePassenger(ctx, rider, seatX, seatY, dir, opts = {}) {
         const bx = Math.round(seatX + (d === 'left' ? 4 : -13));
         const by = Math.round(drawY + 5 + Math.sin(nowT * 0.14) * 1.2);
         if (bSpr) ctx.drawImage(bSpr, bx, by, 14, 14);
-      } else {
-        const pSpr = (Math.floor(nowT / 14) % 2 === 0 ? pSet.sit : (pSet.walk0 || pSet.sit));
-        const pSz = Math.round(18 * Math.max(0.75, scale));
-        const pxOff = opts.petOffX !== undefined ? opts.petOffX : (d === 'left' ? -13 : 11);
-        const pyOff = opts.petOffY !== undefined ? opts.petOffY : -1;
-        const pHop = Math.round(Math.abs(Math.sin(nowT * 0.16)) * 2);
-        if (pSpr) ctx.drawImage(pSpr, Math.round(seatX + pxOff - pSz / 2), Math.round(seatY + pyOff - pSz - pHop), pSz, pSz);
+      } else if (opts.petMode !== 'custom') {
+        drawPetMiniSideVehicle(ctx, petId, seatX + (d === 'left' ? -22 : 22), seatY, opts.petVehKind || 'coaster', d, nowT, { col: opts.petVehCol });
       }
     }
   }
@@ -17099,6 +17161,131 @@ function drawSeatedRidePassenger(ctx, rider, seatX, seatY, dir, opts = {}) {
     if (rider.emote && typeof drawEmoteBubble === 'function') {
       drawEmoteBubble(ctx, Math.round(seatX), ny - 14, rider.emote, Math.floor(Date.now() / 16));
     }
+  }
+  ctx.restore();
+}
+
+// 16-Bit Pixel Mini Side-Vehicle Renderer for Ground Pets (Cats & Dogs) across EVERY SGU Land Attraction!
+// Draws a bespoke mini vehicle right BESIDE the player's ride/vehicle instead of stacking the pet on the player!
+function getRiderGroundPetId(rider) {
+  if (!rider) return null;
+  const pid = rider.activePet || (rider.isMe && typeof save !== 'undefined' && save ? save.activePet : null);
+  return (pid && pid !== 'bird') ? pid : null;
+}
+
+function drawPetMiniSideVehicle(ctx, petId, vx, vy, kind, dir, tickNow, opts = {}) {
+  if (!petId || petId === 'bird' || typeof ensurePetSprites !== 'function') return;
+  const pSet = ensurePetSprites()[petId];
+  if (!pSet) return;
+  const pSpr = (Math.floor(tickNow / 14) % 2 === 0 ? pSet.sit : (pSet.walk0 || pSet.sit));
+  if (!pSpr) return;
+  const cx = Math.round(vx), cy = Math.round(vy);
+  const O = '#0f172a';
+  const faceRight = (dir !== 'left');
+  const bob = Math.round(Math.sin(tickNow * 0.18 + cx * 0.05) * 1.2);
+  const paintPet = (px, py, sz = 16) => {
+    ctx.save();
+    ctx.translate(Math.round(px), Math.round(py));
+    if (!faceRight) ctx.scale(-1, 1);
+    ctx.drawImage(pSpr, Math.round(-sz / 2), Math.round(-sz / 2), sz, sz);
+    ctx.restore();
+  };
+
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+
+  if (kind === 'swan') {
+    // 🐥 Mini Yellow Duckling Floatie swimming beside the Swan Boat!
+    const rip = ((tickNow + 10) % 24) / 24;
+    ctx.strokeStyle = 'rgba(224,242,254,0.8)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(cx, cy + 5, 11 + rip * 5, 4 + rip * 2, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = O; ctx.fillRect(cx - 11, cy - 4 + bob, 22, 10);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(cx - 9, cy - 2 + bob, 18, 6);
+    paintPet(cx, cy - 6 + bob, 16);
+    // Front floatie ring + tiny duckling head & orange beak
+    ctx.fillStyle = O; ctx.fillRect(cx - 11, cy + bob, 22, 6);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(cx - 9, cy + 1 + bob, 18, 4);
+    const hx = faceRight ? cx + 6 : cx - 12;
+    ctx.fillStyle = O; ctx.fillRect(hx, cy - 11 + bob, 6, 11);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(hx + 1, cy - 10 + bob, 4, 9);
+    ctx.fillStyle = O; ctx.fillRect(faceRight ? hx + 3 : hx + 1, cy - 9 + bob, 1.5, 1.5);
+    ctx.fillStyle = '#f97316'; ctx.fillRect(faceRight ? hx + 5 : hx - 3, cy - 8 + bob, 4, 3);
+  } else if (kind === 'bumper') {
+    // 🏎️ Mini Pet Bumper Kart with tiny electric spark pole!
+    const col = opts.col || '#ec4899';
+    ctx.fillStyle = O; ctx.fillRect(cx - 11, cy - 1, 22, 8);
+    ctx.fillStyle = '#334155'; ctx.fillRect(cx - 9, cy + 1, 18, 4);
+    ctx.fillStyle = O; ctx.fillRect(cx - 9, cy - 5, 18, 6);
+    ctx.fillStyle = col; ctx.fillRect(cx - 7, cy - 4, 14, 4);
+    paintPet(cx, cy - 9, 16);
+    // Mini headlight + crackling mini spark antenna
+    ctx.fillStyle = '#fef08a';
+    ctx.fillRect(faceRight ? cx + 7 : cx - 9, cy - 3, 2, 3);
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(cx + 6, cy - 5); ctx.lineTo(cx + 8, cy - 22); ctx.stroke();
+    ctx.fillStyle = (Math.floor(tickNow / 4) % 2 === 0) ? '#38bdf8' : '#fef08a';
+    ctx.fillRect(cx + 6, cy - 24, 3, 3);
+  } else if (kind === 'coaster') {
+    // 🚃 Mini Sidecar Coaster Pod coupled to the rider's coaster car!
+    const col = opts.col || '#f472b6';
+    const armTo = opts.armToX !== undefined ? opts.armToX : 0;
+    ctx.fillStyle = '#facc15'; ctx.fillRect(Math.min(cx, armTo), cy - 1, Math.abs(cx - armTo), 3);
+    ctx.fillStyle = O; ctx.fillRect(cx - 9, cy - 9, 18, 12);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(cx - 7, cy - 7, 14, 8);
+    paintPet(cx, cy - 8, 15);
+    ctx.fillStyle = O; ctx.fillRect(cx - 9, cy - 2, 18, 7);
+    ctx.fillStyle = col; ctx.fillRect(cx - 7, cy - 1, 14, 5);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(cx - 5, cy, 10, 1.5);
+    ctx.fillStyle = O; ctx.fillRect(cx - 6, cy + 3, 4, 3); ctx.fillRect(cx + 2, cy + 3, 4, 3);
+  } else if (kind === 'ferris') {
+    // 🧺 Mini Hanging Ferris Gondola Basket beside the rider's cabin!
+    const col = opts.col || '#38bdf8';
+    const armTo = opts.armToX !== undefined ? opts.armToX : cx - 18;
+    ctx.fillStyle = '#facc15'; ctx.fillRect(Math.min(cx, armTo), cy - 10, Math.abs(cx - armTo), 2);
+    ctx.fillStyle = O; ctx.fillRect(cx - 1, cy - 10, 2, 4);
+    ctx.fillStyle = O; ctx.fillRect(cx - 9, cy - 6, 18, 18);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(cx - 7, cy - 4, 14, 14);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(cx - 7, cy - 4, 14, 2);
+    paintPet(cx, cy + 1, 14);
+    ctx.fillStyle = 'rgba(224,242,254,0.22)'; ctx.fillRect(cx - 7, cy - 2, 14, 7);
+    ctx.fillStyle = col; ctx.fillRect(cx - 7, cy + 5, 14, 5);
+  } else if (kind === 'carousel') {
+    // 🐴 Mini Pastel Carousel Pony trotting on its own brass pole right beside the rider's horse!
+    const poleTop = opts.poleTopY !== undefined ? opts.poleTopY : (cy - 34);
+    const poleBot = opts.poleBotY !== undefined ? opts.poleBotY : (cy + 16);
+    ctx.fillStyle = '#eab308'; ctx.fillRect(cx - 1, poleTop, 2, Math.max(10, poleBot - poleTop));
+    ctx.fillStyle = O; ctx.fillRect(cx - 8, cy - 4, 16, 9);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(cx - 6, cy - 3, 12, 6);
+    const hx = faceRight ? cx + 4 : cx - 9;
+    ctx.fillStyle = O; ctx.fillRect(hx, cy - 9, 5, 8);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(hx + 1, cy - 8, 3, 6);
+    ctx.fillStyle = '#f472b6'; ctx.fillRect(faceRight ? hx - 1 : hx + 4, cy - 8, 2, 5);
+    ctx.fillStyle = '#ec4899'; ctx.fillRect(cx - 3, cy - 4, 6, 4);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(cx - 5, cy + 4, 2, 4); ctx.fillRect(cx + 3, cy + 4, 2, 4);
+    paintPet(cx, cy - 8, 15);
+  } else if (kind === 'pirate') {
+    // ⛵ Mini Pirate Dinghy swinging right beside the Galleon hull!
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(cx, cy - 26); ctx.lineTo(cx, cy - 4); ctx.stroke();
+    // Tiny black skull flag on mini mast
+    ctx.fillStyle = '#78350f'; ctx.fillRect(cx - 1, cy - 22, 2, 18);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(cx + 1, cy - 21, 9, 6);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(cx + 4, cy - 19, 3, 2);
+    // Mini rowboat back + pet + wooden front hull
+    ctx.fillStyle = '#451a03'; ctx.fillRect(cx - 10, cy - 5, 20, 6);
+    paintPet(cx, cy - 7, 15);
+    ctx.fillStyle = O; ctx.fillRect(cx - 12, cy - 2, 24, 8);
+    ctx.fillStyle = '#b45309'; ctx.fillRect(cx - 10, cy - 1, 20, 6);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(cx - 9, cy - 1, 18, 2);
+  } else if (kind === 'drop') {
+    // 🪑 Mini Side Drop-Tower Pod bolted onto the gondola wing!
+    const armTo = opts.armToX !== undefined ? opts.armToX : cx;
+    ctx.fillStyle = '#64748b'; ctx.fillRect(Math.min(cx, armTo), cy - 3, Math.abs(cx - armTo), 5);
+    ctx.fillStyle = O; ctx.fillRect(cx - 9, cy - 13, 18, 18);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(cx - 7, cy - 11, 14, 14);
+    paintPet(cx, cy - 4, 15);
+    ctx.fillStyle = O; ctx.fillRect(cx - 9, cy + 1, 18, 5);
+    ctx.fillStyle = opts.dropping ? '#f43f5e' : '#facc15'; ctx.fillRect(cx - 7, cy + 2, 14, 3);
   }
   ctx.restore();
 }
@@ -17222,11 +17409,16 @@ function drawParkLagoonSwanBoat(ctx, z, ox, oy, tickNow, TILE = 32) {
   ctx.fillStyle = O; ctx.fillRect(cx - 21, cy - 8 + bob, 42, 16);
   ctx.fillStyle = '#e0f2fe'; ctx.fillRect(cx - 19, cy - 6 + bob, 38, 12);
 
-  // 3. Draw 1–2 Seated Riders snugly INSIDE the Swan Cockpit (full head + full jacket visible above wing!)
+  // 3. Draw 1–2 Seated Riders snugly INSIDE the Swan Cockpit + Mini Duckling Floaties beside for their Pets!
   const seatOffs = riders.length === 1 ? [0] : [-10, 10];
   riders.forEach((r, idx) => {
     const oxSeat = seatOffs[idx % 2];
-    drawSeatedRidePassenger(ctx, r, cx + oxSeat, cy + 4 + bob, st.dir, { scale: 0.84, crop: 0.82, yBias: 2 });
+    drawSeatedRidePassenger(ctx, r, cx + oxSeat, cy + 4 + bob, st.dir, { scale: 0.84, crop: 0.82, yBias: 2, petMode: 'custom' });
+    const gPet = getRiderGroundPetId(r);
+    if (gPet) {
+      const side = idx % 2 === 0 ? (faceRight ? -31 : 31) : (faceRight ? 31 : -31);
+      drawPetMiniSideVehicle(ctx, gPet, cx + side, cy + 6 + bob, 'swan', st.dir, tickNow);
+    }
   });
 
   // 4. Swan Front Sculpted Wing + Curved Neck + Beak (IN FRONT of riders' laps!)
@@ -17555,9 +17747,14 @@ function drawParkCoasterTrainOverlay(ctx, z, ox, oy, tickNow, TILE = 32, heroRx 
     // Back seat cushion behind rider
     ctx.fillStyle = '#0f172a'; ctx.fillRect(-14, -14, 28, 18);
     ctx.fillStyle = '#1e293b'; ctx.fillRect(-12, -12, 24, 14);
-    // Seated Passenger INSIDE the bucket seat (full head + full torso/jacket above rim!)
+    // Seated Passenger INSIDE the bucket seat + Mini Sidecar Coaster Pod right beside for their Pet!
     if (rider) {
-      drawSeatedRidePassenger(ctx, rider, 0, 4, dir, { scale: 0.82, crop: 0.82, yBias: 1 });
+      const gPet = getRiderGroundPetId(rider);
+      if (gPet) {
+        const sideX = (car % 2 === 0) ? 23 : -23;
+        drawPetMiniSideVehicle(ctx, gPet, sideX, 2, 'coaster', dir, tickNow, { col: carCols[car], armToX: 0 });
+      }
+      drawSeatedRidePassenger(ctx, rider, 0, 4, dir, { scale: 0.82, crop: 0.82, yBias: 1, petMode: 'custom' });
     }
     // Front Colored Coaster Car Shell & Chrome Safety Lap Bar OVER rider's waist!
     ctx.fillStyle = '#0f172a'; ctx.fillRect(-14, -2, 28, 10);
@@ -17718,7 +17915,7 @@ function interactParkAttraction(st) {
       angleDeg: 0,
       dropPhase: 'boarding',
       exitX: kind === 'swan_dock' ? st.x + 1 : st.x + Math.floor(st.w / 2),
-      exitY: kind === 'swan_dock' ? st.y - 1 : st.y + st.h
+      exitY: kind === 'swan_dock' ? st.y - 1 : (kind === 'ferris_wheel' ? st.y + st.h - 1 : st.y + st.h)
     };
 
     broadcastParkRideSession(kind);
@@ -20020,7 +20217,7 @@ function openSwanConfirmModal() {
       </div>
       <div style="font-size:0.76rem;color:#cbd5e1;font-weight:700;max-width:400px;margin:0 auto 13px;padding:7px 9px;background:#110d24;border:2px solid #334155;line-height:1.5;text-align:left;">
         • Tự do đạp vịt lượn khắp <strong>Hồ Thiên Nga Tây Nam</strong> — đồng đội bên ngoài nhìn thấy trực tiếp!<br/>
-        ${hasPet ? '• 🐾 <strong>Thú cưng của bạn</strong> sẽ nhảy lên ngồi cùng trên thuyền vịt!<br/>' : ''}• Bấm phím <strong>[Q]</strong> (hoặc nút trên màn hình) để bơi về bến an toàn bất cứ lúc nào!
+        ${hasPet ? '• 🐾 <strong>Thú cưng của bạn</strong> sẽ cưỡi <strong>Phao Vịt Con Mini</strong> bơi kế bên thuyền bạn!<br/>' : ''}• Bấm phím <strong>[Q]</strong> (hoặc nút trên màn hình) để bơi về bến an toàn bất cứ lúc nào!
       </div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
         <button type="button" class="arc-px-btn start" onclick="closeParkMiniGame();enterFreeSwanMode();">▶ LÊN THUYỀN VỊT!</button>
@@ -20129,9 +20326,9 @@ function drawSingleFreeSwanBoat(ctx, rider, rx, ry, dir, ox, oy, tickNow, TILE =
   // Back swan body
   ctx.fillStyle = O; ctx.fillRect(cx - 19, cy - 8 + bob, 38, 16);
   ctx.fillStyle = '#e0f2fe'; ctx.fillRect(cx - 17, cy - 6 + bob, 34, 12);
-  // Seated rider (full head + full jacket!)
+  // Seated rider (full head + full jacket!) + Mini Yellow Duckling Floatie swimming beside for their Pet!
   if (typeof drawSeatedRidePassenger === 'function') {
-    drawSeatedRidePassenger(ctx, rider, cx, cy + 4 + bob, dir, { scale: 0.84, crop: 0.82, yBias: 2 });
+    drawSeatedRidePassenger(ctx, rider, cx, cy + 4 + bob, dir, { scale: 0.84, crop: 0.82, yBias: 2, petMode: 'custom' });
   }
   // Front wing, neck & beak
   ctx.fillStyle = O; ctx.fillRect(cx - 19, cy - 2 + bob, 38, 10);
@@ -20143,6 +20340,12 @@ function drawSingleFreeSwanBoat(ctx, rider, rx, ry, dir, ox, oy, tickNow, TILE =
   ctx.fillStyle = O; ctx.fillRect(faceRight ? nx + 4 : nx + 2, cy - 19 + bob, 2, 2);
   ctx.fillStyle = '#f97316'; ctx.fillRect(faceRight ? nx + 7 : nx - 5, cy - 18 + bob, 6, 4);
   ctx.fillStyle = '#ec4899'; ctx.fillRect(nx + 1, cy - 10 + bob, 6, 3);
+  if (typeof getRiderGroundPetId === 'function' && typeof drawPetMiniSideVehicle === 'function') {
+    const gPet = getRiderGroundPetId(rider);
+    if (gPet) {
+      drawPetMiniSideVehicle(ctx, gPet, cx + (faceRight ? -30 : 30), cy + 5 + bob, 'swan', dir, tickNow);
+    }
+  }
   ctx.restore();
 }
 
@@ -20153,6 +20356,7 @@ function drawAllFreeSwanBoats(ctx, z, ox, oy, tickNow, TILE = 32) {
       isMe: true,
       handle: profile.handle, displayName: profile.displayName,
       preset: profile.preset, avatarCfg: profile.avatarCfg,
+      activePet: typeof save !== 'undefined' && save ? save.activePet : null,
       chatText: typeof myChatText !== 'undefined' ? myChatText : '',
       chatUntil: typeof myChatUntil !== 'undefined' ? myChatUntil : 0,
       emote: typeof myEmote !== 'undefined' ? myEmote : null
@@ -20212,7 +20416,7 @@ function openBumperConfirmModal() {
       </div>
       <div style="font-size:0.75rem;color:#cbd5e1;font-weight:700;max-width:406px;margin:0 auto 10px;padding:7px 9px;background:#110d24;border:2px solid #334155;line-height:1.45;text-align:left;">
         • Lấy trực tiếp 1 trong <strong>4 chiếc xe thật</strong> đang đỗ trong sân — lái tự do bằng <strong>W A S D / Mũi tên</strong> đụng xe bắn tia lửa <strong>BOING!!</strong><br/>
-        ${hasPet ? '• 🐾 <strong>Thú cưng của bạn</strong> sẽ ngồi chung xe điện đụng cực chất!<br/>' : ''}• Bấm phím <strong>[Q]</strong> để trả xe lại bãi và bước ra ngoài!
+        ${hasPet ? '• 🐾 <strong>Thú cưng của bạn</strong> sẽ tự lái <strong>Xe Điện Mini</strong> lượn kế bên xe bạn cực chất!<br/>' : ''}• Bấm phím <strong>[Q]</strong> để trả xe lại bãi và bước ra ngoài!
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:410px;margin:0 auto 12px;">
         ${BUMPER_FLEET.map(c => {
@@ -20353,18 +20557,21 @@ function updateAndDrawBumperFleetV2(ctx, z, ox, oy, tickNow, TILE = 32) {
     if (typeof drawBumperCarSprite === 'function') {
       drawBumperCarSprite(ctx, sx, sy, car.col, car.trim, car.dir, tickNow, moving);
     }
-    // Draw Seated Driver INSIDE the car (full head + full jacket!)
+    // Draw Seated Driver INSIDE the car + Mini Pet Bumper Kart cruising right beside!
+    let activeDriver = null;
     if (isMine && typeof drawSeatedRidePassenger === 'function') {
-      const me = {
+      activeDriver = {
         isMe: true, handle: profile.handle, displayName: profile.displayName,
         preset: profile.preset, avatarCfg: profile.avatarCfg,
+        activePet: typeof save !== 'undefined' && save ? save.activePet : null,
         chatText: typeof myChatText !== 'undefined' ? myChatText : '',
         chatUntil: typeof myChatUntil !== 'undefined' ? myChatUntil : 0,
         emote: typeof myEmote !== 'undefined' ? myEmote : null
       };
-      drawSeatedRidePassenger(ctx, me, sx + 16, sy + 18, car.dir, { scale: 0.84, crop: 0.82, yBias: 2 });
+      drawSeatedRidePassenger(ctx, activeDriver, sx + 16, sy + 18, car.dir, { scale: 0.84, crop: 0.82, yBias: 2, petMode: 'custom' });
     } else if (peerRp && typeof drawSeatedRidePassenger === 'function') {
-      drawSeatedRidePassenger(ctx, peerRp, sx + 16, sy + 18, car.dir, { scale: 0.84, crop: 0.82, yBias: 2 });
+      activeDriver = peerRp;
+      drawSeatedRidePassenger(ctx, peerRp, sx + 16, sy + 18, car.dir, { scale: 0.84, crop: 0.82, yBias: 2, petMode: 'custom' });
     } else if (car.ai) {
       // Cute mini robot driver cruising in unoccupied AI car
       ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 10, sy - 2, 12, 10);
@@ -20375,6 +20582,13 @@ function updateAndDrawBumperFleetV2(ctx, z, ox, oy, tickNow, TILE = 32) {
       ctx.fillStyle = 'rgba(15,23,42,0.75)'; ctx.fillRect(sx + 2, sy - 10, 28, 11);
       ctx.fillStyle = '#fef08a'; ctx.font = 'bold 7.5px Consolas'; ctx.textAlign = 'center';
       ctx.fillText('TRỐNG', sx + 16, sy - 2);
+    }
+    if (activeDriver && typeof getRiderGroundPetId === 'function' && typeof drawPetMiniSideVehicle === 'function') {
+      const gPet = getRiderGroundPetId(activeDriver);
+      if (gPet) {
+        const sideX = car.dir === 'left' ? (sx + 42) : (sx - 10);
+        drawPetMiniSideVehicle(ctx, gPet, sideX, sy + 22, 'bumper', car.dir, tickNow, { col: car.col });
+      }
     }
   }
 }

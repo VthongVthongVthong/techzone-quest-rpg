@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.9.3';
+  const APP_VERSION = '0.9.4';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.9.4',
+      date: '04/12/2026',
+      title: '🎡 Dịch Vị Trí + Lối Đi Sau Rộng Cho Đu Quay, Tháp Rơi & Tàu Cướp Biển, Làm Mờ Riêng Cá Nhân & Phương Tiện Mini Kế Bên Cho Pet!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: '🎡🏴‍☠️🗼 Dịch vị trí & nới rộng lối đi phía sau cho Đu Quay Khổng Lồ (y=3, 6 hàng đi bộ sau), Tàu Cướp Biển (y=5, 6 hàng đi bộ sau) và Tháp Rơi Tự Do (y=3, 6 hàng đi bộ sau) thẳng hàng ngay ngắn dọc đại lộ phía Bắc giống Ngựa Gỗ Hoàng Gia!' },
+        { tag: 'MỚI', text: '🐾 Thú cưng mang theo (Mèo/Chó) nay có PHƯƠNG TIỆN MINI RIÊNG kế bên thay vì ngồi chồng lên nhân vật: 🐥 Phao Vịt Con Mini (Đạp Vịt), 🏎️ Xe Điện Mini (Xe Điện Đụng), 🚃 Toa Sidecar Mini (Tàu Lượn), 🧺 Khoang Đu Quay Mini (Đu Quay), 🐴 Ngựa Gỗ Mini (Ngựa Gỗ), ⛵ Xuồng Cướp Biển Mini (Tàu Cướp Biển), 🪑 Ghế Rơi Mini (Tháp Rơi) & ván trượt/mây mini khi chạy phương tiện trên map!' },
+        { tag: 'CẢI TIẾN', text: '👁️ Hiệu ứng làm mờ công trình/trò chơi khi bước ra phía sau nay CHỈ hiển thị cục bộ trên màn hình của người đang đi ngang qua — không làm mờ trên màn hình đồng đội khác!' }
+      ]
+    },
     {
       version: '0.9.3',
       date: '04/12/2026',
       title: '🕹️ Đồng Bộ Toàn Bộ Menu Xe Điện/Đạp Vịt & Giao Diện Bên Trong Mọi Mini-Game Sang Arcade Pixel CRT 16-Bit + Giảm Độ Khó Bóng Rổ & Nhảy Audition!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: '🦢🚗 Nâng cấp menu Đạp Vịt Thiên Nga & chọn Xe Điện Đụng (4 xe thật trong sân 12×7) sang giao diện máy Arcade Pixel CRT 16-Bit đồng bộ (icon SVG pixel riêng, khung viền vuông sắc nét, đèn marquee, nút chọn xe 16-bit)!' },
         { tag: 'CẢI TIẾN', text: '🕹️ Lột xác toàn bộ giao diện BÊN TRONG mọi Mini-Game & 2P Arcade sang chuẩn tủ máy Arcade Pixel CRT 16-Bit: Máy Đấm Đo Lực 999 KG (màn LED đỏ 10 vạch + bấm Space đấm), Bóng Rổ, Nhảy Audition, Cờ Caro 11×11 & Oẳn Tù Tì BO5 (cả chế độ người chơi & khán giả xem trực tiếp), Đập Bug, Gắp Thú, Vòng Quay (viền bóng đèn nhấp nháy) & Bắn Bóng Bay!' },
