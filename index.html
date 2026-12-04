@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.11.3-mx965hxo" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.11.3-mx965hxo" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.11.3-mx965hxo" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.11.3-mx965hxo" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.11.3-mx965hxo" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.11.3-mx965hxo" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.11.3-mx965hxo" />
+  <link rel="manifest" href="./manifest.json?v=0.11.4-mx96ds97" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.11.4-mx96ds97" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.11.4-mx96ds97" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.11.4-mx96ds97" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.11.4-mx96ds97" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.11.4-mx96ds97" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.11.4-mx96ds97" />
   <script>
-    window.APP_BUILD_ID = "0.11.3-mx965hxo";
+    window.APP_BUILD_ID = "0.11.4-mx96ds97";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2948,17 +2948,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.11.3-mx965hxo so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.11.4-mx96ds97 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.11.3-mx965hxo"></script>
-<script src="./courses_data.js?v=0.11.3-mx965hxo"></script>
-<script src="./exam_bank.js?v=0.11.3-mx965hxo"></script>
-<script src="./member_db_guides.js?v=0.11.3-mx965hxo"></script>
-<script src="./code_previews.js?v=0.11.3-mx965hxo"></script>
-<script src="./changelog_data.js?v=0.11.3-mx965hxo"></script>
-<script src="./world_map_ui.js?v=0.11.3-mx965hxo"></script>
-<script src="./locate_files.js?v=0.11.3-mx965hxo"></script>
-<script src="./cloze_bank.js?v=0.11.3-mx965hxo"></script>
+<script src="./config.js?v=0.11.4-mx96ds97"></script>
+<script src="./courses_data.js?v=0.11.4-mx96ds97"></script>
+<script src="./exam_bank.js?v=0.11.4-mx96ds97"></script>
+<script src="./member_db_guides.js?v=0.11.4-mx96ds97"></script>
+<script src="./code_previews.js?v=0.11.4-mx96ds97"></script>
+<script src="./changelog_data.js?v=0.11.4-mx96ds97"></script>
+<script src="./world_map_ui.js?v=0.11.4-mx96ds97"></script>
+<script src="./locate_files.js?v=0.11.4-mx96ds97"></script>
+<script src="./cloze_bank.js?v=0.11.4-mx96ds97"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -17578,7 +17578,7 @@ function pruneAndTickParkRideSessions(nowMs = Date.now()) {
     const sess = PARK_RIDE_SESSIONS[k];
     const meta = PARK_RIDE_META[k];
 
-    // Remove offline/disconnected peers from riders list (keep self if myParkRide matches)
+    // Remove offline/disconnected or already-exited peers from riders list (keep self if myParkRide matches)
     sess.riders = sess.riders.filter(r => {
       if (r.handle === myHandle) return Boolean(myParkRide && myParkRide.kind === k);
       if (typeof remotePlayers === 'undefined') return false;
@@ -17586,14 +17586,27 @@ function pruneAndTickParkRideSessions(nowMs = Date.now()) {
       if (!rp) return false;
       if (typeof isPeerAlive === 'function' && !isPeerAlive(rp)) return false;
       if (rp.zoneId !== 95) return false;
+      // If peer explicitly broadcast parkRide: null after last ride sync, remove them immediately!
+      if (rp.parkRide === null && (nowMs - (sess._lastSyncAt || 0) > 450)) return false;
       return true;
     });
 
     // Also absorb any live peer broadcasting parkRide.kind === k who wasn't in sess.riders yet
-    if (typeof remotePlayers !== 'undefined') {
+    // (Skip right after a ride finishes to avoid re-absorbing stale in-flight player_state packets!)
+    const justFinishedCool = (nowMs - (sess.justFinishedAt || 0)) < 2500;
+    if (!justFinishedCool && typeof remotePlayers !== 'undefined') {
       Object.values(remotePlayers).forEach(rp => {
         if (!rp || rp.zoneId !== 95 || !rp.parkRide || rp.parkRide.kind !== k) return;
         if (typeof isPeerAlive === 'function' && !isPeerAlive(rp)) return;
+        // Account for packet age since peer's last broadcast — drop already-expired rides!
+        const ageMs = Math.max(0, nowMs - (rp.lastSeen || nowMs));
+        const totalEl = (typeof rp.parkRide.elapsedMs === 'number' && rp.parkRide.elapsedMs >= 0)
+          ? (rp.parkRide.elapsedMs + ageMs)
+          : ageMs;
+        if (meta.scheduled && rp.parkRide.state === 'running' && totalEl >= meta.durationMs) {
+          rp.parkRide = null;
+          return;
+        }
         if (!sess.riders.some(r => r.handle === rp.handle)) {
           const wantSeat = typeof rp.parkRide.seatIdx === 'number' ? rp.parkRide.seatIdx : 0;
           const used = new Set(sess.riders.map(r => r.seatIdx));
@@ -17613,10 +17626,7 @@ function pruneAndTickParkRideSessions(nowMs = Date.now()) {
               sess.hostHandle = rp.parkRide.hostHandle || rp.handle;
               sess.hostName = rp.displayName || 'Đồng đội';
               if (sess.state === 'running') {
-                const peerEl = (typeof rp.parkRide.elapsedMs === 'number' && rp.parkRide.elapsedMs >= 0)
-                  ? Math.min(meta.durationMs - 500, rp.parkRide.elapsedMs)
-                  : 0;
-                sess.startedAt = nowMs - peerEl;
+                sess.startedAt = nowMs - Math.min(meta.durationMs - 200, totalEl);
               } else {
                 sess.startedAt = 0;
               }
@@ -17644,11 +17654,19 @@ function pruneAndTickParkRideSessions(nowMs = Date.now()) {
       const elapsed = nowMs - (sess.startedAt || nowMs);
       if (sess.riders.length === 0 || elapsed >= meta.durationMs) {
         const wasMeRiding = Boolean(myParkRide && myParkRide.kind === k);
+        // Immediately clear stale rp.parkRide on every rider who just finished this ride with us!
+        if (typeof remotePlayers !== 'undefined') {
+          sess.riders.forEach(r => {
+            const rp = remotePlayers[r.handle];
+            if (rp && rp.parkRide && rp.parkRide.kind === k) rp.parkRide = null;
+          });
+        }
         sess.state = 'idle';
         sess.hostHandle = null;
         sess.hostName = '';
         sess.startedAt = 0;
         sess.riders = [];
+        sess.justFinishedAt = nowMs;
         if (wasMeRiding) {
           finishMyParkRideWithReward(k);
         }
@@ -18625,6 +18643,8 @@ function registerParkRideChannelEvents(ch) {
       }
 
       const now = Date.now();
+      sess._lastSyncAt = now;
+      sess.justFinishedAt = 0;
       sess.state = nextState;
       sess.hostHandle = payload.hostHandle || null;
       sess.hostName = payload.hostName || '';

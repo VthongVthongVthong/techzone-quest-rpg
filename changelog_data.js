@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.11.3';
+  const APP_VERSION = '0.11.4';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.11.4',
+      date: '04/12/2026',
+      title: '🎢 Sửa Dứt Điểm Bóng Ma Đồng Đội Vẫn Ngồi Tàu Lượn Vài Giây Sau Khi Cả 2 Đã Kết Thúc!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: '🧹 Tự động xóa trạng thái `parkRide` cũ của toàn bộ thành viên vừa hoàn thành chuyến + thêm thời gian chờ chống hút ngược gói tin trễ & cộng độ tuổi gói tin (`elapsedMs + ageMs`) khi đọc `remotePlayers` — vừa kết thúc chuyến là cả 2 xuống ga cùng lúc ngay lập tức, không còn thấy bạn bè bị lặp lại trên toa!' }
+      ]
+    },
     {
       version: '0.11.3',
       date: '04/12/2026',
       title: '🎢 Sửa Triệt Để Lỗi Lệch Tiến Trình & Văng Khỏi Ghế Khi Đi Tàu Lượn (Và Mọi Trò Chơi Nhóm) Giữa 2 Máy!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: '⏱️ Đồng bộ tiến trình Tàu Lượn, Đu Quay, Tháp Rơi Tự Do theo thời gian tương đối (`elapsedMs`) quy đổi về đồng hồ máy cục bộ thay vì dùng mốc `Date.now()` thô giữa các máy — triệt tiêu hoàn toàn lỗi lệch giờ giữa 2 máy tính làm người ngồi sau bị chạy trước & kết thúc sớm!' },
         { tag: 'SỬA LỖI', text: '🛡️ Không phát gói tin xóa ghế (`state: idle`) khi một người kết thúc vòng tự nhiên và chặn gói tin `idle` lạc văng người đang chạy giữa chừng ra khỏi ghế — cả đoàn cùng khởi hành và về đích trọn vẹn!' }
