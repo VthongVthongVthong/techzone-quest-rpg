@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.13.3';
+  const APP_VERSION = '0.13.4';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.13.4',
+      date: '04/12/2026',
+      title: '💫 Làm Dịu Vệt Splash Bóng Mờ Ban Đêm (Giữ Đúng Màu Hào Quang, Không Còn Cộng Sáng Trắng Chói)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: '💫 Chuyển lớp phủ vệt Splash bóng mờ ban đêm từ chế độ cộng sáng (`lighter`) sang trộn màu chuẩn (`source-over`), giảm nguồn sáng nền chồng lấn của vệt chạy còn 1 điểm dịu nhẹ & bỏ tia trắng gắt — vệt bóng mờ ban đêm nay mượt, giữ đúng sắc màu của từng Aura và cực kỳ dễ nhìn!' }
+      ]
+    },
     {
       version: '0.13.3',
       date: '04/12/2026',
       title: '🎬 Nâng Cấp Rạp Chiếu Phim: 👁️ Góc Nhìn 1P Rạp Phim + Tự Tắt Nhạc Nền Game + Tự Ngồi Ghế + Căn Giữa Hàng Ghế Chuẩn 100%!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: '👁️ Thêm chế độ [👁️ Góc Nhìn 1P] ngay trong Rạp Chiếu Phim SGU Cinema: thưởng thức video trực tiếp trên màn ảnh rộng viền rèm nhung đỏ + đèn tường cổ điển, thấy hàng ghế nhung phía trước, đồng đội thật đang ngồi xem cùng (kèm tên & bong bóng chat trực tiếp), hộp bắp rang bơ 🍿 & ly nước ngọt 🥤 16-bit trên tay ghế cùng hiệu ứng liếc nhìn parallax mượt mà!' },
         { tag: 'SỬA LỖI', text: '🔇 Tự động tắt hoàn toàn nhạc nền 16-bit của game khi mở phòng xem phim (chặn luôn vòng lặp tự bật lại nhạc nền) và tự bật lại êm ái ngay khi đóng rạp!' },

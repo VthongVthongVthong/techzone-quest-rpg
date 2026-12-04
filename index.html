@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.13.3-mx97vcc1" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.13.3-mx97vcc1" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.13.3-mx97vcc1" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.13.3-mx97vcc1" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.13.3-mx97vcc1" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.13.3-mx97vcc1" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.13.3-mx97vcc1" />
+  <link rel="manifest" href="./manifest.json?v=0.13.4-mx97x9mq" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.13.4-mx97x9mq" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.13.4-mx97x9mq" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.13.4-mx97x9mq" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.13.4-mx97x9mq" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.13.4-mx97x9mq" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.13.4-mx97x9mq" />
   <script>
-    window.APP_BUILD_ID = "0.13.3-mx97vcc1";
+    window.APP_BUILD_ID = "0.13.4-mx97x9mq";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3193,17 +3193,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.13.3-mx97vcc1 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.13.4-mx97x9mq so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.13.3-mx97vcc1"></script>
-<script src="./courses_data.js?v=0.13.3-mx97vcc1"></script>
-<script src="./exam_bank.js?v=0.13.3-mx97vcc1"></script>
-<script src="./member_db_guides.js?v=0.13.3-mx97vcc1"></script>
-<script src="./code_previews.js?v=0.13.3-mx97vcc1"></script>
-<script src="./changelog_data.js?v=0.13.3-mx97vcc1"></script>
-<script src="./world_map_ui.js?v=0.13.3-mx97vcc1"></script>
-<script src="./locate_files.js?v=0.13.3-mx97vcc1"></script>
-<script src="./cloze_bank.js?v=0.13.3-mx97vcc1"></script>
+<script src="./config.js?v=0.13.4-mx97x9mq"></script>
+<script src="./courses_data.js?v=0.13.4-mx97x9mq"></script>
+<script src="./exam_bank.js?v=0.13.4-mx97x9mq"></script>
+<script src="./member_db_guides.js?v=0.13.4-mx97x9mq"></script>
+<script src="./code_previews.js?v=0.13.4-mx97x9mq"></script>
+<script src="./changelog_data.js?v=0.13.4-mx97x9mq"></script>
+<script src="./world_map_ui.js?v=0.13.4-mx97x9mq"></script>
+<script src="./locate_files.js?v=0.13.4-mx97x9mq"></script>
+<script src="./cloze_bank.js?v=0.13.4-mx97x9mq"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -15533,7 +15533,6 @@ function drawAuraAfterimages(ctx, actorKey, auraId, ox, oy, TILE = 32, yOff = 0)
   if (!cv || !g) return;
   const now = Date.now();
   const dn = typeof getDayNightState === 'function' ? getDayNightState() : { glow: 0 };
-  const nightBoost = 1 + (dn.glow || 0) * 0.22;
 
   ctx.save();
   for (let i = 0; i < st.ghosts.length; i++) {
@@ -15541,7 +15540,7 @@ function drawAuraAfterimages(ctx, actorKey, auraId, ox, oy, TILE = 32, yOff = 0)
     const age = now - gh.bornAt;
     if (age > 420) continue;
     const life = 1 - age / 420;
-    const alpha = Math.min(0.56, Math.max(0.06, life * 0.44 * nightBoost));
+    const alpha = Math.min(0.40, Math.max(0.05, life * 0.36));
 
     // Tint crisp pixel silhouette into offscreen buffer using source-atop
     g.globalCompositeOperation = 'source-over';
@@ -15549,7 +15548,7 @@ function drawAuraAfterimages(ctx, actorKey, auraId, ox, oy, TILE = 32, yOff = 0)
     g.drawImage(gh.frame, 0, 0, 40, 48);
     g.globalCompositeOperation = 'source-atop';
     g.fillStyle = life > 0.55 ? def.rimCol : def.trailCol;
-    g.globalAlpha = 0.80;
+    g.globalAlpha = 0.78;
     g.fillRect(0, 0, 40, 48);
     g.globalAlpha = 1;
     g.globalCompositeOperation = 'source-over';
@@ -15557,26 +15556,21 @@ function drawAuraAfterimages(ctx, actorKey, auraId, ox, oy, TILE = 32, yOff = 0)
     const sx = Math.round(gh.wx * TILE - ox);
     const sy = Math.round(gh.wy * TILE - oy + yOff);
 
-    // Subtle soft aura glow behind each motion afterimage (never blinding!)
-    if (typeof getCachedGlowStamp === 'function') {
-      const r = Math.round(14 + life * 10);
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = Math.min(0.20, life * (0.11 + (dn.glow || 0) * 0.09));
+    // Subtle soft aura tint behind motion afterimage (normal blend -> zero glare!)
+    if (typeof getCachedGlowStamp === 'function' && i % 2 === 0) {
+      const r = Math.round(12 + life * 6);
+      ctx.globalAlpha = Math.min(0.11, life * (0.07 + (dn.glow || 0) * 0.04));
       ctx.drawImage(getCachedGlowStamp(def.glowRgb), sx + 16 - r, sy + 6 - r, r * 2, r * 2);
-      ctx.restore();
     }
 
     ctx.globalAlpha = alpha;
     ctx.drawImage(cv, sx - 4, sy - 18, 40, 48);
 
-    // Crisp pixel energy splash sparks trailing behind!
-    ctx.globalAlpha = Math.min(0.75, life * 0.68);
+    // Crisp colored pixel energy splash sparks trailing behind!
+    ctx.globalAlpha = Math.min(0.55, life * 0.50);
     ctx.fillStyle = def.pCols[i % def.pCols.length] || def.rimCol;
     const spOff = Math.round((1 - life) * 10);
     ctx.fillRect(sx + 8 + ((i * 7) % 14), sy + 14 - spOff, 2, 2);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(sx + 15 - ((i * 5) % 10), sy + 6 - spOff, 2, 2);
   }
   ctx.restore();
 }
@@ -15619,24 +15613,23 @@ function getActiveAuraNightLights(heroRx, heroRy, TILE = 32, tickNow = 0) {
     });
   }
 
-  // 3. Soft light along active Splash Afterimage Ghosts (gentle glow, zero white-out!)
+  // 3. Single soft trailing ground light along active Splash Afterimage Trail (zero stacking glare!)
   Object.values(_auraTrails).forEach(st => {
     if (!st || !st.ghosts || !st.ghosts.length) return;
-    for (let i = 0; i < st.ghosts.length; i += 2) {
-      const gh = st.ghosts[i];
-      const age = now - gh.bornAt;
-      if (age > 420) continue;
-      const def = getAuraDef(gh.auraId);
-      if (!def) continue;
-      const life = 1 - age / 420;
-      out.push({
-        x: gh.wx * TILE + 16,
-        y: gh.wy * TILE + 12,
-        rad: Math.max(18, Math.round(38 * life)),
-        col: def.glowRgb,
-        str: Math.min(0.42, life * 0.38)
-      });
-    }
+    const gh = st.ghosts[Math.floor(st.ghosts.length / 2)];
+    if (!gh) return;
+    const age = now - gh.bornAt;
+    if (age > 420) return;
+    const def = getAuraDef(gh.auraId);
+    if (!def) return;
+    const life = 1 - age / 420;
+    out.push({
+      x: gh.wx * TILE + 16,
+      y: gh.wy * TILE + 12,
+      rad: Math.max(18, Math.round(30 * life)),
+      col: def.glowRgb,
+      str: Math.min(0.22, life * 0.20)
+    });
   });
   return out;
 }
@@ -15689,8 +15682,9 @@ function drawLuminousAuraNightOverlay(ctx, ox, oy, heroRx, heroRy, tickNow, TILE
     });
   }
 
-  // Gentle Luminous Splash Afterimage Trail Echo ON TOP of Night Darkness!
+  // Gentle Colored Splash Afterimage Trail Echo ON TOP of Night Darkness (source-over -> NEVER blows out to white!)
   if (cv && g) {
+    ctx.globalCompositeOperation = 'source-over';
     Object.values(_auraTrails).forEach(st => {
       if (!st || !st.ghosts || !st.ghosts.length) return;
       for (let i = 0; i < st.ghosts.length; i++) {
@@ -15708,13 +15702,13 @@ function drawLuminousAuraNightOverlay(ctx, ox, oy, heroRx, heroRy, tickNow, TILE
         g.clearRect(0, 0, 40, 48);
         g.drawImage(gh.frame, 0, 0, 40, 48);
         g.globalCompositeOperation = 'source-atop';
-        g.fillStyle = def.rimCol;
-        g.globalAlpha = 0.85;
+        g.fillStyle = def.trailCol || def.rimCol;
+        g.globalAlpha = 0.72;
         g.fillRect(0, 0, 40, 48);
         g.globalAlpha = 1;
         g.globalCompositeOperation = 'source-over';
 
-        ctx.globalAlpha = Math.min(0.28, life * 0.25 * gPow);
+        ctx.globalAlpha = Math.min(0.18, life * 0.16 * gPow);
         ctx.drawImage(cv, sx - 4, sy - 18, 40, 48);
       }
     });
