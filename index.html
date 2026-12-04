@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.11.4-mx96ds97" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.11.4-mx96ds97" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.11.4-mx96ds97" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.11.4-mx96ds97" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.11.4-mx96ds97" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.11.4-mx96ds97" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.11.4-mx96ds97" />
+  <link rel="manifest" href="./manifest.json?v=0.12.0-mx96l704" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.12.0-mx96l704" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.12.0-mx96l704" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.12.0-mx96l704" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.12.0-mx96l704" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.12.0-mx96l704" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.12.0-mx96l704" />
   <script>
-    window.APP_BUILD_ID = "0.11.4-mx96ds97";
+    window.APP_BUILD_ID = "0.12.0-mx96l704";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1973,6 +1973,82 @@
       text-shadow: 0 0 10px rgba(248,113,113,0.85), 2px 2px 0 #450a0a;
       font-size: 1.95rem; font-weight: 900; letter-spacing: 3px;
     }
+    /* ==================== CLEAN MOBILE 1P POV IMMERSIVE UI (v0.12.0) ==================== */
+    body.is-mobile-ui.fpv-active .ig-top-left,
+    body.is-mobile-ui.fpv-active .ig-chat-drawer,
+    body.is-mobile-ui.fpv-active .mh-quickbar,
+    body.is-mobile-ui.fpv-active .mh-brand-tag,
+    body.is-mobile-ui.fpv-active .mh-pill-row,
+    body.is-mobile-ui.fpv-active .mh-speaker {
+      display: none !important;
+    }
+    body.is-mobile-ui.fpv-active:not(.fpv-vehicle) #mobile-handheld-deck {
+      display: none !important;
+    }
+    body.is-mobile-ui.fpv-active:not(.fpv-vehicle) .canvas-stage {
+      flex: 1 1 100% !important;
+      max-height: 100vh !important;
+    }
+    body.is-mobile-ui.fpv-active.fpv-vehicle #mobile-handheld-deck {
+      padding: 4px 8px !important;
+      background: rgba(7, 5, 20, 0.88) !important;
+    }
+    body.is-mobile-ui.fpv-active.fpv-vehicle .mh-pad-row {
+      padding: 2px 6px !important;
+      min-height: 92px !important;
+    }
+    body.is-mobile-ui.fpv-active #park-ride-controls {
+      top: auto !important;
+      bottom: 6px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      max-width: 96% !important;
+      padding: 3px 6px !important;
+      gap: 4px !important;
+      background: rgba(7, 5, 20, 0.78) !important;
+      border: 1.5px solid #facc15 !important;
+      border-radius: 9px !important;
+      flex-wrap: nowrap !important;
+    }
+    body.is-mobile-ui.fpv-active #park-ride-controls > span {
+      display: none !important;
+    }
+    body.is-mobile-ui.fpv-active #park-ride-controls .c-btn {
+      font-size: 0.65rem !important;
+      padding: 4px 7px !important;
+      white-space: nowrap !important;
+    }
+    /* ==================== 16-BIT PIXEL CHESS BOARD (ARCADE 2P CABINET) ==================== */
+    .arc-chess-grid {
+      display: grid; grid-template-columns: repeat(8, 1fr);
+      width: 100%; max-width: 344px; aspect-ratio: 1 / 1;
+      margin: 0 auto 8px;
+      border: 4px solid #facc15;
+      box-shadow: 0 0 0 3px #020617, 0 5px 0 #020617;
+      background: #020617;
+    }
+    .arc-chess-cell {
+      display: flex; align-items: center; justify-content: center;
+      position: relative; padding: 0; border: 0; cursor: pointer;
+      font-size: 1.48rem; line-height: 1; user-select: none;
+      transition: filter 0.08s;
+    }
+    .arc-chess-cell.light { background: #e2e8f0; }
+    .arc-chess-cell.dark  { background: #475569; }
+    .arc-chess-cell.sel   { background: #facc15 !important; box-shadow: inset 0 0 0 2px #020617; }
+    .arc-chess-cell.last  { box-shadow: inset 0 0 0 3px #38bdf8; }
+    .arc-chess-cell.check { background: #ef4444 !important; }
+    .arc-chess-cell.hint::after {
+      content: ''; position: absolute; width: 11px; height: 11px;
+      border-radius: 50%; background: rgba(34, 197, 94, 0.82);
+      border: 2px solid #020617; pointer-events: none;
+    }
+    .arc-chess-cell.hint-cap::after {
+      content: ''; position: absolute; inset: 2px;
+      border: 3px solid #ef4444; border-radius: 3px; pointer-events: none;
+    }
+    .arc-chess-piece.w { color: #ffffff; text-shadow: 0 1px 0 #020617, 0 -1px 0 #020617, 1px 0 0 #020617, -1px 0 0 #020617, 0 2px 2px rgba(0,0,0,0.65); }
+    .arc-chess-piece.b { color: #0f172a; text-shadow: 0 1px 0 rgba(255,255,255,0.45); }
     .arc-mole-hole {
       height: 80px; border: 3px solid #38bdf8; border-radius: 0;
       background: #0b1120; font-size: 2rem; cursor: pointer;
@@ -2948,17 +3024,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.11.4-mx96ds97 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.12.0-mx96l704 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.11.4-mx96ds97"></script>
-<script src="./courses_data.js?v=0.11.4-mx96ds97"></script>
-<script src="./exam_bank.js?v=0.11.4-mx96ds97"></script>
-<script src="./member_db_guides.js?v=0.11.4-mx96ds97"></script>
-<script src="./code_previews.js?v=0.11.4-mx96ds97"></script>
-<script src="./changelog_data.js?v=0.11.4-mx96ds97"></script>
-<script src="./world_map_ui.js?v=0.11.4-mx96ds97"></script>
-<script src="./locate_files.js?v=0.11.4-mx96ds97"></script>
-<script src="./cloze_bank.js?v=0.11.4-mx96ds97"></script>
+<script src="./config.js?v=0.12.0-mx96l704"></script>
+<script src="./courses_data.js?v=0.12.0-mx96l704"></script>
+<script src="./exam_bank.js?v=0.12.0-mx96l704"></script>
+<script src="./member_db_guides.js?v=0.12.0-mx96l704"></script>
+<script src="./code_previews.js?v=0.12.0-mx96l704"></script>
+<script src="./changelog_data.js?v=0.12.0-mx96l704"></script>
+<script src="./world_map_ui.js?v=0.12.0-mx96l704"></script>
+<script src="./locate_files.js?v=0.12.0-mx96l704"></script>
+<script src="./cloze_bank.js?v=0.12.0-mx96l704"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -11973,6 +12049,117 @@ function toggleFollowPeer(targetHandle) {
   closeModal('modal-peer-action');
 }
 
+let _lastFollowRideTryAt = 0;
+let _followLeaderWasOnRideAt = 0;
+
+function syncFollowParkRidesAndVehicles(rp, nowMs) {
+  if (!rp || rp.zoneId !== 95 || save.zoneId !== 95) return false;
+  const z = getZone();
+  if (!z || !z.isParkZone) return false;
+
+  const leaderRide = (rp.parkRide && rp.parkRide.kind) ? rp.parkRide : null;
+  const leaderSwan = rp.freeSwan || null;
+  const leaderBumper = rp.freeBumper || null;
+  const leaderOnAnything = Boolean(leaderRide || leaderSwan || leaderBumper);
+  if (leaderOnAnything) _followLeaderWasOnRideAt = nowMs;
+
+  // 1. Leader is on one of the 5 Park Rides -> Auto-board the SAME ride!
+  if (leaderRide) {
+    if (typeof myParkRide !== 'undefined' && myParkRide && myParkRide.kind === leaderRide.kind) {
+      return true; // Already riding together!
+    }
+    if (nowMs - _lastFollowRideTryAt > 1200) {
+      _lastFollowRideTryAt = nowMs;
+      const meta = (typeof PARK_RIDE_META !== 'undefined') ? PARK_RIDE_META[leaderRide.kind] : null;
+      const sess = (typeof PARK_RIDE_SESSIONS !== 'undefined') ? PARK_RIDE_SESSIONS[leaderRide.kind] : null;
+      const canJoin = Boolean(meta && sess && (!meta.scheduled || sess.state !== 'running') && sess.riders.length < meta.maxSeats);
+      const st = (z.structures || []).find(s => s.kind === leaderRide.kind);
+      if (canJoin && st && typeof interactParkAttraction === 'function') {
+        if (window.myFreeSwan && typeof exitFreeSwanToShore === 'function') exitFreeSwanToShore(true);
+        if (window.myFreeBumper && typeof exitFreeBumperMode === 'function') exitFreeBumperMode(true);
+        interactParkAttraction(st);
+        showZoneToast(`🎢 Tự động lên ${meta.name} cùng ${rp.displayName}!`);
+      }
+    }
+    return true;
+  }
+
+  // 2. Leader is riding Free Swan Boat -> Auto-launch Swan Boat & glide beside them!
+  if (leaderSwan) {
+    if (typeof myParkRide !== 'undefined' && myParkRide && typeof stopParkRide === 'function') stopParkRide(true);
+    if (window.myFreeBumper && typeof exitFreeBumperMode === 'function') exitFreeBumperMode(true);
+    if (!window.myFreeSwan) {
+      if (nowMs - _lastFollowRideTryAt > 1200 && typeof enterFreeSwanMode === 'function') {
+        _lastFollowRideTryAt = nowMs;
+        enterFreeSwanMode();
+        showZoneToast(`🦢 Tự động xuống Hồ Thiên Nga đạp vịt cùng ${rp.displayName}!`);
+      }
+      return true;
+    }
+    // Gently steer our Swan Boat alongside the leader on the lagoon
+    const sw = window.myFreeSwan;
+    if (!sw.returning) {
+      const tx = Math.max(4.5, Math.min(18.5, leaderSwan.rx + (leaderSwan.rx > 12 ? -1.4 : 1.4)));
+      const ty = Math.max(23.3, Math.min(28.2, leaderSwan.ry));
+      const vx = tx - sw.rx, vy = ty - sw.ry;
+      const dist = Math.hypot(vx, vy);
+      if (dist > 0.35) {
+        const step = Math.min(dist, 0.11);
+        sw.rx += (vx / dist) * step;
+        sw.ry += (vy / dist) * step;
+        sw.yaw = Math.atan2(vy, vx);
+        sw.dir = Math.abs(vx) >= Math.abs(vy) ? (vx >= 0 ? 'right' : 'left') : (vy >= 0 ? 'down' : 'up');
+      }
+    }
+    return true;
+  }
+
+  // 3. Leader is driving a Bumper Car -> Auto-hop into a free Bumper Car & cruise with them!
+  if (leaderBumper) {
+    if (typeof myParkRide !== 'undefined' && myParkRide && typeof stopParkRide === 'function') stopParkRide(true);
+    if (window.myFreeSwan && typeof exitFreeSwanToShore === 'function') exitFreeSwanToShore(true);
+    if (!window.myFreeBumper) {
+      if (nowMs - _lastFollowRideTryAt > 1500 && typeof enterFreeBumperMode === 'function') {
+        _lastFollowRideTryAt = nowMs;
+        enterFreeBumperMode(-1);
+      }
+      return true;
+    }
+    const b = window.myFreeBumper;
+    const tx = Math.max(3.6, Math.min(14.1, leaderBumper.rx + (leaderBumper.rx > 9 ? -1.6 : 1.6)));
+    const ty = Math.max(12.6, Math.min(18.0, leaderBumper.ry));
+    const vx = tx - b.rx, vy = ty - b.ry;
+    const dist = Math.hypot(vx, vy);
+    if (dist > 0.65) {
+      b.vx = (vx / dist) * 0.095;
+      b.vy = (vy / dist) * 0.095;
+      b.yaw = Math.atan2(vy, vx);
+      b.dir = Math.abs(vx) >= Math.abs(vy) ? (vx >= 0 ? 'right' : 'left') : (vy >= 0 ? 'down' : 'up');
+    } else {
+      b.vx *= 0.7; b.vy *= 0.7;
+    }
+    return true;
+  }
+
+  // 4. Leader is on foot -> If I am still on a ride / Swan / Bumper, auto-exit to follow them!
+  const gracePassed = (nowMs - _followLeaderWasOnRideAt) > 550;
+  if (gracePassed) {
+    if (typeof myParkRide !== 'undefined' && myParkRide && typeof stopParkRide === 'function') {
+      stopParkRide(true);
+      showZoneToast(`👣 Đã xuống trò chơi theo ${rp.displayName}!`);
+    }
+    if (window.myFreeSwan && typeof exitFreeSwanToShore === 'function') {
+      exitFreeSwanToShore(true);
+      showZoneToast(`👣 Đã lên bờ theo ${rp.displayName}!`);
+    }
+    if (window.myFreeBumper && typeof exitFreeBumperMode === 'function') {
+      exitFreeBumperMode(true);
+      showZoneToast(`👣 Đã rời bãi xe điện theo ${rp.displayName}!`);
+    }
+  }
+  return false;
+}
+
 function updateFollowAi(nowMs) {
   if (!followTargetHandle || !isLoggedIn || battleOpen || dialogueOpen || examModalOpen || skinModalOpen || warping) return;
   const rp = remotePlayers[followTargetHandle];
@@ -11981,10 +12168,14 @@ function updateFollowAi(nowMs) {
     return;
   }
   if (rp.zoneId !== save.zoneId) {
+    if (typeof myParkRide !== 'undefined' && myParkRide && typeof stopParkRide === 'function') stopParkRide(true);
+    if (window.myFreeSwan && typeof exitFreeSwanToShore === 'function') exitFreeSwanToShore(true);
+    if (window.myFreeBumper && typeof exitFreeBumperMode === 'function') exitFreeBumperMode(true);
     followTargetToZone(rp, false);
     return;
   }
   _lastFollowLockedWarnZone = null;
+  if (syncFollowParkRidesAndVehicles(rp, nowMs)) return;
   const dist = Math.abs(rp.px - save.px) + Math.abs(rp.py - save.py);
   if (dist <= 1) { autoPath.steps = []; return; }
   if (nowMs - lastFollowStepAt < 340) return;
@@ -18474,6 +18665,12 @@ function drawParkRideHud(ctx, VIEW_W, VIEW_H, tickNow) {
     label = `🎠 NGỰA GỖ HOÀNG GIA (Ngựa #${(myParkRide.seatIdx || 0) + 1}) • ♪ Nhạc hộp cổ tích ♫`;
   }
 
+  // On Mobile 1P POV, skip the giant 540px top HUD banner so the 1P view stays 100% clean & unobstructed!
+  if (typeof window !== 'undefined' && window.parkFirstPersonMode && typeof document !== 'undefined' && document.body && document.body.classList.contains('is-mobile-ui')) {
+    ctx.restore();
+    return;
+  }
+
   const bw = 540, bh = 42;
   const bx = Math.round((VIEW_W - bw) / 2), by = 50;
   ctx.fillStyle = 'rgba(15, 23, 42, 0.90)'; ctx.fillRect(bx, by, bw, bh);
@@ -19997,7 +20194,11 @@ let arcadeState = {
   oppHandle: null, oppName: 'Bot SGU', myMark: 'X', turn: 'X',
   board: [], lastMoveIdx: -1, winner: null, winnerName: '', winCells: [],
   rpsMe: 0, rpsOpp: 0, rpsTarget: 3, myPick: null, oppPick: null,
-  lastMyPick: null, lastOppPick: null, rpsMsg: '', rpsFinished: false, rpsWinnerName: ''
+  lastMyPick: null, lastOppPick: null, rpsMsg: '', rpsFinished: false, rpsWinnerName: '',
+  // ♟️ Chess 8x8 state
+  chessBoard: [], chessTurn: 'w', chessMyColor: 'w', chessSel: -1,
+  chessLastFrom: -1, chessLastTo: -1, chessCastled: { wK: false, wR0: false, wR7: false, bK: false, bR0: false, bR7: false },
+  chessWinner: null, chessWinnerName: '', chessStatus: '', chessCapW: [], chessCapB: []
 };
 
 function getArcadePublicMatch() {
@@ -20027,7 +20228,7 @@ function drawArcadeBoothWorldStatus(ctx, cx, topY) {
   if (!m) return;
   const p1 = (m.p1Name || 'P1').split(' ').slice(-1)[0];
   const p2 = (m.p2Name || 'P2').split(' ').slice(-1)[0];
-  const gIcon = m.gameType === 'caro' ? '❌⭕ Caro' : `✊✌️ ${m.p1Score}-${m.p2Score}`;
+  const gIcon = m.gameType === 'caro' ? '❌⭕ Caro' : (m.gameType === 'chess' ? '♟️ Cờ Vua' : `✊✌️ ${m.p1Score}-${m.p2Score}`);
   let text = '', bg = 'rgba(127,29,29,0.92)', border = '#fb7185', fg = '#ffe4e6';
   if (m.status === 'playing') {
     const blink = Math.floor(Date.now() / 450) % 2 === 0;
@@ -20110,6 +20311,354 @@ function resetRpsMatch(mode = 'ai', oppHandle = null, oppName = 'Bot SGU', roomI
   arcadeState.rpsWinnerName = '';
 }
 
+// =========================================================================
+// ♟️ FULL 16-BIT ARCADE CHESS ENGINE (8x8 LEGAL MOVES, CASTLING, PROMOTION, BOT AI & 2P!)
+// =========================================================================
+const CHESS_GLYPHS = {
+  wK: '♔', wQ: '♕', wR: '♖', wB: '♗', wN: '♘', wP: '♙',
+  bK: '♚', bQ: '♛', bR: '♜', bB: '♝', bN: '♞', bP: '♟'
+};
+const CHESS_VALS = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 20000 };
+
+function createInitialChessBoard() {
+  return [
+    'bR','bN','bB','bQ','bK','bB','bN','bR',
+    'bP','bP','bP','bP','bP','bP','bP','bP',
+    '','','','','','','','',
+    '','','','','','','','',
+    '','','','','','','','',
+    '','','','','','','','',
+    'wP','wP','wP','wP','wP','wP','wP','wP',
+    'wR','wN','wB','wQ','wK','wB','wN','wR'
+  ];
+}
+
+function resetChessMatch(mode = 'ai', oppHandle = null, oppName = 'Bot SGU', roomId = null, myColor = 'w') {
+  arcadeState.tab = 'chess';
+  arcadeState.mode = mode;
+  arcadeState.oppHandle = oppHandle;
+  arcadeState.oppName = oppName;
+  arcadeState.roomId = roomId;
+  arcadeState.chessMyColor = myColor;
+  arcadeState.chessTurn = 'w';
+  arcadeState.chessBoard = createInitialChessBoard();
+  arcadeState.chessSel = -1;
+  arcadeState.chessLastFrom = -1;
+  arcadeState.chessLastTo = -1;
+  arcadeState.chessCastled = { wK: false, wR0: false, wR7: false, bK: false, bR0: false, bR7: false };
+  arcadeState.chessWinner = null;
+  arcadeState.chessWinnerName = '';
+  arcadeState.chessStatus = '';
+  arcadeState.chessCapW = [];
+  arcadeState.chessCapB = [];
+}
+
+function _chessPseudoMoves(bd, idx, castled) {
+  const pc = bd[idx];
+  if (!pc) return [];
+  const col = pc[0], typ = pc[1];
+  const opp = col === 'w' ? 'b' : 'w';
+  const r = idx >> 3, c = idx & 7;
+  const out = [];
+  const addSlide = (dr, dc) => {
+    let nr = r + dr, nc = c + dc;
+    while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+      const ni = (nr << 3) | nc;
+      const t = bd[ni];
+      if (!t) out.push(ni);
+      else { if (t[0] === opp) out.push(ni); break; }
+      nr += dr; nc += dc;
+    }
+  };
+  if (typ === 'P') {
+    const dir = col === 'w' ? -1 : 1;
+    const startR = col === 'w' ? 6 : 1;
+    const nr1 = r + dir;
+    if (nr1 >= 0 && nr1 < 8) {
+      const i1 = (nr1 << 3) | c;
+      if (!bd[i1]) {
+        out.push(i1);
+        const nr2 = r + dir * 2;
+        if (r === startR && !bd[(nr2 << 3) | c]) out.push((nr2 << 3) | c);
+      }
+      if (c > 0 && bd[(nr1 << 3) | (c - 1)] && bd[(nr1 << 3) | (c - 1)][0] === opp) out.push((nr1 << 3) | (c - 1));
+      if (c < 7 && bd[(nr1 << 3) | (c + 1)] && bd[(nr1 << 3) | (c + 1)][0] === opp) out.push((nr1 << 3) | (c + 1));
+    }
+  } else if (typ === 'N') {
+    const jumps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+    for (const [dr, dc] of jumps) {
+      const nr = r + dr, nc = c + dc;
+      if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+        const ni = (nr << 3) | nc;
+        if (!bd[ni] || bd[ni][0] === opp) out.push(ni);
+      }
+    }
+  } else if (typ === 'B') {
+    addSlide(-1,-1); addSlide(-1,1); addSlide(1,-1); addSlide(1,1);
+  } else if (typ === 'R') {
+    addSlide(-1,0); addSlide(1,0); addSlide(0,-1); addSlide(0,1);
+  } else if (typ === 'Q') {
+    addSlide(-1,-1); addSlide(-1,1); addSlide(1,-1); addSlide(1,1);
+    addSlide(-1,0); addSlide(1,0); addSlide(0,-1); addSlide(0,1);
+  } else if (typ === 'K') {
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      if (!dr && !dc) continue;
+      const nr = r + dr, nc = c + dc;
+      if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+        const ni = (nr << 3) | nc;
+        if (!bd[ni] || bd[ni][0] === opp) out.push(ni);
+      }
+    }
+    // Castling (Kingside & Queenside)
+    if (castled) {
+      const baseR = col === 'w' ? 7 : 0;
+      if (r === baseR && c === 4 && !castled[col + 'K'] && !_isSquareAttacked(bd, idx, opp)) {
+        if (!castled[col + 'R7'] && bd[(baseR << 3) | 7] === col + 'R' && !bd[(baseR << 3) | 5] && !bd[(baseR << 3) | 6]
+          && !_isSquareAttacked(bd, (baseR << 3) | 5, opp) && !_isSquareAttacked(bd, (baseR << 3) | 6, opp)) {
+          out.push((baseR << 3) | 6);
+        }
+        if (!castled[col + 'R0'] && bd[(baseR << 3) | 0] === col + 'R' && !bd[(baseR << 3) | 1] && !bd[(baseR << 3) | 2] && !bd[(baseR << 3) | 3]
+          && !_isSquareAttacked(bd, (baseR << 3) | 3, opp) && !_isSquareAttacked(bd, (baseR << 3) | 2, opp)) {
+          out.push((baseR << 3) | 2);
+        }
+      }
+    }
+  }
+  return out;
+}
+
+function _isSquareAttacked(bd, sq, byCol) {
+  const tr = sq >> 3, tc = sq & 7;
+  // Pawn attacks
+  const pDir = byCol === 'w' ? 1 : -1;
+  const pr = tr + pDir;
+  if (pr >= 0 && pr < 8) {
+    if (tc > 0 && bd[(pr << 3) | (tc - 1)] === byCol + 'P') return true;
+    if (tc < 7 && bd[(pr << 3) | (tc + 1)] === byCol + 'P') return true;
+  }
+  // Knight attacks
+  const nj = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+  for (const [dr, dc] of nj) {
+    const nr = tr + dr, nc = tc + dc;
+    if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && bd[(nr << 3) | nc] === byCol + 'N') return true;
+  }
+  // King attacks
+  for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+    if (!dr && !dc) continue;
+    const nr = tr + dr, nc = tc + dc;
+    if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && bd[(nr << 3) | nc] === byCol + 'K') return true;
+  }
+  // Orthogonal (Rook / Queen)
+  for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
+    let nr = tr + dr, nc = tc + dc;
+    while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+      const p = bd[(nr << 3) | nc];
+      if (p) { if (p === byCol + 'R' || p === byCol + 'Q') return true; break; }
+      nr += dr; nc += dc;
+    }
+  }
+  // Diagonal (Bishop / Queen)
+  for (const [dr, dc] of [[-1,-1],[-1,1],[1,-1],[1,1]]) {
+    let nr = tr + dr, nc = tc + dc;
+    while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+      const p = bd[(nr << 3) | nc];
+      if (p) { if (p === byCol + 'B' || p === byCol + 'Q') return true; break; }
+      nr += dr; nc += dc;
+    }
+  }
+  return false;
+}
+
+function _isKingInCheck(bd, col) {
+  const kIdx = bd.indexOf(col + 'K');
+  if (kIdx < 0) return true;
+  return _isSquareAttacked(bd, kIdx, col === 'w' ? 'b' : 'w');
+}
+
+function _applyChessMoveCopy(bd, from, to) {
+  const nb = bd.slice();
+  const pc = nb[from];
+  nb[to] = pc;
+  nb[from] = '';
+  // Auto-promote Pawn to Queen on last rank
+  if (pc === 'wP' && (to >> 3) === 0) nb[to] = 'wQ';
+  if (pc === 'bP' && (to >> 3) === 7) nb[to] = 'bQ';
+  // Handle Castling rook shift
+  if (pc && pc[1] === 'K' && Math.abs((to & 7) - (from & 7)) === 2) {
+    const row = to >> 3;
+    if ((to & 7) === 6) { nb[(row << 3) | 5] = nb[(row << 3) | 7]; nb[(row << 3) | 7] = ''; }
+    else if ((to & 7) === 2) { nb[(row << 3) | 3] = nb[(row << 3) | 0]; nb[(row << 3) | 0] = ''; }
+  }
+  return nb;
+}
+
+function getChessLegalMovesFrom(bd, idx, castled) {
+  const pc = bd[idx];
+  if (!pc) return [];
+  const col = pc[0];
+  return _chessPseudoMoves(bd, idx, castled).filter(to => !_isKingInCheck(_applyChessMoveCopy(bd, idx, to), col));
+}
+
+function getAllChessLegalMoves(bd, col, castled) {
+  const moves = [];
+  for (let i = 0; i < 64; i++) {
+    if (bd[i] && bd[i][0] === col) {
+      const targets = getChessLegalMovesFrom(bd, i, castled);
+      for (const to of targets) moves.push({ from: i, to });
+    }
+  }
+  return moves;
+}
+
+function _evalChessBoard(bd) {
+  let sc = 0;
+  for (let i = 0; i < 64; i++) {
+    const p = bd[i];
+    if (!p) continue;
+    const r = i >> 3, c = i & 7;
+    const center = (3.5 - Math.abs(c - 3.5)) * 7 + (3.5 - Math.abs(r - 3.5)) * 7;
+    const adv = p[1] === 'P' ? ((p[0] === 'b' ? r : (7 - r)) * 11) : 0;
+    const v = (CHESS_VALS[p[1]] || 0) + center + adv;
+    sc += (p[0] === 'b' ? v : -v); // Positive favors Black (Bot AI)
+  }
+  return sc;
+}
+
+function pickChessBotMove(bd, castled) {
+  const bMoves = getAllChessLegalMoves(bd, 'b', castled);
+  if (!bMoves.length) return null;
+  let best = bMoves[0], bestScore = -999999;
+  for (const mv of bMoves) {
+    const nb = _applyChessMoveCopy(bd, mv.from, mv.to);
+    const wMoves = getAllChessLegalMoves(nb, 'w', null);
+    let score;
+    if (wMoves.length === 0) {
+      score = _isKingInCheck(nb, 'w') ? 50000 : 0; // Deliver Checkmate!
+    } else {
+      // 2-ply tactical lookahead: find White's strongest reply
+      let worstForBlack = 999999;
+      for (const wm of wMoves) {
+        const nb2 = _applyChessMoveCopy(nb, wm.from, wm.to);
+        const ev = _evalChessBoard(nb2);
+        if (ev < worstForBlack) worstForBlack = ev;
+      }
+      score = worstForBlack + (Math.random() * 14 - 7); // Slight organic variety
+    }
+    if (score > bestScore) { bestScore = score; best = mv; }
+  }
+  return best;
+}
+
+function executeChessMove(from, to, isRemote = false) {
+  const bd = arcadeState.chessBoard;
+  const pc = bd[from];
+  if (!pc) return;
+  const captured = bd[to];
+  if (captured) {
+    if (captured[0] === 'w') arcadeState.chessCapW.push(captured);
+    else arcadeState.chessCapB.push(captured);
+  }
+  // Update castling flags
+  const cs = arcadeState.chessCastled;
+  if (pc === 'wK') cs.wK = true;
+  if (pc === 'bK') cs.bK = true;
+  if (from === 56 || to === 56) cs.wR0 = true;
+  if (from === 63 || to === 63) cs.wR7 = true;
+  if (from === 0 || to === 0) cs.bR0 = true;
+  if (from === 7 || to === 7) cs.bR7 = true;
+
+  arcadeState.chessBoard = _applyChessMoveCopy(bd, from, to);
+  arcadeState.chessSel = -1;
+  arcadeState.chessLastFrom = from;
+  arcadeState.chessLastTo = to;
+
+  const nextTurn = arcadeState.chessTurn === 'w' ? 'b' : 'w';
+  arcadeState.chessTurn = nextTurn;
+  const nextMoves = getAllChessLegalMoves(arcadeState.chessBoard, nextTurn, arcadeState.chessCastled);
+  const inCheck = _isKingInCheck(arcadeState.chessBoard, nextTurn);
+
+  if (nextMoves.length === 0) {
+    if (inCheck) {
+      const winCol = nextTurn === 'w' ? 'b' : 'w';
+      arcadeState.chessWinner = winCol;
+      arcadeState.chessWinnerName = winCol === arcadeState.chessMyColor ? profile.displayName : arcadeState.oppName;
+      arcadeState.chessStatus = `🏆 CHIẾU BÍ!! ${winCol === 'w' ? 'QUÂN TRẮNG' : 'QUÂN ĐEN'} CHIẾN THẮNG!`;
+      if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+      if (winCol === arcadeState.chessMyColor && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
+    } else {
+      arcadeState.chessWinner = 'DRAW';
+      arcadeState.chessWinnerName = 'Hòa Pat (Hết nước đi)';
+      arcadeState.chessStatus = '🤝 HÒA CỜ (PAT)!';
+      if (typeof SFX !== 'undefined' && SFX.blip) SFX.blip(520);
+    }
+  } else if (inCheck) {
+    arcadeState.chessStatus = `⚠️ CHIẾU TƯỚNG ${nextTurn === 'w' ? 'QUÂN TRẮNG' : 'QUÂN ĐEN'}!`;
+    if (typeof SFX !== 'undefined' && SFX.alert) SFX.alert();
+  } else {
+    arcadeState.chessStatus = captured ? `💥 ĂN QUÂN ${CHESS_GLYPHS[captured] || ''}!` : '';
+    if (captured && typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+    else if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  }
+
+  if (!isRemote && arcadeState.mode === 'pvp') {
+    if (typeof rtChannel !== 'undefined' && rtChannel && onlineConnected) {
+      rtChannel.send({ type: 'broadcast', event: 'arcade_chess_move', payload: { roomId: arcadeState.roomId, from, to, color: arcadeState.chessMyColor } });
+    }
+    const p1H = arcadeState.chessMyColor === 'w' ? profile.handle : arcadeState.oppHandle;
+    const p1N = arcadeState.chessMyColor === 'w' ? profile.displayName : arcadeState.oppName;
+    const p2H = arcadeState.chessMyColor === 'w' ? arcadeState.oppHandle : profile.handle;
+    const p2N = arcadeState.chessMyColor === 'w' ? arcadeState.oppName : profile.displayName;
+    broadcastArcadePublicMatch({
+      roomId: arcadeState.roomId, gameType: 'chess',
+      status: arcadeState.chessWinner ? 'finished' : 'playing',
+      p1Handle: p1H, p1Name: p1N, p2Handle: p2H, p2Name: p2N,
+      chessBoard: arcadeState.chessBoard.slice(), chessTurn: arcadeState.chessTurn,
+      chessLastFrom: from, chessLastTo: to, chessStatus: arcadeState.chessStatus,
+      winnerName: arcadeState.chessWinnerName,
+      finishedAt: arcadeState.chessWinner ? Date.now() : 0
+    });
+  }
+  renderArcade2PModal();
+
+  // Bot SGU reply when playing solo vs AI!
+  if (!isRemote && arcadeState.mode === 'ai' && !arcadeState.chessWinner && arcadeState.chessTurn === 'b') {
+    setTimeout(() => {
+      if (arcadeState.tab !== 'chess' || arcadeState.mode !== 'ai' || arcadeState.chessWinner || arcadeState.chessTurn !== 'b') return;
+      const botMv = pickChessBotMove(arcadeState.chessBoard, arcadeState.chessCastled);
+      if (botMv) executeChessMove(botMv.from, botMv.to, true);
+    }, 340);
+  }
+}
+
+function clickChessCell(idx) {
+  if (arcadeState.mode === 'spectate' || arcadeState.chessWinner) return;
+  if (arcadeState.chessTurn !== arcadeState.chessMyColor) return;
+  if (typeof unlockAudio === 'function') unlockAudio();
+  const bd = arcadeState.chessBoard;
+  const pc = bd[idx];
+
+  if (arcadeState.chessSel >= 0) {
+    if (arcadeState.chessSel === idx) {
+      arcadeState.chessSel = -1;
+      renderArcade2PModal();
+      return;
+    }
+    const legal = getChessLegalMovesFrom(bd, arcadeState.chessSel, arcadeState.chessCastled);
+    if (legal.includes(idx)) {
+      executeChessMove(arcadeState.chessSel, idx, false);
+      return;
+    }
+  }
+  if (pc && pc[0] === arcadeState.chessMyColor) {
+    arcadeState.chessSel = idx;
+    if (typeof SFX !== 'undefined' && SFX.blip) SFX.blip(680);
+    renderArcade2PModal();
+  } else if (arcadeState.chessSel >= 0) {
+    arcadeState.chessSel = -1;
+    renderArcade2PModal();
+  }
+}
+
 function checkCaroWinner(bd) {
   const N = 11;
   const dirs = [[1, 0], [0, 1], [1, 1], [1, -1]];
@@ -20142,6 +20691,9 @@ function invitePeerArcade(handle, gameType) {
   const rid = 'arc_' + Date.now().toString(36);
   if (gameType === 'caro') {
     resetCaroBoard('pvp', rp.handle, rp.displayName, rid, 'X');
+  } else if (gameType === 'chess') {
+    resetChessMatch('pvp', rp.handle, rp.displayName, rid, 'w');
+    arcadeState.chessStatus = `⏳ Đã gửi lời mời Cờ Vua tới ${rp.displayName}! Bạn cầm Quân Trắng đi trước!`;
   } else {
     resetRpsMatch('pvp', rp.handle, rp.displayName, rid);
     arcadeState.rpsMsg = `⏳ Đã gửi lời mời Oẳn Tù Tì BO5 tới ${rp.displayName}! Chọn ✊/✋/✌️ trước đi!`;
@@ -20158,21 +20710,31 @@ function invitePeerArcade(handle, gameType) {
 function rematchPvpArcade() {
   if (arcadeState.mode !== 'pvp' || !arcadeState.oppHandle) {
     if (arcadeState.tab === 'caro') resetCaroBoard('ai');
+    else if (arcadeState.tab === 'chess') resetChessMatch('ai');
     else resetRpsMatch('ai');
     renderArcade2PModal();
     return;
   }
   const rid = arcadeState.roomId || ('arc_' + Date.now().toString(36));
-  const p1H = arcadeState.myMark === 'X' ? profile.handle : arcadeState.oppHandle;
-  const p1N = arcadeState.myMark === 'X' ? profile.displayName : arcadeState.oppName;
-  const p2H = arcadeState.myMark === 'X' ? arcadeState.oppHandle : profile.handle;
-  const p2N = arcadeState.myMark === 'X' ? arcadeState.oppName : profile.displayName;
+  const isP1 = arcadeState.tab === 'chess' ? (arcadeState.chessMyColor === 'w') : (arcadeState.myMark === 'X');
+  const p1H = isP1 ? profile.handle : arcadeState.oppHandle;
+  const p1N = isP1 ? profile.displayName : arcadeState.oppName;
+  const p2H = isP1 ? arcadeState.oppHandle : profile.handle;
+  const p2N = isP1 ? arcadeState.oppName : profile.displayName;
   if (arcadeState.tab === 'caro') {
     resetCaroBoard('pvp', arcadeState.oppHandle, arcadeState.oppName, rid, arcadeState.myMark);
     broadcastArcadePublicMatch({
       roomId: rid, gameType: 'caro', status: 'playing',
       p1Handle: p1H, p1Name: p1N, p2Handle: p2H, p2Name: p2N,
       board: arcadeState.board.slice(), turn: 'X', lastMoveIdx: -1, winnerMark: null, winCells: [], winnerName: '', finishedAt: 0
+    });
+  } else if (arcadeState.tab === 'chess') {
+    resetChessMatch('pvp', arcadeState.oppHandle, arcadeState.oppName, rid, arcadeState.chessMyColor);
+    broadcastArcadePublicMatch({
+      roomId: rid, gameType: 'chess', status: 'playing',
+      p1Handle: p1H, p1Name: p1N, p2Handle: p2H, p2Name: p2N,
+      chessBoard: arcadeState.chessBoard.slice(), chessTurn: 'w',
+      chessLastFrom: -1, chessLastTo: -1, chessStatus: 'Ván Cờ Vua mới bắt đầu!', winnerName: '', finishedAt: 0
     });
   } else {
     resetRpsMatch('pvp', arcadeState.oppHandle, arcadeState.oppName, rid);
@@ -20379,7 +20941,7 @@ function renderArcade2PModal() {
 
   const liveTableBanner = isOtherMatchLive
     ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding:7px 10px;background:${pub.status === 'playing' ? '#3f0a17' : '#2e1065'};border:2.5px solid ${pub.status === 'playing' ? '#fb7185' : '#facc15'};font-size:0.76rem;font-weight:900;color:#fef08a;">
-        <span>${pub.status === 'playing' ? '🔴 LIVE MATCH:' : '🏁 GAME OVER:'} <strong>${esc(pub.p1Name)}</strong> VS <strong>${esc(pub.p2Name)}</strong> (${pub.gameType === 'caro' ? '❌⭕ CARO' : `✊✌️ BO5 ${pub.p1Score}-${pub.p2Score}`})</span>
+        <span>${pub.status === 'playing' ? '🔴 LIVE MATCH:' : '🏁 GAME OVER:'} <strong>${esc(pub.p1Name)}</strong> VS <strong>${esc(pub.p2Name)}</strong> (${pub.gameType === 'caro' ? '❌⭕ CARO' : (pub.gameType === 'chess' ? '♟️ CỜ VUA' : `✊✌️ BO5 ${pub.p1Score}-${pub.p2Score}`)})</span>
         ${arcadeState.mode !== 'spectate'
           ? `<button type="button" class="arc-px-btn coral sm" onclick="arcadeState.mode='spectate';renderArcade2PModal();">👀 XEM LIVE</button>`
           : `<span style="background:#020617;color:#4ade80;border:2px solid #4ade80;padding:2px 7px;">👀 SPECTATING</span>`}
@@ -20421,6 +20983,33 @@ function renderArcade2PModal() {
           </div>
           <div style="text-align:center;display:flex;gap:8px;justify-content:center;">
             <button type="button" class="arc-px-btn lb sm" onclick="resetCaroBoard('ai');renderArcade2PModal();">🤖 ĐẤU BOT SGU</button>
+            <button type="button" class="arc-px-btn coral sm" onclick="closeArcade2PModal()">🚪 THOÁT XEM</button>
+          </div>
+          <div class="arc-footer-bar"><span>SPECTATOR MODE</span><span class="arc-blink" style="color:#4ade80;">LIVE FEED</span></div>
+        </div>
+      `;
+    } else if (pub.gameType === 'chess') {
+      const bd = Array.isArray(pub.chessBoard) && pub.chessBoard.length === 64 ? pub.chessBoard : createInitialChessBoard();
+      const turnN = (pub.chessTurn || 'w') === 'w' ? pub.p1Name : pub.p2Name;
+      box.innerHTML = `
+        <div class="arc-cabinet">
+          <div class="arc-marquee"><div class="arc-marquee-inner">★ 2P CỜ VUA 8×8 • LIVE SPECTATOR ★</div></div>
+          ${liveTableBanner}
+          ${endBanner}
+          <div class="arc-hud-bar" style="justify-content:center;">
+            <span>♔ ${esc(pub.p1Name)} &nbsp;VS&nbsp; ♚ ${esc(pub.p2Name)} ${pub.status === 'playing' ? `• <span style="color:#4ade80;">LƯỢT: ${esc(turnN)}</span>` : ''}</span>
+          </div>
+          <div class="arc-chess-grid">
+            ${bd.map((pc, i) => {
+              const r = i >> 3, c = i & 7;
+              const isDark = ((r + c) & 1) === 1;
+              const isLast = i === pub.chessLastFrom || i === pub.chessLastTo;
+              return `<div class="arc-chess-cell ${isDark ? 'dark' : 'light'} ${isLast ? 'last' : ''}">${pc ? `<span class="arc-chess-piece ${pc[0]}">${CHESS_GLYPHS[pc] || ''}</span>` : ''}</div>`;
+            }).join('')}
+          </div>
+          ${pub.chessStatus ? `<div class="arc-status-strip">${esc(pub.chessStatus)}</div>` : ''}
+          <div style="text-align:center;display:flex;gap:8px;justify-content:center;">
+            <button type="button" class="arc-px-btn lb sm" onclick="resetChessMatch('ai');renderArcade2PModal();">🤖 ĐẤU BOT SGU</button>
             <button type="button" class="arc-px-btn coral sm" onclick="closeArcade2PModal()">🚪 THOÁT XEM</button>
           </div>
           <div class="arc-footer-bar"><span>SPECTATOR MODE</span><span class="arc-blink" style="color:#4ade80;">LIVE FEED</span></div>
@@ -20470,9 +21059,10 @@ function renderArcade2PModal() {
   const tabsHtml = `
     ${liveTableBanner}
     <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
-      <button type="button" class="arc-px-btn sm ${arcadeState.tab === 'caro' ? 'start' : 'back'}" onclick="arcadeState.tab='caro';renderArcade2PModal();">❌⭕ CỜ CARO</button>
-      <button type="button" class="arc-px-btn sm ${arcadeState.tab === 'rps' ? 'coral' : 'back'}" onclick="arcadeState.tab='rps';renderArcade2PModal();">✊✋✌️ OẲN TÙ TÌ BO5</button>
-      <button type="button" class="arc-px-btn sm lb" style="margin-left:auto;" onclick="resetCaroBoard('ai');resetRpsMatch('ai');arcadeState.tab='caro';renderArcade2PModal();">🤖 BOT SGU</button>
+      <button type="button" class="arc-px-btn sm ${arcadeState.tab === 'caro' ? 'start' : 'back'}" onclick="arcadeState.tab='caro';if(!arcadeState.board.length)resetCaroBoard('ai');renderArcade2PModal();">❌⭕ CỜ CARO</button>
+      <button type="button" class="arc-px-btn sm ${arcadeState.tab === 'chess' ? 'purple' : 'back'}" onclick="arcadeState.tab='chess';if(!arcadeState.chessBoard.length)resetChessMatch('ai');renderArcade2PModal();">♟️ CỜ VUA</button>
+      <button type="button" class="arc-px-btn sm ${arcadeState.tab === 'rps' ? 'coral' : 'back'}" onclick="arcadeState.tab='rps';renderArcade2PModal();">✊✋✌️ OẲN TÙ TÌ</button>
+      <button type="button" class="arc-px-btn sm lb" style="margin-left:auto;" onclick="const curT=arcadeState.tab;if(curT==='chess')resetChessMatch('ai');else if(curT==='rps')resetRpsMatch('ai');else resetCaroBoard('ai');renderArcade2PModal();">🤖 BOT SGU</button>
     </div>
     ${inviteBar}
   `;
@@ -20505,6 +21095,67 @@ function renderArcade2PModal() {
           <button type="button" class="arc-px-btn mint sm" onclick="rematchPvpArcade()">▶ ĐẤU VÁN MỚI</button>
         </div>
         <div class="arc-footer-bar"><span>5-IN-A-ROW</span><span style="color:#38bdf8;">${arcadeState.mode === 'pvp' ? '2P REALTIME' : 'VS AI BOT'}</span><span class="arc-blink" style="color:#facc15;">INSERT 0 XU</span></div>
+      </div>
+    `;
+  } else if (arcadeState.tab === 'chess') {
+    if (!arcadeState.chessBoard || arcadeState.chessBoard.length !== 64) resetChessMatch('ai');
+    const bd = arcadeState.chessBoard;
+    const flip = arcadeState.chessMyColor === 'b';
+    const legalTargets = (arcadeState.chessSel >= 0 && !arcadeState.chessWinner)
+      ? getChessLegalMovesFrom(bd, arcadeState.chessSel, arcadeState.chessCastled)
+      : [];
+    const inCheckColor = !arcadeState.chessWinner && _isKingInCheck(bd, arcadeState.chessTurn) ? arcadeState.chessTurn : null;
+    const checkKingSq = inCheckColor ? bd.indexOf(inCheckColor + 'K') : -1;
+
+    const endBanner = arcadeState.chessWinner
+      ? `<div class="arc-result-box" style="margin:6px 0 8px;border-color:#facc15;">
+          <div style="font-size:1.02rem;color:#fb7185;letter-spacing:1px;">🏁 GAME OVER • VÁN CỜ VUA KẾT THÚC!!</div>
+          <div style="font-size:0.86rem;color:#fef08a;margin-top:3px;">${arcadeState.chessWinner === 'DRAW' ? '🤝 HÒA CỜ (PAT)!' : `🏆 ${esc(arcadeState.chessWinnerName)} CHIẾN THẮNG!`}</div>
+        </div>`
+      : '';
+    const myTurn = arcadeState.chessTurn === arcadeState.chessMyColor;
+    const statusBar = arcadeState.chessWinner
+      ? ''
+      : `<div class="arc-hud-bar" style="justify-content:space-between;">
+          <span>${arcadeState.chessMyColor === 'w' ? '♔ BẠN: TRẮNG' : '♚ BẠN: ĐEN'}</span>
+          <span style="color:${myTurn ? '#4ade80' : '#facc15'};">${myTurn ? '▶ TỚI LƯỢT BẠN' : `⏳ CHỜ ${esc(arcadeState.oppName)}...`}</span>
+        </div>`;
+
+    let cellsHtml = '';
+    for (let vr = 0; vr < 8; vr++) {
+      for (let vc = 0; vc < 8; vc++) {
+        const r = flip ? (7 - vr) : vr;
+        const c = flip ? (7 - vc) : vc;
+        const idx = (r << 3) | c;
+        const pc = bd[idx];
+        const isDark = ((r + c) & 1) === 1;
+        const isSel = idx === arcadeState.chessSel;
+        const isLast = idx === arcadeState.chessLastFrom || idx === arcadeState.chessLastTo;
+        const isChk = idx === checkKingSq;
+        const isLegal = legalTargets.includes(idx);
+        const hintCls = isLegal ? (pc ? 'hint-cap' : 'hint') : '';
+        cellsHtml += `<button type="button" onclick="clickChessCell(${idx})" class="arc-chess-cell ${isDark ? 'dark' : 'light'} ${isSel ? 'sel' : ''} ${isLast ? 'last' : ''} ${isChk ? 'check' : ''} ${hintCls}">${pc ? `<span class="arc-chess-piece ${pc[0]}">${CHESS_GLYPHS[pc] || ''}</span>` : ''}</button>`;
+      }
+    }
+
+    const capWStr = arcadeState.chessCapW.map(p => CHESS_GLYPHS[p] || '').join('');
+    const capBStr = arcadeState.chessCapB.map(p => CHESS_GLYPHS[p] || '').join('');
+
+    box.innerHTML = `
+      <div class="arc-cabinet">
+        <div class="arc-marquee"><div class="arc-marquee-inner">★ 2P ARCADE CABINET • CỜ VUA 16-BIT ★</div></div>
+        ${tabsHtml}
+        ${endBanner}
+        ${statusBar}
+        <div class="arc-chess-grid">${cellsHtml}</div>
+        <div class="arc-status-strip" style="font-size:0.74rem;">
+          ${arcadeState.chessStatus ? `<div style="color:#fef08a;margin-bottom:2px;">${esc(arcadeState.chessStatus)}</div>` : ''}
+          <span>Đã ăn — Trắng: ${capBStr || '—'} &nbsp;|&nbsp; Đen: ${capWStr || '—'}</span>
+        </div>
+        <div style="text-align:center;display:flex;gap:8px;justify-content:center;">
+          <button type="button" class="arc-px-btn mint sm" onclick="rematchPvpArcade()">▶ VÁN MỚI</button>
+        </div>
+        <div class="arc-footer-bar"><span>GRANDMASTER 8×8</span><span style="color:#38bdf8;">${arcadeState.mode === 'pvp' ? '2P REALTIME' : 'VS AI BOT'}</span><span class="arc-blink" style="color:#facc15;">CHECKMATE!</span></div>
       </div>
     `;
   } else {
@@ -20552,7 +21203,7 @@ function registerParkArcadeChannelEvents(ch) {
   ch
     .on('broadcast', { event: 'arcade_invite' }, ({ payload }) => {
       if (!payload || payload.targetHandle !== profile.handle) return;
-      const gName = payload.gameType === 'caro' ? '❌⭕ Cờ Caro 5 Ô' : '✊✋✌️ Oẳn Tù Tì BO5';
+      const gName = payload.gameType === 'caro' ? '❌⭕ Cờ Caro 5 Ô' : (payload.gameType === 'chess' ? '♟️ Cờ Vua 8×8' : '✊✋✌️ Oẳn Tù Tì BO5');
       if (typeof showArenaInviteBanner === 'function') {
         showArenaInviteBanner(`🎮 ${payload.fromName} rủ bạn chơi ${gName}!`, '🕹️ Vào Chơi Ngay!', () => {
           if (payload.gameType === 'caro') {
@@ -20562,6 +21213,16 @@ function registerParkArcadeChannelEvents(ch) {
               p1Handle: payload.fromHandle, p1Name: payload.fromName,
               p2Handle: profile.handle, p2Name: profile.displayName,
               board: arcadeState.board.slice(), turn: 'X', lastMoveIdx: -1, winnerMark: null, winCells: [], winnerName: '', finishedAt: 0
+            });
+          } else if (payload.gameType === 'chess') {
+            resetChessMatch('pvp', payload.fromHandle, payload.fromName, payload.roomId, 'b');
+            arcadeState.chessStatus = `♟️ Đang đấu Cờ Vua với ${payload.fromName}! Bạn cầm Quân Đen!`;
+            broadcastArcadePublicMatch({
+              roomId: payload.roomId, gameType: 'chess', status: 'playing',
+              p1Handle: payload.fromHandle, p1Name: payload.fromName,
+              p2Handle: profile.handle, p2Name: profile.displayName,
+              chessBoard: arcadeState.chessBoard.slice(), chessTurn: 'w',
+              chessLastFrom: -1, chessLastTo: -1, chessStatus: 'Ván Cờ Vua bắt đầu!', winnerName: '', finishedAt: 0
             });
           } else {
             resetRpsMatch('pvp', payload.fromHandle, payload.fromName, payload.roomId);
@@ -20602,9 +21263,14 @@ function registerParkArcadeChannelEvents(ch) {
         renderArcade2PModal();
       }
     })
+    .on('broadcast', { event: 'arcade_chess_move' }, ({ payload }) => {
+      if (!payload || payload.roomId !== arcadeState.roomId || payload.color === arcadeState.chessMyColor) return;
+      executeChessMove(payload.from, payload.to, true);
+    })
     .on('broadcast', { event: 'arcade_rematch' }, ({ payload }) => {
       if (!payload || payload.roomId !== arcadeState.roomId || payload.fromHandle === profile.handle) return;
       if (payload.gameType === 'caro') resetCaroBoard('pvp', arcadeState.oppHandle, arcadeState.oppName, arcadeState.roomId, arcadeState.myMark);
+      else if (payload.gameType === 'chess') resetChessMatch('pvp', arcadeState.oppHandle, arcadeState.oppName, arcadeState.roomId, arcadeState.chessMyColor);
       else resetRpsMatch('pvp', arcadeState.oppHandle, arcadeState.oppName, arcadeState.roomId);
       renderArcade2PModal();
     })
@@ -21959,15 +22625,26 @@ function recenterParkFpvLook() {
   if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
 }
 
+function _syncFpvBodyClass() {
+  if (typeof document === 'undefined' || !document.body) return;
+  const kind = getActiveFpvKind();
+  const active = Boolean(window.parkFirstPersonMode && kind);
+  const isVeh = Boolean(active && (kind === 'swan_free' || kind === 'bumper_free'));
+  document.body.classList.toggle('fpv-active', active);
+  document.body.classList.toggle('fpv-vehicle', isVeh);
+}
+
 function toggleParkFirstPersonMode() {
   if (!isAnyFpvRideActive()) {
     window.parkFirstPersonMode = false;
+    _syncFpvBodyClass();
     return;
   }
   window.parkFirstPersonMode = !window.parkFirstPersonMode;
   _fpvLookYaw = 0; _fpvLookPitch = 0;
   _fpvTargetYaw = 0; _fpvTargetPitch = 0;
   _fpvDragging = false;
+  _syncFpvBodyClass();
   if (typeof unlockAudio === 'function') unlockAudio();
   if (typeof SFX !== 'undefined' && SFX.door) SFX.door();
   if (typeof updateParkRideControlsUi === 'function') {
@@ -21990,6 +22667,7 @@ function resetParkFirstPersonMode() {
   _fpvLookYaw = 0; _fpvLookPitch = 0;
   _fpvTargetYaw = 0; _fpvTargetPitch = 0;
   _fpvDragging = false;
+  _syncFpvBodyClass();
 }
 
 // O(1) CONSTANT-TIME ANGLE WRAPPER (Eliminates Carousel while-loop freeze forever!)
@@ -23330,10 +24008,11 @@ function drawFpvBumperCar(ctx, z, W, H, tickNow) {
 // MASTER FIRST-PERSON PIXEL MODE-7 RENDER DISPATCHER + WEATHER + COMPASS!
 // =========================================================================
 function drawParkFirstPersonView(ctx, z, VIEW_W, VIEW_H, tickNow) {
-  if (!window.parkFirstPersonMode) return false;
-  if (!z || !z.isParkZone) { window.parkFirstPersonMode = false; return false; }
+  if (!window.parkFirstPersonMode) { _syncFpvBodyClass(); return false; }
+  if (!z || !z.isParkZone) { window.parkFirstPersonMode = false; _syncFpvBodyClass(); return false; }
   const kind = getActiveFpvKind();
-  if (!kind) { window.parkFirstPersonMode = false; return false; }
+  if (!kind) { window.parkFirstPersonMode = false; _syncFpvBodyClass(); return false; }
+  _syncFpvBodyClass();
 
   _fpvTickHeadLook(kind);
 
@@ -23359,12 +24038,16 @@ function drawParkFirstPersonView(ctx, z, VIEW_W, VIEW_H, tickNow) {
   const wIcons = { clear: '☀️', rain: '🌧️', snow: '❄️', storm: '⛈️' };
   const atmTag = res && res.atm ? `${res.atm.dn.icon}${res.atm.dn.phase} ${wIcons[res.atm.weather] || ''}` : '';
   const isVeh = (kind === 'swan_free' || kind === 'bumper_free');
-  const pillW = isVeh ? 316 : 276;
+  const isMob = typeof document !== 'undefined' && document.body && document.body.classList.contains('is-mobile-ui');
+  const pillTxt = isMob
+    ? (isVeh ? `1P LÁI • ${atmTag}` : `1P 360° • ${atmTag}`)
+    : (isVeh ? `1P LÁI • [W/S]TIẾN-LÙI [A/D]RẼ • ${atmTag}` : `1P 360° • ${atmTag} • [R]THẲNG [C]3P`);
+  const pillW = isMob ? 168 : (isVeh ? 316 : 276);
   ctx.fillStyle = 'rgba(7, 5, 20, 0.86)'; ctx.fillRect(10, 10, pillW, 24);
   ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.strokeRect(10, 10, pillW, 24);
   ctx.fillStyle = recBlink ? '#ef4444' : '#7f1d1d'; ctx.fillRect(17, 17, 9, 9);
   ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Consolas, monospace'; ctx.textAlign = 'left';
-  ctx.fillText(isVeh ? `1P LÁI • [W/S]TIẾN-LÙI [A/D]RẼ • ${atmTag}` : `1P 360° • ${atmTag} • [R]THẲNG [C]3P`, 31, 25);
+  ctx.fillText(pillTxt, 31, 25);
 
   // Top-Center Live 16-Bit Compass Strip (O(1) wrapped!)
   const camYaw = res ? res.camYaw : 0;

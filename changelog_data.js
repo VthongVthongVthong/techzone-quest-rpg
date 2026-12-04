@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.11.4';
+  const APP_VERSION = '0.12.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.12.0',
+      date: '04/12/2026',
+      title: '📱 Tối Ưu Giao Diện Điện Thoại 1P POV Siêu Gọn + Follow Tự Lên/Xuống Mọi Trò Chơi + ♟️ Cờ Vua 16-Bit Ngay Máy Arcade 2P!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: '📱 Dọn sạch giao diện chướng mắt trên điện thoại khi bật Góc Nhìn 1P: tự động ẩn HUD trên trái, thanh quickbar & khung chat, thu gọn thanh nút điều khiển thành 1 dải nhỏ nằm sát mép dưới (5 trò tự chạy ẩn luôn tay cầm để xoay 360° toàn màn hình, riêng Đạp Vịt & Xe Điện giữ joystick gọn để lái)!' },
+        { tag: 'MỚI', text: '👣 Nâng cấp tính năng Đi Theo Đồng Đội (Follow): khi người dẫn đầu lên Tàu Lượn, Đu Quay, Tháp Rơi, Tàu Cướp Biển, Ngựa Gỗ, Đạp Vịt hay Xe Điện Đụng, bạn sẽ TỰ ĐỘNG lên chung trò chơi/phương tiện và khi họ xuống bạn cũng TỰ ĐỘNG xuống đi theo tiếp!' },
+        { tag: 'MỚI', text: '♟️ Thêm trò [♟️ CỜ VUA 8×8 16-BIT] ngay trong tủ máy Arcade 2P (cạnh Cờ Caro & Oẳn Tù Tì): đầy đủ luật hợp lệ (nhập thành, phong hậu, báo chiếu tướng, chiếu bí, hòa pat), gợi ý ô đi/ăn quân, đấu 2P Realtime Online (tự xoay bàn cho quân Đen), đấu Bot SGU thông minh & chế độ Khán Giả Xem Trực Tiếp!' }
+      ]
+    },
     {
       version: '0.11.4',
       date: '04/12/2026',
       title: '🎢 Sửa Dứt Điểm Bóng Ma Đồng Đội Vẫn Ngồi Tàu Lượn Vài Giây Sau Khi Cả 2 Đã Kết Thúc!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: '🧹 Tự động xóa trạng thái `parkRide` cũ của toàn bộ thành viên vừa hoàn thành chuyến + thêm thời gian chờ chống hút ngược gói tin trễ & cộng độ tuổi gói tin (`elapsedMs + ageMs`) khi đọc `remotePlayers` — vừa kết thúc chuyến là cả 2 xuống ga cùng lúc ngay lập tức, không còn thấy bạn bè bị lặp lại trên toa!' }
       ]
