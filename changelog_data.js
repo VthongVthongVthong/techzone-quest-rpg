@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.13.1';
+  const APP_VERSION = '0.13.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.13.2',
+      date: '04/12/2026',
+      title: '🎬 Sửa Khẩn Lỗi Chạm Ghế Rạp Phim Bị Spam Mở Màn Hình Chiếu & Treo Di Chuyển!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: '🎬 Gỡ bỏ hoàn toàn lỗi tự kích hoạt mở rạp chiếu phim trong vòng lặp vẽ/di chuyển khi chạm ghế nhung đỏ trong SGU Cinema (Zone 92): giờ bạn có thể đi vào ngồi ghế & đứng dậy di chuyển hoàn toàn mượt mà, chỉ mở màn hình Watch Party khi chủ động bấm Space/A hoặc chạm trực tiếp vào màn chiếu!' }
+      ]
+    },
     {
       version: '0.13.1',
       date: '04/12/2026',
       title: '🎢 Sắp Xếp Chiều Sâu 3D Chuẩn Cho Đường Ray Tàu Lượn 1P (Cây, Đèn Điện & NPC Không Còn Đè Lên Đường Ray)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: '🎢 Đưa toàn bộ đoạn đường ray tàu lượn trên cao, đường ray đôi cận cảnh & đoàn tàu 4 toa từ xa vào chung hàng đợi sắp xếp chiều sâu 3D (`drawList`) có tính độ cao camera (`_sortD`): cây cối, cột đèn điện, NPC và công trình ở phía sau hoặc dưới gầm đường ray nay luôn nằm gọn PHÍA SAU đường ray, đồng thời các toa tàu vẫn nằm chuẩn phía trên mặt ray!' }
       ]

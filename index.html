@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.13.1-mx97n307" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.13.1-mx97n307" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.13.1-mx97n307" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.13.1-mx97n307" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.13.1-mx97n307" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.13.1-mx97n307" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.13.1-mx97n307" />
+  <link rel="manifest" href="./manifest.json?v=0.13.2-mx97p18e" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.13.2-mx97p18e" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.13.2-mx97p18e" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.13.2-mx97p18e" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.13.2-mx97p18e" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.13.2-mx97p18e" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.13.2-mx97p18e" />
   <script>
-    window.APP_BUILD_ID = "0.13.1-mx97n307";
+    window.APP_BUILD_ID = "0.13.2-mx97p18e";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3158,17 +3158,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.13.1-mx97n307 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.13.2-mx97p18e so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.13.1-mx97n307"></script>
-<script src="./courses_data.js?v=0.13.1-mx97n307"></script>
-<script src="./exam_bank.js?v=0.13.1-mx97n307"></script>
-<script src="./member_db_guides.js?v=0.13.1-mx97n307"></script>
-<script src="./code_previews.js?v=0.13.1-mx97n307"></script>
-<script src="./changelog_data.js?v=0.13.1-mx97n307"></script>
-<script src="./world_map_ui.js?v=0.13.1-mx97n307"></script>
-<script src="./locate_files.js?v=0.13.1-mx97n307"></script>
-<script src="./cloze_bank.js?v=0.13.1-mx97n307"></script>
+<script src="./config.js?v=0.13.2-mx97p18e"></script>
+<script src="./courses_data.js?v=0.13.2-mx97p18e"></script>
+<script src="./exam_bank.js?v=0.13.2-mx97p18e"></script>
+<script src="./member_db_guides.js?v=0.13.2-mx97p18e"></script>
+<script src="./code_previews.js?v=0.13.2-mx97p18e"></script>
+<script src="./changelog_data.js?v=0.13.2-mx97p18e"></script>
+<script src="./world_map_ui.js?v=0.13.2-mx97p18e"></script>
+<script src="./locate_files.js?v=0.13.2-mx97p18e"></script>
+<script src="./cloze_bank.js?v=0.13.2-mx97p18e"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -8247,10 +8247,6 @@ function addClickRipple(gx, gy, color = '#38bdf8') {
 
 function findBfsPath(sx, sy, gx, gy, acceptAdjacent = false) {
   const z = getZone(), { cols, rows } = getZoneDims(z);
-  // Standing/sitting on a Cinema velvet seat & pressing Space opens the Watch Party screen directly!
-  if (z.isCinemaRoom && z.map[save.py] && z.map[save.py][save.px] === 'C') {
-    if (typeof openCinemaWatchPartyModal === 'function') { openCinemaWatchPartyModal(); return; }
-  }
   const isGoal = (x, y) => acceptAdjacent ? (Math.abs(x - gx) + Math.abs(y - gy) === 1) : (x === gx && y === gy);
   if (isGoal(sx, sy)) return [];
   const vis = new Set([sx + ',' + sy]);
@@ -8453,10 +8449,6 @@ function isEntityBehindStructure(st, ex, ey) {
 
 function isSolid(x, y) {
   const z = getZone(), { cols, rows } = getZoneDims(z);
-  // Standing/sitting on a Cinema velvet seat & pressing Space opens the Watch Party screen directly!
-  if (z.isCinemaRoom && z.map[save.py] && z.map[save.py][save.px] === 'C') {
-    if (typeof openCinemaWatchPartyModal === 'function') { openCinemaWatchPartyModal(); return; }
-  }
   if (x < 0 || x >= cols || y < 0 || y >= rows) return true;
   const ch = z.map[y][x];
   if (z.isClassroom) { if (['W', 'I', 'C', 'M', 'D', 'P', 'S'].includes(ch)) return true; }
@@ -8697,10 +8689,6 @@ cv.addEventListener('click', e => {
   const vx = ((e.clientX - r.left) / r.width) * VIEW_W;
   const vy = ((e.clientY - r.top) / r.height) * VIEW_H;
   const z = getZone(), { cols, rows } = getZoneDims(z);
-  // Standing/sitting on a Cinema velvet seat & pressing Space opens the Watch Party screen directly!
-  if (z.isCinemaRoom && z.map[save.py] && z.map[save.py][save.px] === 'C') {
-    if (typeof openCinemaWatchPartyModal === 'function') { openCinemaWatchPartyModal(); return; }
-  }
 
   // Clicking on the top-right Mini-Map opens the Fast-Travel Map & Quest modal!
   if (!z.isIndoor) {
@@ -9229,10 +9217,6 @@ function drawChatBubble(cx, cy, text) {
 
 function drawWorld(dt60 = 1) {
   const z = getZone(), { cols, rows } = getZoneDims(z);
-  // Standing/sitting on a Cinema velvet seat & pressing Space opens the Watch Party screen directly!
-  if (z.isCinemaRoom && z.map[save.py] && z.map[save.py][save.px] === 'C') {
-    if (typeof openCinemaWatchPartyModal === 'function') { openCinemaWatchPartyModal(); return; }
-  }
   const m = getZoneMastery(z);
   const anim2 = Math.floor(tick / 22) % 2, anim3 = Math.floor(tick / 18) % 3;
   let rx = save.px, ry = save.py, frame = 0;
@@ -25804,6 +25788,7 @@ function renderCinemaQueueAndMeta() {
 }
 
 window.openCinemaWatchPartyModal = function () {
+  if (_wpModalOpen) return;
   _wpModalOpen = true;
   if (typeof clearAutoPath === 'function') clearAutoPath();
   // Auto-pause 16-bit BGM so movie audio plays cleanly!
