@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.10.1';
+  const APP_VERSION = '0.10.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.10.2',
+      date: '04/12/2026',
+      title: '🎨 1P POV Pixel Y Hệt Game Gốc (SNES Mode-7 + Sprite Thật 27 Công Trình), Đồng Bộ Thời Tiết & Sáng/Tối Bình Minh-Hoàng Hôn + Sửa Triệt Để Lag Ngựa Gỗ!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: '🎨 Nâng cấp toàn bộ thế giới 1P POV dùng 100% ĐỒ HỌA PIXEL GỐC CỦA GAME: mặt đất SNES Mode-7 dệt trực tiếp từng pixel từ bản đồ Zone 95 (cỏ, lối đi, nước hồ nhấp nhô, hoa sen, sân xe điện 12×7), toàn bộ 27 công trình chụp sống từ pixel-art gốc (Đu Quay, Tháp Rơi, Ngựa Gỗ, Tàu Cướp Biển, Nhà Ma, Bar Club, 7 gian hàng...), cây cối, cột đèn phát sáng ban đêm và nhân vật bạn bè xoay đúng hướng mặt/lưng/nghiêng!' },
+        { tag: 'MỚI', text: '🌅🌧️ Đồng bộ hoàn toàn bầu trời, ánh sáng, mây, mặt trời/trăng/sao & đèn lồng trong góc nhìn 1P theo THỜI GIAN THẬT hoặc nút chỉnh giờ (🌅 Bình Minh, ☀️ Sáng, 🌇 Hoàng Hôn, 🌙 Đêm) và THỜI TIẾT THẬT của Zone 95 (☀️ Nắng, 🌧️ Mưa rơi, ❄️ Tuyết rơi, ⛈️ Giông sét chớp pixel)!' },
+        { tag: 'SỬA LỖI', text: '⚡ Sửa triệt để lỗi giật lag nặng khi bật góc nhìn thứ nhất trên Ngựa Gỗ Hoàng Gia (tối ưu công thức xoay góc O(1) thay vì vòng lặp bị tràn radian từ timestamp) + tự động bỏ qua lượt vẽ 3P thừa khi đang ở chế độ 1P giúp cả 7 trò chơi chạy siêu mượt 60 FPS!' }
+      ]
+    },
     {
       version: '0.10.1',
       date: '04/12/2026',
       title: '🔄 Nâng Cấp Góc Nhìn 1P Lên 360° Free-Look + Chiếu 3D Đúng Tọa Độ Toàn Bộ 27 Khu Chơi & Thấy Rõ Đồng Đội Xung Quanh!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: '🔄 Xoay đầu 360° & ngước lên/cúi xuống tự do trong chế độ 1P POV bằng cách KÉO CHUỘT / VUỐT CẢM ỨNG trực tiếp trên màn hình (hoặc phím A/D/W/S trên 5 trò tự chạy), kèm thanh La Bàn (N/NE/E/SE/S/SW/W/NW) và nút [🎯 Nhìn Thẳng [R]] / double-click để trả về chính diện!' },
         { tag: 'MỚI', text: '🎡 Chiếu phối cảnh 3D ĐÚNG TỌA ĐỘ THẬT của toàn bộ 27 công trình trong Zone 95 (Đu Quay, Tháp Rơi, Ngựa Gỗ, Tàu Cướp Biển, Nhà Ma, Bar Club, Hồ Thiên Nga, Sân Xe Điện 12×7, 7 Gian Hàng Hội Chợ, Đài Nước, Chú Hề, đường ray Tàu Lượn trên cao & Pháo Hoa đang nổ) theo đúng vị trí thật của bạn!' },
