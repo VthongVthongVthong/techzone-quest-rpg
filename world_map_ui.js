@@ -28,6 +28,14 @@
     [0, 1], [1, 89], [95, 89], [89, 90], [1, 95], [1, 99], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]
   ];
 
+  const FREE_ROAM_NODE_IDS = new Set([89, 90, 95]);
+  function isFreeRoamMapMode() {
+    return typeof isNoBranchMode === 'function' && isNoBranchMode();
+  }
+  function getActiveMapNodes() {
+    return isFreeRoamMapMode() ? NODE_LAYOUT.filter(n => FREE_ROAM_NODE_IDS.has(n.id)) : NODE_LAYOUT;
+  }
+
   let _wmHoverId = null;
   let _wmRafId = null;
   let _wmTick = 0;
@@ -292,10 +300,14 @@
     const curZoneId = (typeof save !== 'undefined' && save) ? save.zoneId : 0;
     const badges = (typeof save !== 'undefined' && save && save.badges) ? save.badges : {};
 
-    // 2. Draw roads connecting nodes (lit golden dots if both ends unlocked, dark grey if locked)
+    const activeNodes = getActiveMapNodes();
+    const activeIdSet = new Set(activeNodes.map(n => n.id));
+
+    // 2. Draw roads connecting visible nodes (lit golden dots if both ends unlocked, dark grey if locked)
     for (const [aId, bId] of ROADS) {
-      const a = NODE_LAYOUT.find(n => n.id === aId);
-      const b = NODE_LAYOUT.find(n => n.id === bId);
+      if (!activeIdSet.has(aId) || !activeIdSet.has(bId)) continue;
+      const a = activeNodes.find(n => n.id === aId);
+      const b = activeNodes.find(n => n.id === bId);
       if (!a || !b) continue;
       const bothOpen = isZoneUnlockedOnMap(aId) && isZoneUnlockedOnMap(bId);
       const dist = Math.hypot(b.x - a.x, b.y - a.y);
@@ -332,9 +344,9 @@
       }
     };
 
-    // 3. Draw all 8 region nodes + live mini pixel avatars of YOU & ALL Online teammates!
+    // 3. Draw visible region nodes + live mini pixel avatars of YOU & ALL Online teammates!
     const curNodeId = mapZoneToNodeId(curZoneId);
-    for (const node of NODE_LAYOUT) {
+    for (const node of activeNodes) {
       const unlocked = isZoneUnlockedOnMap(node.id);
       const beaten = Boolean(badges[node.id]);
       const isCur = curNodeId === node.id;
@@ -436,7 +448,9 @@
     if (!bar) return;
     const zones = getZonesSafe();
     const curId = (typeof save !== 'undefined' && save) ? save.zoneId : 0;
-    const targetId = nodeId !== null ? nodeId : (curId === 98 ? 2 : curId);
+    const mappedCur = curId === 98 ? 2 : (curId === 91 ? 90 : (curId === 94 || curId === 93 || curId === 92 ? 95 : curId));
+    const fallbackId = isFreeRoamMapMode() && !FREE_ROAM_NODE_IDS.has(mappedCur) ? 89 : mappedCur;
+    const targetId = nodeId !== null ? nodeId : fallbackId;
     const z = zones.find(x => x.id === targetId);
     if (!z) return;
     const unlocked = isZoneUnlockedOnMap(targetId);
@@ -477,7 +491,7 @@
     const r = cv.getBoundingClientRect();
     const mx = ((e.clientX - r.left) / r.width) * W;
     const my = ((e.clientY - r.top) / r.height) * H;
-    for (const node of NODE_LAYOUT) {
+    for (const node of getActiveMapNodes()) {
       if (Math.hypot(mx - node.x, my - node.y) <= node.r + 6) return node;
     }
     return null;

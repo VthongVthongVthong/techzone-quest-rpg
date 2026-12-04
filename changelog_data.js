@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.14.1';
+  const APP_VERSION = '0.14.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.14.2',
+      date: '05/12/2026',
+      title: '🗺️ Sửa Dịch Chuyển TP SGU & Nhà Tôi Trên Bản Đồ + Ẩn Zone Học Tập & Spawn Ngay Thành Phố Cho Chế Độ Tự Do!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: '🗺️ Sửa lỗi `warpToZone()` chặn dịch chuyển sang **🏙️ Thành Phố SGU (Zone 89)** và **🏡 Nhà Của Tôi (Zone 90)**: nay bấm trực tiếp trên Bản Đồ Thế Giới, Danh Sách Nhảy Khu, Cổng Thành Phố hay nút Thăm Nhà đều dịch chuyển tức thì!' },
+        { tag: 'CẢI TIẾN', text: '🌿 Tối ưu trải nghiệm cho người chơi **Không Tuyến Học Tập (Tự Do)**: tự động **ẩn toàn bộ các Zone học tập (Zone 1–6, Phòng Thi, KTX)** trên Bản Đồ Thế Giới & danh sách dịch chuyển (chỉ hiện **🏡 Nhà Tôi**, **🏙️ TP SGU**, **🎡 SGU Land**), đồng thời tài khoản mới chọn Tự Do sẽ **spawn ngay giữa quảng trường Thành Phố SGU** (có NPC Cố Vấn Phân Nhánh nếu sau này muốn đổi tuyến)!' }
+      ]
+    },
     {
       version: '0.14.1',
       date: '05/12/2026',
       title: '🎬 Cố Định Khung Video Player 1P Rạp Phim (Bỏ Xoay Nghiêng Méo Hình + Thêm Nút 📌 Ghim Video)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: '🎬 Gỡ bỏ hiệu ứng xoay nghiêng `rotateY` làm méo khung video player khi xoay góc nhìn 1P trong rạp chiếu — khung video giờ nằm **cố định phẳng chuẩn 16:9** trên tường Bắc, đồng thời bắp rang & nước ngọt cố định theo mặt trước ghế thay vì bám theo mắt khi ngoái ra sau!' },
         { tag: 'MỚI', text: '📌 Thêm nút **[📌 Ghim Video]** ngay thanh điều khiển 1P: bật lên để giữ cứng khung video player đứng yên giữa màn hình trong lúc bạn vẫn thoải mái xoay 360° ngắm phòng chiếu & bạn bè đi lại xung quanh!' }

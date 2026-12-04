@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.14.1-mx98qlcv" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.1-mx98qlcv" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.1-mx98qlcv" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.1-mx98qlcv" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.1-mx98qlcv" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.1-mx98qlcv" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.1-mx98qlcv" />
+  <link rel="manifest" href="./manifest.json?v=0.14.2-mx98ssnh" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.2-mx98ssnh" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.2-mx98ssnh" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.2-mx98ssnh" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.2-mx98ssnh" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.2-mx98ssnh" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.2-mx98ssnh" />
   <script>
-    window.APP_BUILD_ID = "0.14.1-mx98qlcv";
+    window.APP_BUILD_ID = "0.14.2-mx98ssnh";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3283,17 +3283,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.14.1-mx98qlcv so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.14.2-mx98ssnh so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.14.1-mx98qlcv"></script>
-<script src="./courses_data.js?v=0.14.1-mx98qlcv"></script>
-<script src="./exam_bank.js?v=0.14.1-mx98qlcv"></script>
-<script src="./member_db_guides.js?v=0.14.1-mx98qlcv"></script>
-<script src="./code_previews.js?v=0.14.1-mx98qlcv"></script>
-<script src="./changelog_data.js?v=0.14.1-mx98qlcv"></script>
-<script src="./world_map_ui.js?v=0.14.1-mx98qlcv"></script>
-<script src="./locate_files.js?v=0.14.1-mx98qlcv"></script>
-<script src="./cloze_bank.js?v=0.14.1-mx98qlcv"></script>
+<script src="./config.js?v=0.14.2-mx98ssnh"></script>
+<script src="./courses_data.js?v=0.14.2-mx98ssnh"></script>
+<script src="./exam_bank.js?v=0.14.2-mx98ssnh"></script>
+<script src="./member_db_guides.js?v=0.14.2-mx98ssnh"></script>
+<script src="./code_previews.js?v=0.14.2-mx98ssnh"></script>
+<script src="./changelog_data.js?v=0.14.2-mx98ssnh"></script>
+<script src="./world_map_ui.js?v=0.14.2-mx98ssnh"></script>
+<script src="./locate_files.js?v=0.14.2-mx98ssnh"></script>
+<script src="./cloze_bank.js?v=0.14.2-mx98ssnh"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -8455,7 +8455,9 @@ function updateHUD() {
 
   const zjl = document.getElementById('zone-jump-list');
   zjl.innerHTML = '';
-  getZones().forEach(zn => {
+  const freeRoamJumpIds = new Set([89, 90, 91, 92, 93, 94, 95]);
+  const jumpZones = isNoBranchMode() ? getZones().filter(zn => freeRoamJumpIds.has(zn.id)) : getZones();
+  jumpZones.forEach(zn => {
     const b = document.createElement('button');
     b.className = 'zj-btn' + (zn.id === save.zoneId ? ' active' : '');
     const locked = zn.isPetShopRoom ? (save.unlockedZone < 2) : (zn.isAuraShopRoom ? (save.unlockedZone < 3) : (zn.isMountShopRoom ? (save.unlockedZone < 4) : (!zn.isIndoor && !zn.isParkZone && !zn.isCityZone && !zn.isHomeGarden && zn.id > save.unlockedZone)));
@@ -8586,7 +8588,7 @@ function spawnStepParticles(wx, wy, terrain, theme) {
 
 function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true, warpMeta = null) {
   const target = getZones().find(x => x.id === zoneId);
-  if (!target || (!target.isIndoor && !target.isParkZone && zoneId > save.unlockedZone) || warping) return;
+  if (!target || (!target.isIndoor && !target.isParkZone && !target.isCityZone && !target.isHomeGarden && zoneId > save.unlockedZone) || warping) return;
   const leavingHauntedWin = Boolean(warpMeta && warpMeta.isHauntedWin && getZone().isHauntedRoom);
   const hauntedElapsedSec = (leavingHauntedWin && typeof _hauntedEnteredAt !== 'undefined' && _hauntedEnteredAt)
     ? Math.max(1, (Date.now() - _hauntedEnteredAt) / 1000)
@@ -11126,6 +11128,10 @@ async function performRegister(usernameRaw, password, confirmPassword, remember)
   }
 
   save = defaultCourseSave();
+  if (isNoBranchMode(profile.courseSlug)) {
+    save.zoneId = 89; save.px = 21; save.py = 20; save.dir = 'up';
+    save.metProfIntro = true;
+  }
   moveAnim.active = false;
   cam.snap = true;
   isLoggedIn = true;
@@ -11725,8 +11731,11 @@ async function commitBranchSelection() {
   if (stayInZone1) {
     nextSave.zoneId = 1; nextSave.px = keepX; nextSave.py = keepY; nextSave.dir = keepDir;
   } else if (wasOnboarding && isNoBranchMode(profile.courseSlug)) {
-    // Spawn Free-Roam new accounts right in Zone 1 boulevard near Branch Guide & SGU Land gate!
-    nextSave.zoneId = 1; nextSave.px = 12; nextSave.py = 7; nextSave.dir = 'right';
+    // Spawn Free-Roam new accounts right in SGU City central plaza!
+    nextSave.zoneId = 89; nextSave.px = 21; nextSave.py = 20; nextSave.dir = 'up';
+    nextSave.metProfIntro = true;
+  } else if (isNoBranchMode(profile.courseSlug) && ![89, 90, 91, 92, 93, 94, 95].includes(nextSave.zoneId)) {
+    nextSave.zoneId = 89; nextSave.px = 21; nextSave.py = 20; nextSave.dir = 'up';
     nextSave.metProfIntro = true;
   }
   save = nextSave;
@@ -27126,6 +27135,13 @@ const SGU_CITY_ZONE_TEMPLATE = {
       spriteCfg: { hair: '#7c2d12', skin: '#fdba74', coat: '#ea580c', trim: '#cbd5e1', pants: '#1e293b', hat: 'none', glasses: 'none' },
       lines: [
         'Muốn làm nông siêu tốc? Ghé <strong>⚒️ Tiệm Công Cụ</strong> mua <strong>💧 Bình Tưới</strong> (lúa chín nhanh gấp 2x) hoặc <strong>⚒️ Cuốc Sắt / ✨ Cuốc Hoàng Kim</strong> gặt cả mảnh ruộng!'
+      ]
+    },
+    {
+      id: 'npc_city_branch', name: 'Cố Vấn Phân Nhánh', x: 24, y: 18, isBranchGuide: true,
+      spriteCfg: { hair: '#1e1b4b', skin: '#fde0c4', coat: '#4f46e5', trim: '#facc15', pants: '#1e293b', hat: 'none', glasses: 'round' },
+      lines: [
+        'Chào bạn đến Thành Phố SGU! Nói chuyện với mình bất cứ lúc nào nếu muốn chuyển đổi giữa chế độ Tự Do & các tuyến học tập HRM!'
       ]
     }
   ],
