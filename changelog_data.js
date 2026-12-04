@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.13.2';
+  const APP_VERSION = '0.13.3';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.13.3',
+      date: '04/12/2026',
+      title: '🎬 Nâng Cấp Rạp Chiếu Phim: 👁️ Góc Nhìn 1P Rạp Phim + Tự Tắt Nhạc Nền Game + Tự Ngồi Ghế + Căn Giữa Hàng Ghế Chuẩn 100%!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: '👁️ Thêm chế độ [👁️ Góc Nhìn 1P] ngay trong Rạp Chiếu Phim SGU Cinema: thưởng thức video trực tiếp trên màn ảnh rộng viền rèm nhung đỏ + đèn tường cổ điển, thấy hàng ghế nhung phía trước, đồng đội thật đang ngồi xem cùng (kèm tên & bong bóng chat trực tiếp), hộp bắp rang bơ 🍿 & ly nước ngọt 🥤 16-bit trên tay ghế cùng hiệu ứng liếc nhìn parallax mượt mà!' },
+        { tag: 'SỬA LỖI', text: '🔇 Tự động tắt hoàn toàn nhạc nền 16-bit của game khi mở phòng xem phim (chặn luôn vòng lặp tự bật lại nhạc nền) và tự bật lại êm ái ngay khi đóng rạp!' },
+        { tag: 'CẢI TIẾN', text: '💺 Khi mở rạp xem phim trong Zone 92, nhân vật tự động di chuyển ngồi vào ghế nhung đỏ trống gần nhất, quay mặt lên màn chiếu và đồng bộ tư thế ngồi cho tất cả bạn bè trong rạp cùng thấy!' },
+        { tag: 'CẢI TIẾN', text: '📐 Căn chỉnh lại 3 hàng ghế ngồi (6 trái • lối đi thảm đỏ 2 ô giữa • 6 phải), quầy bắp nước & máy chiếu đối xứng 100% với chính giữa màn chiếu và cửa ra vào!' }
+      ]
+    },
     {
       version: '0.13.2',
       date: '04/12/2026',
       title: '🎬 Sửa Khẩn Lỗi Chạm Ghế Rạp Phim Bị Spam Mở Màn Hình Chiếu & Treo Di Chuyển!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: '🎬 Gỡ bỏ hoàn toàn lỗi tự kích hoạt mở rạp chiếu phim trong vòng lặp vẽ/di chuyển khi chạm ghế nhung đỏ trong SGU Cinema (Zone 92): giờ bạn có thể đi vào ngồi ghế & đứng dậy di chuyển hoàn toàn mượt mà, chỉ mở màn hình Watch Party khi chủ động bấm Space/A hoặc chạm trực tiếp vào màn chiếu!' }
       ]
