@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.8.0';
+  const APP_VERSION = '0.8.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.8.1',
+      date: '04/12/2026',
+      title: '🪑 Chỉnh Tỉ Lệ Nhân Vật Khi Ngồi Trên Trò Chơi: Hiện Rõ Toàn Bộ Thân Áo + Chân Ngồi (Hết Bị Lấp Chỉ Còn Đầu!)',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: 'Tăng tỉ lệ hiển thị thân áo (từ 62% lên 82%+) và bổ sung chân kẹp yên ngựa (Ngựa Gỗ) cùng chân đung đưa (Tháp Rơi Tự Do), hạ thanh chắn/mạn thuyền xuống đúng ngang hông để thấy rõ cả đầu, áo khoác, tay & dáng ngồi trên cả 6 trò chơi!' }
+      ]
+    },
     {
       version: '0.8.0',
       date: '04/12/2026',
       title: '🪑 Nâng Cấp Trò Chơi Công Viên Chuẩn Multiplayer: Ngồi Đúng Ghế Có Che Khuất 3D, Trưởng Chuyến Bắt Đầu & Chế Độ Khán Giả Xem Trực Tiếp Arcade 2P!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: '🪑 Sửa triệt để góc ngồi & lớp che khuất 3D cho cả 6 trò chơi: Ngựa Gỗ Hoàng Gia (đi vòng RA SAU trụ gương giữa khi quay phía sau và RA TRƯỚC khi quay phía trước!), Tàu Cướp Biển (ngồi gọn trong lòng thuyền nghiêng ±68°), Tháp Rơi Tự Do (ngồi đúng 4 ghế cài thanh an toàn ngang người), Tàu Lượn Siêu Tốc (ngồi đúng trong từng toa xe), Đu Quay Khổng Lồ (ngồi trong cabin kính) & Thuyền Thiên Nga!' },
         { tag: 'MỚI', text: '👥 Chơi Chung & Nhìn Thấy Nhau Realtime trên mọi trò chơi SGU Land! Ngựa Gỗ & Tàu Cướp Biển cho phép lên chơi chung tự do mọi lúc; còn Tàu Lượn, Tháp Rơi, Đu Quay & Đạp Vịt dùng cơ chế Phiên Chơi: người lên đầu tiên làm Trưởng Chuyến có nút [🚀 BẮT ĐẦU CHẠY!], bạn bè vào sau nhận ghế trống, và nếu chuyến đang chạy sẽ hiện đồng hồ đợi hết lượt!' },

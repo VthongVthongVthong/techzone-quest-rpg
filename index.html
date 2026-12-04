@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.8.0-mx92o72r" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.8.0-mx92o72r" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.8.0-mx92o72r" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.8.0-mx92o72r" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.8.0-mx92o72r" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.8.0-mx92o72r" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.8.0-mx92o72r" />
+  <link rel="manifest" href="./manifest.json?v=0.8.1-mx92thln" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.8.1-mx92thln" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.8.1-mx92thln" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.8.1-mx92thln" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.8.1-mx92thln" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.8.1-mx92thln" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.8.1-mx92thln" />
   <script>
-    window.APP_BUILD_ID = "0.8.0-mx92o72r";
+    window.APP_BUILD_ID = "0.8.1-mx92thln";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2675,17 +2675,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.8.0-mx92o72r so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.8.1-mx92thln so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.8.0-mx92o72r"></script>
-<script src="./courses_data.js?v=0.8.0-mx92o72r"></script>
-<script src="./exam_bank.js?v=0.8.0-mx92o72r"></script>
-<script src="./member_db_guides.js?v=0.8.0-mx92o72r"></script>
-<script src="./code_previews.js?v=0.8.0-mx92o72r"></script>
-<script src="./changelog_data.js?v=0.8.0-mx92o72r"></script>
-<script src="./world_map_ui.js?v=0.8.0-mx92o72r"></script>
-<script src="./locate_files.js?v=0.8.0-mx92o72r"></script>
-<script src="./cloze_bank.js?v=0.8.0-mx92o72r"></script>
+<script src="./config.js?v=0.8.1-mx92thln"></script>
+<script src="./courses_data.js?v=0.8.1-mx92thln"></script>
+<script src="./exam_bank.js?v=0.8.1-mx92thln"></script>
+<script src="./member_db_guides.js?v=0.8.1-mx92thln"></script>
+<script src="./code_previews.js?v=0.8.1-mx92thln"></script>
+<script src="./changelog_data.js?v=0.8.1-mx92thln"></script>
+<script src="./world_map_ui.js?v=0.8.1-mx92thln"></script>
+<script src="./locate_files.js?v=0.8.1-mx92thln"></script>
+<script src="./cloze_bank.js?v=0.8.1-mx92thln"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -4495,18 +4495,18 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
       const cabinRider = fwRiders.find(r => seatCabins[r.seatIdx % seatCabins.length] === i);
       // 1. Gondola hanger, back frame & interior seat wall
       ctx.fillStyle = '#0f172a'; ctx.fillRect(gx - 1, gy, 2, 4);
-      ctx.fillStyle = O; ctx.fillRect(gx - 13 + sway, gy + 3, 26, 22);
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(gx - 11 + sway, gy + 5, 22, 18);
-      ctx.fillStyle = '#fef08a'; ctx.fillRect(gx - 11 + sway, gy + 5, 22, 3); // roof cap
-      // 2. Seated Rider snugly INSIDE the glass cabin!
+      ctx.fillStyle = O; ctx.fillRect(gx - 15 + sway, gy + 3, 30, 26);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(gx - 13 + sway, gy + 5, 26, 22);
+      ctx.fillStyle = '#fef08a'; ctx.fillRect(gx - 13 + sway, gy + 5, 26, 3); // roof cap
+      // 2. Seated Rider snugly INSIDE the panoramic glass cabin (full head + jacket clearly visible!)
       if (cabinRider && typeof drawSeatedRidePassenger === 'function') {
-        drawSeatedRidePassenger(ctx, cabinRider, gx + sway, gy + 21, 'down', { scale: 0.62, crop: 0.62, yBias: 1 });
+        drawSeatedRidePassenger(ctx, cabinRider, gx + sway, gy + 24, 'down', { scale: 0.74, crop: 0.82, yBias: 1 });
       }
-      // 3. Semi-transparent panoramic glass + solid colored lower cabin shell OVER rider's lap!
-      ctx.fillStyle = cabinRider ? 'rgba(224,242,254,0.32)' : '#e0f2fe';
-      ctx.fillRect(gx - 10 + sway, gy + 8, 20, 8);
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(gx - 8 + sway, gy + 9, 4, 2); // glass glint
-      ctx.fillStyle = gCols[i]; ctx.fillRect(gx - 11 + sway, gy + 16, 22, 7); // solid cabin base
+      // 3. Semi-transparent panoramic glass + solid colored lower cabin base OVER rider's lap!
+      ctx.fillStyle = cabinRider ? 'rgba(224,242,254,0.22)' : '#e0f2fe';
+      ctx.fillRect(gx - 12 + sway, gy + 8, 24, 12);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(gx - 10 + sway, gy + 9, 4, 2); // glass glint
+      ctx.fillStyle = gCols[i]; ctx.fillRect(gx - 13 + sway, gy + 20, 26, 7); // solid cabin base
       ctx.fillStyle = ((i + chase) % 2 === 0) ? '#ffffff' : '#fef08a';
       ctx.fillRect(gx - 2, gy - 3, 4, 4);
     }
@@ -4593,10 +4593,10 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
       ctx.fillStyle = saddleCols[i % 4]; ctx.fillRect(hx - 4, hy - 7, 8, 6);
       ctx.fillStyle = '#facc15'; ctx.fillRect(hx - 3, hy - 6, 6, 2);
       ctx.fillStyle = hCols[i]; ctx.fillRect(hx - 8, hy + 4, 3, 6); ctx.fillRect(hx + 5, hy + 4, 3, 6);
-      // 3. Seated Rider STRADDLING THIS EXACT HORSE SADDLE (automatically behind column on back half, in front on front half!)
+      // 3. Seated Rider STRADDLING THIS EXACT HORSE SADDLE (full head + jacket + bent leg riding the saddle!)
       if (rider && typeof drawSeatedRidePassenger === 'function') {
-        drawSeatedRidePassenger(ctx, rider, hx, hy - 3, facing > 0 ? 'right' : 'left', {
-          scale: 0.72, crop: 0.70, straddleLeg: true, yBias: 2
+        drawSeatedRidePassenger(ctx, rider, hx, hy - 2, facing > 0 ? 'right' : 'left', {
+          scale: 0.86, crop: 0.83, straddleLeg: true, yBias: 2
         });
       }
     };
@@ -4725,11 +4725,11 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     // 1. Dark Interior Wooden Deck Back Wall (BEHIND seated riders!)
     ctx.fillStyle = '#451a03';
     ctx.fillRect(-42, armLen - 11, 84, 10);
-    // 2. Seated Riders inside the 4 Deck Seats (tilting smoothly WITH the ship!)
+    // 2. Seated Riders inside the 4 Deck Seats (full head + full torso/jacket above wooden gunwale, tilting WITH ship!)
     shipRiders.forEach(r => {
       const seatX = -24 + (r.seatIdx % 4) * 16;
       if (typeof drawSeatedRidePassenger === 'function') {
-        drawSeatedRidePassenger(ctx, r, seatX, armLen - 2, velX >= 0 ? 'right' : 'left', { scale: 0.72, crop: 0.64, yBias: 1 });
+        drawSeatedRidePassenger(ctx, r, seatX, armLen + 1, velX >= 0 ? 'right' : 'left', { scale: 0.82, crop: 0.82, yBias: 1 });
       }
     });
     // 3. FRONT Ornate Galleon Hull & Gunwale Plank (OVER riders' lower bodies so they sit snugly INSIDE!)
@@ -4787,21 +4787,21 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     const travel = (baseY - 26) - (topY + 14);
     const carY = Math.round((baseY - 26) - stPhase.normH * travel);
     // 1. Gondola Backrest Frame (BEHIND seated riders!)
-    ctx.fillStyle = O; ctx.fillRect(cx - 34, carY - 15, 68, 25);
-    ctx.fillStyle = '#1e293b'; ctx.fillRect(cx - 31, carY - 12, 62, 19);
-    // 2. Seated Riders in their exact 4 Seat Slots!
+    ctx.fillStyle = O; ctx.fillRect(cx - 36, carY - 20, 72, 29);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(cx - 33, carY - 17, 66, 23);
+    // 2. Seated Riders in their exact 4 Seat Slots (full head + full jacket + dangling legs below seat!)
     dtRiders.forEach(r => {
-      const seatX = cx - 21 + (r.seatIdx % 4) * 14;
+      const seatX = cx - 22 + (r.seatIdx % 4) * 15;
       if (typeof drawSeatedRidePassenger === 'function') {
-        drawSeatedRidePassenger(ctx, r, seatX, carY + 3, 'down', { scale: 0.68, crop: 0.62, yBias: 1 });
+        drawSeatedRidePassenger(ctx, r, seatX, carY + 3, 'down', { scale: 0.82, crop: 0.82, danglingLegs: true, yBias: 1 });
       }
     });
-    // 3. Front Gondola Bumper & 4 Chrome Safety Harness Bars OVER riders' laps!
-    ctx.fillStyle = O; ctx.fillRect(cx - 34, carY + 1, 68, 10);
+    // 3. Front Safety Lap Bar & Yellow Gondola Cushion Trim across riders' waists!
+    ctx.fillStyle = O; ctx.fillRect(cx - 36, carY + 2, 72, 7);
     ctx.fillStyle = stPhase.phase === 'drop' ? '#f43f5e' : '#facc15';
-    ctx.fillRect(cx - 31, carY + 3, 62, 6);
+    ctx.fillRect(cx - 33, carY + 4, 66, 4);
     for (let i = 0; i < 4; i++) {
-      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(cx - 23 + i * 14, carY - 5, 4, 10);
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(cx - 24 + i * 15, carY - 4, 4, 9);
     }
     // Signboard
     ctx.fillStyle = O; ctx.fillRect(cx - 50, baseY - 6, 100, 15);
@@ -16662,8 +16662,8 @@ function isHandleOnAnyParkRide(handle) {
   return false;
 }
 
-// Pixel-Perfect In-Seat Passenger Renderer (draws character sitting INSIDE the seat,
-// BEFORE the ride's foreground safety bar / hull / gondola shell / carousel column!)
+// Pixel-Perfect In-Seat Passenger Renderer (draws FULL head + full torso/jacket + seated legs,
+// tucked naturally at the waist behind the ride's foreground safety bar / hull / cabin base!)
 function drawSeatedRidePassenger(ctx, rider, seatX, seatY, dir, opts = {}) {
   if (!rider) return;
   let frames = null;
@@ -16675,25 +16675,41 @@ function drawSeatedRidePassenger(ctx, rider, seatX, seatY, dir, opts = {}) {
   const spr = (frames[d] && frames[d][0]) || (frames.down && frames.down[0]);
   if (!spr) return;
 
-  const scale = opts.scale || 0.78;
-  const crop = opts.crop || 0.68; // 0.68 crops cleanly at hip/lap so character sits INSIDE seat!
+  const scale = opts.scale || 0.84;
+  const crop = opts.crop || 0.82; // 0.82 keeps 100% of head + full jacket/torso + arms right down to the waist!
   const srcH = Math.max(1, Math.floor(spr.height * crop));
   const dw = Math.round(40 * scale);
   const dh = Math.round(48 * crop * scale);
   const drawX = Math.round(seatX - dw / 2);
   const drawY = Math.round(seatY - dh + (opts.yBias || 2));
+  const legCol = (rider.avatarCfg && rider.avatarCfg.pants) || '#1e293b';
+  const bootCol = (rider.avatarCfg && rider.avatarCfg.boots) || '#78350f';
 
   ctx.save();
   ctx.imageSmoothingEnabled = false;
-  // Optional straddling seated leg pixels (for Carousel horse saddle!)
-  if (opts.straddleLeg) {
-    const legCol = (rider.avatarCfg && rider.avatarCfg.pants) || '#1e293b';
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(Math.round(seatX - 4), Math.round(seatY - 2), 8, 7);
-    ctx.fillStyle = legCol;
-    ctx.fillRect(Math.round(seatX - 3), Math.round(seatY - 1), 6, 5);
-  }
+  // Full upper body (Head + Full Jacket/Torso + Arms)
   ctx.drawImage(spr, 0, 0, spr.width, srcH, drawX, drawY, dw, dh);
+  // Seated straddling leg + boot (for Carousel Horse saddle!)
+  if (opts.straddleLeg) {
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(Math.round(seatX - 4), Math.round(seatY - 1), 8, 9);
+    ctx.fillStyle = legCol;
+    ctx.fillRect(Math.round(seatX - 3), Math.round(seatY), 6, 5);
+    ctx.fillStyle = bootCol;
+    ctx.fillRect(Math.round(seatX - 3), Math.round(seatY + 5), 6, 3);
+  }
+  // Seated dangling legs + boots (for Drop Tower open-bottom harness seats!)
+  if (opts.danglingLegs) {
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(Math.round(seatX - 6), Math.round(seatY + 2), 5, 9);
+    ctx.fillRect(Math.round(seatX + 1), Math.round(seatY + 2), 5, 9);
+    ctx.fillStyle = legCol;
+    ctx.fillRect(Math.round(seatX - 5), Math.round(seatY + 3), 3, 5);
+    ctx.fillRect(Math.round(seatX + 2), Math.round(seatY + 3), 3, 5);
+    ctx.fillStyle = bootCol;
+    ctx.fillRect(Math.round(seatX - 5), Math.round(seatY + 8), 3, 2);
+    ctx.fillRect(Math.round(seatX + 2), Math.round(seatY + 8), 3, 2);
+  }
   if (opts.showName !== false) {
     const shortN = (rider.displayName || 'Bạn').split(' ').slice(-1)[0];
     const ny = drawY - 4;
@@ -16829,11 +16845,11 @@ function drawParkLagoonSwanBoat(ctx, z, ox, oy, tickNow, TILE = 32) {
   ctx.fillStyle = O; ctx.fillRect(cx - 21, cy - 8 + bob, 42, 16);
   ctx.fillStyle = '#e0f2fe'; ctx.fillRect(cx - 19, cy - 6 + bob, 38, 12);
 
-  // 3. Draw 1–2 Seated Riders snugly INSIDE the Swan Cockpit!
-  const seatOffs = riders.length === 1 ? [0] : [-9, 9];
+  // 3. Draw 1–2 Seated Riders snugly INSIDE the Swan Cockpit (full head + full jacket visible above wing!)
+  const seatOffs = riders.length === 1 ? [0] : [-10, 10];
   riders.forEach((r, idx) => {
     const oxSeat = seatOffs[idx % 2];
-    drawSeatedRidePassenger(ctx, r, cx + oxSeat, cy + 2 + bob, st.dir, { scale: 0.78, crop: 0.64, yBias: 2 });
+    drawSeatedRidePassenger(ctx, r, cx + oxSeat, cy + 4 + bob, st.dir, { scale: 0.84, crop: 0.82, yBias: 2 });
   });
 
   // 4. Swan Front Sculpted Wing + Curved Neck + Beak (IN FRONT of riders' laps!)
@@ -17145,16 +17161,16 @@ function drawParkCoasterTrainOverlay(ctx, z, ox, oy, tickNow, TILE = 32) {
     ctx.translate(sx, sy - 4);
     ctx.rotate(Math.max(-0.52, Math.min(0.52, Math.sin(pt.ang) * 0.42)));
     // Back seat cushion behind rider
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(-13, -12, 26, 16);
-    ctx.fillStyle = '#1e293b'; ctx.fillRect(-11, -10, 22, 12);
-    // Seated Passenger INSIDE the bucket seat!
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(-14, -14, 28, 18);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(-12, -12, 24, 14);
+    // Seated Passenger INSIDE the bucket seat (full head + full torso/jacket above rim!)
     if (rider) {
-      drawSeatedRidePassenger(ctx, rider, 0, 1, dir, { scale: 0.72, crop: 0.62, yBias: 1 });
+      drawSeatedRidePassenger(ctx, rider, 0, 4, dir, { scale: 0.82, crop: 0.82, yBias: 1 });
     }
-    // Front Colored Coaster Car Shell & Chrome Safety Lap Bar OVER rider's lower body!
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(-13, -4, 26, 10);
-    ctx.fillStyle = carCols[car]; ctx.fillRect(-11, -3, 22, 8);
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(-7, -2, 14, 2);
+    // Front Colored Coaster Car Shell & Chrome Safety Lap Bar OVER rider's waist!
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(-14, -2, 28, 10);
+    ctx.fillStyle = carCols[car]; ctx.fillRect(-12, -1, 24, 8);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(-8, 0, 16, 2);
     // Wheels
     ctx.fillStyle = '#0f172a'; ctx.fillRect(-9, 4, 5, 4); ctx.fillRect(4, 4, 5, 4);
     ctx.restore();
