@@ -814,17 +814,17 @@ window.RPG_COURSES = [
           "#............F....................F..........F.................#",
           "#..............................................................#",
           "#..............................................................#",
-          "#..L.........L..........L.........L..........L........L.....L..#",
+          "#..L...........L........L.........L..........L........L.....L..#",
           "#..==========================================================..#",
-          "#.............==.........===........==.......==................#",
-          "#..F..........==.........===........==.......==.......F........#",
-          "#.............==============........===========..........~~~~~.#",
-          "#.............==============........===========..........~~~~~.#",
-          "#.............==============........===========..........~~O~~.#",
-          "#..F..........==============........===========.......F..~~~~~.#",
-          "#.............==============........===========..........~~~~~.#",
-          "#.............==============........===========..........~~~~~.#",
-          "#.............==============........===========........L.......#",
+          "#...............==........==........==.......==................#",
+          "#.F.............==........==........==.......==.......F........#",
+          "#...............============........===========..........~~~~~.#",
+          "#...............============........===========..........~~~~~.#",
+          "#...............============........===========..........~~O~~.#",
+          "#.F.............============........===========.......F..~~~~~.#",
+          "#...............============........===========..........~~~~~.#",
+          "#...............============........===========..........~~~~~.#",
+          "#...............============........===========........L.......#",
           "#..==========================================================..#",
           "#...................==................................===......#",
           "#...F...............==................................===......#",
@@ -880,6 +880,15 @@ window.RPG_COURSES = [
             "label": "Ra ZONE 1"
           },
           {
+            "x": 31,
+            "y": 16,
+            "toZone": 93,
+            "toX": 10,
+            "toY": 11,
+            "toDir": "up",
+            "label": "Vào SGU Bar Club & Audition"
+          },
+          {
             "x": 49,
             "y": 15,
             "toZone": 94,
@@ -927,15 +936,15 @@ window.RPG_COURSES = [
           },
           {
             "kind": "bumper_arena",
-            "x": 5,
+            "x": 3,
             "y": 12,
-            "w": 8,
-            "h": 5,
+            "w": 12,
+            "h": 7,
             "walkable": true
           },
           {
             "kind": "firework",
-            "x": 20,
+            "x": 21,
             "y": 11,
             "w": 2,
             "h": 1
@@ -949,32 +958,26 @@ window.RPG_COURSES = [
           },
           {
             "kind": "popcorn_cart",
-            "x": 16,
+            "x": 19,
             "y": 14,
             "w": 2,
             "h": 2
           },
           {
             "kind": "fountain",
-            "x": 21,
+            "x": 23,
             "y": 14,
             "w": 2,
             "h": 2
           },
           {
-            "kind": "dj_booth",
-            "x": 30,
-            "y": 13,
-            "w": 3,
-            "h": 2
-          },
-          {
-            "kind": "disco_floor",
+            "kind": "disco_club",
             "x": 29,
-            "y": 15,
-            "w": 6,
+            "y": 13,
+            "w": 5,
             "h": 4,
-            "walkable": true
+            "doorX": 31,
+            "doorY": 16
           },
           {
             "kind": "vending",
@@ -994,7 +997,7 @@ window.RPG_COURSES = [
           },
           {
             "kind": "bench",
-            "x": 16,
+            "x": 19,
             "y": 18,
             "w": 2,
             "h": 1,
@@ -1002,7 +1005,7 @@ window.RPG_COURSES = [
           },
           {
             "kind": "bench",
-            "x": 22,
+            "x": 24,
             "y": 18,
             "w": 2,
             "h": 1,
@@ -1203,8 +1206,126 @@ window.RPG_COURSES = [
           }
         ],
         "structures": [],
-        "signText": "👻 Mê cung Nhà Ma 16-Bit! Tìm cửa EXIT góc Đông Bắc để lập kỷ lục!",
+        "signText": "👻 Mê cung Nhà Ma 16-Bit (Random Map mỗi lần vào)! Tìm cửa EXIT góc Đông Bắc để lập kỷ lục!",
         "npcs": [],
+        "boss": null,
+        "wild": null
+      },
+      {
+        "id": 93,
+        "code": "BAR CLUB",
+        "name": "SGU Night Club & Audition Bar",
+        "badgeName": "",
+        "isIndoor": true,
+        "isDiscoClubRoom": true,
+        "biome": "indoor",
+        "particle": "none",
+        "story": {
+          "chapter": "🪩 SGU NIGHT CLUB & AUDITION BAR (NHẠC CLUB RIÊNG!)",
+          "crisis": "Không gian Bar Club 16-bit sống động với DJ SGU đánh nhạc EDM trực tiếp, sàn nhảy LED cầu vồng tự động nhảy theo điệu nhạc và quầy Cocktail Bar!",
+          "whyWild": "Bước lên sàn LED giữa phòng để nhảy múa cùng bạn bè, hoặc nói chuyện với DJ SGU để chơi Audition 16-Bit đua top Bảng Xếp Hạng!",
+          "whyBoss": "Ghé quầy Bar phía trái gặp Bartender gọi nước Mocktail chill cùng team!"
+        },
+        "theme": {
+          "grass": "#0f0a1e",
+          "grass2": "#0f0a1e",
+          "grassHi": "#312e81",
+          "grassSh": "#020617",
+          "path": "#1e1b4b",
+          "pathBorder": "#ec4899",
+          "tree": "#3b0764",
+          "treeTop": "#581c87",
+          "water": "#0f172a",
+          "waterDeep": "#020617",
+          "flower": "#ec4899",
+          "skyTop": "#090617",
+          "skyBot": "#1e1b4b",
+          "ground": "#0f0a1e"
+        },
+        "map": [
+          "WWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWS......SWWWWWW",
+          "W....WS......SW....W",
+          "W.B..WSJJJJJJSW..C.W",
+          "W.B............C.C.W",
+          "W.B...DDDDDDDD.....W",
+          "W.B...DDDDDDDD...C.W",
+          "W.B...DDDDDDDD...C.W",
+          "W.B...DDDDDDDD.....W",
+          "W.....DDDDDDDD...C.W",
+          "W.C..............C.W",
+          "W..................W",
+          "W..................W",
+          "WWWWWWWWWEWWWWWWWWWW"
+        ],
+        "spawn": {
+          "x": 9,
+          "y": 11
+        },
+        "portal": null,
+        "warps": [
+          {
+            "x": 9,
+            "y": 13,
+            "toZone": 95,
+            "toX": 31,
+            "toY": 17,
+            "toDir": "down",
+            "label": "Ra SGU Land"
+          }
+        ],
+        "structures": [],
+        "signText": "🪩 SGU Night Club & Audition Bar! Nói chuyện với DJ SGU để chơi Audition 16-Bit!",
+        "npcs": [
+          {
+            "id": "npc_club_dj",
+            "name": "🎧 DJ SGU Beat",
+            "x": 9,
+            "y": 2,
+            "isShop": false,
+            "isClubDj": true,
+            "spriteCfg": {
+              "skin": "#fde0c4",
+              "skinSh": "#e7b992",
+              "hair": "#06b6d4",
+              "hairHi": "#67e8f9",
+              "cap": "#ec4899",
+              "coat": "#1e1b4b",
+              "coatSh": "#0f172a",
+              "coatHi": "#4f46e5",
+              "pants": "#0f172a",
+              "boots": "#ec4899",
+              "accent": "#facc15",
+              "glasses": true
+            },
+            "intro": "YO YO YO!! Chào mừng tới SGU NIGHT CLUB!! 🎧🔥 Lên sàn LED nhảy cực sung hoặc bấm vào bàn DJ để thử tài Audition 16-Bit leo Top Bảng Xếp Hạng nhé!",
+            "knowledgeTitle": "SGU Night Club & Audition",
+            "knowledgeHtml": "• Bấm vào <strong>🎧 DJ SGU Beat</strong> hoặc <strong>Bàn DJ</strong> để mở máy <strong>Audition 16-Bit</strong> đua Top!<br>• Đứng trên <strong>Sàn Nhảy LED Cầu Vồng</strong> ở giữa để tự động nhảy múa cùng bạn bè!"
+          },
+          {
+            "id": "npc_club_bartender",
+            "name": "🍸 Bartender SGU",
+            "x": 1,
+            "y": 6,
+            "isShop": false,
+            "isClubBartender": true,
+            "spriteCfg": {
+              "skin": "#fde0c4",
+              "skinSh": "#e7b992",
+              "hair": "#17152e",
+              "hairHi": "#475569",
+              "coat": "#f8fafc",
+              "coatSh": "#cbd5e1",
+              "coatHi": "#ffffff",
+              "pants": "#0f172a",
+              "boots": "#17152e",
+              "accent": "#f43f5e"
+            },
+            "intro": "Chào bạn! 🍸 Hôm nay team SGU HRM muốn gọi ly Mocktail Neon hay Nước Chanh Dây miễn phí để chill nhạc Club nào?",
+            "knowledgeTitle": "Quầy Bar SGU Club",
+            "knowledgeHtml": "• Quầy Bar phục vụ <strong>Mocktail Neon 0 độ cồn</strong> miễn phí cổ vũ tinh thần bảo vệ đồ án Tuần 15!"
+          }
+        ],
         "boss": null,
         "wild": null
       },
@@ -4209,17 +4330,17 @@ window.RPG_COURSES = [
           "#............F....................F..........F.................#",
           "#..............................................................#",
           "#..............................................................#",
-          "#..L.........L..........L.........L..........L........L.....L..#",
+          "#..L...........L........L.........L..........L........L.....L..#",
           "#..==========================================================..#",
-          "#.............==.........===........==.......==................#",
-          "#..F..........==.........===........==.......==.......F........#",
-          "#.............==============........===========..........~~~~~.#",
-          "#.............==============........===========..........~~~~~.#",
-          "#.............==============........===========..........~~O~~.#",
-          "#..F..........==============........===========.......F..~~~~~.#",
-          "#.............==============........===========..........~~~~~.#",
-          "#.............==============........===========..........~~~~~.#",
-          "#.............==============........===========........L.......#",
+          "#...............==........==........==.......==................#",
+          "#.F.............==........==........==.......==.......F........#",
+          "#...............============........===========..........~~~~~.#",
+          "#...............============........===========..........~~~~~.#",
+          "#...............============........===========..........~~O~~.#",
+          "#.F.............============........===========.......F..~~~~~.#",
+          "#...............============........===========..........~~~~~.#",
+          "#...............============........===========..........~~~~~.#",
+          "#...............============........===========........L.......#",
           "#..==========================================================..#",
           "#...................==................................===......#",
           "#...F...............==................................===......#",
@@ -4275,6 +4396,15 @@ window.RPG_COURSES = [
             "label": "Ra ZONE 1"
           },
           {
+            "x": 31,
+            "y": 16,
+            "toZone": 93,
+            "toX": 10,
+            "toY": 11,
+            "toDir": "up",
+            "label": "Vào SGU Bar Club & Audition"
+          },
+          {
             "x": 49,
             "y": 15,
             "toZone": 94,
@@ -4322,15 +4452,15 @@ window.RPG_COURSES = [
           },
           {
             "kind": "bumper_arena",
-            "x": 5,
+            "x": 3,
             "y": 12,
-            "w": 8,
-            "h": 5,
+            "w": 12,
+            "h": 7,
             "walkable": true
           },
           {
             "kind": "firework",
-            "x": 20,
+            "x": 21,
             "y": 11,
             "w": 2,
             "h": 1
@@ -4344,32 +4474,26 @@ window.RPG_COURSES = [
           },
           {
             "kind": "popcorn_cart",
-            "x": 16,
+            "x": 19,
             "y": 14,
             "w": 2,
             "h": 2
           },
           {
             "kind": "fountain",
-            "x": 21,
+            "x": 23,
             "y": 14,
             "w": 2,
             "h": 2
           },
           {
-            "kind": "dj_booth",
-            "x": 30,
-            "y": 13,
-            "w": 3,
-            "h": 2
-          },
-          {
-            "kind": "disco_floor",
+            "kind": "disco_club",
             "x": 29,
-            "y": 15,
-            "w": 6,
+            "y": 13,
+            "w": 5,
             "h": 4,
-            "walkable": true
+            "doorX": 31,
+            "doorY": 16
           },
           {
             "kind": "vending",
@@ -4389,7 +4513,7 @@ window.RPG_COURSES = [
           },
           {
             "kind": "bench",
-            "x": 16,
+            "x": 19,
             "y": 18,
             "w": 2,
             "h": 1,
@@ -4397,7 +4521,7 @@ window.RPG_COURSES = [
           },
           {
             "kind": "bench",
-            "x": 22,
+            "x": 24,
             "y": 18,
             "w": 2,
             "h": 1,
@@ -4598,8 +4722,126 @@ window.RPG_COURSES = [
           }
         ],
         "structures": [],
-        "signText": "👻 Mê cung Nhà Ma 16-Bit! Tìm cửa EXIT góc Đông Bắc để lập kỷ lục!",
+        "signText": "👻 Mê cung Nhà Ma 16-Bit (Random Map mỗi lần vào)! Tìm cửa EXIT góc Đông Bắc để lập kỷ lục!",
         "npcs": [],
+        "boss": null,
+        "wild": null
+      },
+      {
+        "id": 93,
+        "code": "BAR CLUB",
+        "name": "SGU Night Club & Audition Bar",
+        "badgeName": "",
+        "isIndoor": true,
+        "isDiscoClubRoom": true,
+        "biome": "indoor",
+        "particle": "none",
+        "story": {
+          "chapter": "🪩 SGU NIGHT CLUB & AUDITION BAR (NHẠC CLUB RIÊNG!)",
+          "crisis": "Không gian Bar Club 16-bit sống động với DJ SGU đánh nhạc EDM trực tiếp, sàn nhảy LED cầu vồng tự động nhảy theo điệu nhạc và quầy Cocktail Bar!",
+          "whyWild": "Bước lên sàn LED giữa phòng để nhảy múa cùng bạn bè, hoặc nói chuyện với DJ SGU để chơi Audition 16-Bit đua top Bảng Xếp Hạng!",
+          "whyBoss": "Ghé quầy Bar phía trái gặp Bartender gọi nước Mocktail chill cùng team!"
+        },
+        "theme": {
+          "grass": "#0f0a1e",
+          "grass2": "#0f0a1e",
+          "grassHi": "#312e81",
+          "grassSh": "#020617",
+          "path": "#1e1b4b",
+          "pathBorder": "#ec4899",
+          "tree": "#3b0764",
+          "treeTop": "#581c87",
+          "water": "#0f172a",
+          "waterDeep": "#020617",
+          "flower": "#ec4899",
+          "skyTop": "#090617",
+          "skyBot": "#1e1b4b",
+          "ground": "#0f0a1e"
+        },
+        "map": [
+          "WWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWS......SWWWWWW",
+          "W....WS......SW....W",
+          "W.B..WSJJJJJJSW..C.W",
+          "W.B............C.C.W",
+          "W.B...DDDDDDDD.....W",
+          "W.B...DDDDDDDD...C.W",
+          "W.B...DDDDDDDD...C.W",
+          "W.B...DDDDDDDD.....W",
+          "W.....DDDDDDDD...C.W",
+          "W.C..............C.W",
+          "W..................W",
+          "W..................W",
+          "WWWWWWWWWEWWWWWWWWWW"
+        ],
+        "spawn": {
+          "x": 9,
+          "y": 11
+        },
+        "portal": null,
+        "warps": [
+          {
+            "x": 9,
+            "y": 13,
+            "toZone": 95,
+            "toX": 31,
+            "toY": 17,
+            "toDir": "down",
+            "label": "Ra SGU Land"
+          }
+        ],
+        "structures": [],
+        "signText": "🪩 SGU Night Club & Audition Bar! Nói chuyện với DJ SGU để chơi Audition 16-Bit!",
+        "npcs": [
+          {
+            "id": "npc_club_dj",
+            "name": "🎧 DJ SGU Beat",
+            "x": 9,
+            "y": 2,
+            "isShop": false,
+            "isClubDj": true,
+            "spriteCfg": {
+              "skin": "#fde0c4",
+              "skinSh": "#e7b992",
+              "hair": "#06b6d4",
+              "hairHi": "#67e8f9",
+              "cap": "#ec4899",
+              "coat": "#1e1b4b",
+              "coatSh": "#0f172a",
+              "coatHi": "#4f46e5",
+              "pants": "#0f172a",
+              "boots": "#ec4899",
+              "accent": "#facc15",
+              "glasses": true
+            },
+            "intro": "YO YO YO!! Chào mừng tới SGU NIGHT CLUB!! 🎧🔥 Lên sàn LED nhảy cực sung hoặc bấm vào bàn DJ để thử tài Audition 16-Bit leo Top Bảng Xếp Hạng nhé!",
+            "knowledgeTitle": "SGU Night Club & Audition",
+            "knowledgeHtml": "• Bấm vào <strong>🎧 DJ SGU Beat</strong> hoặc <strong>Bàn DJ</strong> để mở máy <strong>Audition 16-Bit</strong> đua Top!<br>• Đứng trên <strong>Sàn Nhảy LED Cầu Vồng</strong> ở giữa để tự động nhảy múa cùng bạn bè!"
+          },
+          {
+            "id": "npc_club_bartender",
+            "name": "🍸 Bartender SGU",
+            "x": 1,
+            "y": 6,
+            "isShop": false,
+            "isClubBartender": true,
+            "spriteCfg": {
+              "skin": "#fde0c4",
+              "skinSh": "#e7b992",
+              "hair": "#17152e",
+              "hairHi": "#475569",
+              "coat": "#f8fafc",
+              "coatSh": "#cbd5e1",
+              "coatHi": "#ffffff",
+              "pants": "#0f172a",
+              "boots": "#17152e",
+              "accent": "#f43f5e"
+            },
+            "intro": "Chào bạn! 🍸 Hôm nay team SGU HRM muốn gọi ly Mocktail Neon hay Nước Chanh Dây miễn phí để chill nhạc Club nào?",
+            "knowledgeTitle": "Quầy Bar SGU Club",
+            "knowledgeHtml": "• Quầy Bar phục vụ <strong>Mocktail Neon 0 độ cồn</strong> miễn phí cổ vũ tinh thần bảo vệ đồ án Tuần 15!"
+          }
+        ],
         "boss": null,
         "wild": null
       },
@@ -7451,17 +7693,17 @@ window.RPG_COURSES = [
           "#............F....................F..........F.................#",
           "#..............................................................#",
           "#..............................................................#",
-          "#..L.........L..........L.........L..........L........L.....L..#",
+          "#..L...........L........L.........L..........L........L.....L..#",
           "#..==========================================================..#",
-          "#.............==.........===........==.......==................#",
-          "#..F..........==.........===........==.......==.......F........#",
-          "#.............==============........===========..........~~~~~.#",
-          "#.............==============........===========..........~~~~~.#",
-          "#.............==============........===========..........~~O~~.#",
-          "#..F..........==============........===========.......F..~~~~~.#",
-          "#.............==============........===========..........~~~~~.#",
-          "#.............==============........===========..........~~~~~.#",
-          "#.............==============........===========........L.......#",
+          "#...............==........==........==.......==................#",
+          "#.F.............==........==........==.......==.......F........#",
+          "#...............============........===========..........~~~~~.#",
+          "#...............============........===========..........~~~~~.#",
+          "#...............============........===========..........~~O~~.#",
+          "#.F.............============........===========.......F..~~~~~.#",
+          "#...............============........===========..........~~~~~.#",
+          "#...............============........===========..........~~~~~.#",
+          "#...............============........===========........L.......#",
           "#..==========================================================..#",
           "#...................==................................===......#",
           "#...F...............==................................===......#",
@@ -7517,6 +7759,15 @@ window.RPG_COURSES = [
             "label": "Ra ZONE 1"
           },
           {
+            "x": 31,
+            "y": 16,
+            "toZone": 93,
+            "toX": 10,
+            "toY": 11,
+            "toDir": "up",
+            "label": "Vào SGU Bar Club & Audition"
+          },
+          {
             "x": 49,
             "y": 15,
             "toZone": 94,
@@ -7564,15 +7815,15 @@ window.RPG_COURSES = [
           },
           {
             "kind": "bumper_arena",
-            "x": 5,
+            "x": 3,
             "y": 12,
-            "w": 8,
-            "h": 5,
+            "w": 12,
+            "h": 7,
             "walkable": true
           },
           {
             "kind": "firework",
-            "x": 20,
+            "x": 21,
             "y": 11,
             "w": 2,
             "h": 1
@@ -7586,32 +7837,26 @@ window.RPG_COURSES = [
           },
           {
             "kind": "popcorn_cart",
-            "x": 16,
+            "x": 19,
             "y": 14,
             "w": 2,
             "h": 2
           },
           {
             "kind": "fountain",
-            "x": 21,
+            "x": 23,
             "y": 14,
             "w": 2,
             "h": 2
           },
           {
-            "kind": "dj_booth",
-            "x": 30,
-            "y": 13,
-            "w": 3,
-            "h": 2
-          },
-          {
-            "kind": "disco_floor",
+            "kind": "disco_club",
             "x": 29,
-            "y": 15,
-            "w": 6,
+            "y": 13,
+            "w": 5,
             "h": 4,
-            "walkable": true
+            "doorX": 31,
+            "doorY": 16
           },
           {
             "kind": "vending",
@@ -7631,7 +7876,7 @@ window.RPG_COURSES = [
           },
           {
             "kind": "bench",
-            "x": 16,
+            "x": 19,
             "y": 18,
             "w": 2,
             "h": 1,
@@ -7639,7 +7884,7 @@ window.RPG_COURSES = [
           },
           {
             "kind": "bench",
-            "x": 22,
+            "x": 24,
             "y": 18,
             "w": 2,
             "h": 1,
@@ -7840,8 +8085,126 @@ window.RPG_COURSES = [
           }
         ],
         "structures": [],
-        "signText": "👻 Mê cung Nhà Ma 16-Bit! Tìm cửa EXIT góc Đông Bắc để lập kỷ lục!",
+        "signText": "👻 Mê cung Nhà Ma 16-Bit (Random Map mỗi lần vào)! Tìm cửa EXIT góc Đông Bắc để lập kỷ lục!",
         "npcs": [],
+        "boss": null,
+        "wild": null
+      },
+      {
+        "id": 93,
+        "code": "BAR CLUB",
+        "name": "SGU Night Club & Audition Bar",
+        "badgeName": "",
+        "isIndoor": true,
+        "isDiscoClubRoom": true,
+        "biome": "indoor",
+        "particle": "none",
+        "story": {
+          "chapter": "🪩 SGU NIGHT CLUB & AUDITION BAR (NHẠC CLUB RIÊNG!)",
+          "crisis": "Không gian Bar Club 16-bit sống động với DJ SGU đánh nhạc EDM trực tiếp, sàn nhảy LED cầu vồng tự động nhảy theo điệu nhạc và quầy Cocktail Bar!",
+          "whyWild": "Bước lên sàn LED giữa phòng để nhảy múa cùng bạn bè, hoặc nói chuyện với DJ SGU để chơi Audition 16-Bit đua top Bảng Xếp Hạng!",
+          "whyBoss": "Ghé quầy Bar phía trái gặp Bartender gọi nước Mocktail chill cùng team!"
+        },
+        "theme": {
+          "grass": "#0f0a1e",
+          "grass2": "#0f0a1e",
+          "grassHi": "#312e81",
+          "grassSh": "#020617",
+          "path": "#1e1b4b",
+          "pathBorder": "#ec4899",
+          "tree": "#3b0764",
+          "treeTop": "#581c87",
+          "water": "#0f172a",
+          "waterDeep": "#020617",
+          "flower": "#ec4899",
+          "skyTop": "#090617",
+          "skyBot": "#1e1b4b",
+          "ground": "#0f0a1e"
+        },
+        "map": [
+          "WWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWS......SWWWWWW",
+          "W....WS......SW....W",
+          "W.B..WSJJJJJJSW..C.W",
+          "W.B............C.C.W",
+          "W.B...DDDDDDDD.....W",
+          "W.B...DDDDDDDD...C.W",
+          "W.B...DDDDDDDD...C.W",
+          "W.B...DDDDDDDD.....W",
+          "W.....DDDDDDDD...C.W",
+          "W.C..............C.W",
+          "W..................W",
+          "W..................W",
+          "WWWWWWWWWEWWWWWWWWWW"
+        ],
+        "spawn": {
+          "x": 9,
+          "y": 11
+        },
+        "portal": null,
+        "warps": [
+          {
+            "x": 9,
+            "y": 13,
+            "toZone": 95,
+            "toX": 31,
+            "toY": 17,
+            "toDir": "down",
+            "label": "Ra SGU Land"
+          }
+        ],
+        "structures": [],
+        "signText": "🪩 SGU Night Club & Audition Bar! Nói chuyện với DJ SGU để chơi Audition 16-Bit!",
+        "npcs": [
+          {
+            "id": "npc_club_dj",
+            "name": "🎧 DJ SGU Beat",
+            "x": 9,
+            "y": 2,
+            "isShop": false,
+            "isClubDj": true,
+            "spriteCfg": {
+              "skin": "#fde0c4",
+              "skinSh": "#e7b992",
+              "hair": "#06b6d4",
+              "hairHi": "#67e8f9",
+              "cap": "#ec4899",
+              "coat": "#1e1b4b",
+              "coatSh": "#0f172a",
+              "coatHi": "#4f46e5",
+              "pants": "#0f172a",
+              "boots": "#ec4899",
+              "accent": "#facc15",
+              "glasses": true
+            },
+            "intro": "YO YO YO!! Chào mừng tới SGU NIGHT CLUB!! 🎧🔥 Lên sàn LED nhảy cực sung hoặc bấm vào bàn DJ để thử tài Audition 16-Bit leo Top Bảng Xếp Hạng nhé!",
+            "knowledgeTitle": "SGU Night Club & Audition",
+            "knowledgeHtml": "• Bấm vào <strong>🎧 DJ SGU Beat</strong> hoặc <strong>Bàn DJ</strong> để mở máy <strong>Audition 16-Bit</strong> đua Top!<br>• Đứng trên <strong>Sàn Nhảy LED Cầu Vồng</strong> ở giữa để tự động nhảy múa cùng bạn bè!"
+          },
+          {
+            "id": "npc_club_bartender",
+            "name": "🍸 Bartender SGU",
+            "x": 1,
+            "y": 6,
+            "isShop": false,
+            "isClubBartender": true,
+            "spriteCfg": {
+              "skin": "#fde0c4",
+              "skinSh": "#e7b992",
+              "hair": "#17152e",
+              "hairHi": "#475569",
+              "coat": "#f8fafc",
+              "coatSh": "#cbd5e1",
+              "coatHi": "#ffffff",
+              "pants": "#0f172a",
+              "boots": "#17152e",
+              "accent": "#f43f5e"
+            },
+            "intro": "Chào bạn! 🍸 Hôm nay team SGU HRM muốn gọi ly Mocktail Neon hay Nước Chanh Dây miễn phí để chill nhạc Club nào?",
+            "knowledgeTitle": "Quầy Bar SGU Club",
+            "knowledgeHtml": "• Quầy Bar phục vụ <strong>Mocktail Neon 0 độ cồn</strong> miễn phí cổ vũ tinh thần bảo vệ đồ án Tuần 15!"
+          }
+        ],
         "boss": null,
         "wild": null
       },
@@ -10693,17 +11056,17 @@ window.RPG_COURSES = [
           "#............F....................F..........F.................#",
           "#..............................................................#",
           "#..............................................................#",
-          "#..L.........L..........L.........L..........L........L.....L..#",
+          "#..L...........L........L.........L..........L........L.....L..#",
           "#..==========================================================..#",
-          "#.............==.........===........==.......==................#",
-          "#..F..........==.........===........==.......==.......F........#",
-          "#.............==============........===========..........~~~~~.#",
-          "#.............==============........===========..........~~~~~.#",
-          "#.............==============........===========..........~~O~~.#",
-          "#..F..........==============........===========.......F..~~~~~.#",
-          "#.............==============........===========..........~~~~~.#",
-          "#.............==============........===========..........~~~~~.#",
-          "#.............==============........===========........L.......#",
+          "#...............==........==........==.......==................#",
+          "#.F.............==........==........==.......==.......F........#",
+          "#...............============........===========..........~~~~~.#",
+          "#...............============........===========..........~~~~~.#",
+          "#...............============........===========..........~~O~~.#",
+          "#.F.............============........===========.......F..~~~~~.#",
+          "#...............============........===========..........~~~~~.#",
+          "#...............============........===========..........~~~~~.#",
+          "#...............============........===========........L.......#",
           "#..==========================================================..#",
           "#...................==................................===......#",
           "#...F...............==................................===......#",
@@ -10759,6 +11122,15 @@ window.RPG_COURSES = [
             "label": "Ra ZONE 1"
           },
           {
+            "x": 31,
+            "y": 16,
+            "toZone": 93,
+            "toX": 10,
+            "toY": 11,
+            "toDir": "up",
+            "label": "Vào SGU Bar Club & Audition"
+          },
+          {
             "x": 49,
             "y": 15,
             "toZone": 94,
@@ -10806,15 +11178,15 @@ window.RPG_COURSES = [
           },
           {
             "kind": "bumper_arena",
-            "x": 5,
+            "x": 3,
             "y": 12,
-            "w": 8,
-            "h": 5,
+            "w": 12,
+            "h": 7,
             "walkable": true
           },
           {
             "kind": "firework",
-            "x": 20,
+            "x": 21,
             "y": 11,
             "w": 2,
             "h": 1
@@ -10828,32 +11200,26 @@ window.RPG_COURSES = [
           },
           {
             "kind": "popcorn_cart",
-            "x": 16,
+            "x": 19,
             "y": 14,
             "w": 2,
             "h": 2
           },
           {
             "kind": "fountain",
-            "x": 21,
+            "x": 23,
             "y": 14,
             "w": 2,
             "h": 2
           },
           {
-            "kind": "dj_booth",
-            "x": 30,
-            "y": 13,
-            "w": 3,
-            "h": 2
-          },
-          {
-            "kind": "disco_floor",
+            "kind": "disco_club",
             "x": 29,
-            "y": 15,
-            "w": 6,
+            "y": 13,
+            "w": 5,
             "h": 4,
-            "walkable": true
+            "doorX": 31,
+            "doorY": 16
           },
           {
             "kind": "vending",
@@ -10873,7 +11239,7 @@ window.RPG_COURSES = [
           },
           {
             "kind": "bench",
-            "x": 16,
+            "x": 19,
             "y": 18,
             "w": 2,
             "h": 1,
@@ -10881,7 +11247,7 @@ window.RPG_COURSES = [
           },
           {
             "kind": "bench",
-            "x": 22,
+            "x": 24,
             "y": 18,
             "w": 2,
             "h": 1,
@@ -11082,8 +11448,126 @@ window.RPG_COURSES = [
           }
         ],
         "structures": [],
-        "signText": "👻 Mê cung Nhà Ma 16-Bit! Tìm cửa EXIT góc Đông Bắc để lập kỷ lục!",
+        "signText": "👻 Mê cung Nhà Ma 16-Bit (Random Map mỗi lần vào)! Tìm cửa EXIT góc Đông Bắc để lập kỷ lục!",
         "npcs": [],
+        "boss": null,
+        "wild": null
+      },
+      {
+        "id": 93,
+        "code": "BAR CLUB",
+        "name": "SGU Night Club & Audition Bar",
+        "badgeName": "",
+        "isIndoor": true,
+        "isDiscoClubRoom": true,
+        "biome": "indoor",
+        "particle": "none",
+        "story": {
+          "chapter": "🪩 SGU NIGHT CLUB & AUDITION BAR (NHẠC CLUB RIÊNG!)",
+          "crisis": "Không gian Bar Club 16-bit sống động với DJ SGU đánh nhạc EDM trực tiếp, sàn nhảy LED cầu vồng tự động nhảy theo điệu nhạc và quầy Cocktail Bar!",
+          "whyWild": "Bước lên sàn LED giữa phòng để nhảy múa cùng bạn bè, hoặc nói chuyện với DJ SGU để chơi Audition 16-Bit đua top Bảng Xếp Hạng!",
+          "whyBoss": "Ghé quầy Bar phía trái gặp Bartender gọi nước Mocktail chill cùng team!"
+        },
+        "theme": {
+          "grass": "#0f0a1e",
+          "grass2": "#0f0a1e",
+          "grassHi": "#312e81",
+          "grassSh": "#020617",
+          "path": "#1e1b4b",
+          "pathBorder": "#ec4899",
+          "tree": "#3b0764",
+          "treeTop": "#581c87",
+          "water": "#0f172a",
+          "waterDeep": "#020617",
+          "flower": "#ec4899",
+          "skyTop": "#090617",
+          "skyBot": "#1e1b4b",
+          "ground": "#0f0a1e"
+        },
+        "map": [
+          "WWWWWWWWWWWWWWWWWWWW",
+          "WWWWWWS......SWWWWWW",
+          "W....WS......SW....W",
+          "W.B..WSJJJJJJSW..C.W",
+          "W.B............C.C.W",
+          "W.B...DDDDDDDD.....W",
+          "W.B...DDDDDDDD...C.W",
+          "W.B...DDDDDDDD...C.W",
+          "W.B...DDDDDDDD.....W",
+          "W.....DDDDDDDD...C.W",
+          "W.C..............C.W",
+          "W..................W",
+          "W..................W",
+          "WWWWWWWWWEWWWWWWWWWW"
+        ],
+        "spawn": {
+          "x": 9,
+          "y": 11
+        },
+        "portal": null,
+        "warps": [
+          {
+            "x": 9,
+            "y": 13,
+            "toZone": 95,
+            "toX": 31,
+            "toY": 17,
+            "toDir": "down",
+            "label": "Ra SGU Land"
+          }
+        ],
+        "structures": [],
+        "signText": "🪩 SGU Night Club & Audition Bar! Nói chuyện với DJ SGU để chơi Audition 16-Bit!",
+        "npcs": [
+          {
+            "id": "npc_club_dj",
+            "name": "🎧 DJ SGU Beat",
+            "x": 9,
+            "y": 2,
+            "isShop": false,
+            "isClubDj": true,
+            "spriteCfg": {
+              "skin": "#fde0c4",
+              "skinSh": "#e7b992",
+              "hair": "#06b6d4",
+              "hairHi": "#67e8f9",
+              "cap": "#ec4899",
+              "coat": "#1e1b4b",
+              "coatSh": "#0f172a",
+              "coatHi": "#4f46e5",
+              "pants": "#0f172a",
+              "boots": "#ec4899",
+              "accent": "#facc15",
+              "glasses": true
+            },
+            "intro": "YO YO YO!! Chào mừng tới SGU NIGHT CLUB!! 🎧🔥 Lên sàn LED nhảy cực sung hoặc bấm vào bàn DJ để thử tài Audition 16-Bit leo Top Bảng Xếp Hạng nhé!",
+            "knowledgeTitle": "SGU Night Club & Audition",
+            "knowledgeHtml": "• Bấm vào <strong>🎧 DJ SGU Beat</strong> hoặc <strong>Bàn DJ</strong> để mở máy <strong>Audition 16-Bit</strong> đua Top!<br>• Đứng trên <strong>Sàn Nhảy LED Cầu Vồng</strong> ở giữa để tự động nhảy múa cùng bạn bè!"
+          },
+          {
+            "id": "npc_club_bartender",
+            "name": "🍸 Bartender SGU",
+            "x": 1,
+            "y": 6,
+            "isShop": false,
+            "isClubBartender": true,
+            "spriteCfg": {
+              "skin": "#fde0c4",
+              "skinSh": "#e7b992",
+              "hair": "#17152e",
+              "hairHi": "#475569",
+              "coat": "#f8fafc",
+              "coatSh": "#cbd5e1",
+              "coatHi": "#ffffff",
+              "pants": "#0f172a",
+              "boots": "#17152e",
+              "accent": "#f43f5e"
+            },
+            "intro": "Chào bạn! 🍸 Hôm nay team SGU HRM muốn gọi ly Mocktail Neon hay Nước Chanh Dây miễn phí để chill nhạc Club nào?",
+            "knowledgeTitle": "Quầy Bar SGU Club",
+            "knowledgeHtml": "• Quầy Bar phục vụ <strong>Mocktail Neon 0 độ cồn</strong> miễn phí cổ vũ tinh thần bảo vệ đồ án Tuần 15!"
+          }
+        ],
         "boss": null,
         "wild": null
       },

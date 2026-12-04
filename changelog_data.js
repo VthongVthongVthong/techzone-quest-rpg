@@ -5,14 +5,27 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.8.1';
+  const APP_VERSION = '0.9.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.9.0',
+      date: '04/12/2026',
+      title: '🪩 ĐẠI NÂNG CẤP SGU LAND: Bar Club Audition Nhạc Riêng, Arcade Start & BXH + Hoạt Cảnh Chơi Trực Tiếp, Đạp Vịt & Xe Điện Tự Do, Máy Nước Rung Rớt Lon & Nhà Ma Random Map!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: '🕹️ Màn hình PRESS START phong cách máy Arcade + nút 🏆 Bảng Xếp Hạng đồng bộ nhóm cho Gắp Thú, Vòng Quay, Đập Bug, Bắn Bóng, Bóng Rổ, Đấm 999 & Audition — đồng đội đứng ngoài nhìn vào thấy ngay hoạt cảnh quăng bóng rổ, đập bug, quay vòng quay, đấm bao cát & gắp thú sống động!' },
+        { tag: 'MỚI', text: '🦢 Đạp Vịt Tự Do: bấm xác nhận lên thuyền Thiên Nga rồi dùng WASD / Mũi tên tự do bơi khắp Hồ Tây Nam, bấm [Q] sẽ tự đạp vịt bơi về bờ (đồng đội thấy trực tiếp trên hồ)!' },
+        { tag: 'MỚI', text: '🚗 Bãi Xe Điện Đụng mở rộng lên 12×7 với 4 chiếc xe thật đỗ sẵn trong bãi: bấm xác nhận để chọn lấy 1 chiếc xe có sẵn chạy tự do & đụng các xe còn lại bắn tia lửa BOING, bấm [Q] để trả xe rời bãi!' },
+        { tag: 'MỚI', text: '🪩 Sàn nhảy Audition chuyển thành Nhà Bar Club (Zone 93) có không gian Club đèn LED cầu vồng, đèn laser quét, Quầy Bar Bartender, 🎧 DJ SGU đánh nhạc và bản nhạc EDM Club 16-bit riêng!' },
+        { tag: 'MỚI', text: '🥤 Máy Bán Nước có Menu chọn 5 loại đồ uống (Nước Suối miễn phí, Trà Xanh, Trà Sữa, Cà Phê Sữa Đá, Sting Turbo 8s) kèm hiệu ứng máy rung lắc mạnh & rớt lon nước nhảy tưng ra khỏi khe!' },
+        { tag: 'MỚI', text: '👻 Nhà Ma 16-Bit (Zone 94) nay tự động sinh Mê Cung Random Map hoàn toàn mới mỗi lần bước vào (đảm bảo 100% có đường thoát & ma đi tuần theo đúng hành lang mới)!' }
+      ]
+    },
     {
       version: '0.8.1',
       date: '04/12/2026',
       title: '🪑 Chỉnh Tỉ Lệ Nhân Vật Khi Ngồi Trên Trò Chơi: Hiện Rõ Toàn Bộ Thân Áo + Chân Ngồi (Hết Bị Lấp Chỉ Còn Đầu!)',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: 'Tăng tỉ lệ hiển thị thân áo (từ 62% lên 82%+) và bổ sung chân kẹp yên ngựa (Ngựa Gỗ) cùng chân đung đưa (Tháp Rơi Tự Do), hạ thanh chắn/mạn thuyền xuống đúng ngang hông để thấy rõ cả đầu, áo khoác, tay & dáng ngồi trên cả 6 trò chơi!' }
       ]
