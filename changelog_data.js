@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.9.5';
+  const APP_VERSION = '0.10.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.10.0',
+      date: '04/12/2026',
+      title: '👁️ CHẾ ĐỘ GÓC NHÌN THỨ NHẤT (1P POV 16-BIT) CHO CẢ 7 TRÒ CHƠI & PHƯƠNG TIỆN SGU LAND!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: '👁️ Thêm nút [👁️ Góc Nhìn 1P [C]] / [🎥 Góc Nhìn 3P [C]] (hoặc bấm phím C) ngay trên thanh điều khiển khi lên 7 trò chơi — chuyển mượt tức thì giữa góc nhìn thứ 3 & góc nhìn thứ nhất 16-Bit Pseudo-3D mà vẫn giữ nguyên Mini-Map, HUD, Chụp Ảnh [K] & đồng bộ Multiplayer!' },
+        { tag: 'MỚI', text: '🎢🗼🏴‍☠️ Cảm giác mạnh 1P POV: Tàu Lượn Siêu Tốc (đường ray đỏ-vàng 3D lao vút, nghiêng cua, thấy toa phía trước & thanh chắn rung), Tháp Rơi Tự Do (công viên thu nhỏ dần ở độ cao 65m dưới chân lủng lẳng + rơi tự do rung lắc cực phê) & Tàu Cướp Biển (chân trời nghiêng/lắc ±65° qua mũi tàu & buồm đầu lâu)!' },
+        { tag: 'MỚI', text: '🎡🎠🦢🚗 Thư giãn & Lái xe 1P POV: Đu Quay Khổng Lồ (khung kính toàn cảnh 360°), Ngựa Gỗ Hoàng Gia (đầu ngựa + cột đồng nhấp nhô & rạp xoay 360°), Đạp Vịt Thiên Nga (cổ thiên nga, sóng nước & thấy đồng đội trên hồ) & Xe Điện Đụng (vô-lăng xoay theo A/D, đồng hồ KM/H, thấy 3 chiếc xe thật khác phóng 3D & hiệu ứng 💥 BOING!! tóe lửa trên kính)!' },
+        { tag: 'MỚI', text: '🐾 Nhìn sang góc màn hình 1P POV còn thấy Thú Cưng của bạn đang ngồi trong phương tiện mini riêng đồng hành kế bên (hoặc Chim Vàng Anh đậu trên thanh chắn hót ♪)!' }
+      ]
+    },
     {
       version: '0.9.5',
       date: '04/12/2026',
       title: '🛠️ Sửa Lỗi Bấm [Space] Bị Quay Về Start Game + Giảm Độ Khó Mọi Mini-Game Còn Lại + Đầy Đủ SFX Cho Mọi Mini-Game & Máy Bán Hàng!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: '⌨️ Sửa triệt để lỗi bấm phím [Space] khi đang chơi Bóng Rổ, Máy Đấm 999, Gắp Thú, Vòng Quay hay Câu Cá bị kẹt kích hoạt tương tác ngoài map làm quay lại màn hình Start Game (tự động khóa phím thế giới khi đang mở modal & gỡ focus nút bấm)!' },
         { tag: 'CÂN BẰNG', text: '🎮 Giảm độ khó tất cả các game khác (giữ nguyên Bóng Rổ, Nhảy Audition mới giảm & Cờ Caro): Đập Bug (25s, nốt hiện lâu 0.9s, ít bom), Gắp Thú (cần gắp đi chậm, tầm bắt rộng & tỷ lệ giữ 95%), Bắn Bóng Bay (22s, bóng to & bay chậm, ít bom), Máy Đấm 999 KG (5.5s, +48~52 KG/cú rất dễ đạt 999 KG), Oẳn Tù Tì đấu Bot (dễ thắng hơn), Nhà Ma (đèn pin sáng rộng hơn & ma đi chậm hơn) & Câu Cá (vùng xanh rộng & kim chạy chậm)!' },
