@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.14.14-mx9ahjmz" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.14-mx9ahjmz" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.14-mx9ahjmz" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.14-mx9ahjmz" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.14-mx9ahjmz" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.14-mx9ahjmz" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.14-mx9ahjmz" />
+  <link rel="manifest" href="./manifest.json?v=0.14.15-mx9aqpmw" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.15-mx9aqpmw" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.15-mx9aqpmw" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.15-mx9aqpmw" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.15-mx9aqpmw" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.15-mx9aqpmw" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.15-mx9aqpmw" />
   <script>
-    window.APP_BUILD_ID = "0.14.14-mx9ahjmz";
+    window.APP_BUILD_ID = "0.14.15-mx9aqpmw";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3452,17 +3452,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.14.14-mx9ahjmz so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.14.15-mx9aqpmw so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.14.14-mx9ahjmz"></script>
-<script src="./courses_data.js?v=0.14.14-mx9ahjmz"></script>
-<script src="./exam_bank.js?v=0.14.14-mx9ahjmz"></script>
-<script src="./member_db_guides.js?v=0.14.14-mx9ahjmz"></script>
-<script src="./code_previews.js?v=0.14.14-mx9ahjmz"></script>
-<script src="./changelog_data.js?v=0.14.14-mx9ahjmz"></script>
-<script src="./world_map_ui.js?v=0.14.14-mx9ahjmz"></script>
-<script src="./locate_files.js?v=0.14.14-mx9ahjmz"></script>
-<script src="./cloze_bank.js?v=0.14.14-mx9ahjmz"></script>
+<script src="./config.js?v=0.14.15-mx9aqpmw"></script>
+<script src="./courses_data.js?v=0.14.15-mx9aqpmw"></script>
+<script src="./exam_bank.js?v=0.14.15-mx9aqpmw"></script>
+<script src="./member_db_guides.js?v=0.14.15-mx9aqpmw"></script>
+<script src="./code_previews.js?v=0.14.15-mx9aqpmw"></script>
+<script src="./changelog_data.js?v=0.14.15-mx9aqpmw"></script>
+<script src="./world_map_ui.js?v=0.14.15-mx9aqpmw"></script>
+<script src="./locate_files.js?v=0.14.15-mx9aqpmw"></script>
+<script src="./cloze_bank.js?v=0.14.15-mx9aqpmw"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -8270,11 +8270,32 @@ function forceKickLogout(reasonMsg) {
   setAuthError(reasonMsg || 'Tài khoản của bạn vừa được đăng nhập ở thiết bị hoặc tab khác! Phiên chơi này đã tự động đăng xuất.');
 }
 
-function handleIncomingSessionKick(payload) {
+const LOCAL_TAB_ID = generateUuid();
+
+async function handleIncomingSessionKick(payload, fromRemote = false) {
   if (!isLoggedIn || !payload) return;
   if (payload.handle !== profile.handle) return;
-  if (!payload.newToken || payload.newToken === activeSessionToken) return;
-  const dev = payload.device || 'Thiết bị/Tab khác';
+
+  // Remote Realtime kick MUST be verified with authoritative DB (prevents spoofed kicks & never needs token on wire!)
+  if (fromRemote) {
+    const cli = ensureSbClient();
+    if (!cli || !activeSessionToken) return;
+    try {
+      const { data, error } = await cli.rpc('fn_check_session', {
+        p_handle: profile.handle,
+        p_session_token: activeSessionToken
+      });
+      if (error || !data || !data.kicked) return;
+      const dev = data.new_device || 'Thiết bị/Tab khác';
+      const at = data.login_at ? ` lúc ${new Date(data.login_at).toLocaleTimeString('vi-VN')}` : '';
+      forceKickLogout(`Tài khoản "${profile.username}" vừa đăng nhập trên ${dev}${at}! Mỗi tài khoản chỉ được chơi ở 1 tab/thiết bị nên phiên này đã tự động đăng xuất.`);
+    } catch {}
+    return;
+  }
+
+  // Same-browser local multi-tab kick (trusted same-origin BroadcastChannel / localStorage, uses tabId, never leaks token)
+  if (!payload.tabId || payload.tabId === LOCAL_TAB_ID) return;
+  const dev = payload.device || 'Tab khác trên máy này';
   const at = payload.at ? ` lúc ${payload.at}` : '';
   forceKickLogout(`Tài khoản "${profile.username}" vừa đăng nhập trên ${dev}${at}! Mỗi tài khoản chỉ được chơi ở 1 tab/thiết bị nên phiên này đã tự động đăng xuất.`);
 }
@@ -8283,40 +8304,46 @@ function handleIncomingSessionKick(payload) {
 if (typeof BroadcastChannel !== 'undefined') {
   try {
     tabBroadcastCh = new BroadcastChannel('tz_single_session_v1');
-    tabBroadcastCh.onmessage = ev => handleIncomingSessionKick(ev.data);
+    tabBroadcastCh.onmessage = ev => handleIncomingSessionKick(ev.data, false);
   } catch {}
 }
 window.addEventListener('storage', ev => {
   if (ev.key !== TAB_CLAIM_KEY || !ev.newValue) return;
-  try { handleIncomingSessionKick(JSON.parse(ev.newValue)); } catch {}
+  try { handleIncomingSessionKick(JSON.parse(ev.newValue), false); } catch {}
 });
 
 function startSessionGuard(handle, token, broadcastKick = true) {
   stopSessionGuard();
   activeSessionToken = token;
-  const kickPayload = {
+  const localKickPayload = {
     handle,
-    newToken: token,
+    tabId: LOCAL_TAB_ID,
     device: getDeviceLabel(),
+    at: new Date().toLocaleTimeString('vi-VN')
+  };
+  // NEVER broadcast the secret session_token over Realtime — only send a lightweight check-trigger!
+  const remoteKickPing = {
+    handle,
+    ping: true,
     at: new Date().toLocaleTimeString('vi-VN')
   };
 
   // Layer 3: Kick any other open tab of the same account in this browser instantly!
   if (broadcastKick) {
-    try { if (tabBroadcastCh) tabBroadcastCh.postMessage(kickPayload); } catch {}
-    try { localStorage.setItem(TAB_CLAIM_KEY, JSON.stringify({ ...kickPayload, nonce: Math.random() })); } catch {}
+    try { if (tabBroadcastCh) tabBroadcastCh.postMessage(localKickPayload); } catch {}
+    try { localStorage.setItem(TAB_CLAIM_KEY, JSON.stringify({ ...localKickPayload, nonce: Math.random() })); } catch {}
   }
 
-  // Layer 2: Dedicated Supabase Realtime per-account kick channel (instant cross-device kick!)
+  // Layer 2: Dedicated Supabase Realtime per-account kick ping (receiver verifies against DB via fn_check_session!)
   const cli = ensureSbClient();
   if (cli) {
     try {
       sessionRtChannel = cli.channel('tz_sess_' + handle, { config: { broadcast: { self: false } } });
       sessionRtChannel
-        .on('broadcast', { event: 'force_logout' }, ({ payload }) => handleIncomingSessionKick(payload))
+        .on('broadcast', { event: 'force_logout' }, ({ payload }) => handleIncomingSessionKick(payload, true))
         .subscribe(status => {
           if (status === 'SUBSCRIBED' && broadcastKick && sessionRtChannel) {
-            try { sessionRtChannel.send({ type: 'broadcast', event: 'force_logout', payload: kickPayload }); } catch {}
+            try { sessionRtChannel.send({ type: 'broadcast', event: 'force_logout', payload: remoteKickPing }); } catch {}
           }
         });
     } catch {}
@@ -25980,10 +26007,11 @@ function renderCinemaChatBox() {
 function spawnCinemaReactionFloat(emoji, senderName) {
   const stage = document.getElementById('wp-react-layer');
   if (!stage) return;
+  const safeEmoji = esc(String(emoji || '✨').slice(0, 8));
   const el = document.createElement('div');
   el.className = 'wp-float-react';
   el.style.left = (12 + Math.random() * 76) + '%';
-  el.innerHTML = `<span style="font-size:1.55rem;">${emoji}</span><span style="font-size:0.62rem;background:rgba(2,6,23,0.82);color:#fef08a;padding:1px 5px;border:1px solid #facc15;margin-top:2px;">${esc((senderName || '').split(' ').slice(-1)[0])}</span>`;
+  el.innerHTML = `<span style="font-size:1.55rem;">${safeEmoji}</span><span style="font-size:0.62rem;background:rgba(2,6,23,0.82);color:#fef08a;padding:1px 5px;border:1px solid #facc15;margin-top:2px;">${esc((senderName || '').split(' ').slice(-1)[0])}</span>`;
   stage.appendChild(el);
   setTimeout(() => { try { el.remove(); } catch {} }, 2300);
 }
@@ -26216,7 +26244,10 @@ function _mountWpPlayerIfNeeded() {
       attachEvents();
     }
   } else if (wp.kind === 'iframe') {
-    host.innerHTML = `<iframe src="${esc(wp.mediaId)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen style="width:100%;height:100%;border:0;background:#000;"></iframe>`;
+    const safeUrl = /^https?:\/\//i.test(String(wp.mediaId || '')) ? String(wp.mediaId) : '';
+    if (safeUrl) {
+      host.innerHTML = `<iframe src="${esc(safeUrl)}" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="no-referrer" allow="autoplay; fullscreen; encrypted-media" allowfullscreen style="width:100%;height:100%;border:0;background:#000;"></iframe>`;
+    }
   }
 
   // Periodic drift correction every 2.5s so everyone stays tight within 1.8s!

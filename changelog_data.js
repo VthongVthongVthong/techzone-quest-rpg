@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.14.14';
+  const APP_VERSION = '0.14.15';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.14.15',
+      date: '05/12/2026',
+      title: '🛡️ Vá Triệt Để XSS Rạp Phim, Chặn Giả Mạo Đá Phiên & Không Truyền Token Qua Realtime!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'BẢO MẬT', text: '🛡️ Escape toàn bộ biểu cảm `emoji` & bọc `sandbox` + `no-referrer` cho iframe trong **🎬 Rạp Chiếu Phim SGU** — chặn hoàn toàn nguy cơ XSS!' },
+        { tag: 'BẢO MẬT', text: '🔐 Ngừng gửi `session_token` qua kênh Realtime và bắt buộc đối chiếu trực tiếp với Database (`fn_check_session`) trước khi đá phiên đăng nhập — chặn triệt để nghe lén token và giả mạo gói đá phiên!' },
+        { tag: 'BẢO MẬT', text: '🧹 Gỡ thư mục `sql/` khỏi repo công khai GitHub Pages để bảo vệ thông tin khởi tạo!' }
+      ]
+    },
     {
       version: '0.14.14',
       date: '05/12/2026',
       title: '🛡️ Tăng Cường Bảo Mật Tài Khoản & Khóa Chặt Toàn Bộ RPC Cloud DB (Session Token Bắt Buộc!)',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'BẢO MẬT', text: '🛡️ Bổ sung migration `06_security_hardening.sql` & nâng cấp client: bắt buộc xác thực `session_token` chính chủ cho mọi thao tác lưu tiến độ, đổi Skin, đổi Nhánh và đọc Cloud Save — chặn triệt để việc sửa hoặc đọc lén tài khoản người khác!' },
         { tag: 'BẢO MẬT', text: '🏡 Tách riêng hàm `fn_load_public_home` chỉ trả về bố cục vườn/nhà công khai khi bạn bè ghé thăm, đồng thời tự động đăng xuất các thiết bị cũ ngay khi đổi mật khẩu!' }
