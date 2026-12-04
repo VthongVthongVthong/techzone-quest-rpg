@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.9.2';
+  const APP_VERSION = '0.9.3';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.9.3',
+      date: '04/12/2026',
+      title: '🕹️ Đồng Bộ Toàn Bộ Menu Xe Điện/Đạp Vịt & Giao Diện Bên Trong Mọi Mini-Game Sang Arcade Pixel CRT 16-Bit + Giảm Độ Khó Bóng Rổ & Nhảy Audition!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: '🦢🚗 Nâng cấp menu Đạp Vịt Thiên Nga & chọn Xe Điện Đụng (4 xe thật trong sân 12×7) sang giao diện máy Arcade Pixel CRT 16-Bit đồng bộ (icon SVG pixel riêng, khung viền vuông sắc nét, đèn marquee, nút chọn xe 16-bit)!' },
+        { tag: 'CẢI TIẾN', text: '🕹️ Lột xác toàn bộ giao diện BÊN TRONG mọi Mini-Game & 2P Arcade sang chuẩn tủ máy Arcade Pixel CRT 16-Bit: Máy Đấm Đo Lực 999 KG (màn LED đỏ 10 vạch + bấm Space đấm), Bóng Rổ, Nhảy Audition, Cờ Caro 11×11 & Oẳn Tù Tì BO5 (cả chế độ người chơi & khán giả xem trực tiếp), Đập Bug, Gắp Thú, Vòng Quay (viền bóng đèn nhấp nháy) & Bắn Bóng Bay!' },
+        { tag: 'CÂN BẰNG', text: '🏀💃 Giảm mạnh độ khó của Bóng Rổ (kim chạy chậm hơn ~55%, mở rộng vùng Xanh +2 lên 50% thanh lực và vùng Vàng SWISH +3 lên 22%) & Nhảy Audition (tốc độ nốt rơi chậm hơn 2x từ 3.2 → 1.55, giãn khoảng cách giữa các nốt, nới vùng bấm PERFECT/GREAT rộng hơn + hiện rõ phím [A/S/W/D]) để ai cũng chơi mượt tay!' }
+      ]
+    },
     {
       version: '0.9.2',
       date: '04/12/2026',
       title: '🎠 Mở Rộng Lối Đi Sau Ngựa Gỗ + Mờ Khi Đi Phía Sau, Cầu Vượt Tàu Lượn Trên Đầu & Pet Tham Gia Chung Trò Chơi/Mini-Game!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: '🎠 Dịch Ngựa Gỗ Hoàng Gia xuống 1 ô & nới vùng đi bộ phía sau rộng thênh thang (5 hàng trống phía sau mái rạp), đồng thời tự làm mờ Ngựa Gỗ khi đi bộ phía sau nhưng vẫn giữ rõ 100% lúc đang ngồi cưỡi ngựa!' },
         { tag: 'CẢI TIẾN', text: '🎢 Đường ray Tàu Lượn trên không nay nằm chuẩn vật lý PHÍA TRÊN ĐẦU nhân vật (trụ thép nằm dưới chân, cầu ray vượt cổng vào nâng cao rõ rệt và tự mờ nhẹ trong suốt khi bạn bước ngang qua phía dưới)!' },

@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.9.2-mx93l3gh" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.9.2-mx93l3gh" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.9.2-mx93l3gh" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.9.2-mx93l3gh" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.9.2-mx93l3gh" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.9.2-mx93l3gh" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.9.2-mx93l3gh" />
+  <link rel="manifest" href="./manifest.json?v=0.9.3-mx93wp7c" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.9.3-mx93wp7c" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.9.3-mx93wp7c" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.9.3-mx93wp7c" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.9.3-mx93wp7c" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.9.3-mx93wp7c" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.9.3-mx93wp7c" />
   <script>
-    window.APP_BUILD_ID = "0.9.2-mx93l3gh";
+    window.APP_BUILD_ID = "0.9.3-mx93wp7c";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1869,6 +1869,112 @@
       padding: 7px 9px; background: #110d24; border: 2px solid #f472b6;
       box-shadow: inset 2px 2px 0 rgba(255,255,255,0.08), 0 3px 0 #020617;
     }
+    /* Global 16-Bit Coin-Op Arcade Pixel Shell for ALL Park Minigames, Vehicle Menus & 2P Arcade (v0.9.3) */
+    #modal-park-game .battle-modal,
+    #modal-arcade-2p .battle-modal {
+      background: #070514 !important;
+      border: 4px solid #facc15 !important;
+      border-radius: 0 !important;
+      color: #f8fafc !important;
+      font-family: Consolas, 'Courier New', monospace !important;
+      box-shadow: inset 0 0 0 4px #1e1b4b, 0 0 0 4px #020617, 0 10px 0 #020617 !important;
+      padding: 12px 13px 13px !important;
+    }
+    #modal-park-game .battle-modal h2,
+    #modal-arcade-2p .battle-modal h2 {
+      color: #fef08a !important;
+      font-family: Consolas, 'Courier New', monospace !important;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 0 #b91c1c;
+    }
+    #modal-park-game .c-btn,
+    #modal-arcade-2p .c-btn {
+      border-radius: 0 !important;
+      border: 3px solid #020617 !important;
+      font-family: Consolas, 'Courier New', monospace !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.6px;
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.28), inset -2px -2px 0 rgba(0,0,0,0.38), 0 4px 0 #020617 !important;
+    }
+    #modal-park-game .c-btn:active,
+    #modal-arcade-2p .c-btn:active { transform: translateY(2px); }
+    .arc-px-btn.coral {
+      background: #ef4444; color: #ffffff;
+      box-shadow: inset 3px 3px 0 #fca5a5, inset -3px -3px 0 #991b1b, 0 4px 0 #450a0a;
+      padding: 9px 16px; font-size: 0.88rem;
+    }
+    .arc-px-btn.mint {
+      background: #22c55e; color: #020617;
+      box-shadow: inset 3px 3px 0 #86efac, inset -3px -3px 0 #15803d, 0 4px 0 #052e16;
+      padding: 9px 16px; font-size: 0.88rem;
+    }
+    .arc-px-btn.purple {
+      background: #a855f7; color: #ffffff;
+      box-shadow: inset 3px 3px 0 #e9d5ff, inset -3px -3px 0 #6b21a8, 0 4px 0 #3b0764;
+      padding: 9px 16px; font-size: 0.88rem;
+    }
+    .arc-px-btn.sm { padding: 6px 11px !important; font-size: 0.76rem !important; }
+    .arc-hud-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      margin-bottom: 8px; padding: 6px 10px;
+      background: #090617; border: 2.5px solid #facc15; border-radius: 0;
+      box-shadow: inset 0 0 12px rgba(250,204,21,0.12), 0 3px 0 #020617;
+      font-weight: 900; font-size: 0.8rem; color: #fef08a; letter-spacing: 0.5px;
+    }
+    .arc-timer-px {
+      background: #7f1d1d; color: #fef08a;
+      border: 2px solid #facc15; padding: 2px 8px;
+      font-weight: 900; font-size: 0.82rem; letter-spacing: 1px;
+      box-shadow: inset 0 0 8px rgba(239,68,68,0.45);
+    }
+    .arc-screen-wrap {
+      background: #04030d; border: 3px solid #38bdf8;
+      box-shadow: 0 0 0 3px #020617, inset 0 0 18px rgba(56,189,248,0.18);
+      padding: 3px; margin: 0 auto 8px; max-width: 446px; position: relative;
+    }
+    .arc-screen-wrap canvas {
+      display: block; width: 100%; border-radius: 0 !important; image-rendering: pixelated;
+    }
+    .arc-result-box {
+      padding: 10px 12px; background: #140f2d; border: 3px solid #4ade80;
+      box-shadow: inset 0 0 18px rgba(74,222,128,0.18), 0 4px 0 #020617;
+      color: #fef08a; text-align: center; font-weight: 900;
+    }
+    .arc-status-strip {
+      text-align: center; font-weight: 900; font-size: 0.8rem;
+      color: #cbd5e1; background: #110d24; border: 2px solid #334155;
+      padding: 6px 8px; margin-bottom: 8px; min-height: 22px;
+    }
+    .arc-led-box {
+      background: #04030d; border: 3px solid #ef4444;
+      box-shadow: inset 0 0 16px rgba(239,68,68,0.32), 0 4px 0 #020617;
+      padding: 8px 16px; color: #f87171;
+      text-shadow: 0 0 10px rgba(248,113,113,0.85), 2px 2px 0 #450a0a;
+      font-size: 1.95rem; font-weight: 900; letter-spacing: 3px;
+    }
+    .arc-mole-hole {
+      height: 80px; border: 3px solid #38bdf8; border-radius: 0;
+      background: #0b1120; font-size: 2rem; cursor: pointer;
+      box-shadow: inset 3px 3px 0 #1e293b, inset -3px -3px 0 #020617, 0 4px 0 #020617;
+      transition: transform 0.05s;
+    }
+    .arc-mole-hole:active { transform: translateY(2px); }
+    .arc-caro-grid {
+      display: grid; grid-template-columns: repeat(11, 1fr); gap: 2px;
+      max-width: 356px; margin: 0 auto 9px;
+      background: #020617; padding: 5px;
+      border: 3px solid #facc15; box-shadow: 0 0 0 3px #1e1b4b, 0 4px 0 #020617;
+    }
+    .arc-caro-cell {
+      aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+      border: 1px solid #334155; border-radius: 0;
+      background: #0f172a; font-family: Consolas, monospace;
+      font-weight: 900; font-size: 0.9rem; cursor: pointer; padding: 0;
+    }
+    .arc-caro-cell:hover { background: #1e293b; border-color: #38bdf8; }
+    .arc-caro-cell.last { border-color: #ef4444; background: #3b0764; box-shadow: inset 0 0 6px #f43f5e; }
+    .arc-caro-cell.win { border-color: #facc15; background: #713f12; box-shadow: inset 0 0 8px #fef08a; }
 </style>
 </head>
 <body>
@@ -2764,17 +2870,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.9.2-mx93l3gh so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.9.3-mx93wp7c so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.9.2-mx93l3gh"></script>
-<script src="./courses_data.js?v=0.9.2-mx93l3gh"></script>
-<script src="./exam_bank.js?v=0.9.2-mx93l3gh"></script>
-<script src="./member_db_guides.js?v=0.9.2-mx93l3gh"></script>
-<script src="./code_previews.js?v=0.9.2-mx93l3gh"></script>
-<script src="./changelog_data.js?v=0.9.2-mx93l3gh"></script>
-<script src="./world_map_ui.js?v=0.9.2-mx93l3gh"></script>
-<script src="./locate_files.js?v=0.9.2-mx93l3gh"></script>
-<script src="./cloze_bank.js?v=0.9.2-mx93l3gh"></script>
+<script src="./config.js?v=0.9.3-mx93wp7c"></script>
+<script src="./courses_data.js?v=0.9.3-mx93wp7c"></script>
+<script src="./exam_bank.js?v=0.9.3-mx93wp7c"></script>
+<script src="./member_db_guides.js?v=0.9.3-mx93wp7c"></script>
+<script src="./code_previews.js?v=0.9.3-mx93wp7c"></script>
+<script src="./changelog_data.js?v=0.9.3-mx93wp7c"></script>
+<script src="./world_map_ui.js?v=0.9.3-mx93wp7c"></script>
+<script src="./locate_files.js?v=0.9.3-mx93wp7c"></script>
+<script src="./cloze_bank.js?v=0.9.3-mx93wp7c"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -17744,19 +17850,22 @@ function openParkMiniGame(kind) {
 }
 
 function _launchParkMiniGameDirect(kind) {
+  clearInterval(_parkGameTimer); _parkGameTimer = null;
+  cancelAnimationFrame(_parkGameRaf); _parkGameRaf = null;
+  if (typeof window._discoKeyCleanup === 'function') { window._discoKeyCleanup(); window._discoKeyCleanup = null; }
   ensureSaveParkRecords();
   _activeParkGame = kind;
   const titleEl = document.getElementById('park-game-title');
   const titles = {
-    mole:  '🔨 Đập Bug 16-Bit (Giải Trí • Kỷ Lục Cá Nhân)',
-    claw:  '🕹️ Máy Gắp Thú Nhồi Bông Sưu Tầm (10 Xu/lượt)',
-    wheel: '🎰 Vòng Quay Vật Phẩm & Pháo Hoa (15 Xu/lượt)',
-    shoot: '🎯 Bắn Bóng Bay Hội Chợ (Giải Trí • Kỷ Lục Cá Nhân)',
-    dance: '💃 Audition 16-Bit • Nhảy Nhịp Điệu Disco LED!',
-    hoops: '🏀 Ném Bóng Rổ Hội Chợ (30s • Kỷ Lục Cá Nhân)',
-    punch: '🥊 Máy Đấm Đo Lực 16-Bit (0 – 999 KG!)'
+    mole:  '🔨 ĐẬP BUG 16-BIT • ARCADE',
+    claw:  '🕹️ MÁY GẮP THÚ BÔNG • ARCADE',
+    wheel: '🎰 VÒNG QUAY MAY MẮN • ARCADE',
+    shoot: '🎯 BẮN BÓNG BAY • ARCADE',
+    dance: '💃 AUDITION 16-BIT CLUB • ARCADE',
+    hoops: '🏀 NÉM BÓNG RỔ • ARCADE',
+    punch: '🥊 MÁY ĐẤM ĐO LỰC 999 • ARCADE'
   };
-  if (titleEl) titleEl.textContent = titles[kind] || '🎪 Trò Chơi Công Viên';
+  if (titleEl) titleEl.textContent = titles[kind] || '🎪 SGU ARCADE 16-BIT';
   if (kind === 'mole')  startWhackABugGame();
   if (kind === 'claw')  startClawMachineGame();
   if (kind === 'wheel') startLuckyWheelGame();
@@ -17777,16 +17886,21 @@ function startWhackABugGame() {
   let score = 0, timeLeft = 20, activeHoles = new Array(9).fill(null);
 
   box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:7px 10px;background:#fefce8;border:2px solid var(--ink);border-radius:10px;font-weight:900;font-size:0.84rem;">
-      <span>🏆 Điểm: <span id="mole-score" style="color:#16a34a;">0</span> (Kỷ lục: ${save.parkRecords.mole || 0})</span>
-      <span class="btl-timer-pill" id="mole-timer">⏱️ 20s</span>
+    <div class="arc-cabinet">
+      <div class="arc-marquee"><div class="arc-marquee-inner">★ WHACK-A-BUG 16-BIT • LIVE PLAY ★</div></div>
+      <div class="arc-hud-bar">
+        <span>🏆 SCORE: <span id="mole-score" style="color:#4ade80;font-size:0.95rem;">000</span></span>
+        <span style="color:#94a3b8;">HI: <span style="color:#facc15;">${String(save.parkRecords.mole || 0).padStart(3, '0')}</span></span>
+        <span class="arc-timer-px" id="mole-timer">⏱ 20s</span>
+      </div>
+      <div id="mole-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:348px;margin:0 auto 10px;padding:8px;background:#04030d;border:3px solid #38bdf8;box-shadow:0 0 0 3px #020617;">
+        ${Array.from({ length: 9 }, (_, i) => `
+          <button type="button" id="mole-h-${i}" class="arc-mole-hole" data-idx="${i}">🕳️</button>
+        `).join('')}
+      </div>
+      <div id="mole-result" class="arc-status-strip">🐛 BUG +10 • 👑 KING BUG +30 • NÉ 💣 BOM (-15)</div>
+      <div class="arc-footer-bar"><span>1P ARCADE</span><button type="button" class="arc-px-btn back sm" onclick="renderArcadeCabinetStartScreen('mole', false)">◀ MENU</button></div>
     </div>
-    <div id="mole-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:340px;margin:0 auto 10px;">
-      ${Array.from({ length: 9 }, (_, i) => `
-        <button type="button" id="mole-h-${i}" style="height:82px;border:3px solid #17152e;border-radius:14px;background:radial-gradient(circle,#334155,#0f172a);font-size:2rem;cursor:pointer;box-shadow:0 4px 0 #17152e;transition:transform 0.06s;" data-idx="${i}">🕳️</button>
-      `).join('')}
-    </div>
-    <div id="mole-result" style="text-align:center;font-weight:800;font-size:0.82rem;min-height:24px;">Miễn phí xả stress • 🐛 +10đ • 👑 +30đ • Né 💣 Bom (-15đ)!</div>
   `;
 
   const spawnTick = () => {
@@ -17802,7 +17916,8 @@ function startWhackABugGame() {
       if (!b) continue;
       const v = activeHoles[i];
       b.textContent = v === 'gold' ? '👑' : (v === 'bomb' ? '💣' : (v === 'bug' ? '🐛' : '🕳️'));
-      b.style.background = v === 'gold' ? '#fef08a' : (v === 'bomb' ? '#fecdd3' : (v === 'bug' ? '#bbf7d0' : 'radial-gradient(circle,#334155,#0f172a)'));
+      b.style.background = v === 'gold' ? '#713f12' : (v === 'bomb' ? '#7f1d1d' : (v === 'bug' ? '#14532d' : '#0b1120'));
+      b.style.borderColor = v === 'gold' ? '#facc15' : (v === 'bomb' ? '#ef4444' : (v === 'bug' ? '#4ade80' : '#334155'));
     }
   };
 
@@ -17815,14 +17930,14 @@ function startWhackABugGame() {
       if (v === 'bomb') {
         score = Math.max(0, score - 15);
         if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
-        if (b) { b.textContent = '💥'; b.style.background = '#f43f5e'; }
+        if (b) { b.textContent = '💥'; b.style.background = '#991b1b'; b.style.borderColor = '#fb7185'; }
       } else {
         score += v === 'gold' ? 30 : 10;
         if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
-        if (b) { b.textContent = '✨'; b.style.background = '#facc15'; }
+        if (b) { b.textContent = '✨'; b.style.background = '#854d0e'; b.style.borderColor = '#fef08a'; }
       }
       const scEl = document.getElementById('mole-score');
-      if (scEl) scEl.textContent = String(score);
+      if (scEl) scEl.textContent = String(score).padStart(3, '0');
     };
   }
 
@@ -17833,7 +17948,7 @@ function startWhackABugGame() {
     if (subTick % 2 === 0) {
       timeLeft--;
       const tEl = document.getElementById('mole-timer');
-      if (tEl) tEl.textContent = `⏱️ ${timeLeft}s`;
+      if (tEl) tEl.textContent = `⏱ ${timeLeft}s`;
     }
     if (timeLeft <= 0) {
       clearInterval(_parkGameTimer); _parkGameTimer = null;
@@ -17845,7 +17960,15 @@ function startWhackABugGame() {
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
       if (isNewRec && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
       const res = document.getElementById('mole-result');
-      if (res) res.innerHTML = `<div style="padding:9px;background:#dcfce7;border:2px solid #16a34a;border-radius:10px;color:#14532d;">🎉 HẾT GIỜ! Điểm: <strong>${score}đ</strong> ${isNewRec ? '🏆 KỶ LỤC MỚI!' : `(Kỷ lục: ${save.parkRecords.mole}đ)`} • +15 XP thư giãn!<br><button type="button" class="c-btn sm mint" style="margin-top:7px;" onclick="startWhackABugGame()">🔁 Chơi Lại!</button></div>`;
+      if (res) {
+        res.className = 'arc-result-box';
+        res.innerHTML = `<div style="color:#4ade80;font-size:0.95rem;margin-bottom:4px;">🏁 TIME UP • GAME OVER!</div>
+          <div>SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> ${isNewRec ? '🏆 NEW HI-SCORE!' : `(HI: ${save.parkRecords.mole}đ)`} • +15 XP</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
+            <button type="button" class="arc-px-btn start sm" onclick="_launchParkMiniGameDirect('mole')">▶ CHƠI LẠI</button>
+            <button type="button" class="arc-px-btn lb sm" onclick="renderArcadeCabinetStartScreen('mole', true)">🏆 BXH</button>
+          </div>`;
+      }
       return;
     }
     spawnTick();
@@ -17874,22 +17997,28 @@ function startClawMachineGame() {
   const renderShelf = () => {
     const sh = document.getElementById('claw-shelf');
     if (!sh) return;
-    sh.innerHTML = `🧸 Bộ sưu tập gắp được (${save.plushies.length}/${prizes.length}): ` +
-      prizes.map(p => `<span style="opacity:${save.plushies.includes(p.id) ? 1 : 0.25};font-size:1.1rem;" title="${p.name}">${p.icon}</span>`).join(' ');
+    sh.innerHTML = `<span style="color:#f472b6;">🧸 TỦ THÚ (${save.plushies.length}/${prizes.length}):</span> ` +
+      prizes.map(p => `<span style="opacity:${save.plushies.includes(p.id) ? 1 : 0.22};font-size:1.12rem;margin:0 2px;" title="${p.name}">${p.icon}</span>`).join('');
   };
 
   box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding:6px 10px;background:#fefce8;border:2px solid var(--ink);border-radius:9px;font-size:0.82rem;font-weight:900;">
-      <span>💰 Ví: <span id="claw-coins" style="color:#b45309;">${save.coins || 0} Xu</span></span>
-      <span>Phí gắp: <strong>10 Xu/lượt</strong> • Sưu tầm trọn bộ 6 thú bông!</span>
-    </div>
-    <div id="claw-shelf" style="text-align:center;font-size:0.78rem;font-weight:800;margin-bottom:7px;padding:4px 8px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:8px;"></div>
-    <canvas id="clawCanvas" width="440" height="225" style="width:100%;max-width:440px;display:block;margin:0 auto 9px;border:3px solid #17152e;border-radius:12px;background:#0f172a;image-rendering:pixelated;"></canvas>
-    <div id="claw-msg" style="text-align:center;font-weight:800;font-size:0.82rem;margin-bottom:8px;min-height:22px;">Canh đúng lúc cần gắp đi qua thú bông rồi bấm THẢ GẮP!</div>
-    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
-      <button type="button" class="c-btn sm white" id="claw-left">◀ Trái</button>
-      <button type="button" class="c-btn coral" id="claw-drop" style="padding:7px 20px;">⬇️ THẢ GẮP! (10 Xu)</button>
-      <button type="button" class="c-btn sm white" id="claw-right">Phải ▶</button>
+    <div class="arc-cabinet">
+      <div class="arc-marquee"><div class="arc-marquee-inner">★ PLUSHIE CLAW 16-BIT • 10 XU / PLAY ★</div></div>
+      <div class="arc-hud-bar">
+        <span>🪙 VÍ: <span id="claw-coins" style="color:#4ade80;">${save.coins || 0} XU</span></span>
+        <span style="color:#f472b6;">INSERT 10 XU • SƯU TẦM 6 THÚ</span>
+      </div>
+      <div id="claw-shelf" style="text-align:center;font-size:0.78rem;font-weight:900;margin-bottom:7px;padding:5px 8px;background:#110d24;border:2px solid #f472b6;"></div>
+      <div class="arc-screen-wrap">
+        <canvas id="clawCanvas" width="440" height="225"></canvas>
+      </div>
+      <div id="claw-msg" class="arc-status-strip">CANH CẦN GẮP QUA THÚ BÔNG RỒI BẤM [THẢ GẮP]!</div>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="arc-px-btn lb sm" id="claw-left">◀ TRÁI</button>
+        <button type="button" class="arc-px-btn start sm" id="claw-drop" style="padding:8px 20px !important;font-size:0.88rem !important;">⬇ THẢ GẮP (10 XU)</button>
+        <button type="button" class="arc-px-btn lb sm" id="claw-right">PHẢI ▶</button>
+      </div>
+      <div class="arc-footer-bar"><span>CLAW CABINET</span><button type="button" class="arc-px-btn back sm" onclick="renderArcadeCabinetStartScreen('claw', false)">◀ MENU</button></div>
     </div>
   `;
   renderShelf();
@@ -17903,12 +18032,12 @@ function startClawMachineGame() {
     if (state !== 'idle') return;
     if ((save.coins || 0) < 10) {
       if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
-      document.getElementById('claw-msg').textContent = '⚠️ Bạn cần 10 Xu để chơi gắp thú (hãy ôn bài để kiếm Xu nhé)!';
+      document.getElementById('claw-msg').innerHTML = '<span style="color:#fb7185;">⚠️ CẦN 10 XU ĐỂ CHƠI (HÃY ÔN BÀI KIẾM XU NHÉ)!</span>';
       return;
     }
     save.coins -= 10;
     if (typeof persistSave === 'function') persistSave();
-    document.getElementById('claw-coins').textContent = `${save.coins} Xu`;
+    document.getElementById('claw-coins').textContent = `${save.coins} XU`;
     state = 'drop'; caught = null;
     if (typeof SFX !== 'undefined' && SFX.door) SFX.door();
   };
@@ -17916,7 +18045,7 @@ function startClawMachineGame() {
   const loop = () => {
     if (_activeParkGame !== 'claw') return;
     if (state === 'idle') {
-      clawX += clawDir * 2.1;
+      clawX += clawDir * 2.0;
       if (clawX >= 404) clawDir = -1;
       if (clawX <= 36) clawDir = 1;
     } else if (state === 'drop') {
@@ -17936,25 +18065,33 @@ function startClawMachineGame() {
           if (isNew) save.plushies.push(caught.id);
           if (caught.item && save.items) save.items[caught.item] = (save.items[caught.item] || 0) + 1;
           save.xp = (save.xp || 0) + 20;
+          if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('claw', save.plushies.length);
           if (typeof persistSave === 'function') persistSave();
           renderShelf();
           if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
           if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 22);
-          if (msg) msg.innerHTML = `<span style="color:#15803d;">🎉 GẮP TRÚNG ${caught.icon} <strong>${caught.name}</strong>! ${isNew ? '✨ MỚI VÀO TỦ SƯU TẦM!' : '(+20 XP)'}</span>`;
+          if (msg) msg.innerHTML = `<span style="color:#4ade80;">🎉 GẮP TRÚNG ${caught.icon} <strong>${caught.name}</strong>! ${isNew ? '✨ MỚI VÀO TỦ!' : '(+20 XP)'}</span>`;
         } else {
           if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
-          if (msg) msg.innerHTML = `<span style="color:#be123c;">😅 Tuột tay mất tiêu rồi! Thử canh lại nhé!</span>`;
+          if (msg) msg.innerHTML = `<span style="color:#fb7185;">😅 TUỘT TAY RỒI! CANH LẠI THỬ XEM!</span>`;
         }
         caught = null;
       }
     }
 
-    g.fillStyle = '#0f172a'; g.fillRect(0, 0, 440, 225);
-    g.fillStyle = '#1e293b'; g.fillRect(10, 10, 420, 12);
-    g.fillStyle = '#334155'; g.fillRect(0, 190, 440, 35);
-    g.strokeStyle = '#94a3b8'; g.lineWidth = 3;
-    g.beginPath(); g.moveTo(clawX, 16); g.lineTo(clawX, clawY); g.stroke();
-    g.fillStyle = '#facc15'; g.fillRect(clawX - 10, clawY - 4, 20, 8);
+    g.fillStyle = '#070514'; g.fillRect(0, 0, 440, 225);
+    // Retro pixel arcade grid background
+    g.fillStyle = 'rgba(56,189,248,0.06)';
+    for (let gx = 0; gx < 440; gx += 22) g.fillRect(gx, 0, 1, 225);
+    for (let gy = 0; gy < 225; gy += 22) g.fillRect(0, gy, 440, 1);
+    // Steel overhead rail & pixelated floor
+    g.fillStyle = '#1e1b4b'; g.fillRect(10, 10, 420, 12);
+    g.fillStyle = '#facc15'; g.fillRect(10, 10, 420, 2);
+    g.fillStyle = '#1e293b'; g.fillRect(0, 190, 440, 35);
+    g.fillStyle = '#f472b6'; g.fillRect(0, 190, 440, 3);
+    // Claw cable & pixel prongs
+    g.fillStyle = '#94a3b8'; g.fillRect(Math.round(clawX) - 2, 16, 4, Math.round(clawY - 16));
+    g.fillStyle = '#facc15'; g.fillRect(Math.round(clawX) - 10, Math.round(clawY) - 4, 20, 8);
     g.strokeStyle = '#e2e8f0'; g.lineWidth = 3;
     const spread = (state === 'lift' && caught) ? 10 : 16;
     g.beginPath();
@@ -17966,10 +18103,11 @@ function startClawMachineGame() {
       const py = (caught === p && state === 'lift') ? (clawY + 26) : 182;
       const px = (caught === p && state === 'lift') ? clawX : p.x;
       g.fillStyle = p.col; g.globalAlpha = 0.28;
-      g.beginPath(); g.arc(px, py - 6, 18, 0, Math.PI * 2); g.fill();
+      g.fillRect(px - 18, py - 24, 36, 34);
       g.globalAlpha = 1;
-      g.font = '26px Segoe UI'; g.textAlign = 'center';
-      g.fillText(p.icon, px, py + 2);
+      g.strokeStyle = p.col; g.lineWidth = 2; g.strokeRect(px - 18, py - 24, 36, 34);
+      g.font = '24px Segoe UI'; g.textAlign = 'center';
+      g.fillText(p.icon, px, py + 1);
     });
     _parkGameRaf = requestAnimationFrame(loop);
   };
@@ -17994,17 +18132,23 @@ function startLuckyWheelGame() {
     { label: '🧋 x2 Trà Sữa',col: '#2563eb', item: 'heal', qty: 2 }
   ];
 
-  let angle = 0, vel = 0, spinning = false;
+  let angle = 0, vel = 0, spinning = false, bulbTick = 0;
 
   box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:6px 10px;background:#fefce8;border:2px solid var(--ink);border-radius:9px;font-size:0.82rem;font-weight:900;">
-      <span>💰 Ví: <span id="wheel-coins" style="color:#b45309;">${save.coins || 0} Xu</span></span>
-      <span>Phí quay: <strong>15 Xu / lượt</strong> • Săn vật phẩm ôn thi &amp; pháo hoa!</span>
-    </div>
-    <canvas id="wheelCanvas" width="280" height="280" style="width:250px;height:250px;display:block;margin:0 auto 10px;"></canvas>
-    <div id="wheel-msg" style="text-align:center;font-weight:900;font-size:0.86rem;margin-bottom:9px;min-height:22px;">Quay thử vận may lấy Trà Sữa, Kính Lúp, Khiên &amp; Pháo Hoa!</div>
-    <div style="text-align:center;">
-      <button type="button" class="c-btn" id="wheel-spin-btn" style="background:#facc15;color:#17152e;font-size:0.95rem;padding:8px 24px;">🎰 QUAY NGAY! (15 Xu)</button>
+    <div class="arc-cabinet">
+      <div class="arc-marquee"><div class="arc-marquee-inner">★ FORTUNE WHEEL 16-BIT • 15 XU / SPIN ★</div></div>
+      <div class="arc-hud-bar">
+        <span>🪙 VÍ: <span id="wheel-coins" style="color:#4ade80;">${save.coins || 0} XU</span></span>
+        <span style="color:#c084fc;">SĂN TRÀ SỮA • KÍNH LÚP • PHÁO HOA</span>
+      </div>
+      <div class="arc-screen-wrap" style="max-width:276px;border-color:#facc15;">
+        <canvas id="wheelCanvas" width="280" height="280" style="width:264px;height:264px;margin:0 auto;"></canvas>
+      </div>
+      <div id="wheel-msg" class="arc-status-strip">QUAY THỬ VẬN MAY SĂN VẬT PHẨM ÔN THI &amp; PHÁO HOA!</div>
+      <div style="text-align:center;">
+        <button type="button" class="arc-px-btn start" id="wheel-spin-btn">🎰 PRESS SPIN! (15 XU)</button>
+      </div>
+      <div class="arc-footer-bar"><span>PRIZE ROULETTE</span><button type="button" class="arc-px-btn back sm" onclick="renderArcadeCabinetStartScreen('wheel', false)">◀ MENU</button></div>
     </div>
   `;
 
@@ -18015,20 +18159,21 @@ function startLuckyWheelGame() {
     if (spinning) return;
     if ((save.coins || 0) < 15) {
       if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
-      document.getElementById('wheel-msg').textContent = '⚠️ Bạn cần 15 Xu để quay (hãy ôn bài để kiếm Xu nhé)!';
+      document.getElementById('wheel-msg').innerHTML = '<span style="color:#fb7185;">⚠️ CẦN 15 XU ĐỂ QUAY (HÃY ÔN BÀI KIẾM XU NHÉ)!</span>';
       return;
     }
     save.coins -= 15;
     if (typeof persistSave === 'function') persistSave();
-    document.getElementById('wheel-coins').textContent = `${save.coins} Xu`;
+    document.getElementById('wheel-coins').textContent = `${save.coins} XU`;
     vel = 0.34 + Math.random() * 0.22;
     spinning = true;
-    document.getElementById('wheel-msg').textContent = '🎡 Đang quay... hồi hộp quá!!';
+    document.getElementById('wheel-msg').innerHTML = '<span style="color:#facc15;">🎡 ĐANG QUAY... HỒI HỘP QUÁ!!</span>';
   };
 
   let lastSeg = -1;
   const drawWheel = () => {
     if (_activeParkGame !== 'wheel') return;
+    bulbTick++;
     if (spinning) {
       angle += vel; vel *= 0.985;
       const seg = Math.floor((((Math.PI * 1.5 - angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / (Math.PI * 2 / wedges.length));
@@ -18042,30 +18187,45 @@ function startLuckyWheelGame() {
         if (win.firework && typeof launchMapFireworkShow === 'function') {
           launchMapFireworkShow(save.px * 32 + 16, save.py * 32, save.zoneId, true);
         }
+        save.parkRecords.wheel = (save.parkRecords.wheel || 0) + 1;
+        if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('wheel', save.parkRecords.wheel);
         if (typeof persistSave === 'function') persistSave();
-        document.getElementById('wheel-coins').textContent = `${save.coins} Xu`;
+        document.getElementById('wheel-coins').textContent = `${save.coins} XU`;
         if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
         if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 22);
-        document.getElementById('wheel-msg').innerHTML = `<span style="color:#15803d;">🎉 TRÚNG THƯỞNG: <strong>${win.label}</strong>!</span>`;
+        document.getElementById('wheel-msg').innerHTML = `<span style="color:#4ade80;">🎉 JACKPOT! TRÚNG THƯỞNG: <strong>${win.label}</strong>!</span>`;
       }
     }
 
-    g.clearRect(0, 0, 280, 280);
-    const cx = 140, cy = 144, r = 122, step = (Math.PI * 2) / wedges.length;
+    g.fillStyle = '#070514'; g.fillRect(0, 0, 280, 280);
+    const cx = 140, cy = 146, r = 114, step = (Math.PI * 2) / wedges.length;
+    // Outer retro pixel arcade bulb ring
+    g.fillStyle = '#1e1b4b'; g.beginPath(); g.arc(cx, cy, r + 11, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#facc15'; g.lineWidth = 3; g.stroke();
+    for (let b = 0; b < 16; b++) {
+      const ba = (b / 16) * Math.PI * 2;
+      const bx = cx + Math.cos(ba) * (r + 5.5);
+      const by = cy + Math.sin(ba) * (r + 5.5);
+      const lit = (b + Math.floor(bulbTick / 8)) % 2 === 0;
+      g.fillStyle = lit ? '#fef08a' : '#ec4899';
+      g.fillRect(Math.round(bx) - 3, Math.round(by) - 3, 6, 6);
+    }
     wedges.forEach((w, i) => {
       const a0 = angle + i * step, a1 = a0 + step;
       g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, r, a0, a1); g.closePath();
       g.fillStyle = w.col; g.fill();
-      g.strokeStyle = '#0f172a'; g.lineWidth = 3; g.stroke();
+      g.strokeStyle = '#020617'; g.lineWidth = 3; g.stroke();
       g.save(); g.translate(cx, cy); g.rotate(a0 + step / 2);
-      g.fillStyle = '#ffffff'; g.font = 'bold 12px Segoe UI, sans-serif'; g.textAlign = 'right';
-      g.fillText(w.label, r - 12, 4);
+      g.fillStyle = '#ffffff'; g.font = 'bold 11.5px Consolas, monospace'; g.textAlign = 'right';
+      g.fillText(w.label, r - 10, 4);
       g.restore();
     });
-    g.fillStyle = '#0f172a'; g.beginPath(); g.arc(cx, cy, 20, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#facc15'; g.beginPath(); g.arc(cx, cy, 14, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#ef4444'; g.strokeStyle = '#0f172a'; g.lineWidth = 2.5;
-    g.beginPath(); g.moveTo(cx, 32); g.lineTo(cx - 12, 8); g.lineTo(cx + 12, 8); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#020617'; g.fillRect(cx - 16, cy - 16, 32, 32);
+    g.fillStyle = '#facc15'; g.fillRect(cx - 12, cy - 12, 24, 24);
+    g.fillStyle = '#020617'; g.font = 'bold 10px Consolas'; g.textAlign = 'center'; g.fillText('SGU', cx, cy + 4);
+    // Top pixel pointer triangle
+    g.fillStyle = '#ef4444'; g.strokeStyle = '#fef08a'; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(cx, 36); g.lineTo(cx - 12, 8); g.lineTo(cx + 12, 8); g.closePath(); g.fill(); g.stroke();
     _parkGameRaf = requestAnimationFrame(drawWheel);
   };
   _parkGameRaf = requestAnimationFrame(drawWheel);
@@ -18088,7 +18248,7 @@ function startBalloonPopGame() {
     const row = Math.floor(Math.random() * 3);
     balloons.push({
       x: -20, y: 48 + row * 68,
-      vx: (1.9 + row * 0.65 + Math.random() * 1.1) * (kind === 'gold' ? 1.35 : 1),
+      vx: (1.8 + row * 0.55 + Math.random() * 1.0) * (kind === 'gold' ? 1.3 : 1),
       r: kind === 'gold' ? 16 : 20,
       kind, col: cols[kind], pts: pts[kind], ph: Math.random() * 6
     });
@@ -18096,12 +18256,19 @@ function startBalloonPopGame() {
   for (let i = 0; i < 6; i++) { spawnBalloon(); balloons[i].x = 50 + i * 65; }
 
   box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:6px 10px;background:#fefce8;border:2px solid var(--ink);border-radius:9px;font-weight:900;font-size:0.84rem;">
-      <span>🎯 Điểm: <span id="pop-score" style="color:#16a34a;">0</span> (Kỷ lục: ${save.parkRecords.shoot || 0})</span>
-      <span class="btl-timer-pill" id="pop-timer">⏱️ 18s</span>
+    <div class="arc-cabinet">
+      <div class="arc-marquee"><div class="arc-marquee-inner">★ BALLOON BLASTER 16-BIT • LIVE PLAY ★</div></div>
+      <div class="arc-hud-bar">
+        <span>🎯 SCORE: <span id="pop-score" style="color:#4ade80;font-size:0.95rem;">000</span></span>
+        <span style="color:#94a3b8;">HI: <span style="color:#facc15;">${String(save.parkRecords.shoot || 0).padStart(3, '0')}</span></span>
+        <span class="arc-timer-px" id="pop-timer">⏱ 18s</span>
+      </div>
+      <div class="arc-screen-wrap">
+        <canvas id="popCanvas" width="440" height="230" style="cursor:crosshair;"></canvas>
+      </div>
+      <div id="pop-res" class="arc-status-strip">🎈 ĐỎ +10 • 🔵 XANH +20 • ⭐ VÀNG +45 • NÉ 💣 BOM (-20)</div>
+      <div class="arc-footer-bar"><span>TARGET SHOOTER</span><button type="button" class="arc-px-btn back sm" onclick="renderArcadeCabinetStartScreen('shoot', false)">◀ MENU</button></div>
     </div>
-    <canvas id="popCanvas" width="440" height="230" style="width:100%;max-width:440px;display:block;margin:0 auto 8px;border:3px solid #17152e;border-radius:12px;background:linear-gradient(180deg,#0c4a6e,#1e3a8a);cursor:crosshair;"></canvas>
-    <div id="pop-res" style="text-align:center;font-weight:800;font-size:0.82rem;min-height:22px;">Miễn phí giải trí • 🎈 +10 • 🔵 +20 • ⭐ +45 • Né 💣 -20!</div>
   `;
 
   const cvP = document.getElementById('popCanvas');
@@ -18115,9 +18282,9 @@ function startBalloonPopGame() {
     for (let i = balloons.length - 1; i >= 0; i--) {
       const b = balloons[i];
       const by = b.y + Math.sin(Date.now() * 0.005 + b.ph) * 7;
-      if (Math.hypot(mx - b.x, my - by) <= b.r + 6) {
+      if (Math.hypot(mx - b.x, my - by) <= b.r + 7) {
         score = Math.max(0, score + b.pts);
-        document.getElementById('pop-score').textContent = String(score);
+        document.getElementById('pop-score').textContent = String(score).padStart(3, '0');
         if (b.kind === 'bomb') { if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong(); }
         else { if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin(); }
         balloons.splice(i, 1);
@@ -18130,7 +18297,7 @@ function startBalloonPopGame() {
   _parkGameTimer = setInterval(() => {
     timeLeft--;
     const tEl = document.getElementById('pop-timer');
-    if (tEl) tEl.textContent = `⏱️ ${timeLeft}s`;
+    if (tEl) tEl.textContent = `⏱ ${timeLeft}s`;
     if (balloons.length < 8) spawnBalloon();
     if (timeLeft <= 0) {
       clearInterval(_parkGameTimer); _parkGameTimer = null;
@@ -18141,30 +18308,53 @@ function startBalloonPopGame() {
       if (typeof persistSave === 'function') persistSave();
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
       if (isNewRec && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
-      document.getElementById('pop-res').innerHTML = `<div style="padding:9px;background:#dcfce7;border:2px solid #16a34a;border-radius:10px;color:#14532d;">🎉 XUẤT SẮC! Điểm: <strong>${score}đ</strong> ${isNewRec ? '🏆 KỶ LỤC MỚI!' : `(Kỷ lục: ${save.parkRecords.shoot}đ)`} • +15 XP thư giãn!<br><button type="button" class="c-btn sm mint" style="margin-top:7px;" onclick="startBalloonPopGame()">🔁 Bắn Tiếp!</button></div>`;
+      const rEl = document.getElementById('pop-res');
+      if (rEl) {
+        rEl.className = 'arc-result-box';
+        rEl.innerHTML = `<div style="color:#4ade80;font-size:0.95rem;margin-bottom:4px;">🏁 STAGE CLEAR • TIME UP!</div>
+          <div>SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> ${isNewRec ? '🏆 NEW HI-SCORE!' : `(HI: ${save.parkRecords.shoot}đ)`} • +15 XP</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
+            <button type="button" class="arc-px-btn start sm" onclick="_launchParkMiniGameDirect('shoot')">▶ BẮN TIẾP</button>
+            <button type="button" class="arc-px-btn lb sm" onclick="renderArcadeCabinetStartScreen('shoot', true)">🏆 BXH</button>
+          </div>`;
+      }
     }
   }, 1000);
 
   const loop = () => {
     if (_activeParkGame !== 'shoot') return;
-    g.clearRect(0, 0, 440, 230);
+    g.fillStyle = '#070514'; g.fillRect(0, 0, 440, 230);
+    // Retro carnival gallery stripes & pixel track rails
     for (let s = 0; s < 11; s++) {
-      g.fillStyle = s % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)';
+      g.fillStyle = s % 2 === 0 ? '#0d1530' : '#090e22';
       g.fillRect(s * 40, 0, 40, 230);
     }
+    [68, 136, 204].forEach(ry => {
+      g.fillStyle = '#1e293b'; g.fillRect(0, ry, 440, 5);
+      g.fillStyle = '#38bdf8'; g.fillRect(0, ry, 440, 1);
+    });
     for (let i = balloons.length - 1; i >= 0; i--) {
       const b = balloons[i];
       if (timeLeft > 0) b.x += b.vx;
       if (b.x > 470) { balloons.splice(i, 1); spawnBalloon(); continue; }
-      const by = b.y + Math.sin(Date.now() * 0.005 + b.ph) * 7;
-      g.strokeStyle = '#e2e8f0'; g.lineWidth = 1.5;
-      g.beginPath(); g.moveTo(b.x, by + b.r); g.lineTo(b.x - 4, by + b.r + 18); g.stroke();
-      g.fillStyle = b.col; g.beginPath(); g.arc(b.x, by, b.r, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = '#0f172a'; g.lineWidth = 2.5; g.stroke();
-      g.fillStyle = 'rgba(255,255,255,0.45)'; g.beginPath(); g.arc(b.x - 5, by - 5, 4, 0, Math.PI * 2); g.fill();
+      const by = Math.round(b.y + Math.sin(Date.now() * 0.005 + b.ph) * 7);
+      const bx = Math.round(b.x);
+      // Pixel string
+      g.fillStyle = '#cbd5e1'; g.fillRect(bx - 1, by + b.r - 2, 2, 18);
+      // Stepped 16-bit pixel balloon silhouette
+      const rr = b.r;
+      g.fillStyle = '#020617';
+      g.fillRect(bx - rr, by - rr + 4, rr * 2, rr * 2 - 8);
+      g.fillRect(bx - rr + 4, by - rr, rr * 2 - 8, rr * 2);
+      g.fillStyle = b.col;
+      g.fillRect(bx - rr + 3, by - rr + 5, rr * 2 - 6, rr * 2 - 10);
+      g.fillRect(bx - rr + 5, by - rr + 3, rr * 2 - 10, rr * 2 - 6);
+      // Pixel highlight glint
+      g.fillStyle = 'rgba(255,255,255,0.65)';
+      g.fillRect(bx - rr + 7, by - rr + 6, 5, 5);
       if (b.kind === 'gold' || b.kind === 'bomb') {
         g.font = '15px Segoe UI'; g.textAlign = 'center';
-        g.fillText(b.kind === 'gold' ? '⭐' : '💣', b.x, by + 5);
+        g.fillText(b.kind === 'gold' ? '⭐' : '💣', bx, by + 5);
       }
     }
     _parkGameRaf = requestAnimationFrame(loop);
@@ -18450,30 +18640,37 @@ function startDiscoDanceGame() {
   if (!box) return;
   let score = 0, combo = 0, maxCombo = 0, timeLeft = 22;
   const lanes = [
-    { key: 'ArrowLeft',  alt: 'KeyA', sym: '◀', col: '#ec4899', x: 75 },
-    { key: 'ArrowDown',  alt: 'KeyS', sym: '▼', col: '#38bdf8', x: 170 },
-    { key: 'ArrowUp',    alt: 'KeyW', sym: '▲', col: '#4ade80', x: 265 },
-    { key: 'ArrowRight', alt: 'KeyD', sym: '▶', col: '#facc15', x: 360 }
+    { key: 'ArrowLeft',  alt: 'KeyA', kLbl: 'A', sym: '◀', col: '#ec4899', x: 75 },
+    { key: 'ArrowDown',  alt: 'KeyS', kLbl: 'S', sym: '▼', col: '#38bdf8', x: 170 },
+    { key: 'ArrowUp',    alt: 'KeyW', kLbl: 'W', sym: '▲', col: '#4ade80', x: 265 },
+    { key: 'ArrowRight', alt: 'KeyD', kLbl: 'D', sym: '▶', col: '#facc15', x: 360 }
   ];
   const notes = [];
-  let judgeTxt = 'Bấm đúng mũi tên khi nốt rơi trúng vạch vàng!', judgeCol = '#fef08a';
+  let judgeTxt = 'BẤM PHÍM A/S/W/D HOẶC MŨI TÊN KHI NỐT VÀO VẠCH VÀNG!', judgeCol = '#fef08a';
 
   box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;padding:6px 10px;background:#1e1b4b;color:#fef08a;border:2px solid #facc15;border-radius:9px;font-weight:900;font-size:0.82rem;">
-      <span>💃 Điểm: <span id="dn-score">0</span> • Combo: <span id="dn-combo">0</span>x</span>
-      <span>Kỷ lục: ${save.parkRecords.dance || 0}</span>
-      <span class="btl-timer-pill" id="dn-timer">⏱️ 22s</span>
+    <div class="arc-cabinet">
+      <div class="arc-marquee"><div class="arc-marquee-inner">★ AUDITION 16-BIT CLUB • EASY GROOVE ★</div></div>
+      <div class="arc-hud-bar">
+        <span>💃 SCORE: <span id="dn-score" style="color:#4ade80;font-size:0.95rem;">000</span> • <span id="dn-combo" style="color:#f472b6;">0</span>x</span>
+        <span style="color:#94a3b8;">HI: <span style="color:#facc15;">${String(save.parkRecords.dance || 0).padStart(3, '0')}</span></span>
+        <span class="arc-timer-px" id="dn-timer">⏱ 24s</span>
+      </div>
+      <div class="arc-screen-wrap" style="border-color:#f472b6;">
+        <canvas id="danceCanvas" width="440" height="225"></canvas>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:380px;margin:0 auto 8px;">
+        ${lanes.map((l, i) => `<button type="button" class="arc-px-btn" id="dn-pad-${i}" style="background:${l.col};color:#020617;box-shadow:inset 3px 3px 0 rgba(255,255,255,0.4),inset -3px -3px 0 rgba(0,0,0,0.3),0 4px 0 #020617;padding:8px 0;font-size:1.05rem;">${l.sym} <span style="font-size:0.74rem;">[${l.kLbl}]</span></button>`).join('')}
+      </div>
+      <div id="dn-res" class="arc-status-strip">DÙNG PHÍM MŨI TÊN / WASD HOẶC BẤM 4 NÚT MÀU THEO NHỊP!</div>
+      <div class="arc-footer-bar"><span>BPM RELAXED</span><button type="button" class="arc-px-btn back sm" onclick="renderArcadeCabinetStartScreen('dance', false)">◀ MENU</button></div>
     </div>
-    <canvas id="danceCanvas" width="440" height="225" style="width:100%;max-width:440px;display:block;margin:0 auto 8px;border:3px solid #facc15;border-radius:12px;background:#090617;"></canvas>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:0 auto 8px;">
-      ${lanes.map((l, i) => `<button type="button" class="c-btn" id="dn-pad-${i}" style="background:${l.col};color:#0f172a;justify-content:center;font-size:1.15rem;padding:8px 0;">${l.sym}</button>`).join('')}
-    </div>
-    <div id="dn-res" style="text-align:center;font-weight:800;font-size:0.82rem;min-height:22px;">Dùng phím Mũi tên / WASD hoặc bấm 4 nút màu bên trên theo nhịp!</div>
   `;
+  timeLeft = 24;
 
   const cvD = document.getElementById('danceCanvas');
   const g = cvD.getContext('2d');
-  const hitY = 185;
+  const hitY = 182;
 
   const hitLane = (laneIdx) => {
     if (timeLeft <= 0) return;
@@ -18481,19 +18678,19 @@ function startDiscoDanceGame() {
     notes.forEach((n, i) => {
       if (n.lane === laneIdx && Math.abs(n.y - hitY) < bestDist) { bestDist = Math.abs(n.y - hitY); bestI = i; }
     });
-    if (bestI >= 0 && bestDist <= 34) {
+    if (bestI >= 0 && bestDist <= 52) {
       notes.splice(bestI, 1);
-      const perf = bestDist <= 15;
+      const perf = bestDist <= 24;
       combo++; if (combo > maxCombo) maxCombo = combo;
-      score += (perf ? 30 : 15) + Math.min(20, combo * 2);
-      judgeTxt = perf ? `✨ PERFECT!! (${combo}x)` : `👍 GREAT! (${combo}x)`;
+      score += (perf ? 30 : 20) + Math.min(20, combo * 2);
+      judgeTxt = perf ? `★ PERFECT!! (${combo}x COMBO) ★` : `✓ GREAT! (${combo}x COMBO)`;
       judgeCol = perf ? '#4ade80' : '#38bdf8';
       if (typeof tone === 'function') tone(perf ? 880 : 660, 0.08, 'triangle', 0.14, 0, 2000);
     } else {
-      combo = 0; judgeTxt = '💨 MISS!'; judgeCol = '#f43f5e';
+      combo = 0; judgeTxt = '✕ MISS! BÌNH TĨNH CANH LẠI NHÉ'; judgeCol = '#fb7185';
       if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
     }
-    document.getElementById('dn-score').textContent = String(score);
+    document.getElementById('dn-score').textContent = String(score).padStart(3, '0');
     document.getElementById('dn-combo').textContent = String(combo);
   };
 
@@ -18510,11 +18707,11 @@ function startDiscoDanceGame() {
   window.addEventListener('keydown', onKey);
   window._discoKeyCleanup = () => window.removeEventListener('keydown', onKey);
 
-  let spawnCd = 0;
+  let spawnCd = 16;
   _parkGameTimer = setInterval(() => {
     timeLeft--;
     const tEl = document.getElementById('dn-timer');
-    if (tEl) tEl.textContent = `⏱️ ${timeLeft}s`;
+    if (tEl) tEl.textContent = `⏱ ${timeLeft}s`;
     if (timeLeft <= 0) {
       clearInterval(_parkGameTimer); _parkGameTimer = null;
       window.removeEventListener('keydown', onKey);
@@ -18525,7 +18722,16 @@ function startDiscoDanceGame() {
       if (typeof persistSave === 'function') persistSave();
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
       if (isRec && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
-      document.getElementById('dn-res').innerHTML = `<div style="padding:8px;background:#dcfce7;border:2px solid #16a34a;border-radius:10px;color:#14532d;">💃 KẾT THÚC BÀI NHẢY! Điểm: <strong>${score}đ</strong> (Max Combo: ${maxCombo}x) ${isRec ? '🏆 KỶ LỤC MỚI!' : ''} • +20 XP!<br><button type="button" class="c-btn sm mint" style="margin-top:6px;" onclick="startDiscoDanceGame()">🔁 Nhảy Bài Mới!</button></div>`;
+      const resEl = document.getElementById('dn-res');
+      if (resEl) {
+        resEl.className = 'arc-result-box';
+        resEl.innerHTML = `<div style="color:#4ade80;font-size:0.95rem;margin-bottom:4px;">💃 STAGE CLEAR • KẾT THÚC BÀI NHẢY!</div>
+          <div>SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> • MAX COMBO: <span style="color:#f472b6;">${maxCombo}x</span> ${isRec ? '🏆 NEW HI!' : ''} • +20 XP</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
+            <button type="button" class="arc-px-btn start sm" onclick="_launchParkMiniGameDirect('dance')">▶ NHẢY LẠI</button>
+            <button type="button" class="arc-px-btn lb sm" onclick="renderArcadeCabinetStartScreen('dance', true)">🏆 BXH</button>
+          </div>`;
+      }
     }
   }, 1000);
 
@@ -18534,30 +18740,37 @@ function startDiscoDanceGame() {
     if (timeLeft > 0) {
       spawnCd--;
       if (spawnCd <= 0) {
-        notes.push({ lane: Math.floor(Math.random() * 4), y: -12 });
-        spawnCd = 22 + Math.floor(Math.random() * 14);
+        notes.push({ lane: Math.floor(Math.random() * 4), y: -14 });
+        spawnCd = 46 + Math.floor(Math.random() * 22);
       }
       for (let i = notes.length - 1; i >= 0; i--) {
-        notes[i].y += 3.2;
-        if (notes[i].y > 225) { notes.splice(i, 1); combo = 0; document.getElementById('dn-combo').textContent = '0'; }
+        notes[i].y += 1.55;
+        if (notes[i].y > 228) { notes.splice(i, 1); combo = 0; document.getElementById('dn-combo').textContent = '0'; }
       }
     }
-    g.fillStyle = '#090617'; g.fillRect(0, 0, 440, 225);
-    // Disco lane columns & golden hit line
+    g.fillStyle = '#070514'; g.fillRect(0, 0, 440, 225);
+    // Retro pixel lane grid & glowing golden hit band
+    for (let gy = 0; gy < 225; gy += 24) { g.fillStyle = 'rgba(255,255,255,0.03)'; g.fillRect(0, gy, 440, 1); }
+    g.fillStyle = 'rgba(250,204,21,0.18)'; g.fillRect(0, hitY - 20, 440, 40);
+    g.fillStyle = '#facc15'; g.fillRect(0, hitY - 20, 440, 2); g.fillRect(0, hitY + 18, 440, 2);
     lanes.forEach(l => {
-      g.fillStyle = 'rgba(255,255,255,0.05)'; g.fillRect(l.x - 28, 0, 56, 225);
-      g.strokeStyle = l.col; g.lineWidth = 2.5; g.strokeRect(l.x - 22, hitY - 16, 44, 32);
-      g.fillStyle = 'rgba(255,255,255,0.35)'; g.font = 'bold 18px Segoe UI'; g.textAlign = 'center'; g.fillText(l.sym, l.x, hitY + 6);
+      g.fillStyle = 'rgba(255,255,255,0.04)'; g.fillRect(l.x - 30, 0, 60, 225);
+      g.strokeStyle = l.col; g.lineWidth = 3; g.strokeRect(l.x - 24, hitY - 18, 48, 36);
+      g.fillStyle = 'rgba(255,255,255,0.45)'; g.font = 'bold 14px Consolas, monospace'; g.textAlign = 'center';
+      g.fillText(`${l.sym}${l.kLbl}`, l.x, hitY + 5);
     });
-    g.fillStyle = 'rgba(250,204,21,0.22)'; g.fillRect(0, hitY - 16, 440, 32);
     notes.forEach(n => {
       const l = lanes[n.lane];
-      g.fillStyle = l.col; g.fillRect(l.x - 20, Math.round(n.y) - 14, 40, 28);
-      g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.strokeRect(l.x - 20, Math.round(n.y) - 14, 40, 28);
-      g.fillStyle = '#0f172a'; g.font = 'bold 18px Segoe UI'; g.textAlign = 'center'; g.fillText(l.sym, l.x, Math.round(n.y) + 6);
+      const ny = Math.round(n.y);
+      g.fillStyle = '#020617'; g.fillRect(l.x - 24, ny - 16, 48, 32);
+      g.fillStyle = l.col; g.fillRect(l.x - 22, ny - 14, 44, 28);
+      g.fillStyle = 'rgba(255,255,255,0.4)'; g.fillRect(l.x - 22, ny - 14, 44, 4);
+      g.fillStyle = '#020617'; g.font = 'bold 18px Consolas, monospace'; g.textAlign = 'center';
+      g.fillText(l.sym, l.x, ny + 6);
     });
-    g.fillStyle = judgeCol; g.font = 'bold 12px Consolas, monospace'; g.textAlign = 'center';
-    g.fillText(judgeTxt, 220, 22);
+    g.fillStyle = 'rgba(9,6,23,0.88)'; g.fillRect(0, 0, 440, 26);
+    g.fillStyle = judgeCol; g.font = 'bold 11.5px Consolas, monospace'; g.textAlign = 'center';
+    g.fillText(judgeTxt, 220, 17);
     _parkGameRaf = requestAnimationFrame(loop);
   };
   _parkGameRaf = requestAnimationFrame(loop);
@@ -18570,17 +18783,24 @@ function startBasketballGame() {
   ensureSaveParkRecords();
   const box = document.getElementById('park-game-body');
   if (!box) return;
-  let score = 0, streak = 0, timeLeft = 25, meter = 15, mDir = 1, ball = null, msg = 'Canh kim ở vùng XANH/VÀNG rồi bấm NÉM BÓNG!';
+  let score = 0, streak = 0, timeLeft = 25, meter = 25, mDir = 1, ball = null, msg = 'CANH KIM Ở VÙNG XANH/VÀNG RỒI BẤM [NÉM BÓNG] HOẶC [SPACE]!';
 
   box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;padding:6px 10px;background:#fefce8;border:2px solid var(--ink);border-radius:9px;font-weight:900;font-size:0.84rem;">
-      <span>🏀 Điểm: <span id="hp-score" style="color:#ea580c;">0</span> (Kỷ lục: ${save.parkRecords.hoops || 0})</span>
-      <span class="btl-timer-pill" id="hp-timer">⏱️ 25s</span>
-    </div>
-    <canvas id="hoopsCanvas" width="440" height="220" style="width:100%;max-width:440px;display:block;margin:0 auto 8px;border:3px solid #17152e;border-radius:12px;background:#1e293b;"></canvas>
-    <div id="hp-res" style="text-align:center;font-weight:800;font-size:0.82rem;margin-bottom:8px;">${msg}</div>
-    <div style="text-align:center;">
-      <button type="button" class="c-btn coral" id="hp-shoot" style="font-size:0.95rem;padding:8px 26px;">🏀 NÉM BÓNG! (SPACE)</button>
+    <div class="arc-cabinet">
+      <div class="arc-marquee"><div class="arc-marquee-inner">★ SGU HOOPS ARCADE 16-BIT • 25s ★</div></div>
+      <div class="arc-hud-bar">
+        <span>🏀 SCORE: <span id="hp-score" style="color:#fb923c;font-size:0.95rem;">000</span> • <span id="hp-streak" style="color:#4ade80;">0</span>🔥</span>
+        <span style="color:#94a3b8;">HI: <span style="color:#facc15;">${String(save.parkRecords.hoops || 0).padStart(3, '0')}</span></span>
+        <span class="arc-timer-px" id="hp-timer">⏱ 25s</span>
+      </div>
+      <div class="arc-screen-wrap" style="border-color:#fb923c;">
+        <canvas id="hoopsCanvas" width="440" height="220"></canvas>
+      </div>
+      <div id="hp-res" class="arc-status-strip">${msg}</div>
+      <div style="text-align:center;">
+        <button type="button" class="arc-px-btn start" id="hp-shoot">🏀 NÉM BÓNG! [SPACE]</button>
+      </div>
+      <div class="arc-footer-bar"><span>HOOPS CABINET</span><button type="button" class="arc-px-btn back sm" onclick="renderArcadeCabinetStartScreen('hoops', false)">◀ MENU</button></div>
     </div>
   `;
 
@@ -18589,8 +18809,8 @@ function startBasketballGame() {
 
   const shoot = () => {
     if (timeLeft <= 0 || ball) return;
-    const swish = Math.abs(meter - 50) <= 7;
-    const inRim = Math.abs(meter - 50) <= 17;
+    const swish = Math.abs(meter - 50) <= 11;
+    const inRim = Math.abs(meter - 50) <= 25;
     ball = { t: 0, swish, inRim };
     if (typeof SFX !== 'undefined' && SFX.door) SFX.door();
   };
@@ -18605,7 +18825,7 @@ function startBasketballGame() {
   _parkGameTimer = setInterval(() => {
     timeLeft--;
     const tEl = document.getElementById('hp-timer');
-    if (tEl) tEl.textContent = `⏱️ ${timeLeft}s`;
+    if (tEl) tEl.textContent = `⏱ ${timeLeft}s`;
     if (timeLeft <= 0) {
       clearInterval(_parkGameTimer); _parkGameTimer = null;
       window.removeEventListener('keydown', onKey);
@@ -18615,55 +18835,82 @@ function startBasketballGame() {
       save.xp = (save.xp || 0) + 15;
       if (typeof persistSave === 'function') persistSave();
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
-      document.getElementById('hp-res').innerHTML = `<div style="padding:8px;background:#dcfce7;border:2px solid #16a34a;border-radius:10px;color:#14532d;">🏀 HẾT GIỜ! Tổng điểm: <strong>${score}đ</strong> ${isRec ? '🏆 KỶ LỤC MỚI!' : ''} • +15 XP!<br><button type="button" class="c-btn sm mint" style="margin-top:6px;" onclick="startBasketballGame()">🔁 Ném Tiếp!</button></div>`;
+      const resEl = document.getElementById('hp-res');
+      if (resEl) {
+        resEl.className = 'arc-result-box';
+        resEl.innerHTML = `<div style="color:#4ade80;font-size:0.95rem;margin-bottom:4px;">🏀 BUZZER BEATER • TIME UP!</div>
+          <div>TOTAL SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> ${isRec ? '🏆 NEW HI-SCORE!' : `(HI: ${save.parkRecords.hoops}đ)`} • +15 XP</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
+            <button type="button" class="arc-px-btn start sm" onclick="_launchParkMiniGameDirect('hoops')">▶ NÉM TIẾP</button>
+            <button type="button" class="arc-px-btn lb sm" onclick="renderArcadeCabinetStartScreen('hoops', true)">🏆 BXH</button>
+          </div>`;
+      }
     }
   }, 1000);
 
   const loop = () => {
     if (_activeParkGame !== 'hoops') { window.removeEventListener('keydown', onKey); return; }
     if (!ball && timeLeft > 0) {
-      meter += mDir * (2.6 + Math.min(2.2, streak * 0.35));
+      meter += mDir * (1.15 + Math.min(0.65, streak * 0.1));
       if (meter >= 94) { meter = 94; mDir = -1; }
       if (meter <= 6) { meter = 6; mDir = 1; }
     }
     if (ball) {
-      ball.t += 0.045;
+      ball.t += 0.055;
       if (ball.t >= 1) {
         if (ball.inRim) {
           streak++;
           score += ball.swish ? 3 : 2;
-          msg = ball.swish ? `🔥 SWISH +3đ! (Chuỗi ${streak} quả!)` : `🏀 VÀO RỔ +2đ! (Chuỗi ${streak})`;
+          msg = ball.swish ? `🔥 SWISH +3đ!! (CHUỖI ${streak} QUẢ)` : `🏀 VÀO RỔ +2đ! (CHUỖI ${streak})`;
           if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
         } else {
-          streak = 0; msg = '💨 Trượt vành rổ rồi! Thử canh lại nhé!';
+          streak = 0; msg = '💨 TRƯỢT VÀNH RỔ RỒI! CANH LẠI NHÉ!';
           if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
         }
-        document.getElementById('hp-score').textContent = String(score);
+        document.getElementById('hp-score').textContent = String(score).padStart(3, '0');
+        const stEl = document.getElementById('hp-streak');
+        if (stEl) stEl.textContent = String(streak);
         if (timeLeft > 0) document.getElementById('hp-res').textContent = msg;
         ball = null;
       }
     }
 
-    g.fillStyle = '#0f172a'; g.fillRect(0, 0, 440, 220);
-    // Backboard & Orange Rim
+    g.fillStyle = '#070514'; g.fillRect(0, 0, 440, 220);
+    // Retro pixel arcade court backdrop
+    g.fillStyle = '#110d24';
+    for (let bx = 0; bx < 440; bx += 24) g.fillRect(bx, 0, 12, 180);
+    g.fillStyle = '#1e1b4b'; g.fillRect(0, 174, 440, 46);
+    g.fillStyle = '#fb923c'; g.fillRect(0, 174, 440, 2);
+    // Pixel Backboard & Orange Rim
+    g.fillStyle = '#020617'; g.fillRect(340, 32, 20, 72);
     g.fillStyle = '#e2e8f0'; g.fillRect(342, 34, 16, 68);
     g.strokeStyle = '#ef4444'; g.lineWidth = 3; g.strokeRect(344, 52, 12, 26);
-    g.fillStyle = '#f97316'; g.fillRect(306, 78, 38, 6);
-    // Net lines
-    g.strokeStyle = '#f8fafc'; g.lineWidth = 1.5;
-    for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(310 + k * 9, 84); g.lineTo(314 + k * 7, 114); g.stroke(); }
+    g.fillStyle = '#f97316'; g.fillRect(304, 78, 40, 6);
+    // Pixel Net lines
+    g.strokeStyle = '#f8fafc'; g.lineWidth = 2;
+    for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(308 + k * 9, 84); g.lineTo(312 + k * 7, 114); g.stroke(); }
 
-    // Ball trajectory
-    const bx = ball ? (70 + ball.t * (ball.inRim ? 254 : 230)) : 70;
-    const by = ball ? (168 - Math.sin(ball.t * Math.PI) * 135 - ball.t * (ball.inRim ? 72 : 55)) : 168;
-    g.fillStyle = '#ea580c'; g.beginPath(); g.arc(bx, by, 13, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = '#020617'; g.lineWidth = 2; g.stroke();
+    // 16-bit Pixel Basketball trajectory
+    const bx = Math.round(ball ? (70 + ball.t * (ball.inRim ? 254 : 228)) : 70);
+    const by = Math.round(ball ? (158 - Math.sin(ball.t * Math.PI) * 128 - ball.t * (ball.inRim ? 66 : 48)) : 158);
+    g.fillStyle = '#020617'; g.fillRect(bx - 13, by - 11, 26, 22); g.fillRect(bx - 11, by - 13, 22, 26);
+    g.fillStyle = '#ea580c'; g.fillRect(bx - 11, by - 9, 22, 18); g.fillRect(bx - 9, by - 11, 18, 22);
+    g.fillStyle = '#020617'; g.fillRect(bx - 11, by - 1, 22, 2); g.fillRect(bx - 1, by - 11, 2, 22);
+    g.fillStyle = '#fdba74'; g.fillRect(bx - 7, by - 8, 4, 4);
 
-    // Power Meter Bar at bottom
-    g.fillStyle = '#1e293b'; g.fillRect(30, 192, 380, 18);
-    g.fillStyle = '#22c55e'; g.fillRect(30 + 380 * 0.33, 192, 380 * 0.34, 18);
-    g.fillStyle = '#facc15'; g.fillRect(30 + 380 * 0.43, 192, 380 * 0.14, 18);
-    g.fillStyle = '#ffffff'; g.fillRect(30 + 380 * (meter / 100) - 3, 188, 6, 26);
+    // Relaxed Power Meter Bar at bottom (Green 25%..75% = 50% wide, Gold 39%..61% = 22% wide!)
+    g.fillStyle = '#020617'; g.fillRect(28, 186, 384, 24);
+    g.fillStyle = '#1e293b'; g.fillRect(30, 188, 380, 20);
+    g.fillStyle = '#22c55e'; g.fillRect(30 + 380 * 0.25, 188, 380 * 0.50, 20);
+    g.fillStyle = '#facc15'; g.fillRect(30 + 380 * 0.39, 188, 380 * 0.22, 20);
+    g.fillStyle = '#020617'; g.font = 'bold 9.5px Consolas'; g.textAlign = 'center';
+    g.fillText('SWISH +3', 30 + 380 * 0.5, 201);
+    g.fillText('+2', 30 + 380 * 0.32, 201);
+    g.fillText('+2', 30 + 380 * 0.68, 201);
+    // Bright pixel indicator cursor
+    const cxInd = Math.round(30 + 380 * (meter / 100));
+    g.fillStyle = '#020617'; g.fillRect(cxInd - 5, 183, 10, 30);
+    g.fillStyle = '#ffffff'; g.fillRect(cxInd - 3, 185, 6, 26);
     _parkGameRaf = requestAnimationFrame(loop);
   };
   _parkGameRaf = requestAnimationFrame(loop);
@@ -18677,36 +18924,48 @@ function startPunchMachineGame() {
 
   const render = () => {
     const pct = Math.min(100, Math.round((powerKg / 999) * 100));
+    const litSegs = Math.round((pct / 100) * 10);
+    const segsHtml = Array.from({ length: 10 }, (_, idx) => {
+      const segNum = 10 - idx;
+      const on = segNum <= litSegs;
+      const col = segNum >= 8 ? '#ef4444' : (segNum >= 5 ? '#facc15' : '#4ade80');
+      return `<div style="height:12px;background:${on ? col : '#1e293b'};border:2px solid #020617;box-shadow:${on ? `0 0 8px ${col}` : 'none'};"></div>`;
+    }).join('');
     box.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:6px 10px;background:#fefce8;border:2px solid var(--ink);border-radius:9px;font-weight:900;font-size:0.84rem;">
-        <span>🥊 Kỷ lục lực đấm: <strong style="color:#be123c;">${save.parkRecords.punch || 0} KG</strong></span>
-        <span id="pn-time" class="btl-timer-pill">${phase === 'charge' ? `⏱️ ${timeLeft.toFixed(1)}s` : 'Sẵn sàng!'}</span>
-      </div>
-      <div style="display:flex;align-items:center;justify-content:center;gap:22px;margin:10px 0;">
-        <div style="width:44px;height:170px;background:#0f172a;border:3px solid #17152e;border-radius:10px;position:relative;overflow:hidden;">
-          <div id="pn-bar" style="position:absolute;bottom:0;left:0;right:0;height:${pct}%;background:linear-gradient(0deg,#22c55e,#facc15,#ef4444);transition:height 0.15s;"></div>
+      <div class="arc-cabinet">
+        <div class="arc-marquee"><div class="arc-marquee-inner">★ PUNCH KING 999 KG • ARCADE 16-BIT ★</div></div>
+        <div class="arc-hud-bar">
+          <span>🥊 HI-POWER: <strong style="color:#facc15;">${String(save.parkRecords.punch || 0).padStart(3, '0')} KG</strong></span>
+          <span id="pn-time" class="arc-timer-px">${phase === 'charge' ? `⏱ ${timeLeft.toFixed(1)}s` : (phase === 'done' ? '🏁 DONE' : 'READY!')}</span>
         </div>
-        <div style="text-align:center;">
-          <div id="pn-bag" style="font-size:4.2rem;transition:transform 0.12s;">🥊</div>
-          <div id="pn-kg" style="font-size:1.7rem;font-weight:900;color:#be123c;">${powerKg} KG</div>
-          <div style="font-size:0.78rem;font-weight:800;color:#475569;">${powerKg >= 850 ? '🔥 CÚ ĐẤM HUYỀN THOẠI!' : (powerKg >= 600 ? '💪 SIÊU MẠNH!' : 'Nhấp điên cuồng 4 giây để tụ lực!')}</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:22px;margin:10px 0;padding:12px;background:#04030d;border:3px solid #ef4444;box-shadow:0 0 0 3px #020617;">
+          <div id="pn-segs" style="width:46px;display:flex;flex-direction:column;gap:3px;padding:4px;background:#090617;border:2px solid #facc15;">
+            ${segsHtml}
+          </div>
+          <div style="text-align:center;">
+            <div id="pn-bag" style="font-size:4.0rem;transition:transform 0.08s;display:inline-block;">🥊</div>
+            <div id="pn-kg" class="arc-led-box">${String(powerKg).padStart(3, '0')} KG</div>
+            <div style="font-size:0.75rem;font-weight:900;color:#fef08a;margin-top:6px;">${powerKg >= 850 ? '🔥 CÚ ĐẤM HUYỀN THOẠI 999!!' : (powerKg >= 600 ? '💪 SIÊU MẠNH • PHÁ ĐẢO!' : 'BẤM NÚT HOẶC [SPACE] LIÊN TỤC 4 GIÂY!')}</div>
+          </div>
         </div>
-      </div>
-      <div style="text-align:center;margin-top:8px;">
-        <button type="button" class="c-btn coral" id="pn-btn" style="font-size:1rem;padding:10px 26px;">
-          ${phase === 'done' ? '🔁 ĐẤM LƯỢT MỚI!' : (phase === 'charge' ? `💥 ĐẤM LIÊN TỤC!! (${clicks} cú)` : '🥊 BẮT ĐẦU TỤ LỰC (4 GIÂY)!')}
-        </button>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" class="arc-px-btn ${phase === 'charge' ? 'coral' : 'start'}" id="pn-btn" style="font-size:0.96rem;padding:11px 22px;">
+            ${phase === 'done' ? '▶ ĐẤM LƯỢT MỚI!' : (phase === 'charge' ? `💥 ĐẤM LIÊN TỤC!! (${clicks} CÚ)` : '🥊 BẮT ĐẦU TỤ LỰC [SPACE]')}
+          </button>
+          ${phase === 'done' ? `<button type="button" class="arc-px-btn lb sm" onclick="renderArcadeCabinetStartScreen('punch', true)">🏆 BXH</button>` : ''}
+        </div>
+        <div class="arc-footer-bar"><span>STRENGTH TESTER</span><button type="button" class="arc-px-btn back sm" onclick="renderArcadeCabinetStartScreen('punch', false)">◀ MENU</button></div>
       </div>
     `;
-    document.getElementById('pn-btn').onclick = () => {
-      if (phase === 'done') { startPunchMachineGame(); return; }
+    const triggerPunch = () => {
+      if (phase === 'done') { _launchParkMiniGameDirect('punch'); return; }
       if (phase === 'ready') {
         phase = 'charge'; clicks = 1; timeLeft = 4.0;
         if (typeof SFX !== 'undefined' && SFX.hit) SFX.hit();
         _parkGameTimer = setInterval(() => {
           timeLeft = Math.max(0, timeLeft - 0.1);
           const tl = document.getElementById('pn-time');
-          if (tl) tl.textContent = `⏱️ ${timeLeft.toFixed(1)}s`;
+          if (tl) tl.textContent = `⏱ ${timeLeft.toFixed(1)}s`;
           if (timeLeft <= 0) {
             clearInterval(_parkGameTimer); _parkGameTimer = null;
             phase = 'done';
@@ -18719,23 +18978,42 @@ function startPunchMachineGame() {
             if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
             if (powerKg >= 750 && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
             render();
+            if (typeof mountPetMiniGameBanner === 'function') mountPetMiniGameBanner('park-game-body', 'punch');
           }
         }, 100);
         render();
+        if (typeof mountPetMiniGameBanner === 'function') mountPetMiniGameBanner('park-game-body', 'punch');
       } else if (phase === 'charge') {
         clicks++;
         powerKg = Math.min(999, clicks * 26);
         if (typeof SFX !== 'undefined' && SFX.blip) SFX.blip(300 + clicks * 15);
         const btn = document.getElementById('pn-btn');
         const kgEl = document.getElementById('pn-kg');
-        const barEl = document.getElementById('pn-bar');
+        const segsEl = document.getElementById('pn-segs');
         const bag = document.getElementById('pn-bag');
-        if (btn) btn.textContent = `💥 ĐẤM LIÊN TỤC!! (${clicks} cú)`;
-        if (kgEl) kgEl.textContent = `${powerKg} KG`;
-        if (barEl) barEl.style.height = Math.min(100, Math.round((powerKg / 999) * 100)) + '%';
-        if (bag) { bag.style.transform = `rotate(${(clicks % 2 ? 18 : -18)}deg) scale(1.12)`; setTimeout(() => { if (bag) bag.style.transform = ''; }, 80); }
+        if (btn) btn.textContent = `💥 ĐẤM LIÊN TỤC!! (${clicks} CÚ)`;
+        if (kgEl) kgEl.textContent = `${String(powerKg).padStart(3, '0')} KG`;
+        if (segsEl) {
+          const lit = Math.round((Math.min(100, Math.round((powerKg / 999) * 100)) / 100) * 10);
+          Array.from(segsEl.children).forEach((el, idx) => {
+            const sn = 10 - idx;
+            const on = sn <= lit;
+            const col = sn >= 8 ? '#ef4444' : (sn >= 5 ? '#facc15' : '#4ade80');
+            el.style.background = on ? col : '#1e293b';
+            el.style.boxShadow = on ? `0 0 8px ${col}` : 'none';
+          });
+        }
+        if (bag) { bag.style.transform = `rotate(${(clicks % 2 ? 18 : -18)}deg) scale(1.14)`; setTimeout(() => { if (bag) bag.style.transform = ''; }, 75); }
       }
     };
+    document.getElementById('pn-btn').onclick = triggerPunch;
+    if (typeof window._discoKeyCleanup === 'function') window._discoKeyCleanup();
+    const onSpacePunch = (e) => {
+      if (_activeParkGame !== 'punch') { window.removeEventListener('keydown', onSpacePunch); return; }
+      if (e.code === 'Space' && !e.repeat) { e.preventDefault(); triggerPunch(); }
+    };
+    window.addEventListener('keydown', onSpacePunch);
+    window._discoKeyCleanup = () => window.removeEventListener('keydown', onSpacePunch);
   };
   render();
 }
@@ -19137,11 +19415,11 @@ function renderArcade2PModal() {
   const peers = (typeof remotePlayers !== 'undefined') ? Object.values(remotePlayers).filter(rp => rp && isPeerAlive(rp)) : [];
 
   const liveTableBanner = isOtherMatchLive
-    ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding:7px 10px;background:${pub.status === 'playing' ? '#fef2f2' : '#fef9c3'};border:2.5px solid ${pub.status === 'playing' ? '#ef4444' : '#eab308'};border-radius:10px;font-size:0.78rem;font-weight:900;color:${pub.status === 'playing' ? '#991b1b' : '#854d0e'};">
-        <span>${pub.status === 'playing' ? '🔴 ĐANG THI ĐẤU:' : '🏁 VÁN CHƠI KẾT THÚC:'} <strong>${esc(pub.p1Name)}</strong> vs <strong>${esc(pub.p2Name)}</strong> (${pub.gameType === 'caro' ? '❌⭕ Cờ Caro' : `✊✌️ Oẳn Tù Tì ${pub.p1Score}-${pub.p2Score}`})</span>
+    ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding:7px 10px;background:${pub.status === 'playing' ? '#3f0a17' : '#2e1065'};border:2.5px solid ${pub.status === 'playing' ? '#fb7185' : '#facc15'};font-size:0.76rem;font-weight:900;color:#fef08a;">
+        <span>${pub.status === 'playing' ? '🔴 LIVE MATCH:' : '🏁 GAME OVER:'} <strong>${esc(pub.p1Name)}</strong> VS <strong>${esc(pub.p2Name)}</strong> (${pub.gameType === 'caro' ? '❌⭕ CARO' : `✊✌️ BO5 ${pub.p1Score}-${pub.p2Score}`})</span>
         ${arcadeState.mode !== 'spectate'
-          ? `<button type="button" class="c-btn sm coral" style="padding:3px 9px;font-size:0.74rem;" onclick="arcadeState.mode='spectate';renderArcade2PModal();">👀 Xem Trực Tiếp</button>`
-          : `<span style="background:#1e1b4b;color:#fef08a;padding:2px 8px;border-radius:6px;">👀 ĐANG XEM TRỰC TIẾP</span>`}
+          ? `<button type="button" class="arc-px-btn coral sm" onclick="arcadeState.mode='spectate';renderArcade2PModal();">👀 XEM LIVE</button>`
+          : `<span style="background:#020617;color:#4ade80;border:2px solid #4ade80;padding:2px 7px;">👀 SPECTATING</span>`}
       </div>`
     : '';
 
@@ -19152,11 +19430,11 @@ function renderArcade2PModal() {
       renderArcade2PModal();
       return;
     }
-    const mapRps = { rock: '✊ Búa', paper: '✋ Bao', scissors: '✌️ Kéo' };
+    const mapRps = { rock: '✊ BÚA', paper: '✋ BAO', scissors: '✌️ KÉO' };
     const endBanner = pub.status === 'finished'
-      ? `<div style="margin:8px 0;padding:11px;background:linear-gradient(135deg,#fef08a,#fde047);border:3px solid #17152e;border-radius:12px;text-align:center;box-shadow:0 4px 0 #17152e;">
-          <div style="font-size:1.08rem;font-weight:900;color:#b91c1c;">🏁 VÁN CHƠI KẾT THÚC!!</div>
-          <div style="font-size:0.9rem;font-weight:900;color:#17152e;margin-top:3px;">🏆 Kết quả: ${esc(pub.winnerName || 'Hòa')}</div>
+      ? `<div class="arc-result-box" style="margin:6px 0 8px;border-color:#facc15;">
+          <div style="font-size:1.04rem;color:#fb7185;letter-spacing:1px;">🏁 GAME OVER • VÁN CHƠI KẾT THÚC!!</div>
+          <div style="font-size:0.9rem;color:#fef08a;margin-top:3px;">🏆 WINNER: ${esc(pub.winnerName || 'HÒA')}</div>
         </div>`
       : '';
 
@@ -19164,46 +19442,54 @@ function renderArcade2PModal() {
       const bd = Array.isArray(pub.board) && pub.board.length === 121 ? pub.board : Array.from({ length: 121 }, () => '');
       const turnN = pub.turn === 'X' ? pub.p1Name : pub.p2Name;
       box.innerHTML = `
-        ${liveTableBanner}
-        ${endBanner}
-        <div style="text-align:center;font-weight:900;font-size:0.84rem;margin-bottom:7px;color:#1e3a8a;">
-          ❌ ${esc(pub.p1Name)} &nbsp;VS&nbsp; ⭕ ${esc(pub.p2Name)} ${pub.status === 'playing' ? `• 🟢 Tới lượt: <strong>${esc(turnN)} (${pub.turn})</strong>` : ''}
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(11,1fr);gap:2px;max-width:352px;margin:0 auto 9px;background:#78350f;padding:4px;border:3px solid #17152e;border-radius:8px;">
-          ${bd.map((v, i) => {
-            const isWin = (pub.winCells || []).includes(i);
-            const isLast = i === pub.lastMoveIdx;
-            return `<div style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid ${isLast ? '#ef4444' : '#d97706'};background:${isWin ? '#fef08a' : (isLast ? '#fde68a' : '#fef3c7')};font-weight:900;font-size:0.85rem;color:${v === 'X' ? '#dc2626' : '#2563eb'};">${v}</div>`;
-          }).join('')}
-        </div>
-        <div style="text-align:center;display:flex;gap:8px;justify-content:center;">
-          <button type="button" class="c-btn sm white" onclick="resetCaroBoard('ai');renderArcade2PModal();">🤖 Đánh Thử Với Bot SGU</button>
-          <button type="button" class="c-btn sm coral" onclick="closeArcade2PModal()">🚪 Thoát Xem</button>
+        <div class="arc-cabinet">
+          <div class="arc-marquee"><div class="arc-marquee-inner">★ 2P CARO 11×11 • LIVE SPECTATOR ★</div></div>
+          ${liveTableBanner}
+          ${endBanner}
+          <div class="arc-hud-bar" style="justify-content:center;">
+            <span>❌ ${esc(pub.p1Name)} &nbsp;VS&nbsp; ⭕ ${esc(pub.p2Name)} ${pub.status === 'playing' ? `• <span style="color:#4ade80;">TURN: ${esc(turnN)} (${pub.turn})</span>` : ''}</span>
+          </div>
+          <div class="arc-caro-grid">
+            ${bd.map((v, i) => {
+              const isWin = (pub.winCells || []).includes(i);
+              const isLast = i === pub.lastMoveIdx;
+              return `<div class="arc-caro-cell ${isWin ? 'win' : (isLast ? 'last' : '')}" style="color:${v === 'X' ? '#fb7185' : '#38bdf8'};">${v}</div>`;
+            }).join('')}
+          </div>
+          <div style="text-align:center;display:flex;gap:8px;justify-content:center;">
+            <button type="button" class="arc-px-btn lb sm" onclick="resetCaroBoard('ai');renderArcade2PModal();">🤖 ĐẤU BOT SGU</button>
+            <button type="button" class="arc-px-btn coral sm" onclick="closeArcade2PModal()">🚪 THOÁT XEM</button>
+          </div>
+          <div class="arc-footer-bar"><span>SPECTATOR MODE</span><span class="arc-blink" style="color:#4ade80;">LIVE FEED</span></div>
         </div>
       `;
     } else {
       box.innerHTML = `
-        ${liveTableBanner}
-        ${endBanner}
-        <div style="display:flex;justify-content:space-around;align-items:center;padding:12px;background:#0f172a;color:#fef08a;border:3px solid #facc15;border-radius:12px;margin-bottom:10px;font-weight:900;">
-          <div style="text-align:center;">
-            <div style="font-size:0.8rem;">👤 ${esc(pub.p1Name)}</div>
-            <div style="font-size:1.5rem;color:#4ade80;">${pub.p1Score || 0} / ${pub.rpsTarget || 3}</div>
-            <div style="font-size:0.74rem;color:${pub.p1Locked ? '#4ade80' : '#94a3b8'};">${pub.status === 'finished' ? '🏁 Xong' : (pub.p1Locked ? '✅ Đã khóa tay!' : '⏳ Đang chọn...')}</div>
+        <div class="arc-cabinet">
+          <div class="arc-marquee"><div class="arc-marquee-inner">★ 2P OẲN TÙ TÌ BO5 • LIVE SPECTATOR ★</div></div>
+          ${liveTableBanner}
+          ${endBanner}
+          <div style="display:flex;justify-content:space-around;align-items:center;padding:12px;background:#04030d;color:#fef08a;border:3px solid #facc15;box-shadow:0 0 0 3px #020617;margin-bottom:10px;font-weight:900;">
+            <div style="text-align:center;">
+              <div style="font-size:0.78rem;color:#cbd5e1;">P1: ${esc(pub.p1Name)}</div>
+              <div style="font-size:1.6rem;color:#4ade80;">${pub.p1Score || 0} / ${pub.rpsTarget || 3}</div>
+              <div style="font-size:0.72rem;color:${pub.p1Locked ? '#4ade80' : '#94a3b8'};">${pub.status === 'finished' ? '🏁 DONE' : (pub.p1Locked ? '✅ LOCKED!' : '⏳ PICKING...')}</div>
+            </div>
+            <div style="font-size:1.05rem;color:#facc15;text-align:center;">BO5<br/>VS</div>
+            <div style="text-align:center;">
+              <div style="font-size:0.78rem;color:#cbd5e1;">P2: ${esc(pub.p2Name)}</div>
+              <div style="font-size:1.6rem;color:#fb7185;">${pub.p2Score || 0} / ${pub.rpsTarget || 3}</div>
+              <div style="font-size:0.72rem;color:${pub.p2Locked ? '#4ade80' : '#94a3b8'};">${pub.status === 'finished' ? '🏁 DONE' : (pub.p2Locked ? '✅ LOCKED!' : '⏳ PICKING...')}</div>
+            </div>
           </div>
-          <div style="font-size:1.1rem;">BO5<br/>VS</div>
-          <div style="text-align:center;">
-            <div style="font-size:0.8rem;">👤 ${esc(pub.p2Name)}</div>
-            <div style="font-size:1.5rem;color:#fb7185;">${pub.p2Score || 0} / ${pub.rpsTarget || 3}</div>
-            <div style="font-size:0.74rem;color:${pub.p2Locked ? '#4ade80' : '#94a3b8'};">${pub.status === 'finished' ? '🏁 Xong' : (pub.p2Locked ? '✅ Đã khóa tay!' : '⏳ Đang chọn...')}</div>
+          <div class="arc-status-strip">
+            ${pub.lastP1Pick ? `LAST ROUND: <strong style="color:#4ade80;">${mapRps[pub.lastP1Pick] || ''}</strong> VS <strong style="color:#fb7185;">${mapRps[pub.lastP2Pick] || ''}</strong><br/>` : ''}${esc(pub.lastRoundMsg || 'ĐANG CHỜ 2 TUYỂN THỦ RA TAY...')}
           </div>
-        </div>
-        <div style="text-align:center;padding:8px;background:#f8fafc;border:2px solid #cbd5e1;border-radius:9px;font-weight:800;font-size:0.84rem;margin-bottom:10px;">
-          ${pub.lastP1Pick ? `Hiệp vừa rồi: <strong>${mapRps[pub.lastP1Pick] || ''}</strong> vs <strong>${mapRps[pub.lastP2Pick] || ''}</strong><br/>` : ''}${esc(pub.lastRoundMsg || 'Đang chờ 2 tuyển thủ ra tay...')}
-        </div>
-        <div style="text-align:center;display:flex;gap:8px;justify-content:center;">
-          <button type="button" class="c-btn sm white" onclick="resetRpsMatch('ai');renderArcade2PModal();">🤖 Chơi Với Bot SGU</button>
-          <button type="button" class="c-btn sm coral" onclick="closeArcade2PModal()">🚪 Thoát Xem</button>
+          <div style="text-align:center;display:flex;gap:8px;justify-content:center;">
+            <button type="button" class="arc-px-btn lb sm" onclick="resetRpsMatch('ai');renderArcade2PModal();">🤖 ĐẤU BOT SGU</button>
+            <button type="button" class="arc-px-btn coral sm" onclick="closeArcade2PModal()">🚪 THOÁT XEM</button>
+          </div>
+          <div class="arc-footer-bar"><span>SPECTATOR MODE</span><span class="arc-blink" style="color:#4ade80;">LIVE FEED</span></div>
         </div>
       `;
     }
@@ -19212,69 +19498,87 @@ function renderArcade2PModal() {
 
   // ==================== PLAYER VIEW (2P REALTIME OR VS AI BOT) ====================
   const inviteBar = (peers.length && !(isOtherMatchLive && pub.status === 'playing'))
-    ? `<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:8px;padding:6px 8px;background:#f0fdf4;border:2px solid #16a34a;border-radius:9px;font-size:0.74rem;font-weight:800;">
-        <span>🌐 Rủ đồng đội chơi chung:</span>
-        ${peers.map(rp => `<button type="button" class="c-btn sm mint" style="padding:2px 8px;font-size:0.72rem;" onclick="invitePeerArcade('${esc(rp.handle)}','${arcadeState.tab}')">⚔️ ${esc(rp.displayName.split(' ').slice(-1)[0])}</button>`).join('')}
+    ? `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;padding:6px 8px;background:#0b1f17;border:2px solid #4ade80;font-size:0.73rem;font-weight:900;color:#86efac;">
+        <span>🌐 RỦ 2P REALTIME:</span>
+        ${peers.map(rp => `<button type="button" class="arc-px-btn mint sm" style="padding:3px 8px !important;font-size:0.7rem !important;" onclick="invitePeerArcade('${esc(rp.handle)}','${arcadeState.tab}')">⚔️ ${esc(rp.displayName.split(' ').slice(-1)[0])}</button>`).join('')}
       </div>`
     : '';
 
   const tabsHtml = `
     ${liveTableBanner}
     <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
-      <button type="button" class="c-btn sm ${arcadeState.tab === 'caro' ? 'blue' : 'white'}" onclick="arcadeState.tab='caro';renderArcade2PModal();">❌⭕ Cờ Caro (5 ô thắng)</button>
-      <button type="button" class="c-btn sm ${arcadeState.tab === 'rps' ? 'coral' : 'white'}" onclick="arcadeState.tab='rps';renderArcade2PModal();">✊✋✌️ Oẳn Tù Tì BO5</button>
-      <button type="button" class="c-btn sm white" style="margin-left:auto;" onclick="resetCaroBoard('ai');resetRpsMatch('ai');arcadeState.tab='caro';renderArcade2PModal();">🤖 Chơi Với Bot SGU</button>
+      <button type="button" class="arc-px-btn sm ${arcadeState.tab === 'caro' ? 'start' : 'back'}" onclick="arcadeState.tab='caro';renderArcade2PModal();">❌⭕ CỜ CARO</button>
+      <button type="button" class="arc-px-btn sm ${arcadeState.tab === 'rps' ? 'coral' : 'back'}" onclick="arcadeState.tab='rps';renderArcade2PModal();">✊✋✌️ OẲN TÙ TÌ BO5</button>
+      <button type="button" class="arc-px-btn sm lb" style="margin-left:auto;" onclick="resetCaroBoard('ai');resetRpsMatch('ai');arcadeState.tab='caro';renderArcade2PModal();">🤖 BOT SGU</button>
     </div>
     ${inviteBar}
   `;
 
   if (arcadeState.tab === 'caro') {
     const endBanner = arcadeState.winner
-      ? `<div style="margin:6px 0 8px;padding:10px;background:linear-gradient(135deg,#fef08a,#fde047);border:3px solid #17152e;border-radius:12px;text-align:center;box-shadow:0 4px 0 #17152e;">
-          <div style="font-size:1.05rem;font-weight:900;color:#b91c1c;">🏁 VÁN CHƠI KẾT THÚC!!</div>
-          <div style="font-size:0.88rem;font-weight:900;color:#17152e;margin-top:2px;">${arcadeState.winner === 'DRAW' ? '🤝 HÒA CỜ! Bàn cờ đã kín!' : (arcadeState.winner === arcadeState.myMark ? '🏆 CHÚC MỪNG BẠN ĐÃ CHIẾN THẮNG CỜ CARO 5 Ô!' : `😎 ${esc(arcadeState.oppName)} ĐÃ CHIẾN THẮNG!`)}</div>
+      ? `<div class="arc-result-box" style="margin:6px 0 8px;border-color:#facc15;">
+          <div style="font-size:1.02rem;color:#fb7185;letter-spacing:1px;">🏁 GAME OVER • VÁN CHƠI KẾT THÚC!!</div>
+          <div style="font-size:0.86rem;color:#fef08a;margin-top:3px;">${arcadeState.winner === 'DRAW' ? '🤝 HÒA CỜ! BÀN CỜ ĐÃ KÍN!' : (arcadeState.winner === arcadeState.myMark ? '🏆 YOU WIN • CHIẾN THẮNG CỜ CARO 5 Ô!' : `😎 ${esc(arcadeState.oppName)} CHIẾN THẮNG!`)}</div>
         </div>`
       : '';
     const statusTxt = arcadeState.winner
       ? ''
-      : `<div style="text-align:center;font-weight:900;font-size:0.86rem;margin-bottom:7px;color:#1e3a8a;">${arcadeState.turn === arcadeState.myMark ? `🟢 Tới lượt BẠN (${arcadeState.myMark})` : `⏳ Đang chờ ${esc(arcadeState.oppName)} (${arcadeState.turn})...`}</div>`;
+      : `<div class="arc-hud-bar" style="justify-content:center;">${arcadeState.turn === arcadeState.myMark ? `<span style="color:#4ade80;">▶ TỚI LƯỢT BẠN (${arcadeState.myMark})</span>` : `<span style="color:#facc15;">⏳ CHỜ ${esc(arcadeState.oppName)} (${arcadeState.turn})...</span>`}</div>`;
 
     box.innerHTML = `
-      ${tabsHtml}
-      ${endBanner}
-      ${statusTxt}
-      <div style="display:grid;grid-template-columns:repeat(11,1fr);gap:2px;max-width:352px;margin:0 auto 9px;background:#78350f;padding:4px;border:3px solid #17152e;border-radius:8px;">
-        ${arcadeState.board.map((v, i) => {
-          const isWin = arcadeState.winCells.includes(i);
-          const isLast = i === arcadeState.lastMoveIdx;
-          return `<button type="button" onclick="clickCaroCell(${i})" style="aspect-ratio:1;border:1px solid ${isLast ? '#ef4444' : '#d97706'};background:${isWin ? '#fef08a' : (isLast ? '#fde68a' : '#fef3c7')};font-weight:900;font-size:0.85rem;color:${v === 'X' ? '#dc2626' : '#2563eb'};cursor:pointer;padding:0;">${v}</button>`;
-        }).join('')}
-      </div>
-      <div style="text-align:center;display:flex;gap:8px;justify-content:center;">
-        <button type="button" class="c-btn sm mint" onclick="rematchPvpArcade()">🔁 Đấu Ván Mới</button>
+      <div class="arc-cabinet">
+        <div class="arc-marquee"><div class="arc-marquee-inner">★ 2P ARCADE CABINET • CỜ CARO 11×11 ★</div></div>
+        ${tabsHtml}
+        ${endBanner}
+        ${statusTxt}
+        <div class="arc-caro-grid">
+          ${arcadeState.board.map((v, i) => {
+            const isWin = arcadeState.winCells.includes(i);
+            const isLast = i === arcadeState.lastMoveIdx;
+            return `<button type="button" onclick="clickCaroCell(${i})" class="arc-caro-cell ${isWin ? 'win' : (isLast ? 'last' : '')}" style="color:${v === 'X' ? '#fb7185' : '#38bdf8'};">${v}</button>`;
+          }).join('')}
+        </div>
+        <div style="text-align:center;display:flex;gap:8px;justify-content:center;">
+          <button type="button" class="arc-px-btn mint sm" onclick="rematchPvpArcade()">▶ ĐẤU VÁN MỚI</button>
+        </div>
+        <div class="arc-footer-bar"><span>5-IN-A-ROW</span><span style="color:#38bdf8;">${arcadeState.mode === 'pvp' ? '2P REALTIME' : 'VS AI BOT'}</span><span class="arc-blink" style="color:#facc15;">INSERT 0 XU</span></div>
       </div>
     `;
   } else {
     const endBanner = arcadeState.rpsFinished
-      ? `<div style="margin:6px 0 9px;padding:11px;background:linear-gradient(135deg,#fef08a,#fde047);border:3px solid #17152e;border-radius:12px;text-align:center;box-shadow:0 4px 0 #17152e;">
-          <div style="font-size:1.06rem;font-weight:900;color:#b91c1c;">🏁 VÁN CHƠI KẾT THÚC!! (BO5)</div>
-          <div style="font-size:0.9rem;font-weight:900;color:#17152e;margin-top:3px;">🏆 ${esc(arcadeState.rpsWinnerName)} THẮNG CHUNG CUỘC (${arcadeState.rpsMe} – ${arcadeState.rpsOpp})!</div>
-          <button type="button" class="c-btn sm mint" style="margin-top:7px;" onclick="rematchPvpArcade()">🔁 Chơi Lại Trận BO5 Mới</button>
+      ? `<div class="arc-result-box" style="margin:6px 0 9px;border-color:#facc15;">
+          <div style="font-size:1.04rem;color:#fb7185;letter-spacing:1px;">🏁 GAME OVER • VÁN CHƠI KẾT THÚC!! (BO5)</div>
+          <div style="font-size:0.88rem;color:#fef08a;margin-top:3px;">🏆 ${esc(arcadeState.rpsWinnerName)} THẮNG CHUNG CUỘC (${arcadeState.rpsMe} – ${arcadeState.rpsOpp})!</div>
+          <button type="button" class="arc-px-btn start sm" style="margin-top:8px;" onclick="rematchPvpArcade()">▶ CHƠI LẠI TRẬN BO5</button>
         </div>`
       : '';
+    const mePips = Array.from({ length: arcadeState.rpsTarget }, (_, k) => `<span style="display:inline-block;width:12px;height:12px;margin:0 2px;border:2px solid #020617;background:${k < arcadeState.rpsMe ? '#4ade80' : '#1e293b'};"></span>`).join('');
+    const oppPips = Array.from({ length: arcadeState.rpsTarget }, (_, k) => `<span style="display:inline-block;width:12px;height:12px;margin:0 2px;border:2px solid #020617;background:${k < arcadeState.rpsOpp ? '#fb7185' : '#1e293b'};"></span>`).join('');
     box.innerHTML = `
-      ${tabsHtml}
-      ${endBanner}
-      <div style="display:flex;justify-content:space-around;align-items:center;padding:10px;background:#0f172a;color:#fef08a;border:3px solid #facc15;border-radius:12px;margin-bottom:10px;font-weight:900;">
-        <div>👤 BẠN: <span style="font-size:1.3rem;color:#4ade80;">${arcadeState.rpsMe}</span>/${arcadeState.rpsTarget}</div>
-        <div style="font-size:1.0rem;">BO5 VS</div>
-        <div>🎮 ${esc(arcadeState.oppName)}: <span style="font-size:1.3rem;color:#fb7185;">${arcadeState.rpsOpp}</span>/${arcadeState.rpsTarget}</div>
-      </div>
-      <div style="text-align:center;font-weight:900;font-size:0.86rem;margin-bottom:10px;min-height:24px;">${arcadeState.rpsMsg || 'Chạm 3 điểm trước sẽ thắng chung cuộc! Chọn ✊ / ✋ / ✌️:'}</div>
-      <div style="display:flex;justify-content:center;gap:10px;">
-        <button type="button" class="c-btn coral" style="font-size:1.05rem;padding:10px 18px;" ${arcadeState.rpsFinished ? 'disabled' : ''} onclick="pickRpsMove('rock')">✊ Búa</button>
-        <button type="button" class="c-btn blue" style="font-size:1.05rem;padding:10px 18px;" ${arcadeState.rpsFinished ? 'disabled' : ''} onclick="pickRpsMove('paper')">✋ Bao</button>
-        <button type="button" class="c-btn mint" style="font-size:1.05rem;padding:10px 18px;" ${arcadeState.rpsFinished ? 'disabled' : ''} onclick="pickRpsMove('scissors')">✌️ Kéo</button>
+      <div class="arc-cabinet">
+        <div class="arc-marquee"><div class="arc-marquee-inner">★ 2P ARCADE CABINET • OẲN TÙ TÌ BO5 ★</div></div>
+        ${tabsHtml}
+        ${endBanner}
+        <div style="display:flex;justify-content:space-around;align-items:center;padding:10px;background:#04030d;color:#fef08a;border:3px solid #facc15;box-shadow:0 0 0 3px #020617;margin-bottom:10px;font-weight:900;">
+          <div style="text-align:center;">
+            <div style="font-size:0.78rem;color:#86efac;">P1: BẠN</div>
+            <div style="font-size:1.45rem;color:#4ade80;">${arcadeState.rpsMe} / ${arcadeState.rpsTarget}</div>
+            <div style="margin-top:3px;">${mePips}</div>
+          </div>
+          <div style="font-size:1.05rem;color:#facc15;text-align:center;">BO5<br/>VS</div>
+          <div style="text-align:center;">
+            <div style="font-size:0.78rem;color:#fda4af;">P2: ${esc(arcadeState.oppName)}</div>
+            <div style="font-size:1.45rem;color:#fb7185;">${arcadeState.rpsOpp} / ${arcadeState.rpsTarget}</div>
+            <div style="margin-top:3px;">${oppPips}</div>
+          </div>
+        </div>
+        <div class="arc-status-strip">${arcadeState.rpsMsg || 'CHẠM 3 ĐIỂM TRƯỚC THẮNG CHUNG CUỘC! CHỌN ✊ / ✋ / ✌️:'}</div>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="arc-px-btn coral" style="font-size:1rem;padding:10px 18px;" ${arcadeState.rpsFinished ? 'disabled' : ''} onclick="pickRpsMove('rock')">✊ BÚA</button>
+          <button type="button" class="arc-px-btn lb" style="font-size:1rem;padding:10px 18px;" ${arcadeState.rpsFinished ? 'disabled' : ''} onclick="pickRpsMove('paper')">✋ BAO</button>
+          <button type="button" class="arc-px-btn mint" style="font-size:1rem;padding:10px 18px;" ${arcadeState.rpsFinished ? 'disabled' : ''} onclick="pickRpsMove('scissors')">✌️ KÉO</button>
+        </div>
+        <div class="arc-footer-bar"><span>FIRST TO 3 WINS</span><span style="color:#38bdf8;">${arcadeState.mode === 'pvp' ? '2P REALTIME' : 'VS AI BOT'}</span><span class="arc-blink" style="color:#facc15;">FIGHT!</span></div>
       </div>
     `;
   }
@@ -19481,7 +19785,9 @@ function getArcadePixelIconSvg(kind) {
     shoot: `<svg viewBox="0 0 16 16" width="60" height="60" shape-rendering="crispEdges"><rect x="5" y="2" width="6" height="7" fill="#ef4444"/><rect x="4" y="3" width="8" height="5" fill="#f43f5e"/><rect x="6" y="3" width="2" height="2" fill="#ffffff"/><rect x="7" y="9" width="2" height="5" fill="#cbd5e1"/><rect x="1" y="5" width="4" height="2" fill="#facc15"/><rect x="11" y="5" width="4" height="2" fill="#facc15"/></svg>`,
     hoops: `<svg viewBox="0 0 16 16" width="60" height="60" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="7" fill="#e2e8f0"/><rect x="5" y="4" width="6" height="4" fill="#ef4444"/><rect x="4" y="8" width="8" height="2" fill="#f97316"/><rect x="5" y="10" width="1" height="4" fill="#ffffff"/><rect x="8" y="10" width="1" height="4" fill="#ffffff"/><rect x="10" y="10" width="1" height="4" fill="#ffffff"/><rect x="6" y="11" width="4" height="4" fill="#ea580c"/></svg>`,
     punch: `<svg viewBox="0 0 16 16" width="60" height="60" shape-rendering="crispEdges"><rect x="3" y="4" width="10" height="8" fill="#dc2626"/><rect x="2" y="6" width="12" height="5" fill="#ef4444"/><rect x="4" y="5" width="4" height="2" fill="#fca5a5"/><rect x="4" y="12" width="8" height="3" fill="#facc15"/><rect x="1" y="1" width="3" height="2" fill="#fef08a"/><rect x="12" y="1" width="3" height="2" fill="#fef08a"/></svg>`,
-    dance: `<svg viewBox="0 0 16 16" width="60" height="60" shape-rendering="crispEdges"><rect x="2" y="6" width="3" height="3" fill="#ec4899"/><rect x="5" y="10" width="3" height="3" fill="#38bdf8"/><rect x="8" y="3" width="3" height="3" fill="#4ade80"/><rect x="11" y="6" width="3" height="3" fill="#facc15"/><rect x="6" y="6" width="4" height="4" fill="#ffffff"/></svg>`
+    dance: `<svg viewBox="0 0 16 16" width="60" height="60" shape-rendering="crispEdges"><rect x="2" y="6" width="3" height="3" fill="#ec4899"/><rect x="5" y="10" width="3" height="3" fill="#38bdf8"/><rect x="8" y="3" width="3" height="3" fill="#4ade80"/><rect x="11" y="6" width="3" height="3" fill="#facc15"/><rect x="6" y="6" width="4" height="4" fill="#ffffff"/></svg>`,
+    swan:  `<svg viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges"><rect x="1" y="12" width="14" height="3" fill="#0284c7"/><rect x="2" y="13" width="4" height="1" fill="#7dd3fc"/><rect x="9" y="13" width="5" height="1" fill="#7dd3fc"/><rect x="3" y="8" width="9" height="4" fill="#ffffff"/><rect x="4" y="9" width="6" height="2" fill="#e0f2fe"/><rect x="10" y="3" width="2" height="6" fill="#ffffff"/><rect x="9" y="2" width="4" height="3" fill="#ffffff"/><rect x="11" y="3" width="1" height="1" fill="#020617"/><rect x="13" y="3" width="2" height="2" fill="#f97316"/><rect x="10" y="6" width="2" height="1" fill="#ec4899"/></svg>`,
+    bumper:`<svg viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges"><rect x="11" y="1" width="1" height="5" fill="#cbd5e1"/><rect x="10" y="0" width="3" height="2" fill="#facc15"/><rect x="4" y="5" width="7" height="4" fill="#38bdf8"/><rect x="2" y="8" width="12" height="4" fill="#ef4444"/><rect x="3" y="9" width="10" height="2" fill="#facc15"/><rect x="1" y="11" width="14" height="3" fill="#1e293b"/><rect x="2" y="12" width="12" height="1" fill="#64748b"/><rect x="13" y="9" width="2" height="2" fill="#fef08a"/></svg>`
   };
   return svgs[kind] || svgs.mole;
 }
@@ -19691,21 +19997,36 @@ function openSwanConfirmModal() {
   if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
   const titleEl = document.getElementById('park-game-title');
   const box = document.getElementById('park-game-body');
-  if (titleEl) titleEl.textContent = '🦢 Bến Thuyền Đạp Vịt Thiên Nga';
+  if (titleEl) titleEl.textContent = '🦢 ĐẠP VỊT THIÊN NGA • ARCADE 16-BIT';
   if (!box) { enterFreeSwanMode(); return; }
+  const hasPet = (typeof save !== 'undefined' && save && save.activePet && save.activePet !== 'bird');
   box.innerHTML = `
-    <div style="text-align:center;padding:10px 6px;">
-      <div style="font-size:3rem;margin-bottom:6px;">🦢🌊</div>
-      <div style="font-weight:900;font-size:1.0rem;color:#0369a1;margin-bottom:6px;">Xác nhận xuống hồ Đạp Vịt Thiên Nga tự do?</div>
-      <div style="font-size:0.82rem;color:#334155;font-weight:700;line-height:1.5;margin-bottom:14px;">
-        • Bạn sẽ cưỡi trên Thuyền Thiên Nga và dùng <strong>W A S D / Mũi tên / Joystick</strong> tự do bơi khắp Hồ Tây Nam!<br/>
-        • Đồng đội ở ngoài sẽ nhìn thấy bạn lượn trên hồ trực tiếp!<br/>
-        • Bấm phím <strong>[Q]</strong> (hoặc nút trên màn hình) để <strong>bơi về bờ</strong> bất cứ lúc nào!
+    <div class="arc-cabinet" style="text-align:center;">
+      <div class="arc-marquee"><div class="arc-marquee-inner">★ SGU LAGOON • SWAN BOAT 16-BIT ★</div></div>
+      <div class="arc-float" style="margin:6px 0 2px;">${getArcadePixelIconSvg('swan')}</div>
+      <div class="arc-title-px">THUYỀN ĐẠP VỊT TỰ DO</div>
+      <div class="arc-blink" style="font-size:0.78rem;font-weight:900;color:#38bdf8;letter-spacing:2px;margin-bottom:9px;">
+        — FREE CRUISE • PRESS START TO BOARD —
       </div>
-      <div style="display:flex;gap:10px;justify-content:center;">
-        <button type="button" class="c-btn mint" onclick="closeParkMiniGame();enterFreeSwanMode();">🦢 Xác Nhận Lên Vịt!</button>
-        <button type="button" class="c-btn white" onclick="closeParkMiniGame();">✕ Để Sau</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:380px;margin:0 auto 10px;">
+        <div style="background:#0f172a;border:2px solid #38bdf8;padding:6px;">
+          <div style="font-size:0.64rem;color:#7dd3fc;letter-spacing:1px;">ĐIỀU KHIỂN</div>
+          <div style="font-size:0.86rem;font-weight:900;color:#ffffff;">W A S D / MŨI TÊN</div>
+        </div>
+        <div style="background:#0f172a;border:2px solid #facc15;padding:6px;">
+          <div style="font-size:0.64rem;color:#fef08a;letter-spacing:1px;">CẬP BẾN VỀ BỜ</div>
+          <div style="font-size:0.86rem;font-weight:900;color:#facc15;">BẤM PHÍM [Q]</div>
+        </div>
       </div>
+      <div style="font-size:0.76rem;color:#cbd5e1;font-weight:700;max-width:400px;margin:0 auto 13px;padding:7px 9px;background:#110d24;border:2px solid #334155;line-height:1.5;text-align:left;">
+        • Tự do đạp vịt lượn khắp <strong>Hồ Thiên Nga Tây Nam</strong> — đồng đội bên ngoài nhìn thấy trực tiếp!<br/>
+        ${hasPet ? '• 🐾 <strong>Thú cưng của bạn</strong> sẽ nhảy lên ngồi cùng trên thuyền vịt!<br/>' : ''}• Bấm phím <strong>[Q]</strong> (hoặc nút trên màn hình) để bơi về bến an toàn bất cứ lúc nào!
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="arc-px-btn start" onclick="closeParkMiniGame();enterFreeSwanMode();">▶ LÊN THUYỀN VỊT!</button>
+        <button type="button" class="arc-px-btn back" onclick="closeParkMiniGame();">◀ ĐỂ SAU</button>
+      </div>
+      <div class="arc-footer-bar"><span>FREE WATER RIDE</span><span style="color:#38bdf8;">REALTIME SYNC</span><span class="arc-blink" style="color:#4ade80;">READY</span></div>
     </div>
   `;
   if (typeof openModal === 'function') openModal('modal-park-game');
@@ -19876,26 +20197,35 @@ function openBumperConfirmModal() {
   if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
   const titleEl = document.getElementById('park-game-title');
   const box = document.getElementById('park-game-body');
-  if (titleEl) titleEl.textContent = '🚗 Sân Xe Điện Đụng SGU Land (12×7)';
+  if (titleEl) titleEl.textContent = '🚗 XE ĐIỆN ĐỤNG 12×7 • ARCADE 16-BIT';
   if (!box) { enterFreeBumperMode(); return; }
   const taken = getPeerBumperDriversMap();
   const freeCars = BUMPER_FLEET.filter(c => !taken[c.id]);
+  const hasPet = (typeof save !== 'undefined' && save && save.activePet && save.activePet !== 'bird');
   box.innerHTML = `
-    <div style="text-align:center;padding:8px 6px;">
-      <div style="font-size:2.9rem;margin-bottom:6px;">🚗⚡💥</div>
-      <div style="font-weight:900;font-size:1.0rem;color:#1e3a8a;margin-bottom:6px;">Xác nhận vào bãi lấy xe điện đụng?</div>
-      <div style="font-size:0.81rem;color:#334155;font-weight:700;line-height:1.5;margin-bottom:10px;">
-        • Chọn lấy 1 trong <strong>4 chiếc xe có sẵn</strong> ngay trong bãi (còn trống <strong>${freeCars.length}/4 xe</strong>)!<br/>
-        • Lái tự do bằng <strong>W A S D / Mũi tên</strong> đụng các xe khác bắn tia lửa <strong>BOING!!</strong><br/>
-        • Bấm phím <strong>[Q]</strong> để lái xe ra khỏi bãi &amp; trả xe về chỗ!
+    <div class="arc-cabinet" style="text-align:center;">
+      <div class="arc-marquee"><div class="arc-marquee-inner">★ BUMPER CAR ARENA 12×7 • SELECT CAR ★</div></div>
+      <div class="arc-float" style="margin:4px 0 2px;">${getArcadePixelIconSvg('bumper')}</div>
+      <div class="arc-title-px">CHỌN XE ĐIỆN TRONG BÃI</div>
+      <div class="arc-blink" style="font-size:0.78rem;font-weight:900;color:#4ade80;letter-spacing:2px;margin-bottom:8px;">
+        — AVAILABLE CARS: ${freeCars.length} / 4 • INSERT 0 XU —
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:12px;">
+      <div style="font-size:0.75rem;color:#cbd5e1;font-weight:700;max-width:406px;margin:0 auto 10px;padding:7px 9px;background:#110d24;border:2px solid #334155;line-height:1.45;text-align:left;">
+        • Lấy trực tiếp 1 trong <strong>4 chiếc xe thật</strong> đang đỗ trong sân — lái tự do bằng <strong>W A S D / Mũi tên</strong> đụng xe bắn tia lửa <strong>BOING!!</strong><br/>
+        ${hasPet ? '• 🐾 <strong>Thú cưng của bạn</strong> sẽ ngồi chung xe điện đụng cực chất!<br/>' : ''}• Bấm phím <strong>[Q]</strong> để trả xe lại bãi và bước ra ngoài!
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:410px;margin:0 auto 12px;">
         ${BUMPER_FLEET.map(c => {
           const occ = taken[c.id];
-          return `<button type="button" class="c-btn sm" style="background:${occ ? '#94a3b8' : c.col};color:#fff;font-size:0.78rem;" ${occ ? 'disabled' : ''} onclick="closeParkMiniGame();enterFreeBumperMode(${c.id});">🚗 ${c.name}${occ ? ` (${esc(occ.displayName.split(' ').slice(-1)[0])})` : ''}</button>`;
+          const textCol = c.id === 2 || c.id === 3 ? '#020617' : '#ffffff';
+          return `<button type="button" class="arc-px-btn sm" style="background:${occ ? '#334155' : c.col};color:${occ ? '#94a3b8' : textCol};box-shadow:inset 3px 3px 0 rgba(255,255,255,0.3),inset -3px -3px 0 rgba(0,0,0,0.35),0 4px 0 #020617;padding:9px 8px !important;opacity:${occ ? 0.65 : 1};" ${occ ? 'disabled' : ''} onclick="closeParkMiniGame();enterFreeBumperMode(${c.id});">🚗 ${c.name}<br/><span style="font-size:0.66rem;opacity:0.9;">${occ ? `🔒 ${esc(occ.displayName.split(' ').slice(-1)[0])}` : '▶ CLICK LÁI NGAY'}</span></button>`;
         }).join('')}
       </div>
-      <button type="button" class="c-btn sm white" onclick="closeParkMiniGame();">✕ Hủy</button>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        ${freeCars.length ? `<button type="button" class="arc-px-btn start" onclick="closeParkMiniGame();enterFreeBumperMode(${freeCars[0].id});">▶ LÁI NHANH XE TRỐNG!</button>` : ''}
+        <button type="button" class="arc-px-btn back" onclick="closeParkMiniGame();">◀ HỦY</button>
+      </div>
+      <div class="arc-footer-bar"><span>ARENA 12×7</span><span style="color:#facc15;">[Q] EXIT RINK</span><span class="arc-blink" style="color:#4ade80;">FREE PLAY</span></div>
     </div>
   `;
   if (typeof openModal === 'function') openModal('modal-park-game');
