@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.13.0';
+  const APP_VERSION = '0.13.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.13.1',
+      date: '04/12/2026',
+      title: '🎢 Sắp Xếp Chiều Sâu 3D Chuẩn Cho Đường Ray Tàu Lượn 1P (Cây, Đèn Điện & NPC Không Còn Đè Lên Đường Ray)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: '🎢 Đưa toàn bộ đoạn đường ray tàu lượn trên cao, đường ray đôi cận cảnh & đoàn tàu 4 toa từ xa vào chung hàng đợi sắp xếp chiều sâu 3D (`drawList`) có tính độ cao camera (`_sortD`): cây cối, cột đèn điện, NPC và công trình ở phía sau hoặc dưới gầm đường ray nay luôn nằm gọn PHÍA SAU đường ray, đồng thời các toa tàu vẫn nằm chuẩn phía trên mặt ray!' }
+      ]
+    },
     {
       version: '0.13.0',
       date: '04/12/2026',
       title: '🎬 Ra Mắt Rạp Chiếu Phim SGU Cinema (Watch Party Đồng Bộ Real-Time) + Cân Bằng Ánh Sáng Aura Ban Đêm Dịu Mắt!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: '🎬 Thêm công trình [🎬 SGU CINEMA] phong cách Art-Deco cổ điển ngay quảng trường trung tâm SGU Land (bên cạnh Bar Club) dẫn vào Phòng Chiếu Phim riêng (Zone 92) với màn chiếu lớn, máy chiếu luồng sáng, quầy bắp nước & 3 dãy ghế nhung đỏ (đi vào ghế nhân vật tự ngồi xem phim cùng bạn bè)!' },
         { tag: 'MỚI', text: '🍿 Tích hợp trọn bộ Watch Party Đồng Bộ Real-Time: dán link YouTube, video MP4/WebM trực tiếp, stream HLS (.m3u8), Google Drive/Vimeo hoặc chọn phim mẫu — đồng bộ Play/Pause/Tua/Tốc độ tức thì theo thời gian thực giữa mọi thành viên trong phòng (tự bù lệch đồng hồ & tự bắt nhịp khi vào trễ), kèm Hàng Đợi Playlist chung, công tắc Host-Only/Mở quyền chung, thả cảm xúc bay (😂🔥❤️😮👏🍿) và Chat trực tiếp trong rạp!' },

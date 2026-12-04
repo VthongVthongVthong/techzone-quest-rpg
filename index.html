@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.13.0-mx97gnm0" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.13.0-mx97gnm0" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.13.0-mx97gnm0" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.13.0-mx97gnm0" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.13.0-mx97gnm0" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.13.0-mx97gnm0" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.13.0-mx97gnm0" />
+  <link rel="manifest" href="./manifest.json?v=0.13.1-mx97n307" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.13.1-mx97n307" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.13.1-mx97n307" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.13.1-mx97n307" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.13.1-mx97n307" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.13.1-mx97n307" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.13.1-mx97n307" />
   <script>
-    window.APP_BUILD_ID = "0.13.0-mx97gnm0";
+    window.APP_BUILD_ID = "0.13.1-mx97n307";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3158,17 +3158,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.13.0-mx97gnm0 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.13.1-mx97n307 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.13.0-mx97gnm0"></script>
-<script src="./courses_data.js?v=0.13.0-mx97gnm0"></script>
-<script src="./exam_bank.js?v=0.13.0-mx97gnm0"></script>
-<script src="./member_db_guides.js?v=0.13.0-mx97gnm0"></script>
-<script src="./code_previews.js?v=0.13.0-mx97gnm0"></script>
-<script src="./changelog_data.js?v=0.13.0-mx97gnm0"></script>
-<script src="./world_map_ui.js?v=0.13.0-mx97gnm0"></script>
-<script src="./locate_files.js?v=0.13.0-mx97gnm0"></script>
-<script src="./cloze_bank.js?v=0.13.0-mx97gnm0"></script>
+<script src="./config.js?v=0.13.1-mx97n307"></script>
+<script src="./courses_data.js?v=0.13.1-mx97n307"></script>
+<script src="./exam_bank.js?v=0.13.1-mx97n307"></script>
+<script src="./member_db_guides.js?v=0.13.1-mx97n307"></script>
+<script src="./code_previews.js?v=0.13.1-mx97n307"></script>
+<script src="./changelog_data.js?v=0.13.1-mx97n307"></script>
+<script src="./world_map_ui.js?v=0.13.1-mx97n307"></script>
+<script src="./locate_files.js?v=0.13.1-mx97n307"></script>
+<script src="./cloze_bank.js?v=0.13.1-mx97n307"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -24213,49 +24213,70 @@ function drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, opts = {}
   // 2. TRUE SNES MODE-7 FLOOR TEXTURED PIXEL-FOR-PIXEL FROM ORIGINAL ZONE_TILES[95]!
   _fpvDrawMode7Floor(ctx, z, W, H, cam, hy, tickNow);
 
-  // 3. Real Elevated Perimeter Roller Coaster Track + Moving 4-Car Train in 3D Sky!
+  // 3. Collect ALL Real 16-Bit Original Renderables + 3D Depth-Sorted Roller Coaster Track & Cars!
+  // True 3D depth helper: ground props underneath elevated coaster tracks sort BEHIND the track!
+  const _sortD = (fwd, wz) => {
+    const below = Math.max(0, cam.z - wz);
+    return Math.hypot(fwd, below * 0.85);
+  };
+  const drawList = [];
+
+  // 3A. Elevated Perimeter Roller Coaster Track + Close-Up Twin Rails + Background 4-Car Train (Depth-Sorted!)
   if (opts.drawCoasterTrack !== false && typeof ensureCoasterLut === 'function') {
     const { pts } = ensureCoasterLut();
-    ctx.save();
-    ctx.beginPath();
-    let prev = null;
-    for (let i = 0; i <= pts.length; i += 3) {
-      const pt = pts[i % pts.length];
-      const pr = _fpvProject(pt.x, pt.y, pt.elev / 12, cam, W, hy, 1.0);
-      if (pr && prev && Math.abs(pr.sx - prev.sx) < W * 0.7) {
-        ctx.moveTo(Math.round(prev.sx), Math.round(prev.sy));
-        ctx.lineTo(Math.round(pr.sx), Math.round(pr.sy));
+    const isRidingCoaster = Boolean(opts.activeRideKind === 'coaster_station' && typeof opts.coasterMyU === 'number');
+    const nPts = pts.length;
+    for (let i = 0; i < nPts; i += 2) {
+      if (isRidingCoaster) {
+        const segU = (i + 1) / nPts;
+        const wrapDist = Math.abs((((segU - opts.coasterMyU + 0.5) % 1) + 1) % 1 - 0.5);
+        if (wrapDist < 0.084) continue; // covered by high-detail close-up twin rails below!
       }
-      prev = pr;
+      const ptA = pts[i];
+      const ptB = pts[(i + 2) % nPts];
+      const wzA = ptA.elev / 12, wzB = ptB.elev / 12;
+      const prA = _fpvProject(ptA.x, ptA.y, wzA, cam, W, hy, 0.75);
+      const prB = _fpvProject(ptB.x, ptB.y, wzB, cam, W, hy, 0.75);
+      if (!prA || !prB || Math.abs(prB.sx - prA.sx) >= W * 0.75) continue;
+      if ((prA.sx < -160 && prB.sx < -160) || (prA.sx > W + 160 && prB.sx > W + 160)) continue;
+      drawList.push({
+        type: 'coaster_seg',
+        sortD: _sortD((prA.fwd + prB.fwd) * 0.5, (wzA + wzB) * 0.5),
+        a: prA,
+        b: prB
+      });
     }
-    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 7; ctx.stroke();
-    ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 4; ctx.stroke();
-    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.stroke();
 
-    if (opts.activeRideKind === 'coaster_station' && typeof opts.coasterMyU === 'number' && typeof sampleCoasterAt === 'function') {
-      // Draw Heavy Red/Gold Coaster Track UNDERNEATH all coaster cars (both ahead & behind when looking 360°!)
-      const drawCloseRail = (dirSign) => {
+    if (isRidingCoaster && typeof sampleCoasterAt === 'function') {
+      // Push High-Detail Twin Red/Gold Coaster Rails (both ahead & behind when looking 360°) into drawList
+      // so trees, street lamps, NPCs & buildings behind/under the track NEVER draw over the rails!
+      const pushCloseRail = (dirSign) => {
         const railPts = [];
-        for (let k = 18; k >= 1; k--) {
-          const pk = sampleCoasterAt(opts.coasterMyU + dirSign * k * 0.005);
-          const pr = _fpvProject(pk.x, pk.y, pk.elev / 12, cam, W, hy, 0.35);
-          if (pr) railPts.push(pr);
+        for (let k = 22; k >= 1; k--) {
+          const pk = sampleCoasterAt(opts.coasterMyU + dirSign * k * 0.004);
+          const wz = pk.elev / 12;
+          const pr = _fpvProject(pk.x, pk.y, wz, cam, W, hy, 0.25);
+          if (pr) railPts.push({ pr, wz });
         }
+        const pk0 = sampleCoasterAt(opts.coasterMyU + dirSign * 0.002);
+        const wz0 = pk0.elev / 12;
+        const pr0 = _fpvProject(pk0.x, pk0.y, wz0, cam, W, hy, 0.22);
+        if (pr0) railPts.push({ pr: pr0, wz: wz0 });
         for (let i = 0; i < railPts.length - 1; i++) {
           const a = railPts[i], b = railPts[i + 1];
-          const hwA = a.scale * 0.36, hwB = b.scale * 0.36;
-          ctx.strokeStyle = '#facc15'; ctx.lineWidth = Math.max(1.5, b.scale * 0.08);
-          ctx.beginPath(); ctx.moveTo(b.sx - hwB, b.sy); ctx.lineTo(b.sx + hwB, b.sy); ctx.stroke();
-          ctx.strokeStyle = '#e11d48'; ctx.lineWidth = Math.max(2, b.scale * 0.14);
-          ctx.beginPath();
-          ctx.moveTo(a.sx - hwA, a.sy); ctx.lineTo(b.sx - hwB, b.sy);
-          ctx.moveTo(a.sx + hwA, a.sy); ctx.lineTo(b.sx + hwB, b.sy);
-          ctx.stroke();
+          if (Math.abs(a.pr.sx - b.pr.sx) >= W * 0.9) continue;
+          drawList.push({
+            type: 'coaster_close_seg',
+            sortD: _sortD((a.pr.fwd + b.pr.fwd) * 0.5, (a.wz + b.wz) * 0.5),
+            a: a.pr,
+            b: b.pr
+          });
         }
       };
-      drawCloseRail(1);
-      drawCloseRail(-1);
+      pushCloseRail(1);
+      pushCloseRail(-1);
     }
+
     if (opts.activeRideKind !== 'coaster_station' && typeof sampleCoasterAt === 'function') {
       const sess = typeof PARK_RIDE_SESSIONS !== 'undefined' ? PARK_RIDE_SESSIONS.coaster_station : null;
       const meta = typeof PARK_RIDE_META !== 'undefined' ? PARK_RIDE_META.coaster_station : { durationMs: 18500 };
@@ -24267,18 +24288,18 @@ function drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, opts = {}
       const cCols = ['#facc15', '#38bdf8', '#f472b6', '#4ade80'];
       for (let c = 0; c < 4; c++) {
         const pt = sampleCoasterAt(leadU - c * 0.013);
-        const pr = _fpvProject(pt.x, pt.y, pt.elev / 12, cam, W, hy, 1.4);
-        if (!pr) continue;
-        const cw = Math.max(6, Math.round(pr.scale * 0.9)), ch = Math.max(4, Math.round(pr.scale * 0.5));
-        ctx.fillStyle = '#020617'; ctx.fillRect(Math.round(pr.sx - cw / 2), Math.round(pr.sy - ch), cw, ch);
-        ctx.fillStyle = cCols[c]; ctx.fillRect(Math.round(pr.sx - cw / 2 + 1), Math.round(pr.sy - ch + 1), Math.max(2, cw - 2), Math.max(2, ch - 2));
+        const wz = pt.elev / 12 + 0.05;
+        const pr = _fpvProject(pt.x, pt.y, wz, cam, W, hy, 1.2);
+        if (!pr || pr.sx < -120 || pr.sx > W + 120) continue;
+        drawList.push({
+          type: 'coaster_bg_car',
+          sortD: _sortD(pr.fwd, wz) - 0.25,
+          col: cCols[c],
+          pr
+        });
       }
     }
-    ctx.restore();
   }
-
-  // 4. Collect ALL Real 16-Bit Original Renderables (27 Original Structures + Trees/Lamps + Chú Hề + ALL Friends + Bumper Fleet!)
-  const drawList = [];
 
   // 4A. ALL 27 REAL Structures rendered via ORIGINAL drawStructure()!
   if (z && Array.isArray(z.structures)) {
@@ -24289,7 +24310,7 @@ function drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, opts = {}
       if (opts.skipStructKind === st.kind && Math.hypot(cx - cam.x, cy - cam.y) < 5.5) return;
       const pr = _fpvProject(cx, cy, 0, cam, W, hy, 1.1);
       if (!pr || pr.sx < -260 || pr.sx > W + 260) return;
-      drawList.push({ type: 'struct', fwd: pr.fwd, st, pr });
+      drawList.push({ type: 'struct', sortD: _sortD(pr.fwd, 0.6), st, pr });
     });
   }
 
@@ -24298,13 +24319,13 @@ function drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, opts = {}
     _fpvZoneProps.lamps.forEach(lp => {
       const pr = _fpvProject(lp.x, lp.y, 0, cam, W, hy, 0.85);
       if (pr && pr.fwd < 34 && pr.sx > -60 && pr.sx < W + 60) {
-        drawList.push({ type: 'lamp', fwd: pr.fwd, pr });
+        drawList.push({ type: 'lamp', sortD: _sortD(pr.fwd, 0.4), pr });
       }
     });
     _fpvZoneProps.trees.forEach(tr => {
       const pr = _fpvProject(tr.x, tr.y, 0, cam, W, hy, 1.0);
       if (pr && pr.fwd < 36 && pr.sx > -80 && pr.sx < W + 80) {
-        drawList.push({ type: 'tree', fwd: pr.fwd, pr });
+        drawList.push({ type: 'tree', sortD: _sortD(pr.fwd, 0.4), pr });
       }
     });
   }
@@ -24313,7 +24334,7 @@ function drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, opts = {}
   if (z && Array.isArray(z.npcs)) {
     z.npcs.forEach(n => {
       const pr = _fpvProject(n.x + 0.5, n.y + 0.5, 0, cam, W, hy, 0.7);
-      if (pr && pr.sx > -120 && pr.sx < W + 120) drawList.push({ type: 'npc', fwd: pr.fwd, npc: n, pr });
+      if (pr && pr.sx > -120 && pr.sx < W + 120) drawList.push({ type: 'npc', sortD: _sortD(pr.fwd, 0.4), npc: n, pr });
     });
   }
 
@@ -24345,7 +24366,7 @@ function drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, opts = {}
         const hz = 0.28 + Math.sin(baseG + h * 1.3) * 0.24;
         const pr = _fpvProject(hx, hy3, hz, cam, W, hy, 0.25);
         if (pr && pr.sx > -160 && pr.sx < W + 160) {
-          drawList.push({ type: 'ride_mount', fwd: pr.fwd, kind: 'carousel', seatIdx: h, rp: peerBySeat[h] || null, pr });
+          drawList.push({ type: 'ride_mount', sortD: _sortD(pr.fwd, hz), kind: 'carousel', seatIdx: h, rp: peerBySeat[h] || null, pr });
         }
       }
     } else if (rk === 'ferris_wheel') {
@@ -24365,7 +24386,7 @@ function drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, opts = {}
         const cz3 = 0.7 + ((1 - Math.sin(a)) / 2) * 6.8;
         const pr = _fpvProject(cx3, cy3, cz3, cam, W, hy, 0.25);
         if (pr && pr.sx > -160 && pr.sx < W + 160) {
-          drawList.push({ type: 'ride_mount', fwd: pr.fwd, kind: 'ferris_wheel', seatIdx: c, rp: peerByCab[c] || null, pr });
+          drawList.push({ type: 'ride_mount', sortD: _sortD(pr.fwd, cz3), kind: 'ferris_wheel', seatIdx: c, rp: peerByCab[c] || null, pr });
         }
       }
     } else if (rk === 'coaster_station' && typeof sampleCoasterAt === 'function') {
@@ -24378,9 +24399,10 @@ function drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, opts = {}
       for (let c = 0; c < 4; c++) {
         if (c === myS) continue;
         const pt = sampleCoasterAt(leadU - c * 0.013);
-        const pr = _fpvProject(pt.x, pt.y, pt.elev / 12 + 0.08, cam, W, hy, 0.25);
+        const wz = pt.elev / 12 + 0.08;
+        const pr = _fpvProject(pt.x, pt.y, wz, cam, W, hy, 0.25);
         if (pr && pr.sx > -160 && pr.sx < W + 160) {
-          drawList.push({ type: 'ride_mount', fwd: pr.fwd, kind: 'coaster_station', seatIdx: c, rp: peerBySeat[c] || null, pr });
+          drawList.push({ type: 'ride_mount', sortD: _sortD(pr.fwd, wz) - 0.85, kind: 'coaster_station', seatIdx: c, rp: peerBySeat[c] || null, pr });
         }
       }
     } else if (rk === 'drop_tower') {
@@ -24393,7 +24415,7 @@ function drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, opts = {}
         const dz3 = 0.6 + dt.normH * 12.2;
         const pr = _fpvProject(dx3, dy3, dz3, cam, W, hy, 0.25);
         if (pr && pr.sx > -160 && pr.sx < W + 160) {
-          drawList.push({ type: 'ride_mount', fwd: pr.fwd, kind: 'drop_tower', seatIdx: s, rp: peerBySeat[s] || null, pr });
+          drawList.push({ type: 'ride_mount', sortD: _sortD(pr.fwd, dz3), kind: 'drop_tower', seatIdx: s, rp: peerBySeat[s] || null, pr });
         }
       }
     } else if (rk === 'pirate_ship') {
@@ -24407,7 +24429,7 @@ function drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, opts = {}
         const pz3 = 0.6 + Math.max(0, (1 - Math.cos(ang)) * 3.6 - localX * Math.sin(ang));
         const pr = _fpvProject(px3, py3, pz3, cam, W, hy, 0.25);
         if (pr && pr.sx > -160 && pr.sx < W + 160) {
-          drawList.push({ type: 'ride_mount', fwd: pr.fwd, kind: 'pirate_ship', seatIdx: s, rp: peerBySeat[s] || null, pr });
+          drawList.push({ type: 'ride_mount', sortD: _sortD(pr.fwd, pz3), kind: 'pirate_ship', seatIdx: s, rp: peerBySeat[s] || null, pr });
         }
       }
     }
@@ -24420,26 +24442,61 @@ function drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, opts = {}
       if (typeof isPeerAlive === 'function' && !isPeerAlive(rp)) return;
       const p3 = _fpvGetPeerWorld3D(rp, z, now, tickNow);
       const pr = _fpvProject(p3.x, p3.y, p3.z, cam, W, hy, 0.25);
-      if (pr && pr.sx > -140 && pr.sx < W + 140) drawList.push({ type: 'peer', fwd: pr.fwd, rp, tag: p3.tag, pr });
+      if (pr && pr.sx > -140 && pr.sx < W + 140) drawList.push({ type: 'peer', sortD: _sortD(pr.fwd, p3.z + 0.4), rp, tag: p3.tag, pr });
     });
   }
 
-  // 4E. AI / Parked Bumper Fleet Cars
+  // 4F. AI / Parked Bumper Fleet Cars
   if (typeof BUMPER_FLEET !== 'undefined') {
     const peerDrivers = typeof getPeerBumperDriversMap === 'function' ? getPeerBumperDriversMap() : {};
     const myCarId = window.myFreeBumper ? window.myFreeBumper.carIdx : -1;
     BUMPER_FLEET.forEach(car => {
       if (car.id === myCarId || peerDrivers[car.id]) return;
       const pr = _fpvProject(car.rx, car.ry, 0.05, cam, W, hy, 0.55);
-      if (pr && pr.sx > -140 && pr.sx < W + 140) drawList.push({ type: 'ai_bumper', fwd: pr.fwd, car, pr });
+      if (pr && pr.sx > -140 && pr.sx < W + 140) drawList.push({ type: 'ai_bumper', sortD: _sortD(pr.fwd, 0.35), car, pr });
     });
   }
 
-  // 5. Painter's Algorithm Sort FAR -> NEAR & Blit Original Pixel Art Sprites!
-  drawList.sort((a, b) => b.fwd - a.fwd);
+  // 5. True 3D Painter's Algorithm Sort FAR -> NEAR & Blit Original Pixel Art Sprites + Depth-Sorted Rails!
+  drawList.sort((a, b) => b.sortD - a.sortD);
   ctx.imageSmoothingEnabled = false;
   for (const item of drawList) {
-    if (item.type === 'struct') {
+    if (item.type === 'coaster_seg') {
+      const a = item.a, b = item.b;
+      const x1 = Math.round(a.sx), y1 = Math.round(a.sy), x2 = Math.round(b.sx), y2 = Math.round(b.sy);
+      const avgSc = (a.scale + b.scale) * 0.5;
+      const wOut = Math.max(4, Math.min(7.5, avgSc * 0.24));
+      const wRed = Math.max(2.2, Math.min(4.5, avgSc * 0.14));
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = wOut; ctx.stroke();
+      ctx.strokeStyle = '#e11d48'; ctx.lineWidth = wRed; ctx.stroke();
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = Math.max(1, wRed * 0.38); ctx.stroke();
+      ctx.restore();
+    } else if (item.type === 'coaster_close_seg') {
+      const a = item.a, b = item.b;
+      const hwA = a.scale * 0.36, hwB = b.scale * 0.36;
+      ctx.save();
+      ctx.lineCap = 'round';
+      // Cross-tie sleeper bar
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = Math.max(3, b.scale * 0.12);
+      ctx.beginPath(); ctx.moveTo(b.sx - hwB, b.sy); ctx.lineTo(b.sx + hwB, b.sy); ctx.stroke();
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = Math.max(1.5, b.scale * 0.075);
+      ctx.beginPath(); ctx.moveTo(b.sx - hwB, b.sy); ctx.lineTo(b.sx + hwB, b.sy); ctx.stroke();
+      // Twin left & right crimson rails with crisp dark outline
+      ctx.beginPath();
+      ctx.moveTo(a.sx - hwA, a.sy); ctx.lineTo(b.sx - hwB, b.sy);
+      ctx.moveTo(a.sx + hwA, a.sy); ctx.lineTo(b.sx + hwB, b.sy);
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = Math.max(3.5, b.scale * 0.20); ctx.stroke();
+      ctx.strokeStyle = '#e11d48'; ctx.lineWidth = Math.max(2, b.scale * 0.13); ctx.stroke();
+      ctx.restore();
+    } else if (item.type === 'coaster_bg_car') {
+      const pr = item.pr;
+      const cw = Math.max(6, Math.round(pr.scale * 0.9)), ch = Math.max(4, Math.round(pr.scale * 0.5));
+      ctx.fillStyle = '#020617'; ctx.fillRect(Math.round(pr.sx - cw / 2), Math.round(pr.sy - ch), cw, ch);
+      ctx.fillStyle = item.col; ctx.fillRect(Math.round(pr.sx - cw / 2 + 1), Math.round(pr.sy - ch + 1), Math.max(2, cw - 2), Math.max(2, ch - 2));
+    } else if (item.type === 'struct') {
       const cap = _fpvGetOriginalStructureCanvas(item.st, tickNow);
       if (!cap) continue;
       // Scale original 32px/tile sprite cleanly to pr.scale px/tile!
