@@ -385,7 +385,7 @@
     if (typeof remotePlayers === 'undefined' || !remotePlayers[handle]) return;
     const rp = remotePlayers[handle];
     const targetZoneId = rp.zoneId;
-    const unlocked = targetZoneId === 98 ? isZoneUnlockedOnMap(2) : isZoneUnlockedOnMap(targetZoneId);
+    const unlocked = targetZoneId === 98 ? isZoneUnlockedOnMap(2) : (targetZoneId === 97 ? isZoneUnlockedOnMap(3) : (targetZoneId === 96 ? isZoneUnlockedOnMap(4) : isZoneUnlockedOnMap(targetZoneId)));
     if (!unlocked) {
       if (typeof SFX !== 'undefined') SFX.wrong();
       if (typeof showZoneToast === 'function') showZoneToast(`🔒 ${rp.displayName} đang ở Zone ${targetZoneId} (chưa mở khóa)!`);
@@ -428,8 +428,8 @@
       ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #334155;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <span style="font-size:0.72rem;color:#94a3b8;font-weight:900;">🌀 Bay tới đồng đội:</span>
           ${peersAll.map(rp => {
-            const zLbl = rp.zoneId === 0 ? 'Nhà' : (rp.zoneId === 99 ? 'Phòng Thi' : (rp.zoneId === 98 ? 'Pet Shop' : 'Z' + rp.zoneId));
-            const ok = rp.zoneId === 98 ? isZoneUnlockedOnMap(2) : isZoneUnlockedOnMap(rp.zoneId);
+            const zLbl = rp.zoneId === 0 ? 'Nhà' : (rp.zoneId === 99 ? 'Phòng Thi' : (rp.zoneId === 98 ? 'Pet Shop' : (rp.zoneId === 97 ? 'Hào Quang' : (rp.zoneId === 96 ? 'Tiệm Xe' : (rp.zoneId === 95 ? '🎡 SGU Land' : 'Z' + rp.zoneId)))));
+            const ok = rp.zoneId === 98 ? isZoneUnlockedOnMap(2) : (rp.zoneId === 97 ? isZoneUnlockedOnMap(3) : (rp.zoneId === 96 ? isZoneUnlockedOnMap(4) : isZoneUnlockedOnMap(rp.zoneId)));
             const nm = (rp.displayName || '').split(' ').slice(-1)[0];
             return `<button type="button" class="c-btn sm ${ok ? 'mint' : 'white'}" style="padding:2px 8px;font-size:0.72rem;${ok ? '' : 'opacity:0.6;'}" onclick="teleportToOnlinePeer('${rp.handle}')">${ok ? '🟢' : '🔒'} ${nm} (${zLbl})</button>`;
           }).join('')}
@@ -498,7 +498,7 @@
 
       if (typeof closeModal === 'function') closeModal('modal-questmap');
       if (typeof warpToZone === 'function') {
-        const dir = z.isClassroom ? 'up' : (z.isIndoor ? 'down' : 'right');
+        const dir = (z.isClassroom || z.isParkZone) ? 'up' : (z.isIndoor ? 'down' : 'right');
         warpToZone(z.id, z.spawn.x, z.spawn.y, dir);
       }
     });

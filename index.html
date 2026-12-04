@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.6.0-mx8ne28i" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.6.0-mx8ne28i" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.6.0-mx8ne28i" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.6.0-mx8ne28i" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.6.0-mx8ne28i" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.6.0-mx8ne28i" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.6.0-mx8ne28i" />
+  <link rel="manifest" href="./manifest.json?v=0.6.1-mx8nmtc7" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.6.1-mx8nmtc7" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.6.1-mx8nmtc7" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.6.1-mx8nmtc7" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.6.1-mx8nmtc7" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.6.1-mx8nmtc7" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.6.1-mx8nmtc7" />
   <script>
-    window.APP_BUILD_ID = "0.6.0-mx8ne28i";
+    window.APP_BUILD_ID = "0.6.1-mx8nmtc7";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2661,17 +2661,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.6.0-mx8ne28i so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.6.1-mx8nmtc7 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.6.0-mx8ne28i"></script>
-<script src="./courses_data.js?v=0.6.0-mx8ne28i"></script>
-<script src="./exam_bank.js?v=0.6.0-mx8ne28i"></script>
-<script src="./member_db_guides.js?v=0.6.0-mx8ne28i"></script>
-<script src="./code_previews.js?v=0.6.0-mx8ne28i"></script>
-<script src="./changelog_data.js?v=0.6.0-mx8ne28i"></script>
-<script src="./world_map_ui.js?v=0.6.0-mx8ne28i"></script>
-<script src="./locate_files.js?v=0.6.0-mx8ne28i"></script>
-<script src="./cloze_bank.js?v=0.6.0-mx8ne28i"></script>
+<script src="./config.js?v=0.6.1-mx8nmtc7"></script>
+<script src="./courses_data.js?v=0.6.1-mx8nmtc7"></script>
+<script src="./exam_bank.js?v=0.6.1-mx8nmtc7"></script>
+<script src="./member_db_guides.js?v=0.6.1-mx8nmtc7"></script>
+<script src="./code_previews.js?v=0.6.1-mx8nmtc7"></script>
+<script src="./changelog_data.js?v=0.6.1-mx8nmtc7"></script>
+<script src="./world_map_ui.js?v=0.6.1-mx8nmtc7"></script>
+<script src="./locate_files.js?v=0.6.1-mx8nmtc7"></script>
+<script src="./cloze_bank.js?v=0.6.1-mx8nmtc7"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -7027,7 +7027,7 @@ function spawnStepParticles(wx, wy, terrain, theme) {
 
 function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true) {
   const target = getZones().find(x => x.id === zoneId);
-  if (!target || (!target.isIndoor && zoneId > save.unlockedZone) || warping) return;
+  if (!target || (!target.isIndoor && !target.isParkZone && zoneId > save.unlockedZone) || warping) return;
   warping = true; closeDialogue(); clearAutoPath();
   if (playDoorSfx) SFX.door();
   const fade = document.getElementById('fade-overlay');
@@ -7047,7 +7047,7 @@ function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true) {
       warping = false;
       if (zoneId === 1 && !save.metProfIntro) {
         triggerProfessorIntroCutscene();
-      } else if (!target.isIndoor && target.story && !save.seenZoneStory[zoneId]) {
+      } else if (!target.isIndoor && !target.isParkZone && target.story && !save.seenZoneStory[zoneId]) {
         save.seenZoneStory[zoneId] = true;
         persistSave();
         openZoneStoryBriefing(target);

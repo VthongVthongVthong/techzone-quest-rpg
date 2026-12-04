@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.6.0';
+  const APP_VERSION = '0.6.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.6.1',
+      date: '04/12/2026',
+      title: '🔧 Sửa Lỗi Dịch Chuyển Vào Công Viên SGU Land Từ Bản Đồ & Nối Liền Đường Tới Cổng Zone 1!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: 'Sửa lỗi hàm warpToZone() chặn mã Zone 95 (SGU Land) do so sánh với unlockedZone: nay click đảo hồng 🎡 SGU LAND trên Bản Đồ Thế Giới, bấm nút trong Cài Đặt hay bước vào Cổng Zone 1 đều dịch chuyển mượt 100%!' },
+        { tag: 'CẢI TIẾN', text: 'Nối liền đại lộ lát đá phía Bắc Zone 1 dẫn thẳng từ Phòng Thi Thử sang ngay trước Cổng Công Viên 🎡 SGU LAND (x=37, y=6) để dễ thấy và đi qua ngay.' }
+      ]
+    },
     {
       version: '0.6.0',
       date: '04/12/2026',
       title: '🎡 KHAI TRƯƠNG ZONE MỚI: CÔNG VIÊN GIẢI TRÍ SGU LAND (Đu Quay, Tàu Lượn, Ngựa Gỗ & 4 Mini-Game Hội Chợ Kiếm Xu)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Mở cửa tự do Zone 95 [🎡 Công Viên Giải Trí SGU Land (48×30)] cho mọi thành viên ngay từ Zone 1 (qua Cổng 🎡 SGU LAND ở Zone 1, Bản Đồ Thế Giới 🗺️ hoặc nút vào nhanh trong ⚙️ Cài Đặt)!' },
         { tag: 'MỚI', text: 'Các trò chơi công viên 16-bit có thể NGỒI CHƠI TRỰC TIẾP: 🎡 Vòng Đu Quay Khổng Lồ xoay 8 cabin màu sắc, 🎢 Tàu Lượn Siêu Tốc uốn lượn, 🎠 Vòng Xoay Ngựa Gỗ cổ tích, 🍿 Xe Bắp Rang & Kẹo Bông, ⛲ Đài Phun Nước & 🎆 2 Bệ Pháo Hoa Rực Sáng!' },
