@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.14.12';
+  const APP_VERSION = '0.14.13';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.14.13',
+      date: '05/12/2026',
+      title: '🔒 Ẩn Hẳn Mục Cloud DB Trong Cài Đặt (Tự Động Lưu Ngầm An Toàn)',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: '🔒 Ẩn hoàn toàn nút **💾 Cloud DB** trong bảng Cài Đặt để giao diện gọn sạch và tránh thao tác nhầm — tiến độ vẫn tự động lưu ngầm liên tục lên đám mây!' }
+      ]
+    },
     {
       version: '0.14.12',
       date: '05/12/2026',
       title: '🔒 Ẩn Nút Tải Dữ Liệu Từ DB Thủ Công Trong Cài Đặt Cloud DB',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: '🔒 Ẩn nút **⬇️ Tải Dữ Liệu Từ DB** trong cửa sổ **💾 Cloud DB** (Cài Đặt) để tránh bấm nhầm ghi đè tiến độ cục bộ — dữ liệu vẫn tự động đồng bộ an toàn khi đăng nhập và lưu lên DB!' }
       ]

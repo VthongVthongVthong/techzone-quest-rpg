@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.14.12-mx99zaix" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.12-mx99zaix" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.12-mx99zaix" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.12-mx99zaix" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.12-mx99zaix" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.12-mx99zaix" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.12-mx99zaix" />
+  <link rel="manifest" href="./manifest.json?v=0.14.13-mx9a43fe" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.13-mx9a43fe" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.13-mx9a43fe" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.13-mx9a43fe" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.13-mx9a43fe" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.13-mx9a43fe" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.13-mx9a43fe" />
   <script>
-    window.APP_BUILD_ID = "0.14.12-mx99zaix";
+    window.APP_BUILD_ID = "0.14.13-mx9a43fe";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2347,6 +2347,7 @@
     .cf-btn.coral { background: #991b1b; color: #fee2e2; border-color: #f87171; }
     .cf-btn.blue { background: #1d4ed8; color: #dbeafe; border-color: #60a5fa; }
     body.free-roam-mode .study-only-ui { display: none !important; }
+    body.free-roam-mode .set-sec-char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
     .arc-mole-hole {
       height: 80px; border: 3px solid #38bdf8; border-radius: 0;
       background: #0b1120; font-size: 2rem; cursor: pointer;
@@ -2725,12 +2726,12 @@
     </div>
 
     <div class="set-sec">
-      <div class="set-sec-title">👤 Nhân Vật, Phòng Chơi &amp; Lưu Trữ</div>
-      <div class="set-grid-4">
+      <div class="set-sec-title">👤 Nhân Vật &amp; Phòng Chơi</div>
+      <div class="set-grid-3 set-sec-char-grid">
         <button class="c-btn sm" id="btn-skin" onclick="closeModal('modal-settings')">🎨 Skin</button>
         <button class="c-btn sm blue" id="btn-lobby" onclick="closeModal('modal-settings')">🌐 Đổi Nhánh</button>
         <button class="c-btn sm mint study-only-ui" id="btn-shop" onclick="closeModal('modal-settings')">🛒 Trà Sữa</button>
-        <button class="c-btn sm white" id="btn-save" onclick="closeModal('modal-settings')">💾 Cloud DB</button>
+        <button class="c-btn sm white" id="btn-save" onclick="closeModal('modal-settings')" style="display:none;" aria-hidden="true">💾 Cloud DB</button>
       </div>
     </div>
 
@@ -3451,17 +3452,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.14.12-mx99zaix so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.14.13-mx9a43fe so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.14.12-mx99zaix"></script>
-<script src="./courses_data.js?v=0.14.12-mx99zaix"></script>
-<script src="./exam_bank.js?v=0.14.12-mx99zaix"></script>
-<script src="./member_db_guides.js?v=0.14.12-mx99zaix"></script>
-<script src="./code_previews.js?v=0.14.12-mx99zaix"></script>
-<script src="./changelog_data.js?v=0.14.12-mx99zaix"></script>
-<script src="./world_map_ui.js?v=0.14.12-mx99zaix"></script>
-<script src="./locate_files.js?v=0.14.12-mx99zaix"></script>
-<script src="./cloze_bank.js?v=0.14.12-mx99zaix"></script>
+<script src="./config.js?v=0.14.13-mx9a43fe"></script>
+<script src="./courses_data.js?v=0.14.13-mx9a43fe"></script>
+<script src="./exam_bank.js?v=0.14.13-mx9a43fe"></script>
+<script src="./member_db_guides.js?v=0.14.13-mx9a43fe"></script>
+<script src="./code_previews.js?v=0.14.13-mx9a43fe"></script>
+<script src="./changelog_data.js?v=0.14.13-mx9a43fe"></script>
+<script src="./world_map_ui.js?v=0.14.13-mx9a43fe"></script>
+<script src="./locate_files.js?v=0.14.13-mx9a43fe"></script>
+<script src="./cloze_bank.js?v=0.14.13-mx9a43fe"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
