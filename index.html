@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.6.2-mx8nw1ku" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.6.2-mx8nw1ku" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.6.2-mx8nw1ku" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.6.2-mx8nw1ku" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.6.2-mx8nw1ku" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.6.2-mx8nw1ku" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.6.2-mx8nw1ku" />
+  <link rel="manifest" href="./manifest.json?v=0.6.3-mx8o1rjz" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.6.3-mx8o1rjz" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.6.3-mx8o1rjz" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.6.3-mx8o1rjz" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.6.3-mx8o1rjz" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.6.3-mx8o1rjz" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.6.3-mx8o1rjz" />
   <script>
-    window.APP_BUILD_ID = "0.6.2-mx8nw1ku";
+    window.APP_BUILD_ID = "0.6.3-mx8o1rjz";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2661,17 +2661,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.6.2-mx8nw1ku so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.6.3-mx8o1rjz so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.6.2-mx8nw1ku"></script>
-<script src="./courses_data.js?v=0.6.2-mx8nw1ku"></script>
-<script src="./exam_bank.js?v=0.6.2-mx8nw1ku"></script>
-<script src="./member_db_guides.js?v=0.6.2-mx8nw1ku"></script>
-<script src="./code_previews.js?v=0.6.2-mx8nw1ku"></script>
-<script src="./changelog_data.js?v=0.6.2-mx8nw1ku"></script>
-<script src="./world_map_ui.js?v=0.6.2-mx8nw1ku"></script>
-<script src="./locate_files.js?v=0.6.2-mx8nw1ku"></script>
-<script src="./cloze_bank.js?v=0.6.2-mx8nw1ku"></script>
+<script src="./config.js?v=0.6.3-mx8o1rjz"></script>
+<script src="./courses_data.js?v=0.6.3-mx8o1rjz"></script>
+<script src="./exam_bank.js?v=0.6.3-mx8o1rjz"></script>
+<script src="./member_db_guides.js?v=0.6.3-mx8o1rjz"></script>
+<script src="./code_previews.js?v=0.6.3-mx8o1rjz"></script>
+<script src="./changelog_data.js?v=0.6.3-mx8o1rjz"></script>
+<script src="./world_map_ui.js?v=0.6.3-mx8o1rjz"></script>
+<script src="./locate_files.js?v=0.6.3-mx8o1rjz"></script>
+<script src="./cloze_bank.js?v=0.6.3-mx8o1rjz"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -7212,7 +7212,7 @@ function isSolid(x, y) {
 
 function startStep(dir) {
   if (dialogueOpen || battleOpen || moveAnim.active || warping) return;
-  if (typeof myParkRide !== 'undefined' && myParkRide && typeof stopParkRide === 'function') { stopParkRide(); return; }
+  if (typeof myParkRide !== 'undefined' && myParkRide) return;
   save.dir = dir;
   const dx = dir === 'left' ? -1 : dir === 'right' ? 1 : 0;
   const dy = dir === 'up' ? -1 : dir === 'down' ? 1 : 0;
@@ -7600,6 +7600,7 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (e.code === 'KeyQ' && !battleOpen && !dialogueOpen) {
+    if (typeof myParkRide !== 'undefined' && myParkRide && typeof stopParkRide === 'function') { stopParkRide(); return; }
     if (typeof openDailyTitlesModal === 'function') openDailyTitlesModal();
     return;
   }
@@ -7849,7 +7850,10 @@ function drawWorld(dt60 = 1) {
     frame = moveAnim.stepIdx;
   }
   const ridePos = (z.isParkZone && typeof getHeroRideWorldPos === 'function') ? getHeroRideWorldPos(tick) : null;
-  if (ridePos) { rx = ridePos.rx; ry = ridePos.ry; frame = 0; }
+  if (ridePos) {
+    rx = ridePos.rx; ry = ridePos.ry; frame = 0;
+    if (ridePos.dir) save.dir = ridePos.dir;
+  }
   updateCamera(rx, ry, z, dt60);
   const ox = Math.round(cam.x), oy = Math.round(cam.y);
 
@@ -8118,8 +8122,9 @@ function drawWorld(dt60 = 1) {
       if (typeof drawSingleTreasureChest === 'function') drawSingleTreasureChest(ctx, ent.obj, ox, oy, tick, TILE);
     } else if (ent.type === 'struct') {
       const st = ent.obj;
-      const heroBehind = isEntityBehindStructure(st, rx, ry);
-      const peerBehind = !heroBehind && activePeers.some(rp => isEntityBehindStructure(st, rp.rx, rp.ry));
+      const neverFade = ['ferris_wheel', 'carousel', 'coaster_station'].includes(st.kind);
+      const heroBehind = !neverFade && !ridePos && isEntityBehindStructure(st, rx, ry);
+      const peerBehind = !neverFade && !heroBehind && activePeers.some(rp => isEntityBehindStructure(st, rp.rx, rp.ry));
       const targetA = heroBehind ? 0.38 : (peerBehind ? 0.56 : 1.0);
       if (typeof st._alpha !== 'number') st._alpha = 1.0;
       st._alpha += (targetA - st._alpha) * Math.min(1, 0.22 * dt60);
@@ -8197,8 +8202,8 @@ function drawWorld(dt60 = 1) {
         drawPvpSoloDesk(ctx, myHeroPeerObj, sx, sy, tick);
         return;
       }
-      const heroSwim = typeof isWaterTileAt === 'function' && isWaterTileAt(z, rx, ry);
-      const heroMount = (!z.isIndoor && !heroSwim && save.activeMount) ? save.activeMount : null;
+      const heroSwim = !ridePos && typeof isWaterTileAt === 'function' && isWaterTileAt(z, rx, ry);
+      const heroMount = (!z.isIndoor && !heroSwim && !ridePos && save.activeMount) ? save.activeMount : null;
       const heroLift = (heroMount && typeof getMountRiderLiftY === 'function') ? getMountRiderLiftY(heroMount, tick) : 0;
       const heroInBattle = myActivity === 'boss' || myActivity === 'wild';
       const battleBob = (heroInBattle ? -Math.round(Math.abs(Math.sin(tick * 0.25)) * 3) : 0) + heroLift;
@@ -8214,7 +8219,8 @@ function drawWorld(dt60 = 1) {
       if (heroSwim && typeof drawSwimmingCharacter === 'function') {
         drawSwimmingCharacter(ctx, getMyHeroFrames(), save.dir, frame, sx, sy, tick, moveAnim.active);
       } else if (typeof drawCharacterWithPose === 'function') {
-        drawCharacterWithPose(ctx, getMyHeroFrames(), save.dir, frame, (moveAnim.active || heroInBattle || heroMount) ? 'idle' : (typeof myPose !== 'undefined' ? myPose : 'idle'), sx, sy + battleBob, tick);
+        const heroPoseNow = ridePos ? 'sit' : ((moveAnim.active || heroInBattle || heroMount) ? 'idle' : (typeof myPose !== 'undefined' ? myPose : 'idle'));
+        drawCharacterWithPose(ctx, getMyHeroFrames(), save.dir, frame, heroPoseNow, sx, sy + battleBob, tick);
       } else {
         ctx.drawImage(myFrame, sx - 4, sy - 18 + battleBob, 40, 48);
       }
@@ -15986,7 +15992,10 @@ function getHeroRideWorldPos(tickNow) {
       return null;
     }
     const pt = sampleCoasterAt(myParkRide.coasterU);
-    return { rx: pt.x - 0.5, ry: pt.y - pt.elev / 32 - 0.35 };
+    const nxt = sampleCoasterAt(myParkRide.coasterU + 0.008);
+    const ddx = nxt.x - pt.x, ddy = nxt.y - pt.y;
+    const dir = Math.abs(ddx) >= Math.abs(ddy) ? (ddx >= 0 ? 'right' : 'left') : (ddy >= 0 ? 'down' : 'up');
+    return { rx: pt.x - 0.5, ry: pt.y - pt.elev / 32 - 0.35, dir };
   }
 
   if (elapsed >= myParkRide.durationMs) {
@@ -16010,13 +16019,13 @@ function getHeroRideWorldPos(tickNow) {
     if (Math.random() < 0.06 && typeof spawnSocialBurst === 'function') {
       spawnSocialBurst(gx * 32, gy * 32, ['#f472b6', '#fef08a', '#38bdf8'], 3);
     }
-    return { rx: gx - 0.5, ry: gy - 0.35 };
+    return { rx: gx - 0.5, ry: gy - 0.35, dir: 'down' };
   }
 
   if (myParkRide.kind === 'carousel') {
     // 7x6 Grand Royal Carousel center (st.x + 3.5, st.y + 3.4)
     const cx = st.x + 3.5, cy = st.y + 3.45;
-    const ang = tickNow * 0.055;
+    const ang = tickNow * 0.048;
     // Gentle carousel music-box chime every 550ms!
     if (now - (myParkRide.lastChimeAt || 0) > 550) {
       myParkRide.lastChimeAt = now;
@@ -16024,9 +16033,10 @@ function getHeroRideWorldPos(tickNow) {
       const nIdx = Math.floor(elapsed / 550) % notes.length;
       if (typeof tone === 'function') tone(notes[nIdx], 0.14, 'triangle', 0.08, 0, 1800);
     }
-    const hx = cx + Math.cos(ang) * 2.1;
-    const hy = cy + Math.sin(ang) * 0.72 + Math.sin(tickNow * 0.18) * 0.18;
-    return { rx: hx - 0.5, ry: hy - 0.55 };
+    const hx = cx + Math.cos(ang) * 2.06;
+    const hy = cy + Math.sin(ang) * 0.44 + Math.sin(tickNow * 0.16) * 0.22;
+    const dir = Math.sin(ang) >= 0 ? 'left' : 'right';
+    return { rx: hx - 0.5, ry: hy - 0.62, dir };
   }
   return null;
 }
@@ -16151,7 +16161,7 @@ function drawParkRideHud(ctx, VIEW_W, VIEW_H, tickNow) {
   ctx.fillStyle = '#1e293b'; ctx.fillRect(bx + 16, by + 23, bw - 32, 6);
   ctx.fillStyle = '#ec4899'; ctx.fillRect(bx + 16, by + 23, Math.round((bw - 32) * pct), 6);
   ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 9px Segoe UI, sans-serif';
-  ctx.fillText('Bấm [K] 📸 Chụp Ảnh Kỷ Niệm ngay trên trò chơi  •  Bấm [WASD] để xuống sớm', Math.round(VIEW_W / 2), by + 38);
+  ctx.fillText('Bấm [K] 📸 Chụp Ảnh ngay trên trò chơi  •  Bấm [Q] để xuống sớm', Math.round(VIEW_W / 2), by + 38);
   ctx.restore();
 }
 
@@ -16174,9 +16184,9 @@ function interactParkAttraction(st) {
     if (typeof recordMapPropInteraction === 'function') recordMapPropInteraction();
     if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
     const names = {
-      ferris_wheel: '🎡 Đã lên cabin VIP Đu Quay Khổng Lồ! Ngắm toàn cảnh SGU Land (bấm K chụp ảnh nhé!)',
-      coaster_station: '🎢 BÁM CHẮC NÀO!! Tàu Lượn Siêu Tốc xuất phát chạy 1 vòng QUANH TOÀN BỘ SGU LAND!',
-      carousel: '🎠 Đã lên lưng Ngựa Gỗ Hoàng Gia! Nghe nhạc hộp cổ tích xoay vòng cực chill!'
+      ferris_wheel: '🎡 Đang ngồi cabin VIP Đu Quay Khổng Lồ! (Bấm [K] chụp ảnh • Bấm [Q] xuống sớm)',
+      coaster_station: '🎢 BÁM CHẮC NÀO!! Tàu Lượn xuất phát vòng quanh SGU Land! (Bấm [Q] xuống sớm)',
+      carousel: '🎠 Đang ngồi Ngựa Gỗ Hoàng Gia nghe nhạc hộp cổ tích! (Bấm [Q] xuống sớm)'
     };
     if (typeof showZoneToast === 'function') showZoneToast(names[st.kind]);
     return true;

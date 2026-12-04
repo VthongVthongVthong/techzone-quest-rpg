@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.6.2';
+  const APP_VERSION = '0.6.3';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.6.3',
+      date: '04/12/2026',
+      title: '🪑 Chăm Chút Trải Nghiệm Công Viên: Tư Thế Ngồi Chuẩn Hướng Khi Đi Tàu Lượn/Đu Quay/Ngựa Gỗ, Xuống Bằng Phím [Q] & Không Làm Mờ Trò Chơi!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: 'Nhân vật nay tự động chuyển sang tư thế NGỒI (sit) và xoay ĐÚNG HƯỚNG di chuyển khi lên Tàu Lượn Siêu Tốc, Ngựa Gỗ Hoàng Gia & Đu Quay Khổng Lồ!' },
+        { tag: 'CẢI TIẾN', text: 'Đổi phím xuống trò chơi sớm sang phím [Q] (nhấn WASD sẽ không bị rớt khỏi trò chơi ngoài ý muốn).' },
+        { tag: 'SỬA LỖI', text: 'Giữ nguyên độ sắc nét 100% (không làm mờ/trong suốt) Đu Quay, Ngựa Gỗ và Ga Tàu Lượn khi nhân vật đang chơi phía trên!' }
+      ]
+    },
     {
       version: '0.6.2',
       date: '04/12/2026',
       title: '🎢 Tàu Lượn Chạy Vòng Quanh Toàn Zone SGU Land, Nâng Cấp Đu Quay Khổng Lồ & Ngựa Gỗ Hoàng Gia + Cân Bằng Kinh Tế Xu!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: '🎢 Đường ray Tàu Lượn Siêu Tốc nay uốn lượn chạy VÒNG QUANH TOÀN BỘ 48×30 Công Viên SGU Land (lên dốc cao, thả dốc cực nhanh, 4 toa tàu chạy liên tục)! Click vào Ga Tàu Lượn để ngồi toa đầu vi vu trọn 1 vòng quanh công viên kèm đồng hồ tốc độ km/h & vệt gió!' },
         { tag: 'CẢI TIẾN', text: 'Nâng tầm trải nghiệm đồ họa & cảm giác chơi: 🎡 Đu Quay Khổng Lồ phóng to 8×8 (256×256px) với 12 cabin kính & vòng LED đuổi màu + đo độ cao; 🎠 Ngựa Gỗ Hoàng Gia phóng to 7×6 (224×192px) với mái rạp 2 tầng, 8 chú ngựa xếp lớp 3D & nhạc hộp cổ tích + thanh HUD gợi ý bấm [K] chụp ảnh ngay trên trò chơi!' },
