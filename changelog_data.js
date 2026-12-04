@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.12.1';
+  const APP_VERSION = '0.12.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.12.2',
+      date: '04/12/2026',
+      title: '♟️ Tân Trang Bàn Cờ Vua 8×8 Vuông Đều Tuyệt Đối + Bộ Quân Cờ Pixel SVG 16-Bit Sắc Nét!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: '♟️ Khóa cứng lưới bàn cờ 8×8 vuông đều 100% (`grid-template-rows: repeat(8, minmax(0,1fr))`) trong khung gỗ óc chó – ngà kem cổ điển kèm tọa độ `a–h` / `1–8` sắc nét, không còn bị lệch chiều cao hàng trống so với hàng có quân!' },
+        { tag: 'MỚI', text: '🎨 Vẽ riêng trọn bộ 6 quân cờ Vua – Hậu – Xe – Tượng – Mã – Tốt bằng SVG Pixel 16×16 sắc nét (Trắng ngà & Đen hoàng gia đính vàng), hiển thị chuẩn đồng đều trên mọi máy tính & điện thoại!' }
+      ]
+    },
     {
       version: '0.12.1',
       date: '04/12/2026',
       title: '🎠 Góc Nhìn 1P Hiển Thị Đủ 3 Lớp Ngựa Gỗ, Toa Tàu, Khoang Đu Quay, Thuyền Vịt & Xe Điện Của Bạn Bè (Ngồi Đúng Chỗ, Không Che Phương Tiện)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: '🎠 Trên Ngựa Gỗ Hoàng Gia (1P POV): hiển thị trọn vẹn cả 7 chú ngựa pastel + cột đồng vàng xung quanh đang nhấp nhô 3D; bạn bè ngồi chuẩn 3 lớp trên yên (không che đầu/cổ/bờm ngựa)!' },
         { tag: 'MỚI', text: '🎡🎢🗼🏴‍☠️🦢🚗 Áp dụng đồng bộ hiển thị 3 lớp (Lưng phương tiện → Bạn bè ngồi bên trong → Mũi/Thanh chắn/Kính phía trước) cho toàn bộ 7 trò chơi 1P: thấy 11 khoang Đu Quay, 3 toa Tàu Lượn (kèm thanh chắn vàng), 3 ghế Tháp Rơi (khung vai cam), 3 băng ghế gỗ Tàu Cướp Biển, cổ/mỏ Thiên Nga & đầu Xe Điện Đụng phát tia lửa của bạn bè rõ nét!' }

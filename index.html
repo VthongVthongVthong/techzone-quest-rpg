@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.12.1-mx96pnrb" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.12.1-mx96pnrb" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.12.1-mx96pnrb" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.12.1-mx96pnrb" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.12.1-mx96pnrb" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.12.1-mx96pnrb" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.12.1-mx96pnrb" />
+  <link rel="manifest" href="./manifest.json?v=0.12.2-mx96sch5" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.12.2-mx96sch5" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.12.2-mx96sch5" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.12.2-mx96sch5" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.12.2-mx96sch5" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.12.2-mx96sch5" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.12.2-mx96sch5" />
   <script>
-    window.APP_BUILD_ID = "0.12.1-mx96pnrb";
+    window.APP_BUILD_ID = "0.12.2-mx96sch5";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2019,36 +2019,64 @@
       white-space: nowrap !important;
     }
     /* ==================== 16-BIT PIXEL CHESS BOARD (ARCADE 2P CABINET) ==================== */
-    .arc-chess-grid {
-      display: grid; grid-template-columns: repeat(8, 1fr);
-      width: 100%; max-width: 344px; aspect-ratio: 1 / 1;
+    .arc-chess-frame {
+      width: min(352px, calc(100vw - 56px));
+      height: min(352px, calc(100vw - 56px));
       margin: 0 auto 8px;
+      padding: 6px;
+      background: #3b1d0a;
       border: 4px solid #facc15;
-      box-shadow: 0 0 0 3px #020617, 0 5px 0 #020617;
+      box-shadow: inset 0 0 0 2px #78350f, 0 0 0 3px #020617, 0 5px 0 #020617;
+      box-sizing: border-box;
+    }
+    .arc-chess-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      grid-template-rows: repeat(8, minmax(0, 1fr));
+      width: 100%;
+      height: 100%;
+      border: 2px solid #020617;
       background: #020617;
+      box-sizing: border-box;
     }
     .arc-chess-cell {
       display: flex; align-items: center; justify-content: center;
-      position: relative; padding: 0; border: 0; cursor: pointer;
-      font-size: 1.48rem; line-height: 1; user-select: none;
+      position: relative; width: 100%; height: 100%;
+      min-width: 0; min-height: 0; overflow: hidden;
+      padding: 0; margin: 0; border: 0; border-radius: 0 !important;
+      cursor: pointer; user-select: none; box-sizing: border-box;
       transition: filter 0.08s;
     }
-    .arc-chess-cell.light { background: #e2e8f0; }
-    .arc-chess-cell.dark  { background: #475569; }
-    .arc-chess-cell.sel   { background: #facc15 !important; box-shadow: inset 0 0 0 2px #020617; }
-    .arc-chess-cell.last  { box-shadow: inset 0 0 0 3px #38bdf8; }
-    .arc-chess-cell.check { background: #ef4444 !important; }
+    .arc-chess-cell:hover { filter: brightness(1.07); }
+    .arc-chess-cell.light { background: #f3e2c1; }
+    .arc-chess-cell.dark  { background: #8f5c34; }
+    .arc-chess-cell.sel   { background: #facc15 !important; box-shadow: inset 0 0 0 2.5px #020617; }
+    .arc-chess-cell.last.light { background: #fde68a; box-shadow: inset 0 0 0 2px #0284c7; }
+    .arc-chess-cell.last.dark  { background: #b48238; box-shadow: inset 0 0 0 2px #38bdf8; }
+    .arc-chess-cell.check { background: #ef4444 !important; box-shadow: inset 0 0 0 2.5px #fef08a; }
     .arc-chess-cell.hint::after {
-      content: ''; position: absolute; width: 11px; height: 11px;
-      border-radius: 50%; background: rgba(34, 197, 94, 0.82);
-      border: 2px solid #020617; pointer-events: none;
+      content: ''; position: absolute; width: 30%; height: 30%;
+      border-radius: 50%; background: rgba(34, 197, 94, 0.88);
+      border: 2px solid #020617; pointer-events: none; z-index: 2;
     }
     .arc-chess-cell.hint-cap::after {
       content: ''; position: absolute; inset: 2px;
-      border: 3px solid #ef4444; border-radius: 3px; pointer-events: none;
+      border: 3px solid #ef4444; background: rgba(239, 68, 68, 0.18);
+      pointer-events: none; z-index: 2;
     }
-    .arc-chess-piece.w { color: #ffffff; text-shadow: 0 1px 0 #020617, 0 -1px 0 #020617, 1px 0 0 #020617, -1px 0 0 #020617, 0 2px 2px rgba(0,0,0,0.65); }
-    .arc-chess-piece.b { color: #0f172a; text-shadow: 0 1px 0 rgba(255,255,255,0.45); }
+    .arc-chess-svg {
+      width: 84%; height: 84%; display: block;
+      image-rendering: pixelated; pointer-events: none; z-index: 1;
+      filter: drop-shadow(0 2px 0 rgba(2, 6, 23, 0.5));
+    }
+    .arc-chess-coord {
+      position: absolute; font-size: 0.54rem; font-weight: 900; line-height: 1;
+      pointer-events: none; opacity: 0.72; font-family: Consolas, monospace;
+    }
+    .arc-chess-coord.rk { top: 2px; left: 2px; }
+    .arc-chess-coord.fl { bottom: 2px; right: 2px; }
+    .arc-chess-cell.light .arc-chess-coord { color: #78350f; }
+    .arc-chess-cell.dark  .arc-chess-coord { color: #fef3c7; }
     .arc-mole-hole {
       height: 80px; border: 3px solid #38bdf8; border-radius: 0;
       background: #0b1120; font-size: 2rem; cursor: pointer;
@@ -3024,17 +3052,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.12.1-mx96pnrb so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.12.2-mx96sch5 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.12.1-mx96pnrb"></script>
-<script src="./courses_data.js?v=0.12.1-mx96pnrb"></script>
-<script src="./exam_bank.js?v=0.12.1-mx96pnrb"></script>
-<script src="./member_db_guides.js?v=0.12.1-mx96pnrb"></script>
-<script src="./code_previews.js?v=0.12.1-mx96pnrb"></script>
-<script src="./changelog_data.js?v=0.12.1-mx96pnrb"></script>
-<script src="./world_map_ui.js?v=0.12.1-mx96pnrb"></script>
-<script src="./locate_files.js?v=0.12.1-mx96pnrb"></script>
-<script src="./cloze_bank.js?v=0.12.1-mx96pnrb"></script>
+<script src="./config.js?v=0.12.2-mx96sch5"></script>
+<script src="./courses_data.js?v=0.12.2-mx96sch5"></script>
+<script src="./exam_bank.js?v=0.12.2-mx96sch5"></script>
+<script src="./member_db_guides.js?v=0.12.2-mx96sch5"></script>
+<script src="./code_previews.js?v=0.12.2-mx96sch5"></script>
+<script src="./changelog_data.js?v=0.12.2-mx96sch5"></script>
+<script src="./world_map_ui.js?v=0.12.2-mx96sch5"></script>
+<script src="./locate_files.js?v=0.12.2-mx96sch5"></script>
+<script src="./cloze_bank.js?v=0.12.2-mx96sch5"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -20320,6 +20348,59 @@ const CHESS_GLYPHS = {
 };
 const CHESS_VALS = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 20000 };
 
+// Crisp 16x16 Pixel-Art SVG Chess Pieces (100% uniform, zero font distortion across PC/Mobile!)
+const _CHESS_SVG_CACHE = {};
+function renderChessPieceSvg(pc) {
+  if (!pc) return '';
+  if (_CHESS_SVG_CACHE[pc]) return _CHESS_SVG_CACHE[pc];
+  const isW = pc[0] === 'w';
+  const typ = pc[1];
+  const O = '#020617';
+  const F = isW ? '#fffbeb' : '#1e293b';
+  const H = isW ? '#ffffff' : '#64748b';
+  const S = isW ? '#cbd5e1' : '#0f172a';
+  const A = isW ? '#f59e0b' : '#facc15';
+  let body = '';
+  if (typ === 'P') {
+    body = `<rect x="6" y="3" width="4" height="4" fill="${O}"/><rect x="7" y="4" width="2" height="2" fill="${F}"/>
+      <rect x="5" y="7" width="6" height="2" fill="${O}"/><rect x="6" y="7" width="4" height="1" fill="${H}"/>
+      <rect x="5" y="9" width="6" height="3" fill="${O}"/><rect x="6" y="9" width="4" height="3" fill="${F}"/><rect x="6" y="9" width="1" height="3" fill="${H}"/>
+      <rect x="3" y="12" width="10" height="3" fill="${O}"/><rect x="4" y="13" width="8" height="1" fill="${F}"/><rect x="4" y="12" width="8" height="1" fill="${S}"/>`;
+  } else if (typ === 'R') {
+    body = `<rect x="3" y="2" width="10" height="4" fill="${O}"/><rect x="4" y="3" width="2" height="2" fill="${F}"/><rect x="7" y="3" width="2" height="2" fill="${F}"/><rect x="10" y="3" width="2" height="2" fill="${F}"/>
+      <rect x="4" y="5" width="8" height="2" fill="${O}"/><rect x="5" y="5" width="6" height="1" fill="${H}"/>
+      <rect x="4" y="7" width="8" height="5" fill="${O}"/><rect x="5" y="7" width="6" height="5" fill="${F}"/><rect x="5" y="7" width="2" height="5" fill="${H}"/><rect x="9" y="7" width="2" height="5" fill="${S}"/>
+      <rect x="3" y="12" width="10" height="3" fill="${O}"/><rect x="4" y="13" width="8" height="1" fill="${F}"/>`;
+  } else if (typ === 'N') {
+    body = `<rect x="5" y="2" width="6" height="3" fill="${O}"/><rect x="4" y="4" width="8" height="4" fill="${O}"/><rect x="3" y="6" width="5" height="3" fill="${O}"/>
+      <rect x="6" y="3" width="4" height="2" fill="${F}"/><rect x="5" y="5" width="6" height="3" fill="${F}"/><rect x="4" y="6" width="3" height="2" fill="${H}"/>
+      <rect x="6" y="5" width="1" height="1" fill="${A}"/>
+      <rect x="6" y="8" width="6" height="4" fill="${O}"/><rect x="7" y="8" width="4" height="4" fill="${F}"/><rect x="10" y="7" width="1" height="5" fill="${S}"/>
+      <rect x="3" y="12" width="10" height="3" fill="${O}"/><rect x="4" y="13" width="8" height="1" fill="${F}"/>`;
+  } else if (typ === 'B') {
+    body = `<rect x="7" y="1" width="2" height="2" fill="${O}"/><rect x="7" y="1" width="2" height="1" fill="${A}"/>
+      <rect x="5" y="3" width="6" height="5" fill="${O}"/><rect x="6" y="4" width="4" height="3" fill="${F}"/><rect x="7" y="4" width="2" height="1" fill="${H}"/><rect x="7" y="5" width="2" height="1" fill="${A}"/>
+      <rect x="5" y="8" width="6" height="4" fill="${O}"/><rect x="6" y="8" width="4" height="4" fill="${F}"/><rect x="9" y="8" width="1" height="4" fill="${S}"/>
+      <rect x="3" y="12" width="10" height="3" fill="${O}"/><rect x="4" y="13" width="8" height="1" fill="${F}"/>`;
+  } else if (typ === 'Q') {
+    body = `<rect x="2" y="3" width="2" height="2" fill="${A}"/><rect x="7" y="2" width="2" height="2" fill="${A}"/><rect x="12" y="3" width="2" height="2" fill="${A}"/>
+      <rect x="3" y="4" width="10" height="5" fill="${O}"/><rect x="4" y="5" width="8" height="3" fill="${F}"/><rect x="4" y="5" width="2" height="3" fill="${H}"/><rect x="10" y="5" width="2" height="3" fill="${S}"/>
+      <rect x="5" y="7" width="6" height="1" fill="${A}"/>
+      <rect x="4" y="9" width="8" height="3" fill="${O}"/><rect x="5" y="9" width="6" height="3" fill="${F}"/>
+      <rect x="3" y="12" width="10" height="3" fill="${O}"/><rect x="4" y="13" width="8" height="1" fill="${F}"/>`;
+  } else {
+    // King (K)
+    body = `<rect x="7" y="1" width="2" height="3" fill="${A}"/><rect x="6" y="2" width="4" height="1" fill="${A}"/>
+      <rect x="4" y="4" width="8" height="5" fill="${O}"/><rect x="5" y="5" width="6" height="3" fill="${F}"/><rect x="5" y="5" width="2" height="3" fill="${H}"/><rect x="9" y="5" width="2" height="3" fill="${S}"/>
+      <rect x="5" y="7" width="6" height="1" fill="${A}"/>
+      <rect x="4" y="9" width="8" height="3" fill="${O}"/><rect x="5" y="9" width="6" height="3" fill="${F}"/>
+      <rect x="3" y="12" width="10" height="3" fill="${O}"/><rect x="4" y="13" width="8" height="1" fill="${F}"/>`;
+  }
+  const svg = `<svg class="arc-chess-svg" viewBox="0 0 16 16" shape-rendering="crispEdges">${body}</svg>`;
+  _CHESS_SVG_CACHE[pc] = svg;
+  return svg;
+}
+
 function createInitialChessBoard() {
   return [
     'bR','bN','bB','bQ','bK','bB','bN','bR',
@@ -20999,14 +21080,16 @@ function renderArcade2PModal() {
           <div class="arc-hud-bar" style="justify-content:center;">
             <span>♔ ${esc(pub.p1Name)} &nbsp;VS&nbsp; ♚ ${esc(pub.p2Name)} ${pub.status === 'playing' ? `• <span style="color:#4ade80;">LƯỢT: ${esc(turnN)}</span>` : ''}</span>
           </div>
-          <div class="arc-chess-grid">
+          <div class="arc-chess-frame"><div class="arc-chess-grid">
             ${bd.map((pc, i) => {
               const r = i >> 3, c = i & 7;
               const isDark = ((r + c) & 1) === 1;
               const isLast = i === pub.chessLastFrom || i === pub.chessLastTo;
-              return `<div class="arc-chess-cell ${isDark ? 'dark' : 'light'} ${isLast ? 'last' : ''}">${pc ? `<span class="arc-chess-piece ${pc[0]}">${CHESS_GLYPHS[pc] || ''}</span>` : ''}</div>`;
+              const rkLbl = c === 0 ? `<span class="arc-chess-coord rk">${8 - r}</span>` : '';
+              const flLbl = r === 7 ? `<span class="arc-chess-coord fl">${'abcdefgh'[c]}</span>` : '';
+              return `<div class="arc-chess-cell ${isDark ? 'dark' : 'light'} ${isLast ? 'last' : ''}">${rkLbl}${flLbl}${renderChessPieceSvg(pc)}</div>`;
             }).join('')}
-          </div>
+          </div></div>
           ${pub.chessStatus ? `<div class="arc-status-strip">${esc(pub.chessStatus)}</div>` : ''}
           <div style="text-align:center;display:flex;gap:8px;justify-content:center;">
             <button type="button" class="arc-px-btn lb sm" onclick="resetChessMatch('ai');renderArcade2PModal();">🤖 ĐẤU BOT SGU</button>
@@ -21134,7 +21217,9 @@ function renderArcade2PModal() {
         const isChk = idx === checkKingSq;
         const isLegal = legalTargets.includes(idx);
         const hintCls = isLegal ? (pc ? 'hint-cap' : 'hint') : '';
-        cellsHtml += `<button type="button" onclick="clickChessCell(${idx})" class="arc-chess-cell ${isDark ? 'dark' : 'light'} ${isSel ? 'sel' : ''} ${isLast ? 'last' : ''} ${isChk ? 'check' : ''} ${hintCls}">${pc ? `<span class="arc-chess-piece ${pc[0]}">${CHESS_GLYPHS[pc] || ''}</span>` : ''}</button>`;
+        const rkLbl = vc === 0 ? `<span class="arc-chess-coord rk">${8 - r}</span>` : '';
+        const flLbl = vr === 7 ? `<span class="arc-chess-coord fl">${'abcdefgh'[c]}</span>` : '';
+        cellsHtml += `<button type="button" onclick="clickChessCell(${idx})" class="arc-chess-cell ${isDark ? 'dark' : 'light'} ${isSel ? 'sel' : ''} ${isLast ? 'last' : ''} ${isChk ? 'check' : ''} ${hintCls}">${rkLbl}${flLbl}${renderChessPieceSvg(pc)}</button>`;
       }
     }
 
@@ -21147,7 +21232,7 @@ function renderArcade2PModal() {
         ${tabsHtml}
         ${endBanner}
         ${statusBar}
-        <div class="arc-chess-grid">${cellsHtml}</div>
+        <div class="arc-chess-frame"><div class="arc-chess-grid">${cellsHtml}</div></div>
         <div class="arc-status-strip" style="font-size:0.74rem;">
           ${arcadeState.chessStatus ? `<div style="color:#fef08a;margin-bottom:2px;">${esc(arcadeState.chessStatus)}</div>` : ''}
           <span>Đã ăn — Trắng: ${capBStr || '—'} &nbsp;|&nbsp; Đen: ${capWStr || '—'}</span>
