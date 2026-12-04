@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.4.1-mx705anw" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.4.1-mx705anw" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.4.1-mx705anw" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.4.1-mx705anw" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.4.1-mx705anw" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.4.1-mx705anw" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.4.1-mx705anw" />
+  <link rel="manifest" href="./manifest.json?v=0.4.2-mx8kxfql" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.4.2-mx8kxfql" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.4.2-mx8kxfql" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.4.2-mx8kxfql" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.4.2-mx8kxfql" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.4.2-mx8kxfql" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.4.2-mx8kxfql" />
   <script>
-    window.APP_BUILD_ID = "0.4.1-mx705anw";
+    window.APP_BUILD_ID = "0.4.2-mx8kxfql";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1990,8 +1990,9 @@
       <div class="mh-center-col">
         <div class="mh-brand-tag">TECHZONE<br/>POCKET 16</div>
         <div class="mh-pill-row">
-          <button type="button" class="mh-mini-pill" onclick="if(typeof openRadialWheel==='function')openRadialWheel('emote',null)">😊</button>
-          <button type="button" class="mh-mini-pill" onclick="if(typeof openRadialWheel==='function')openRadialWheel('pose',null)">🧘</button>
+          <button type="button" class="mh-mini-pill" onclick="if(typeof openRadialWheel==='function')openRadialWheel('emote',null)" title="Biểu cảm">😊</button>
+          <button type="button" class="mh-mini-pill" onclick="if(typeof openRadialWheel==='function')openRadialWheel('pose',null)" title="Tư thế">🧘</button>
+          <button type="button" class="mh-mini-pill" onclick="if(typeof triggerQuickPingHere==='function')triggerQuickPingHere('rally')" title="Ping gọi bạn bè tới đây">📍</button>
         </div>
         <div class="mh-speaker"><i></i><i></i><i></i><i></i></div>
       </div>
@@ -2062,7 +2063,7 @@
       <button class="c-btn sm coral" id="btn-logout" onclick="closeModal('modal-settings')">🚪 Đăng Xuất</button>
     </div>
     <div style="background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:8px 10px;font-size:0.78rem;color:#334155;line-height:1.5;">
-      <strong>🎮 Điều khiển nhanh:</strong> <code>WASD</code> / mũi tên hoặc <strong>Click trực tiếp bản đồ</strong> để đi • Giữ <code>Shift</code> chạy • <code>G</code> Biểu cảm • <code>V</code> Tư thế • <code>Space / E</code> tương tác • <code>F</code> toàn màn hình.
+      <strong>🎮 Điều khiển nhanh:</strong> <code>WASD</code> / mũi tên hoặc <strong>Click trực tiếp bản đồ</strong> để đi • <strong>Chuột phải</strong>: Ping gọi bạn bè (Giữ kéo 4 hướng chọn loại Ping!) • Giữ <code>Shift</code> chạy • <code>G</code> Biểu cảm • <code>V</code> Tư thế • <code>P</code> Ping tại chỗ • <code>Space / E</code> tương tác • <code>F</code> toàn màn hình.
     </div>
   </div>
 </div>
@@ -2502,17 +2503,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.4.1-mx705anw so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.4.2-mx8kxfql so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.4.1-mx705anw"></script>
-<script src="./courses_data.js?v=0.4.1-mx705anw"></script>
-<script src="./exam_bank.js?v=0.4.1-mx705anw"></script>
-<script src="./member_db_guides.js?v=0.4.1-mx705anw"></script>
-<script src="./code_previews.js?v=0.4.1-mx705anw"></script>
-<script src="./changelog_data.js?v=0.4.1-mx705anw"></script>
-<script src="./world_map_ui.js?v=0.4.1-mx705anw"></script>
-<script src="./locate_files.js?v=0.4.1-mx705anw"></script>
-<script src="./cloze_bank.js?v=0.4.1-mx705anw"></script>
+<script src="./config.js?v=0.4.2-mx8kxfql"></script>
+<script src="./courses_data.js?v=0.4.2-mx8kxfql"></script>
+<script src="./exam_bank.js?v=0.4.2-mx8kxfql"></script>
+<script src="./member_db_guides.js?v=0.4.2-mx8kxfql"></script>
+<script src="./code_previews.js?v=0.4.2-mx8kxfql"></script>
+<script src="./changelog_data.js?v=0.4.2-mx8kxfql"></script>
+<script src="./world_map_ui.js?v=0.4.2-mx8kxfql"></script>
+<script src="./locate_files.js?v=0.4.2-mx8kxfql"></script>
+<script src="./cloze_bank.js?v=0.4.2-mx8kxfql"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -6861,6 +6862,10 @@ document.addEventListener('keydown', e => {
     else if (typeof openBagModal === 'function') openBagModal();
     return;
   }
+  if (e.code === 'KeyP' && !battleOpen && !dialogueOpen) {
+    if (typeof triggerQuickPingHere === 'function') triggerQuickPingHere('rally');
+    return;
+  }
   if (battleOpen) return;
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) {
@@ -7472,6 +7477,7 @@ function drawWorld(dt60 = 1) {
   });
 
   if (typeof drawSocialProjectiles === 'function') drawSocialProjectiles(ctx, ox, oy, dt60);
+  if (typeof drawMapPings === 'function') drawMapPings(ctx, ox, oy, VIEW_W, VIEW_H, tick);
 
   for (let i = stepParticles.length - 1; i >= 0; i--) {
     const p = stepParticles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.life--;
@@ -7526,12 +7532,14 @@ function drawWorld(dt60 = 1) {
     });
     const myFrames = getMyHeroFrames();
     drawMiniAvatar(myFrames && myFrames.down ? myFrames.down[0] : null, mx + rx * ms + 1, my + ry * ms + 1, '#facc15', '#1e3a8a', 13);
+    if (typeof drawMiniMapPings === 'function') drawMiniMapPings(ctx, mx, my, ms, tick);
     ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Segoe UI'; ctx.textAlign = 'center';
     ctx.fillText(`🗺️ MAP (CLICK)`, mx + mw / 2, my + mh + 11);
   }
 
   // First-person POV screen splat overlay (Poop / Bánh Mì ~5s fade-out) drawn on top of everything!
   if (typeof drawPovSplatOverlay === 'function') drawPovSplatOverlay(ctx, VIEW_W, VIEW_H, tick);
+  if (typeof drawPingRadialWheel === 'function') drawPingRadialWheel(ctx, VIEW_W, VIEW_H, tick);
 }
 
 function updateTimePill() {
@@ -10195,6 +10203,10 @@ function registerSocialChannelEvents(ch) {
         applyPoopSplat(profile.handle, payload.fromName, profile.displayName, save.px * TILE + 16, save.py * TILE);
       }
     })
+    .on('broadcast', { event: 'map_ping' }, ({ payload }) => {
+      if (!payload || payload.handle === profile.handle) return;
+      if (typeof handleIncomingMapPing === 'function') handleIncomingMapPing(payload);
+    })
     .on('broadcast', { event: 'peer_gift' }, ({ payload }) => {
       if (!payload || payload.targetHandle !== profile.handle) return;
       if (payload.giftType === 'coins') save.coins = (save.coins || 0) + 20;
@@ -10693,6 +10705,383 @@ function drawPovSplatOverlay(ctx, VIEW_W, VIEW_H, tickNow) {
   ctx.fillStyle = '#fef9c3'; ctx.textAlign = 'center';
   ctx.fillText(msg, Math.round(VIEW_W / 2), by + 15);
   ctx.restore();
+}
+
+// =========================================================================
+// 9. RIGHT-CLICK REALTIME MAP PING & 4-WAY 16-BIT PIXEL PING WHEEL!
+// Quick Right-Click = Instant "📍 Tới đây!" Ping
+// Hold Right-Click + Drag = Choose 🔥 Đánh Boss / ❓ Hỏi bài / 🎉 Tập trung / 👀 Xem nè
+// Syncs Realtime to everyone in room (sonar rings, pillar, mini-map blip,
+// off-screen edge arrow & cross-zone callout toast)!
+// =========================================================================
+const MAP_PING_TYPES = {
+  rally: { id: 'rally', icon: '📍', label: 'Tới đây!',    col: '#38bdf8', bg: '#0c4a6e', ring: 'rgba(56,189,248,',  freqs: [740, 1046] },
+  boss:  { id: 'boss',  icon: '🔥', label: 'Đánh Boss!',  col: '#f43f5e', bg: '#881337', ring: 'rgba(244,63,94,',   freqs: [523, 698, 932] },
+  help:  { id: 'help',  icon: '❓', label: 'Hỏi bài!',    col: '#facc15', bg: '#713f12', ring: 'rgba(250,204,21,',  freqs: [587, 830] },
+  party: { id: 'party', icon: '🎉', label: 'Tập trung!',  col: '#4ade80', bg: '#14532d', ring: 'rgba(74,222,128,',  freqs: [659, 880, 1175] },
+  look:  { id: 'look',  icon: '👀', label: 'Xem chỗ này!', col: '#c084fc', bg: '#581c87', ring: 'rgba(192,132,252,', freqs: [622, 880] }
+};
+const MAP_PING_DURATION_MS = 4600;
+const activeMapPings = []; // { id, handle, displayName, zoneId, zoneName, gx, gy, kind, bornAt, durationMs }
+const _pingSentTimestamps = [];
+let _pingWheel = { active: false, vx: 0, vy: 0, curVx: 0, curVy: 0, gx: 0, gy: 0, startedAt: 0, selected: 'rally' };
+let _pingControlsBound = false;
+
+function playMapPingSfx(kind) {
+  const def = MAP_PING_TYPES[kind] || MAP_PING_TYPES.rally;
+  if (typeof tone === 'function') {
+    def.freqs.forEach((f, idx) => {
+      tone(f, 0.13, idx === def.freqs.length - 1 ? 'triangle' : 'square', 0.14, idx * 0.075, 2200);
+    });
+  } else if (typeof SFX !== 'undefined' && SFX.coin) {
+    SFX.coin();
+  }
+}
+
+function getZoneShortLabelForPing(zoneId) {
+  if (zoneId === 0) return 'Nhà riêng';
+  if (zoneId === 99) return 'Phòng Thi Thử';
+  if (zoneId === 98) return 'Pet Shop (Z2)';
+  if (zoneId === 97) return 'Tiệm Hào Quang (Z3)';
+  return `Zone ${zoneId}`;
+}
+
+function spawnMapPing(data) {
+  const kind = MAP_PING_TYPES[data.kind] ? data.kind : 'rally';
+  const def = MAP_PING_TYPES[kind];
+  activeMapPings.push({
+    handle: data.handle || '',
+    displayName: data.displayName || 'Đồng đội',
+    zoneId: data.zoneId,
+    zoneName: data.zoneName || getZoneShortLabelForPing(data.zoneId),
+    gx: Number(data.gx) || 0,
+    gy: Number(data.gy) || 0,
+    kind,
+    bornAt: Date.now(),
+    durationMs: MAP_PING_DURATION_MS
+  });
+  while (activeMapPings.length > 12) activeMapPings.shift();
+  if (data.zoneId === save.zoneId) {
+    spawnSocialBurst(data.gx * TILE + 16, data.gy * TILE + 16, [def.col, '#ffffff', '#fef08a'], 14);
+  }
+}
+
+function sendMapPing(gx, gy, kind = 'rally') {
+  if (!isLoggedIn) return;
+  const now = Date.now();
+  while (_pingSentTimestamps.length && now - _pingSentTimestamps[0] > 5000) _pingSentTimestamps.shift();
+  if (_pingSentTimestamps.length >= 4) {
+    showZoneToast('⏳ Ping từ từ thôi bạn ơi, đợi 1 chút rồi gọi tiếp nhé!');
+    return;
+  }
+  _pingSentTimestamps.push(now);
+
+  const def = MAP_PING_TYPES[kind] || MAP_PING_TYPES.rally;
+  const zName = getZoneShortLabelForPing(save.zoneId);
+  const payload = {
+    handle: profile.handle,
+    displayName: profile.displayName,
+    zoneId: save.zoneId,
+    zoneName: zName,
+    gx, gy,
+    kind: def.id
+  };
+  spawnMapPing(payload);
+  playMapPingSfx(def.id);
+
+  const shortMe = (profile.displayName || 'Bạn').split(' ').slice(-1)[0];
+  appendChatLog('📍 PING', `${shortMe} vừa gọi [${def.icon} ${def.label}] tại ${zName}!`, true);
+
+  if (rtChannel && onlineConnected) {
+    rtChannel.send({ type: 'broadcast', event: 'map_ping', payload });
+  }
+}
+
+function triggerQuickPingHere(kind = 'rally') {
+  if (!isLoggedIn || dialogueOpen || battleOpen || warping) return;
+  sendMapPing(save.px, save.py, kind);
+}
+
+function handleIncomingMapPing(payload) {
+  const def = MAP_PING_TYPES[payload.kind] || MAP_PING_TYPES.rally;
+  const shortFrom = (payload.displayName || 'Đồng đội').split(' ').slice(-1)[0];
+  const zName = payload.zoneName || getZoneShortLabelForPing(payload.zoneId);
+  spawnMapPing(payload);
+  playMapPingSfx(def.id);
+  appendChatLog('📍 PING', `${shortFrom} gọi [${def.icon} ${def.label}] tại ${zName}!`, true);
+  if (payload.zoneId === save.zoneId) {
+    showZoneToast(`${def.icon} ${shortFrom}: ${def.label}`);
+  } else {
+    showZoneToast(`📍 ${shortFrom} vừa Ping [${def.icon} ${def.label}] ở ${zName}!`);
+  }
+}
+
+function initMapPingControls() {
+  if (_pingControlsBound || typeof cv === 'undefined' || !cv) return;
+  _pingControlsBound = true;
+
+  const getCanvasVirtualPoint = (clientX, clientY) => {
+    const r = cv.getBoundingClientRect();
+    return {
+      vx: ((clientX - r.left) / Math.max(1, r.width)) * VIEW_W,
+      vy: ((clientY - r.top) / Math.max(1, r.height)) * VIEW_H
+    };
+  };
+
+  cv.addEventListener('contextmenu', e => {
+    e.preventDefault();
+  });
+
+  cv.addEventListener('mousedown', e => {
+    if (e.button !== 2) return;
+    if (!isLoggedIn || skinModalOpen || examModalOpen || dialogueOpen || battleOpen || warping) return;
+    e.preventDefault();
+    const { vx, vy } = getCanvasVirtualPoint(e.clientX, e.clientY);
+    const z = getZone(), { cols, rows } = getZoneDims(z);
+    const gx = Math.max(0, Math.min(cols - 1, Math.floor((vx + cam.x) / TILE)));
+    const gy = Math.max(0, Math.min(rows - 1, Math.floor((vy + cam.y) / TILE)));
+    _pingWheel = { active: true, vx, vy, curVx: vx, curVy: vy, gx, gy, startedAt: Date.now(), selected: 'rally' };
+  });
+
+  window.addEventListener('mousemove', e => {
+    if (!_pingWheel.active) return;
+    const { vx, vy } = getCanvasVirtualPoint(e.clientX, e.clientY);
+    _pingWheel.curVx = vx;
+    _pingWheel.curVy = vy;
+    const dx = vx - _pingWheel.vx;
+    const dy = vy - _pingWheel.vy;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 22) {
+      _pingWheel.selected = 'rally';
+    } else if (Math.abs(dy) >= Math.abs(dx)) {
+      _pingWheel.selected = dy < 0 ? 'boss' : 'party';
+    } else {
+      _pingWheel.selected = dx > 0 ? 'help' : 'look';
+    }
+  });
+
+  window.addEventListener('mouseup', e => {
+    if (!_pingWheel.active || e.button !== 2) return;
+    const { gx, gy, selected } = _pingWheel;
+    _pingWheel.active = false;
+    sendMapPing(gx, gy, selected);
+  });
+
+  window.addEventListener('blur', () => {
+    _pingWheel.active = false;
+  });
+}
+
+function drawMapPings(ctx, ox, oy, VIEW_W, VIEW_H, tickNow) {
+  const now = Date.now();
+  for (let i = activeMapPings.length - 1; i >= 0; i--) {
+    const pg = activeMapPings[i];
+    const elapsed = now - pg.bornAt;
+    if (elapsed >= pg.durationMs) { activeMapPings.splice(i, 1); continue; }
+    if (pg.zoneId !== save.zoneId) continue;
+
+    const def = MAP_PING_TYPES[pg.kind] || MAP_PING_TYPES.rally;
+    const p = elapsed / pg.durationMs;
+    const alpha = p < 0.78 ? 1.0 : Math.max(0, 1 - (p - 0.78) / 0.22);
+    const wx = pg.gx * TILE + 16;
+    const wy = pg.gy * TILE + 16;
+    const sx = Math.round(wx - ox);
+    const sy = Math.round(wy - oy);
+    const onScreen = sx >= -16 && sx <= VIEW_W + 16 && sy >= -16 && sy <= VIEW_H + 16;
+    const shortName = (pg.displayName || 'Bạn').split(' ').slice(-1)[0];
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    if (onScreen) {
+      // 1. Twin expanding pixel sonar rings on the ground
+      for (let rIdx = 0; rIdx < 2; rIdx++) {
+        const rp = ((elapsed * 0.0014 + rIdx * 0.5) % 1);
+        const radX = 8 + rp * 34;
+        const radY = 4 + rp * 17;
+        ctx.strokeStyle = def.col;
+        ctx.lineWidth = 2.5 - rp * 1.4;
+        ctx.globalAlpha = alpha * (1 - rp) * 0.92;
+        ctx.beginPath();
+        ctx.ellipse(sx, sy + 4, radX, radY, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = alpha;
+
+      // 2. Vertical glowing pixel light beacon pillar
+      const beamH = 48 + Math.round(Math.sin(tickNow * 0.22) * 5);
+      const beamGrad = ctx.createLinearGradient(sx, sy + 4, sx, sy - beamH);
+      beamGrad.addColorStop(0, `${def.ring}0.62)`);
+      beamGrad.addColorStop(1, `${def.ring}0)`);
+      ctx.fillStyle = beamGrad;
+      ctx.fillRect(sx - 6, sy - beamH, 12, beamH + 4);
+      ctx.fillStyle = '#ffffff';
+      ctx.globalAlpha = alpha * 0.65;
+      ctx.fillRect(sx - 1, sy - beamH + 10, 2, beamH - 6);
+      ctx.globalAlpha = alpha;
+
+      // 3. Bouncing 16-bit Pixel Pin Marker + Icon + Callout Pill
+      const bounce = Math.round(Math.abs(Math.sin(tickNow * 0.18)) * 7);
+      const pinY = sy - 22 - bounce;
+      // Dark outline diamond pin
+      ctx.fillStyle = '#020617';
+      ctx.fillRect(sx - 14, pinY - 14, 28, 24);
+      ctx.fillRect(sx - 4, pinY + 10, 8, 5);
+      ctx.fillRect(sx - 2, pinY + 15, 4, 3);
+      // Colored pin core
+      ctx.fillStyle = def.bg;
+      ctx.fillRect(sx - 12, pinY - 12, 24, 20);
+      ctx.strokeStyle = def.col;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(sx - 12, pinY - 12, 24, 20);
+      ctx.fillStyle = def.col;
+      ctx.fillRect(sx - 2, pinY + 10, 4, 5);
+      ctx.font = '14px Segoe UI';
+      ctx.textAlign = 'center';
+      ctx.fillText(def.icon, sx, pinY + 3);
+
+      // Sender + Action nameplate above pin
+      if (typeof drawNameplate === 'function') {
+        drawNameplate(sx, pinY - 16, `${shortName}: ${def.label}`, def.bg, '#fef9c3');
+      }
+    } else {
+      // 4. Off-Screen Directional Edge Arrow pointing to where teammate pinged!
+      const cx = VIEW_W / 2, cy = VIEW_H / 2;
+      const ang = Math.atan2(sy - cy, sx - cx);
+      const padX = 48, padY = 44;
+      const maxX = VIEW_W / 2 - padX, maxY = VIEW_H / 2 - padY;
+      const cos = Math.cos(ang), sin = Math.sin(ang);
+      const scale = Math.min(
+        Math.abs(cos) > 0.001 ? maxX / Math.abs(cos) : 9999,
+        Math.abs(sin) > 0.001 ? maxY / Math.abs(sin) : 9999
+      );
+      const ex = Math.round(cx + cos * scale);
+      const ey = Math.round(cy + sin * scale);
+      const pulse = 1 + Math.sin(tickNow * 0.25) * 0.14;
+
+      ctx.save();
+      ctx.translate(ex, ey);
+      // Directional pointer triangle
+      ctx.save();
+      ctx.rotate(ang);
+      ctx.fillStyle = '#020617';
+      ctx.beginPath(); ctx.moveTo(22, 0); ctx.lineTo(10, -9); ctx.lineTo(10, 9); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = def.col;
+      ctx.beginPath(); ctx.moveTo(19, 0); ctx.lineTo(11, -6); ctx.lineTo(11, 6); ctx.closePath(); ctx.fill();
+      ctx.restore();
+
+      // Badge box at screen edge
+      ctx.scale(pulse, pulse);
+      ctx.fillStyle = '#020617'; ctx.fillRect(-15, -15, 30, 30);
+      ctx.fillStyle = def.bg; ctx.fillRect(-13, -13, 26, 26);
+      ctx.strokeStyle = def.col; ctx.lineWidth = 2; ctx.strokeRect(-13, -13, 26, 26);
+      ctx.font = '14px Segoe UI'; ctx.textAlign = 'center';
+      ctx.fillText(def.icon, 0, 5);
+      ctx.restore();
+      if (typeof drawNameplate === 'function') {
+        drawNameplate(ex, ey + 26, `${shortName}: ${def.label}`, def.bg, '#fef9c3');
+      }
+    }
+    ctx.restore();
+  }
+}
+
+function drawMiniMapPings(ctx, mx, my, ms, tickNow) {
+  const now = Date.now();
+  for (const pg of activeMapPings) {
+    if (pg.zoneId !== save.zoneId) continue;
+    const elapsed = now - pg.bornAt;
+    if (elapsed >= pg.durationMs) continue;
+    const def = MAP_PING_TYPES[pg.kind] || MAP_PING_TYPES.rally;
+    const px = mx + pg.gx * ms + 1;
+    const py = my + pg.gy * ms + 1;
+    const rp = ((elapsed * 0.0022) % 1);
+    ctx.save();
+    ctx.strokeStyle = def.col;
+    ctx.lineWidth = 1.5;
+    ctx.globalAlpha = 1 - rp;
+    ctx.beginPath();
+    ctx.arc(px, py, 3 + rp * 11, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = (Math.floor(tickNow / 6) % 2 === 0) ? '#ffffff' : def.col;
+    ctx.fillRect(Math.round(px - 2), Math.round(py - 2), 4, 4);
+    ctx.restore();
+  }
+}
+
+function drawPingRadialWheel(ctx, VIEW_W, VIEW_H, tickNow) {
+  if (!_pingWheel.active) return;
+  const heldMs = Date.now() - _pingWheel.startedAt;
+  const dist = Math.hypot(_pingWheel.curVx - _pingWheel.vx, _pingWheel.curVy - _pingWheel.vy);
+  // Only reveal wheel if user drags or holds briefly (>130ms) so quick right-click stays instant & crisp!
+  if (heldMs < 130 && dist < 18) return;
+
+  const cx = Math.max(82, Math.min(VIEW_W - 82, Math.round(_pingWheel.vx)));
+  const cy = Math.max(76, Math.min(VIEW_H - 76, Math.round(_pingWheel.vy)));
+  const slots = [
+    { key: 'boss',  dx: 0,   dy: -54 },
+    { key: 'help',  dx: 62,  dy: 0   },
+    { key: 'party', dx: 0,   dy: 54  },
+    { key: 'look',  dx: -62, dy: 0   }
+  ];
+
+  ctx.save();
+  // Subtle dark outer halo
+  ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
+  ctx.beginPath(); ctx.arc(cx, cy, 74, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, 74, 0, Math.PI * 2); ctx.stroke();
+
+  // Connecting line from center to cursor
+  const selDef = MAP_PING_TYPES[_pingWheel.selected] || MAP_PING_TYPES.rally;
+  ctx.strokeStyle = selDef.col; ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(Math.max(cx - 58, Math.min(cx + 58, _pingWheel.curVx)), Math.max(cy - 58, Math.min(cy + 58, _pingWheel.curVy)));
+  ctx.stroke();
+
+  // Center Quick Ping node ("📍 Tới đây!")
+  const centerActive = _pingWheel.selected === 'rally';
+  ctx.fillStyle = centerActive ? MAP_PING_TYPES.rally.bg : '#0f172a';
+  ctx.fillRect(cx - 22, cy - 16, 44, 32);
+  ctx.strokeStyle = centerActive ? '#38bdf8' : '#475569';
+  ctx.lineWidth = centerActive ? 2.5 : 1.5;
+  ctx.strokeRect(cx - 22, cy - 16, 44, 32);
+  ctx.font = '14px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText('📍', cx, cy + 2);
+  ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 8px Consolas, monospace';
+  ctx.fillText('TỚI ĐÂY', cx, cy + 13);
+
+  // 4 Directional Ping Nodes
+  slots.forEach(sl => {
+    const d = MAP_PING_TYPES[sl.key];
+    const active = _pingWheel.selected === sl.key;
+    const bx = cx + sl.dx, by = cy + sl.dy;
+    const w = 58, h = 30;
+    ctx.fillStyle = '#020617';
+    ctx.fillRect(bx - w / 2 - 2, by - h / 2 - 2, w + 4, h + 4);
+    ctx.fillStyle = active ? d.bg : '#1e293b';
+    ctx.fillRect(bx - w / 2, by - h / 2, w, h);
+    ctx.strokeStyle = active ? d.col : '#475569';
+    ctx.lineWidth = active ? 2.5 : 1.5;
+    ctx.strokeRect(bx - w / 2, by - h / 2, w, h);
+    ctx.font = '12px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillText(d.icon, bx, by + 1);
+    ctx.fillStyle = active ? '#fef9c3' : '#cbd5e1';
+    ctx.font = 'bold 8px Consolas, monospace';
+    ctx.fillText(d.label.toUpperCase(), bx, by + 12);
+  });
+
+  // Top caption pill
+  ctx.fillStyle = '#020617'; ctx.fillRect(cx - 64, cy - 94, 128, 16);
+  ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Consolas, monospace'; ctx.textAlign = 'center';
+  ctx.fillText(`THẢ CHUỘT: ${selDef.icon} ${selDef.label.toUpperCase()}`, cx, cy - 83);
+  ctx.restore();
+}
+
+if (typeof window !== 'undefined') {
+  setTimeout(() => { try { initMapPingControls(); } catch {} }, 0);
 }
 
 // =========================================================================
@@ -13112,6 +13501,13 @@ function mountLocateChallenge(containerEl, enc, opts = {}) {
   }
 
   // Desktop Mouse Drag: Press & drag on ANY line (code text or line number!) to highlight smoothly!
+  scroller.addEventListener('contextmenu', e => {
+    e.preventDefault();
+    if (locked) return;
+    selStart = null; selEnd = null; anchorLine = null; awaitingSecondTap = false;
+    paintSelection('sel');
+  });
+
   scroller.addEventListener('mousedown', e => {
     if (locked || e.button !== 0) return;
     const ln = getLineFromNode(e.target);

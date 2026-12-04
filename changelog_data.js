@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.4.1';
+  const APP_VERSION = '0.4.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.4.2',
+      date: '04/12/2026',
+      title: '📍 Chuột Phải Ping Gọi Bạn Bè Realtime + Vòng Quay 4 Loại Ping 16-Bit!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Nhấp Chuột Phải bất kỳ vị trí nào trên bản đồ để bắn tín hiệu [📍 Tới đây!] Realtime (sóng sonar + cột sáng + âm thanh "Ting!" + nhấp nháy trên Mini-Map)!' },
+        { tag: 'MỚI', text: 'Nhấn giữ Chuột Phải và kéo 4 hướng để chọn nhanh 4 tín hiệu gọi nhóm: ↑ 🔥 Đánh Boss • → ❓ Hỏi bài • ↓ 🎉 Tập trung • ← 👀 Xem chỗ này!' },
+        { tag: 'MỚI', text: 'Hiển thị mũi tên chỉ hướng ở mép màn hình nếu đồng đội Ping ngoài khung nhìn cùng Zone, và hiện thông báo gọi tên Zone nếu đồng đội Ping ở Zone khác! Bổ sung phím [P] & nút [📍] trên tay cầm điện thoại + chuột phải bỏ chọn nhanh trong Tô Đen Code.' }
+      ]
+    },
     {
       version: '0.4.1',
       date: '03/12/2026',
       title: '🎯 Nâng Cấp Tô Đen Code Thật: Kéo Chuột Mượt Như IDE (PC) + Chạm 2 Điểm & Vuốt Cột Số Dòng (Mobile)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: 'Sửa triệt để lỗi không nắm kéo tô nhiều dòng được bằng chuột: nay giữ chuột trái kéo trực tiếp trên bất kỳ dòng code hay số dòng nào đều tô đen ngay theo thời gian thực + tự động cuộn mượt khi kéo sát mép trên/dưới!' },
         { tag: 'MỚI', text: 'Giải pháp riêng cực mượt cho điện thoại: (1) Mặc định bật sẵn chế độ [📍 Đầu→Cuối] — chạm dòng đầu để ghim xanh, cuộn thoải mái bằng 1 ngón rồi chạm dòng cuối để nối toàn bộ đoạn code; (2) Vuốt dọc trực tiếp trên cột số dòng bên trái để tô liên tục mà không cản thao tác cuộn đọc code!' },
