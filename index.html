@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.11.0-mx95s8qx" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.11.0-mx95s8qx" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.11.0-mx95s8qx" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.11.0-mx95s8qx" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.11.0-mx95s8qx" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.11.0-mx95s8qx" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.11.0-mx95s8qx" />
+  <link rel="manifest" href="./manifest.json?v=0.11.1-mx95vnum" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.11.1-mx95vnum" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.11.1-mx95vnum" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.11.1-mx95vnum" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.11.1-mx95vnum" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.11.1-mx95vnum" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.11.1-mx95vnum" />
   <script>
-    window.APP_BUILD_ID = "0.11.0-mx95s8qx";
+    window.APP_BUILD_ID = "0.11.1-mx95vnum";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2948,17 +2948,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.11.0-mx95s8qx so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.11.1-mx95vnum so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.11.0-mx95s8qx"></script>
-<script src="./courses_data.js?v=0.11.0-mx95s8qx"></script>
-<script src="./exam_bank.js?v=0.11.0-mx95s8qx"></script>
-<script src="./member_db_guides.js?v=0.11.0-mx95s8qx"></script>
-<script src="./code_previews.js?v=0.11.0-mx95s8qx"></script>
-<script src="./changelog_data.js?v=0.11.0-mx95s8qx"></script>
-<script src="./world_map_ui.js?v=0.11.0-mx95s8qx"></script>
-<script src="./locate_files.js?v=0.11.0-mx95s8qx"></script>
-<script src="./cloze_bank.js?v=0.11.0-mx95s8qx"></script>
+<script src="./config.js?v=0.11.1-mx95vnum"></script>
+<script src="./courses_data.js?v=0.11.1-mx95vnum"></script>
+<script src="./exam_bank.js?v=0.11.1-mx95vnum"></script>
+<script src="./member_db_guides.js?v=0.11.1-mx95vnum"></script>
+<script src="./code_previews.js?v=0.11.1-mx95vnum"></script>
+<script src="./changelog_data.js?v=0.11.1-mx95vnum"></script>
+<script src="./world_map_ui.js?v=0.11.1-mx95vnum"></script>
+<script src="./locate_files.js?v=0.11.1-mx95vnum"></script>
+<script src="./cloze_bank.js?v=0.11.1-mx95vnum"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -8862,6 +8862,7 @@ function drawChatBubble(cx, cy, text) {
 
 function drawWorld(dt60 = 1) {
   const z = getZone(), { cols, rows } = getZoneDims(z);
+  const m = getZoneMastery(z);
   const anim2 = Math.floor(tick / 22) % 2, anim3 = Math.floor(tick / 18) % 3;
   let rx = save.px, ry = save.py, frame = 0;
   if (moveAnim.active) {
@@ -8974,7 +8975,7 @@ function drawWorld(dt60 = 1) {
     }
     drawNameplate(7 * TILE - ox, 10 * TILE - oy - 4, '🚪 Ra Bản Đồ', 'rgba(220,38,38,0.9)', '#fff');
   } else {
-    const T = ZONE_TILES[z.id], m = getZoneMastery(z);
+    const T = ZONE_TILES[z.id];
     for (let r = startR; r <= endR; r++) for (let c = startC; c <= endC; c++) {
       const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
       ctx.drawImage(T.grass[(c * 7 + r * 13) & 3], sx, sy, TILE, TILE);
@@ -9163,7 +9164,6 @@ function drawWorld(dt60 = 1) {
   }
   entities.sort((a, b) => a.y - b.y);
 
-  const m = getZoneMastery(z);
   entities.forEach(ent => {
     if (ent.type === 'pvp_desk') {
       if (typeof drawPvpDeskPair === 'function') drawPvpDeskPair(ctx, ent.left, ent.right, ent.deskX, ent.deskY, ox, oy, tick);
@@ -9456,7 +9456,11 @@ function gameLoop(ts) {
     }
   }
   if (isLoggedIn && !battleOpen && !examModalOpen) {
-    drawWorld(dt60);
+    try {
+      drawWorld(dt60);
+    } catch (err) {
+      console.error('drawWorld error:', err);
+    }
   }
   requestAnimationFrame(gameLoop);
 }

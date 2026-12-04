@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.11.0';
+  const APP_VERSION = '0.11.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.11.1',
+      date: '04/12/2026',
+      title: '🚑 Sửa Nóng Lỗi Đứng Màn Hình Khi Dịch Chuyển Qua Bản Đồ / Vào Zone 1–6!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: '🚑 Sửa triệt để lỗi biến `m` bị ra ngoài phạm vi khối `if (isFpvActive)` khi vẽ Mini-Map ở các Zone có Boss (Zone 1–6), vốn làm ngắt vòng lặp `gameLoop` khiến màn hình bị đứng ngay khi dịch chuyển hoặc đăng nhập lại!' },
+        { tag: 'SỬA LỖI', text: '🛡️ Bọc an toàn `try/catch` quanh `drawWorld` trong `gameLoop` và kiểm tra ô hợp lệ khi bay tới đồng đội trên World Map để tránh kẹt trong công trình/hồ nước.' }
+      ]
+    },
     {
       version: '0.11.0',
       date: '04/12/2026',
       title: '✨ Đăng Ký Tài Khoản Mới (Skin → Chọn Nhánh / Không Nhánh) + NPC Cố Vấn Phân Nhánh Tại Zone 1!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: '✨ Thêm tab & nút [✨ Đăng Ký] ngay trên màn hình Đăng Nhập (nhập Tài khoản, Mật khẩu, Xác nhận mật khẩu), kèm file SQL migration 05_register_and_branch.sql (bcrypt trên Supabase + tự động hỗ trợ fallback cục bộ nếu chưa chạy SQL)!' },
         { tag: 'MỚI', text: '🎨🧭 Luồng khởi tạo 2 bước cho tài khoản mới: Bước 1 tự thiết kế Skin 16-bit & tên hiển thị → Bước 2 chọn 1 trong 4 Nhánh Học Tập (Thông / Hải / Bảo / Kiên) hoặc chọn "🌿 Không Nhánh (Chế Độ Tự Do & Giải Trí)"!' },

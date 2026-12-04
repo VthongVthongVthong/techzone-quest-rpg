@@ -399,8 +399,9 @@
       // Land right near the teammate if outdoors on valid tile, otherwise zone spawn!
       let tx = z.spawn.x, ty = z.spawn.y;
       const rx = Math.round(rp.rx), ry = Math.round(rp.ry);
-      if (!z.isIndoor && z.map && z.map[ry] && z.map[ry][rx] && !['#', '-', 'L', 'T', 'G'].includes(z.map[ry][rx])) {
-        tx = rx; ty = ry;
+      if (!z.isIndoor && z.map && z.map[ry] && z.map[ry][rx] && !['#', '-', 'L', 'T', 'G', '~', 'O'].includes(z.map[ry][rx])) {
+        const blockedByStruct = typeof isStructureBlocking === 'function' ? isStructureBlocking(z, rx, ry) : false;
+        if (!blockedByStruct) { tx = rx; ty = ry; }
       }
       warpToZone(z.id, tx, ty, z.isClassroom || z.isPetShopRoom ? 'up' : 'down');
     }
