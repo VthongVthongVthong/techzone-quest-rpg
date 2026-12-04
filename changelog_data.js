@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.14.3';
+  const APP_VERSION = '0.14.4';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.14.4',
+      date: '05/12/2026',
+      title: '🤝 Tích Hợp Tab [🤝 Bạn Bè] Ngay Trong Khung Chat (Tab Chính Mặc Định Là [💬 Chat])!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: '🤝 Thêm tab **[🤝 Bạn Bè]** (kèm chấm đỏ báo lời mời kết bạn mới) ngay trên thanh tiêu đề khung Chat góc dưới trái — tab mặc định vẫn là **[💬 Chat]**, bấm sang **[🤝 Bạn Bè]** để duyệt lời mời kết bạn, xem trạng thái Online/Zone và bấm **🏡 Thăm Nhà** hoặc **⚡ Tương Tác** tức thì chỉ với 1 click!' }
+      ]
+    },
     {
       version: '0.14.3',
       date: '05/12/2026',
       title: '💬 Sửa Lỗi Hội Thoại NPC Thành Phố SGU Bị Undefined + Thêm Nút Mở Thẳng Cửa Hàng Ngay Khung Thoại!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: '💬 Sửa toàn bộ lời thoại & khung hướng dẫn của **Kiến Trúc Sư An**, **Cô Ba Chợ Lúa**, **Thợ Rèn Minh** trong Thành Phố SGU (`intro` / `knowledgeTitle` / `knowledgeHtml`) hết hẳn lỗi `undefined`, kèm nút mở thẳng **🪑 Siêu Thị Nội Thất**, **🌾 Sạp Bán Lúa** & **⚒️ Tiệm Công Cụ** ngay trong khung nói chuyện!' }
       ]

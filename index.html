@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.14.3-mx98wbc1" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.3-mx98wbc1" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.3-mx98wbc1" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.3-mx98wbc1" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.3-mx98wbc1" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.3-mx98wbc1" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.3-mx98wbc1" />
+  <link rel="manifest" href="./manifest.json?v=0.14.4-mx990hlu" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.4-mx990hlu" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.4-mx990hlu" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.4-mx990hlu" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.4-mx990hlu" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.4-mx990hlu" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.4-mx990hlu" />
   <script>
-    window.APP_BUILD_ID = "0.14.3-mx98wbc1";
+    window.APP_BUILD_ID = "0.14.4-mx990hlu";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2185,6 +2185,41 @@
       font-size: 0.74rem; color: #fef08a; font-weight: 800; padding: 2px 6px;
       background: #1e293b; border: 1.5px solid #475569;
     }
+    .ig-chat-tabs {
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .ig-chat-tab {
+      background: #0f172a; color: #94a3b8; border: 1.5px solid #475569;
+      font-family: Consolas, monospace; font-weight: 900; font-size: 0.68rem;
+      padding: 2px 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .ig-chat-tab:hover { color: #f8fafc; border-color: #94a3b8; }
+    .ig-chat-tab.active {
+      background: #facc15; color: #0f172a; border-color: #fef08a;
+    }
+    .ig-chat-tab-badge {
+      background: #ef4444; color: #fff; font-size: 0.62rem; font-weight: 900;
+      padding: 0 4px; border-radius: 999px; line-height: 1.3;
+    }
+    .ig-chat-friends-pane {
+      display: flex; flex-direction: column; gap: 5px;
+      height: 142px; overflow-y: auto; padding: 4px 2px;
+      font-family: Consolas, monospace; font-size: 0.72rem;
+    }
+    .ig-chat-drawer.expanded .ig-chat-friends-pane { height: 245px; }
+    .cf-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: rgba(15, 23, 42, 0.88); border: 1.5px solid #334155; padding: 4px 6px;
+    }
+    .cf-row.online { border-color: #22c55e; }
+    .cf-btn {
+      background: #1e293b; color: #fef08a; border: 1.5px solid #64748b;
+      font-family: Consolas, monospace; font-weight: 900; font-size: 0.65rem;
+      padding: 2px 5px; cursor: pointer;
+    }
+    .cf-btn.mint { background: #15803d; color: #dcfce7; border-color: #4ade80; }
+    .cf-btn.coral { background: #991b1b; color: #fee2e2; border-color: #f87171; }
+    .cf-btn.blue { background: #1d4ed8; color: #dbeafe; border-color: #60a5fa; }
     .arc-mole-hole {
       height: 80px; border: 3px solid #38bdf8; border-radius: 0;
       background: #0b1120; font-size: 2rem; cursor: pointer;
@@ -2267,22 +2302,25 @@
     <!-- BOTTOM-LEFT AUTHENTIC 16-BIT PIXEL RPG CHAT BOX (OPEN BY DEFAULT!) -->
     <div class="ig-chat-drawer open" id="ig-chat-drawer" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
       <div class="ig-chat-hd">
-        <span style="display:inline-flex;align-items:center;gap:5px;">
-          <svg viewBox="0 0 12 12" width="13" height="13" shape-rendering="crispEdges"><rect x="1" y="1" width="10" height="7" fill="#facc15"/><rect x="2" y="2" width="8" height="5" fill="#0f172a"/><rect x="3" y="8" width="2" height="2" fill="#facc15"/><rect x="3" y="4" width="1" height="1" fill="#4ade80"/><rect x="5" y="4" width="2" height="1" fill="#4ade80"/><rect x="8" y="4" width="1" height="1" fill="#4ade80"/></svg>
-          CHAT NHÓM SGU
-        </span>
+        <div class="ig-chat-tabs">
+          <button type="button" class="ig-chat-tab active" id="ig-tab-chat" onclick="if(typeof switchChatDrawerTab==='function')switchChatDrawerTab('chat')">💬 Chat</button>
+          <button type="button" class="ig-chat-tab" id="ig-tab-friends" onclick="if(typeof switchChatDrawerTab==='function')switchChatDrawerTab('friends')">🤝 Bạn Bè <span id="chat-friends-badge" class="ig-chat-tab-badge" style="display:none;">0</span></button>
+        </div>
         <div class="ig-chat-hd-btns">
           <button type="button" class="ig-chat-mini" title="Mở rộng / Thu gọn khung chat" onclick="const d=document.getElementById('ig-chat-drawer');d.classList.toggle('expanded');this.textContent=d.classList.contains('expanded')?'▼ THU':'▲ CAO';">▲ CAO</button>
           <button type="button" class="ig-chat-mini" title="Ẩn tạm khung chat (bấm icon 💬 để mở lại)" onclick="document.getElementById('ig-chat-drawer').classList.remove('open')">−</button>
         </div>
       </div>
       <div class="ig-chat-body">
-        <div id="online-members-list">■ Chế độ Offline</div>
-        <div class="chat-log" id="chat-log"><span style="color:#94a3b8;">&gt; Chat nhóm trực tiếp (hiện bong bóng trên đầu nhân vật khi Online)...</span></div>
-        <div class="chat-row">
-          <div class="chat-inp chat-ce" id="chat-input" contenteditable="true" role="textbox" aria-label="Chat nhóm" spellcheck="false" data-placeholder="&gt; Nhắn tin cả nhóm (Enter)..."></div>
-          <button class="c-btn sm" id="btn-chat-send">GỬI ▶</button>
+        <div id="ig-chat-pane">
+          <div id="online-members-list">■ Chế độ Offline</div>
+          <div class="chat-log" id="chat-log"><span style="color:#94a3b8;">&gt; Chat nhóm trực tiếp (hiện bong bóng trên đầu nhân vật khi Online)...</span></div>
+          <div class="chat-row">
+            <div class="chat-inp chat-ce" id="chat-input" contenteditable="true" role="textbox" aria-label="Chat nhóm" spellcheck="false" data-placeholder="&gt; Nhắn tin cả nhóm (Enter)..."></div>
+            <button class="c-btn sm" id="btn-chat-send">GỬI ▶</button>
+          </div>
         </div>
+        <div id="ig-chat-friends-pane" class="ig-chat-friends-pane" style="display:none;"></div>
       </div>
     </div>
 
@@ -3283,17 +3321,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.14.3-mx98wbc1 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.14.4-mx990hlu so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.14.3-mx98wbc1"></script>
-<script src="./courses_data.js?v=0.14.3-mx98wbc1"></script>
-<script src="./exam_bank.js?v=0.14.3-mx98wbc1"></script>
-<script src="./member_db_guides.js?v=0.14.3-mx98wbc1"></script>
-<script src="./code_previews.js?v=0.14.3-mx98wbc1"></script>
-<script src="./changelog_data.js?v=0.14.3-mx98wbc1"></script>
-<script src="./world_map_ui.js?v=0.14.3-mx98wbc1"></script>
-<script src="./locate_files.js?v=0.14.3-mx98wbc1"></script>
-<script src="./cloze_bank.js?v=0.14.3-mx98wbc1"></script>
+<script src="./config.js?v=0.14.4-mx990hlu"></script>
+<script src="./courses_data.js?v=0.14.4-mx990hlu"></script>
+<script src="./exam_bank.js?v=0.14.4-mx990hlu"></script>
+<script src="./member_db_guides.js?v=0.14.4-mx990hlu"></script>
+<script src="./code_previews.js?v=0.14.4-mx990hlu"></script>
+<script src="./changelog_data.js?v=0.14.4-mx990hlu"></script>
+<script src="./world_map_ui.js?v=0.14.4-mx990hlu"></script>
+<script src="./locate_files.js?v=0.14.4-mx990hlu"></script>
+<script src="./cloze_bank.js?v=0.14.4-mx990hlu"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -7844,6 +7882,8 @@ function renderOnlineStrip() {
   }
   const rm = document.getElementById('modal-online-roster');
   if (rm && rm.classList.contains('open')) renderOnlineRosterModal();
+  const cf = document.getElementById('ig-chat-friends-pane');
+  if (cf && cf.style.display !== 'none' && typeof renderChatFriendsPane === 'function') renderChatFriendsPane();
 }
 
 function appendChatLog(sender, text, isSystem = false) {
@@ -28222,6 +28262,78 @@ function renderFriendActionBtnHtml(handle, displayName, compact = false) {
   return `<button type="button" class="${cls} blue" onclick="sendFriendRequest('${safeH}','${safeN}')">🤝 Kết Bạn</button>`;
 }
 
+let _chatDrawerTab = 'chat';
+
+window.switchChatDrawerTab = function (tab) {
+  _chatDrawerTab = tab === 'friends' ? 'friends' : 'chat';
+  const tChat = document.getElementById('ig-tab-chat');
+  const tFri = document.getElementById('ig-tab-friends');
+  const pChat = document.getElementById('ig-chat-pane');
+  const pFri = document.getElementById('ig-chat-friends-pane');
+  if (tChat) tChat.classList.toggle('active', _chatDrawerTab === 'chat');
+  if (tFri) tFri.classList.toggle('active', _chatDrawerTab === 'friends');
+  if (pChat) pChat.style.display = _chatDrawerTab === 'chat' ? '' : 'none';
+  if (pFri) pFri.style.display = _chatDrawerTab === 'friends' ? 'flex' : 'none';
+  if (_chatDrawerTab === 'friends') renderChatFriendsPane();
+  if (typeof wakeChatDrawer === 'function') wakeChatDrawer(9000);
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+};
+
+function renderChatFriendsPane() {
+  const pane = document.getElementById('ig-chat-friends-pane');
+  if (!pane) return;
+  ensureHomeData();
+  const reqs = save.friendReqIn || [];
+  const friends = save.friends || [];
+  const onlinePeers = (typeof remotePlayers !== 'undefined')
+    ? Object.values(remotePlayers).filter(rp => rp && typeof isPeerAlive === 'function' && isPeerAlive(rp))
+    : [];
+
+  const zNameShort = zid => zid === 89 ? '🏙️ TP SGU' : (zid === 90 ? '🏡 Vườn' : (zid === 91 ? '🛋️ Nhà' : (zid === 92 ? '🎬 Rạp' : (zid === 95 ? '🎡 Park' : `Z${zid}`))));
+
+  const reqHtml = reqs.map(r => `
+    <div class="cf-row" style="border-color:#c084fc;background:rgba(59,7,100,0.65);">
+      <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f5d0fe;">🔔 <strong>${esc(r.displayName || r.handle)}</strong></div>
+      <div style="display:flex;gap:3px;flex-shrink:0;">
+        <button type="button" class="cf-btn mint" onclick="acceptFriendRequest('${esc(r.handle)}','${esc(r.displayName || r.handle)}')">✅</button>
+        <button type="button" class="cf-btn coral" onclick="rejectFriendRequest('${esc(r.handle)}')">✕</button>
+      </div>
+    </div>
+  `).join('');
+
+  const listHtml = friends.length === 0
+    ? `<div style="text-align:center;padding:12px 6px;color:#94a3b8;line-height:1.4;">Chưa có bạn bè.<br/>Click vào người chơi khác để bấm <strong>🤝 Kết Bạn</strong>!</div>`
+    : friends.map(f => {
+        const live = onlinePeers.find(p => String(p.handle || '').toLowerCase() === String(f.handle || '').toLowerCase());
+        const nm = live ? live.displayName : (f.displayName || f.handle);
+        return `
+          <div class="cf-row ${live ? 'online' : ''}">
+            <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              <span style="color:${live ? '#4ade80' : '#64748b'};">●</span>
+              <strong style="color:#fef08a;">${esc(nm)}</strong>
+              <span style="color:#94a3b8;font-size:0.64rem;">${live ? zNameShort(live.zoneId) : 'Off'}</span>
+            </div>
+            <div style="display:flex;gap:3px;flex-shrink:0;">
+              <button type="button" class="cf-btn mint" onclick="visitPlayerHome('${esc(f.handle)}','${esc(nm)}')" title="Thăm nhà">🏡</button>
+              ${live ? `<button type="button" class="cf-btn blue" onclick="openPeerActionModal(remotePlayers['${esc(live.handle)}'])" title="Tương tác">⚡</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+  pane.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:0 2px 3px;border-bottom:1px dashed #334155;font-size:0.68rem;color:#86efac;">
+      <span>💚 Bạn bè (${friends.length})</span>
+      <span style="display:flex;gap:4px;">
+        <button type="button" class="cf-btn mint" onclick="returnToMyOwnHome()">🏡 Nhà Tôi</button>
+        <button type="button" class="cf-btn" onclick="openFriendsModal()">Mở Rộng</button>
+      </span>
+    </div>
+    ${reqHtml}
+    ${listHtml}
+  `;
+}
+
 function refreshFriendButtonsUi() {
   const fm = document.getElementById('modal-friends');
   if (fm && fm.classList.contains('open')) renderFriendsModal();
@@ -28229,12 +28341,15 @@ function refreshFriendButtonsUi() {
   if (pm && pm.classList.contains('open') && typeof activePeerHandle !== 'undefined' && activePeerHandle && typeof remotePlayers !== 'undefined' && remotePlayers[activePeerHandle] && typeof openPeerActionModal === 'function') {
     openPeerActionModal(remotePlayers[activePeerHandle]);
   }
-  const badge = document.getElementById('friends-req-badge');
-  if (badge) {
-    const cnt = (ensureHomeData(), (save.friendReqIn || []).length);
-    badge.textContent = cnt > 0 ? String(cnt) : '';
-    badge.style.display = cnt > 0 ? 'inline-block' : 'none';
-  }
+  const cnt = (ensureHomeData(), (save.friendReqIn || []).length);
+  ['friends-req-badge', 'chat-friends-badge'].forEach(id => {
+    const badge = document.getElementById(id);
+    if (badge) {
+      badge.textContent = cnt > 0 ? String(cnt) : '';
+      badge.style.display = cnt > 0 ? 'inline-block' : 'none';
+    }
+  });
+  if (_chatDrawerTab === 'friends') renderChatFriendsPane();
 }
 
 window.openFriendsModal = function () {
