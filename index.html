@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.9.4-mx945h50" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.9.4-mx945h50" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.9.4-mx945h50" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.9.4-mx945h50" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.9.4-mx945h50" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.9.4-mx945h50" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.9.4-mx945h50" />
+  <link rel="manifest" href="./manifest.json?v=0.9.5-mx94gnci" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.9.5-mx94gnci" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.9.5-mx94gnci" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.9.5-mx94gnci" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.9.5-mx94gnci" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.9.5-mx94gnci" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.9.5-mx94gnci" />
   <script>
-    window.APP_BUILD_ID = "0.9.4-mx945h50";
+    window.APP_BUILD_ID = "0.9.5-mx94gnci";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2870,17 +2870,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.9.4-mx945h50 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.9.5-mx94gnci so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.9.4-mx945h50"></script>
-<script src="./courses_data.js?v=0.9.4-mx945h50"></script>
-<script src="./exam_bank.js?v=0.9.4-mx945h50"></script>
-<script src="./member_db_guides.js?v=0.9.4-mx945h50"></script>
-<script src="./code_previews.js?v=0.9.4-mx945h50"></script>
-<script src="./changelog_data.js?v=0.9.4-mx945h50"></script>
-<script src="./world_map_ui.js?v=0.9.4-mx945h50"></script>
-<script src="./locate_files.js?v=0.9.4-mx945h50"></script>
-<script src="./cloze_bank.js?v=0.9.4-mx945h50"></script>
+<script src="./config.js?v=0.9.5-mx94gnci"></script>
+<script src="./courses_data.js?v=0.9.5-mx94gnci"></script>
+<script src="./exam_bank.js?v=0.9.5-mx94gnci"></script>
+<script src="./member_db_guides.js?v=0.9.5-mx94gnci"></script>
+<script src="./code_previews.js?v=0.9.5-mx94gnci"></script>
+<script src="./changelog_data.js?v=0.9.5-mx94gnci"></script>
+<script src="./world_map_ui.js?v=0.9.5-mx94gnci"></script>
+<script src="./locate_files.js?v=0.9.5-mx94gnci"></script>
+<script src="./cloze_bank.js?v=0.9.5-mx94gnci"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -8384,13 +8384,27 @@ cv.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (!isLoggedIn || skinModalOpen || examModalOpen) return;
   if (document.activeElement && (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT' || document.activeElement.isContentEditable)) return;
-  if (e.code === 'KeyF' && !battleOpen && !dialogueOpen) { toggleFullscreen(); return; }
+  const anyModalOpen = Boolean(document.querySelector('.modal-bg.open'));
   if (e.code === 'KeyB' && !battleOpen && !dialogueOpen) {
     const bm = document.getElementById('modal-bag');
-    if (bm && bm.classList.contains('open')) closeModal('modal-bag');
-    else if (typeof openBagModal === 'function') openBagModal();
+    if (bm && bm.classList.contains('open')) { closeModal('modal-bag'); return; }
+    if (!anyModalOpen && typeof openBagModal === 'function') { openBagModal(); return; }
+  }
+  if (anyModalOpen) {
+    if (e.code === 'Space' && (!document.activeElement || document.activeElement.tagName !== 'BUTTON')) {
+      e.preventDefault();
+    }
+    if (e.code === 'Escape') {
+      const mPark = document.getElementById('modal-park-game');
+      const mArc = document.getElementById('modal-arcade-2p');
+      const mFish = document.getElementById('modal-fishing');
+      if (mPark && mPark.classList.contains('open') && typeof closeParkMiniGame === 'function') closeParkMiniGame();
+      else if (mArc && mArc.classList.contains('open') && typeof closeArcade2PModal === 'function') closeArcade2PModal();
+      else if (mFish && mFish.classList.contains('open') && typeof closeFishingModal === 'function') closeFishingModal();
+    }
     return;
   }
+  if (e.code === 'KeyF' && !battleOpen && !dialogueOpen) { toggleFullscreen(); return; }
   if (e.code === 'KeyP' && !battleOpen && !dialogueOpen) {
     if (typeof triggerQuickPingHere === 'function') triggerQuickPingHere('rally');
     return;
@@ -8413,8 +8427,7 @@ document.addEventListener('keydown', e => {
     if (typeof followTargetHandle !== 'undefined') followTargetHandle = null;
     if (typeof radialWheel !== 'undefined' && radialWheel.open) closeRadialWheel(false);
   }
-  const anyModalOpen = Boolean(document.querySelector('.modal-bg.open'));
-  if (!dialogueOpen && !anyModalOpen && typeof handleRadialKeyDown === 'function' && handleRadialKeyDown(e)) {
+  if (!dialogueOpen && typeof handleRadialKeyDown === 'function' && handleRadialKeyDown(e)) {
     return;
   }
   if (!dialogueOpen && /^Digit[1-6]$/.test(e.code) && typeof triggerEmote === 'function') {
@@ -9865,12 +9878,17 @@ document.getElementById('btn-pokedex').addEventListener('click', () => {
 });
 
 // SHOP & BAG
-document.getElementById('btn-shop').addEventListener('click', () => { updateHUD(); openModal('modal-shop'); });
+document.getElementById('btn-shop').addEventListener('click', () => {
+  if (typeof unlockAudio === 'function') unlockAudio();
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  updateHUD(); openModal('modal-shop');
+});
 const btnBagEl = document.getElementById('btn-bag');
 if (btnBagEl) btnBagEl.addEventListener('click', () => { if (typeof openBagModal === 'function') openBagModal(); });
 function buyItem(k, p) {
+  if (typeof unlockAudio === 'function') unlockAudio();
   if (save.coins < p) { SFX.wrong(); alert('Chưa đủ Xu! Săn Quái bụi cỏ, nói chuyện NPC hoặc đánh Boss để kiếm Xu nhé.'); return; }
-  save.coins -= p; save.items[k] = (save.items[k] || 0) + 1; SFX.coin(); persistSave();
+  save.coins -= p; save.items[k] = (save.items[k] || 0) + 1; SFX.coin(); SFX.learn(); persistSave();
   if (btl) renderBattleHud();
 }
 
@@ -18050,6 +18068,10 @@ function _launchParkMiniGameDirect(kind) {
   clearInterval(_parkGameTimer); _parkGameTimer = null;
   cancelAnimationFrame(_parkGameRaf); _parkGameRaf = null;
   if (typeof window._discoKeyCleanup === 'function') { window._discoKeyCleanup(); window._discoKeyCleanup = null; }
+  if (typeof unlockAudio === 'function') unlockAudio();
+  if (typeof document !== 'undefined' && document.activeElement && typeof document.activeElement.blur === 'function') {
+    document.activeElement.blur();
+  }
   ensureSaveParkRecords();
   _activeParkGame = kind;
   const titleEl = document.getElementById('park-game-title');
@@ -18080,33 +18102,34 @@ function startWhackABugGame() {
   ensureSaveParkRecords();
   const box = document.getElementById('park-game-body');
   if (!box) return;
-  let score = 0, timeLeft = 20, activeHoles = new Array(9).fill(null);
+  const TOTAL_SEC = 25;
+  let score = 0, timeLeft = TOTAL_SEC, activeHoles = new Array(9).fill(null);
 
   box.innerHTML = `
     <div class="arc-cabinet">
-      <div class="arc-marquee"><div class="arc-marquee-inner">★ WHACK-A-BUG 16-BIT • LIVE PLAY ★</div></div>
+      <div class="arc-marquee"><div class="arc-marquee-inner">★ WHACK-A-BUG 16-BIT • CHILL MODE ★</div></div>
       <div class="arc-hud-bar">
         <span>🏆 SCORE: <span id="mole-score" style="color:#4ade80;font-size:0.95rem;">000</span></span>
         <span style="color:#94a3b8;">HI: <span style="color:#facc15;">${String(save.parkRecords.mole || 0).padStart(3, '0')}</span></span>
-        <span class="arc-timer-px" id="mole-timer">⏱ 20s</span>
+        <span class="arc-timer-px" id="mole-timer">⏱ ${TOTAL_SEC}s</span>
       </div>
       <div id="mole-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:348px;margin:0 auto 10px;padding:8px;background:#04030d;border:3px solid #38bdf8;box-shadow:0 0 0 3px #020617;">
         ${Array.from({ length: 9 }, (_, i) => `
           <button type="button" id="mole-h-${i}" class="arc-mole-hole" data-idx="${i}">🕳️</button>
         `).join('')}
       </div>
-      <div id="mole-result" class="arc-status-strip">🐛 BUG +10 • 👑 KING BUG +30 • NÉ 💣 BOM (-15)</div>
+      <div id="mole-result" class="arc-status-strip">🐛 BUG +15 • 👑 KING BUG +30 • NÉ 💣 BOM (-5)</div>
       <div class="arc-footer-bar"><span>1P ARCADE</span><button type="button" class="arc-px-btn back sm" onclick="renderArcadeCabinetStartScreen('mole', false)">◀ MENU</button></div>
     </div>
   `;
 
   const spawnTick = () => {
     activeHoles.fill(null);
-    const cnt = 1 + (Math.random() < 0.6 ? 1 : 0) + (timeLeft < 10 ? 1 : 0);
+    const cnt = 2 + (Math.random() < 0.55 ? 1 : 0);
     for (let k = 0; k < cnt; k++) {
       const idx = Math.floor(Math.random() * 9);
       const r = Math.random();
-      activeHoles[idx] = r < 0.18 ? 'gold' : (r < 0.36 ? 'bomb' : 'bug');
+      activeHoles[idx] = r < 0.28 ? 'gold' : (r < 0.36 ? 'bomb' : 'bug');
     }
     for (let i = 0; i < 9; i++) {
       const b = document.getElementById('mole-h-' + i);
@@ -18120,16 +18143,26 @@ function startWhackABugGame() {
 
   for (let i = 0; i < 9; i++) {
     document.getElementById('mole-h-' + i).onclick = () => {
-      if (timeLeft <= 0 || !activeHoles[i]) return;
+      if (timeLeft <= 0) return;
       const v = activeHoles[i];
+      if (!v) {
+        if (typeof tone === 'function') tone(190, 0.04, 'triangle', 0.1, 0, 900);
+        return;
+      }
       activeHoles[i] = null;
       const b = document.getElementById('mole-h-' + i);
       if (v === 'bomb') {
-        score = Math.max(0, score - 15);
+        score = Math.max(0, score - 5);
+        if (typeof SFX !== 'undefined' && SFX.hit) SFX.hit();
         if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
         if (b) { b.textContent = '💥'; b.style.background = '#991b1b'; b.style.borderColor = '#fb7185'; }
+      } else if (v === 'gold') {
+        score += 30;
+        if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+        if (b) { b.textContent = '🌟'; b.style.background = '#854d0e'; b.style.borderColor = '#fef08a'; }
       } else {
-        score += v === 'gold' ? 30 : 10;
+        score += 15;
+        if (typeof tone === 'function') tone(480, 0.05, 'square', 0.16, 0, 1800);
         if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
         if (b) { b.textContent = '✨'; b.style.background = '#854d0e'; b.style.borderColor = '#fef08a'; }
       }
@@ -18139,14 +18172,13 @@ function startWhackABugGame() {
   }
 
   spawnTick();
-  let subTick = 0;
+  const startedAt = Date.now();
+  let lastSpawnAt = Date.now();
   _parkGameTimer = setInterval(() => {
-    subTick++;
-    if (subTick % 2 === 0) {
-      timeLeft--;
-      const tEl = document.getElementById('mole-timer');
-      if (tEl) tEl.textContent = `⏱ ${timeLeft}s`;
-    }
+    const now = Date.now();
+    timeLeft = Math.max(0, TOTAL_SEC - Math.floor((now - startedAt) / 1000));
+    const tEl = document.getElementById('mole-timer');
+    if (tEl) tEl.textContent = `⏱ ${timeLeft}s`;
     if (timeLeft <= 0) {
       clearInterval(_parkGameTimer); _parkGameTimer = null;
       const isNewRec = score > (save.parkRecords.mole || 0);
@@ -18168,8 +18200,11 @@ function startWhackABugGame() {
       }
       return;
     }
-    spawnTick();
-  }, 500);
+    if (now - lastSpawnAt >= 900) {
+      lastSpawnAt = now;
+      spawnTick();
+    }
+  }, 200);
 }
 
 // -------------------------------------------------------------------------
@@ -18209,10 +18244,10 @@ function startClawMachineGame() {
       <div class="arc-screen-wrap">
         <canvas id="clawCanvas" width="440" height="225"></canvas>
       </div>
-      <div id="claw-msg" class="arc-status-strip">CANH CẦN GẮP QUA THÚ BÔNG RỒI BẤM [THẢ GẮP]!</div>
+      <div id="claw-msg" class="arc-status-strip">CANH CẦN GẮP QUA THÚ BÔNG RỒI BẤM [THẢ GẮP] HOẶC [SPACE]!</div>
       <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
         <button type="button" class="arc-px-btn lb sm" id="claw-left">◀ TRÁI</button>
-        <button type="button" class="arc-px-btn start sm" id="claw-drop" style="padding:8px 20px !important;font-size:0.88rem !important;">⬇ THẢ GẮP (10 XU)</button>
+        <button type="button" class="arc-px-btn start sm" id="claw-drop" style="padding:8px 20px !important;font-size:0.88rem !important;">⬇ THẢ GẮP [SPACE] (10 XU)</button>
         <button type="button" class="arc-px-btn lb sm" id="claw-right">PHẢI ▶</button>
       </div>
       <div class="arc-footer-bar"><span>CLAW CABINET</span><button type="button" class="arc-px-btn back sm" onclick="renderArcadeCabinetStartScreen('claw', false)">◀ MENU</button></div>
@@ -18223,9 +18258,12 @@ function startClawMachineGame() {
   const cvC = document.getElementById('clawCanvas');
   const g = cvC.getContext('2d');
 
-  document.getElementById('claw-left').onclick = () => { if (state === 'idle') clawX = Math.max(36, clawX - 24); };
-  document.getElementById('claw-right').onclick = () => { if (state === 'idle') clawX = Math.min(404, clawX + 24); };
-  document.getElementById('claw-drop').onclick = () => {
+  const moveClaw = (delta) => {
+    if (state !== 'idle') return;
+    clawX = Math.max(36, Math.min(404, clawX + delta));
+    if (typeof tone === 'function') tone(340, 0.04, 'square', 0.12, 0, 1400);
+  };
+  const dropClaw = () => {
     if (state !== 'idle') return;
     if ((save.coins || 0) < 10) {
       if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
@@ -18236,20 +18274,35 @@ function startClawMachineGame() {
     if (typeof persistSave === 'function') persistSave();
     document.getElementById('claw-coins').textContent = `${save.coins} XU`;
     state = 'drop'; caught = null;
-    if (typeof SFX !== 'undefined' && SFX.door) SFX.door();
+    if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+    if (typeof tone === 'function') tone(260, 0.16, 'triangle', 0.14, 0.06, 900);
   };
+  document.getElementById('claw-left').onclick = () => moveClaw(-24);
+  document.getElementById('claw-right').onclick = () => moveClaw(24);
+  document.getElementById('claw-drop').onclick = dropClaw;
+
+  const onClawKey = (e) => {
+    if (_activeParkGame !== 'claw') { window.removeEventListener('keydown', onClawKey); return; }
+    if (e.code === 'Space') { e.preventDefault(); dropClaw(); }
+    else if (e.code === 'ArrowLeft' || e.code === 'KeyA') { e.preventDefault(); moveClaw(-24); }
+    else if (e.code === 'ArrowRight' || e.code === 'KeyD') { e.preventDefault(); moveClaw(24); }
+  };
+  window.addEventListener('keydown', onClawKey);
+  window._discoKeyCleanup = () => window.removeEventListener('keydown', onClawKey);
 
   const loop = () => {
-    if (_activeParkGame !== 'claw') return;
+    if (_activeParkGame !== 'claw') { window.removeEventListener('keydown', onClawKey); return; }
     if (state === 'idle') {
-      clawX += clawDir * 2.0;
+      clawX += clawDir * 1.3;
       if (clawX >= 404) clawDir = -1;
       if (clawX <= 36) clawDir = 1;
     } else if (state === 'drop') {
       clawY += 4.2;
       if (clawY >= 168) {
-        const hit = prizes.find(p => Math.abs(p.x - clawX) <= 22);
-        if (hit && Math.random() < 0.78) caught = hit;
+        const hit = prizes.find(p => Math.abs(p.x - clawX) <= 30);
+        if (hit && Math.random() < 0.95) caught = hit;
+        if (caught && typeof tone === 'function') tone(680, 0.08, 'triangle', 0.16, 0, 2000);
+        else if (typeof tone === 'function') tone(220, 0.08, 'square', 0.12, 0, 900);
         state = 'lift';
       }
     } else if (state === 'lift') {
@@ -18343,7 +18396,7 @@ function startLuckyWheelGame() {
       </div>
       <div id="wheel-msg" class="arc-status-strip">QUAY THỬ VẬN MAY SĂN VẬT PHẨM ÔN THI &amp; PHÁO HOA!</div>
       <div style="text-align:center;">
-        <button type="button" class="arc-px-btn start" id="wheel-spin-btn">🎰 PRESS SPIN! (15 XU)</button>
+        <button type="button" class="arc-px-btn start" id="wheel-spin-btn">🎰 PRESS SPIN! [SPACE] (15 XU)</button>
       </div>
       <div class="arc-footer-bar"><span>PRIZE ROULETTE</span><button type="button" class="arc-px-btn back sm" onclick="renderArcadeCabinetStartScreen('wheel', false)">◀ MENU</button></div>
     </div>
@@ -18352,7 +18405,7 @@ function startLuckyWheelGame() {
   const cvW = document.getElementById('wheelCanvas');
   const g = cvW.getContext('2d');
 
-  document.getElementById('wheel-spin-btn').onclick = () => {
+  const spinNow = () => {
     if (spinning) return;
     if ((save.coins || 0) < 15) {
       if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
@@ -18362,20 +18415,28 @@ function startLuckyWheelGame() {
     save.coins -= 15;
     if (typeof persistSave === 'function') persistSave();
     document.getElementById('wheel-coins').textContent = `${save.coins} XU`;
-    vel = 0.34 + Math.random() * 0.22;
+    vel = 0.34 + Math.random() * 0.18;
     spinning = true;
+    if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
     document.getElementById('wheel-msg').innerHTML = '<span style="color:#facc15;">🎡 ĐANG QUAY... HỒI HỘP QUÁ!!</span>';
   };
+  document.getElementById('wheel-spin-btn').onclick = spinNow;
+  const onWheelKey = (e) => {
+    if (_activeParkGame !== 'wheel') { window.removeEventListener('keydown', onWheelKey); return; }
+    if (e.code === 'Space') { e.preventDefault(); spinNow(); }
+  };
+  window.addEventListener('keydown', onWheelKey);
+  window._discoKeyCleanup = () => window.removeEventListener('keydown', onWheelKey);
 
   let lastSeg = -1;
   const drawWheel = () => {
-    if (_activeParkGame !== 'wheel') return;
+    if (_activeParkGame !== 'wheel') { window.removeEventListener('keydown', onWheelKey); return; }
     bulbTick++;
     if (spinning) {
-      angle += vel; vel *= 0.985;
+      angle += vel; vel *= 0.978;
       const seg = Math.floor((((Math.PI * 1.5 - angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / (Math.PI * 2 / wedges.length));
       if (seg !== lastSeg) { lastSeg = seg; if (typeof SFX !== 'undefined' && SFX.blip) SFX.blip(520 + seg * 40); }
-      if (vel < 0.003) {
+      if (vel < 0.004) {
         spinning = false;
         const win = wedges[seg % wedges.length];
         if (win.coins) save.coins = (save.coins || 0) + win.coins;
@@ -18435,18 +18496,18 @@ function startBalloonPopGame() {
   ensureSaveParkRecords();
   const box = document.getElementById('park-game-body');
   if (!box) return;
-  let score = 0, timeLeft = 18;
+  let score = 0, timeLeft = 22;
   const balloons = [];
   const spawnBalloon = () => {
     const r = Math.random();
-    const kind = r < 0.14 ? 'gold' : (r < 0.26 ? 'bomb' : (r < 0.58 ? 'blue' : 'red'));
+    const kind = r < 0.22 ? 'gold' : (r < 0.28 ? 'bomb' : (r < 0.62 ? 'blue' : 'red'));
     const cols = { red: '#ef4444', blue: '#38bdf8', gold: '#facc15', bomb: '#1e293b' };
-    const pts = { red: 10, blue: 20, gold: 45, bomb: -20 };
+    const pts = { red: 10, blue: 20, gold: 50, bomb: -5 };
     const row = Math.floor(Math.random() * 3);
     balloons.push({
       x: -20, y: 48 + row * 68,
-      vx: (1.8 + row * 0.55 + Math.random() * 1.0) * (kind === 'gold' ? 1.3 : 1),
-      r: kind === 'gold' ? 16 : 20,
+      vx: (0.95 + row * 0.32 + Math.random() * 0.55) * (kind === 'gold' ? 1.15 : 1),
+      r: kind === 'gold' ? 21 : 24,
       kind, col: cols[kind], pts: pts[kind], ph: Math.random() * 6
     });
   };
@@ -18454,16 +18515,16 @@ function startBalloonPopGame() {
 
   box.innerHTML = `
     <div class="arc-cabinet">
-      <div class="arc-marquee"><div class="arc-marquee-inner">★ BALLOON BLASTER 16-BIT • LIVE PLAY ★</div></div>
+      <div class="arc-marquee"><div class="arc-marquee-inner">★ BALLOON BLASTER 16-BIT • CHILL MODE ★</div></div>
       <div class="arc-hud-bar">
         <span>🎯 SCORE: <span id="pop-score" style="color:#4ade80;font-size:0.95rem;">000</span></span>
         <span style="color:#94a3b8;">HI: <span style="color:#facc15;">${String(save.parkRecords.shoot || 0).padStart(3, '0')}</span></span>
-        <span class="arc-timer-px" id="pop-timer">⏱ 18s</span>
+        <span class="arc-timer-px" id="pop-timer">⏱ 22s</span>
       </div>
       <div class="arc-screen-wrap">
         <canvas id="popCanvas" width="440" height="230" style="cursor:crosshair;"></canvas>
       </div>
-      <div id="pop-res" class="arc-status-strip">🎈 ĐỎ +10 • 🔵 XANH +20 • ⭐ VÀNG +45 • NÉ 💣 BOM (-20)</div>
+      <div id="pop-res" class="arc-status-strip">🎈 ĐỎ +10 • 🔵 XANH +20 • ⭐ VÀNG +50 • NÉ 💣 BOM (-5)</div>
       <div class="arc-footer-bar"><span>TARGET SHOOTER</span><button type="button" class="arc-px-btn back sm" onclick="renderArcadeCabinetStartScreen('shoot', false)">◀ MENU</button></div>
     </div>
   `;
@@ -18476,18 +18537,31 @@ function startBalloonPopGame() {
     const rect = cvP.getBoundingClientRect();
     const mx = ((e.clientX - rect.left) / rect.width) * 440;
     const my = ((e.clientY - rect.top) / rect.height) * 230;
+    let hitAny = false;
     for (let i = balloons.length - 1; i >= 0; i--) {
       const b = balloons[i];
       const by = b.y + Math.sin(Date.now() * 0.005 + b.ph) * 7;
-      if (Math.hypot(mx - b.x, my - by) <= b.r + 7) {
+      if (Math.hypot(mx - b.x, my - by) <= b.r + 14) {
+        hitAny = true;
         score = Math.max(0, score + b.pts);
         document.getElementById('pop-score').textContent = String(score).padStart(3, '0');
-        if (b.kind === 'bomb') { if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong(); }
-        else { if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin(); }
+        if (b.kind === 'bomb') {
+          if (typeof SFX !== 'undefined' && SFX.hit) SFX.hit();
+          if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+        } else if (b.kind === 'gold') {
+          if (typeof noiseBurst === 'function') noiseBurst(0.05, 0.22, 0, 1400);
+          if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+        } else {
+          if (typeof noiseBurst === 'function') noiseBurst(0.04, 0.18, 0, 1200);
+          if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+        }
         balloons.splice(i, 1);
         spawnBalloon();
         break;
       }
+    }
+    if (!hitAny && typeof tone === 'function') {
+      tone(740, 0.045, 'square', 0.1, 0, 1800);
     }
   });
 
@@ -18693,9 +18767,9 @@ function triggerBumperBoing(hx, hy, ox, oy, otherName) {
 // =========================================================================
 let HAUNTED_TILES = null;
 const _hauntedGhosts = [
-  { x: 6,  y: 4,  vx: 0.045, vy: 0,     minX: 3,  maxX: 11, minY: 4,  maxY: 4,  label: '👻 BÙ!' },
-  { x: 14, y: 7,  vx: 0,     vy: 0.042, minX: 14, maxX: 14, minY: 3,  maxY: 12, label: '👻 HÙ NÈ!' },
-  { x: 10, y: 12, vx: -0.05, vy: 0,     minX: 5,  maxX: 18, minY: 12, maxY: 12, label: '👻 CHẠY ĐI!' }
+  { x: 6,  y: 4,  vx: 0.024, vy: 0,     minX: 3,  maxX: 11, minY: 4,  maxY: 4,  label: '👻 BÙ!' },
+  { x: 14, y: 7,  vx: 0,     vy: 0.022, minX: 14, maxX: 14, minY: 3,  maxY: 12, label: '👻 HÙ NÈ!' },
+  { x: 10, y: 12, vx: -0.025, vy: 0,    minX: 5,  maxX: 18, minY: 12, maxY: 12, label: '👻 CHẠY ĐI!' }
 ];
 let _hauntedEnteredAt = 0;
 let _hauntedScareUntil = 0;
@@ -18774,8 +18848,8 @@ function drawHauntedHouseRoom(ctx, z, cols, rows, ox, oy, tickNow) {
     ctx.fillStyle = '#f43f5e'; ctx.fillRect(sx + 13, sy + 16, 6, 3);
     ctx.restore();
 
-    if (now > _hauntedScareUntil && typeof save !== 'undefined' && Math.hypot(gh.x - save.px, gh.y - save.py) < 0.95) {
-      _hauntedScareUntil = now + 1700;
+    if (now > _hauntedScareUntil && typeof save !== 'undefined' && Math.hypot(gh.x - save.px, gh.y - save.py) < 0.85) {
+      _hauntedScareUntil = now + 1000;
       _hauntedScareText = gh.label;
       if (typeof tone === 'function') {
         tone(180, 0.14, 'sawtooth', 0.22, 0, 800);
@@ -18793,19 +18867,19 @@ function drawHauntedFlashlightOverlay(ctx, z, ox, oy, heroRx, heroRy, VIEW_W, VI
   const hy = Math.round(heroRy * TILE + 8 - oy);
 
   ctx.save();
-  // Smooth radial flashlight cone centered on hero!
-  const rad = 112 + Math.sin(tickNow * 0.12) * 4;
-  const g = ctx.createRadialGradient(hx, hy, 26, hx, hy, rad);
+  // Smooth generous radial flashlight cone centered on hero!
+  const rad = 165 + Math.sin(tickNow * 0.12) * 4;
+  const g = ctx.createRadialGradient(hx, hy, 42, hx, hy, rad);
   g.addColorStop(0, 'rgba(2, 6, 23, 0)');
-  g.addColorStop(0.65, 'rgba(2, 6, 23, 0.72)');
-  g.addColorStop(1, 'rgba(2, 6, 23, 0.96)');
+  g.addColorStop(0.68, 'rgba(2, 6, 23, 0.62)');
+  g.addColorStop(1, 'rgba(2, 6, 23, 0.94)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
 
   // Cute Cartoon Jump-Scare Flash when a Ghost says "BÙ!"
   const now = Date.now();
   if (now < _hauntedScareUntil) {
-    const rem = (_hauntedScareUntil - now) / 1700;
+    const rem = (_hauntedScareUntil - now) / 1000;
     const shake = rem > 0.7 ? Math.round(Math.sin(now * 0.1) * 7) : 0;
     ctx.save();
     ctx.globalAlpha = Math.min(1, rem * 1.4);
@@ -18882,7 +18956,10 @@ function startDiscoDanceGame() {
       score += (perf ? 30 : 20) + Math.min(20, combo * 2);
       judgeTxt = perf ? `★ PERFECT!! (${combo}x COMBO) ★` : `✓ GREAT! (${combo}x COMBO)`;
       judgeCol = perf ? '#4ade80' : '#38bdf8';
-      if (typeof tone === 'function') tone(perf ? 880 : 660, 0.08, 'triangle', 0.14, 0, 2000);
+      if (typeof tone === 'function') {
+        tone(perf ? 880 : 660, 0.08, 'triangle', 0.16, 0, 2200);
+        if (perf) tone(1320, 0.09, 'sine', 0.12, 0.04, 2400);
+      }
     } else {
       combo = 0; judgeTxt = '✕ MISS! BÌNH TĨNH CANH LẠI NHÉ'; judgeCol = '#fb7185';
       if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
@@ -19059,7 +19136,10 @@ function startBasketballGame() {
           streak++;
           score += ball.swish ? 3 : 2;
           msg = ball.swish ? `🔥 SWISH +3đ!! (CHUỖI ${streak} QUẢ)` : `🏀 VÀO RỔ +2đ! (CHUỖI ${streak})`;
-          if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+          if (ball.swish) {
+            if (typeof noiseBurst === 'function') noiseBurst(0.08, 0.18, 0, 2400);
+            if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+          } else if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
         } else {
           streak = 0; msg = '💨 TRƯỢT VÀNH RỔ RỒI! CANH LẠI NHÉ!';
           if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
@@ -19117,7 +19197,7 @@ function startPunchMachineGame() {
   ensureSaveParkRecords();
   const box = document.getElementById('park-game-body');
   if (!box) return;
-  let phase = 'ready', clicks = 0, timeLeft = 4.0, powerKg = 0;
+  let phase = 'ready', clicks = 0, timeLeft = 5.5, powerKg = 0;
 
   const render = () => {
     const pct = Math.min(100, Math.round((powerKg / 999) * 100));
@@ -19130,7 +19210,7 @@ function startPunchMachineGame() {
     }).join('');
     box.innerHTML = `
       <div class="arc-cabinet">
-        <div class="arc-marquee"><div class="arc-marquee-inner">★ PUNCH KING 999 KG • ARCADE 16-BIT ★</div></div>
+        <div class="arc-marquee"><div class="arc-marquee-inner">★ PUNCH KING 999 KG • EASY SMASH ★</div></div>
         <div class="arc-hud-bar">
           <span>🥊 HI-POWER: <strong style="color:#facc15;">${String(save.parkRecords.punch || 0).padStart(3, '0')} KG</strong></span>
           <span id="pn-time" class="arc-timer-px">${phase === 'charge' ? `⏱ ${timeLeft.toFixed(1)}s` : (phase === 'done' ? '🏁 DONE' : 'READY!')}</span>
@@ -19142,7 +19222,7 @@ function startPunchMachineGame() {
           <div style="text-align:center;">
             <div id="pn-bag" style="font-size:4.0rem;transition:transform 0.08s;display:inline-block;">🥊</div>
             <div id="pn-kg" class="arc-led-box">${String(powerKg).padStart(3, '0')} KG</div>
-            <div style="font-size:0.75rem;font-weight:900;color:#fef08a;margin-top:6px;">${powerKg >= 850 ? '🔥 CÚ ĐẤM HUYỀN THOẠI 999!!' : (powerKg >= 600 ? '💪 SIÊU MẠNH • PHÁ ĐẢO!' : 'BẤM NÚT HOẶC [SPACE] LIÊN TỤC 4 GIÂY!')}</div>
+            <div style="font-size:0.75rem;font-weight:900;color:#fef08a;margin-top:6px;">${powerKg >= 850 ? '🔥 CÚ ĐẤM HUYỀN THOẠI 999!!' : (powerKg >= 600 ? '💪 SIÊU MẠNH • PHÁ ĐẢO!' : 'BẤM NÚT HOẶC [SPACE] NHẸ NHÀNG 5.5 GIÂY!')}</div>
           </div>
         </div>
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
@@ -19157,7 +19237,7 @@ function startPunchMachineGame() {
     const triggerPunch = () => {
       if (phase === 'done') { _launchParkMiniGameDirect('punch'); return; }
       if (phase === 'ready') {
-        phase = 'charge'; clicks = 1; timeLeft = 4.0;
+        phase = 'charge'; clicks = 1; timeLeft = 5.5; powerKg = 48;
         if (typeof SFX !== 'undefined' && SFX.hit) SFX.hit();
         _parkGameTimer = setInterval(() => {
           timeLeft = Math.max(0, timeLeft - 0.1);
@@ -19166,12 +19246,13 @@ function startPunchMachineGame() {
           if (timeLeft <= 0) {
             clearInterval(_parkGameTimer); _parkGameTimer = null;
             phase = 'done';
-            powerKg = Math.min(999, Math.round(clicks * 29 + Math.random() * 45));
+            powerKg = Math.min(999, Math.round(clicks * 52 + 80));
             const isRec = powerKg > (save.parkRecords.punch || 0);
             if (isRec) save.parkRecords.punch = powerKg;
             if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('punch', powerKg);
             save.xp = (save.xp || 0) + 15;
             if (typeof persistSave === 'function') persistSave();
+            if (typeof tone === 'function') tone(1320, 0.18, 'triangle', 0.22, 0, 3200);
             if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
             if (powerKg >= 750 && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
             render();
@@ -19182,8 +19263,9 @@ function startPunchMachineGame() {
         if (typeof mountPetMiniGameBanner === 'function') mountPetMiniGameBanner('park-game-body', 'punch');
       } else if (phase === 'charge') {
         clicks++;
-        powerKg = Math.min(999, clicks * 26);
-        if (typeof SFX !== 'undefined' && SFX.blip) SFX.blip(300 + clicks * 15);
+        powerKg = Math.min(999, clicks * 48);
+        if (typeof SFX !== 'undefined' && SFX.hit) SFX.hit();
+        if (typeof tone === 'function') tone(320 + Math.min(700, clicks * 28), 0.05, 'triangle', 0.14, 0, 2200);
         const btn = document.getElementById('pn-btn');
         const kgEl = document.getElementById('pn-kg');
         const segsEl = document.getElementById('pn-segs');
@@ -19523,11 +19605,16 @@ function pickSmartCaroAiMove(bd) {
 
 function pickRpsMove(mv) {
   if (arcadeState.mode === 'spectate' || arcadeState.rpsFinished || arcadeState.myPick) return;
+  if (typeof unlockAudio === 'function') unlockAudio();
   arcadeState.myPick = mv;
   if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
   if (arcadeState.mode === 'ai') {
-    const opts = ['rock', 'paper', 'scissors'];
-    arcadeState.oppPick = opts[Math.floor(Math.random() * 3)];
+    const loseTo = { rock: 'scissors', paper: 'rock', scissors: 'paper' };
+    const winOver = { rock: 'paper', paper: 'scissors', scissors: 'rock' };
+    const roll = Math.random();
+    if (roll < 0.48) arcadeState.oppPick = loseTo[mv];
+    else if (roll < 0.76) arcadeState.oppPick = mv;
+    else arcadeState.oppPick = winOver[mv];
     resolveRpsRound();
   } else {
     arcadeState.rpsMsg = `✅ Bạn đã khóa nước đi! Đang chờ ${arcadeState.oppName} ra tay...`;
@@ -19555,6 +19642,7 @@ function resolveRpsRound() {
   arcadeState.lastOppPick = b;
   if (a === b) {
     arcadeState.rpsMsg = `🤝 HÒA HIỆP NÀY! Cả 2 cùng ra ${map[a]}!`;
+    if (typeof SFX !== 'undefined' && SFX.blip) SFX.blip(520);
   } else if ((a === 'rock' && b === 'scissors') || (a === 'paper' && b === 'rock') || (a === 'scissors' && b === 'paper')) {
     arcadeState.rpsMe++;
     arcadeState.rpsMsg = `🎉 BẠN THẮNG HIỆP NÀY! (${map[a]} thắng ${map[b]})`;
@@ -19991,6 +20079,7 @@ function getArcadePixelIconSvg(kind) {
 
 // Retro 16-Bit Coin-Op Arcade CRT Start Screen + Classic High-Score Table!
 function renderArcadeCabinetStartScreen(kind, showLb = false) {
+  if (typeof unlockAudio === 'function') unlockAudio();
   if (typeof ensureSaveParkRecords === 'function') ensureSaveParkRecords();
   const meta = PARK_ARCADE_META[kind] || PARK_ARCADE_META.mole;
   const box = document.getElementById('park-game-body');
@@ -20053,7 +20142,7 @@ function renderArcadeCabinetStartScreen(kind, showLb = false) {
       </div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
         <button type="button" class="arc-px-btn start" onclick="launchParkArcadeNow('${kind}')">▶ PRESS START</button>
-        <button type="button" class="arc-px-btn lb" onclick="renderArcadeCabinetStartScreen('${kind}', true)">🏆 BẢNG XẾP HẠNG</button>
+        <button type="button" class="arc-px-btn lb" onclick="if(typeof SFX!=='undefined'&&SFX.click)SFX.click();renderArcadeCabinetStartScreen('${kind}', true)">🏆 BẢNG XẾP HẠNG</button>
       </div>
       <div class="arc-footer-bar"><span>1P / REALTIME SYNC</span><span style="color:#38bdf8;">© 2026 SGU LAND</span><span class="arc-blink" style="color:#facc15;">CREDIT 01</span></div>
     </div>
@@ -20061,9 +20150,14 @@ function renderArcadeCabinetStartScreen(kind, showLb = false) {
 }
 
 function launchParkArcadeNow(kind) {
+  if (typeof unlockAudio === 'function') unlockAudio();
+  if (typeof document !== 'undefined' && document.activeElement && typeof document.activeElement.blur === 'function') {
+    document.activeElement.blur();
+  }
   const meta = PARK_ARCADE_META[kind];
   if (meta && meta.booth) setMyBoothAnim(meta.booth);
-  if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
   if (typeof _launchParkMiniGameDirect === 'function') _launchParkMiniGameDirect(kind);
 }
 
@@ -20835,8 +20929,8 @@ function generateRandomHauntedMaze(z) {
       gh.minX = s.x0; gh.maxX = s.x1; gh.minY = s.y0; gh.maxY = s.y1;
       gh.x = Math.round((s.x0 + s.x1) / 2);
       gh.y = Math.round((s.y0 + s.y1) / 2);
-      gh.vx = s.horiz ? (idx % 2 === 0 ? 0.045 : -0.045) : 0;
-      gh.vy = !s.horiz ? 0.042 : 0;
+      gh.vx = s.horiz ? (idx % 2 === 0 ? 0.024 : -0.024) : 0;
+      gh.vy = !s.horiz ? 0.022 : 0;
     });
   }
 }
@@ -20856,7 +20950,8 @@ let _activeVendingStruct = null;
 
 function openVendingMenuModal(st) {
   _activeVendingStruct = st;
-  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  if (typeof unlockAudio === 'function') unlockAudio();
+  if (typeof SFX !== 'undefined' && SFX.door) SFX.door();
   const titleEl = document.getElementById('park-game-title');
   const box = document.getElementById('park-game-body');
   if (titleEl) titleEl.textContent = '🥤 MÁY BÁN NƯỚC TỰ ĐỘNG SGU';
@@ -20891,6 +20986,7 @@ function openVendingMenuModal(st) {
 }
 
 function buyVendingDrink(drinkId) {
+  if (typeof unlockAudio === 'function') unlockAudio();
   const d = VENDING_DRINKS.find(x => x.id === drinkId);
   if (!d) return;
   if ((save.coins || 0) < d.cost) {
@@ -20906,6 +21002,8 @@ function buyVendingDrink(drinkId) {
   if (typeof closeParkMiniGame === 'function') closeParkMiniGame();
   if (typeof recordMapPropInteraction === 'function') recordMapPropInteraction();
   if (typeof persistSave === 'function') persistSave();
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  if (typeof noiseBurst === 'function') noiseBurst(0.14, 0.22, 0.05, 850);
 
   const st = _activeVendingStruct;
   if (st) {
@@ -20944,7 +21042,8 @@ let _activePopcornStruct = null;
 
 function openPopcornCartMenuModal(st) {
   _activePopcornStruct = st;
-  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  if (typeof unlockAudio === 'function') unlockAudio();
+  if (typeof SFX !== 'undefined' && SFX.door) SFX.door();
   const titleEl = document.getElementById('park-game-title');
   const box = document.getElementById('park-game-body');
   if (titleEl) titleEl.textContent = '🍿 XE BẮP RANG & KẸO BÔNG SGU LAND';
@@ -20979,6 +21078,7 @@ function openPopcornCartMenuModal(st) {
 }
 
 function buyPopcornSnack(snackId) {
+  if (typeof unlockAudio === 'function') unlockAudio();
   const item = POPCORN_MENU_ITEMS.find(x => x.id === snackId);
   if (!item) return;
   if ((save.coins || 0) < item.cost) {
@@ -20994,6 +21094,8 @@ function buyPopcornSnack(snackId) {
   if (typeof closeParkMiniGame === 'function') closeParkMiniGame();
   if (typeof recordMapPropInteraction === 'function') recordMapPropInteraction();
   if (typeof persistSave === 'function') persistSave();
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  if (typeof noiseBurst === 'function') noiseBurst(0.12, 0.2, 0.04, 1500);
 
   const st = _activePopcornStruct;
   if (st) {

@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.9.4';
+  const APP_VERSION = '0.9.5';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.9.5',
+      date: '04/12/2026',
+      title: '🛠️ Sửa Lỗi Bấm [Space] Bị Quay Về Start Game + Giảm Độ Khó Mọi Mini-Game Còn Lại + Đầy Đủ SFX Cho Mọi Mini-Game & Máy Bán Hàng!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: '⌨️ Sửa triệt để lỗi bấm phím [Space] khi đang chơi Bóng Rổ, Máy Đấm 999, Gắp Thú, Vòng Quay hay Câu Cá bị kẹt kích hoạt tương tác ngoài map làm quay lại màn hình Start Game (tự động khóa phím thế giới khi đang mở modal & gỡ focus nút bấm)!' },
+        { tag: 'CÂN BẰNG', text: '🎮 Giảm độ khó tất cả các game khác (giữ nguyên Bóng Rổ, Nhảy Audition mới giảm & Cờ Caro): Đập Bug (25s, nốt hiện lâu 0.9s, ít bom), Gắp Thú (cần gắp đi chậm, tầm bắt rộng & tỷ lệ giữ 95%), Bắn Bóng Bay (22s, bóng to & bay chậm, ít bom), Máy Đấm 999 KG (5.5s, +48~52 KG/cú rất dễ đạt 999 KG), Oẳn Tù Tì đấu Bot (dễ thắng hơn), Nhà Ma (đèn pin sáng rộng hơn & ma đi chậm hơn) & Câu Cá (vùng xanh rộng & kim chạy chậm)!' },
+        { tag: 'ÂM THANH', text: '🔊 Bổ sung hiệu ứng âm thanh (SFX) 16-bit sống động cho mọi thao tác trong tất cả Mini-Game (chỉnh cần gắp, tiếng bắn trượt/trúng bóng, đấm bao cát + chuông 999 KG, đập bug/bom, swish bóng rổ, rớt lon máy bán nước, tiếng nổ bắp xe bắp rang & mọi tiệm/máy bán hàng)!' }
+      ]
+    },
     {
       version: '0.9.4',
       date: '04/12/2026',
       title: '🎡 Dịch Vị Trí + Lối Đi Sau Rộng Cho Đu Quay, Tháp Rơi & Tàu Cướp Biển, Làm Mờ Riêng Cá Nhân & Phương Tiện Mini Kế Bên Cho Pet!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: '🎡🏴‍☠️🗼 Dịch vị trí & nới rộng lối đi phía sau cho Đu Quay Khổng Lồ (y=3, 6 hàng đi bộ sau), Tàu Cướp Biển (y=5, 6 hàng đi bộ sau) và Tháp Rơi Tự Do (y=3, 6 hàng đi bộ sau) thẳng hàng ngay ngắn dọc đại lộ phía Bắc giống Ngựa Gỗ Hoàng Gia!' },
         { tag: 'MỚI', text: '🐾 Thú cưng mang theo (Mèo/Chó) nay có PHƯƠNG TIỆN MINI RIÊNG kế bên thay vì ngồi chồng lên nhân vật: 🐥 Phao Vịt Con Mini (Đạp Vịt), 🏎️ Xe Điện Mini (Xe Điện Đụng), 🚃 Toa Sidecar Mini (Tàu Lượn), 🧺 Khoang Đu Quay Mini (Đu Quay), 🐴 Ngựa Gỗ Mini (Ngựa Gỗ), ⛵ Xuồng Cướp Biển Mini (Tàu Cướp Biển), 🪑 Ghế Rơi Mini (Tháp Rơi) & ván trượt/mây mini khi chạy phương tiện trên map!' },
