@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.13.4-mx97x9mq" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.13.4-mx97x9mq" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.13.4-mx97x9mq" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.13.4-mx97x9mq" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.13.4-mx97x9mq" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.13.4-mx97x9mq" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.13.4-mx97x9mq" />
+  <link rel="manifest" href="./manifest.json?v=0.13.5-mx984hyc" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.13.5-mx984hyc" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.13.5-mx984hyc" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.13.5-mx984hyc" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.13.5-mx984hyc" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.13.5-mx984hyc" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.13.5-mx984hyc" />
   <script>
-    window.APP_BUILD_ID = "0.13.4-mx97x9mq";
+    window.APP_BUILD_ID = "0.13.5-mx984hyc";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2095,10 +2095,29 @@
       position: relative; width: 100%; aspect-ratio: 16 / 9; background: #020617;
       border: 3px solid #facc15; box-shadow: 0 0 0 3px #020617; overflow: hidden;
     }
+    .wp-fpv-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1; display: none;
+      image-rendering: pixelated;
+    }
     .wp-fpv-canvas {
       position: absolute; inset: 0; width: 100%; height: 100%;
       pointer-events: none; z-index: 4; display: none;
       image-rendering: pixelated;
+    }
+    .wp-fpv-lookbar {
+      position: absolute; left: 50%; bottom: 7px; transform: translateX(-50%);
+      display: none; align-items: center; gap: 5px; z-index: 7;
+      background: rgba(2, 6, 23, 0.78); border: 2px solid #facc15;
+      padding: 3px 6px; user-select: none; touch-action: none;
+    }
+    .wp-fpv-lookbar button {
+      background: #1e293b; color: #fef08a; border: 1.5px solid #64748b;
+      font-family: Consolas, monospace; font-weight: 900; font-size: 0.72rem;
+      padding: 3px 8px; cursor: pointer; touch-action: none;
+    }
+    .wp-fpv-lookbar button:hover, .wp-fpv-lookbar button:active {
+      background: #334155; border-color: #facc15; color: #fff;
     }
     #modal-cinema-wp.wp-fpv-mode .battle-modal {
       max-width: 1080px !important;
@@ -2112,21 +2131,26 @@
     }
     #modal-cinema-wp.wp-fpv-mode .wp-stage {
       aspect-ratio: 16 / 10;
-      background: radial-gradient(ellipse at 50% 34%, #2d0d1f 0%, #09040e 72%);
+      background: #06030e;
       border-color: #b91c1c;
+      cursor: grab;
+      touch-action: none;
     }
+    #modal-cinema-wp.wp-fpv-mode .wp-stage:active { cursor: grabbing; }
     #modal-cinema-wp.wp-fpv-mode #wp-video-mount {
       position: absolute !important;
-      left: 11.5%; right: 11.5%; top: 5.5%; bottom: 28.5%;
-      width: auto !important; height: auto !important;
       border: 3px solid #facc15;
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.35), 0 0 0 3px #020617;
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.32), 0 0 0 3px #020617;
       background: #020617;
       z-index: 2;
-      transition: transform 0.12s ease-out;
+      transform-origin: center center;
     }
+    #modal-cinema-wp.wp-fpv-mode .wp-fpv-bg,
     #modal-cinema-wp.wp-fpv-mode .wp-fpv-canvas {
       display: block;
+    }
+    #modal-cinema-wp.wp-fpv-mode .wp-fpv-lookbar {
+      display: flex;
     }
     .wp-react-layer {
       position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5;
@@ -3131,9 +3155,15 @@
     <div class="wp-layout">
       <div>
         <div class="wp-stage" id="wp-stage-box">
+          <canvas id="wp-fpv-bg" class="wp-fpv-bg" width="640" height="400"></canvas>
           <div id="wp-video-mount" style="width:100%;height:100%;"></div>
           <canvas id="wp-fpv-canvas" class="wp-fpv-canvas" width="640" height="400"></canvas>
           <div id="wp-react-layer" class="wp-react-layer"></div>
+          <div id="wp-fpv-lookbar" class="wp-fpv-lookbar">
+            <button type="button" id="wp-look-left" title="Giữ để xoay trái (hoặc phím A / ←)">◀ Trái</button>
+            <button type="button" id="wp-look-center" onclick="recenterCinemaFpvLook()" title="Nhìn thẳng màn chiếu (phím R)">🎯 Màn Hình</button>
+            <button type="button" id="wp-look-right" title="Giữ để xoay phải (hoặc phím D / →)">Phải ▶</button>
+          </div>
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:7px;padding:6px 8px;background:#090617;border:2px solid #334155;">
@@ -3193,17 +3223,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.13.4-mx97x9mq so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.13.5-mx984hyc so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.13.4-mx97x9mq"></script>
-<script src="./courses_data.js?v=0.13.4-mx97x9mq"></script>
-<script src="./exam_bank.js?v=0.13.4-mx97x9mq"></script>
-<script src="./member_db_guides.js?v=0.13.4-mx97x9mq"></script>
-<script src="./code_previews.js?v=0.13.4-mx97x9mq"></script>
-<script src="./changelog_data.js?v=0.13.4-mx97x9mq"></script>
-<script src="./world_map_ui.js?v=0.13.4-mx97x9mq"></script>
-<script src="./locate_files.js?v=0.13.4-mx97x9mq"></script>
-<script src="./cloze_bank.js?v=0.13.4-mx97x9mq"></script>
+<script src="./config.js?v=0.13.5-mx984hyc"></script>
+<script src="./courses_data.js?v=0.13.5-mx984hyc"></script>
+<script src="./exam_bank.js?v=0.13.5-mx984hyc"></script>
+<script src="./member_db_guides.js?v=0.13.5-mx984hyc"></script>
+<script src="./code_previews.js?v=0.13.5-mx984hyc"></script>
+<script src="./changelog_data.js?v=0.13.5-mx984hyc"></script>
+<script src="./world_map_ui.js?v=0.13.5-mx984hyc"></script>
+<script src="./locate_files.js?v=0.13.5-mx984hyc"></script>
+<script src="./cloze_bank.js?v=0.13.5-mx984hyc"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -25833,9 +25863,27 @@ function renderCinemaQueueAndMeta() {
 
 let _wpFpvMode = false;
 let _wpFpvRaf = null;
-let _wpFpvLookX = 0; // -1..1 gentle parallax glance left/right
-let _wpFpvLookTargetX = 0;
-let _wpFpvParallaxBound = false;
+let _wpFpvYaw = 0;         // radians offset from North (-PI/2); full 360°!
+let _wpFpvTargetYaw = 0;
+let _wpFpvPitch = 0;       // vertical look offset in px (-55..55)
+let _wpFpvTargetPitch = 0;
+let _wpFpvDragActive = false;
+let _wpFpvDragLastX = 0;
+let _wpFpvDragLastY = 0;
+let _wpFpvTurnDir = 0;     // -1 left, +1 right while holding button/keys
+let _wpFpvKeys = { left: false, right: false, up: false, down: false };
+let _wpFpvControlsBound = false;
+
+function _cinWrapAngle(a) {
+  const TWO = Math.PI * 2;
+  return ((((a + Math.PI) % TWO) + TWO) % TWO) - Math.PI;
+}
+
+window.recenterCinemaFpvLook = function () {
+  _wpFpvTargetYaw = 0;
+  _wpFpvTargetPitch = 0;
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+};
 
 function seatHeroInCinemaChair() {
   if (typeof save === 'undefined' || !save || save.zoneId !== 92) return;
@@ -25876,254 +25924,556 @@ function seatHeroInCinemaChair() {
   if (typeof broadcastMyState === 'function') broadcastMyState({ status: 'explore' });
 }
 
-function _bindCinemaFpvParallax() {
-  if (_wpFpvParallaxBound) return;
+function _bindCinemaFpvControls() {
+  if (_wpFpvControlsBound) return;
   const stage = document.getElementById('wp-stage-box');
   if (!stage) return;
-  _wpFpvParallaxBound = true;
-  stage.addEventListener('pointermove', e => {
-    if (!_wpFpvMode) return;
-    const rect = stage.getBoundingClientRect();
-    if (rect.width <= 0) return;
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    _wpFpvLookTargetX = Math.max(-1, Math.min(1, nx));
+  _wpFpvControlsBound = true;
+
+  // Direct mouse / touch drag anywhere on the theater stage (outside buttons/video iframe) to rotate 360°!
+  stage.addEventListener('pointerdown', e => {
+    if (!_wpFpvMode || !_wpModalOpen) return;
+    if (e.target && e.target.closest && (e.target.closest('#wp-fpv-lookbar') || e.target.closest('#wp-video-mount'))) return;
+    _wpFpvDragActive = true;
+    _wpFpvDragLastX = e.clientX;
+    _wpFpvDragLastY = e.clientY;
+    try { stage.setPointerCapture(e.pointerId); } catch {}
   });
-  stage.addEventListener('pointerleave', () => { _wpFpvLookTargetX = 0; });
+  stage.addEventListener('pointermove', e => {
+    if (!_wpFpvDragActive || !_wpFpvMode) return;
+    const dx = e.clientX - _wpFpvDragLastX;
+    const dy = e.clientY - _wpFpvDragLastY;
+    _wpFpvDragLastX = e.clientX;
+    _wpFpvDragLastY = e.clientY;
+    _wpFpvTargetYaw = _cinWrapAngle(_wpFpvTargetYaw + dx * 0.0085);
+    _wpFpvTargetPitch = Math.max(-55, Math.min(55, _wpFpvTargetPitch + dy * 0.35));
+  });
+  const endDrag = () => { _wpFpvDragActive = false; };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('dblclick', e => {
+    if (!_wpFpvMode) return;
+    if (e.target && e.target.closest && e.target.closest('#wp-video-mount')) return;
+    recenterCinemaFpvLook();
+  });
+
+  // Hold-to-rotate buttons (PC & Mobile touch friendly!)
+  const bindHold = (id, dir) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const start = e => { e.preventDefault(); _wpFpvTurnDir = dir; };
+    const stop = () => { if (_wpFpvTurnDir === dir) _wpFpvTurnDir = 0; };
+    el.addEventListener('pointerdown', start);
+    el.addEventListener('pointerup', stop);
+    el.addEventListener('pointerleave', stop);
+    el.addEventListener('pointercancel', stop);
+  };
+  bindHold('wp-look-left', -1);
+  bindHold('wp-look-right', 1);
+
+  // Keyboard 360° look (A/D or Left/Right, W/S or Up/Down pitch, R recenter) while not typing in an input!
+  window.addEventListener('keydown', e => {
+    if (!_wpModalOpen || !_wpFpvMode) return;
+    const ae = document.activeElement;
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;
+    if (e.code === 'ArrowLeft' || e.code === 'KeyA') { _wpFpvKeys.left = true; e.preventDefault(); }
+    else if (e.code === 'ArrowRight' || e.code === 'KeyD') { _wpFpvKeys.right = true; e.preventDefault(); }
+    else if (e.code === 'ArrowUp' || e.code === 'KeyW') { _wpFpvKeys.up = true; e.preventDefault(); }
+    else if (e.code === 'ArrowDown' || e.code === 'KeyS') { _wpFpvKeys.down = true; e.preventDefault(); }
+    else if (e.code === 'KeyR') { recenterCinemaFpvLook(); }
+  });
+  window.addEventListener('keyup', e => {
+    if (e.code === 'ArrowLeft' || e.code === 'KeyA') _wpFpvKeys.left = false;
+    else if (e.code === 'ArrowRight' || e.code === 'KeyD') _wpFpvKeys.right = false;
+    else if (e.code === 'ArrowUp' || e.code === 'KeyW') _wpFpvKeys.up = false;
+    else if (e.code === 'ArrowDown' || e.code === 'KeyS') _wpFpvKeys.down = false;
+  });
 }
 
-function _drawCinemaFpvSeat(ctx, cx, baseY, sw, sh, isFrontRow, glowAmt) {
-  const x0 = Math.round(cx - sw / 2), y0 = Math.round(baseY - sh);
+// 3D Camera Projection inside Zone 92 (20x14 Cinema Room)
+// yaw: 0 = East (+X), +PI/2 = South (+Y), -PI/2 = North (-Y), PI = West (-X)
+function _cinProject(wx, wy, wz, cam, W, hy, minFwd = 0.24) {
+  const dx = wx - cam.x, dy = wy - cam.y;
+  const fwd = dx * cam.cosY + dy * cam.sinY;
+  if (fwd < minFwd) return null;
+  const right = -dx * cam.sinY + dy * cam.cosY;
+  const focal = 255;
+  const sx = W / 2 + (right / fwd) * focal;
+  const sy = hy + ((cam.z - wz) / fwd) * focal;
+  const scale = focal / fwd;
+  return { sx, sy, scale, fwd, right };
+}
+
+// Clip a 3D wall segment (x1,y1)->(x2,y2) against near plane fwd = 0.24 & fill wall quad [zBot..zTop]
+function _cinDrawWallQuad(ctx, x1, y1, x2, y2, zBot, zTop, cam, W, hy, fillStyle, trimTopCol, trimBotCol) {
+  let f1 = (x1 - cam.x) * cam.cosY + (y1 - cam.y) * cam.sinY;
+  let r1 = -(x1 - cam.x) * cam.sinY + (y1 - cam.y) * cam.cosY;
+  let f2 = (x2 - cam.x) * cam.cosY + (y2 - cam.y) * cam.sinY;
+  let r2 = -(x2 - cam.x) * cam.sinY + (y2 - cam.y) * cam.cosY;
+  const near = 0.24;
+  if (f1 < near && f2 < near) return null;
+  if (f1 < near) {
+    const t = (near - f1) / (f2 - f1);
+    r1 = r1 + (r2 - r1) * t;
+    f1 = near;
+  } else if (f2 < near) {
+    const t = (near - f2) / (f1 - f2);
+    r2 = r2 + (r1 - r2) * t;
+    f2 = near;
+  }
+  const focal = 255;
+  const sx1 = W / 2 + (r1 / f1) * focal, sx2 = W / 2 + (r2 / f2) * focal;
+  const sy1Top = hy + ((cam.z - zTop) / f1) * focal, sy1Bot = hy + ((cam.z - zBot) / f1) * focal;
+  const sy2Top = hy + ((cam.z - zTop) / f2) * focal, sy2Bot = hy + ((cam.z - zBot) / f2) * focal;
+  ctx.fillStyle = fillStyle;
+  ctx.beginPath();
+  ctx.moveTo(sx1, sy1Top); ctx.lineTo(sx2, sy2Top);
+  ctx.lineTo(sx2, sy2Bot); ctx.lineTo(sx1, sy1Bot);
+  ctx.closePath();
+  ctx.fill();
+  if (trimTopCol) {
+    ctx.strokeStyle = trimTopCol; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(sx1, sy1Top); ctx.lineTo(sx2, sy2Top); ctx.stroke();
+  }
+  if (trimBotCol) {
+    ctx.strokeStyle = trimBotCol; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(sx1, sy1Bot); ctx.lineTo(sx2, sy2Bot); ctx.stroke();
+  }
+  return { sx1, sx2, sy1Top, sy1Bot, sy2Top, sy2Bot };
+}
+
+function _cinDrawFloorQuad(ctx, pts3D, cam, W, hy, fillStyle, strokeStyle) {
+  // Clip convex polygon in camera space against fwd >= 0.24
+  const near = 0.24;
+  let poly = pts3D.map(([x, y, z]) => ({
+    f: (x - cam.x) * cam.cosY + (y - cam.y) * cam.sinY,
+    r: -(x - cam.x) * cam.sinY + (y - cam.y) * cam.cosY,
+    z: z || 0
+  }));
+  const clipped = [];
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length];
+    const aIn = a.f >= near, bIn = b.f >= near;
+    if (aIn) clipped.push(a);
+    if (aIn !== bIn) {
+      const t = (near - a.f) / (b.f - a.f);
+      clipped.push({ f: near, r: a.r + (b.r - a.r) * t, z: a.z + (b.z - a.z) * t });
+    }
+  }
+  if (clipped.length < 3) return;
+  const focal = 255;
+  ctx.fillStyle = fillStyle;
+  ctx.beginPath();
+  clipped.forEach((p, idx) => {
+    const sx = W / 2 + (p.r / p.f) * focal;
+    const sy = hy + ((cam.z - p.z) / p.f) * focal;
+    if (idx === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+  });
+  ctx.closePath();
+  ctx.fill();
+  if (strokeStyle) {
+    ctx.strokeStyle = strokeStyle; ctx.lineWidth = 1.5; ctx.stroke();
+  }
+}
+
+function _drawCinema3DVelvetSeat(ctx, pr, glowAmt) {
+  const sw = Math.max(10, Math.round(pr.scale * 0.88));
+  const sh = Math.max(8, Math.round(pr.scale * 0.72));
+  const x0 = Math.round(pr.sx - sw / 2), y0 = Math.round(pr.sy - sh);
   ctx.fillStyle = '#020617';
   ctx.fillRect(x0 - 2, y0 - 2, sw + 4, sh + 4);
-  // Plush crimson velvet backrest (subtly rim-lit from movie screen glow!)
-  ctx.fillStyle = isFrontRow ? '#4c0519' : '#6b0f22';
+  ctx.fillStyle = '#6b0f22';
   ctx.fillRect(x0, y0, sw, sh);
-  ctx.fillStyle = isFrontRow ? '#7f1d1d' : '#991b1b';
-  ctx.fillRect(x0 + 4, y0 + 4, Math.max(4, sw - 8), Math.max(4, sh - 8));
-  // Soft screen reflection highlight along top headrest!
+  ctx.fillStyle = '#991b1b';
+  ctx.fillRect(x0 + Math.max(2, Math.round(sw * 0.08)), y0 + Math.max(2, Math.round(sh * 0.1)), Math.max(4, Math.round(sw * 0.84)), Math.max(4, Math.round(sh * 0.78)));
+  // Subtle movie screen reflection highlight along top rim
   ctx.fillStyle = `rgba(186, 230, 253, ${(0.12 + glowAmt * 0.22).toFixed(3)})`;
-  ctx.fillRect(x0 + 3, y0, Math.max(4, sw - 6), 3);
+  ctx.fillRect(x0 + 2, y0, Math.max(4, sw - 4), Math.max(2, Math.round(sh * 0.08)));
   ctx.fillStyle = '#facc15';
-  ctx.fillRect(x0 + 6, y0 + 3, Math.max(2, sw - 12), 2);
-  // Side armrests
-  const aw = Math.max(4, Math.round(sw * 0.14));
-  ctx.fillStyle = '#2e0814';
+  ctx.fillRect(x0 + Math.max(3, Math.round(sw * 0.12)), y0 + Math.max(2, Math.round(sh * 0.09)), Math.max(2, Math.round(sw * 0.76)), Math.max(1.5, Math.round(sh * 0.06)));
+  // Armrests
+  const aw = Math.max(2, Math.round(sw * 0.14));
+  ctx.fillStyle = '#3b0714';
   ctx.fillRect(x0 - 1, y0 + Math.round(sh * 0.45), aw, Math.round(sh * 0.55));
   ctx.fillRect(x0 + sw - aw + 1, y0 + Math.round(sh * 0.45), aw, Math.round(sh * 0.55));
 }
 
+function _drawCinema3DPeer(ctx, rp, pr, cam, z, tNow) {
+  const frames = typeof getFramesForAvatar === 'function' ? getFramesForAvatar(rp.avatarCfg, rp.preset) : null;
+  const rx = typeof rp.rx === 'number' ? rp.rx : (rp.px || 9);
+  const ry = typeof rp.ry === 'number' ? rp.ry : (rp.py || 7);
+  const isMoving = Math.abs((rp.px || rx) - rx) + Math.abs((rp.py || ry) - ry) > 0.06;
+  const onSeat = !isMoving && isPointOnCinemaSeat(z, rx, ry);
+
+  // Direction-aware sprite relative to camera viewing angle!
+  const pDir = rp.dir || 'up';
+  const peerYaw = pDir === 'right' ? 0 : (pDir === 'down' ? Math.PI * 0.5 : (pDir === 'left' ? Math.PI : -Math.PI * 0.5));
+  const toCam = Math.atan2(cam.y - (ry + 0.5), cam.x - (rx + 0.5));
+  const rel = _cinWrapAngle(peerYaw - toCam);
+  let viewDir = 'down';
+  if (Math.abs(rel) < Math.PI * 0.25) viewDir = 'down';
+  else if (Math.abs(rel) > Math.PI * 0.75) viewDir = 'up';
+  else viewDir = rel < 0 ? 'right' : 'left';
+
+  let spr = null;
+  if (frames && frames[viewDir] && frames[viewDir].length) {
+    const arr = frames[viewDir];
+    const stepIdx = isMoving ? (Math.floor(tNow * 8) % arr.length) : 0;
+    spr = arr[stepIdx];
+  }
+
+  const dh = Math.max(18, Math.min(230, Math.round(pr.scale * (onSeat ? 1.24 : 1.46))));
+  const dw = Math.max(14, Math.round(dh * (40 / 48)));
+  const bob = isMoving ? Math.round(Math.abs(Math.sin(tNow * 11)) * Math.max(2, dh * 0.05)) : Math.round(Math.sin(tNow * 2.2 + rx) * 1.2);
+  const syDraw = Math.round(pr.sy - dh + (onSeat ? Math.round(dh * 0.14) : 0) - bob);
+
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  // Soft Aura glow behind peer if equipped
+  if (rp.activeAura && typeof getAuraDef === 'function' && typeof getCachedGlowStamp === 'function') {
+    const adef = getAuraDef(rp.activeAura);
+    if (adef) {
+      const ar = Math.round(dh * 0.7);
+      ctx.globalAlpha = 0.22;
+      ctx.drawImage(getCachedGlowStamp(adef.glowRgb), Math.round(pr.sx - ar), Math.round(syDraw + dh * 0.45 - ar), ar * 2, ar * 2);
+      ctx.globalAlpha = 1;
+    }
+  }
+  // Ground shadow if standing/walking
+  if (!onSeat) {
+    ctx.fillStyle = 'rgba(2, 6, 23, 0.42)';
+    ctx.beginPath();
+    ctx.ellipse(Math.round(pr.sx), Math.round(pr.sy), Math.max(5, dw * 0.36), Math.max(2, dw * 0.12), 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (spr) {
+    ctx.drawImage(spr, Math.round(pr.sx - dw / 2), syDraw, dw, dh);
+  } else {
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(Math.round(pr.sx - dw / 3), syDraw, Math.round(dw * 0.66), dh);
+  }
+
+  // Nameplate + Live Status (walking vs sitting!)
+  const shortName = (rp.displayName || rp.handle || 'Bạn').split(' ').slice(-1)[0];
+  const label = isMoving ? `🚶 ${shortName}` : (onSeat ? `🍿 ${shortName}` : shortName);
+  ctx.font = 'bold 9.5px Consolas, monospace';
+  ctx.textAlign = 'center';
+  const nw = Math.max(42, ctx.measureText(label).width + 10);
+  const nx = Math.round(pr.sx - nw / 2), ny = syDraw - 16;
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+  ctx.fillRect(nx, ny, Math.round(nw), 14);
+  ctx.strokeStyle = isMoving ? '#4ade80' : '#38bdf8';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(nx, ny, Math.round(nw), 14);
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillText(label, Math.round(pr.sx), ny + 10);
+
+  // Live Chat Bubble above peer's head!
+  if (rp.chatText && Date.now() < rp.chatUntil) {
+    const msg = String(rp.chatText).slice(0, 28);
+    const bw = Math.max(52, ctx.measureText(msg).width + 12);
+    const bx = Math.round(pr.sx - bw / 2), by = ny - 18;
+    ctx.fillStyle = 'rgba(255,255,255,0.96)';
+    ctx.fillRect(bx, by, Math.round(bw), 16);
+    ctx.strokeStyle = '#020617'; ctx.lineWidth = 1.5;
+    ctx.strokeRect(bx, by, Math.round(bw), 16);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillText(msg, Math.round(pr.sx), by + 11);
+  } else if (rp.emote && rp.emote.until > Date.now()) {
+    const emTxt = `${rp.emote.icon || '✨'} ${rp.emote.text || ''}`.slice(0, 20);
+    const bw = Math.max(44, ctx.measureText(emTxt).width + 10);
+    const bx = Math.round(pr.sx - bw / 2), by = ny - 18;
+    ctx.fillStyle = 'rgba(30,27,75,0.94)';
+    ctx.fillRect(bx, by, Math.round(bw), 15);
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1;
+    ctx.strokeRect(bx, by, Math.round(bw), 15);
+    ctx.fillStyle = '#fef08a';
+    ctx.fillText(emTxt, Math.round(pr.sx), by + 10.5);
+  }
+  ctx.restore();
+}
+
 function _drawCinemaFpvOverlay() {
   if (!_wpModalOpen || !_wpFpvMode) { _wpFpvRaf = null; return; }
-  const cv = document.getElementById('wp-fpv-canvas');
-  if (!cv) { _wpFpvRaf = null; return; }
-  const ctx = cv.getContext('2d');
-  const W = cv.width, H = cv.height;
+  const bgCv = document.getElementById('wp-fpv-bg');
+  const fgCv = document.getElementById('wp-fpv-canvas');
+  if (!bgCv || !fgCv) { _wpFpvRaf = null; return; }
+  const bgCtx = bgCv.getContext('2d');
+  const ctx = fgCv.getContext('2d');
+  const W = fgCv.width, H = fgCv.height;
   const t = performance.now() * 0.001;
-  _wpFpvLookX += (_wpFpvLookTargetX - _wpFpvLookX) * 0.10;
-  const par = _wpFpvLookX;
+
+  // Smooth continuous 360° camera rotation from buttons OR keyboard!
+  const turnInput = _wpFpvTurnDir + (_wpFpvKeys.right ? 1 : 0) - (_wpFpvKeys.left ? 1 : 0);
+  if (turnInput !== 0) _wpFpvTargetYaw = _cinWrapAngle(_wpFpvTargetYaw + turnInput * 0.042);
+  const pitchInput = (_wpFpvKeys.up ? 1 : 0) - (_wpFpvKeys.down ? 1 : 0);
+  if (pitchInput !== 0) _wpFpvTargetPitch = Math.max(-55, Math.min(55, _wpFpvTargetPitch + pitchInput * 2.2));
+
+  // Smooth shortest-arc yaw interpolation!
+  const yawDiff = _cinWrapAngle(_wpFpvTargetYaw - _wpFpvYaw);
+  _wpFpvYaw = _cinWrapAngle(_wpFpvYaw + yawDiff * 0.20);
+  _wpFpvPitch += (_wpFpvTargetPitch - _wpFpvPitch) * 0.20;
+
+  // Real camera world position in Zone 92 (from your actual seat / tile!)
+  const myX = (typeof save !== 'undefined' && save && save.zoneId === 92) ? (save.px + 0.5) : 9.5;
+  const myY = (typeof save !== 'undefined' && save && save.zoneId === 92) ? (save.py + 0.5) : 7.5;
+  const camYaw = _cinWrapAngle(-Math.PI * 0.5 + _wpFpvYaw); // 0 offset = looking straight NORTH at Screen!
+  const cam = { x: myX, y: myY, z: 1.15, yaw: camYaw, cosY: Math.cos(camYaw), sinY: Math.sin(camYaw) };
+  const hy = Math.round(H * 0.45 + _wpFpvPitch);
 
   const wp = window.cinemaWpState;
   const isPlaying = Boolean(wp && wp.url && wp.playing);
-  const glowPulse = isPlaying ? (0.55 + 0.45 * Math.sin(t * 2.6)) : 0.15;
+  const glowPulse = isPlaying ? (0.55 + 0.45 * Math.sin(t * 2.6)) : 0.16;
 
-  // Gently shift the real movie screen in subtle opposite parallax!
-  const mount = document.getElementById('wp-video-mount');
-  if (mount) {
-    mount.style.transform = `translate3d(${(-par * 7).toFixed(1)}px, 0, 0)`;
+  // =========================================================================
+  // LAYER 1 (bgCv, z=1): 3D CINEMA ROOM CEILING, FLOOR, 4 WALLS, AISLE, CURTAINS!
+  // =========================================================================
+  bgCtx.imageSmoothingEnabled = false;
+  // Ceiling & dark velvet floor backdrop
+  const ceilG = bgCtx.createLinearGradient(0, 0, 0, Math.max(10, hy));
+  ceilG.addColorStop(0, '#070410');
+  ceilG.addColorStop(1, '#150a1f');
+  bgCtx.fillStyle = ceilG;
+  bgCtx.fillRect(0, 0, W, Math.max(0, hy));
+
+  const flrG = bgCtx.createLinearGradient(0, Math.max(0, hy), 0, H);
+  flrG.addColorStop(0, '#140c21');
+  flrG.addColorStop(1, '#090512');
+  bgCtx.fillStyle = flrG;
+  bgCtx.fillRect(0, Math.max(0, hy), W, H - Math.max(0, hy));
+
+  // 4 Real Acoustic Burgundy Theater Walls (x=1..19, y=1.5..13.5, height 4.6)
+  _cinDrawWallQuad(bgCtx, 1, 1.5, 19, 1.5, 0, 4.6, cam, W, hy, '#1b0b1e', '#facc15', '#7f1d1d'); // North Screen Wall
+  _cinDrawWallQuad(bgCtx, 19, 1.5, 19, 13.5, 0, 4.6, cam, W, hy, '#280d22', '#facc15', '#7f1d1d'); // East Wall
+  _cinDrawWallQuad(bgCtx, 19, 13.5, 1, 13.5, 0, 4.6, cam, W, hy, '#210a1c', '#facc15', '#7f1d1d'); // South Exit Wall
+  _cinDrawWallQuad(bgCtx, 1, 13.5, 1, 1.5, 0, 4.6, cam, W, hy, '#280d22', '#facc15', '#7f1d1d');   // West Wall
+
+  // Plush Crimson Curtains flanking the giant screen on North Wall (x=1..4.4 & x=15.6..19)
+  _cinDrawWallQuad(bgCtx, 1, 1.55, 4.4, 1.55, 0, 4.5, cam, W, hy, '#6b0f22', '#facc15', '#4c0519');
+  _cinDrawWallQuad(bgCtx, 15.6, 1.55, 19, 1.55, 0, 4.5, cam, W, hy, '#6b0f22', '#facc15', '#4c0519');
+
+  // Glowing Green EXIT Door on South Wall (x=9..11, y=13.45, z=0..2.4)
+  const exitQ = _cinDrawWallQuad(bgCtx, 11, 13.42, 9, 13.42, 0, 2.35, cam, W, hy, '#14532d', '#4ade80', '#052e16');
+  if (exitQ) {
+    const exPr = _cinProject(10, 13.4, 2.05, cam, W, hy, 0.35);
+    if (exPr && exPr.sx > -40 && exPr.sx < W + 40) {
+      bgCtx.fillStyle = '#052e16';
+      bgCtx.fillRect(Math.round(exPr.sx - 24), Math.round(exPr.sy - 9), 48, 16);
+      bgCtx.strokeStyle = '#4ade80'; bgCtx.lineWidth = 1.5;
+      bgCtx.strokeRect(Math.round(exPr.sx - 24), Math.round(exPr.sy - 9), 48, 16);
+      bgCtx.fillStyle = '#4ade80'; bgCtx.font = 'bold 10px Consolas'; bgCtx.textAlign = 'center';
+      bgCtx.fillText('EXIT 🚪', Math.round(exPr.sx), Math.round(exPr.sy + 3));
+    }
   }
 
+  // Red-Gold Center Aisle Carpet on Floor (x=9..11, y=2.5..13.4)
+  _cinDrawFloorQuad(bgCtx, [[9, 2.5, 0], [11, 2.5, 0], [11, 13.4, 0], [9, 13.4, 0]], cam, W, hy, '#7f1d1d', '#facc15');
+  // Glowing LED step lights along center aisle edges!
+  for (let ay = 3.5; ay <= 12.5; ay += 1.5) {
+    [9.1, 10.9].forEach(ax => {
+      const lp = _cinProject(ax, ay, 0.03, cam, W, hy, 0.3);
+      if (lp && lp.sx > 0 && lp.sx < W) {
+        const s = Math.max(2, Math.min(5, Math.round(lp.scale * 0.06)));
+        bgCtx.fillStyle = 'rgba(254, 240, 138, 0.85)';
+        bgCtx.fillRect(Math.round(lp.sx - s / 2), Math.round(lp.sy - s / 2), s, s);
+      }
+    });
+  }
+
+  // Warm Golden Art-Deco Wall Sconces along West & East Walls!
+  [[1.1, 4.5], [1.1, 8.5], [1.1, 11.5], [18.9, 4.5], [18.9, 8.5], [18.9, 11.5]].forEach(([sx3, sy3]) => {
+    const sp = _cinProject(sx3, sy3, 2.35, cam, W, hy, 0.35);
+    if (!sp || sp.sx < -40 || sp.sx > W + 40) return;
+    const gr = Math.max(12, Math.min(48, Math.round(sp.scale * 0.55)));
+    const g = bgCtx.createRadialGradient(sp.sx, sp.sy, 2, sp.sx, sp.sy, gr);
+    g.addColorStop(0, 'rgba(254, 240, 138, 0.38)');
+    g.addColorStop(1, 'rgba(254, 240, 138, 0)');
+    bgCtx.fillStyle = g;
+    bgCtx.fillRect(Math.round(sp.sx - gr), Math.round(sp.sy - gr), gr * 2, gr * 2);
+    const sw = Math.max(4, Math.round(sp.scale * 0.14)), sh = Math.max(7, Math.round(sp.scale * 0.24));
+    bgCtx.fillStyle = '#020617'; bgCtx.fillRect(Math.round(sp.sx - sw / 2 - 1), Math.round(sp.sy - sh / 2 - 1), sw + 2, sh + 2);
+    bgCtx.fillStyle = '#facc15'; bgCtx.fillRect(Math.round(sp.sx - sw / 2), Math.round(sp.sy - sh / 2), sw, sh);
+    bgCtx.fillStyle = '#fef9c3'; bgCtx.fillRect(Math.round(sp.sx - sw / 4), Math.round(sp.sy - sh / 3), Math.max(2, Math.round(sw / 2)), Math.max(3, Math.round(sh * 0.55)));
+  });
+
+  // =========================================================================
+  // LAYER 2 (#wp-video-mount, z=2): LIVE VIDEO SCREEN BOLTED IN 3D TO NORTH WALL!
+  // =========================================================================
+  const mount = document.getElementById('wp-video-mount');
+  if (mount) {
+    const scrCenter = _cinProject(10.0, 1.5, 2.35, cam, W, hy, 0.4);
+    const scrL = _cinProject(4.4, 1.5, 2.35, cam, W, hy, 0.3);
+    const scrR = _cinProject(15.6, 1.5, 2.35, cam, W, hy, 0.3);
+    const facingNorth = Math.cos(_wpFpvYaw) > 0.22;
+    if (facingNorth && scrCenter && scrL && scrR && scrR.sx > scrL.sx + 20) {
+      const pxW = Math.max(120, Math.min(W * 1.15, scrR.sx - scrL.sx));
+      const pxH = pxW * (9 / 16);
+      const cxPct = (scrCenter.sx / W) * 100;
+      const cyPct = (scrCenter.sy / H) * 100;
+      const wPct = (pxW / W) * 100;
+      const hPct = (pxH / H) * 100;
+      const rotY = Math.max(-44, Math.min(44, -_wpFpvYaw * 48));
+      mount.style.opacity = '1';
+      mount.style.pointerEvents = 'auto';
+      mount.style.left = (cxPct - wPct / 2).toFixed(2) + '%';
+      mount.style.top = (cyPct - hPct / 2).toFixed(2) + '%';
+      mount.style.width = wPct.toFixed(2) + '%';
+      mount.style.height = hPct.toFixed(2) + '%';
+      mount.style.transform = `perspective(760px) rotateY(${rotY.toFixed(1)}deg)`;
+    } else {
+      // Smoothly hide video element while looking at back/side of room (keeps audio playing!)
+      mount.style.opacity = '0';
+      mount.style.pointerEvents = 'none';
+    }
+  }
+
+  // =========================================================================
+  // LAYER 3 (fgCv, z=4, pointer-events: none): 3D DEPTH-SORTED SEATS, PROPS & REAL-TIME PLAYERS!
+  // =========================================================================
   ctx.clearRect(0, 0, W, H);
   ctx.imageSmoothingEnabled = false;
 
-  // 1. Plush Crimson Velvet Side Curtains framing the Cinema Screen!
-  const curW = Math.round(W * 0.108);
-  const drawCurtain = (xStart, width, shift) => {
-    const x = Math.round(xStart + shift);
-    ctx.fillStyle = '#3b0714';
-    ctx.fillRect(x, 0, width, H);
-    const folds = 4;
-    const fw = Math.ceil(width / folds);
-    for (let f = 0; f < folds; f++) {
-      ctx.fillStyle = f % 2 === 0 ? '#6b0f22' : '#4c0519';
-      ctx.fillRect(x + f * fw, 0, Math.max(2, fw - 2), H);
-      ctx.fillStyle = 'rgba(254, 202, 202, 0.08)';
-      ctx.fillRect(x + f * fw + 2, 0, 2, H);
+  const z = (typeof getZone === 'function') ? getZone() : null;
+  const drawList = [];
+
+  // 3A. ALL 36 Real Velvet Seats + Popcorn Counter + Projector Console from Zone 92 Map!
+  if (z && z.isCinemaRoom && z.map) {
+    for (let r = 0; r < z.map.length; r++) {
+      for (let c = 0; c < z.map[r].length; c++) {
+        const ch = z.map[r][c];
+        if (ch === 'C') {
+          // Skip ONLY the exact chair you are sitting in so it doesn't block your own camera!
+          if (Math.round(myX - 0.5) === c && Math.round(myY - 0.5) === r) continue;
+          // Backrest sits at South edge (r + 0.72) so seated players at (r + 0.48) naturally sit IN FRONT when viewed from North, and BEHIND backrest when viewed from South!
+          const pr = _cinProject(c + 0.5, r + 0.72, 0, cam, W, hy, 0.35);
+          if (pr && pr.sx > -110 && pr.sx < W + 110) {
+            drawList.push({ type: 'seat', fwd: pr.fwd, pr });
+          }
+        } else if (ch === 'K' && c === 4) {
+          const pr = _cinProject(4.5, r + 0.5, 0, cam, W, hy, 0.45);
+          if (pr && pr.sx > -140 && pr.sx < W + 140) drawList.push({ type: 'popcorn_counter', fwd: pr.fwd, pr });
+        } else if (ch === 'P' && c === 15) {
+          const pr = _cinProject(15.5, r + 0.5, 0, cam, W, hy, 0.45);
+          if (pr && pr.sx > -140 && pr.sx < W + 140) drawList.push({ type: 'projector', fwd: pr.fwd, pr });
+        }
+      }
     }
-    // Golden curtain tassel trim along inner edge
-    const trimX = xStart === 0 ? (x + width - 4) : x;
-    ctx.fillStyle = '#facc15';
-    ctx.fillRect(trimX, 0, 4, H);
-    ctx.fillStyle = '#78350f';
-    ctx.fillRect(trimX + (xStart === 0 ? -2 : 4), 0, 2, H);
-  };
-  drawCurtain(0, curW, par * 6);
-  drawCurtain(W - curW, curW, par * 6);
-
-  // Warm Art-Deco Wall Sconces on Left & Right Curtains
-  const drawSconce = (sx, sy) => {
-    ctx.save();
-    const g = ctx.createRadialGradient(sx, sy, 2, sx, sy, 34);
-    g.addColorStop(0, 'rgba(254, 240, 138, 0.42)');
-    g.addColorStop(1, 'rgba(254, 240, 138, 0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(sx - 34, sy - 34, 68, 68);
-    ctx.fillStyle = '#020617'; ctx.fillRect(sx - 6, sy - 9, 12, 18);
-    ctx.fillStyle = '#facc15'; ctx.fillRect(sx - 4, sy - 7, 8, 14);
-    ctx.fillStyle = '#fef9c3'; ctx.fillRect(sx - 2, sy - 5, 4, 8);
-    ctx.restore();
-  };
-  drawSconce(Math.round(curW * 0.48 + par * 6), Math.round(H * 0.34));
-  drawSconce(Math.round(W - curW * 0.48 + par * 6), Math.round(H * 0.34));
-
-  // 2. Subtle Overhead Projector Dust Beam & Floating Motes (only over dark border & seats!)
-  ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
-  const beamA = isPlaying ? (0.045 + 0.025 * glowPulse) : 0.02;
-  ctx.fillStyle = `rgba(186, 230, 253, ${beamA.toFixed(3)})`;
-  ctx.beginPath();
-  ctx.moveTo(W * 0.5 - 16 + par * 14, 0);
-  ctx.lineTo(W * 0.5 + 16 + par * 14, 0);
-  ctx.lineTo(W * 0.88 - par * 6, H * 0.06);
-  ctx.lineTo(W * 0.12 - par * 6, H * 0.06);
-  ctx.closePath();
-  ctx.fill();
-  // Twinkling cinema dust particles along top & bottom edges
-  for (let i = 0; i < 14; i++) {
-    const mx = ((i * 53 + t * (8 + (i % 4) * 3)) % (W - 80)) + 40;
-    const my = (i % 2 === 0) ? (8 + ((i * 17) % 16)) : (H * 0.72 + ((i * 23) % 45));
-    ctx.fillStyle = `rgba(254, 240, 138, ${(0.14 + 0.16 * Math.sin(t * 2 + i)).toFixed(2)})`;
-    ctx.fillRect(Math.round(mx), Math.round(my), 2, 2);
-  }
-  ctx.restore();
-
-  // 3. Cinema Floor & Stage Apron below the Movie Screen (bottom 28.5%)
-  const floorY = Math.round(H * 0.715);
-  ctx.fillStyle = '#090412';
-  ctx.fillRect(curW + Math.round(par * 6), floorY, W - curW * 2, H - floorY);
-  // Subtle stage footlights glowing under the screen!
-  ctx.fillStyle = '#1e1026';
-  ctx.fillRect(curW + Math.round(par * 6), floorY, W - curW * 2, 8);
-  for (let i = 0; i < 11; i++) {
-    const lx = Math.round(W * 0.14 + i * (W * 0.72 / 10) - par * 4);
-    ctx.fillStyle = isPlaying ? 'rgba(250, 204, 21, 0.75)' : 'rgba(250, 204, 21, 0.35)';
-    ctx.fillRect(lx, floorY + 2, 6, 3);
   }
 
-  // Gather real online friends currently in Zone 92 (SGU Cinema) to seat in front of & beside you!
-  const peersInCinema = [];
+  // 3B. ALL Real-Time Online Players in Zone 92 (moving OR sitting!)
+  let peerCount = 0;
   if (typeof remotePlayers !== 'undefined') {
     Object.values(remotePlayers).forEach(rp => {
       if (!rp || rp.zoneId !== 92) return;
       if (typeof isPeerAlive === 'function' && !isPeerAlive(rp)) return;
-      peersInCinema.push(rp);
+      peerCount++;
+      const rx = typeof rp.rx === 'number' ? rp.rx : (rp.px || 9);
+      const ry = typeof rp.ry === 'number' ? rp.ry : (rp.py || 7);
+      const pr = _cinProject(rx + 0.5, ry + 0.48, 0, cam, W, hy, 0.30);
+      if (pr && pr.sx > -120 && pr.sx < W + 120) {
+        drawList.push({ type: 'peer', fwd: pr.fwd, rp, pr });
+      }
     });
   }
-  peersInCinema.sort((a, b) => (a.handle || '').localeCompare(b.handle || ''));
 
-  // 4. Perspective Row AHEAD of you (6 red velvet seats + seated online friends facing the big screen!)
-  const midRowY = Math.round(H * 0.895);
-  const midSeats = [
-    { x: W * 0.19 }, { x: W * 0.31 }, { x: W * 0.43 },
-    { x: W * 0.57 }, { x: W * 0.69 }, { x: W * 0.81 }
-  ];
-  // Assign friends onto middle-row seats (center seats first so you always see them cleanly!)
-  const seatAssignOrder = [2, 3, 1, 4, 0, 5];
-  const peerAtMidSeat = {};
-  peersInCinema.slice(0, 6).forEach((rp, idx) => {
-    peerAtMidSeat[seatAssignOrder[idx]] = rp;
-  });
-
-  midSeats.forEach((st, idx) => {
-    const sx = Math.round(st.x + par * 18);
-    const rp = peerAtMidSeat[idx];
-    if (rp && typeof getFramesForAvatar === 'function') {
-      const frames = getFramesForAvatar(rp.avatarCfg, rp.preset);
-      const backSpr = frames && frames.up ? frames.up[0] : null;
-      const bob = Math.round(Math.sin(t * 2.2 + idx * 1.4) * 1.5);
-      if (backSpr) {
-        // Seated friend facing UP toward the big screen (drawn just behind seat backrest so they sit IN the chair!)
-        ctx.drawImage(backSpr, sx - 28, midRowY - 82 + bob, 56, 66);
-      }
-      // Subtle nameplate & live chat bubble above friend's head in the theater!
-      const shortName = (rp.displayName || rp.handle || 'Bạn').split(' ').slice(-1)[0];
-      ctx.font = 'bold 9.5px Consolas, monospace';
-      ctx.textAlign = 'center';
-      const nw = Math.max(38, ctx.measureText(shortName).width + 10);
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
-      ctx.fillRect(Math.round(sx - nw / 2), midRowY - 96 + bob, Math.round(nw), 14);
-      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1;
-      ctx.strokeRect(Math.round(sx - nw / 2), midRowY - 96 + bob, Math.round(nw), 14);
-      ctx.fillStyle = '#e0f2fe';
-      ctx.fillText(shortName, sx, midRowY - 86 + bob);
-      if (rp.chatText && Date.now() < rp.chatUntil) {
-        const msg = String(rp.chatText).slice(0, 26);
-        const bw = Math.max(50, ctx.measureText(msg).width + 12);
-        ctx.fillStyle = 'rgba(255,255,255,0.95)';
-        ctx.fillRect(Math.round(sx - bw / 2), midRowY - 116 + bob, Math.round(bw), 16);
-        ctx.strokeStyle = '#020617'; ctx.lineWidth = 1.5;
-        ctx.strokeRect(Math.round(sx - bw / 2), midRowY - 116 + bob, Math.round(bw), 16);
-        ctx.fillStyle = '#0f172a';
-        ctx.fillText(msg, sx, midRowY - 105 + bob);
-      }
+  // Painter's Algorithm Sort FAR -> NEAR!
+  drawList.sort((a, b) => b.fwd - a.fwd);
+  for (const item of drawList) {
+    if (item.type === 'seat') {
+      _drawCinema3DVelvetSeat(ctx, item.pr, glowPulse);
+    } else if (item.type === 'peer') {
+      _drawCinema3DPeer(ctx, item.rp, item.pr, cam, z, t);
+    } else if (item.type === 'popcorn_counter') {
+      const pr = item.pr;
+      const cw = Math.max(24, Math.round(pr.scale * 2.7)), ch = Math.max(16, Math.round(pr.scale * 1.15));
+      const x0 = Math.round(pr.sx - cw / 2), y0 = Math.round(pr.sy - ch);
+      ctx.fillStyle = '#020617'; ctx.fillRect(x0 - 2, y0 - 2, cw + 4, ch + 4);
+      ctx.fillStyle = '#b91c1c'; ctx.fillRect(x0, y0, cw, ch);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(x0, y0, cw, Math.max(3, Math.round(ch * 0.14)));
+      // Mini popcorn tubs & soda bottles on counter
+      ctx.fillStyle = '#fef08a'; ctx.fillRect(x0 + Math.round(cw * 0.15), y0 - Math.round(ch * 0.25), Math.max(6, Math.round(cw * 0.18)), Math.round(ch * 0.25));
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(x0 + Math.round(cw * 0.65), y0 - Math.round(ch * 0.28), Math.max(5, Math.round(cw * 0.14)), Math.round(ch * 0.28));
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9.5px Consolas'; ctx.textAlign = 'center';
+      ctx.fillText('🍿 QUẦY BẮP NƯỚC', Math.round(pr.sx), y0 - Math.round(ch * 0.34) - 4);
+    } else if (item.type === 'projector') {
+      const pr = item.pr;
+      const pw = Math.max(22, Math.round(pr.scale * 2.4)), ph = Math.max(16, Math.round(pr.scale * 1.25));
+      const x0 = Math.round(pr.sx - pw / 2), y0 = Math.round(pr.sy - ph);
+      ctx.fillStyle = '#020617'; ctx.fillRect(x0 - 2, y0 - 2, pw + 4, ph + 4);
+      ctx.fillStyle = '#334155'; ctx.fillRect(x0, y0, pw, ph);
+      // Spinning golden film reels!
+      const reelR = Math.max(4, Math.round(ph * 0.26));
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath(); ctx.arc(x0 + Math.round(pw * 0.3), y0 - Math.round(reelR * 0.4), reelR, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x0 + Math.round(pw * 0.7), y0 - Math.round(reelR * 0.4), reelR, 0, Math.PI * 2); ctx.fill();
+      // Glowing projector lens!
+      ctx.fillStyle = (Math.floor(t * 6) % 2 === 0) ? '#38bdf8' : '#fef08a';
+      ctx.fillRect(Math.round(pr.sx - 6), y0 + Math.round(ph * 0.25), 12, Math.max(5, Math.round(ph * 0.25)));
+      ctx.fillStyle = '#bae6fd'; ctx.font = 'bold 9.5px Consolas'; ctx.textAlign = 'center';
+      ctx.fillText('📽️ MÁY CHIẾU PHIM', Math.round(pr.sx), y0 - reelR - 6);
     }
-    _drawCinemaFpvSeat(ctx, sx, midRowY, 64, 48, false, glowPulse);
-  });
+  }
 
-  // 5. Foreground Row (your own seat shoulders & neighboring velvet headrests at bottom edge!)
-  const fgY = H + 12;
-  const fgSeats = [W * 0.14, W * 0.34, W * 0.66, W * 0.86];
-  fgSeats.forEach(fx => {
-    _drawCinemaFpvSeat(ctx, Math.round(fx + par * 32), fgY, 92, 54, true, glowPulse * 0.7);
-  });
-
-  // 6. First-Person Popcorn Bucket (Bottom-Left Armrest) & SGU Soda Cup (Bottom-Right Armrest)!
-  const popX = Math.round(34 + par * 40), popY = H - 56;
-  ctx.fillStyle = '#020617'; ctx.fillRect(popX - 2, popY + 12, 46, 48);
+  // 3C. First-Person Popcorn Bucket (Bottom-Left) & Soda Cup (Bottom-Right) on your armrests!
+  const swayX = Math.round(-Math.sin(_wpFpvYaw) * 18);
+  const popX = 20 + swayX, popY = H - 56;
+  ctx.fillStyle = '#020617'; ctx.fillRect(popX - 2, popY + 12, 42, 46);
   for (let s = 0; s < 5; s++) {
     ctx.fillStyle = s % 2 === 0 ? '#dc2626' : '#f8fafc';
-    ctx.fillRect(popX + s * 8 + 1, popY + 14, 8, 44);
+    ctx.fillRect(popX + s * 8, popY + 14, 8, 42);
   }
-  ctx.fillStyle = '#facc15'; ctx.fillRect(popX + 4, popY + 28, 34, 10);
+  ctx.fillStyle = '#facc15'; ctx.fillRect(popX + 4, popY + 28, 32, 10);
   ctx.fillStyle = '#7f1d1d'; ctx.font = 'bold 8px Consolas'; ctx.textAlign = 'center';
-  ctx.fillText('SGU', popX + 21, popY + 36);
-  // Fluffy pixel popcorn kernels popping over top of bucket!
-  [[6, 8], [14, 4], [22, 6], [30, 5], [36, 9], [10, 12], [26, 11]].forEach(([kx, ky], ki) => {
+  ctx.fillText('SGU', popX + 20, popY + 36);
+  [[5, 8], [13, 4], [21, 6], [29, 5], [34, 9]].forEach(([kx, ky], ki) => {
     ctx.fillStyle = ki % 2 === 0 ? '#fef08a' : '#fef9c3';
     ctx.fillRect(popX + kx, popY + ky, 8, 7);
-    ctx.fillStyle = '#ca8a04';
-    ctx.fillRect(popX + kx + 2, popY + ky + 5, 4, 2);
   });
 
-  const cupX = Math.round(W - 76 + par * 40), cupY = H - 60;
-  // Bent red-white straw
-  ctx.fillStyle = '#f8fafc'; ctx.fillRect(cupX + 18, cupY - 10, 4, 24);
-  ctx.fillStyle = '#ef4444'; ctx.fillRect(cupX + 18, cupY - 10, 12, 4);
-  // Lid & Cup
-  ctx.fillStyle = '#020617'; ctx.fillRect(cupX + 2, cupY + 12, 36, 52);
-  ctx.fillStyle = '#0284c7'; ctx.fillRect(cupX + 5, cupY + 18, 30, 44);
-  ctx.fillStyle = '#38bdf8'; ctx.fillRect(cupX + 8, cupY + 20, 8, 40);
-  ctx.fillStyle = '#e2e8f0'; ctx.fillRect(cupX, cupY + 11, 40, 7);
+  const cupX = W - 66 + swayX, cupY = H - 58;
+  ctx.fillStyle = '#f8fafc'; ctx.fillRect(cupX + 16, cupY - 8, 4, 22);
+  ctx.fillStyle = '#ef4444'; ctx.fillRect(cupX + 16, cupY - 8, 12, 4);
+  ctx.fillStyle = '#020617'; ctx.fillRect(cupX + 2, cupY + 12, 34, 50);
+  ctx.fillStyle = '#0284c7'; ctx.fillRect(cupX + 5, cupY + 18, 28, 42);
+  ctx.fillStyle = '#38bdf8'; ctx.fillRect(cupX + 8, cupY + 20, 7, 38);
+  ctx.fillStyle = '#e2e8f0'; ctx.fillRect(cupX, cupY + 11, 38, 7);
 
-  // Subtle 1P POV Status Pill at Top-Left of Theater
-  ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
-  ctx.fillRect(curW + 10, 8, 196, 18);
-  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1;
-  ctx.strokeRect(curW + 10, 8, 196, 18);
+  // 3D. Live 360° Compass & Audience Counter Pill at Top of Theater!
+  const deg = Math.round(((_wpFpvYaw * 180 / Math.PI) % 360 + 360) % 360);
+  const dirLbl = (deg < 45 || deg >= 315) ? 'N • 🎬 MÀN CHIẾU'
+    : (deg < 135) ? 'E • 💺 DÃY GHẾ PHẢI'
+    : (deg < 225) ? 'S • 📽️ PHÍA SAU RẠP'
+    : 'W • 🍿 DÃY GHẾ TRÁI';
+  ctx.fillStyle = 'rgba(2, 6, 23, 0.78)';
+  ctx.fillRect(10, 8, 286, 20);
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.2;
+  ctx.strokeRect(10, 8, 286, 20);
   ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9.5px Consolas'; ctx.textAlign = 'left';
-  ctx.fillText(`👁️ 1P RẠP PHIM • ${peersInCinema.length + 1} NGƯỜI NGỒI XEM`, curW + 16, 20);
+  ctx.fillText(`👁️ 1P 360° [${dirLbl}] • 👥 ${peerCount + 1} người`, 16, 21);
 
   _wpFpvRaf = requestAnimationFrame(_drawCinemaFpvOverlay);
 }
 
 function _startCinemaFpvLoop() {
-  _bindCinemaFpvParallax();
+  _bindCinemaFpvControls();
   if (!_wpFpvRaf) _wpFpvRaf = requestAnimationFrame(_drawCinemaFpvOverlay);
 }
 
 function _stopCinemaFpvLoop() {
   if (_wpFpvRaf) { cancelAnimationFrame(_wpFpvRaf); _wpFpvRaf = null; }
+  _wpFpvTurnDir = 0;
+  _wpFpvDragActive = false;
+  _wpFpvKeys.left = _wpFpvKeys.right = _wpFpvKeys.up = _wpFpvKeys.down = false;
   const mount = document.getElementById('wp-video-mount');
-  if (mount) mount.style.transform = '';
+  if (mount) {
+    mount.style.opacity = '';
+    mount.style.pointerEvents = '';
+    mount.style.left = '';
+    mount.style.top = '';
+    mount.style.width = '100%';
+    mount.style.height = '100%';
+    mount.style.transform = '';
+  }
 }
 
 window.toggleCinemaFpvMode = function (forceVal) {
@@ -26137,8 +26487,10 @@ window.toggleCinemaFpvMode = function (forceVal) {
     btn.classList.toggle('purple', !_wpFpvMode);
   }
   if (_wpFpvMode && _wpModalOpen) {
+    _wpFpvYaw = 0; _wpFpvTargetYaw = 0;
+    _wpFpvPitch = 0; _wpFpvTargetPitch = 0;
     _startCinemaFpvLoop();
-    if (typeof showZoneToast === 'function') showZoneToast('👁️ Đã bật Góc Nhìn 1P Rạp Chiếu Phim! Di chuột để liếc nhìn quanh rạp & bạn bè!');
+    if (typeof showZoneToast === 'function') showZoneToast('👁️ 1P 360° Rạp Phim! Kéo chuột/giữ nút ◀ ▶ hoặc phím A/D để xoay nhìn quanh rạp & xem bạn bè đi lại real-time!');
   } else {
     _stopCinemaFpvLoop();
   }

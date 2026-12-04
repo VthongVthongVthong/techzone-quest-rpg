@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.13.4';
+  const APP_VERSION = '0.13.5';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.13.5',
+      date: '04/12/2026',
+      title: '👁️ Nâng Cấp Góc Nhìn 1P Rạp Phim Lên 3D Xoay 360° Toàn Phòng + Thấy Bạn Bè Di Chuyển Real-Time!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: '🔄 Xoay góc nhìn tự do **360° toàn phòng chiếu phim** bằng cách kéo chuột/vuốt tay trên khung rạp, giữ nút **`◀ Trái` / `Phải ▶`** hoặc phím **`A / D` (`← / →`)**, bấm **`🎯 Màn Hình`** (hoặc phím **`R`**) để nhìn thẳng lại màn chiếu — màn hình video YouTube/MP4 xoay nghiêng theo phối cảnh 3D chuẩn trên tường Bắc!' },
+        { tag: 'MỚI', text: '🚶 Hiển thị **tất cả người chơi khác trong Zone 92 di chuyển & ngồi ghế theo thời gian thực (Real-Time 3D)**: thấy bạn bè bước vào cửa EXIT, đi dọc thảm đỏ, quay trái/phải/ngồi ghế, có đủ chuyển động bước chân, hướng mặt chuẩn 4 chiều theo góc nhìn, Hào Quang Aura, tên & bong bóng chat trực tiếp ngay trong không gian 3D rạp chiếu!' }
+      ]
+    },
     {
       version: '0.13.4',
       date: '04/12/2026',
       title: '💫 Làm Dịu Vệt Splash Bóng Mờ Ban Đêm (Giữ Đúng Màu Hào Quang, Không Còn Cộng Sáng Trắng Chói)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: '💫 Chuyển lớp phủ vệt Splash bóng mờ ban đêm từ chế độ cộng sáng (`lighter`) sang trộn màu chuẩn (`source-over`), giảm nguồn sáng nền chồng lấn của vệt chạy còn 1 điểm dịu nhẹ & bỏ tia trắng gắt — vệt bóng mờ ban đêm nay mượt, giữ đúng sắc màu của từng Aura và cực kỳ dễ nhìn!' }
       ]
