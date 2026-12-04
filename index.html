@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.12.3-mx96vhev" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.12.3-mx96vhev" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.12.3-mx96vhev" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.12.3-mx96vhev" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.12.3-mx96vhev" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.12.3-mx96vhev" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.12.3-mx96vhev" />
+  <link rel="manifest" href="./manifest.json?v=0.12.4-mx971ibe" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.12.4-mx971ibe" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.12.4-mx971ibe" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.12.4-mx971ibe" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.12.4-mx971ibe" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.12.4-mx971ibe" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.12.4-mx971ibe" />
   <script>
-    window.APP_BUILD_ID = "0.12.3-mx96vhev";
+    window.APP_BUILD_ID = "0.12.4-mx971ibe";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3052,17 +3052,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.12.3-mx96vhev so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.12.4-mx971ibe so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.12.3-mx96vhev"></script>
-<script src="./courses_data.js?v=0.12.3-mx96vhev"></script>
-<script src="./exam_bank.js?v=0.12.3-mx96vhev"></script>
-<script src="./member_db_guides.js?v=0.12.3-mx96vhev"></script>
-<script src="./code_previews.js?v=0.12.3-mx96vhev"></script>
-<script src="./changelog_data.js?v=0.12.3-mx96vhev"></script>
-<script src="./world_map_ui.js?v=0.12.3-mx96vhev"></script>
-<script src="./locate_files.js?v=0.12.3-mx96vhev"></script>
-<script src="./cloze_bank.js?v=0.12.3-mx96vhev"></script>
+<script src="./config.js?v=0.12.4-mx971ibe"></script>
+<script src="./courses_data.js?v=0.12.4-mx971ibe"></script>
+<script src="./exam_bank.js?v=0.12.4-mx971ibe"></script>
+<script src="./member_db_guides.js?v=0.12.4-mx971ibe"></script>
+<script src="./code_previews.js?v=0.12.4-mx971ibe"></script>
+<script src="./changelog_data.js?v=0.12.4-mx971ibe"></script>
+<script src="./world_map_ui.js?v=0.12.4-mx971ibe"></script>
+<script src="./locate_files.js?v=0.12.4-mx971ibe"></script>
+<script src="./cloze_bank.js?v=0.12.4-mx971ibe"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -9444,8 +9444,14 @@ function drawWorld(dt60 = 1) {
   if (typeof getActiveFireworkLights === 'function') {
     getActiveFireworkLights().forEach(fl => peerLights.push(fl));
   }
+  if (typeof getActiveAuraNightLights === 'function') {
+    getActiveAuraNightLights(rx, ry, TILE, tick).forEach(al => peerLights.push(al));
+  }
   drawDayNightAtmosphere(ctx, z, ox, oy, rx, ry, tick, VIEW_W, VIEW_H, TILE, peerLights);
-  // Render luminous fireworks AFTER night darkness overlay so they blaze brilliantly against the night sky!
+  // Render luminous Auras + Splash Afterimage Trails & Fireworks AFTER night darkness overlay so they blaze brilliantly!
+  if (!z.isIndoor && typeof drawLuminousAuraNightOverlay === 'function') {
+    drawLuminousAuraNightOverlay(ctx, ox, oy, rx, ry, tick, TILE);
+  }
   if (typeof drawMapFireworks === 'function') drawMapFireworks(ctx, ox, oy);
   // Zone 94 Haunted House pitch-black flashlight cutout + cute jump-scare flash!
   if (z.isHauntedRoom && typeof drawHauntedFlashlightOverlay === 'function') {
@@ -15191,18 +15197,19 @@ function recordAuraMotionGhost(actorKey, auraId, worldX, worldY, dir, stepIdx, i
   if (!st) {
     st = _auraTrails[actorKey] = { lastSampleAt: 0, lastX: worldX, lastY: worldY, ghosts: [] };
   }
-  // Prune expired ghosts (> 340ms)
-  while (st.ghosts.length && now - st.ghosts[0].bornAt > 340) st.ghosts.shift();
+  // Prune expired ghosts (> 460ms for smoother, brighter flowing splash trail!)
+  while (st.ghosts.length && now - st.ghosts[0].bornAt > 460) st.ghosts.shift();
 
   const movedDist = Math.hypot(worldX - st.lastX, worldY - st.lastY);
-  if ((isMoving || movedDist > 0.12) && movedDist > 0.09 && (now - st.lastSampleAt >= 48)) {
+  if ((isMoving || movedDist > 0.10) && movedDist > 0.075 && (now - st.lastSampleAt >= 36)) {
     st.ghosts.push({
       wx: st.lastX,
       wy: st.lastY,
       frame: spriteFrame,
+      auraId,
       bornAt: now
     });
-    if (st.ghosts.length > 5) st.ghosts.shift();
+    if (st.ghosts.length > 7) st.ghosts.shift();
     st.lastSampleAt = now;
     st.lastX = worldX;
     st.lastY = worldY;
@@ -15219,31 +15226,199 @@ function drawAuraAfterimages(ctx, actorKey, auraId, ox, oy, TILE = 32, yOff = 0)
   const { cv, g } = getAuraGhostBuffer();
   if (!cv || !g) return;
   const now = Date.now();
+  const dn = typeof getDayNightState === 'function' ? getDayNightState() : { glow: 0 };
+  const nightBoost = 1 + (dn.glow || 0) * 0.45;
 
   ctx.save();
   for (let i = 0; i < st.ghosts.length; i++) {
     const gh = st.ghosts[i];
     const age = now - gh.bornAt;
-    if (age > 340) continue;
-    const life = 1 - age / 340;
-    const alpha = Math.max(0.05, life * 0.38);
+    if (age > 460) continue;
+    const life = 1 - age / 460;
+    const alpha = Math.min(0.84, Math.max(0.08, life * 0.66 * nightBoost));
 
     // Tint crisp pixel silhouette into offscreen buffer using source-atop
     g.globalCompositeOperation = 'source-over';
     g.clearRect(0, 0, 40, 48);
     g.drawImage(gh.frame, 0, 0, 40, 48);
     g.globalCompositeOperation = 'source-atop';
-    g.fillStyle = def.trailCol;
-    g.globalAlpha = 0.78;
+    g.fillStyle = life > 0.55 ? def.rimCol : def.trailCol;
+    g.globalAlpha = 0.86;
     g.fillRect(0, 0, 40, 48);
     g.globalAlpha = 1;
     g.globalCompositeOperation = 'source-over';
 
     const sx = Math.round(gh.wx * TILE - ox);
     const sy = Math.round(gh.wy * TILE - oy + yOff);
+
+    // Glowing aura splash bloom behind each motion afterimage!
+    if (typeof getCachedGlowStamp === 'function') {
+      const r = Math.round(18 + life * 16);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = Math.min(0.55, life * (0.28 + (dn.glow || 0) * 0.28));
+      ctx.drawImage(getCachedGlowStamp(def.glowRgb), sx + 16 - r, sy + 6 - r, r * 2, r * 2);
+      ctx.restore();
+    }
+
     ctx.globalAlpha = alpha;
     ctx.drawImage(cv, sx - 4, sy - 18, 40, 48);
+
+    // Crisp pixel energy splash sparks trailing behind!
+    ctx.globalAlpha = Math.min(0.92, life * 0.88);
+    ctx.fillStyle = def.pCols[i % def.pCols.length] || def.rimCol;
+    const spOff = Math.round((1 - life) * 10);
+    ctx.fillRect(sx + 8 + ((i * 7) % 14), sy + 14 - spOff, 3, 3);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(sx + 15 - ((i * 5) % 10), sy + 6 - spOff, 2, 2);
   }
+  ctx.restore();
+}
+
+// Dynamic Colored Night Light Sources for Equipped Auras + Running Splash Afterimage Trails!
+function getActiveAuraNightLights(heroRx, heroRy, TILE = 32, tickNow = 0) {
+  const out = [];
+  const now = Date.now();
+  const pulse = 0.5 + 0.5 * Math.sin(tickNow * 0.16);
+
+  // 1. Hero's active Aura -> wide luminous colored light pool on dark ground!
+  if (typeof save !== 'undefined' && save && save.activeAura) {
+    const def = getAuraDef(save.activeAura);
+    if (def) {
+      out.push({
+        x: heroRx * TILE + 16,
+        y: heroRy * TILE + 8,
+        rad: Math.round(134 + pulse * 14),
+        col: def.glowRgb,
+        str: 1.05
+      });
+    }
+  }
+
+  // 2. Online peers' active Auras in the same zone
+  if (typeof remotePlayers !== 'undefined' && typeof save !== 'undefined' && save) {
+    Object.values(remotePlayers).forEach(rp => {
+      if (!rp || rp.zoneId !== save.zoneId || !rp.activeAura) return;
+      if (typeof isPeerAlive === 'function' && !isPeerAlive(rp)) return;
+      const def = getAuraDef(rp.activeAura);
+      if (def) {
+        out.push({
+          x: rp.rx * TILE + 16,
+          y: rp.ry * TILE + 8,
+          rad: Math.round(122 + pulse * 12),
+          col: def.glowRgb,
+          str: 0.96
+        });
+      }
+    });
+  }
+
+  // 3. Every active Splash Afterimage Ghost illuminates the night path like a glowing neon trail!
+  Object.values(_auraTrails).forEach(st => {
+    if (!st || !st.ghosts || !st.ghosts.length) return;
+    for (let i = 0; i < st.ghosts.length; i++) {
+      const gh = st.ghosts[i];
+      const age = now - gh.bornAt;
+      if (age > 460) continue;
+      const def = getAuraDef(gh.auraId);
+      if (!def) continue;
+      const life = 1 - age / 460;
+      out.push({
+        x: gh.wx * TILE + 16,
+        y: gh.wy * TILE + 8,
+        rad: Math.max(24, Math.round(62 * life)),
+        col: def.glowRgb,
+        str: Math.min(0.92, life * 0.88)
+      });
+    }
+  });
+  return out;
+}
+
+// Post-Darkness Additive Luminous Pass (drawn AFTER drawDayNightAtmosphere so Auras & Splash Trails BLAZE at night!)
+function drawLuminousAuraNightOverlay(ctx, ox, oy, heroRx, heroRy, tickNow, TILE = 32) {
+  const dn = typeof getDayNightState === 'function' ? getDayNightState() : null;
+  if (!dn || dn.glow <= 0.1) return;
+  const gPow = Math.min(1, dn.glow);
+  const pulse = 0.5 + 0.5 * Math.sin(tickNow * 0.16);
+  const now = Date.now();
+  const { cv, g } = getAuraGhostBuffer();
+
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+
+  const drawActorGlow = (auraId, wx, wy, scale = 1) => {
+    const def = getAuraDef(auraId);
+    if (!def) return;
+    const sx = Math.round(wx * TILE + 16 - ox);
+    const sy = Math.round(wy * TILE + 6 - oy);
+    if (sx < -120 || sx > 890 || sy < -120 || sy > 600) return;
+
+    if (typeof getCachedGlowStamp === 'function') {
+      const rOut = Math.round((52 + pulse * 10) * scale);
+      ctx.globalAlpha = 0.34 * gPow;
+      ctx.drawImage(getCachedGlowStamp(def.glowRgb), sx - rOut, sy - rOut, rOut * 2, rOut * 2);
+
+      const rCore = Math.round((26 + pulse * 5) * scale);
+      ctx.globalAlpha = 0.38 * gPow;
+      ctx.drawImage(getCachedGlowStamp(def.coreRgb), sx - rCore, sy - rCore, rCore * 2, rCore * 2);
+    }
+
+    // Crisp luminous orbiting pixel sparks on top of darkness!
+    for (let k = 0; k < 4; k++) {
+      const ang = tickNow * 0.085 + k * (Math.PI / 2);
+      const px = Math.round(sx + Math.cos(ang) * (15 + pulse * 4));
+      const py = Math.round(sy + Math.sin(ang * 1.3) * 18);
+      ctx.globalAlpha = 0.72 * gPow;
+      ctx.fillStyle = def.pCols[k % def.pCols.length] || def.rimCol;
+      ctx.fillRect(px - 1, py - 1, 3, 3);
+    }
+  };
+
+  // Hero luminous aura
+  if (typeof save !== 'undefined' && save && save.activeAura) {
+    drawActorGlow(save.activeAura, heroRx, heroRy, 1.05);
+  }
+  // Peers luminous auras
+  if (typeof remotePlayers !== 'undefined' && typeof save !== 'undefined' && save) {
+    Object.values(remotePlayers).forEach(rp => {
+      if (!rp || rp.zoneId !== save.zoneId || !rp.activeAura) return;
+      if (typeof isPeerAlive === 'function' && !isPeerAlive(rp)) return;
+      drawActorGlow(rp.activeAura, rp.rx, rp.ry, 0.95);
+    });
+  }
+
+  // Luminous Splash Afterimage Trail Echo ON TOP of Night Darkness!
+  if (cv && g) {
+    Object.values(_auraTrails).forEach(st => {
+      if (!st || !st.ghosts || !st.ghosts.length) return;
+      for (let i = 0; i < st.ghosts.length; i++) {
+        const gh = st.ghosts[i];
+        const age = now - gh.bornAt;
+        if (age > 460) continue;
+        const def = getAuraDef(gh.auraId);
+        if (!def) continue;
+        const life = 1 - age / 460;
+        const sx = Math.round(gh.wx * TILE - ox);
+        const sy = Math.round(gh.wy * TILE - oy);
+        if (sx < -60 || sx > 830 || sy < -60 || sy > 540) continue;
+
+        g.globalCompositeOperation = 'source-over';
+        g.clearRect(0, 0, 40, 48);
+        g.drawImage(gh.frame, 0, 0, 40, 48);
+        g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = def.rimCol;
+        g.globalAlpha = 0.95;
+        g.fillRect(0, 0, 40, 48);
+        g.globalAlpha = 1;
+        g.globalCompositeOperation = 'source-over';
+
+        ctx.globalAlpha = Math.min(0.62, life * 0.56 * gPow);
+        ctx.drawImage(cv, sx - 4, sy - 18, 40, 48);
+      }
+    });
+  }
+
   ctx.restore();
 }
 
@@ -23430,6 +23605,17 @@ function _fpvDrawPeer3D(ctx, rp, pr, tag, camYaw, tickNow) {
 
   ctx.save();
   ctx.imageSmoothingEnabled = false;
+  if (rp.activeAura && typeof getAuraDef === 'function' && typeof getCachedGlowStamp === 'function') {
+    const adef = getAuraDef(rp.activeAura);
+    if (adef) {
+      const ar = Math.round(dh * 0.95);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = 0.55;
+      ctx.drawImage(getCachedGlowStamp(adef.glowRgb), sx - ar, Math.round(sy - dh * 0.55) - ar, ar * 2, ar * 2);
+      ctx.restore();
+    }
+  }
   ctx.fillStyle = 'rgba(2,6,23,0.34)';
   ctx.beginPath(); ctx.ellipse(sx, sy, Math.max(4, dw * 0.38), Math.max(2, dw * 0.14), 0, 0, _FPV_TWO_PI); ctx.fill();
 

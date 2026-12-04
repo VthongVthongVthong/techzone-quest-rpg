@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.12.3';
+  const APP_VERSION = '0.12.4';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.12.4',
+      date: '04/12/2026',
+      title: '✨ Hào Quang Aura & Vệt Splash Bóng Mờ Phát Sáng Rực Rỡ Vào Buổi Tối / Hoàng Hôn!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: '🌟 Toàn bộ 6 Hào Quang Aura (🍃 Thảo Mộc, 🌸 Anh Đào, 🔥 Hỏa Long, ⚡ Lôi Thần, 🌌 Tinh Vân, 👑 Hoàng Kim) nay tỏa nguồn sáng động đúng màu chiếu sáng mặt đất xung quanh vào buổi tối & hoàng hôn, đồng thời vẽ thêm lớp hào quang phát sáng (Additive Glow) phía trên màn đêm để không bao giờ bị chìm!' },
+        { tag: 'CẢI TIẾN', text: '💫 Nâng cấp Vệt Splash Bóng Mờ khi chạy/lướt xe rõ nét và lung linh hơn hẳn: kéo dài thành 7 bóng mờ mượt (460ms), tăng độ đậm, thêm quầng sáng tỏa màu + tia sao pixel rực sáng dọc đường chạy vào ban đêm (áp dụng cho cả bạn và đồng đội, kể cả góc nhìn 1P)!' }
+      ]
+    },
     {
       version: '0.12.3',
       date: '04/12/2026',
       title: '🎢 Sửa Thứ Tự Lớp Đường Ray & Toa Tàu Lượn 1P (Toa Tàu Luôn Nằm Chuẩn Phía Trên Đường Ray)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: '🎢 Đưa lớp vẽ đường ray đỏ-vàng cận cảnh (cả phía trước lẫn phía sau khi ngoái đầu 360°) xuống vẽ TRƯỚC các toa tàu & nâng nhẹ độ cao toa lên mặt ray — các toa tàu và bạn bè giờ luôn nằm gọn phía trên đường ray, không còn bị thanh ray vẽ đè lên!' }
       ]
