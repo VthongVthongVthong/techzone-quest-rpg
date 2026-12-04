@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.14.5';
+  const APP_VERSION = '0.14.6';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.14.6',
+      date: '05/12/2026',
+      title: '🌿 Ẩn Toàn Bộ UI / Option Học Code & Thi Vấn Đáp Khi Chơi Chế Độ Không Nhánh (Tự Do)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: '🌿 Tự động bật chế độ giao diện thuần giải trí (`free-roam-mode`) khi người chơi không chọn tuyến học tập: ẩn gọn toàn bộ nút **Sổ Tay & DB**, **Kho Code**, **Tô Đen Code**, **Điền Ô Trống**, **Raid Boss 4P**, **Rung Chuông Vàng**, **Hộp Huy Hiệu 6 Vòng**, **Thách Đấu Vấn Đáp 1v1** & **Vật Phẩm Chiến Đấu**, thay bằng phím tắt nhanh tới **🏡 Nhà Của Tôi**, **🏙️ Thành Phố SGU** và **🎡 SGU Land**!' }
+      ]
+    },
     {
       version: '0.14.5',
       date: '05/12/2026',
       title: '🎬 Phối Cảnh 3D `matrix3d` Gắn Chặt Màn Chiếu Rạp Phim Lên Tường + 🌾 Chỉnh Thời Gian Lúa Chín Thực Tế 2 Tiếng!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: '🎬 Nâng cấp màn hình Video Player trong **👁️ Góc Nhìn 1P Rạp Phim** lên phép chiếu phối cảnh 3D chuẩn (`matrix3d`): 4 góc khung video nay **dính sát tuyệt đối vào đúng mặt tường Bắc của rạp** — ngồi ghế trái, ghế phải, hàng đầu hay hàng cuối sẽ thấy góc nhìn 3D tự nhiên khác nhau đúng như rạp thật, và xoay 360° không bao giờ bị trượt lệch khỏi tường!' },
         { tag: 'CẢI TIẾN', text: '🌾 Điều chỉnh tốc độ chín của **Lúa** ở Khu Vườn Nhà Tôi thành **2 tiếng** (tưới nước bằng 💧 Bình Tưới giảm còn **1 tiếng**), tính theo thời gian thực nên lúa vẫn tự lớn khi offline & hiển thị rõ thời gian còn lại khi bấm kiểm tra!' }

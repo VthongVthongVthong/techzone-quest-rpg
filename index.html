@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.14.5-mx994dfo" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.5-mx994dfo" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.5-mx994dfo" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.5-mx994dfo" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.5-mx994dfo" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.5-mx994dfo" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.5-mx994dfo" />
+  <link rel="manifest" href="./manifest.json?v=0.14.6-mx997sox" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.6-mx997sox" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.6-mx997sox" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.6-mx997sox" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.6-mx997sox" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.6-mx997sox" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.6-mx997sox" />
   <script>
-    window.APP_BUILD_ID = "0.14.5-mx994dfo";
+    window.APP_BUILD_ID = "0.14.6-mx997sox";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2220,6 +2220,7 @@
     .cf-btn.mint { background: #15803d; color: #dcfce7; border-color: #4ade80; }
     .cf-btn.coral { background: #991b1b; color: #fee2e2; border-color: #f87171; }
     .cf-btn.blue { background: #1d4ed8; color: #dbeafe; border-color: #60a5fa; }
+    body.free-roam-mode .study-only-ui { display: none !important; }
     .arc-mole-hole {
       height: 80px; border: 3px solid #38bdf8; border-radius: 0;
       background: #0b1120; font-size: 2rem; cursor: pointer;
@@ -2394,7 +2395,7 @@
       </button>
 
       <!-- Pixel Notebook: Sổ Tay Kiến Thức & Database -->
-      <button type="button" class="px-icon-btn" id="btn-pokedex" title="Sổ Tay Kiến Thức &amp; Database">
+      <button type="button" class="px-icon-btn study-only-ui" id="btn-pokedex" title="Sổ Tay Kiến Thức &amp; Database">
         <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="3" y="1" width="10" height="14" fill="#1d4ed8"/>
           <rect x="4" y="2" width="8" height="12" fill="#3b82f6"/>
@@ -2409,7 +2410,7 @@
       </button>
 
       <!-- Pixel Terminal: Kho Code -->
-      <button type="button" class="px-icon-btn" id="btn-inspector" title="Kho Code Thực Tế &amp; ERD">
+      <button type="button" class="px-icon-btn study-only-ui" id="btn-inspector" title="Kho Code Thực Tế &amp; ERD">
         <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="1" y="2" width="14" height="12" fill="#581c87"/>
           <rect x="2" y="3" width="12" height="10" fill="#0f172a"/>
@@ -2501,8 +2502,8 @@
   <div id="mobile-handheld-deck" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
     <div class="mh-quickbar">
       <button type="button" class="mh-qbtn" onclick="if(typeof openBagModal==='function')openBagModal()" title="Túi Đồ &amp; Pet"><span class="ic">🎒</span><span>Túi</span></button>
-      <button type="button" class="mh-qbtn" onclick="document.getElementById('btn-pokedex').click()" title="Sổ Tay &amp; DB"><span class="ic">📘</span><span>Sổ</span></button>
-      <button type="button" class="mh-qbtn" onclick="document.getElementById('btn-inspector').click()" title="Kho Code"><span class="ic">💻</span><span>Code</span></button>
+      <button type="button" class="mh-qbtn study-only-ui" onclick="document.getElementById('btn-pokedex').click()" title="Sổ Tay &amp; DB"><span class="ic">📘</span><span>Sổ</span></button>
+      <button type="button" class="mh-qbtn study-only-ui" onclick="document.getElementById('btn-inspector').click()" title="Kho Code"><span class="ic">💻</span><span>Code</span></button>
       <button type="button" class="mh-qbtn accent" onclick="openPixelWorldMap()" title="Bản Đồ &amp; Dịch Chuyển"><span class="ic">🗺️</span><span>Map</span></button>
       <button type="button" class="mh-qbtn" onclick="if(typeof openFriendsModal==='function')openFriendsModal()" title="Bạn Bè &amp; Thăm Nhà"><span class="ic">🤝</span><span>Bạn</span></button>
       <button type="button" class="mh-qbtn" onclick="document.getElementById('btn-leaderboard').click()" title="Bảng Xếp Hạng"><span class="ic">🏆</span><span>Top</span></button>
@@ -2566,7 +2567,7 @@
       <h3>🧭 Nhiệm Vụ &amp; Tích Lũy Vùng Hiện Tại</h3>
       <div id="quest-log" style="font-size:0.83rem;font-weight:600;line-height:1.55;"></div>
     </div>
-    <div class="c-box side-card" style="color:#17152e;">
+    <div class="c-box side-card study-only-ui" style="color:#17152e;">
       <h3>🏅 Hộp Huy Hiệu Vấn Đáp (6 Vòng)</h3>
       <div class="badge-case" id="badge-case"></div>
     </div>
@@ -2582,24 +2583,26 @@
     </div>
 
     <div class="set-sec">
-      <div class="set-sec-title">🎮 Chế Độ Luyện Thi &amp; Chơi Nhóm</div>
+      <div class="set-sec-title">🎮 Tiện Ích &amp; Giải Trí</div>
       <div class="set-grid-3">
-        <button class="c-btn sm coral" onclick="closeModal('modal-settings');openLocatePracticeModal()">🎯 Tô Đen Code</button>
-        <button class="c-btn sm purple" onclick="closeModal('modal-settings');openClozePracticeModal()">🧩 Điền Ô Trống</button>
+        <button class="c-btn sm coral study-only-ui" onclick="closeModal('modal-settings');openLocatePracticeModal()">🎯 Tô Đen Code</button>
+        <button class="c-btn sm purple study-only-ui" onclick="closeModal('modal-settings');openClozePracticeModal()">🧩 Điền Ô Trống</button>
         <button class="c-btn sm mint" onclick="closeModal('modal-settings');openDailyTitlesModal()">📅 NV Ngày &amp; Danh Hiệu</button>
-        <button class="c-btn sm coral" onclick="closeModal('modal-settings');openCoopRaidModal()">🐉 Raid Boss 4P</button>
-        <button class="c-btn sm" style="background:#facc15;color:#17152e;" onclick="closeModal('modal-settings');openKahootModal()">🔔 Rung Chuông Vàng</button>
+        <button class="c-btn sm coral study-only-ui" onclick="closeModal('modal-settings');openCoopRaidModal()">🐉 Raid Boss 4P</button>
+        <button class="c-btn sm study-only-ui" style="background:#facc15;color:#17152e;" onclick="closeModal('modal-settings');openKahootModal()">🔔 Rung Chuông Vàng</button>
         <button class="c-btn sm blue" onclick="closeModal('modal-settings');openPhotoModeModal()">📸 Chụp Ảnh (K)</button>
-        <button class="c-btn sm" style="background:#ec4899;color:#fff;grid-column:span 3;" onclick="closeModal('modal-settings');warpToZone(95,32,37,'up')">🎡 Vào Ngay Công Viên SGU Land 64x40 (14 Trò Chơi • Nhà Ma • Arcade 2P!)</button>
+        <button class="c-btn sm mint" onclick="closeModal('modal-settings');returnToMyOwnHome()">🏡 Nhà Của Tôi</button>
+        <button class="c-btn sm blue" onclick="closeModal('modal-settings');warpToZone(89,21,20,'up')">🏙️ Thành Phố SGU</button>
+        <button class="c-btn sm" style="background:#ec4899;color:#fff;" onclick="closeModal('modal-settings');warpToZone(95,32,37,'up')">🎡 SGU Land</button>
       </div>
     </div>
 
     <div class="set-sec">
-      <div class="set-sec-title">👤 Nhân Vật, Khóa Học &amp; Lưu Trữ</div>
+      <div class="set-sec-title">👤 Nhân Vật, Phòng Chơi &amp; Lưu Trữ</div>
       <div class="set-grid-4">
         <button class="c-btn sm" id="btn-skin" onclick="closeModal('modal-settings')">🎨 Skin</button>
-        <button class="c-btn sm blue" id="btn-lobby" onclick="closeModal('modal-settings')">📘 Khóa Học</button>
-        <button class="c-btn sm mint" id="btn-shop" onclick="closeModal('modal-settings')">🛒 Trà Sữa</button>
+        <button class="c-btn sm blue" id="btn-lobby" onclick="closeModal('modal-settings')">🌐 Đổi Nhánh</button>
+        <button class="c-btn sm mint study-only-ui" id="btn-shop" onclick="closeModal('modal-settings')">🛒 Trà Sữa</button>
         <button class="c-btn sm white" id="btn-save" onclick="closeModal('modal-settings')">💾 Cloud DB</button>
       </div>
     </div>
@@ -2941,8 +2944,8 @@
     <div style="font-weight:900;font-size:0.86rem;color:#0369a1;margin:6px 0 5px;">🛹 Phương Tiện Di Chuyển (+25% đến +40% Tốc Độ)</div>
     <div id="bag-mount-status" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;padding:6px 10px;background:#f0f9ff;border:2px solid #38bdf8;border-radius:9px;font-size:0.81rem;font-weight:800;"></div>
     <div id="bag-mount-list" style="margin-bottom:12px;"></div>
-    <div style="font-weight:900;font-size:0.86rem;color:#1e3a8a;margin:4px 0 5px;">🧃 Vật Phẩm Chiến Đấu Trong Túi</div>
-    <div id="bag-item-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+    <div class="study-only-ui" style="font-weight:900;font-size:0.86rem;color:#1e3a8a;margin:4px 0 5px;">🧃 Vật Phẩm Chiến Đấu Trong Túi</div>
+    <div id="bag-item-list" class="study-only-ui" style="display:flex;flex-direction:column;gap:6px;"></div>
   </div>
 </div>
 
@@ -3321,17 +3324,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.14.5-mx994dfo so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.14.6-mx997sox so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.14.5-mx994dfo"></script>
-<script src="./courses_data.js?v=0.14.5-mx994dfo"></script>
-<script src="./exam_bank.js?v=0.14.5-mx994dfo"></script>
-<script src="./member_db_guides.js?v=0.14.5-mx994dfo"></script>
-<script src="./code_previews.js?v=0.14.5-mx994dfo"></script>
-<script src="./changelog_data.js?v=0.14.5-mx994dfo"></script>
-<script src="./world_map_ui.js?v=0.14.5-mx994dfo"></script>
-<script src="./locate_files.js?v=0.14.5-mx994dfo"></script>
-<script src="./cloze_bank.js?v=0.14.5-mx994dfo"></script>
+<script src="./config.js?v=0.14.6-mx997sox"></script>
+<script src="./courses_data.js?v=0.14.6-mx997sox"></script>
+<script src="./exam_bank.js?v=0.14.6-mx997sox"></script>
+<script src="./member_db_guides.js?v=0.14.6-mx997sox"></script>
+<script src="./code_previews.js?v=0.14.6-mx997sox"></script>
+<script src="./changelog_data.js?v=0.14.6-mx997sox"></script>
+<script src="./world_map_ui.js?v=0.14.6-mx997sox"></script>
+<script src="./locate_files.js?v=0.14.6-mx997sox"></script>
+<script src="./cloze_bank.js?v=0.14.6-mx997sox"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -8356,6 +8359,11 @@ function updateHUD() {
   document.getElementById('hud-badges').textContent = isNoBranchMode() ? '🌿 Tự Do (Không Nhánh)' : `🏅 ${badgeCnt}/6 Huy Hiệu`;
   document.getElementById('dex-count').textContent = dexCnt;
   document.getElementById('shop-coins').textContent = `${save.coins} Xu`;
+  if (typeof document !== 'undefined' && document.body) {
+    document.body.classList.toggle('free-roam-mode', isNoBranchMode());
+  }
+  const qmLbl = document.querySelector('#btn-questmap .px-icon-lbl');
+  if (qmLbl) qmLbl.textContent = isNoBranchMode() ? 'Bản Đồ' : 'Nhiệm Vụ & Map';
   if (typeof updateBagDockBadge === 'function') updateBagDockBadge();
 
   const z = getZone();
@@ -12974,7 +12982,7 @@ function openPeerActionModal(rp) {
       </button>
     </div>
 
-    <div style="background:#fff1f2;border:2.5px solid #e11d48;border-radius:11px;padding:9px 10px;margin-bottom:10px;">
+    <div class="study-only-ui" style="background:#fff1f2;border:2.5px solid #e11d48;border-radius:11px;padding:9px 10px;margin-bottom:10px;">
       <div style="font-size:0.8rem;font-weight:900;color:#be123c;margin-bottom:6px;">⚔️ Thách Đấu Vấn Đáp 1v1 (5 Câu Real-Time — Thắng +60 Xu, +80 XP)</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button type="button" class="c-btn sm coral" onclick="sendPvpInvite('${esc(rp.handle)}','mixed')">🔥 Đề Trộn 4 Tuyến (100%)</button>
@@ -12984,11 +12992,11 @@ function openPeerActionModal(rp) {
     </div>
 
     <div style="background:#f0fdf4;border:2.5px solid #16a34a;border-radius:11px;padding:9px 10px;">
-      <div style="font-size:0.8rem;font-weight:900;color:#15803d;margin-bottom:6px;">💝 Tiếp Tế / Tặng Vật Phẩm (Từ túi của bạn)</div>
+      <div style="font-size:0.8rem;font-weight:900;color:#15803d;margin-bottom:6px;">💝 Tặng Quà Cho Bạn Bè</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button type="button" class="c-btn sm mint" onclick="sendGiftToPeer('${esc(rp.handle)}','heal')">🧃 Trà Sữa (${save.items.heal || 0})</button>
-        <button type="button" class="c-btn sm blue" onclick="sendGiftToPeer('${esc(rp.handle)}','hint')">🔎 Kính Lúp (${save.items.hint || 0})</button>
-        <button type="button" class="c-btn sm purple" onclick="sendGiftToPeer('${esc(rp.handle)}','shield')">🛡️ Khiên (${save.items.shield || 0})</button>
+        <button type="button" class="c-btn sm mint study-only-ui" onclick="sendGiftToPeer('${esc(rp.handle)}','heal')">🧃 Trà Sữa (${save.items.heal || 0})</button>
+        <button type="button" class="c-btn sm blue study-only-ui" onclick="sendGiftToPeer('${esc(rp.handle)}','hint')">🔎 Kính Lúp (${save.items.hint || 0})</button>
+        <button type="button" class="c-btn sm purple study-only-ui" onclick="sendGiftToPeer('${esc(rp.handle)}','shield')">🛡️ Khiên (${save.items.shield || 0})</button>
         <button type="button" class="c-btn sm" onclick="sendGiftToPeer('${esc(rp.handle)}','coins')">🪙 Tặng 20 Xu</button>
       </div>
     </div>
