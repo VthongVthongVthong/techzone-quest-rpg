@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.9.1';
+  const APP_VERSION = '0.9.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.9.2',
+      date: '04/12/2026',
+      title: '🎠 Mở Rộng Lối Đi Sau Ngựa Gỗ + Mờ Khi Đi Phía Sau, Cầu Vượt Tàu Lượn Trên Đầu & Pet Tham Gia Chung Trò Chơi/Mini-Game!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: '🎠 Dịch Ngựa Gỗ Hoàng Gia xuống 1 ô & nới vùng đi bộ phía sau rộng thênh thang (5 hàng trống phía sau mái rạp), đồng thời tự làm mờ Ngựa Gỗ khi đi bộ phía sau nhưng vẫn giữ rõ 100% lúc đang ngồi cưỡi ngựa!' },
+        { tag: 'CẢI TIẾN', text: '🎢 Đường ray Tàu Lượn trên không nay nằm chuẩn vật lý PHÍA TRÊN ĐẦU nhân vật (trụ thép nằm dưới chân, cầu ray vượt cổng vào nâng cao rõ rệt và tự mờ nhẹ trong suốt khi bạn bước ngang qua phía dưới)!' },
+        { tag: 'MỚI', text: '🐾 Thú cưng đang mang theo (Mèo Trắng, Mèo Đen, Chó Trắng, Chó Đen) nay THAM GIA CHUNG mọi trò chơi: cùng ngồi trên Đu Quay, Ngựa Gỗ, Tàu Lượn, Tàu Cướp Biển, Tháp Rơi, Thuyền Vịt, Xe Điện Đụng và nhảy cổ vũ trực tiếp trong cả màn hình lẫn bên cạnh máy Mini-Game Arcade (riêng Chim Vàng Anh vẫn đậu trên vai nhân vật)!' }
+      ]
+    },
     {
       version: '0.9.1',
       date: '04/12/2026',
       title: '🛠️ Sửa Đứng Màn Hình Khi Bấm Biểu Cảm [G] Lúc Đang Chơi Trò Chơi, Nâng Cấp Giao Diện Máy Arcade Pixel CRT 16-Bit & Thêm Menu Xe Bắp Rang!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: 'Sửa triệt để lỗi đứng màn hình khi bấm phím [G] biểu cảm lúc đang ngồi trên Đu Quay/Tàu Lượn/Ngựa Gỗ/Tháp Rơi/Đạp Vịt/Xe Điện (thiếu tham số canvas ctx trong drawEmoteBubble) & chặn mở vòng tròn G/V khi đang mở modal!' },
         { tag: 'CẢI TIẾN', text: '🕹️ Thiết kế lại toàn bộ màn hình PRESS START, Bảng Xếp Hạng HALL OF FAME, Máy Bán Nước & Xe Bắp theo chuẩn 16-Bit Coin-Op Arcade CRT (viền vuông pixel, sọc scanline, icon SVG pixel riêng cho từng máy, dòng nhấp nháy FREE PLAY / CREDIT 01)!' },

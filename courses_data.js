@@ -923,7 +923,7 @@ window.RPG_COURSES = [
           {
             "kind": "carousel",
             "x": 36,
-            "y": 3,
+            "y": 4,
             "w": 7,
             "h": 6
           },
@@ -4439,7 +4439,7 @@ window.RPG_COURSES = [
           {
             "kind": "carousel",
             "x": 36,
-            "y": 3,
+            "y": 4,
             "w": 7,
             "h": 6
           },
@@ -7802,7 +7802,7 @@ window.RPG_COURSES = [
           {
             "kind": "carousel",
             "x": 36,
-            "y": 3,
+            "y": 4,
             "w": 7,
             "h": 6
           },
@@ -11165,7 +11165,7 @@ window.RPG_COURSES = [
           {
             "kind": "carousel",
             "x": 36,
-            "y": 3,
+            "y": 4,
             "w": 7,
             "h": 6
           },

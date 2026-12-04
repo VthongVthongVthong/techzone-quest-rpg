@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.9.1-mx93fux9" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.9.1-mx93fux9" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.9.1-mx93fux9" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.9.1-mx93fux9" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.9.1-mx93fux9" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.9.1-mx93fux9" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.9.1-mx93fux9" />
+  <link rel="manifest" href="./manifest.json?v=0.9.2-mx93l3gh" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.9.2-mx93l3gh" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.9.2-mx93l3gh" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.9.2-mx93l3gh" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.9.2-mx93l3gh" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.9.2-mx93l3gh" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.9.2-mx93l3gh" />
   <script>
-    window.APP_BUILD_ID = "0.9.1-mx93fux9";
+    window.APP_BUILD_ID = "0.9.2-mx93l3gh";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2764,17 +2764,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.9.1-mx93fux9 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.9.2-mx93l3gh so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.9.1-mx93fux9"></script>
-<script src="./courses_data.js?v=0.9.1-mx93fux9"></script>
-<script src="./exam_bank.js?v=0.9.1-mx93fux9"></script>
-<script src="./member_db_guides.js?v=0.9.1-mx93fux9"></script>
-<script src="./code_previews.js?v=0.9.1-mx93fux9"></script>
-<script src="./changelog_data.js?v=0.9.1-mx93fux9"></script>
-<script src="./world_map_ui.js?v=0.9.1-mx93fux9"></script>
-<script src="./locate_files.js?v=0.9.1-mx93fux9"></script>
-<script src="./cloze_bank.js?v=0.9.1-mx93fux9"></script>
+<script src="./config.js?v=0.9.2-mx93l3gh"></script>
+<script src="./courses_data.js?v=0.9.2-mx93l3gh"></script>
+<script src="./exam_bank.js?v=0.9.2-mx93l3gh"></script>
+<script src="./member_db_guides.js?v=0.9.2-mx93l3gh"></script>
+<script src="./code_previews.js?v=0.9.2-mx93l3gh"></script>
+<script src="./changelog_data.js?v=0.9.2-mx93l3gh"></script>
+<script src="./world_map_ui.js?v=0.9.2-mx93l3gh"></script>
+<script src="./locate_files.js?v=0.9.2-mx93l3gh"></script>
+<script src="./cloze_bank.js?v=0.9.2-mx93l3gh"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -7806,8 +7806,8 @@ function isStructureBlocking(z, x, y) {
     }
     if (st.walkable) continue;
     if (st.doorX === x && st.doorY === y) continue;
-    // Allow walking behind the upper roof overhang row (st.y) of tall buildings!
-    const blockStartY = st.h >= 3 ? st.y + 1 : st.y;
+    // Allow walking further behind the tall Carousel canopy (2 rows) and regular buildings (1 row)!
+    const blockStartY = st.kind === 'carousel' ? (st.y + 2) : (st.h >= 3 ? st.y + 1 : st.y);
     if (x >= st.x && x < st.x + st.w && y >= blockStartY && y < st.y + st.h) return true;
   }
   return false;
@@ -8787,10 +8787,12 @@ function drawWorld(dt60 = 1) {
 
   zoneActivePeers.forEach(rp => {
     const peerOnParkRide = z.isParkZone && ((typeof isHandleOnAnyParkRide === 'function' && isHandleOnAnyParkRide(rp.handle)) || Boolean(rp.freeSwan) || Boolean(rp.freeBumper));
+    const peerPlayingBooth = Boolean(rp.boothAnim && Date.now() < (rp.boothAnim.until || 0));
     if (!pvpPairedHandles.has(rp.handle) && !peerOnParkRide) {
       entities.push({ type: 'peer', y: rp.ry, obj: rp });
     }
-    if (typeof updatePetCompanion === 'function') {
+    const hidePeerGroundPet = (peerOnParkRide || peerPlayingBooth) && rp.activePet && rp.activePet !== 'bird';
+    if (!hidePeerGroundPet && typeof updatePetCompanion === 'function') {
       const isPeerMov = Math.abs(rp.px - rp.rx) + Math.abs(rp.py - rp.ry) > 0.08;
       const pPet = updatePetCompanion('peer_' + rp.handle, rp.activePet, rp.rx, rp.ry, rp.dir || 'down', isPeerMov, dt60);
       if (pPet && !pPet.perched) entities.push({ type: 'pet', y: pPet.y, obj: pPet });
@@ -8799,7 +8801,9 @@ function drawWorld(dt60 = 1) {
   if (!pvpPairedHandles.has(profile.handle) && !activeRideOrVeh) {
     entities.push({ type: 'hero', y: ry });
   }
-  if (typeof updatePetCompanion === 'function') {
+  const heroPlayingBooth = Boolean(window.myBoothAnim && Date.now() < window.myBoothAnim.until);
+  const hideHeroGroundPet = (Boolean(activeRideOrVeh) || heroPlayingBooth) && save.activePet && save.activePet !== 'bird';
+  if (!hideHeroGroundPet && typeof updatePetCompanion === 'function') {
     const heroPet = updatePetCompanion('hero', save.activePet, rx, ry, save.dir, moveAnim.active, dt60);
     if (heroPet && !heroPet.perched) entities.push({ type: 'pet', y: heroPet.y, obj: heroPet });
   }
@@ -8815,8 +8819,9 @@ function drawWorld(dt60 = 1) {
       if (typeof drawSingleTreasureChest === 'function') drawSingleTreasureChest(ctx, ent.obj, ox, oy, tick, TILE);
     } else if (ent.type === 'struct') {
       const st = ent.obj;
-      const neverFade = ['ferris_wheel', 'carousel', 'coaster_station', 'pirate_ship', 'drop_tower', 'swan_dock'].includes(st.kind);
-      const heroBehind = !neverFade && !ridePos && isEntityBehindStructure(st, rx, ry);
+      const isHeroRidingThis = Boolean(ridePos && typeof myParkRide !== 'undefined' && myParkRide && myParkRide.kind === st.kind);
+      const neverFade = isHeroRidingThis || ['ferris_wheel', 'coaster_station', 'pirate_ship', 'drop_tower', 'swan_dock'].includes(st.kind);
+      const heroBehind = !neverFade && !activeRideOrVeh && isEntityBehindStructure(st, rx, ry);
       const peerBehind = !neverFade && !heroBehind && activePeers.some(rp => isEntityBehindStructure(st, rp.rx, rp.ry));
       const targetA = heroBehind ? 0.38 : (peerBehind ? 0.56 : 1.0);
       if (typeof st._alpha !== 'number') st._alpha = 1.0;
@@ -8939,7 +8944,10 @@ function drawWorld(dt60 = 1) {
   });
 
   if (z.isParkZone && typeof drawAllFreeSwanBoats === 'function') drawAllFreeSwanBoats(ctx, z, ox, oy, tick, TILE);
-  if (z.isParkZone && typeof drawParkCoasterTrainOverlay === 'function') drawParkCoasterTrainOverlay(ctx, z, ox, oy, tick, TILE);
+  if (z.isParkZone && typeof drawParkCoasterTrainOverlay === 'function') {
+    const ridingCoaster = Boolean(ridePos && typeof myParkRide !== 'undefined' && myParkRide && myParkRide.kind === 'coaster_station');
+    drawParkCoasterTrainOverlay(ctx, z, ox, oy, tick, TILE, rx, ry, ridingCoaster);
+  }
   if (typeof drawSocialProjectiles === 'function') drawSocialProjectiles(ctx, ox, oy, dt60);
   if (typeof drawMapPings === 'function') drawMapPings(ctx, ox, oy, VIEW_W, VIEW_H, tick);
 
@@ -16601,8 +16609,8 @@ const PARK_COASTER_NODES = [
   { x: 61.5, y: 32.5, elev: 10, spd: 1.55 }, // Thrill Drop 2 (SE Corner!)
   { x: 58.5, y: 37.6, elev: 22, spd: 1.20 }, // SE Sweeping Curve
   { x: 45.0, y: 37.8, elev: 36, spd: 0.95 }, // South Midway High Crest
-  { x: 32.0, y: 36.5, elev: 14, spd: 1.50 }, // Dip over Grand Entrance Gate!
-  { x: 18.0, y: 37.8, elev: 34, spd: 0.95 }, // SW Camelback above Swan Lagoon
+  { x: 32.0, y: 36.5, elev: 32, spd: 1.50 }, // High Overpass Bridge over Grand Entrance Gate!
+  { x: 18.0, y: 37.8, elev: 36, spd: 0.95 }, // SW Camelback above Swan Lagoon
   { x: 4.5,  y: 37.2, elev: 20, spd: 1.25 }, // SW Sweeping Curve
   { x: 2.2,  y: 28.0, elev: 10, spd: 1.55 }, // Fast Straight past Swan Lagoon
   { x: 2.2,  y: 17.5, elev: 32, spd: 0.95 }, // Climb past Bumper Cars
@@ -16762,6 +16770,7 @@ function broadcastParkRideSession(kind) {
           displayName: r.displayName,
           preset: r.preset,
           avatarCfg: r.avatarCfg,
+          activePet: r.activePet || null,
           seatIdx: r.seatIdx
         })),
         sentAt: Date.now()
@@ -16803,6 +16812,7 @@ function pruneAndTickParkRideSessions(nowMs = Date.now()) {
               displayName: rp.displayName || 'Đồng đội',
               preset: rp.preset,
               avatarCfg: rp.avatarCfg,
+              activePet: rp.activePet || null,
               seatIdx
             });
             if (sess.state === 'idle') {
@@ -16883,6 +16893,7 @@ function getRidersOnParkRide(kind) {
     return {
       ...r,
       isMe,
+      activePet: isMe ? (typeof save !== 'undefined' && save ? save.activePet : null) : (rp ? rp.activePet : (r.activePet || null)),
       chatText: isMe ? (typeof myChatText !== 'undefined' ? myChatText : '') : (rp ? rp.chatText : ''),
       chatUntil: isMe ? (typeof myChatUntil !== 'undefined' ? myChatUntil : 0) : (rp ? rp.chatUntil : 0),
       emote: isMe ? (typeof myEmote !== 'undefined' ? myEmote : null) : (rp ? rp.emote : null)
@@ -16945,6 +16956,30 @@ function drawSeatedRidePassenger(ctx, rider, seatX, seatY, dir, opts = {}) {
     ctx.fillStyle = bootCol;
     ctx.fillRect(Math.round(seatX - 5), Math.round(seatY + 8), 3, 2);
     ctx.fillRect(Math.round(seatX + 2), Math.round(seatY + 8), 3, 2);
+  }
+  // Draw Equipped Companion Pet riding WITH the player!
+  //  - 'bird' perches on the rider's shoulder as usual
+  //  - Ground pets (cats & dogs) sit happily right beside the rider on the ride/vehicle!
+  const petId = rider.activePet || (rider.isMe && typeof save !== 'undefined' && save ? save.activePet : null);
+  if (petId && typeof ensurePetSprites === 'function') {
+    const pSprites = ensurePetSprites();
+    const pSet = pSprites && pSprites[petId];
+    if (pSet) {
+      const nowT = Math.floor(Date.now() / 16);
+      if (petId === 'bird') {
+        const bSpr = pSet.perch || pSet.fly0;
+        const bx = Math.round(seatX + (d === 'left' ? 4 : -13));
+        const by = Math.round(drawY + 5 + Math.sin(nowT * 0.14) * 1.2);
+        if (bSpr) ctx.drawImage(bSpr, bx, by, 14, 14);
+      } else {
+        const pSpr = (Math.floor(nowT / 14) % 2 === 0 ? pSet.sit : (pSet.walk0 || pSet.sit));
+        const pSz = Math.round(18 * Math.max(0.75, scale));
+        const pxOff = opts.petOffX !== undefined ? opts.petOffX : (d === 'left' ? -13 : 11);
+        const pyOff = opts.petOffY !== undefined ? opts.petOffY : -1;
+        const pHop = Math.round(Math.abs(Math.sin(nowT * 0.16)) * 2);
+        if (pSpr) ctx.drawImage(pSpr, Math.round(seatX + pxOff - pSz / 2), Math.round(seatY + pyOff - pSz - pHop), pSz, pSz);
+      }
+    }
   }
   if (opts.showName !== false) {
     const shortN = (rider.displayName || 'Bạn').split(' ').slice(-1)[0];
@@ -17310,7 +17345,7 @@ function getHeroRideWorldPos(tickNow) {
   return null;
 }
 
-// Draw the FULL-PERIMETER 64x40 Elevated Roller Coaster Track + 4-Car Train WITH SEATED PASSENGERS INSIDE!
+// Layer 3.5 (GROUND): Draw Roller Coaster Steel Support Trestle Pillars & Shadows BELOW players!
 function drawParkPerimeterCoaster(ctx, z, ox, oy, tickNow, TILE = 32) {
   if (!z || !z.isParkZone) return;
   const { pts } = ensureCoasterLut();
@@ -17321,7 +17356,6 @@ function drawParkPerimeterCoaster(ctx, z, ox, oy, tickNow, TILE = 32) {
   _bgCoasterU = (_bgCoasterU + (dt / 1000) * 0.044 * curBg.spd) % 1;
 
   ctx.save();
-  // 1. Steel support trestles every 5th spline sample
   for (let i = 0; i < pts.length; i += 5) {
     const p = pts[i];
     const sx = Math.round(p.x * TILE - ox);
@@ -17336,8 +17370,30 @@ function drawParkPerimeterCoaster(ctx, z, ox, oy, tickNow, TILE = 32) {
       ctx.fillRect(sx - 5, topY + Math.floor((groundY - topY) * 0.5), 10, 2);
     }
   }
+  ctx.restore();
+}
 
-  // 2. Continuous Sweeping Double-Rail Crimson & Gold Coaster Track!
+// Layer 4.5 (OVERHEAD SKY): Draw Elevated Roller Coaster Track PHYSICALLY ABOVE ground walkers
+// (with smooth translucency when Hero walks directly underneath!) + 4-Car Train & Seated Riders!
+let _coasterOverheadAlpha = 1.0;
+function drawParkCoasterTrainOverlay(ctx, z, ox, oy, tickNow, TILE = 32, heroRx = -99, heroRy = -99, heroRiding = false) {
+  if (!z || !z.isParkZone) return;
+  const { pts } = ensureCoasterLut();
+  const now = Date.now();
+
+  let underTrack = false;
+  if (!heroRiding && heroRx > -50) {
+    const hx = heroRx + 0.5, hy = heroRy + 0.35;
+    for (let i = 0; i < pts.length; i += 2) {
+      const p = pts[i];
+      if (Math.abs(p.x - hx) < 2.2 && Math.abs(p.y - hy) < 1.9) { underTrack = true; break; }
+    }
+  }
+  const targetA = underTrack ? 0.38 : 1.0;
+  _coasterOverheadAlpha += (targetA - _coasterOverheadAlpha) * 0.2;
+
+  ctx.save();
+  ctx.globalAlpha = _coasterOverheadAlpha;
   const traceTrack = (yShift) => {
     ctx.beginPath();
     for (let i = 0; i <= pts.length; i++) {
@@ -17362,25 +17418,19 @@ function drawParkPerimeterCoaster(ctx, z, ox, oy, tickNow, TILE = 32) {
     ctx.fillStyle = (i % 3 === blink) ? '#ffffff' : '#fef08a';
     ctx.fillRect(sx - 1, sy - 4, 3, 3);
   }
-  ctx.restore();
-}
+  ctx.globalAlpha = 1;
 
-// Draw 4-Car Coaster Train + Seated Passengers OVER ground/station entities so riders are NEVER occluded by the Boarding Station roof!
-function drawParkCoasterTrainOverlay(ctx, z, ox, oy, tickNow, TILE = 32) {
-  if (!z || !z.isParkZone) return;
-  const now = Date.now();
   const sess = PARK_RIDE_SESSIONS.coaster_station;
   const meta = PARK_RIDE_META.coaster_station;
   const riders = getRidersOnParkRide('coaster_station');
   let leadU = _bgCoasterU;
   if (sess && sess.state === 'boarding') {
-    leadU = 0; // Parked neatly at Boarding Station while riders climb into Cars 1-4!
+    leadU = 0;
   } else if (sess && sess.state === 'running') {
     const frac = Math.min(1, Math.max(0, (now - sess.startedAt) / meta.durationMs));
     leadU = sampleCoasterByProgress(frac).u;
   }
 
-  ctx.save();
   const carCols = ['#facc15', '#38bdf8', '#f472b6', '#4ade80'];
   for (let car = 3; car >= 0; car--) {
     const u = leadU - car * 0.013;
@@ -17549,7 +17599,8 @@ function interactParkAttraction(st) {
     } else {
       sess.state = 'running';
     }
-    sess.riders.push({ handle: myHandle, displayName: myName, preset: myPreset, avatarCfg: myAvatar, seatIdx: freeSeat, joinedAt: now });
+    const myPet = (typeof save !== 'undefined' && save) ? (save.activePet || null) : null;
+    sess.riders.push({ handle: myHandle, displayName: myName, preset: myPreset, avatarCfg: myAvatar, activePet: myPet, seatIdx: freeSeat, joinedAt: now });
 
     myParkRide = {
       kind,
@@ -17713,6 +17764,7 @@ function _launchParkMiniGameDirect(kind) {
   if (kind === 'dance' && typeof startDiscoDanceGame === 'function') startDiscoDanceGame();
   if (kind === 'hoops' && typeof startBasketballGame === 'function') startBasketballGame();
   if (kind === 'punch' && typeof startPunchMachineGame === 'function') startPunchMachineGame();
+  if (typeof mountPetMiniGameBanner === 'function') mountPetMiniGameBanner('park-game-body', kind);
 }
 
 // -------------------------------------------------------------------------
@@ -19226,6 +19278,7 @@ function renderArcade2PModal() {
       </div>
     `;
   }
+  if (typeof mountPetMiniGameBanner === 'function') mountPetMiniGameBanner('arcade-2p-body', arcadeState.tab);
 }
 
 function registerParkArcadeChannelEvents(ch) {
@@ -19333,9 +19386,63 @@ function setMyBoothAnim(boothKind) {
   if (!boothKind) {
     window.myBoothAnim = null;
   } else {
-    window.myBoothAnim = { kind: boothKind, startedAt: Date.now(), until: Date.now() + 45000 };
+    const petId = (typeof save !== 'undefined' && save && save.activePet && save.activePet !== 'bird') ? save.activePet : null;
+    window.myBoothAnim = { kind: boothKind, petId, startedAt: Date.now(), until: Date.now() + 45000 };
   }
   if (typeof broadcastMyState === 'function') broadcastMyState();
+}
+
+// Mount an animated 16-Bit Pixel Pet Co-Player Strip inside Park Mini-Games & 2P Arcade!
+// (Ground pets like Cats & Dogs join in and cheer/play along; Bird stays perched on shoulder!)
+function mountPetMiniGameBanner(containerId, gameKind) {
+  const petId = (typeof save !== 'undefined' && save) ? save.activePet : null;
+  if (!petId || petId === 'bird' || typeof getPetDef !== 'function') return;
+  const pDef = getPetDef(petId);
+  const host = document.getElementById(containerId);
+  if (!pDef || !host) return;
+  const old = host.querySelector('.pet-minigame-companion');
+  if (old) old.remove();
+
+  const cheers = {
+    mole:  `${pDef.name} đang chồm lên canh Bug phụ bạn đập kìa! 🔨`,
+    claw:  `${pDef.name} đang dán mũi vào kính máy gắp thú cổ vũ bạn! 🕹️`,
+    wheel: `${pDef.name} đang vẫy đuôi cầu may quay trúng quà xịn! 🎰`,
+    shoot: `${pDef.name} đang sủa/kêu cổ vũ mỗi phát bắn trúng bóng bay! 🎯`,
+    hoops: `${pDef.name} đang nhảy tưng tưng chuyền bóng rổ cho bạn! 🏀`,
+    punch: `${pDef.name} đang gồng mình tiếp thêm +100% sức mạnh đấm 999 KG! 🥊`,
+    dance: `${pDef.name} đang lắc lư nhún nhảy theo nhạc Audition cùng bạn! 💃`,
+    caro:  `${pDef.name} đang ngồi cạnh bàn cờ Caro soi nước đi 5 ô cùng bạn! ❌⭕`,
+    rps:   `${pDef.name} đang cổ vũ bạn ra đòn thắng trận Oẳn Tù Tì BO5! ✊✌️`
+  };
+  const wrap = document.createElement('div');
+  wrap.className = 'pet-minigame-companion';
+  wrap.style.cssText = 'display:flex;align-items:center;gap:10px;margin-top:9px;padding:7px 10px;background:#090617;border:2.5px solid #4ade80;box-shadow:inset 0 0 12px rgba(74,222,128,0.14);font-family:Consolas,monospace;';
+  const cvId = 'pet-mg-cv-' + Math.random().toString(36).slice(2, 7);
+  wrap.innerHTML = `
+    <canvas id="${cvId}" width="36" height="36" style="width:36px;height:36px;image-rendering:pixelated;background:#1e1b4b;border:2px solid #facc15;flex-shrink:0;"></canvas>
+    <div style="text-align:left;line-height:1.35;">
+      <div style="font-size:0.74rem;font-weight:900;color:#4ade80;">🐾 ĐỒNG ĐỘI THÚ CƯNG THAM GIA CÙNG BẠN!</div>
+      <div style="font-size:0.78rem;font-weight:800;color:#fef08a;">${cheers[gameKind] || `${pDef.name} đang chơi cùng bạn cực vui!`}</div>
+    </div>
+  `;
+  host.appendChild(wrap);
+  const pCv = document.getElementById(cvId);
+  if (pCv && typeof ensurePetSprites === 'function') {
+    const g = pCv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    const spSet = ensurePetSprites()[petId];
+    let f = 0;
+    const paint = () => {
+      if (!document.getElementById(cvId)) return;
+      g.clearRect(0, 0, 36, 36);
+      const sp = spSet ? (f % 2 === 0 ? spSet.walk0 : (spSet.walk1 || spSet.sit)) : null;
+      const hop = f % 2 === 0 ? 0 : 2;
+      if (sp) g.drawImage(sp, 2, 2 - hop, 32, 32);
+      f++;
+      setTimeout(paint, 320);
+    };
+    paint();
+  }
 }
 
 function submitParkLeaderboardScore(kind, score) {
@@ -19461,14 +19568,20 @@ function launchParkArcadeNow(kind) {
 function getActivePlayerOnBooth(boothKind) {
   const now = Date.now();
   if (window.myBoothAnim && window.myBoothAnim.kind === boothKind && now < window.myBoothAnim.until) {
-    return (typeof profile !== 'undefined' && profile) ? profile.displayName.split(' ').slice(-1)[0] : 'Bạn';
+    return {
+      name: (typeof profile !== 'undefined' && profile) ? profile.displayName.split(' ').slice(-1)[0] : 'Bạn',
+      petId: window.myBoothAnim.petId || null
+    };
   }
   if (typeof remotePlayers !== 'undefined') {
     for (const rp of Object.values(remotePlayers)) {
       if (!rp || rp.zoneId !== (typeof save !== 'undefined' ? save.zoneId : 95)) continue;
       if (typeof isPeerAlive === 'function' && !isPeerAlive(rp)) continue;
       if (rp.boothAnim && rp.boothAnim.kind === boothKind && now < (rp.boothAnim.until || 0)) {
-        return (rp.displayName || 'Bạn').split(' ').slice(-1)[0];
+        return {
+          name: (rp.displayName || 'Bạn').split(' ').slice(-1)[0],
+          petId: rp.boothAnim.petId || (rp.activePet && rp.activePet !== 'bird' ? rp.activePet : null)
+        };
       }
     }
   }
@@ -19476,10 +19589,25 @@ function getActivePlayerOnBooth(boothKind) {
 }
 
 function drawBoothActiveWorldAnim(ctx, boothKind, sx, sy, w, h, tickNow) {
-  const playerShort = getActivePlayerOnBooth(boothKind);
-  if (!playerShort) return;
+  const activeInfo = getActivePlayerOnBooth(boothKind);
+  if (!activeInfo) return;
+  const playerShort = activeInfo.name;
   const cx = sx + w / 2;
   ctx.save();
+
+  // If the player has an equipped ground Pet (Cat/Dog), draw it hopping & playing RIGHT BESIDE the arcade booth!
+  if (activeInfo.petId && activeInfo.petId !== 'bird' && typeof ensurePetSprites === 'function') {
+    const pSet = ensurePetSprites()[activeInfo.petId];
+    if (pSet) {
+      const pSpr = (Math.floor(tickNow / 10) % 2 === 0) ? (pSet.walk0 || pSet.sit) : (pSet.walk1 || pSet.sit);
+      const pHop = Math.round(Math.abs(Math.sin(tickNow * 0.24)) * 5);
+      if (pSpr) {
+        ctx.drawImage(pSpr, sx + w - 18, sy + h - 22 - pHop, 22, 22);
+        ctx.fillStyle = '#4ade80'; ctx.font = 'bold 9px Segoe UI'; ctx.textAlign = 'center';
+        ctx.fillText('🐾', sx + w - 7, sy + h - 25 - pHop);
+      }
+    }
+  }
 
   // Live "🎮 [Tên] ĐANG CHƠI!" pulsing badge above booth
   const tag = `🎮 ${playerShort} đang chơi!`;
