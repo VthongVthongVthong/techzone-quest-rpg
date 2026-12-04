@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.14.13';
+  const APP_VERSION = '0.14.14';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.14.14',
+      date: '05/12/2026',
+      title: '🛡️ Tăng Cường Bảo Mật Tài Khoản & Khóa Chặt Toàn Bộ RPC Cloud DB (Session Token Bắt Buộc!)',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'BẢO MẬT', text: '🛡️ Bổ sung migration `06_security_hardening.sql` & nâng cấp client: bắt buộc xác thực `session_token` chính chủ cho mọi thao tác lưu tiến độ, đổi Skin, đổi Nhánh và đọc Cloud Save — chặn triệt để việc sửa hoặc đọc lén tài khoản người khác!' },
+        { tag: 'BẢO MẬT', text: '🏡 Tách riêng hàm `fn_load_public_home` chỉ trả về bố cục vườn/nhà công khai khi bạn bè ghé thăm, đồng thời tự động đăng xuất các thiết bị cũ ngay khi đổi mật khẩu!' }
+      ]
+    },
     {
       version: '0.14.13',
       date: '05/12/2026',
       title: '🔒 Ẩn Hẳn Mục Cloud DB Trong Cài Đặt (Tự Động Lưu Ngầm An Toàn)',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẢI TIẾN', text: '🔒 Ẩn hoàn toàn nút **💾 Cloud DB** trong bảng Cài Đặt để giao diện gọn sạch và tránh thao tác nhầm — tiến độ vẫn tự động lưu ngầm liên tục lên đám mây!' }
       ]
