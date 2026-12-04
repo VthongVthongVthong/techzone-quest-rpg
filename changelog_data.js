@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.15.4';
+  const APP_VERSION = '0.15.5';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.15.5',
+      date: '05/12/2026',
+      title: '🆕 Đăng Ký Nick Mới Giờ Lưu Lên Cloud: Đăng Nhập Được Trên Mọi Trình Duyệt / Ẩn Danh / Điện Thoại!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: '🆕 Khi máy chủ chưa có hàm đăng ký (fn_register_player), nick mới trước đây chỉ lưu trong 1 trình duyệt nên mở tab ẩn danh hoặc điện thoại là không vào được. Giờ nick mới được tạo thẳng trên máy chủ (qua fn_claim_orphan_account) nên đăng nhập được ở mọi nơi.' }
+      ]
+    },
     {
       version: '0.15.4',
       date: '05/12/2026',
       title: '🍎 Tối Ưu Đăng Nhập Trên Safari / iPhone',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: '🍎 Ô tên tài khoản tắt tự viết hoa, tự sửa chính tả & gợi ý của Safari/iOS (hay biến "thongclone1" thành "Thongclone1" hoặc thêm dấu cách), và thông báo lỗi hiển thị đúng tên tài khoản game đã nhận để dễ phát hiện gõ nhầm.' }
       ]
