@@ -5,14 +5,26 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.4.3';
+  const APP_VERSION = '0.5.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.5.0',
+      date: '04/12/2026',
+      title: '🚀 ĐẠI CẬP NHẬT v0.5.0: Map Rộng 48×28, Rương Kho Báu, Thời Tiết, Tiệm Xe Z4, Câu Cá, Danh Hiệu, Daily Quests, Photo Mode, Raid Boss & Rung Chuông Vàng 4P!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Mở rộng toàn bộ 6 Zone ngoài trời từ 36×22 lên 48×28 (+70% diện tích!) với khu Công Viên Đông & Nam, đài phun nước động, cầu gỗ bắc qua hồ, ghế đá công viên và 18 Rương Kho Báu ẩn (3 rương/Zone)!' },
+        { tag: 'MỚI', text: 'Khai trương [🛹 Tiệm Phương Tiện 16-Bit] tại Zone 4 (có không gian nội thất Gara riêng — Zone 96): 4 phương tiện cưỡi cực ngầu (+25% đến +40% tốc độ chạy, đồng bộ Realtime): Ván Trượt (300 Xu), Xe Đạp SGU (380 Xu), Cân Đẩu Vân (480 Xu), Đĩa Bay Mini (600 Xu)!' },
+        { tag: 'MỚI', text: 'Mini-game [🎣 Câu Cá Bên Hồ]: đứng sát mép nước (~) bấm Space/E hoặc mở trong Cài Đặt để thả phao & giật 8 loài cá/kho báu (đến +160 Xu) — đồng đội đi ngang thấy nhân vật cầm cần câu Realtime!' },
+        { tag: 'MỚI', text: 'Đấu trường 4 người Realtime: [🐉 Co-op Raid Boss 4 Người] (cùng đánh chung Siêu Boss 1.800 HP, bảng sát thương MVP, +150 Xu) & [🔔 Rung Chuông Vàng — Kahoot 16-Bit] (10 câu đua tốc độ, nhảy hạng trực tiếp)!' },
+        { tag: 'MỚI', text: 'Hệ thống [📅 Nhiệm Vụ Hàng Ngày (phím Q)], [🏷️ 10 Danh Hiệu Trên Đầu Nhân Vật] đồng bộ Realtime, [🌦️ Thời Tiết Động] (Mưa có vệt nước, Bão sét, Tuyết rơi) và [📸 Chế Độ Chụp Ảnh Kỷ Niệm Polaroid (phím K)] tải thẳng file .PNG!' }
+      ]
+    },
     {
       version: '0.4.3',
       date: '04/12/2026',
       title: '⚡ Chuột Phải Vào Đồng Đội Mở Ngay Menu Tương Tác Nhanh 16-Bit!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Nhấp Chuột Phải trực tiếp lên nhân vật đồng đội bất kỳ trên bản đồ để bật ngay Menu Tương Tác Nhanh 16-Bit ngay cạnh con trỏ: Quăng Bánh Mì 🥖, Quăng Poop 💩, Đi Theo 👣, Thách Đấu 1v1 ⚔️, Tặng Trà Sữa 🧃 / 20 Xu 🪙, Ping vị trí 📍 hoặc mở Bảng Chi Tiết 🪪!' },
         { tag: 'CẢI TIẾN', text: 'Chuột phải vào nền đất trống vẫn kích hoạt Ping gọi bạn bè / giữ kéo 4 hướng mượt mà như trước.' }
