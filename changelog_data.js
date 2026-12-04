@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.15.2';
+  const APP_VERSION = '0.15.3';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.15.3',
+      date: '05/12/2026',
+      title: '🔓 Sửa Lỗi Nick Tự Đăng Ký Không Đăng Nhập Được Trên Thiết Bị Khác!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: '🔓 Nick tự đăng ký lúc máy chủ chưa sẵn sàng chỉ nằm trên 1 máy nên điện thoại báo "sai mật khẩu". Giờ đăng nhập lại trên máy gốc một lần, mật khẩu sẽ tự đồng bộ lên máy chủ (cần chạy 08_claim_orphan_accounts.sql) để đăng nhập được ở mọi thiết bị.' }
+      ]
+    },
     {
       version: '0.15.2',
       date: '05/12/2026',
       title: '📱 Sửa Lỗi Đăng Nhập Trên Điện Thoại: Báo Đúng Nguyên Nhân & Tự Dự Phòng Khi Mạng/Chặn Quảng Cáo!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: '📱 Khi điện thoại không kết nối được máy chủ (mạng yếu, trình duyệt chặn thư viện), game giờ báo rõ nguyên nhân thay vì báo nhầm "sai mật khẩu".' },
         { tag: 'SỬA LỖI', text: '⌨️ Tự thử lại với mật khẩu đã cắt khoảng trắng thừa do bàn phím điện thoại tự chèn, và tự nạp thư viện Supabase từ nguồn dự phòng (unpkg) nếu jsDelivr bị chặn.' }

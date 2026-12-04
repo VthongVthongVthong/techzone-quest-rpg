@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.15.2-mx9d191a" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.15.2-mx9d191a" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.15.2-mx9d191a" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.15.2-mx9d191a" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.15.2-mx9d191a" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.15.2-mx9d191a" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.15.2-mx9d191a" />
+  <link rel="manifest" href="./manifest.json?v=0.15.3-mx9d4hrd" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.15.3-mx9d4hrd" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.15.3-mx9d4hrd" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.15.3-mx9d4hrd" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.15.3-mx9d4hrd" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.15.3-mx9d4hrd" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.15.3-mx9d4hrd" />
   <script>
-    window.APP_BUILD_ID = "0.15.2-mx9d191a";
+    window.APP_BUILD_ID = "0.15.3-mx9d4hrd";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3452,17 +3452,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.15.2-mx9d191a so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.15.3-mx9d4hrd so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.15.2-mx9d191a"></script>
-<script src="./courses_data.js?v=0.15.2-mx9d191a"></script>
-<script src="./exam_bank.js?v=0.15.2-mx9d191a"></script>
-<script src="./member_db_guides.js?v=0.15.2-mx9d191a"></script>
-<script src="./code_previews.js?v=0.15.2-mx9d191a"></script>
-<script src="./changelog_data.js?v=0.15.2-mx9d191a"></script>
-<script src="./world_map_ui.js?v=0.15.2-mx9d191a"></script>
-<script src="./locate_files.js?v=0.15.2-mx9d191a"></script>
-<script src="./cloze_bank.js?v=0.15.2-mx9d191a"></script>
+<script src="./config.js?v=0.15.3-mx9d4hrd"></script>
+<script src="./courses_data.js?v=0.15.3-mx9d4hrd"></script>
+<script src="./exam_bank.js?v=0.15.3-mx9d4hrd"></script>
+<script src="./member_db_guides.js?v=0.15.3-mx9d4hrd"></script>
+<script src="./code_previews.js?v=0.15.3-mx9d4hrd"></script>
+<script src="./changelog_data.js?v=0.15.3-mx9d4hrd"></script>
+<script src="./world_map_ui.js?v=0.15.3-mx9d4hrd"></script>
+<script src="./locate_files.js?v=0.15.3-mx9d4hrd"></script>
+<script src="./cloze_bank.js?v=0.15.3-mx9d4hrd"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -11458,7 +11458,26 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
       btn.textContent = '🚀 Đăng Nhập';
       return;
     }
-    authedPlayer = {
+    // Local-only custom account whose cloud row has NO password (orphan): push the proven local password to the cloud ONCE
+    // so this account can log in from ANY device (phone) afterwards. Built-in accounts are never claimable.
+    const isBuiltinAcc = BUILTIN_ACCOUNTS.some(b => b.handle === acc.handle);
+    if (cli && !isBuiltinAcc) {
+      try {
+        const { data: claim, error: claimErr } = await cli.rpc('fn_claim_orphan_account', {
+          p_username: acc.handle,
+          p_password: password,
+          p_device_label: getDeviceLabel()
+        });
+        if (!claimErr && claim && claim.ok && claim.player) {
+          usedCloudRpc = true;
+          authedPlayer = claim.player;
+          cloudEnrolls = claim.enrollments || [];
+        }
+      } catch (e) {
+        console.warn('Claim orphan account skipped:', e);
+      }
+    }
+    if (!authedPlayer) authedPlayer = {
       handle: acc.handle,
       username: acc.username || acc.handle,
       display_name: localMeta.displayName || acc.displayName || acc.username,
