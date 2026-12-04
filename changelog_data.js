@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.5.0';
+  const APP_VERSION = '0.5.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.5.1',
+      date: '04/12/2026',
+      title: '🌍 Map Siêu Rộng 64×36 + 7 Tương Tác Mới (Pháo Hoa, Lửa Trại, Máy Bán Nước, Đài Ước Nguyện, Trụ Dịch Chuyển), Sửa Rương Đè Người & Cài Đặt Gọn Đẹp!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Mở rộng siêu bản đồ toàn bộ 6 Zone lên 64×36 (gần gấp 3 lần bản gốc!) kèm 30 Rương Kho Báu ẩn (5 rương/Zone) và Mini-Map tự căn gọn!' },
+        { tag: 'MỚI', text: '7 vật thể tương tác trực tiếp ngay trên bản đồ (Click hoặc Space): ⛲ Đài Phun Nước Ước Nguyện (tung 5 Xu trúng lộc Xu/Trà Sữa), 🪑 Ghế Đá Ngồi Chill, 🔥 Lửa Trại Nướng Kẹo, 🥤 Máy Bán Nước SGU (25% trúng x2 Trà Sữa), 🎆 Bệ Pháo Hoa Quảng Trường (bắn pháo hoa Realtime cả phòng xem!), 🌀 2 Trụ Dịch Chuyển Nhanh nội Zone & ⚡ Tấm Tăng Tốc Turbo trên đại lộ!' },
+        { tag: 'SỬA LỖI', text: 'Sửa triệt để lỗi rương kho báu hiển thị đè lên nhân vật: đưa rương vào sắp xếp chiều sâu Y-Sort chuẩn & khóa va chạm.' },
+        { tag: 'CẢI TIẾN', text: 'Thiết kế lại bảng ⚙️ Cài Đặt chia 3 nhóm siêu gọn gàng, dễ bấm và gỡ tính năng Câu Cá để đúng chất RPG ôn thi TechZone.' }
+      ]
+    },
     {
       version: '0.5.0',
       date: '04/12/2026',
       title: '🚀 ĐẠI CẬP NHẬT v0.5.0: Map Rộng 48×28, Rương Kho Báu, Thời Tiết, Tiệm Xe Z4, Câu Cá, Danh Hiệu, Daily Quests, Photo Mode, Raid Boss & Rung Chuông Vàng 4P!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Mở rộng toàn bộ 6 Zone ngoài trời từ 36×22 lên 48×28 (+70% diện tích!) với khu Công Viên Đông & Nam, đài phun nước động, cầu gỗ bắc qua hồ, ghế đá công viên và 18 Rương Kho Báu ẩn (3 rương/Zone)!' },
         { tag: 'MỚI', text: 'Khai trương [🛹 Tiệm Phương Tiện 16-Bit] tại Zone 4 (có không gian nội thất Gara riêng — Zone 96): 4 phương tiện cưỡi cực ngầu (+25% đến +40% tốc độ chạy, đồng bộ Realtime): Ván Trượt (300 Xu), Xe Đạp SGU (380 Xu), Cân Đẩu Vân (480 Xu), Đĩa Bay Mini (600 Xu)!' },

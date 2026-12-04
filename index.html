@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.5.0-mx8mmlz6" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.5.0-mx8mmlz6" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.5.0-mx8mmlz6" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.5.0-mx8mmlz6" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.5.0-mx8mmlz6" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.5.0-mx8mmlz6" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.5.0-mx8mmlz6" />
+  <link rel="manifest" href="./manifest.json?v=0.5.1-mx8mztah" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.5.1-mx8mztah" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.5.1-mx8mztah" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.5.1-mx8mztah" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.5.1-mx8mztah" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.5.1-mx8mztah" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.5.1-mx8mztah" />
   <script>
-    window.APP_BUILD_ID = "0.5.0-mx8mmlz6";
+    window.APP_BUILD_ID = "0.5.1-mx8mztah";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1024,6 +1024,24 @@
     .peer-ctx-btn.coral { background: #881337; border-color: #fb7185; color: #ffe4e6; }
     .peer-ctx-btn.coral:hover { background: #9f1239; }
     .peer-ctx-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    /* Compact Categorized Settings UI */
+    .set-sec {
+      background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px;
+      padding: 7px 9px; margin-bottom: 8px;
+    }
+    .set-sec-title {
+      font-size: 0.72rem; font-weight: 900; color: #334155; text-transform: uppercase;
+      letter-spacing: 0.3px; margin-bottom: 6px;
+    }
+    .set-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .set-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .set-sec .c-btn.sm {
+      padding: 5px 7px; font-size: 0.74rem; justify-content: center; text-align: center;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    @media (max-width: 560px) {
+      .set-grid-3, .set-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     .ig-chat-drawer #btn-chat-send {
       border-radius: 0; border: 2px solid #020617;
       background: #22c55e; color: #020617;
@@ -2070,37 +2088,59 @@
   </div>
 </div>
 
-<!-- ==================== IN-GAME SETTINGS GEAR MODAL ==================== -->
+<!-- ==================== IN-GAME SETTINGS GEAR MODAL (COMPACT GROUPED UI) ==================== -->
 <div class="modal-bg" id="modal-settings">
-  <div class="battle-modal small-modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h2 style="margin:0;font-size:1.08rem;">⚙️ Cài Đặt &amp; Tiện Ích Trong Game</h2>
+  <div class="battle-modal small-modal" style="max-width:560px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h2 style="margin:0;font-size:1.05rem;">⚙️ Cài Đặt &amp; Tiện Ích</h2>
       <button class="c-btn sm coral" onclick="closeModal('modal-settings')">✕</button>
     </div>
-    <div class="settings-grid">
-      <button class="c-btn sm white" id="btn-bgm">🎵 Nhạc: Bật</button>
-      <button class="c-btn sm white" id="btn-sfx">🔊 SFX: Bật</button>
-      <button class="c-btn sm coral" onclick="closeModal('modal-settings');openLocatePracticeModal()">🎯 Luyện Tô Đen Code Thật</button>
-      <button class="c-btn sm purple" onclick="closeModal('modal-settings');openClozePracticeModal()">🧩 Luyện Điền Ô Trống Code</button>
-      <button class="c-btn sm coral" onclick="closeModal('modal-settings');openCoopRaidModal()">🐉 Co-op Raid Boss 4 Người</button>
-      <button class="c-btn sm" style="background:#facc15;color:#17152e;" onclick="closeModal('modal-settings');openKahootModal()">🔔 Rung Chuông Vàng (4P)</button>
-      <button class="c-btn sm mint" onclick="closeModal('modal-settings');openDailyTitlesModal()">📅 Nhiệm Vụ Ngày &amp; Danh Hiệu</button>
-      <button class="c-btn sm blue" onclick="closeModal('modal-settings');tryStartFishingNearby()">🎣 Câu Cá Bên Hồ</button>
-      <button class="c-btn sm white" onclick="closeModal('modal-settings');openPhotoModeModal()">📸 Chụp Ảnh Kỷ Niệm (K)</button>
-      <button class="c-btn sm white" id="btn-weather-toggle" onclick="if(typeof cycleWeatherMode==='function')cycleWeatherMode()">🌦️ Thời Tiết: Tự Động</button>
-      <button class="c-btn sm" id="btn-skin" onclick="closeModal('modal-settings')">🎨 Tùy Chỉnh Skin</button>
-      <button class="c-btn sm blue" id="btn-lobby" onclick="closeModal('modal-settings')">📘 Khóa Học &amp; Phòng</button>
-      <button class="c-btn sm mint" id="btn-shop" onclick="closeModal('modal-settings')">🛒 Tiệm Trà Sữa &amp; Shop</button>
-      <button class="c-btn sm white" id="btn-save" onclick="closeModal('modal-settings')">💾 Lưu / Tải Cloud DB</button>
-      <button class="c-btn sm white" id="btn-fullscreen">⛶ Toàn Màn Hình (F)</button>
-      <button class="c-btn sm white" id="btn-changelog" onclick="closeModal('modal-settings');openChangelogModal(false);">📜 Nhật Ký Cập Nhật</button>
+
+    <div class="set-sec">
+      <div class="set-sec-title">🎮 Chế Độ Luyện Thi &amp; Chơi Nhóm</div>
+      <div class="set-grid-3">
+        <button class="c-btn sm coral" onclick="closeModal('modal-settings');openLocatePracticeModal()">🎯 Tô Đen Code</button>
+        <button class="c-btn sm purple" onclick="closeModal('modal-settings');openClozePracticeModal()">🧩 Điền Ô Trống</button>
+        <button class="c-btn sm mint" onclick="closeModal('modal-settings');openDailyTitlesModal()">📅 NV Ngày &amp; Danh Hiệu</button>
+        <button class="c-btn sm coral" onclick="closeModal('modal-settings');openCoopRaidModal()">🐉 Raid Boss 4P</button>
+        <button class="c-btn sm" style="background:#facc15;color:#17152e;" onclick="closeModal('modal-settings');openKahootModal()">🔔 Rung Chuông Vàng</button>
+        <button class="c-btn sm blue" onclick="closeModal('modal-settings');openPhotoModeModal()">📸 Chụp Ảnh (K)</button>
+      </div>
+    </div>
+
+    <div class="set-sec">
+      <div class="set-sec-title">👤 Nhân Vật, Khóa Học &amp; Lưu Trữ</div>
+      <div class="set-grid-4">
+        <button class="c-btn sm" id="btn-skin" onclick="closeModal('modal-settings')">🎨 Skin</button>
+        <button class="c-btn sm blue" id="btn-lobby" onclick="closeModal('modal-settings')">📘 Khóa Học</button>
+        <button class="c-btn sm mint" id="btn-shop" onclick="closeModal('modal-settings')">🛒 Trà Sữa</button>
+        <button class="c-btn sm white" id="btn-save" onclick="closeModal('modal-settings')">💾 Cloud DB</button>
+      </div>
+    </div>
+
+    <div class="set-sec">
+      <div class="set-sec-title">🔊 Âm Thanh, Thời Tiết &amp; Hiển Thị</div>
+      <div class="set-grid-3">
+        <button class="c-btn sm white" id="btn-bgm">🎵 Nhạc: Bật</button>
+        <button class="c-btn sm white" id="btn-sfx">🔊 SFX: Bật</button>
+        <button class="c-btn sm white" id="btn-weather-toggle" onclick="if(typeof cycleWeatherMode==='function')cycleWeatherMode()">🌦️ Thời Tiết: Tự Động</button>
+        <button class="c-btn sm white" id="btn-dpad-toggle" onclick="if(typeof cycleMobileControlsMode==='function')cycleMobileControlsMode();">🕹️ Tay Cầm: Tự Động</button>
+        <button class="c-btn sm white" id="btn-fullscreen">⛶ Toàn Màn Hình</button>
+        <button class="c-btn sm white" id="btn-changelog" onclick="closeModal('modal-settings');openChangelogModal(false);">📜 Nhật Ký</button>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
       <a class="c-btn sm mint" href="./TechZoneQuest.exe" download="TechZoneQuest.exe" style="text-decoration:none;">⬇️ Tải App Windows (.exe)</a>
-      <button class="c-btn sm white" id="btn-dpad-toggle" onclick="if(typeof cycleMobileControlsMode==='function')cycleMobileControlsMode();">🕹️ Tay Cầm Mobile: Tự Động</button>
       <button class="c-btn sm coral" id="btn-logout" onclick="closeModal('modal-settings')">🚪 Đăng Xuất</button>
     </div>
-    <div style="background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:8px 10px;font-size:0.78rem;color:#334155;line-height:1.5;">
-      <strong>🎮 Điều khiển nhanh:</strong> <code>WASD</code> / mũi tên hoặc <strong>Click trực tiếp bản đồ</strong> để đi • <strong>Chuột phải</strong>: Ping gọi bạn bè (Giữ kéo 4 hướng chọn loại Ping!) • Giữ <code>Shift</code> chạy • <code>G</code> Biểu cảm • <code>V</code> Tư thế • <code>P</code> Ping tại chỗ • <code>Space / E</code> tương tác • <code>F</code> toàn màn hình.
-    </div>
+
+    <details style="background:#f1f5f9;border:1.5px solid #cbd5e1;border-radius:8px;padding:5px 9px;font-size:0.74rem;color:#334155;">
+      <summary style="font-weight:900;cursor:pointer;">⌨️ Phím tắt nhanh (Bấm để xem)</summary>
+      <div style="margin-top:4px;line-height:1.5;">
+        <code>WASD</code> / Click bản đồ để đi • <strong>Chuột phải</strong>: Ping gọi bạn bè / Menu nhanh đồng đội • <code>Shift</code> chạy • <code>B</code> Túi đồ • <code>G</code> Biểu cảm • <code>V</code> Tư thế • <code>P</code> Ping tại chỗ • <code>Q</code> NV Ngày • <code>K</code> Chụp ảnh • <code>Space/E</code> Tương tác • <code>F</code> Toàn màn hình.
+      </div>
+    </details>
   </div>
 </div>
 
@@ -2457,17 +2497,6 @@
   </div>
 </div>
 
-<!-- ==================== LAKE FISHING MINI-GAME MODAL ==================== -->
-<div class="modal-bg" id="modal-fishing">
-  <div class="battle-modal small-modal" style="max-width:540px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h2 style="margin:0;font-size:1.1rem;color:#0369a1;">🎣 Câu Cá Thư Giãn Bên Hồ SGU</h2>
-      <button class="c-btn sm coral" onclick="closeFishingModal()">✕</button>
-    </div>
-    <div id="fishing-modal-body"></div>
-  </div>
-</div>
-
 <!-- ==================== DAILY QUESTS & PIXEL TITLES MODAL ==================== -->
 <div class="modal-bg" id="modal-daily-titles">
   <div class="battle-modal" style="max-width:720px;max-height:90vh;overflow-y:auto;">
@@ -2620,17 +2649,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.5.0-mx8mmlz6 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.5.1-mx8mztah so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.5.0-mx8mmlz6"></script>
-<script src="./courses_data.js?v=0.5.0-mx8mmlz6"></script>
-<script src="./exam_bank.js?v=0.5.0-mx8mmlz6"></script>
-<script src="./member_db_guides.js?v=0.5.0-mx8mmlz6"></script>
-<script src="./code_previews.js?v=0.5.0-mx8mmlz6"></script>
-<script src="./changelog_data.js?v=0.5.0-mx8mmlz6"></script>
-<script src="./world_map_ui.js?v=0.5.0-mx8mmlz6"></script>
-<script src="./locate_files.js?v=0.5.0-mx8mmlz6"></script>
-<script src="./cloze_bank.js?v=0.5.0-mx8mmlz6"></script>
+<script src="./config.js?v=0.5.1-mx8mztah"></script>
+<script src="./courses_data.js?v=0.5.1-mx8mztah"></script>
+<script src="./exam_bank.js?v=0.5.1-mx8mztah"></script>
+<script src="./member_db_guides.js?v=0.5.1-mx8mztah"></script>
+<script src="./code_previews.js?v=0.5.1-mx8mztah"></script>
+<script src="./changelog_data.js?v=0.5.1-mx8mztah"></script>
+<script src="./world_map_ui.js?v=0.5.1-mx8mztah"></script>
+<script src="./locate_files.js?v=0.5.1-mx8mztah"></script>
+<script src="./cloze_bank.js?v=0.5.1-mx8mztah"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -4288,6 +4317,72 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 6, sy + 38, w - 12, 15);
     ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8.5px Consolas, monospace'; ctx.textAlign = 'center';
     ctx.fillText('🐉 RAID BOSS 4P', sx + w / 2, sy + 49);
+  } else if (st.kind === 'vending') {
+    // 1x2 tiles = 32x64 px Retro SGU Drinks Vending Machine (Interactive!)
+    ctx.fillStyle = 'rgba(15,23,42,0.32)'; ctx.fillRect(sx + 3, sy + 56, 26, 7);
+    ctx.fillStyle = O; ctx.fillRect(sx + 2, sy + 6, 28, 54);
+    ctx.fillStyle = '#dc2626'; ctx.fillRect(sx + 4, sy + 8, 24, 50);
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(sx + 4, sy + 8, 12, 50);
+    // Glowing Drink Display Glass
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 6, sy + 12, 15, 26);
+    ctx.fillStyle = '#e0f2fe'; ctx.fillRect(sx + 7, sy + 13, 13, 24);
+    // Colorful pixel cans!
+    const cans = ['#f97316', '#38bdf8', '#22c55e', '#facc15', '#ec4899', '#a855f7'];
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) {
+      ctx.fillStyle = cans[(r * 2 + c) % cans.length];
+      ctx.fillRect(sx + 9 + c * 5, sy + 15 + r * 7, 3, 5);
+    }
+    // Coin slot & glowing dispense chute
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 22, sy + 16, 4, 8);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 7, sy + 43, 18, 10);
+    ctx.fillStyle = '#334155'; ctx.fillRect(sx + 9, sy + 45, 14, 6);
+  } else if (st.kind === 'campfire') {
+    // 2x2 tiles = 64x64 px Crackling Animated 16-Bit Group Campfire!
+    const fl = Math.floor(tick / 6) % 3;
+    ctx.fillStyle = 'rgba(249,115,22,0.22)';
+    ctx.beginPath(); ctx.ellipse(sx + 32, sy + 36, 26 + fl * 2, 14 + fl, 0, 0, Math.PI * 2); ctx.fill();
+    // Stone ring & crossed logs
+    ctx.fillStyle = '#475569';
+    [[14,30],[22,22],[36,22],[44,30],[42,42],[30,46],[18,42]].forEach(([dx,dy]) => {
+      ctx.fillStyle = O; ctx.fillRect(sx + dx - 1, sy + dy - 1, 9, 8);
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(sx + dx, sy + dy, 7, 6);
+    });
+    ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 20, sy + 30, 24, 6); ctx.fillRect(sx + 28, sy + 24, 8, 18);
+    // Dancing multi-layer pixel flame!
+    const fh = 14 + fl * 4;
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(sx + 23, sy + 32 - fh, 18, fh + 2);
+    ctx.fillStyle = '#f97316'; ctx.fillRect(sx + 25, sy + 34 - fh, 14, fh - 2);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 28, sy + 36 - Math.floor(fh * 0.7), 8, Math.floor(fh * 0.65));
+    ctx.fillStyle = '#fef9c3'; ctx.fillRect(sx + 30, sy + 31, 4, 4);
+    // Rising embers
+    const ep = (tick % 24);
+    ctx.fillStyle = '#fef08a';
+    ctx.fillRect(sx + 28 + Math.round(Math.sin(tick * 0.2) * 5), sy + 20 - ep, 3, 3);
+    ctx.fillRect(sx + 35 - Math.round(Math.cos(tick * 0.2) * 4), sy + 24 - ((tick + 12) % 24), 2, 2);
+  } else if (st.kind === 'firework') {
+    // 2x1 tiles = 64x32 px 16-Bit Festival Firework Launcher Crate!
+    ctx.fillStyle = 'rgba(15,23,42,0.28)'; ctx.fillRect(sx + 8, sy + 24, 48, 6);
+    ctx.fillStyle = O; ctx.fillRect(sx + 10, sy + 6, 44, 21);
+    ctx.fillStyle = '#991b1b'; ctx.fillRect(sx + 12, sy + 8, 40, 17);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 12, sy + 13, 40, 3);
+    // 3 Rocket Tips peeking out top!
+    [18, 30, 42].forEach((rx, idx) => {
+      ctx.fillStyle = O; ctx.fillRect(sx + rx - 1, sy - 4, 8, 12);
+      ctx.fillStyle = idx === 1 ? '#38bdf8' : '#f43f5e'; ctx.fillRect(sx + rx, sy - 3, 6, 10);
+      ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + rx + 2, sy - 5, 2, 3);
+    });
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('🎆 PHÁO HOA', sx + 32, sy + 23);
+  } else if (st.kind === 'waypoint') {
+    // 1x1 tile = 32x32 px Glowing Cyan Intra-Zone Fast-Teleport Pad!
+    const pulse = Math.sin(tick * 0.16) * 2;
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+    ctx.beginPath(); ctx.ellipse(sx + 16, sy + 18, 15 + pulse, 10 + pulse * 0.6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = O; ctx.fillRect(sx + 3, sy + 6, 26, 20);
+    ctx.fillStyle = '#0c4a6e'; ctx.fillRect(sx + 5, sy + 8, 22, 16);
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.strokeRect(sx + 6, sy + 9, 20, 14);
+    ctx.fillStyle = (Math.floor(tick / 10) % 2 === 0) ? '#fef08a' : '#7dd3fc';
+    ctx.fillRect(sx + 13, sy + 13, 6, 6);
   } else if (st.kind === 'exam_hall') {
     // 5x4 tiles = 160x128 px SGU Mock Oral Exam Hall (Phòng Thi Thử)!
     const w = 5 * S, h = 4 * S;
@@ -4625,6 +4720,12 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
           lights.push({ x: sx + 48, y: sy + 20, rad: 92, col: '244,63,94', str: 0.92 });
         } else if (st.kind === 'fountain') {
           lights.push({ x: sx + 32, y: sy + 32, rad: 68, col: '125,211,252', str: 0.65 });
+        } else if (st.kind === 'campfire') {
+          lights.push({ x: sx + 32, y: sy + 30, rad: 112, col: '251,146,60', str: 0.95 });
+        } else if (st.kind === 'vending') {
+          lights.push({ x: sx + 16, y: sy + 28, rad: 68, col: '186,230,253', str: 0.78 });
+        } else if (st.kind === 'waypoint') {
+          lights.push({ x: sx + 16, y: sy + 16, rad: 64, col: '56,189,248', str: 0.82 });
         } else if (st.kind === 'exam_hall') {
           lights.push({ x: sx + 33, y: sy + 88, rad: 72, col: '254,240,138', str: 0.9 });
           lights.push({ x: sx + 127, y: sy + 88, rad: 72, col: '254,240,138', str: 0.9 });
@@ -6065,7 +6166,6 @@ function broadcastMyState(extra = {}) {
     activeAura: save.activeAura || null,
     activeMount: save.activeMount || null,
     activeTitle: save.activeTitle || null,
-    fishing: Boolean(typeof myFishingState !== 'undefined' && myFishingState),
     ...(typeof getSocialExtraState === 'function' ? getSocialExtraState() : {}),
     ...extra
   };
@@ -6179,8 +6279,7 @@ async function connectMultiplayer() {
             activePet: save.activePet || null,
             activeAura: save.activeAura || null,
             activeMount: save.activeMount || null,
-            activeTitle: save.activeTitle || null,
-            fishing: false
+            activeTitle: save.activeTitle || null
           });
           broadcastMyState();
           // Periodic 15s keep-alive heartbeat so AFK/idle players NEVER disappear from map!
@@ -6809,6 +6908,7 @@ function isSolid(x, y) {
     if (['#', '-', 'L', 'T'].includes(ch)) return true;
     if (ch === 'G' && !save.badges[z.id]) return true;
     if (isStructureBlocking(z, x, y)) return true;
+    if (typeof findZoneChestAt === 'function' && findZoneChestAt(z.id, x, y)) return true;
   }
   if (z.npcs.some(n => n.x === x && n.y === y)) return true;
   if (z.boss && z.boss.x === x && z.boss.y === y) return true;
@@ -6841,7 +6941,8 @@ function startStep(dir) {
     const inTall = !z.isIndoor && nextCh === '"';
     const baseStepMs = inWater ? (running ? 120 : 175) : (running ? 95 : 140);
     const mountMult = (!inWater && typeof getMountSpeedMultiplier === 'function') ? getMountSpeedMultiplier() : 1;
-    const stepMs = Math.max(58, Math.round(baseStepMs * mountMult));
+    const boostMult = (!inWater && typeof getSpeedBoostMultiplier === 'function') ? getSpeedBoostMultiplier() : 1;
+    const stepMs = Math.max(52, Math.round(baseStepMs * mountMult * boostMult));
     moveAnim = { active: true, fromX: save.px, fromY: save.py, toX: nx, toY: ny, t: 0, dur: stepMs, stepIdx: (moveAnim.stepIdx + 1) % 4 };
     save.px = nx; save.py = ny;
     spawnStepParticles(nx * TILE, ny * TILE, inWater ? 'water' : inTall, z.theme);
@@ -6853,6 +6954,7 @@ function startStep(dir) {
 function onStepFinished() {
   const z = getZone();
   if (z.isIndoor || !z.wild) return;
+  if (typeof checkBoostPadTrigger === 'function') checkBoostPadTrigger(z, save.px, save.py);
   if (typeof followTargetHandle !== 'undefined' && followTargetHandle && document.hidden) return;
   const ch = z.map[save.py][save.px];
   stepsSinceWild++;
@@ -6961,13 +7063,13 @@ function interactFront() {
       if (mountSt) { warpToZone(96, 6, 8, 'up'); return; }
       const raidSt = z.structures.find(st => st.kind === 'raid_altar' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (raidSt && typeof openCoopRaidModal === 'function') { openCoopRaidModal(); return; }
+      const propSt = z.structures.find(st => ['fountain', 'bench', 'campfire', 'vending', 'firework', 'waypoint'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
+      if (propSt && typeof interactWorldProp === 'function' && interactWorldProp(propSt)) return;
     }
     if (cx >= 0 && cx < cols && cy >= 0 && cy < rows) {
       const ch = z.map[cy][cx];
       if (z.isIndoor && interactIndoorTile(ch)) return;
       if (!z.isIndoor && ch === 'T') { openSimpleDialogue('Bảng Chỉ Dẫn Gỗ', z.signText, ZONE_TILES[z.id].sign); return; }
-      const onLand = !z.isIndoor && z.map[save.py][save.px] !== '~' && z.map[save.py][save.px] !== 'O';
-      if (onLand && (ch === '~' || ch === 'O') && typeof startFishingAt === 'function') { startFishingAt(cx, cy); return; }
       if (z.warps) {
         const wp = z.warps.find(w => w.x === cx && w.y === cy);
         if (wp) { warpToZone(wp.toZone, wp.toX, wp.toY, wp.toDir); return; }
@@ -6994,7 +7096,7 @@ cv.addEventListener('click', e => {
 
   // Clicking on the top-right Mini-Map opens the Fast-Travel Map & Quest modal!
   if (!z.isIndoor) {
-    const ms = 3, mw = cols * ms, mh = rows * ms, mx = VIEW_W - mw - 12, my = 10;
+    const ms = cols > 50 ? 2 : 3, mw = cols * ms, mh = rows * ms, mx = VIEW_W - mw - 12, my = 10;
     if (vx >= mx - 6 && vx <= mx + mw + 6 && vy >= my - 6 && vy <= my + mh + 18) {
       SFX.click();
       if (typeof openPixelWorldMap === 'function') openPixelWorldMap();
@@ -7072,6 +7174,19 @@ cv.addEventListener('click', e => {
     if (cPath === null) { SFX.wrong(); return; }
     if (cPath.length === 0) { clearAutoPath(); faceTarget(gx, gy); openTreasureChest(hitChest); return; }
     SFX.step(); autoPath = { steps: cPath, goal: { x: gx, y: gy }, color: '#facc15', onArrive: () => { faceTarget(gx, gy); openTreasureChest(hitChest); } };
+    return;
+  }
+
+  // Detect clicking on Interactive World Props (Fountain, Bench, Campfire, Vending, Firework, Waypoint)!
+  const hitProp = z.structures && z.structures.find(st => ['fountain', 'bench', 'campfire', 'vending', 'firework', 'waypoint'].includes(st.kind) && gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
+  if (hitProp && typeof interactWorldProp === 'function') {
+    const isWalk = Boolean(hitProp.walkable);
+    const tx = hitProp.x, ty = isWalk ? hitProp.y : (hitProp.y + hitProp.h - 1);
+    addClickRipple(tx, ty, '#38bdf8');
+    const pPath = findBfsPath(save.px, save.py, tx, ty, !isWalk);
+    if (pPath === null) { SFX.wrong(); return; }
+    if (pPath.length === 0) { clearAutoPath(); interactWorldProp(hitProp); return; }
+    SFX.step(); autoPath = { steps: pPath, goal: { x: tx, y: ty }, color: '#38bdf8', onArrive: () => interactWorldProp(hitProp) };
     return;
   }
 
@@ -7545,7 +7660,8 @@ function drawWorld(dt60 = 1) {
     }
   }
 
-  // Layer 3.5: Click-to-Walk Planned Route Highlight + Target Zone Frame + Click Ripple!
+  // Layer 3.5: Speed-Boost Pads + Click-to-Walk Planned Route Highlight + Target Zone Frame + Click Ripple!
+  if (typeof drawBoulevardBoostPads === 'function') drawBoulevardBoostPads(ctx, z, ox, oy, tick, TILE);
   if (autoPath.steps.length > 0 && autoPath.goal) {
     const col = autoPath.color || '#38bdf8';
     const pulse = 0.55 + 0.35 * Math.sin(tick * 0.2);
@@ -7597,6 +7713,9 @@ function drawWorld(dt60 = 1) {
     z.structures.forEach(st => {
       if (!st.walkable) entities.push({ type: 'struct', y: st.y + st.h - 1.05, obj: st });
     });
+  }
+  if (!z.isIndoor && typeof getZoneChests === 'function') {
+    getZoneChests(z.id).forEach(ch => entities.push({ type: 'chest', y: ch.y, obj: ch }));
   }
   // Detect active PvP 1v1 dueling pairs in this zone so they sit face-to-face at a shared 16-bit computer desk!
   const pvpPairedHandles = new Set();
@@ -7665,6 +7784,8 @@ function drawWorld(dt60 = 1) {
       if (typeof drawPvpDeskPair === 'function') drawPvpDeskPair(ctx, ent.left, ent.right, ent.deskX, ent.deskY, ox, oy, tick);
     } else if (ent.type === 'pet') {
       if (typeof drawWorldPet === 'function') drawWorldPet(ctx, ent.obj, z, ox, oy, tick);
+    } else if (ent.type === 'chest') {
+      if (typeof drawSingleTreasureChest === 'function') drawSingleTreasureChest(ctx, ent.obj, ox, oy, tick, TILE);
     } else if (ent.type === 'struct') {
       const st = ent.obj;
       const heroBehind = isEntityBehindStructure(st, rx, ry);
@@ -7731,7 +7852,6 @@ function drawWorld(dt60 = 1) {
         ctx.drawImage(peerFrame, sx - 4, sy - 18 + battleBob, 40, 48);
       }
       if (rp.activeAura && typeof drawAuraOver === 'function') drawAuraOver(ctx, rp.activeAura, sx, sy + yOff + battleBob, tick);
-      if (rp.fishing && typeof drawFishingRodOverlay === 'function') drawFishingRodOverlay(ctx, sx, sy, rp.dir || 'down', tick);
       const stIcon = rp.status === 'boss' ? '⚔️ ' : (rp.status === 'wild' ? '🌿 ' : (rp.status === 'code' ? '📚 ' : ''));
       if (typeof drawPerchedBirdOnOwner === 'function') drawPerchedBirdOnOwner(ctx, 'peer_' + rp.handle, sx, sy + battleBob, rp.dir || 'down', tick, peerSwim);
       if (rp.breadUntil && rp.breadUntil > Date.now() && typeof drawBreadSplatOnFace === 'function') drawBreadSplatOnFace(ctx, sx, sy + yOff + battleBob, rp.breadUntil, tick);
@@ -7769,7 +7889,6 @@ function drawWorld(dt60 = 1) {
         ctx.drawImage(myFrame, sx - 4, sy - 18 + battleBob, 40, 48);
       }
       if (save.activeAura && typeof drawAuraOver === 'function') drawAuraOver(ctx, save.activeAura, sx, sy + yOff + battleBob, tick);
-      if (typeof myFishingState !== 'undefined' && myFishingState && typeof drawFishingRodOverlay === 'function') drawFishingRodOverlay(ctx, sx, sy, save.dir, tick);
       if (typeof drawPerchedBirdOnOwner === 'function') drawPerchedBirdOnOwner(ctx, 'hero', sx, sy + battleBob, save.dir, tick, heroSwim);
       if (!z.isIndoor && !heroSwim) {
         const T = ZONE_TILES[z.id], cx = Math.round(rx), cy = Math.round(ry);
@@ -7787,7 +7906,7 @@ function drawWorld(dt60 = 1) {
 
   if (typeof drawSocialProjectiles === 'function') drawSocialProjectiles(ctx, ox, oy, dt60);
   if (typeof drawMapPings === 'function') drawMapPings(ctx, ox, oy, VIEW_W, VIEW_H, tick);
-  if (typeof drawZoneTreasureChests === 'function') drawZoneTreasureChests(ctx, z, ox, oy, tick, TILE);
+  if (typeof drawMapFireworks === 'function') drawMapFireworks(ctx, ox, oy);
 
   for (let i = stepParticles.length - 1; i >= 0; i--) {
     const p = stepParticles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.life--;
@@ -7819,7 +7938,7 @@ function drawWorld(dt60 = 1) {
 
   // Mini-Map (static terrain cached per zone + live online friends!)
   if (!z.isIndoor) {
-    const ms = 3, mw = cols * ms, mh = rows * ms, mx = VIEW_W - mw - 12, my = 10;
+    const ms = cols > 50 ? 2 : 3, mw = cols * ms, mh = rows * ms, mx = VIEW_W - mw - 12, my = 10;
     ctx.fillStyle = 'rgba(15, 23, 42, 0.84)'; ctx.fillRect(mx - 4, my - 4, mw + 8, mh + 18);
     ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.strokeRect(mx - 4, my - 4, mw + 8, mh + 18);
     ctx.drawImage(getMiniMapStaticCanvas(z, cols, rows, ms), mx, my);
@@ -10524,6 +10643,13 @@ function registerSocialChannelEvents(ch) {
     .on('broadcast', { event: 'map_ping' }, ({ payload }) => {
       if (!payload || payload.handle === profile.handle) return;
       if (typeof handleIncomingMapPing === 'function') handleIncomingMapPing(payload);
+    })
+    .on('broadcast', { event: 'map_firework' }, ({ payload }) => {
+      if (!payload || payload.handle === profile.handle) return;
+      if (payload.zoneId === save.zoneId && typeof launchMapFireworkShow === 'function') {
+        launchMapFireworkShow(payload.wx, payload.wy, payload.zoneId, false);
+        showZoneToast(`🎆 ${(payload.displayName || 'Đồng đội').split(' ').slice(-1)[0]} vừa bắn Pháo Hoa Quảng Trường!`);
+      }
     })
     .on('broadcast', { event: 'peer_gift' }, ({ payload }) => {
       if (!payload || payload.targetHandle !== profile.handle) return;
@@ -13583,49 +13709,115 @@ function renderBagAuraSection() {
 }
 
 // =========================================================================
-// TECHZONE QUEST — WORLD EXPANSION ENGINE (v0.5.0)
-//  1. 🎁 18 Hidden 16-Bit Treasure Chests across Zones 1..6 (3 per Zone!)
-//  2. 🌦️ Dynamic Weather System (Auto by Zone/Hour, Rain + ground splashes,
-//     Cyber Lightning flashes in Zone 3, Snowfall in Zone 5, Clear!)
+// TECHZONE QUEST — WORLD EXPANSION & INTERACTIVE MAP PROPS ENGINE (v0.5.1)
+//  1. 🎁 30 Y-Sorted Hidden 16-Bit Treasure Chests across 64x36 Zones 1..6 (5/Zone)
+//  2. ⛲ Interactive Wishing Fountain, 🪑 Sit-on Park Bench, 🔥 Group Campfire,
+//     🥤 SGU Vending Machine, 🎆 Realtime Firework Launcher, 🌀 Intra-Zone Waypoints
+//  3. ⚡ Boulevard Speed-Boost Pads (4s Turbo Sprint!)
+//  4. 🌦️ Dynamic Weather System (Rain + Splashes, Storm, Snow, Clear)
 // =========================================================================
 
-// 3 Hidden Treasure Chests per Zone (placed safely on open walkable tiles in expanded 48x28 Zones!)
+// 5 Hidden Treasure Chests per 64x36 Zone (30 total! Placed strictly on verified open tiles)
 const ZONE_CHESTS = {
   1: [
-    { id: 'ch_z1_1', x: 44, y: 2,  coins: 45, item: 'heal',   itemLabel: '1 🧃 Trà Sữa',   hint: 'Góc rừng Đông Bắc Làng SGU' },
-    { id: 'ch_z1_2', x: 10, y: 25, coins: 50, item: 'hint',   itemLabel: '1 🔎 Kính Lúp',  hint: 'Công viên bờ hồ phía Nam' },
-    { id: 'ch_z1_3', x: 45, y: 25, coins: 60, item: null,     itemLabel: '',               hint: 'Rương Vàng góc Đông Nam' }
+    { id: 'ch_z1_1', x: 44, y: 2,  coins: 45, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
+    { id: 'ch_z1_2', x: 10, y: 25, coins: 50, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
+    { id: 'ch_z1_3', x: 60, y: 2,  coins: 55, item: null,     itemLabel: '' },
+    { id: 'ch_z1_4', x: 60, y: 25, coins: 60, item: 'shield', itemLabel: '1 🛡️ Khiên' },
+    { id: 'ch_z1_5', x: 12, y: 34, coins: 70, item: null,     itemLabel: '' }
   ],
   2: [
-    { id: 'ch_z2_1', x: 45, y: 2,  coins: 50, item: 'shield', itemLabel: '1 🛡️ Khiên',    hint: 'Hốc pha lê Đông Bắc' },
-    { id: 'ch_z2_2', x: 10, y: 25, coins: 55, item: 'heal',   itemLabel: '1 🧃 Trà Sữa',   hint: 'Hành lang hang phía Nam' },
-    { id: 'ch_z2_3', x: 45, y: 25, coins: 65, item: null,     itemLabel: '',               hint: 'Kho báu 3NF Đông Nam' }
+    { id: 'ch_z2_1', x: 45, y: 2,  coins: 50, item: 'shield', itemLabel: '1 🛡️ Khiên' },
+    { id: 'ch_z2_2', x: 10, y: 25, coins: 55, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
+    { id: 'ch_z2_3', x: 60, y: 2,  coins: 60, item: null,     itemLabel: '' },
+    { id: 'ch_z2_4', x: 60, y: 25, coins: 65, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
+    { id: 'ch_z2_5', x: 12, y: 34, coins: 75, item: null,     itemLabel: '' }
   ],
   3: [
-    { id: 'ch_z3_1', x: 45, y: 2,  coins: 55, item: 'hint',   itemLabel: '1 🔎 Kính Lúp',  hint: 'Trạm bảo mật Đông Bắc' },
-    { id: 'ch_z3_2', x: 10, y: 25, coins: 60, item: 'shield', itemLabel: '1 🛡️ Khiên',    hint: 'Bờ hồ Cyber phía Nam' },
-    { id: 'ch_z3_3', x: 45, y: 25, coins: 70, item: null,     itemLabel: '',               hint: 'Kho mã hóa RBAC Đông Nam' }
+    { id: 'ch_z3_1', x: 45, y: 2,  coins: 55, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
+    { id: 'ch_z3_2', x: 10, y: 25, coins: 60, item: 'shield', itemLabel: '1 🛡️ Khiên' },
+    { id: 'ch_z3_3', x: 60, y: 2,  coins: 65, item: null,     itemLabel: '' },
+    { id: 'ch_z3_4', x: 60, y: 25, coins: 70, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
+    { id: 'ch_z3_5', x: 12, y: 34, coins: 80, item: null,     itemLabel: '' }
   ],
   4: [
-    { id: 'ch_z4_1', x: 45, y: 2,  coins: 60, item: 'heal',   itemLabel: '1 🧃 Trà Sữa',   hint: 'Sau Tiệm Phương Tiện' },
-    { id: 'ch_z4_2', x: 10, y: 25, coins: 65, item: 'hint',   itemLabel: '1 🔎 Kính Lúp',  hint: 'Công viên CRUD phía Nam' },
-    { id: 'ch_z4_3', x: 45, y: 25, coins: 75, item: null,     itemLabel: '',               hint: 'Rương Vàng Nhà Máy' }
+    { id: 'ch_z4_1', x: 45, y: 2,  coins: 60, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
+    { id: 'ch_z4_2', x: 10, y: 25, coins: 65, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
+    { id: 'ch_z4_3', x: 60, y: 2,  coins: 70, item: null,     itemLabel: '' },
+    { id: 'ch_z4_4', x: 60, y: 25, coins: 75, item: 'shield', itemLabel: '1 🛡️ Khiên' },
+    { id: 'ch_z4_5', x: 12, y: 34, coins: 85, item: null,     itemLabel: '' }
   ],
   5: [
-    { id: 'ch_z5_1', x: 45, y: 2,  coins: 65, item: 'shield', itemLabel: '1 🛡️ Khiên',    hint: 'Đỉnh tuyết Đông Bắc' },
-    { id: 'ch_z5_2', x: 10, y: 25, coins: 70, item: 'heal',   itemLabel: '1 🧃 Trà Sữa',   hint: 'Bờ hồ băng phía Nam' },
-    { id: 'ch_z5_3', x: 45, y: 25, coins: 80, item: null,     itemLabel: '',               hint: 'Rương TCOW Hoàng Kim' }
+    { id: 'ch_z5_1', x: 45, y: 2,  coins: 65, item: 'shield', itemLabel: '1 🛡️ Khiên' },
+    { id: 'ch_z5_2', x: 10, y: 25, coins: 70, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
+    { id: 'ch_z5_3', x: 60, y: 2,  coins: 75, item: null,     itemLabel: '' },
+    { id: 'ch_z5_4', x: 60, y: 25, coins: 80, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
+    { id: 'ch_z5_5', x: 12, y: 34, coins: 90, item: null,     itemLabel: '' }
   ],
   6: [
-    { id: 'ch_z6_1', x: 45, y: 2,  coins: 75, item: 'hint',   itemLabel: '1 🔎 Kính Lúp',  hint: 'Khán đài Đông Bắc Tuần 15' },
-    { id: 'ch_z6_2', x: 10, y: 25, coins: 80, item: 'shield', itemLabel: '1 🛡️ Khiên',    hint: 'Quảng trường phía Nam' },
-    { id: 'ch_z6_3', x: 45, y: 25, coins: 95, item: 'heal',   itemLabel: '1 🧃 Trà Sữa',   hint: 'Đại Kho Báu Thủ Khoa' }
+    { id: 'ch_z6_1', x: 45, y: 2,  coins: 75, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
+    { id: 'ch_z6_2', x: 10, y: 25, coins: 80, item: 'shield', itemLabel: '1 🛡️ Khiên' },
+    { id: 'ch_z6_3', x: 60, y: 2,  coins: 85, item: null,     itemLabel: '' },
+    { id: 'ch_z6_4', x: 60, y: 25, coins: 90, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
+    { id: 'ch_z6_5', x: 12, y: 34, coins: 100, item: 'heal',  itemLabel: '1 🧃 Trà Sữa' }
   ]
 };
+
+// Speed-boost chevron pads along the huge 64x36 East & South boulevards!
+const BOULEVARD_BOOST_PADS = [
+  { x: 38, y: 13, dir: 'right' },
+  { x: 52, y: 13, dir: 'right' },
+  { x: 22, y: 29, dir: 'right' },
+  { x: 40, y: 29, dir: 'left' }
+];
+let _speedBoostUntil = 0;
+
+function getSpeedBoostMultiplier() {
+  return Date.now() < _speedBoostUntil ? 0.64 : 1.0;
+}
+
+function checkBoostPadTrigger(z, gx, gy) {
+  if (!z || z.isIndoor) return;
+  const hit = BOULEVARD_BOOST_PADS.find(p => p.x === gx && p.y === gy);
+  if (!hit) return;
+  const wasActive = Date.now() < _speedBoostUntil;
+  _speedBoostUntil = Date.now() + 4200;
+  if (!wasActive) {
+    if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+    if (typeof showZoneToast === 'function') showZoneToast('⚡ TURBO TĂNG TỐC! Lướt cực nhanh trong 4 giây!');
+  }
+  if (typeof spawnSocialBurst === 'function') {
+    spawnSocialBurst(gx * 32 + 16, gy * 32 + 16, ['#38bdf8', '#fef08a', '#ffffff'], 12);
+  }
+}
+
+function drawBoulevardBoostPads(ctx, z, ox, oy, tickNow, TILE = 32) {
+  if (!z || z.isIndoor) return;
+  const anim = Math.floor(tickNow / 7) % 3;
+  BOULEVARD_BOOST_PADS.forEach(p => {
+    const sx = Math.round(p.x * TILE - ox);
+    const sy = Math.round(p.y * TILE - oy);
+    if (sx < -36 || sx > 804 || sy < -36 || sy > 516) return;
+    ctx.save();
+    ctx.fillStyle = 'rgba(14, 165, 233, 0.35)';
+    ctx.fillRect(sx + 2, sy + 4, 28, 24);
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.5;
+    ctx.strokeRect(sx + 2, sy + 4, 28, 24);
+    // Animated chevrons (>> or <<)
+    for (let i = 0; i < 3; i++) {
+      ctx.fillStyle = (i === anim) ? '#fef08a' : '#7dd3fc';
+      const cx = sx + 7 + i * 7;
+      ctx.fillRect(cx, sy + 10, 3, 12);
+      ctx.fillRect(p.dir === 'right' ? cx + 2 : cx - 2, sy + 13, 2, 6);
+    }
+    ctx.restore();
+  });
+}
 
 function ensureSaveWorldExpFields() {
   if (typeof save === 'undefined' || !save) return;
   if (!save.openedChests || typeof save.openedChests !== 'object') save.openedChests = {};
+  if (typeof save.mapPropsUsed !== 'number') save.mapPropsUsed = 0;
 }
 
 function getZoneChests(zoneId) {
@@ -13660,63 +13852,244 @@ function openTreasureChest(chest) {
   const openedCnt = Object.keys(save.openedChests).length;
   const itemTxt = chest.itemLabel ? ` + ${chest.itemLabel}` : '';
   if (typeof showZoneToast === 'function') {
-    showZoneToast(`🎁 MỞ RƯƠNG KHO BÁU! +${chest.coins} Xu${itemTxt} (${openedCnt}/18 Rương)`);
+    showZoneToast(`🎁 MỞ RƯƠNG KHO BÁU! +${chest.coins} Xu${itemTxt} (${openedCnt}/30 Rương)`);
   }
 }
 
-function drawZoneTreasureChests(ctx, z, ox, oy, tickNow, TILE = 32) {
-  if (!z || z.isIndoor) return;
+// Y-Sorted Single Chest Renderer (called inside drawWorld entities loop so hero NEVER gets covered!)
+function drawSingleTreasureChest(ctx, ch, ox, oy, tickNow, TILE = 32) {
+  if (!ch) return;
   ensureSaveWorldExpFields();
-  const list = getZoneChests(z.id);
-  if (!list.length) return;
+  const opened = Boolean(save.openedChests[ch.id]);
+  const sx = Math.round(ch.x * TILE - ox);
+  const sy = Math.round(ch.y * TILE - oy);
+  if (sx < -40 || sx > 810 || sy < -40 || sy > 520) return;
   const O = '#17152e';
 
-  list.forEach(ch => {
-    const opened = Boolean(save.openedChests[ch.id]);
-    const sx = Math.round(ch.x * TILE - ox);
-    const sy = Math.round(ch.y * TILE - oy);
-    if (sx < -40 || sx > 810 || sy < -40 || sy > 520) return;
-
-    ctx.save();
-    // Ground shadow
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.30)';
-    ctx.fillRect(sx + 4, sy + 24, 24, 6);
-
-    // Chest box body
-    ctx.fillStyle = O;
-    ctx.fillRect(sx + 4, sy + (opened ? 10 : 8), 24, opened ? 18 : 20);
-    ctx.fillStyle = opened ? '#78350f' : '#b45309';
-    ctx.fillRect(sx + 6, sy + 14, 20, 12);
-    // Lid
-    if (opened) {
-      ctx.fillStyle = '#451a03';
-      ctx.fillRect(sx + 6, sy + 10, 20, 5);
-      ctx.fillStyle = '#92400e';
-      ctx.fillRect(sx + 5, sy + 5, 22, 6);
-    } else {
-      ctx.fillStyle = '#d97706';
-      ctx.fillRect(sx + 6, sy + 10, 20, 6);
-      // Golden bands & clasp
-      ctx.fillStyle = '#facc15';
-      ctx.fillRect(sx + 8, sy + 10, 3, 16);
-      ctx.fillRect(sx + 21, sy + 10, 3, 16);
-      ctx.fillRect(sx + 13, sy + 14, 6, 5);
+  ctx.save();
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.30)';
+  ctx.fillRect(sx + 4, sy + 24, 24, 6);
+  ctx.fillStyle = O;
+  ctx.fillRect(sx + 4, sy + (opened ? 10 : 8), 24, opened ? 18 : 20);
+  ctx.fillStyle = opened ? '#78350f' : '#b45309';
+  ctx.fillRect(sx + 6, sy + 14, 20, 12);
+  if (opened) {
+    ctx.fillStyle = '#451a03';
+    ctx.fillRect(sx + 6, sy + 10, 20, 5);
+    ctx.fillStyle = '#92400e';
+    ctx.fillRect(sx + 5, sy + 5, 22, 6);
+  } else {
+    ctx.fillStyle = '#d97706';
+    ctx.fillRect(sx + 6, sy + 10, 20, 6);
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(sx + 8, sy + 10, 3, 16);
+    ctx.fillRect(sx + 21, sy + 10, 3, 16);
+    ctx.fillRect(sx + 13, sy + 14, 6, 5);
+    ctx.fillStyle = '#fef08a';
+    ctx.fillRect(sx + 14, sy + 15, 4, 2);
+    if (Math.floor((tickNow + ch.x * 7) / 14) % 2 === 0) {
+      const spY = sy + 2 + Math.round(Math.sin(tickNow * 0.14) * 2);
       ctx.fillStyle = '#fef08a';
-      ctx.fillRect(sx + 14, sy + 15, 4, 2);
-      // Twinkling sparkle above closed treasure chest!
-      if (Math.floor((tickNow + ch.x * 7) / 14) % 2 === 0) {
-        const spY = sy + 2 + Math.round(Math.sin(tickNow * 0.14) * 2);
-        ctx.fillStyle = '#fef08a';
-        ctx.fillRect(sx + 15, spY - 3, 2, 8);
-        ctx.fillRect(sx + 12, spY, 8, 2);
-      }
+      ctx.fillRect(sx + 15, spY - 3, 2, 8);
+      ctx.fillRect(sx + 12, spY, 8, 2);
     }
-    ctx.restore();
-  });
+  }
+  ctx.restore();
 }
 
 // =========================================================================
-// 🌦️ DYNAMIC WEATHER SYSTEM (Rain + Splashes, Cyber Storm, Snow, Clear!)
+// 2. INTERACTIVE MAP PROPS (Fountain, Bench, Campfire, Vending, Firework, Waypoint!)
+// =========================================================================
+let _lastFountainWishAt = 0;
+let _lastCampfireAt = 0;
+let _lastFireworkAt = 0;
+const _activeFireworks = []; // { x, y, ty, col, exploded, particles: [...] }
+
+function recordMapPropInteraction() {
+  ensureSaveWorldExpFields();
+  save.mapPropsUsed = (save.mapPropsUsed || 0) + 1;
+  if (typeof trackDailyProgress === 'function') trackDailyProgress('explore', 1);
+  if (typeof checkTitleUnlocks === 'function') checkTitleUnlocks();
+}
+
+function launchMapFireworkShow(wx, wy, zoneId, broadcastIt = true) {
+  const palette = ['#f43f5e', '#facc15', '#38bdf8', '#4ade80', '#c084fc', '#fb923c'];
+  for (let i = 0; i < 3; i++) {
+    setTimeout(() => {
+      _activeFireworks.push({
+        zoneId,
+        x: wx + (i - 1) * 42 + (Math.random() - 0.5) * 20,
+        y: wy,
+        ty: wy - 110 - Math.random() * 55,
+        col: palette[(Math.floor(Math.random() * palette.length) + i) % palette.length],
+        exploded: false,
+        particles: []
+      });
+      if (typeof SFX !== 'undefined' && SFX.door) SFX.door();
+    }, i * 240);
+  }
+  if (broadcastIt && typeof rtChannel !== 'undefined' && rtChannel && onlineConnected) {
+    rtChannel.send({
+      type: 'broadcast',
+      event: 'map_firework',
+      payload: { handle: profile.handle, displayName: profile.displayName, zoneId, wx, wy }
+    });
+  }
+}
+
+function drawMapFireworks(ctx, ox, oy) {
+  for (let i = _activeFireworks.length - 1; i >= 0; i--) {
+    const fw = _activeFireworks[i];
+    if (fw.zoneId !== save.zoneId) { _activeFireworks.splice(i, 1); continue; }
+    if (!fw.exploded) {
+      fw.y -= 6.5;
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(Math.round(fw.x - ox) - 2, Math.round(fw.y - oy) - 4, 4, 8);
+      if (fw.y <= fw.ty) {
+        fw.exploded = true;
+        if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+        const cols = [fw.col, '#ffffff', '#fef08a'];
+        for (let k = 0; k < 26; k++) {
+          const ang = (k / 26) * Math.PI * 2 + Math.random() * 0.2;
+          const spd = 1.4 + Math.random() * 3.1;
+          fw.particles.push({
+            x: fw.x, y: fw.y,
+            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+            col: cols[k % cols.length], life: 36 + Math.floor(Math.random() * 14), maxLife: 50
+          });
+        }
+      }
+    } else {
+      let alive = 0;
+      for (const p of fw.particles) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.055; p.vx *= 0.97; p.life--;
+        if (p.life > 0) {
+          alive++;
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.col;
+          ctx.fillRect(Math.round(p.x - ox), Math.round(p.y - oy), 4, 4);
+        }
+      }
+      ctx.globalAlpha = 1;
+      if (alive === 0) _activeFireworks.splice(i, 1);
+    }
+  }
+}
+
+function interactWorldProp(st) {
+  if (!st) return false;
+  const now = Date.now();
+  if (st.kind === 'fountain') {
+    if (now - _lastFountainWishAt < 18000) {
+      const wait = Math.ceil((18000 - (now - _lastFountainWishAt)) / 1000);
+      showZoneToast(`⛲ Đài phun nước đang tích tụ phép màu... đợi ${wait}s rồi ước tiếp nhé!`);
+      return true;
+    }
+    if ((save.coins || 0) < 5) {
+      showZoneToast('⛲ Cần ít nhất 5 Xu để tung đồng xu ước nguyện!');
+      return true;
+    }
+    _lastFountainWishAt = now;
+    save.coins -= 5;
+    recordMapPropInteraction();
+    if (typeof spawnSocialBurst === 'function') spawnSocialBurst((st.x + 1) * 32, (st.y + 1) * 32, ['#38bdf8', '#fef08a', '#ffffff'], 20);
+    const roll = Math.random();
+    if (roll < 0.35) {
+      save.coins += 30;
+      if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+      showZoneToast('⛲✨ PHÉP MÀU ĐÀI PHUN NƯỚC! Bạn ước trúng lộc +30 Xu (lãi +25 Xu)!');
+    } else if (roll < 0.62) {
+      if (save.items) save.items.heal = (save.items.heal || 0) + 1;
+      if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+      showZoneToast('⛲🧋 ĐIỀU ƯỚC THÀNH HIỆN THỰC! Nhận ngay +1 Trà Sữa May Mắn!');
+    } else {
+      save.xp = (save.xp || 0) + 25;
+      if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+      showZoneToast('⛲🍀 "Chúc team SGU TechZone HRM bảo vệ Tuần 15 đạt 10/10!" (+25 XP)');
+    }
+    if (typeof persistSave === 'function') persistSave();
+    return true;
+  }
+
+  if (st.kind === 'bench') {
+    save.px = st.x;
+    save.py = st.y;
+    save.dir = 'down';
+    if (typeof myPose !== 'undefined') myPose = 'sit';
+    if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+    if (typeof broadcastMyState === 'function') broadcastMyState();
+    recordMapPropInteraction();
+    showZoneToast('🪑 Đang ngồi chill trên ghế đá công viên! (Rủ đồng đội ngồi cạnh chụp ảnh K nhé!)');
+    return true;
+  }
+
+  if (st.kind === 'campfire') {
+    if (typeof myPose !== 'undefined') myPose = 'sit';
+    if (typeof spawnSocialBurst === 'function') spawnSocialBurst((st.x + 1) * 32, (st.y + 1) * 32, ['#f97316', '#facc15', '#fef08a'], 22);
+    if (now - _lastCampfireAt >= 20000) {
+      _lastCampfireAt = now;
+      save.xp = (save.xp || 0) + 20;
+      save.coins = (save.coins || 0) + 10;
+      recordMapPropInteraction();
+      if (typeof persistSave === 'function') persistSave();
+      if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+      showZoneToast('🔥🍡 Nướng kẹo Marshmallow bên lửa trại ấm áp! (+10 Xu, +20 XP)');
+    } else {
+      if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+      showZoneToast('🔥 Hơ ấm bên lửa trại cùng đồng đội SGU!');
+    }
+    if (typeof broadcastMyState === 'function') broadcastMyState();
+    return true;
+  }
+
+  if (st.kind === 'vending') {
+    if ((save.coins || 0) < 25) {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      showZoneToast('🥤 Máy bán nước SGU: Cần 25 Xu để mua 1 ly Trà Sữa (25% cơ hội rớt x2 ly)!');
+      return true;
+    }
+    save.coins -= 25;
+    const bonus = Math.random() < 0.25 ? 2 : 1;
+    if (save.items) save.items.heal = (save.items.heal || 0) + bonus;
+    recordMapPropInteraction();
+    if (typeof SFX !== 'undefined' && (bonus === 2 ? SFX.win : SFX.coin)) (bonus === 2 ? SFX.win : SFX.coin)();
+    if (typeof spawnSocialBurst === 'function') spawnSocialBurst(st.x * 32 + 16, (st.y + 1) * 32, ['#ef4444', '#facc15', '#38bdf8'], 16);
+    if (typeof persistSave === 'function') persistSave();
+    showZoneToast(bonus === 2 ? '🥤🎉 TRÚNG MÁNH MÁY BÁN NƯỚC! Mua 1 rớt ra 2 🧃 Trà Sữa (-25 Xu)!' : '🥤 Cạch! Nhận 1 🧃 Trà Sữa mát lạnh (-25 Xu)!');
+    return true;
+  }
+
+  if (st.kind === 'firework') {
+    if (now - _lastFireworkAt < 4000) {
+      showZoneToast('🎆 Đang nạp ống pháo hoa mới... đợi 2 giây nhé!');
+      return true;
+    }
+    _lastFireworkAt = now;
+    recordMapPropInteraction();
+    launchMapFireworkShow((st.x + 1) * 32, st.y * 32, save.zoneId, true);
+    showZoneToast('🎆 BÙM!! Đã bắn Pháo Hoa Quảng Trường cho cả phòng cùng ngắm!');
+    return true;
+  }
+
+  if (st.kind === 'waypoint' && typeof st.pairX === 'number') {
+    if (typeof clearAutoPath === 'function') clearAutoPath();
+    if (typeof SFX !== 'undefined' && SFX.warp) SFX.warp();
+    else if (typeof SFX !== 'undefined' && SFX.door) SFX.door();
+    save.px = st.pairX;
+    save.py = st.pairY;
+    if (typeof moveAnim !== 'undefined') moveAnim = { active: false, fromX: st.pairX, fromY: st.pairY, toX: st.pairX, toY: st.pairY, t: 0, dur: 140, stepIdx: 0 };
+    if (typeof cam !== 'undefined') cam.snap = true;
+    if (typeof spawnSocialBurst === 'function') spawnSocialBurst(st.pairX * 32 + 16, st.pairY * 32 + 16, ['#38bdf8', '#fef08a', '#ffffff'], 20);
+    recordMapPropInteraction();
+    if (typeof broadcastMyState === 'function') broadcastMyState();
+    showZoneToast(`🌀 Dịch chuyển nhanh nội Zone: ${st.wpLabel || 'Tới trụ bên kia'}!`);
+    return true;
+  }
+  return false;
+}
+
+// =========================================================================
+// 3. 🌦️ DYNAMIC WEATHER SYSTEM (Rain + Splashes, Cyber Storm, Snow, Clear!)
 // =========================================================================
 const WEATHER_MODES = ['auto', 'clear', 'rain', 'snow', 'storm'];
 let _weatherMode = (() => { try { return localStorage.getItem('tz_weather_mode') || 'auto'; } catch { return 'auto'; } })();
@@ -13731,7 +14104,7 @@ function cycleWeatherMode() {
   const idx = (WEATHER_MODES.indexOf(_weatherMode) + 1) % WEATHER_MODES.length;
   _weatherMode = WEATHER_MODES[idx];
   try { localStorage.setItem('tz_weather_mode', _weatherMode); } catch {}
-  const labels = { auto: '🌦️ Thời Tiết: Tự Động', clear: '☀️ Thời Tiết: Quang Đãng', rain: '🌧️ Thời Tiết: Mưa Phùn', snow: '❄️ Thời Tiết: Tuyết Rơi', storm: '⛈️ Thời Tiết: Mưa Sấm Sét' };
+  const labels = { auto: '🌦️ Thời Tiết: Tự Động', clear: '☀️ Thời Tiết: Quang', rain: '🌧️ Thời Tiết: Mưa', snow: '❄️ Thời Tiết: Tuyết', storm: '⛈️ Thời Tiết: Bão Sét' };
   const btn = document.getElementById('btn-weather-toggle');
   if (btn) btn.textContent = labels[_weatherMode];
   if (typeof showZoneToast === 'function') showZoneToast(labels[_weatherMode]);
@@ -13740,7 +14113,6 @@ function cycleWeatherMode() {
 function getEffectiveWeather(z) {
   if (!z || z.isIndoor) return 'clear';
   if (_weatherMode !== 'auto') return _weatherMode;
-  // Auto weather cycles naturally by 15-minute buckets + Zone biome flavor
   const bucket = Math.floor(Date.now() / (15 * 60 * 1000)) % 4;
   if (z.id === 5) return 'snow';
   if (z.id === 3 && bucket === 2) return 'storm';
@@ -13776,7 +14148,6 @@ function drawDynamicWeather(ctx, z, VIEW_W, VIEW_H, tickNow) {
     }
     ctx.stroke();
 
-    // Cute tiny pixel puddle splashes on the ground!
     for (let i = _rainSplashes.length - 1; i >= 0; i--) {
       const sp = _rainSplashes[i];
       sp.life--;
@@ -13788,7 +14159,6 @@ function drawDynamicWeather(ctx, z, VIEW_W, VIEW_H, tickNow) {
       ctx.stroke();
     }
 
-    // Occasional dramatic cyber lightning flash in storm mode
     if (isStorm) {
       if (_lightningFlash > 0) {
         ctx.fillStyle = `rgba(224, 242, 254, ${(_lightningFlash * 0.045).toFixed(2)})`;
@@ -14236,245 +14606,6 @@ function renderBagMountSection() {
 }
 
 // =========================================================================
-// TECHZONE QUEST — 16-BIT LAKE FISHING MINI-GAME (REALTIME VISIBLE!)
-// Stand beside any lake ('~' or 'O') & press Space / click water / click 🎣
-// Teammates see your pixel fishing rod + bobbing red/white float in water!
-// =========================================================================
-
-const FISH_LOOT_TABLE = [
-  { id: 'boot',    name: 'Giày Rách SGU 😂',      icon: '🥾', rarity: 'Hài hước',   coins: 8,   xp: 10, weight: 14, col: '#94a3b8' },
-  { id: 'perch',   name: 'Cá Rô Đồng Pixel',      icon: '🐟', rarity: 'Phổ biến',   coins: 20,  xp: 15, weight: 28, col: '#38bdf8' },
-  { id: 'carp',    name: 'Cá Chép Bạc SGU',       icon: '🐠', rarity: 'Khá hiếm',   coins: 35,  xp: 25, weight: 22, col: '#fb923c' },
-  { id: 'frog',    name: 'Ếch Cốm Lập Trình',     icon: '🐸', rarity: 'Khá hiếm',   coins: 40,  xp: 25, weight: 12, col: '#4ade80' },
-  { id: 'boba',    name: 'Ly Trà Sữa Trôi Hồ',    icon: '🧋', rarity: 'Quý hiếm',   coins: 15,  xp: 20, item: 'heal', weight: 10, col: '#f472b6' },
-  { id: 'koi',     name: 'Cá Koi Hoàng Kim',      icon: '🎏', rarity: 'Cực hiếm',   coins: 75,  xp: 45, weight: 8,  col: '#facc15' },
-  { id: 'chest',   name: 'Rương Xu Đáy Hồ',       icon: '💰', rarity: 'Sử thi',     coins: 110, xp: 55, weight: 4,  col: '#eab308' },
-  { id: 'dragon',  name: 'Cá Rồng Thủ Khoa 16-Bit', icon: '🐉', rarity: 'HUYỀN THOẠI', coins: 160, xp: 90, weight: 2,  col: '#c084fc' }
-];
-
-let myFishingState = null; // null or { waterX, waterY, phase: 'wait'|'bite'|'reel'|'done', barPos, barDir, targetStart, targetW, timerId }
-
-function ensureSaveFishFields() {
-  if (typeof save === 'undefined' || !save) return;
-  if (typeof save.fishCaught !== 'number') save.fishCaught = 0;
-  if (!Array.isArray(save.fishDex)) save.fishDex = [];
-}
-
-function findAdjacentWaterTile(z, px, py, dir) {
-  if (!z || z.isIndoor) return null;
-  const rows = z.map.length, cols = z.map[0].length;
-  const isW = (x, y) => x >= 0 && x < cols && y >= 0 && y < rows && (z.map[y][x] === '~' || z.map[y][x] === 'O');
-  const dx = dir === 'left' ? -1 : dir === 'right' ? 1 : 0;
-  const dy = dir === 'up' ? -1 : dir === 'down' ? 1 : 0;
-  if (isW(px + dx, py + dy)) return { x: px + dx, y: py + dy, dir };
-  const dirs = [['down', 0, 1], ['up', 0, -1], ['left', -1, 0], ['right', 1, 0]];
-  for (const [d, ox, oy] of dirs) {
-    if (isW(px + ox, py + oy)) return { x: px + ox, y: py + oy, dir: d };
-  }
-  return null;
-}
-
-function pickRandomFish(isCrit = false) {
-  const pool = isCrit ? FISH_LOOT_TABLE.filter(f => f.coins >= 35 || f.item) : FISH_LOOT_TABLE;
-  const total = pool.reduce((s, f) => s + f.weight, 0);
-  let r = Math.random() * total;
-  for (const f of pool) {
-    r -= f.weight;
-    if (r <= 0) return f;
-  }
-  return pool[0];
-}
-
-function startFishingAt(waterX, waterY, faceDir = null) {
-  if (typeof battleOpen !== 'undefined' && (battleOpen || dialogueOpen || warping)) return;
-  ensureSaveFishFields();
-  if (faceDir) save.dir = faceDir;
-  if (typeof clearAutoPath === 'function') clearAutoPath();
-
-  myFishingState = {
-    waterX, waterY,
-    phase: 'wait',
-    barPos: 10,
-    barDir: 1,
-    targetStart: 36 + Math.floor(Math.random() * 24),
-    targetW: 24,
-    timerId: null,
-    biteTimeout: null
-  };
-  if (typeof SFX !== 'undefined' && SFX.splash) SFX.splash();
-  if (typeof broadcastMyState === 'function') broadcastMyState();
-
-  renderFishingModal();
-  if (typeof openModal === 'function') openModal('modal-fishing');
-
-  // Wait 1.0–2.2s for a fish to bite!
-  myFishingState.biteTimeout = setTimeout(() => {
-    if (!myFishingState || myFishingState.phase !== 'wait') return;
-    myFishingState.phase = 'reel';
-    if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
-    renderFishingModal();
-    myFishingState.timerId = setInterval(() => {
-      if (!myFishingState || myFishingState.phase !== 'reel') return;
-      myFishingState.barPos += myFishingState.barDir * 3.1;
-      if (myFishingState.barPos >= 96) { myFishingState.barPos = 96; myFishingState.barDir = -1; }
-      if (myFishingState.barPos <= 4) { myFishingState.barPos = 4; myFishingState.barDir = 1; }
-      const ptr = document.getElementById('fish-bar-ptr');
-      if (ptr) ptr.style.left = myFishingState.barPos + '%';
-    }, 28);
-  }, 950 + Math.floor(Math.random() * 1100));
-}
-
-function tryStartFishingNearby() {
-  if (typeof getZone !== 'function') return false;
-  const z = getZone();
-  const wt = findAdjacentWaterTile(z, save.px, save.py, save.dir);
-  if (!wt) {
-    if (typeof showZoneToast === 'function') showZoneToast('🎣 Hãy đứng sát mép hồ nước (~) ở các Zone ngoài trời để câu cá nhé!');
-    return false;
-  }
-  startFishingAt(wt.x, wt.y, wt.dir);
-  return true;
-}
-
-function pullFishingRod() {
-  if (!myFishingState) return;
-  if (myFishingState.phase === 'wait') {
-    if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
-    const msg = document.getElementById('fish-status-msg');
-    if (msg) msg.innerHTML = '⏳ Cá chưa cắn câu! Đợi phao rung rồi hẵng giật cần nhé!';
-    return;
-  }
-  if (myFishingState.phase !== 'reel') return;
-  clearInterval(myFishingState.timerId);
-  myFishingState.phase = 'done';
-
-  const pos = myFishingState.barPos;
-  const ts = myFishingState.targetStart;
-  const tw = myFishingState.targetW;
-  const center = ts + tw / 2;
-  const hit = pos >= ts && pos <= ts + tw;
-  const crit = Math.abs(pos - center) <= 4.5;
-
-  const msg = document.getElementById('fish-status-msg');
-  const btnRow = document.getElementById('fish-btn-row');
-
-  if (hit) {
-    const loot = pickRandomFish(crit);
-    ensureSaveFishFields();
-    save.fishCaught = (save.fishCaught || 0) + 1;
-    if (!save.fishDex.includes(loot.id)) save.fishDex.push(loot.id);
-    save.coins = (save.coins || 0) + loot.coins;
-    save.xp = (save.xp || 0) + loot.xp;
-    if (loot.item && save.items) save.items[loot.item] = (save.items[loot.item] || 0) + 1;
-
-    if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
-    if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, crit ? 32 : 18);
-    if (typeof trackDailyProgress === 'function') trackDailyProgress('explore', 1);
-    if (typeof checkTitleUnlocks === 'function') checkTitleUnlocks();
-    if (typeof persistSave === 'function') persistSave();
-
-    const itemTxt = loot.item ? ' + 1 🧃 Trà Sữa' : '';
-    if (msg) {
-      msg.innerHTML = `<div style="padding:10px;background:#dcfce7;border:2.5px solid #16a34a;border-radius:10px;color:#14532d;">
-        <div style="font-size:1.25rem;font-weight:900;">${loot.icon} ${crit ? '✨ GIẬT HOÀN HẢO! ' : ''}CÂU ĐƯỢC: ${loot.name}</div>
-        <div style="font-size:0.82rem;font-weight:800;margin-top:4px;">Độ hiếm: <strong style="color:${loot.col};background:#0f172a;padding:1px 7px;border-radius:999px;">${loot.rarity}</strong> • Thưởng: <strong>+${loot.coins} Xu, +${loot.xp} XP${itemTxt}</strong> • Tổng đã câu: <strong>${save.fishCaught} con</strong></div>
-      </div>`;
-    }
-    if (typeof showZoneToast === 'function') showZoneToast(`🎣 Câu được ${loot.icon} ${loot.name} (+${loot.coins} Xu)!`);
-  } else {
-    if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
-    if (msg) {
-      msg.innerHTML = `<div style="padding:10px;background:#ffe4e6;border:2.5px solid #e11d48;border-radius:10px;color:#881337;font-weight:800;">💨 Ôi hụt rồi! Con cá giật dây bơi mất tiêu — căn trúng vùng xanh/vàng rồi bấm GIẬT CẦN nhé!</div>`;
-    }
-  }
-  if (btnRow) {
-    btnRow.innerHTML = `
-      <button type="button" class="c-btn mint" onclick="startFishingAt(${myFishingState.waterX},${myFishingState.waterY},'${save.dir}')">🎣 Thả Cần Tiếp!</button>
-      <button type="button" class="c-btn white" onclick="closeFishingModal()">Xong (Đóng)</button>
-    `;
-  }
-}
-
-function closeFishingModal() {
-  if (myFishingState) {
-    clearInterval(myFishingState.timerId);
-    clearTimeout(myFishingState.biteTimeout);
-    myFishingState = null;
-  }
-  if (typeof closeModal === 'function') closeModal('modal-fishing');
-  if (typeof broadcastMyState === 'function') broadcastMyState();
-}
-
-function renderFishingModal() {
-  const box = document.getElementById('fishing-modal-body');
-  if (!box || !myFishingState) return;
-  const st = myFishingState;
-  const cnt = (typeof save !== 'undefined' && save?.fishCaught) || 0;
-  const dexCnt = (typeof save !== 'undefined' && Array.isArray(save?.fishDex)) ? save.fishDex.length : 0;
-
-  box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding:6px 10px;background:#e0f2fe;border:2px solid #0284c7;border-radius:9px;font-size:0.8rem;font-weight:800;color:#0c4a6e;">
-      <span>🎣 Tổng cá đã câu: <strong>${cnt}</strong> • Bộ sưu tập: <strong>${dexCnt}/${FISH_LOOT_TABLE.length}</strong> loài</span>
-      <span>Đồng đội xung quanh thấy bạn đang thả cần Realtime!</span>
-    </div>
-    <div id="fish-status-msg" style="text-align:center;font-weight:900;font-size:0.9rem;margin-bottom:10px;min-height:28px;">
-      ${st.phase === 'wait' ? '🌊 Đang thả phao xuống hồ... Chờ cá cắn câu nhé!' : '⚡ CÁ CẮN CÂU RỒI!! Bấm nút GIẬT CẦN (hoặc Space) đúng lúc kim ở vùng XANH/VÀNG!'}
-    </div>
-    <div style="position:relative;height:30px;background:#0f172a;border:3px solid #17152e;border-radius:10px;overflow:hidden;margin-bottom:12px;">
-      <div style="position:absolute;top:0;bottom:0;left:${st.targetStart}%;width:${st.targetW}%;background:#22c55e;opacity:0.85;"></div>
-      <div style="position:absolute;top:0;bottom:0;left:${st.targetStart + st.targetW / 2 - 4}%;width:8%;background:#facc15;"></div>
-      <div id="fish-bar-ptr" style="position:absolute;top:-2px;bottom:-2px;left:${st.barPos}%;width:7px;margin-left:-3px;background:#ffffff;border:2px solid #e11d48;border-radius:3px;"></div>
-    </div>
-    <div id="fish-btn-row" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
-      <button type="button" class="c-btn ${st.phase === 'reel' ? 'coral' : 'blue'}" style="font-size:0.95rem;padding:8px 20px;" onclick="pullFishingRod()">
-        ${st.phase === 'reel' ? '⚡ GIẬT CẦN NGAY! (SPACE)' : '⏳ Chờ cá cắn...'}
-      </button>
-      <button type="button" class="c-btn white" onclick="closeFishingModal()">Thu cần</button>
-    </div>
-  `;
-}
-
-// Draw live pixel fishing rod + bobbing float on the map for both local hero & online teammates!
-function drawFishingRodOverlay(ctx, sx, sy, dir, tickNow) {
-  const dx = dir === 'left' ? -1 : dir === 'right' ? 1 : 0;
-  const dy = dir === 'up' ? -1 : dir === 'down' ? 1 : 0;
-  const handX = sx + 16 + dx * 8;
-  const handY = sy + 6;
-  const tipX = handX + dx * 22;
-  const tipY = handY - 10 + dy * 8;
-  const bob = Math.round(Math.sin(tickNow * 0.22) * 2);
-  const floatX = sx + 16 + dx * 32;
-  const floatY = sy + 16 + dy * 32 + bob;
-
-  ctx.save();
-  // Bamboo fishing rod
-  ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.moveTo(handX, handY); ctx.lineTo(tipX, tipY); ctx.stroke();
-  // Fishing line down to water
-  ctx.strokeStyle = 'rgba(226, 232, 240, 0.85)'; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.lineTo(floatX, floatY); ctx.stroke();
-  // Water ripple around bobber
-  const rp = (tickNow % 24) / 24;
-  ctx.strokeStyle = `rgba(186, 230, 253, ${(1 - rp).toFixed(2)})`;
-  ctx.beginPath(); ctx.ellipse(floatX, floatY + 2, 3 + rp * 8, 1.5 + rp * 3.5, 0, 0, Math.PI * 2); ctx.stroke();
-  // Red & white pixel float
-  ctx.fillStyle = '#0f172a'; ctx.fillRect(floatX - 3, floatY - 3, 6, 6);
-  ctx.fillStyle = '#ef4444'; ctx.fillRect(floatX - 2, floatY - 2, 4, 2);
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(floatX - 2, floatY, 4, 2);
-  ctx.restore();
-}
-
-// Spacebar shortcut inside Fishing Modal
-if (typeof window !== 'undefined') {
-  window.addEventListener('keydown', e => {
-    if (e.code === 'Space' && myFishingState && myFishingState.phase === 'reel') {
-      e.preventDefault();
-      pullFishingRod();
-    }
-  });
-}
-
-// =========================================================================
 // TECHZONE QUEST — PROGRESSION, TITLES, DAILY QUESTS & PHOTO MODE ENGINE
 //  1. 🏷️ 10 Unlockable Pixel Titles (Realtime overhead glowing tags!)
 //  2. 📅 Daily Quests (Auto-resetting every YYYY-MM-DD for Xu farming!)
@@ -14485,7 +14616,7 @@ const TITLE_CATALOG = [
   { id: 'rookie',   label: '🌱 Tân Binh SGU',       bg: '#14532d', fg: '#86efac', reqText: 'Mở sẵn cho mọi thành viên', check: () => true },
   { id: 'locator',  label: '🎯 Thánh Soi Code',     bg: '#1e3a8a', fg: '#93c5fd', reqText: 'Giải ≥ 5 bài Tô Đen Code Thật', check: s => Object.keys(s.solvedLocateIds || {}).length >= 5 },
   { id: 'clozer',   label: '🧩 Cao Thủ Điền Code',  bg: '#4c1d95', fg: '#d8b4fe', reqText: 'Giải ≥ 5 bài Điền Ô Trống Code', check: s => Object.keys(s.solvedClozeIds || {}).length >= 5 },
-  { id: 'angler',   label: '🎣 Cần Thủ SGU',        bg: '#0c4a6e', fg: '#7dd3fc', reqText: 'Câu thành công ≥ 5 con cá', check: s => (s.fishCaught || 0) >= 5 },
+  { id: 'explorer', label: '🗺️ Nhà Thám Hiểm SGU', bg: '#0c4a6e', fg: '#7dd3fc', reqText: 'Tương tác ≥ 5 vật thể thú vị trên map', check: s => (s.mapPropsUsed || 0) >= 5 },
   { id: 'hunter',   label: '🎁 Thợ Săn Kho Báu',    bg: '#78350f', fg: '#fde047', reqText: 'Mở ≥ 5 Rương Kho Báu ẩn', check: s => Object.keys(s.openedChests || {}).length >= 5 },
   { id: 'petlover', label: '🐾 Chủ Trại Pet',       bg: '#065f46', fg: '#6ee7b7', reqText: 'Nhận nuôi ít nhất 1 Thú Cưng', check: s => (s.ownedPets || []).length >= 1 },
   { id: 'radiant',  label: '✨ Chủ Nhân Hào Quang', bg: '#581c87', fg: '#f0abfc', reqText: 'Sở hữu ít nhất 1 Hào Quang', check: s => (s.ownedAuras || []).length >= 1 },
@@ -14497,7 +14628,7 @@ const TITLE_CATALOG = [
 const DAILY_QUEST_DEFS = [
   { id: 'dq_locate',  type: 'locate',  icon: '🎯', title: 'Giải 2 bài Tô Đen Code Thật',        goal: 2, rewardCoins: 60, rewardXp: 50 },
   { id: 'dq_cloze',   type: 'cloze',   icon: '🧩', title: 'Giải 2 bài Điền Ô Trống Code',       goal: 2, rewardCoins: 60, rewardXp: 50 },
-  { id: 'dq_explore', type: 'explore', icon: '🎣', title: 'Câu 2 con cá hoặc mở Rương kho báu', goal: 2, rewardCoins: 55, rewardXp: 45 },
+  { id: 'dq_explore', type: 'explore', icon: '🎁', title: 'Mở Rương hoặc tương tác 2 điểm trên map', goal: 2, rewardCoins: 55, rewardXp: 45 },
   { id: 'dq_social',  type: 'social',  icon: '🤝', title: 'Ping / Quăng đồ / Tương tác nhóm',   goal: 2, rewardCoins: 45, rewardXp: 35 }
 ];
 
@@ -14591,7 +14722,7 @@ function renderDailyTitlesModal() {
   if (!box) return;
   const today = save.dailyState.date;
   const chestsDone = Object.keys(save.openedChests || {}).length;
-  const fishDone = save.fishCaught || 0;
+  const propsDone = save.mapPropsUsed || 0;
 
   const dailyHtml = DAILY_QUEST_DEFS.map(q => {
     const cur = Math.min(q.goal, save.dailyState.progress[q.type] || 0);
@@ -14637,7 +14768,7 @@ function renderDailyTitlesModal() {
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding:7px 10px;background:#fefce8;border:2px solid #eab308;border-radius:10px;font-size:0.78rem;font-weight:800;">
       <span>📅 Ngày hôm nay: <strong>${today}</strong></span>
-      <span>🎁 Rương: <strong>${chestsDone}/18</strong> • 🎣 Cá: <strong>${fishDone}</strong> • 🏷️ Danh hiệu: <strong>${save.unlockedTitles.length}/${TITLE_CATALOG.length}</strong></span>
+      <span>🎁 Rương: <strong>${chestsDone}/30</strong> • ✨ Tương tác map: <strong>${propsDone}</strong> • 🏷️ Danh hiệu: <strong>${save.unlockedTitles.length}/${TITLE_CATALOG.length}</strong></span>
     </div>
     <div style="font-weight:900;font-size:0.88rem;color:#1e3a8a;margin-bottom:6px;">📅 Nhiệm Vụ Hàng Ngày (Làm mới mỗi ngày — Cày Xu cực dễ!)</div>
     <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;">${dailyHtml}</div>
