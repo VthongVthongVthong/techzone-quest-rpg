@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.6.1';
+  const APP_VERSION = '0.6.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.6.2',
+      date: '04/12/2026',
+      title: '🎢 Tàu Lượn Chạy Vòng Quanh Toàn Zone SGU Land, Nâng Cấp Đu Quay Khổng Lồ & Ngựa Gỗ Hoàng Gia + Cân Bằng Kinh Tế Xu!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: '🎢 Đường ray Tàu Lượn Siêu Tốc nay uốn lượn chạy VÒNG QUANH TOÀN BỘ 48×30 Công Viên SGU Land (lên dốc cao, thả dốc cực nhanh, 4 toa tàu chạy liên tục)! Click vào Ga Tàu Lượn để ngồi toa đầu vi vu trọn 1 vòng quanh công viên kèm đồng hồ tốc độ km/h & vệt gió!' },
+        { tag: 'CẢI TIẾN', text: 'Nâng tầm trải nghiệm đồ họa & cảm giác chơi: 🎡 Đu Quay Khổng Lồ phóng to 8×8 (256×256px) với 12 cabin kính & vòng LED đuổi màu + đo độ cao; 🎠 Ngựa Gỗ Hoàng Gia phóng to 7×6 (224×192px) với mái rạp 2 tầng, 8 chú ngựa xếp lớp 3D & nhạc hộp cổ tích + thanh HUD gợi ý bấm [K] chụp ảnh ngay trên trò chơi!' },
+        { tag: 'CẢI TIẾN', text: 'Chống lạm phát Xu — giữ trọng tâm kiếm Xu từ HỌC TẬP: gỡ hoàn toàn thưởng Xu từ Đập Bug / Bắn Bóng (chuyển sang đua Kỷ Lục cá nhân), Máy Gắp Thú chuyển sang sưu tầm 6 Thú Bông & Trà Sữa, Vòng Quay thưởng vật phẩm học tập & Pháo Hoa, giảm Xu Rương ẩn xuống 10–20 Xu kèm vật phẩm.' }
+      ]
+    },
     {
       version: '0.6.1',
       date: '04/12/2026',
       title: '🔧 Sửa Lỗi Dịch Chuyển Vào Công Viên SGU Land Từ Bản Đồ & Nối Liền Đường Tới Cổng Zone 1!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: 'Sửa lỗi hàm warpToZone() chặn mã Zone 95 (SGU Land) do so sánh với unlockedZone: nay click đảo hồng 🎡 SGU LAND trên Bản Đồ Thế Giới, bấm nút trong Cài Đặt hay bước vào Cổng Zone 1 đều dịch chuyển mượt 100%!' },
         { tag: 'CẢI TIẾN', text: 'Nối liền đại lộ lát đá phía Bắc Zone 1 dẫn thẳng từ Phòng Thi Thử sang ngay trước Cổng Công Viên 🎡 SGU LAND (x=37, y=6) để dễ thấy và đi qua ngay.' }

@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.6.1-mx8nmtc7" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.6.1-mx8nmtc7" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.6.1-mx8nmtc7" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.6.1-mx8nmtc7" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.6.1-mx8nmtc7" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.6.1-mx8nmtc7" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.6.1-mx8nmtc7" />
+  <link rel="manifest" href="./manifest.json?v=0.6.2-mx8nw1ku" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.6.2-mx8nw1ku" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.6.2-mx8nw1ku" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.6.2-mx8nw1ku" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.6.2-mx8nw1ku" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.6.2-mx8nw1ku" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.6.2-mx8nw1ku" />
   <script>
-    window.APP_BUILD_ID = "0.6.1-mx8nmtc7";
+    window.APP_BUILD_ID = "0.6.2-mx8nw1ku";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2661,17 +2661,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.6.1-mx8nmtc7 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.6.2-mx8nw1ku so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.6.1-mx8nmtc7"></script>
-<script src="./courses_data.js?v=0.6.1-mx8nmtc7"></script>
-<script src="./exam_bank.js?v=0.6.1-mx8nmtc7"></script>
-<script src="./member_db_guides.js?v=0.6.1-mx8nmtc7"></script>
-<script src="./code_previews.js?v=0.6.1-mx8nmtc7"></script>
-<script src="./changelog_data.js?v=0.6.1-mx8nmtc7"></script>
-<script src="./world_map_ui.js?v=0.6.1-mx8nmtc7"></script>
-<script src="./locate_files.js?v=0.6.1-mx8nmtc7"></script>
-<script src="./cloze_bank.js?v=0.6.1-mx8nmtc7"></script>
+<script src="./config.js?v=0.6.2-mx8nw1ku"></script>
+<script src="./courses_data.js?v=0.6.2-mx8nw1ku"></script>
+<script src="./exam_bank.js?v=0.6.2-mx8nw1ku"></script>
+<script src="./member_db_guides.js?v=0.6.2-mx8nw1ku"></script>
+<script src="./code_previews.js?v=0.6.2-mx8nw1ku"></script>
+<script src="./changelog_data.js?v=0.6.2-mx8nw1ku"></script>
+<script src="./world_map_ui.js?v=0.6.2-mx8nw1ku"></script>
+<script src="./locate_files.js?v=0.6.2-mx8nw1ku"></script>
+<script src="./cloze_bank.js?v=0.6.2-mx8nw1ku"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -4426,118 +4426,192 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     ctx.fillStyle = '#be185d'; ctx.font = 'bold 9px Consolas, monospace';
     ctx.fillText('VÀO CV ▲', sx + 64, sy + 76);
   } else if (st.kind === 'ferris_wheel') {
-    // 6x6 tiles = 192x192 px GIANT ROTATING 16-BIT FERRIS WHEEL!
-    const w = 6 * S, h = 6 * S;
-    const cx = sx + w / 2, cy = sy + 76, R = 68;
-    const ang0 = tick * 0.025;
-    // Shadow & A-Frame Support Legs
+    // 8x8 tiles = 256x256 px MASSIVE 16-BIT LED GIANT FERRIS WHEEL (12 SWINGING GONDOLAS!)
+    const w = 8 * S, h = 8 * S;
+    const cx = sx + w / 2, cy = sy + 110, R = 102;
+    const ang0 = tick * 0.022;
+    const chase = Math.floor(tick / 6) % 12;
+
+    // Ground plaza shadow & concrete boarding deck
     ctx.fillStyle = 'rgba(15,23,42,0.28)';
-    ctx.beginPath(); ctx.ellipse(cx, sy + h - 10, 74, 16, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 8;
-    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx - 46, sy + h - 12); ctx.moveTo(cx, cy); ctx.lineTo(cx + 46, sy + h - 12); ctx.stroke();
-    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx - 46, sy + h - 12); ctx.moveTo(cx, cy); ctx.lineTo(cx + 46, sy + h - 12); ctx.stroke();
-    // Outer & Inner Wheel Rings
-    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R * 0.56, 0, Math.PI * 2); ctx.stroke();
-    // 8 Spokes + 8 Colorful Swinging Gondolas!
-    const gCols = ['#f43f5e', '#38bdf8', '#4ade80', '#facc15', '#c084fc', '#fb923c', '#ec4899', '#2dd4bf'];
-    for (let i = 0; i < 8; i++) {
-      const a = ang0 + (i / 8) * Math.PI * 2;
+    ctx.beginPath(); ctx.ellipse(cx, sy + h - 14, 106, 20, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = O; ctx.fillRect(cx - 76, sy + h - 34, 152, 26);
+    ctx.fillStyle = '#334155'; ctx.fillRect(cx - 73, sy + h - 31, 146, 20);
+    ctx.fillStyle = '#ec4899'; ctx.fillRect(cx - 46, sy + h - 31, 92, 6);
+
+    // Ornate Twin Victorian A-Frame Steel Support Towers + Cross Bracing
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy); ctx.lineTo(cx - 64, sy + h - 22);
+    ctx.moveTo(cx, cy); ctx.lineTo(cx + 64, sy + h - 22);
+    ctx.stroke();
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy); ctx.lineTo(cx - 64, sy + h - 22);
+    ctx.moveTo(cx, cy); ctx.lineTo(cx + 64, sy + h - 22);
+    ctx.stroke();
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - 32, cy + 62); ctx.lineTo(cx + 32, cy + 62);
+    ctx.moveTo(cx - 48, cy + 96); ctx.lineTo(cx + 48, cy + 96);
+    ctx.stroke();
+
+    // Triple Concentric Steel & Glowing LED Rings!
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#ec4899'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(cx, cy, R - 11, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R * 0.52, 0, Math.PI * 2); ctx.stroke();
+
+    // 12 Lattice Spokes + Chasing LED Fairy Bulbs + 12 Panoramic Glass Gondolas!
+    const gCols = ['#f43f5e', '#38bdf8', '#4ade80', '#facc15', '#c084fc', '#fb923c', '#ec4899', '#2dd4bf', '#60a5fa', '#a3e635', '#f472b6', '#fbbf24'];
+    for (let i = 0; i < 12; i++) {
+      const a = ang0 + (i / 12) * Math.PI * 2;
       const gx = Math.round(cx + Math.cos(a) * R);
       const gy = Math.round(cy + Math.sin(a) * R);
+      const mx = Math.round(cx + Math.cos(a) * (R * 0.52));
+      const my = Math.round(cy + Math.sin(a) * (R * 0.52));
+      // Radial spoke
       ctx.strokeStyle = 'rgba(226,232,240,0.85)'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(gx, gy); ctx.stroke();
-      // Gondola cabin hanging straight down
-      ctx.fillStyle = O; ctx.fillRect(gx - 10, gy - 2, 20, 18);
-      ctx.fillStyle = gCols[i]; ctx.fillRect(gx - 8, gy, 16, 14);
-      ctx.fillStyle = '#e0f2fe'; ctx.fillRect(gx - 6, gy + 2, 12, 6);
-      // Twinkling bulb on rim
-      ctx.fillStyle = ((Math.floor(tick / 8) + i) % 2 === 0) ? '#ffffff' : '#fef08a';
-      ctx.fillRect(gx - 2, gy - 4, 4, 4);
+      // Mid-ring rainbow chasing LED bulb!
+      ctx.fillStyle = ((i + chase) % 3 === 0) ? '#ffffff' : gCols[(i + chase) % 12];
+      ctx.fillRect(mx - 2, my - 2, 4, 4);
+      // Hanging Gondola Cabin (panoramic window + roof cap!)
+      const sway = Math.round(Math.sin(tick * 0.08 + i) * 1.2);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(gx - 1, gy, 2, 4);
+      ctx.fillStyle = O; ctx.fillRect(gx - 12 + sway, gy + 3, 24, 20);
+      ctx.fillStyle = gCols[i]; ctx.fillRect(gx - 10 + sway, gy + 5, 20, 16);
+      ctx.fillStyle = '#fef08a'; ctx.fillRect(gx - 10 + sway, gy + 5, 20, 3); // roof trim
+      ctx.fillStyle = '#e0f2fe'; ctx.fillRect(gx - 8 + sway, gy + 9, 16, 7); // panoramic window
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(gx - 6 + sway, gy + 10, 4, 2); // glass glint
+      // Outer rim twinkling bulb
+      ctx.fillStyle = ((i + chase) % 2 === 0) ? '#ffffff' : '#fef08a';
+      ctx.fillRect(gx - 2, gy - 3, 4, 4);
     }
-    // Center Neon Hub & Boarding Platform
-    ctx.fillStyle = O; ctx.beginPath(); ctx.arc(cx, cy, 13, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#ec4899'; ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fef08a'; ctx.fillRect(cx - 3, cy - 3, 6, 6);
-    ctx.fillStyle = O; ctx.fillRect(cx - 50, sy + h - 22, 100, 18);
-    ctx.fillStyle = '#831843'; ctx.fillRect(cx - 48, sy + h - 20, 96, 14);
-    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Consolas, monospace'; ctx.textAlign = 'center';
-    ctx.fillText('🎡 ĐU QUAY (CLICK ĐI!)', cx, sy + h - 10);
-  } else if (st.kind === 'roller_coaster') {
-    // 10x4 tiles = 320x128 px SWEEPING 16-BIT ROLLER COASTER + ANIMATED TRAIN!
-    const w = 10 * S, h = 4 * S;
-    ctx.fillStyle = 'rgba(15,23,42,0.24)'; ctx.fillRect(sx + 8, sy + h - 10, w - 16, 10);
-    // Support Pillars
-    for (let x = 20; x < w - 12; x += 30) {
-      const p = x / w;
-      const ty = sy + h - 28 - Math.abs(Math.sin(p * Math.PI * 2.5)) * 66;
-      ctx.fillStyle = '#475569'; ctx.fillRect(sx + x, ty, 5, sy + h - 10 - ty);
-      ctx.fillStyle = '#94a3b8'; ctx.fillRect(sx + x + 1, ty, 2, sy + h - 10 - ty);
+
+    // Starburst Neon Center Hub
+    ctx.fillStyle = O; ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ec4899'; ctx.beginPath(); ctx.arc(cx, cy, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(cx - 2, cy - 2, 4, 4);
+
+    // Illuminated Boarding Sign
+    ctx.fillStyle = O; ctx.fillRect(cx - 64, sy + h - 26, 128, 17);
+    ctx.fillStyle = '#831843'; ctx.fillRect(cx - 62, sy + h - 24, 124, 13);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9.5px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('🎡 ĐU QUAY KHỔNG LỒ', cx, sy + h - 14);
+  } else if (st.kind === 'coaster_station') {
+    // 5x3 tiles = 160x96 px NEON ROLLER COASTER BOARDING STATION (Connected to Full-Park Track!)
+    const w = 5 * S, h = 3 * S;
+    const blink = Math.floor(tick / 8) % 2;
+    ctx.fillStyle = 'rgba(15,23,42,0.32)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 10);
+    // Steel Canopy Roof
+    ctx.fillStyle = O; ctx.fillRect(sx, sy + 6, w, 34);
+    ctx.fillStyle = '#991b1b'; ctx.fillRect(sx + 3, sy + 9, w - 6, 28);
+    for (let i = 0; i < 10; i++) {
+      ctx.fillStyle = i % 2 === 0 ? '#e11d48' : '#fef08a';
+      ctx.fillRect(sx + 5 + i * 15, sy + 9, 15, 7);
     }
-    // Crimson Steel Curved Coaster Track
-    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 9;
-    ctx.beginPath();
-    for (let i = 0; i <= 40; i++) {
-      const p = i / 40;
-      const tx = sx + 10 + p * (w - 20);
-      const ty = sy + h - 28 - Math.abs(Math.sin(p * Math.PI * 2.5)) * 66;
-      if (i === 0) ctx.moveTo(tx, ty); else ctx.lineTo(tx, ty);
-    }
-    ctx.stroke();
-    ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 4; ctx.stroke();
-    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.stroke();
-    // Animated 3-Car Coaster Train zipping along track!
-    for (let car = 0; car < 3; car++) {
-      const p = ((tick * 0.016 - car * 0.045) % 1 + 1) % 1;
-      const tx = Math.round(sx + 10 + p * (w - 20));
-      const ty = Math.round(sy + h - 28 - Math.abs(Math.sin(p * Math.PI * 2.5)) * 66);
-      ctx.fillStyle = O; ctx.fillRect(tx - 9, ty - 11, 18, 12);
-      ctx.fillStyle = car === 0 ? '#facc15' : (car === 1 ? '#38bdf8' : '#4ade80');
-      ctx.fillRect(tx - 7, ty - 9, 14, 8);
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(tx - 4, ty - 7, 8, 3);
-    }
-    // Boarding Station Sign
-    ctx.fillStyle = O; ctx.fillRect(sx + w / 2 - 66, sy + h - 20, 132, 16);
-    ctx.fillStyle = '#991b1b'; ctx.fillRect(sx + w / 2 - 64, sy + h - 18, 128, 12);
-    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Consolas, monospace'; ctx.textAlign = 'center';
-    ctx.fillText('🎢 TÀU LƯỢN SIÊU TỐC', sx + w / 2, sy + h - 9);
+    // Neon Marquee Signboard
+    ctx.fillStyle = O; ctx.fillRect(sx + 10, sy + 18, w - 20, 17);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 12, sy + 20, w - 24, 13);
+    ctx.fillStyle = blink ? '#fef08a' : '#38bdf8';
+    ctx.font = 'bold 9.5px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('🎢 GA TÀU LƯỢN VÒNG ZONE', sx + w / 2, sy + 30);
+    // Boarding Platform & Red Velvet Queue Rails
+    ctx.fillStyle = O; ctx.fillRect(sx + 6, sy + 40, w - 12, h - 44);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 9, sy + 43, w - 18, h - 50);
+    ctx.fillStyle = '#334155'; ctx.fillRect(sx + 12, sy + 56, w - 24, 24);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 12, sy + 56, w - 24, 3);
+    // Glowing "LÊN TÀU ▲" Sign
+    ctx.fillStyle = '#4ade80'; ctx.font = 'bold 9px Consolas, monospace';
+    ctx.fillText('▶ CLICK ĐỂ LÊN TÀU LƯỢN!', sx + w / 2, sy + 72);
   } else if (st.kind === 'carousel') {
-    // 5x4 tiles = 160x128 px MUSICAL 16-BIT CAROUSEL (NGỰA GỖ)!
-    const w = 5 * S, h = 4 * S;
+    // 7x6 tiles = 224x192 px GRAND ROYAL 2-TIER 3D-DEPTH CAROUSEL (8 HORSES + FAIRY LIGHTS!)
+    const w = 7 * S, h = 6 * S;
     const cx = sx + w / 2;
+    const baseY = sy + h - 28;
+    const blink = Math.floor(tick / 9) % 2;
+
+    // Grand circular shadow & 2-step ornate royal wooden deck
     ctx.fillStyle = 'rgba(15,23,42,0.28)';
-    ctx.beginPath(); ctx.ellipse(cx, sy + h - 10, 68, 18, 0, 0, Math.PI * 2); ctx.fill();
-    // Wooden Platform
-    ctx.fillStyle = O; ctx.fillRect(sx + 14, sy + h - 26, w - 28, 18);
-    ctx.fillStyle = '#b45309'; ctx.fillRect(sx + 17, sy + h - 24, w - 34, 14);
-    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 17, sy + h - 24, w - 34, 3);
-    // Center Golden Column
-    ctx.fillStyle = '#facc15'; ctx.fillRect(cx - 6, sy + 42, 12, 62);
-    ctx.fillStyle = '#fef08a'; ctx.fillRect(cx - 2, sy + 42, 4, 62);
-    // 4 Circling & Bobbing Pixel Horses!
-    const hCols = ['#ffffff', '#fbcfe8', '#bae6fd', '#fde68a'];
-    for (let i = 0; i < 4; i++) {
-      const a = tick * 0.055 + i * (Math.PI / 2);
-      const hx = Math.round(cx + Math.cos(a) * 44);
-      const hy = Math.round(sy + 76 + Math.sin(a) * 10 + Math.sin(tick * 0.18 + i) * 5);
-      ctx.fillStyle = '#facc15'; ctx.fillRect(hx, sy + 42, 2, 54);
-      ctx.fillStyle = O; ctx.fillRect(hx - 9, hy - 7, 18, 13);
-      ctx.fillStyle = hCols[i]; ctx.fillRect(hx - 7, hy - 5, 14, 9);
-      ctx.fillStyle = '#ec4899'; ctx.fillRect(hx - 3, hy - 5, 6, 4);
-    }
-    // Classic Red & Cream Striped Circus Canopy Roof!
-    ctx.fillStyle = O; ctx.fillRect(sx + 6, sy + 14, w - 12, 34);
+    ctx.beginPath(); ctx.ellipse(cx, sy + h - 12, 100, 26, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = O; ctx.beginPath(); ctx.ellipse(cx, baseY + 6, 94, 24, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#92400e'; ctx.beginPath(); ctx.ellipse(cx, baseY + 4, 90, 21, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.ellipse(cx, baseY, 84, 18, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, baseY, 84, 18, 0, 0, Math.PI * 2); ctx.stroke();
+
+    // Helper to draw a detailed 16-bit Pixel Carousel Horse on a brass pole
+    const hCols = ['#ffffff', '#fbcfe8', '#bae6fd', '#fef08a', '#e9d5ff', '#fed7aa', '#bbf7d0', '#fecdd3'];
+    const saddleCols = ['#e11d48', '#2563eb', '#9333ea', '#ea580c'];
+    const drawHorseAt = (i) => {
+      const a = tick * 0.048 + i * (Math.PI / 4);
+      const hx = Math.round(cx + Math.cos(a) * 66);
+      const depth = Math.sin(a); // -1 back .. +1 front
+      const hy = Math.round(baseY - 24 + depth * 14 + Math.sin(tick * 0.16 + i * 1.3) * 7);
+      const facing = Math.sin(a) >= 0 ? -1 : 1;
+      // Brass pole from roof down to platform
+      ctx.fillStyle = '#eab308'; ctx.fillRect(hx - 1, sy + 64, 3, baseY - sy - 58 + Math.round(depth * 14));
+      ctx.fillStyle = '#fef08a'; ctx.fillRect(hx, sy + 64, 1, baseY - sy - 58 + Math.round(depth * 14));
+      // Detailed Pixel Horse Body, Head, Flowing Mane & Saddle!
+      ctx.fillStyle = O; ctx.fillRect(hx - 12, hy - 8, 24, 14);
+      ctx.fillStyle = hCols[i]; ctx.fillRect(hx - 10, hy - 6, 20, 10);
+      // Horse neck & head
+      const headX = facing > 0 ? hx + 7 : hx - 14;
+      ctx.fillStyle = O; ctx.fillRect(headX, hy - 16, 8, 12);
+      ctx.fillStyle = hCols[i]; ctx.fillRect(headX + 1, hy - 14, 6, 9);
+      ctx.fillStyle = '#ec4899'; ctx.fillRect(facing > 0 ? headX - 2 : headX + 6, hy - 14, 3, 8); // colorful mane
+      // Royal saddle & prancing legs
+      ctx.fillStyle = saddleCols[i % 4]; ctx.fillRect(hx - 4, hy - 7, 8, 6);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(hx - 3, hy - 6, 6, 2);
+      ctx.fillStyle = hCols[i]; ctx.fillRect(hx - 8, hy + 4, 3, 6); ctx.fillRect(hx + 5, hy + 4, 3, 6);
+    };
+
+    // 1. Draw BACK horses (behind center mirrored column)
     for (let i = 0; i < 8; i++) {
-      ctx.fillStyle = i % 2 === 0 ? '#e11d48' : '#fef9c3';
-      ctx.fillRect(sx + 9 + i * 18, sy + 17, 18, 28);
+      const a = tick * 0.048 + i * (Math.PI / 4);
+      if (Math.sin(a) < 0) drawHorseAt(i);
     }
-    ctx.fillStyle = '#facc15'; ctx.fillRect(cx - 5, sy + 2, 10, 14);
-    ctx.fillStyle = O; ctx.fillRect(cx - 48, sy + 32, 96, 15);
-    ctx.fillStyle = '#1e1b4b'; ctx.fillRect(cx - 46, sy + 34, 92, 11);
-    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8.5px Consolas, monospace'; ctx.textAlign = 'center';
-    ctx.fillText('🎠 NGỰA GỖ SGU', cx, sy + 42);
+
+    // 2. Central Ornate Mirrored Golden Column
+    ctx.fillStyle = O; ctx.fillRect(cx - 18, sy + 62, 36, baseY - sy - 60);
+    ctx.fillStyle = '#78350f'; ctx.fillRect(cx - 15, sy + 64, 30, baseY - sy - 64);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(cx - 12, sy + 66, 24, baseY - sy - 68);
+    ctx.fillStyle = '#bae6fd'; ctx.fillRect(cx - 8, sy + 72, 16, baseY - sy - 80); // mirror panel
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(cx - 6, sy + 76, 4, 18); // mirror glint
+
+    // 3. Draw FRONT horses (in front of center column!)
+    for (let i = 0; i < 8; i++) {
+      const a = tick * 0.048 + i * (Math.PI / 4);
+      if (Math.sin(a) >= 0) drawHorseAt(i);
+    }
+
+    // 4. Grand 2-Tier Striped Royal Circus Tent Dome + Scalloped Gold Trim + Fairy Bulbs!
+    ctx.fillStyle = O;
+    ctx.beginPath(); ctx.moveTo(cx, sy + 8); ctx.lineTo(sx + w - 8, sy + 66); ctx.lineTo(sx + 8, sy + 66); ctx.closePath(); ctx.fill();
+    for (let i = 0; i < 10; i++) {
+      const x0 = sx + 12 + i * 20;
+      ctx.fillStyle = i % 2 === 0 ? '#e11d48' : '#fef9c3';
+      ctx.beginPath(); ctx.moveTo(cx, sy + 12); ctx.lineTo(x0 + 20, sy + 64); ctx.lineTo(x0, sy + 64); ctx.closePath(); ctx.fill();
+    }
+    // Royal Valance Skirt + Twinkling Fairy Light Garland
+    ctx.fillStyle = O; ctx.fillRect(sx + 6, sy + 62, w - 12, 18);
+    ctx.fillStyle = '#831843'; ctx.fillRect(sx + 9, sy + 65, w - 18, 12);
+    for (let i = 0; i < 12; i++) {
+      ctx.fillStyle = ((i + blink) % 2 === 0) ? '#fef08a' : '#38bdf8';
+      ctx.fillRect(sx + 14 + i * 17, sy + 69, 4, 4);
+    }
+    // Crown Spire & Fluttering Pennant Flag on Top!
+    ctx.fillStyle = '#facc15'; ctx.fillRect(cx - 3, sy - 6, 6, 20);
+    ctx.fillStyle = '#f43f5e';
+    const flagW = 14 + (blink ? 3 : 0);
+    ctx.fillRect(cx + 3, sy - 5, flagW, 7);
+    // Title Banner
+    ctx.fillStyle = O; ctx.fillRect(cx - 60, sy + 44, 120, 16);
+    ctx.fillStyle = '#1e1b4b'; ctx.fillRect(cx - 58, sy + 46, 116, 12);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('🎠 NGỰA GỖ HOÀNG GIA', cx, sy + 55);
   } else if (st.kind === 'popcorn_cart') {
     // 2x2 tiles = 64x64 px Striped Popcorn & Cotton Candy Cart!
     ctx.fillStyle = 'rgba(15,23,42,0.26)'; ctx.fillRect(sx + 6, sy + 52, 52, 8);
@@ -4932,11 +5006,11 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
         } else if (st.kind === 'park_gate') {
           lights.push({ x: sx + 64, y: sy + 36, rad: 96, col: '244,114,182', str: 0.88 });
         } else if (st.kind === 'ferris_wheel') {
-          lights.push({ x: sx + 96, y: sy + 76, rad: 155, col: '250,204,21', str: 0.94 });
-        } else if (st.kind === 'roller_coaster') {
-          lights.push({ x: sx + 160, y: sy + 56, rad: 135, col: '244,63,94', str: 0.86 });
+          lights.push({ x: sx + 128, y: sy + 110, rad: 210, col: '250,204,21', str: 0.96 });
+        } else if (st.kind === 'coaster_station') {
+          lights.push({ x: sx + 80, y: sy + 40, rad: 120, col: '244,63,94', str: 0.9 });
         } else if (st.kind === 'carousel') {
-          lights.push({ x: sx + 80, y: sy + 58, rad: 118, col: '254,240,138', str: 0.92 });
+          lights.push({ x: sx + 112, y: sy + 92, rad: 165, col: '254,240,138', str: 0.95 });
         } else if (st.kind && st.kind.startsWith('booth_')) {
           lights.push({ x: sx + 48, y: sy + 32, rad: 78, col: '254,240,138', str: 0.82 });
         } else if (st.kind === 'exam_hall') {
@@ -7287,7 +7361,7 @@ function interactFront() {
       if (parkGateSt) { warpToZone(95, 24, 27, 'up'); return; }
       const raidSt = z.structures.find(st => st.kind === 'raid_altar' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (raidSt && typeof openCoopRaidModal === 'function') { openCoopRaidModal(); return; }
-      const parkSt = z.structures.find(st => ['ferris_wheel', 'roller_coaster', 'carousel', 'popcorn_cart', 'booth_mole', 'booth_claw', 'booth_wheel', 'booth_shoot'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
+      const parkSt = z.structures.find(st => ['ferris_wheel', 'coaster_station', 'carousel', 'popcorn_cart', 'booth_mole', 'booth_claw', 'booth_wheel', 'booth_shoot'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (parkSt && typeof interactParkAttraction === 'function' && interactParkAttraction(parkSt)) return;
       const propSt = z.structures.find(st => ['fountain', 'bench', 'campfire', 'vending', 'firework', 'waypoint'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (propSt && typeof interactWorldProp === 'function' && interactWorldProp(propSt)) return;
@@ -7396,7 +7470,7 @@ cv.addEventListener('click', e => {
   }
 
   // Detect clicking on SGU Land Rides & Mini-Game Booths!
-  const hitParkRide = z.structures && z.structures.find(st => ['ferris_wheel', 'roller_coaster', 'carousel', 'popcorn_cart', 'booth_mole', 'booth_claw', 'booth_wheel', 'booth_shoot'].includes(st.kind) && gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
+  const hitParkRide = z.structures && z.structures.find(st => ['ferris_wheel', 'coaster_station', 'carousel', 'popcorn_cart', 'booth_mole', 'booth_claw', 'booth_wheel', 'booth_shoot'].includes(st.kind) && gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
   if (hitParkRide && typeof interactParkAttraction === 'function') {
     const tx = hitParkRide.x + Math.floor(hitParkRide.w / 2);
     const ty = hitParkRide.y + hitParkRide.h - 1;
@@ -7915,8 +7989,9 @@ function drawWorld(dt60 = 1) {
     }
   }
 
-  // Layer 3.5: Speed-Boost Pads + Click-to-Walk Planned Route Highlight + Target Zone Frame + Click Ripple!
+  // Layer 3.5: Speed-Boost Pads + Full-Perimeter Park Coaster + Click-to-Walk Planned Route Highlight!
   if (typeof drawBoulevardBoostPads === 'function') drawBoulevardBoostPads(ctx, z, ox, oy, tick, TILE);
+  if (z.isParkZone && typeof drawParkPerimeterCoaster === 'function') drawParkPerimeterCoaster(ctx, z, ox, oy, tick, TILE);
   if (autoPath.steps.length > 0 && autoPath.goal) {
     const col = autoPath.color || '#38bdf8';
     const pulse = 0.55 + 0.35 * Math.sin(tick * 0.2);
@@ -8025,7 +8100,7 @@ function drawWorld(dt60 = 1) {
     }
   });
   if (!pvpPairedHandles.has(profile.handle)) {
-    entities.push({ type: 'hero', y: ridePos ? (ry + 8) : ry });
+    entities.push({ type: 'hero', y: ridePos ? 999 : ry });
   }
   if (typeof updatePetCompanion === 'function') {
     const heroPet = updatePetCompanion('hero', save.activePet, rx, ry, save.dir, moveAnim.active, dt60);
@@ -8229,6 +8304,7 @@ function drawWorld(dt60 = 1) {
   // First-person POV screen splat overlay (Poop / Bánh Mì ~5s fade-out) drawn on top of everything!
   if (typeof drawPovSplatOverlay === 'function') drawPovSplatOverlay(ctx, VIEW_W, VIEW_H, tick);
   if (typeof drawPingRadialWheel === 'function') drawPingRadialWheel(ctx, VIEW_W, VIEW_H, tick);
+  if (typeof drawParkRideHud === 'function') drawParkRideHud(ctx, VIEW_W, VIEW_H, tick);
 }
 
 function updateTimePill() {
@@ -13977,49 +14053,49 @@ function renderBagAuraSection() {
 //  4. 🌦️ Dynamic Weather System (Rain + Splashes, Storm, Snow, Clear)
 // =========================================================================
 
-// 5 Hidden Treasure Chests per 64x36 Zone (30 total! Placed strictly on verified open tiles)
+// 5 Hidden Treasure Chests per 64x36 Zone (30 total! Modest 10-20 Xu + useful study items to prevent coin inflation)
 const ZONE_CHESTS = {
   1: [
-    { id: 'ch_z1_1', x: 44, y: 2,  coins: 45, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
-    { id: 'ch_z1_2', x: 10, y: 25, coins: 50, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
-    { id: 'ch_z1_3', x: 60, y: 2,  coins: 55, item: null,     itemLabel: '' },
-    { id: 'ch_z1_4', x: 60, y: 25, coins: 60, item: 'shield', itemLabel: '1 🛡️ Khiên' },
-    { id: 'ch_z1_5', x: 12, y: 34, coins: 70, item: null,     itemLabel: '' }
+    { id: 'ch_z1_1', x: 44, y: 2,  coins: 10, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
+    { id: 'ch_z1_2', x: 10, y: 25, coins: 12, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
+    { id: 'ch_z1_3', x: 60, y: 2,  coins: 15, item: null,     itemLabel: '' },
+    { id: 'ch_z1_4', x: 60, y: 25, coins: 12, item: 'shield', itemLabel: '1 🛡️ Khiên' },
+    { id: 'ch_z1_5', x: 12, y: 34, coins: 18, item: null,     itemLabel: '' }
   ],
   2: [
-    { id: 'ch_z2_1', x: 45, y: 2,  coins: 50, item: 'shield', itemLabel: '1 🛡️ Khiên' },
-    { id: 'ch_z2_2', x: 10, y: 25, coins: 55, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
-    { id: 'ch_z2_3', x: 60, y: 2,  coins: 60, item: null,     itemLabel: '' },
-    { id: 'ch_z2_4', x: 60, y: 25, coins: 65, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
-    { id: 'ch_z2_5', x: 12, y: 34, coins: 75, item: null,     itemLabel: '' }
+    { id: 'ch_z2_1', x: 45, y: 2,  coins: 12, item: 'shield', itemLabel: '1 🛡️ Khiên' },
+    { id: 'ch_z2_2', x: 10, y: 25, coins: 12, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
+    { id: 'ch_z2_3', x: 60, y: 2,  coins: 15, item: null,     itemLabel: '' },
+    { id: 'ch_z2_4', x: 60, y: 25, coins: 15, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
+    { id: 'ch_z2_5', x: 12, y: 34, coins: 18, item: null,     itemLabel: '' }
   ],
   3: [
-    { id: 'ch_z3_1', x: 45, y: 2,  coins: 55, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
-    { id: 'ch_z3_2', x: 10, y: 25, coins: 60, item: 'shield', itemLabel: '1 🛡️ Khiên' },
-    { id: 'ch_z3_3', x: 60, y: 2,  coins: 65, item: null,     itemLabel: '' },
-    { id: 'ch_z3_4', x: 60, y: 25, coins: 70, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
-    { id: 'ch_z3_5', x: 12, y: 34, coins: 80, item: null,     itemLabel: '' }
+    { id: 'ch_z3_1', x: 45, y: 2,  coins: 12, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
+    { id: 'ch_z3_2', x: 10, y: 25, coins: 15, item: 'shield', itemLabel: '1 🛡️ Khiên' },
+    { id: 'ch_z3_3', x: 60, y: 2,  coins: 18, item: null,     itemLabel: '' },
+    { id: 'ch_z3_4', x: 60, y: 25, coins: 15, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
+    { id: 'ch_z3_5', x: 12, y: 34, coins: 20, item: null,     itemLabel: '' }
   ],
   4: [
-    { id: 'ch_z4_1', x: 45, y: 2,  coins: 60, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
-    { id: 'ch_z4_2', x: 10, y: 25, coins: 65, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
-    { id: 'ch_z4_3', x: 60, y: 2,  coins: 70, item: null,     itemLabel: '' },
-    { id: 'ch_z4_4', x: 60, y: 25, coins: 75, item: 'shield', itemLabel: '1 🛡️ Khiên' },
-    { id: 'ch_z4_5', x: 12, y: 34, coins: 85, item: null,     itemLabel: '' }
+    { id: 'ch_z4_1', x: 45, y: 2,  coins: 15, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
+    { id: 'ch_z4_2', x: 10, y: 25, coins: 15, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
+    { id: 'ch_z4_3', x: 60, y: 2,  coins: 18, item: null,     itemLabel: '' },
+    { id: 'ch_z4_4', x: 60, y: 25, coins: 15, item: 'shield', itemLabel: '1 🛡️ Khiên' },
+    { id: 'ch_z4_5', x: 12, y: 34, coins: 20, item: null,     itemLabel: '' }
   ],
   5: [
-    { id: 'ch_z5_1', x: 45, y: 2,  coins: 65, item: 'shield', itemLabel: '1 🛡️ Khiên' },
-    { id: 'ch_z5_2', x: 10, y: 25, coins: 70, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
-    { id: 'ch_z5_3', x: 60, y: 2,  coins: 75, item: null,     itemLabel: '' },
-    { id: 'ch_z5_4', x: 60, y: 25, coins: 80, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
-    { id: 'ch_z5_5', x: 12, y: 34, coins: 90, item: null,     itemLabel: '' }
+    { id: 'ch_z5_1', x: 45, y: 2,  coins: 15, item: 'shield', itemLabel: '1 🛡️ Khiên' },
+    { id: 'ch_z5_2', x: 10, y: 25, coins: 15, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
+    { id: 'ch_z5_3', x: 60, y: 2,  coins: 18, item: null,     itemLabel: '' },
+    { id: 'ch_z5_4', x: 60, y: 25, coins: 18, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
+    { id: 'ch_z5_5', x: 12, y: 34, coins: 20, item: null,     itemLabel: '' }
   ],
   6: [
-    { id: 'ch_z6_1', x: 45, y: 2,  coins: 75, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
-    { id: 'ch_z6_2', x: 10, y: 25, coins: 80, item: 'shield', itemLabel: '1 🛡️ Khiên' },
-    { id: 'ch_z6_3', x: 60, y: 2,  coins: 85, item: null,     itemLabel: '' },
-    { id: 'ch_z6_4', x: 60, y: 25, coins: 90, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
-    { id: 'ch_z6_5', x: 12, y: 34, coins: 100, item: 'heal',  itemLabel: '1 🧃 Trà Sữa' }
+    { id: 'ch_z6_1', x: 45, y: 2,  coins: 15, item: 'hint',   itemLabel: '1 🔎 Kính Lúp' },
+    { id: 'ch_z6_2', x: 10, y: 25, coins: 18, item: 'shield', itemLabel: '1 🛡️ Khiên' },
+    { id: 'ch_z6_3', x: 60, y: 2,  coins: 20, item: null,     itemLabel: '' },
+    { id: 'ch_z6_4', x: 60, y: 25, coins: 18, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' },
+    { id: 'ch_z6_5', x: 12, y: 34, coins: 20, item: 'heal',   itemLabel: '1 🧃 Trà Sữa' }
   ]
 };
 
@@ -14325,10 +14401,10 @@ function interactWorldProp(st) {
     if (typeof spawnSocialBurst === 'function') spawnSocialBurst((st.x + 1) * 32, (st.y + 1) * 32, ['#38bdf8', '#fef08a', '#ffffff'], 20);
     const roll = Math.random();
     if (roll < 0.35) {
-      save.coins += 30;
+      if (save.items) save.items.hint = (save.items.hint || 0) + 1;
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
-      showZoneToast('⛲✨ PHÉP MÀU ĐÀI PHUN NƯỚC! Bạn ước trúng lộc +30 Xu (lãi +25 Xu)!');
-    } else if (roll < 0.62) {
+      showZoneToast('⛲🔎 PHÉP MÀU ĐÀI PHUN NƯỚC! Nhận ngay +1 Kính Lúp Soi Đáp Án!');
+    } else if (roll < 0.65) {
       if (save.items) save.items.heal = (save.items.heal || 0) + 1;
       if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
       showZoneToast('⛲🧋 ĐIỀU ƯỚC THÀNH HIỆN THỰC! Nhận ngay +1 Trà Sữa May Mắn!');
@@ -14359,11 +14435,10 @@ function interactWorldProp(st) {
     if (now - _lastCampfireAt >= 20000) {
       _lastCampfireAt = now;
       save.xp = (save.xp || 0) + 20;
-      save.coins = (save.coins || 0) + 10;
       recordMapPropInteraction();
       if (typeof persistSave === 'function') persistSave();
       if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
-      showZoneToast('🔥🍡 Nướng kẹo Marshmallow bên lửa trại ấm áp! (+10 Xu, +20 XP)');
+      showZoneToast('🔥🍡 Nướng kẹo Marshmallow bên lửa trại ấm áp! (+20 XP thư giãn)');
     } else {
       if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
       showZoneToast('🔥 Hơ ấm bên lửa trại cùng đồng đội SGU!');
@@ -14956,10 +15031,10 @@ const TITLE_CATALOG = [
 ];
 
 const DAILY_QUEST_DEFS = [
-  { id: 'dq_locate',  type: 'locate',  icon: '🎯', title: 'Giải 2 bài Tô Đen Code Thật',        goal: 2, rewardCoins: 60, rewardXp: 50 },
-  { id: 'dq_cloze',   type: 'cloze',   icon: '🧩', title: 'Giải 2 bài Điền Ô Trống Code',       goal: 2, rewardCoins: 60, rewardXp: 50 },
-  { id: 'dq_explore', type: 'explore', icon: '🎁', title: 'Mở Rương hoặc tương tác 2 điểm trên map', goal: 2, rewardCoins: 55, rewardXp: 45 },
-  { id: 'dq_social',  type: 'social',  icon: '🤝', title: 'Ping / Quăng đồ / Tương tác nhóm',   goal: 2, rewardCoins: 45, rewardXp: 35 }
+  { id: 'dq_locate',  type: 'locate',  icon: '🎯', title: 'Giải 2 bài Tô Đen Code Thật',        goal: 2, rewardCoins: 40, rewardXp: 50 },
+  { id: 'dq_cloze',   type: 'cloze',   icon: '🧩', title: 'Giải 2 bài Điền Ô Trống Code',       goal: 2, rewardCoins: 40, rewardXp: 50 },
+  { id: 'dq_explore', type: 'explore', icon: '🎁', title: 'Mở Rương hoặc tương tác 2 điểm trên map', goal: 2, rewardCoins: 10, rewardXp: 40 },
+  { id: 'dq_social',  type: 'social',  icon: '🤝', title: 'Ping / Quăng đồ / Tương tác nhóm',   goal: 2, rewardCoins: 10, rewardXp: 35 }
 ];
 
 function getTodayDateKey() {
@@ -15782,18 +15857,97 @@ function showArenaInviteBanner(text, btnLabel, onAccept) {
 }
 
 // =========================================================================
-// TECHZONE QUEST — 🎡 SGU LAND AMUSEMENT PARK ENGINE (ZONE 95)
-//  1. Live Rideable Attractions: 🎡 Giant Ferris Wheel, 🎢 Roller Coaster,
-//     🎠 Musical Carousel, 🍿 Popcorn & Cotton Candy Cart!
-//  2. 4 Playable 16-Bit Carnival Mini-Games (earn real Xu!):
-//     - 🔨 Whack-a-Bug (Đập Bug 16-Bit)
-//     - 🕹️ Claw Machine (Máy Gắp Thú Nhồi Bông)
-//     - 🎰 Lucky Spin Wheel (Vòng Quay May Mắn)
-//     - 🎯 Balloon Pop Gallery (Bắn Bóng Bay Công Viên)
+// TECHZONE QUEST — 🎡 SGU LAND AMUSEMENT PARK ENGINE (v0.6.2)
+//  1. FULL-PERIMETER 48x30 ROLLER COASTER looping all the way around SGU Land!
+//  2. Upgraded Giant Ferris Wheel (8x8, 12 gondolas) & Grand Royal Carousel (7x6)
+//     with immersive Ride Experience HUD (Altitude, Speed km/h, Wind Streaks,
+//     Music-Box notes & [K] Photo shortcut)!
+//  3. Anti-Inflation Carnival Mini-Games (NO coin farming — coins come from study!):
+//     - 🔨 Whack-a-Bug (Free Arcade + High Score)
+//     - 🎯 Balloon Pop (Free Arcade + High Score)
+//     - 🕹️ Claw Machine (10 Xu -> Collectible Plushie Shelf + Trà Sữa)
+//     - 🎰 Lucky Wheel (15 Xu -> Study Items, Fireworks & XP)
 // =========================================================================
 
-// Active ride state so the player actually rides ON the Ferris Wheel / Coaster / Carousel!
-let myParkRide = null; // { kind:'ferris_wheel'|'roller_coaster'|'carousel', st, startedAt, durationMs, exitX, exitY }
+// Full-perimeter closed roller coaster loop around Zone 95 (48x30)!
+// Each waypoint: { x, y (in tiles), elev (visual height in px above ground), spd (speed factor) }
+const PARK_COASTER_NODES = [
+  { x: 23.5, y: 4.3,  elev: 10, spd: 0.75 }, // Boarding Station (North Center)
+  { x: 30.0, y: 3.2,  elev: 28, spd: 0.72 }, // Climb East Ridge
+  { x: 38.0, y: 2.3,  elev: 42, spd: 0.68 }, // Peak above Royal Carousel
+  { x: 45.2, y: 3.4,  elev: 34, spd: 1.05 }, // NE Banked Turn
+  { x: 45.8, y: 10.5, elev: 12, spd: 1.55 }, // Thrill Drop 1 (East Side!)
+  { x: 45.8, y: 17.0, elev: 32, spd: 1.00 }, // East Camelback Hill
+  { x: 45.6, y: 23.5, elev: 10, spd: 1.50 }, // Thrill Drop 2 (East Lagoon)
+  { x: 44.5, y: 27.6, elev: 20, spd: 1.15 }, // SE Sweeping Curve
+  { x: 35.0, y: 27.8, elev: 34, spd: 0.95 }, // South Midway Crest
+  { x: 24.0, y: 26.8, elev: 14, spd: 1.45 }, // Dip over Main Entrance!
+  { x: 13.0, y: 27.8, elev: 34, spd: 0.95 }, // SW Camelback Crest
+  { x: 3.4,  y: 27.4, elev: 18, spd: 1.25 }, // SW Sweeping Curve
+  { x: 2.2,  y: 20.5, elev: 10, spd: 1.50 }, // Fast Straight past West Lagoon
+  { x: 2.2,  y: 13.0, elev: 36, spd: 0.85 }, // Climb West Ridge
+  { x: 2.8,  y: 4.5,  elev: 40, spd: 0.90 }, // NW Peak behind Giant Ferris Wheel!
+  { x: 11.5, y: 2.3,  elev: 26, spd: 1.25 }, // Swoop down behind Ferris Wheel
+  { x: 18.0, y: 3.8,  elev: 14, spd: 1.05 }  // Return glide to Station
+];
+
+let _coasterLut = null;
+function ensureCoasterLut() {
+  if (_coasterLut) return _coasterLut;
+  const pts = [];
+  const N = PARK_COASTER_NODES.length;
+  const SUB = 14;
+  // Smooth closed Catmull-Rom spline interpolation around the whole park!
+  const cr = (p0, p1, p2, p3, t) => {
+    const t2 = t * t, t3 = t2 * t;
+    return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
+  };
+  let totalLen = 0;
+  for (let i = 0; i < N; i++) {
+    const a = PARK_COASTER_NODES[(i - 1 + N) % N];
+    const b = PARK_COASTER_NODES[i];
+    const c = PARK_COASTER_NODES[(i + 1) % N];
+    const d = PARK_COASTER_NODES[(i + 2) % N];
+    for (let s = 0; s < SUB; s++) {
+      const t = s / SUB;
+      const x = cr(a.x, b.x, c.x, d.x, t);
+      const y = cr(a.y, b.y, c.y, d.y, t);
+      const elev = Math.max(6, cr(a.elev, b.elev, c.elev, d.elev, t));
+      const spd = Math.max(0.65, Math.min(1.65, b.spd + (c.spd - b.spd) * t));
+      if (pts.length > 0) {
+        const prev = pts[pts.length - 1];
+        totalLen += Math.hypot(x - prev.x, y - prev.y);
+      }
+      pts.push({ x, y, elev, spd, dist: totalLen });
+    }
+  }
+  const first = pts[0], last = pts[pts.length - 1];
+  totalLen += Math.hypot(first.x - last.x, first.y - last.y);
+  _coasterLut = { pts, totalLen };
+  return _coasterLut;
+}
+
+function sampleCoasterAt(u) {
+  const { pts } = ensureCoasterLut();
+  const n = pts.length;
+  const wrapped = ((u % 1) + 1) % 1;
+  const f = wrapped * n;
+  const i0 = Math.floor(f) % n;
+  const i1 = (i0 + 1) % n;
+  const frac = f - Math.floor(f);
+  const p0 = pts[i0], p1 = pts[i1];
+  const x = p0.x + (p1.x - p0.x) * frac;
+  const y = p0.y + (p1.y - p0.y) * frac;
+  const elev = p0.elev + (p1.elev - p0.elev) * frac;
+  const spd = p0.spd + (p1.spd - p0.spd) * frac;
+  const ang = Math.atan2((p1.y - p0.y) * 32 - (p1.elev - p0.elev), (p1.x - p0.x) * 32);
+  return { x, y, elev, spd, ang };
+}
+
+// Continuous background coaster train progress + player ride state
+let _bgCoasterU = 0;
+let _lastCoasterTickMs = Date.now();
+let myParkRide = null; // { kind:'ferris_wheel'|'coaster_station'|'carousel', st, startedAt, durationMs, exitX, exitY, coasterU, lastChimeAt }
 
 function stopParkRide(silent = false) {
   if (!myParkRide) return;
@@ -15804,62 +15958,225 @@ function stopParkRide(silent = false) {
   }
   if (typeof moveAnim !== 'undefined') moveAnim = { active: false, fromX: ex, fromY: ey, toX: ex, toY: ey, t: 0, dur: 140, stepIdx: 0 };
   if (typeof broadcastMyState === 'function') broadcastMyState();
-  if (!silent && typeof showZoneToast === 'function') showZoneToast('🎡 Đã xuống trò chơi — đi khám phá gian hàng khác nhé!');
+  if (!silent && typeof showZoneToast === 'function') showZoneToast('🎡 Đã xuống trò chơi — đi khám phá khu khác nhé!');
 }
 
 function getHeroRideWorldPos(tickNow) {
   if (!myParkRide) return null;
-  const elapsed = Date.now() - myParkRide.startedAt;
+  const now = Date.now();
+  const elapsed = now - myParkRide.startedAt;
+
+  if (myParkRide.kind === 'coaster_station') {
+    // Advance smoothly along the ENTIRE 48x30 park perimeter loop!
+    const dt = Math.min(60, now - (myParkRide.lastStepMs || now));
+    myParkRide.lastStepMs = now;
+    const cur = sampleCoasterAt(myParkRide.coasterU);
+    myParkRide.coasterU += (dt / 1000) * 0.056 * cur.spd;
+    myParkRide.speedKmh = Math.round(48 + cur.spd * 46);
+    myParkRide.altM = Math.round(cur.elev * 0.85);
+    if (cur.spd > 1.35 && now - (myParkRide.lastWhooshAt || 0) > 1500) {
+      myParkRide.lastWhooshAt = now;
+      if (typeof tone === 'function') tone(420, 0.14, 'sawtooth', 0.08, 0, 900);
+    }
+    if (myParkRide.coasterU >= 1.0) {
+      stopParkRide(true);
+      if (typeof save !== 'undefined' && save) { save.xp = (save.xp || 0) + 25; if (typeof persistSave === 'function') persistSave(); }
+      if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+      if (typeof showZoneToast === 'function') showZoneToast('🎢 WOOOHOOO!! Vừa hoàn thành trọn 1 vòng Tàu Lượn quanh SGU Land! (+25 XP)');
+      return null;
+    }
+    const pt = sampleCoasterAt(myParkRide.coasterU);
+    return { rx: pt.x - 0.5, ry: pt.y - pt.elev / 32 - 0.35 };
+  }
+
   if (elapsed >= myParkRide.durationMs) {
     const k = myParkRide.kind;
     stopParkRide(true);
-    if (typeof save !== 'undefined' && save) {
-      save.xp = (save.xp || 0) + (k === 'roller_coaster' ? 20 : 15);
-      if (typeof persistSave === 'function') persistSave();
-    }
+    if (typeof save !== 'undefined' && save) { save.xp = (save.xp || 0) + 20; if (typeof persistSave === 'function') persistSave(); }
     if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
-    if (typeof showZoneToast === 'function') showZoneToast('🎉 Kết thúc chuyến đi cực đã! (+15~20 XP thư giãn!)');
+    if (typeof showZoneToast === 'function') showZoneToast(k === 'ferris_wheel' ? '🎡 Kết thúc vòng Đu Quay ngắm toàn cảnh SGU Land! (+20 XP)' : '🎠 Kết thúc điệu nhạc Ngựa Gỗ Hoàng Gia! (+20 XP)');
     return null;
   }
+
   const st = myParkRide.st;
   if (myParkRide.kind === 'ferris_wheel') {
-    const cx = st.x + 3;
-    const cy = st.y + 2.3;
-    const ang = tickNow * 0.025;
-    return { rx: cx + Math.cos(ang) * 2.15 - 0.5, ry: cy + Math.sin(ang) * 2.15 - 0.3 };
+    // 8x8 Ferris Wheel center (st.x + 4, st.y + 3.4), radius ~3.2 tiles!
+    const cx = st.x + 4.0;
+    const cy = st.y + 3.45;
+    const ang = (elapsed / myParkRide.durationMs) * Math.PI * 2 + Math.PI * 0.5;
+    const gx = cx + Math.cos(ang) * 3.15;
+    const gy = cy + Math.sin(ang) * 3.15;
+    myParkRide.altM = Math.max(3, Math.round((cy + 3.2 - gy) * 7.5));
+    if (Math.random() < 0.06 && typeof spawnSocialBurst === 'function') {
+      spawnSocialBurst(gx * 32, gy * 32, ['#f472b6', '#fef08a', '#38bdf8'], 3);
+    }
+    return { rx: gx - 0.5, ry: gy - 0.35 };
   }
-  if (myParkRide.kind === 'roller_coaster') {
-    const p = ((tickNow * 0.016) % 1);
-    const rx = st.x + 0.5 + p * 8.8;
-    const ry = st.y + 2.2 - Math.abs(Math.sin(p * Math.PI * 2.5)) * 1.85;
-    return { rx, ry };
-  }
+
   if (myParkRide.kind === 'carousel') {
-    const cx = st.x + 2.5, cy = st.y + 2.4;
-    const ang = tickNow * 0.06;
-    return { rx: cx + Math.cos(ang) * 1.45 - 0.5, ry: cy + Math.sin(ang) * 0.65 - 0.4 + Math.sin(tickNow * 0.2) * 0.14 };
+    // 7x6 Grand Royal Carousel center (st.x + 3.5, st.y + 3.4)
+    const cx = st.x + 3.5, cy = st.y + 3.45;
+    const ang = tickNow * 0.055;
+    // Gentle carousel music-box chime every 550ms!
+    if (now - (myParkRide.lastChimeAt || 0) > 550) {
+      myParkRide.lastChimeAt = now;
+      const notes = [523, 659, 784, 1046, 880, 784, 659, 587];
+      const nIdx = Math.floor(elapsed / 550) % notes.length;
+      if (typeof tone === 'function') tone(notes[nIdx], 0.14, 'triangle', 0.08, 0, 1800);
+    }
+    const hx = cx + Math.cos(ang) * 2.1;
+    const hy = cy + Math.sin(ang) * 0.72 + Math.sin(tickNow * 0.18) * 0.18;
+    return { rx: hx - 0.5, ry: hy - 0.55 };
   }
   return null;
 }
 
+// Draw the FULL-PERIMETER 48x30 Elevated Roller Coaster Track + 4-Car Train!
+function drawParkPerimeterCoaster(ctx, z, ox, oy, tickNow, TILE = 32) {
+  if (!z || !z.isParkZone) return;
+  const { pts } = ensureCoasterLut();
+  const now = Date.now();
+  const dt = Math.min(60, now - _lastCoasterTickMs);
+  _lastCoasterTickMs = now;
+  const curBg = sampleCoasterAt(_bgCoasterU);
+  _bgCoasterU = (_bgCoasterU + (dt / 1000) * 0.044 * curBg.spd) % 1;
+
+  ctx.save();
+  // 1. Steel support trestles every 5th spline sample
+  for (let i = 0; i < pts.length; i += 5) {
+    const p = pts[i];
+    const sx = Math.round(p.x * TILE - ox);
+    const groundY = Math.round(p.y * TILE - oy);
+    const topY = Math.round(groundY - p.elev);
+    if (sx < -60 || sx > 830 || groundY < -80 || topY > 560) continue;
+    // Shadow base
+    ctx.fillStyle = 'rgba(15,23,42,0.22)';
+    ctx.fillRect(sx - 6, groundY - 2, 12, 4);
+    // Steel column & cross brace
+    ctx.fillStyle = '#334155'; ctx.fillRect(sx - 3, topY, 6, groundY - topY);
+    ctx.fillStyle = '#94a3b8'; ctx.fillRect(sx - 1, topY, 2, groundY - topY);
+    if (groundY - topY > 18) {
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(sx - 5, topY + Math.floor((groundY - topY) * 0.5), 10, 2);
+    }
+  }
+
+  // 2. Continuous Sweeping Double-Rail Crimson & Gold Coaster Track!
+  const traceTrack = (yShift) => {
+    ctx.beginPath();
+    for (let i = 0; i <= pts.length; i++) {
+      const p = pts[i % pts.length];
+      const sx = p.x * TILE - ox;
+      const sy = p.y * TILE - oy - p.elev + yShift;
+      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    }
+    ctx.closePath();
+  };
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 10; traceTrack(0); ctx.stroke();
+  ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 6;  traceTrack(0); ctx.stroke();
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;  traceTrack(-2); ctx.stroke();
+
+  // Twinkling neon rim bulbs along track
+  const blink = Math.floor(tickNow / 8) % 3;
+  for (let i = 0; i < pts.length; i += 7) {
+    const p = pts[i];
+    const sx = Math.round(p.x * TILE - ox);
+    const sy = Math.round(p.y * TILE - oy - p.elev);
+    if (sx < -20 || sx > 790 || sy < -20 || sy > 500) continue;
+    ctx.fillStyle = (i % 3 === blink) ? '#ffffff' : '#fef08a';
+    ctx.fillRect(sx - 1, sy - 4, 3, 3);
+  }
+
+  // 3. Draw 4-Car Animated Coaster Train (tracks player ride U if riding, else ambient train!)
+  const leadU = (myParkRide && myParkRide.kind === 'coaster_station') ? myParkRide.coasterU : _bgCoasterU;
+  const carCols = ['#facc15', '#38bdf8', '#f472b6', '#4ade80'];
+  for (let car = 3; car >= 0; car--) {
+    const u = leadU - car * 0.013;
+    const pt = sampleCoasterAt(u);
+    const sx = Math.round(pt.x * TILE - ox);
+    const sy = Math.round(pt.y * TILE - oy - pt.elev);
+    if (sx < -40 || sx > 810 || sy < -40 || sy > 520) continue;
+    ctx.save();
+    ctx.translate(sx, sy - 4);
+    ctx.rotate(Math.max(-0.55, Math.min(0.55, Math.sin(pt.ang) * 0.45)));
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(-11, -9, 22, 14);
+    ctx.fillStyle = carCols[car]; ctx.fillRect(-9, -7, 18, 10);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(-6, -5, 12, 3);
+    // Wheels
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(-8, 3, 4, 3); ctx.fillRect(4, 3, 4, 3);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+// Immersive Ride Experience HUD Banner + Speed Wind Streaks when riding!
+function drawParkRideHud(ctx, VIEW_W, VIEW_H, tickNow) {
+  if (!myParkRide) return;
+  ctx.save();
+
+  // Dynamic thrill wind streaks during fast Roller Coaster drops!
+  if (myParkRide.kind === 'coaster_station' && (myParkRide.speedKmh || 0) > 85) {
+    ctx.strokeStyle = 'rgba(254, 249, 195, 0.45)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 8; i++) {
+      const lx = ((tickNow * 19 + i * 113) % (VIEW_W + 80)) - 40;
+      const ly = 60 + ((i * 57) % (VIEW_H - 120));
+      ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx - 44, ly); ctx.stroke();
+    }
+  }
+
+  const elapsed = Date.now() - myParkRide.startedAt;
+  const pct = myParkRide.kind === 'coaster_station'
+    ? Math.min(1, myParkRide.coasterU || 0)
+    : Math.min(1, elapsed / myParkRide.durationMs);
+
+  let label = '';
+  if (myParkRide.kind === 'coaster_station') {
+    label = `🎢 TÀU LƯỢN VÒNG QUANH SGU LAND • ⚡ ${myParkRide.speedKmh || 72} km/h • 📏 Cao ${myParkRide.altM || 15}m`;
+  } else if (myParkRide.kind === 'ferris_wheel') {
+    label = `🎡 ĐU QUAY KHỔNG LỒ • 📏 Độ cao: ${myParkRide.altM || 18}m • Ngắm toàn cảnh SGU Land!`;
+  } else {
+    label = `🎠 VÒNG XOAY NGỰA GỖ HOÀNG GIA • ♪ Nhạc hộp cổ tích ♫`;
+  }
+
+  const bw = 520, bh = 42;
+  const bx = Math.round((VIEW_W - bw) / 2), by = 52;
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.90)'; ctx.fillRect(bx, by, bw, bh);
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.5; ctx.strokeRect(bx, by, bw, bh);
+  ctx.fillStyle = '#fef08a'; ctx.font = 'bold 11px Consolas, monospace'; ctx.textAlign = 'center';
+  ctx.fillText(label, Math.round(VIEW_W / 2), by + 16);
+
+  // Progress bar
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(bx + 16, by + 23, bw - 32, 6);
+  ctx.fillStyle = '#ec4899'; ctx.fillRect(bx + 16, by + 23, Math.round((bw - 32) * pct), 6);
+  ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 9px Segoe UI, sans-serif';
+  ctx.fillText('Bấm [K] 📸 Chụp Ảnh Kỷ Niệm ngay trên trò chơi  •  Bấm [WASD] để xuống sớm', Math.round(VIEW_W / 2), by + 38);
+  ctx.restore();
+}
+
 function interactParkAttraction(st) {
   if (!st) return false;
-  if (st.kind === 'ferris_wheel' || st.kind === 'roller_coaster' || st.kind === 'carousel') {
+  if (st.kind === 'ferris_wheel' || st.kind === 'coaster_station' || st.kind === 'carousel') {
     if (typeof clearAutoPath === 'function') clearAutoPath();
     myParkRide = {
       kind: st.kind,
       st,
       startedAt: Date.now(),
-      durationMs: st.kind === 'roller_coaster' ? 8500 : 10000,
+      lastStepMs: Date.now(),
+      coasterU: 0,
+      speedKmh: 65,
+      altM: 12,
+      durationMs: st.kind === 'ferris_wheel' ? 14000 : 10000,
       exitX: st.x + Math.floor(st.w / 2),
       exitY: st.y + st.h
     };
     if (typeof recordMapPropInteraction === 'function') recordMapPropInteraction();
     if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
     const names = {
-      ferris_wheel: '🎡 Đang ngồi Vòng Đu Quay Khổng Lồ ngắm toàn cảnh SGU Land! (Bấm WASD để xuống sớm)',
-      roller_coaster: '🎢 WOOOHOOO!! Đang lao vút trên Tàu Lượn Siêu Tốc! (Bấm WASD để xuống sớm)',
-      carousel: '🎠 Đang quay vòng êm ái trên Vòng Xoay Ngựa Gỗ cổ tích! (Bấm WASD để xuống sớm)'
+      ferris_wheel: '🎡 Đã lên cabin VIP Đu Quay Khổng Lồ! Ngắm toàn cảnh SGU Land (bấm K chụp ảnh nhé!)',
+      coaster_station: '🎢 BÁM CHẮC NÀO!! Tàu Lượn Siêu Tốc xuất phát chạy 1 vòng QUANH TOÀN BỘ SGU LAND!',
+      carousel: '🎠 Đã lên lưng Ngựa Gỗ Hoàng Gia! Nghe nhạc hộp cổ tích xoay vòng cực chill!'
     };
     if (typeof showZoneToast === 'function') showZoneToast(names[st.kind]);
     return true;
@@ -15889,11 +16206,17 @@ function interactParkAttraction(st) {
 }
 
 // =========================================================================
-// UNIFIED CARNIVAL MINI-GAME CONTROLLER (#modal-park-game)
+// UNIFIED CARNIVAL MINI-GAME CONTROLLER (ANTI-INFLATION: FUN, RECORDS & ITEMS!)
 // =========================================================================
 let _parkGameTimer = null;
 let _parkGameRaf = null;
 let _activeParkGame = null;
+
+function ensureSaveParkRecords() {
+  if (typeof save === 'undefined' || !save) return;
+  if (!save.parkRecords || typeof save.parkRecords !== 'object') save.parkRecords = { mole: 0, shoot: 0 };
+  if (!Array.isArray(save.plushies)) save.plushies = [];
+}
 
 function closeParkMiniGame() {
   clearInterval(_parkGameTimer); _parkGameTimer = null;
@@ -15904,14 +16227,15 @@ function closeParkMiniGame() {
 
 function openParkMiniGame(kind) {
   closeParkMiniGame();
+  ensureSaveParkRecords();
   _activeParkGame = kind;
   if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
   const titleEl = document.getElementById('park-game-title');
   const titles = {
-    mole:  '🔨 Đập Bug 16-Bit (Whack-a-Bug Carnival)',
-    claw:  '🕹️ Máy Gắp Thú Nhồi Bông SGU (15 Xu/lượt)',
-    wheel: '🎰 Vòng Quay May Mắn Công Viên (20 Xu/lượt)',
-    shoot: '🎯 Bắn Bóng Bay Hội Chợ (Balloon Pop!)'
+    mole:  '🔨 Đập Bug 16-Bit (Giải Trí • Kỷ Lục Cá Nhân)',
+    claw:  '🕹️ Máy Gắp Thú Nhồi Bông Sưu Tầm (10 Xu/lượt)',
+    wheel: '🎰 Vòng Quay Vật Phẩm & Pháo Hoa (15 Xu/lượt)',
+    shoot: '🎯 Bắn Bóng Bay Hội Chợ (Giải Trí • Kỷ Lục Cá Nhân)'
   };
   if (titleEl) titleEl.textContent = titles[kind] || '🎪 Trò Chơi Công Viên';
   if (typeof openModal === 'function') openModal('modal-park-game');
@@ -15922,17 +16246,17 @@ function openParkMiniGame(kind) {
 }
 
 // -------------------------------------------------------------------------
-// MINI-GAME 1: 🔨 ĐẬP BUG 16-BIT (WHACK-A-BUG — 20s ARCADE!)
+// MINI-GAME 1: 🔨 ĐẬP BUG 16-BIT (FREE FUN ARCADE + HIGH SCORE — NO COIN FARMING!)
 // -------------------------------------------------------------------------
 function startWhackABugGame() {
+  ensureSaveParkRecords();
   const box = document.getElementById('park-game-body');
   if (!box) return;
   let score = 0, timeLeft = 20, activeHoles = new Array(9).fill(null);
 
   box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:7px 10px;background:#fefce8;border:2px solid var(--ink);border-radius:10px;font-weight:900;font-size:0.86rem;">
-      <span>🏆 Điểm: <span id="mole-score" style="color:#16a34a;">0</span></span>
-      <span>🐛 +10đ • 👑 +30đ • 💣 -15đ</span>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:7px 10px;background:#fefce8;border:2px solid var(--ink);border-radius:10px;font-weight:900;font-size:0.84rem;">
+      <span>🏆 Điểm: <span id="mole-score" style="color:#16a34a;">0</span> (Kỷ lục: ${save.parkRecords.mole || 0})</span>
       <span class="btl-timer-pill" id="mole-timer">⏱️ 20s</span>
     </div>
     <div id="mole-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:340px;margin:0 auto 10px;">
@@ -15940,7 +16264,7 @@ function startWhackABugGame() {
         <button type="button" id="mole-h-${i}" style="height:82px;border:3px solid #17152e;border-radius:14px;background:radial-gradient(circle,#334155,#0f172a);font-size:2rem;cursor:pointer;box-shadow:0 4px 0 #17152e;transition:transform 0.06s;" data-idx="${i}">🕳️</button>
       `).join('')}
     </div>
-    <div id="mole-result" style="text-align:center;font-weight:800;font-size:0.84rem;min-height:24px;">Đập thật nhanh các con Bug trồi lên — né 💣 Bom nhé!</div>
+    <div id="mole-result" style="text-align:center;font-weight:800;font-size:0.82rem;min-height:24px;">Miễn phí xả stress • 🐛 +10đ • 👑 +30đ • Né 💣 Bom (-15đ)!</div>
   `;
 
   const spawnTick = () => {
@@ -15991,14 +16315,14 @@ function startWhackABugGame() {
     }
     if (timeLeft <= 0) {
       clearInterval(_parkGameTimer); _parkGameTimer = null;
-      const rewardXu = Math.min(95, Math.max(10, Math.round(score * 0.45)));
-      save.coins = (save.coins || 0) + rewardXu;
-      save.xp = (save.xp || 0) + 25;
+      const isNewRec = score > (save.parkRecords.mole || 0);
+      if (isNewRec) save.parkRecords.mole = score;
+      save.xp = (save.xp || 0) + 15;
       if (typeof persistSave === 'function') persistSave();
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
-      if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
+      if (isNewRec && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
       const res = document.getElementById('mole-result');
-      if (res) res.innerHTML = `<div style="padding:9px;background:#dcfce7;border:2px solid #16a34a;border-radius:10px;color:#14532d;">🎉 HẾT GIỜ! Tổng điểm: <strong>${score}đ</strong> → Đổi thưởng <strong>+${rewardXu} Xu &amp; +25 XP</strong>!<br><button type="button" class="c-btn sm mint" style="margin-top:7px;" onclick="startWhackABugGame()">🔁 Chơi Lại!</button></div>`;
+      if (res) res.innerHTML = `<div style="padding:9px;background:#dcfce7;border:2px solid #16a34a;border-radius:10px;color:#14532d;">🎉 HẾT GIỜ! Điểm: <strong>${score}đ</strong> ${isNewRec ? '🏆 KỶ LỤC MỚI!' : `(Kỷ lục: ${save.parkRecords.mole}đ)`} • +15 XP thư giãn!<br><button type="button" class="c-btn sm mint" style="margin-top:7px;" onclick="startWhackABugGame()">🔁 Chơi Lại!</button></div>`;
       return;
     }
     spawnTick();
@@ -16006,37 +16330,46 @@ function startWhackABugGame() {
 }
 
 // -------------------------------------------------------------------------
-// MINI-GAME 2: 🕹️ MÁY GẮP THÚ NHỒI BÔNG 16-BIT (CLAW MACHINE!)
+// MINI-GAME 2: 🕹️ MÁY GẮP THÚ NHỒI BÔNG SƯU TẦM (10 XU -> PLUSHIES & TRÀ SỮA!)
 // -------------------------------------------------------------------------
 function startClawMachineGame() {
+  ensureSaveParkRecords();
   const box = document.getElementById('park-game-body');
   if (!box) return;
 
   const prizes = [
-    { x: 54,  icon: '🐻', name: 'Gấu Bông SGU',    coins: 25,  col: '#d97706' },
-    { x: 118, icon: '🐱', name: 'Mèo Bông Trắng',  coins: 35,  col: '#f472b6' },
-    { x: 184, icon: '🧋', name: 'Trà Sữa Khổng Lồ', coins: 15, item: 'heal', col: '#ec4899' },
-    { x: 252, icon: '🦄', name: 'Kỳ Lân Neon',     coins: 55,  col: '#a855f7' },
-    { x: 320, icon: '💎', name: 'Pha Lê 3NF',      coins: 90,  col: '#38bdf8' },
-    { x: 386, icon: '👑', name: 'Vương Miện Vàng', coins: 140, col: '#facc15' }
+    { id: 'bear',    x: 54,  icon: '🐻', name: 'Gấu Bông SGU',     col: '#d97706' },
+    { id: 'cat',     x: 118, icon: '🐱', name: 'Mèo Bông Trắng',   col: '#f472b6' },
+    { id: 'boba',    x: 184, icon: '🧋', name: 'Trà Sữa (+1 🧃)',  item: 'heal', col: '#ec4899' },
+    { id: 'unicorn', x: 252, icon: '🦄', name: 'Kỳ Lân Neon',      col: '#a855f7' },
+    { id: 'dragon',  x: 320, icon: '🐉', name: 'Rồng Nhồi Bông',   col: '#38bdf8' },
+    { id: 'trophy',  x: 386, icon: '🏆', name: 'Cúp Bông Tuần 15', col: '#facc15' }
   ];
 
-  let clawX = 70, clawY = 32, clawDir = 1, state = 'idle'; // idle | drop | lift | done
-  let caught = null;
+  let clawX = 70, clawY = 32, clawDir = 1, state = 'idle', caught = null;
+
+  const renderShelf = () => {
+    const sh = document.getElementById('claw-shelf');
+    if (!sh) return;
+    sh.innerHTML = `🧸 Bộ sưu tập gắp được (${save.plushies.length}/${prizes.length}): ` +
+      prizes.map(p => `<span style="opacity:${save.plushies.includes(p.id) ? 1 : 0.25};font-size:1.1rem;" title="${p.name}">${p.icon}</span>`).join(' ');
+  };
 
   box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:6px 10px;background:#fefce8;border:2px solid var(--ink);border-radius:9px;font-size:0.82rem;font-weight:900;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding:6px 10px;background:#fefce8;border:2px solid var(--ink);border-radius:9px;font-size:0.82rem;font-weight:900;">
       <span>💰 Ví: <span id="claw-coins" style="color:#b45309;">${save.coins || 0} Xu</span></span>
-      <span>Phí: <strong>15 Xu / lượt gắp</strong> • Canh chuẩn để rinh 👑 +140 Xu!</span>
+      <span>Phí gắp: <strong>10 Xu/lượt</strong> • Sưu tầm trọn bộ 6 thú bông!</span>
     </div>
-    <canvas id="clawCanvas" width="440" height="230" style="width:100%;max-width:440px;display:block;margin:0 auto 10px;border:3px solid #17152e;border-radius:12px;background:#0f172a;image-rendering:pixelated;"></canvas>
-    <div id="claw-msg" style="text-align:center;font-weight:800;font-size:0.84rem;margin-bottom:9px;min-height:22px;">Di chuyển cần gắp hoặc canh đúng lúc cần chạy qua thú rồi bấm THẢ GẮP!</div>
+    <div id="claw-shelf" style="text-align:center;font-size:0.78rem;font-weight:800;margin-bottom:7px;padding:4px 8px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:8px;"></div>
+    <canvas id="clawCanvas" width="440" height="225" style="width:100%;max-width:440px;display:block;margin:0 auto 9px;border:3px solid #17152e;border-radius:12px;background:#0f172a;image-rendering:pixelated;"></canvas>
+    <div id="claw-msg" style="text-align:center;font-weight:800;font-size:0.82rem;margin-bottom:8px;min-height:22px;">Canh đúng lúc cần gắp đi qua thú bông rồi bấm THẢ GẮP!</div>
     <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
       <button type="button" class="c-btn sm white" id="claw-left">◀ Trái</button>
-      <button type="button" class="c-btn coral" id="claw-drop" style="padding:7px 20px;">⬇️ THẢ GẮP! (15 Xu)</button>
+      <button type="button" class="c-btn coral" id="claw-drop" style="padding:7px 20px;">⬇️ THẢ GẮP! (10 Xu)</button>
       <button type="button" class="c-btn sm white" id="claw-right">Phải ▶</button>
     </div>
   `;
+  renderShelf();
 
   const cvC = document.getElementById('clawCanvas');
   const g = cvC.getContext('2d');
@@ -16045,17 +16378,15 @@ function startClawMachineGame() {
   document.getElementById('claw-right').onclick = () => { if (state === 'idle') clawX = Math.min(404, clawX + 24); };
   document.getElementById('claw-drop').onclick = () => {
     if (state !== 'idle') return;
-    if ((save.coins || 0) < 15) {
+    if ((save.coins || 0) < 10) {
       if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
-      document.getElementById('claw-msg').textContent = '⚠️ Bạn cần 15 Xu để thả cần gắp nhé!';
+      document.getElementById('claw-msg').textContent = '⚠️ Bạn cần 10 Xu để chơi gắp thú (hãy ôn bài để kiếm Xu nhé)!';
       return;
     }
-    save.coins -= 15;
+    save.coins -= 10;
     if (typeof persistSave === 'function') persistSave();
-    const cc = document.getElementById('claw-coins');
-    if (cc) cc.textContent = `${save.coins} Xu`;
-    state = 'drop';
-    caught = null;
+    document.getElementById('claw-coins').textContent = `${save.coins} Xu`;
+    state = 'drop'; caught = null;
     if (typeof SFX !== 'undefined' && SFX.door) SFX.door();
   };
 
@@ -16067,43 +16398,37 @@ function startClawMachineGame() {
       if (clawX <= 36) clawDir = 1;
     } else if (state === 'drop') {
       clawY += 4.2;
-      if (clawY >= 172) {
-        // Check closest prize within 24px!
+      if (clawY >= 168) {
         const hit = prizes.find(p => Math.abs(p.x - clawX) <= 22);
-        if (hit && Math.random() < (hit.coins >= 90 ? 0.62 : 0.86)) {
-          caught = hit;
-        }
+        if (hit && Math.random() < 0.78) caught = hit;
         state = 'lift';
       }
     } else if (state === 'lift') {
       clawY -= 3.6;
       if (clawY <= 32) {
-        clawY = 32;
-        state = 'idle';
+        clawY = 32; state = 'idle';
         const msg = document.getElementById('claw-msg');
         if (caught) {
-          save.coins = (save.coins || 0) + caught.coins;
+          const isNew = !save.plushies.includes(caught.id);
+          if (isNew) save.plushies.push(caught.id);
           if (caught.item && save.items) save.items[caught.item] = (save.items[caught.item] || 0) + 1;
           save.xp = (save.xp || 0) + 20;
           if (typeof persistSave === 'function') persistSave();
+          renderShelf();
           if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
-          if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
-          if (msg) msg.innerHTML = `<span style="color:#15803d;">🎉 GẮP TRÚNG ${caught.icon} <strong>${caught.name}</strong>! (+${caught.coins} Xu${caught.item ? ' + 1 🧃 Trà Sữa' : ''})</span>`;
-          const cc = document.getElementById('claw-coins');
-          if (cc) cc.textContent = `${save.coins} Xu`;
+          if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 22);
+          if (msg) msg.innerHTML = `<span style="color:#15803d;">🎉 GẮP TRÚNG ${caught.icon} <strong>${caught.name}</strong>! ${isNew ? '✨ MỚI VÀO TỦ SƯU TẦM!' : '(+20 XP)'}</span>`;
         } else {
           if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
-          if (msg) msg.innerHTML = `<span style="color:#be123c;">😅 Tuột mất tiêu rồi! Canh chuẩn giữa thú rồi thả gắp lại nhé!</span>`;
+          if (msg) msg.innerHTML = `<span style="color:#be123c;">😅 Tuột tay mất tiêu rồi! Thử canh lại nhé!</span>`;
         }
         caught = null;
       }
     }
 
-    // Draw Cabinet
-    g.fillStyle = '#0f172a'; g.fillRect(0, 0, 440, 230);
-    g.fillStyle = '#1e293b'; g.fillRect(10, 10, 420, 12); // Top rail
-    g.fillStyle = '#334155'; g.fillRect(0, 194, 440, 36); // Plushie floor
-    // Rope + Claw head
+    g.fillStyle = '#0f172a'; g.fillRect(0, 0, 440, 225);
+    g.fillStyle = '#1e293b'; g.fillRect(10, 10, 420, 12);
+    g.fillStyle = '#334155'; g.fillRect(0, 190, 440, 35);
     g.strokeStyle = '#94a3b8'; g.lineWidth = 3;
     g.beginPath(); g.moveTo(clawX, 16); g.lineTo(clawX, clawY); g.stroke();
     g.fillStyle = '#facc15'; g.fillRect(clawX - 10, clawY - 4, 20, 8);
@@ -16114,19 +16439,14 @@ function startClawMachineGame() {
     g.moveTo(clawX + 8, clawY + 4); g.lineTo(clawX + spread, clawY + 18); g.lineTo(clawX + 6, clawY + 26);
     g.stroke();
 
-    // Draw prizes on floor (or lifted in claw!)
     prizes.forEach(p => {
-      const py = (caught === p && state === 'lift') ? (clawY + 26) : 186;
+      const py = (caught === p && state === 'lift') ? (clawY + 26) : 182;
       const px = (caught === p && state === 'lift') ? clawX : p.x;
       g.fillStyle = p.col; g.globalAlpha = 0.28;
       g.beginPath(); g.arc(px, py - 6, 18, 0, Math.PI * 2); g.fill();
       g.globalAlpha = 1;
       g.font = '26px Segoe UI'; g.textAlign = 'center';
       g.fillText(p.icon, px, py + 2);
-      if (caught !== p) {
-        g.fillStyle = '#fef08a'; g.font = 'bold 9px Consolas, monospace';
-        g.fillText(`${p.coins}Xu`, px, 214);
-      }
     });
     _parkGameRaf = requestAnimationFrame(loop);
   };
@@ -16134,21 +16454,21 @@ function startClawMachineGame() {
 }
 
 // -------------------------------------------------------------------------
-// MINI-GAME 3: 🎰 VÒNG QUAY MAY MẮN SGU (LUCKY SPIN WHEEL!)
+// MINI-GAME 3: 🎰 VÒNG QUAY VẬT PHẨM & PHÁO HOA (15 XU — NO COIN INFLATION!)
 // -------------------------------------------------------------------------
 function startLuckyWheelGame() {
   const box = document.getElementById('park-game-body');
   if (!box) return;
 
   const wedges = [
-    { label: '+10 Xu',      col: '#64748b', coins: 10 },
-    { label: '+35 Xu',      col: '#2563eb', coins: 35 },
-    { label: '🧋 Trà Sữa',  col: '#ec4899', item: 'heal', coins: 5 },
-    { label: '+65 Xu',      col: '#16a34a', coins: 65 },
-    { label: '✨ +40 XP',   col: '#7c3aed', xp: 40, coins: 0 },
-    { label: '🔎 Kính Lúp', col: '#0284c7', item: 'hint', coins: 5 },
-    { label: '💰 +130 Xu!', col: '#eab308', coins: 130 },
-    { label: '🛡️ Khiên',    col: '#ea580c', item: 'shield', coins: 5 }
+    { label: '🧋 Trà Sữa',   col: '#ec4899', item: 'heal' },
+    { label: '✨ +30 XP',    col: '#7c3aed', xp: 30 },
+    { label: '🔎 Kính Lúp',  col: '#0284c7', item: 'hint' },
+    { label: '🎆 Pháo Hoa!', col: '#e11d48', firework: true, xp: 20 },
+    { label: '🛡️ Khiên',     col: '#ea580c', item: 'shield' },
+    { label: '🎟️ Hoàn 15Xu', col: '#16a34a', coins: 15 },
+    { label: '🍿 +45 XP',    col: '#eab308', xp: 45 },
+    { label: '🧋 x2 Trà Sữa',col: '#2563eb', item: 'heal', qty: 2 }
   ];
 
   let angle = 0, vel = 0, spinning = false;
@@ -16156,12 +16476,12 @@ function startLuckyWheelGame() {
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:6px 10px;background:#fefce8;border:2px solid var(--ink);border-radius:9px;font-size:0.82rem;font-weight:900;">
       <span>💰 Ví: <span id="wheel-coins" style="color:#b45309;">${save.coins || 0} Xu</span></span>
-      <span>Phí quay: <strong>20 Xu / lượt</strong> • Trúng tới <strong>💰 +130 Xu!</strong></span>
+      <span>Phí quay: <strong>15 Xu / lượt</strong> • Săn vật phẩm ôn thi &amp; pháo hoa!</span>
     </div>
     <canvas id="wheelCanvas" width="280" height="280" style="width:250px;height:250px;display:block;margin:0 auto 10px;"></canvas>
-    <div id="wheel-msg" style="text-align:center;font-weight:900;font-size:0.86rem;margin-bottom:9px;min-height:22px;">Bấm QUAY NGAY để thử nhân phẩm Tuần 15!</div>
+    <div id="wheel-msg" style="text-align:center;font-weight:900;font-size:0.86rem;margin-bottom:9px;min-height:22px;">Quay thử vận may lấy Trà Sữa, Kính Lúp, Khiên &amp; Pháo Hoa!</div>
     <div style="text-align:center;">
-      <button type="button" class="c-btn" id="wheel-spin-btn" style="background:#facc15;color:#17152e;font-size:0.95rem;padding:8px 24px;">🎰 QUAY NGAY! (20 Xu)</button>
+      <button type="button" class="c-btn" id="wheel-spin-btn" style="background:#facc15;color:#17152e;font-size:0.95rem;padding:8px 24px;">🎰 QUAY NGAY! (15 Xu)</button>
     </div>
   `;
 
@@ -16170,12 +16490,12 @@ function startLuckyWheelGame() {
 
   document.getElementById('wheel-spin-btn').onclick = () => {
     if (spinning) return;
-    if ((save.coins || 0) < 20) {
+    if ((save.coins || 0) < 15) {
       if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
-      document.getElementById('wheel-msg').textContent = '⚠️ Bạn cần 20 Xu để quay Vòng Quay May Mắn!';
+      document.getElementById('wheel-msg').textContent = '⚠️ Bạn cần 15 Xu để quay (hãy ôn bài để kiếm Xu nhé)!';
       return;
     }
-    save.coins -= 20;
+    save.coins -= 15;
     if (typeof persistSave === 'function') persistSave();
     document.getElementById('wheel-coins').textContent = `${save.coins} Xu`;
     vel = 0.34 + Math.random() * 0.22;
@@ -16187,23 +16507,22 @@ function startLuckyWheelGame() {
   const drawWheel = () => {
     if (_activeParkGame !== 'wheel') return;
     if (spinning) {
-      angle += vel;
-      vel *= 0.985;
+      angle += vel; vel *= 0.985;
       const seg = Math.floor((((Math.PI * 1.5 - angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / (Math.PI * 2 / wedges.length));
-      if (seg !== lastSeg) {
-        lastSeg = seg;
-        if (typeof SFX !== 'undefined' && SFX.blip) SFX.blip(520 + seg * 40);
-      }
+      if (seg !== lastSeg) { lastSeg = seg; if (typeof SFX !== 'undefined' && SFX.blip) SFX.blip(520 + seg * 40); }
       if (vel < 0.003) {
         spinning = false;
         const win = wedges[seg % wedges.length];
         if (win.coins) save.coins = (save.coins || 0) + win.coins;
         if (win.xp) save.xp = (save.xp || 0) + win.xp;
-        if (win.item && save.items) save.items[win.item] = (save.items[win.item] || 0) + 1;
+        if (win.item && save.items) save.items[win.item] = (save.items[win.item] || 0) + (win.qty || 1);
+        if (win.firework && typeof launchMapFireworkShow === 'function') {
+          launchMapFireworkShow(save.px * 32 + 16, save.py * 32, save.zoneId, true);
+        }
         if (typeof persistSave === 'function') persistSave();
         document.getElementById('wheel-coins').textContent = `${save.coins} Xu`;
         if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
-        if (win.coins >= 65 && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 30);
+        if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 22);
         document.getElementById('wheel-msg').innerHTML = `<span style="color:#15803d;">🎉 TRÚNG THƯỞNG: <strong>${win.label}</strong>!</span>`;
       }
     }
@@ -16215,13 +16534,11 @@ function startLuckyWheelGame() {
       g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, r, a0, a1); g.closePath();
       g.fillStyle = w.col; g.fill();
       g.strokeStyle = '#0f172a'; g.lineWidth = 3; g.stroke();
-      g.save();
-      g.translate(cx, cy); g.rotate(a0 + step / 2);
+      g.save(); g.translate(cx, cy); g.rotate(a0 + step / 2);
       g.fillStyle = '#ffffff'; g.font = 'bold 12px Segoe UI, sans-serif'; g.textAlign = 'right';
       g.fillText(w.label, r - 12, 4);
       g.restore();
     });
-    // Center hub & top pointer
     g.fillStyle = '#0f172a'; g.beginPath(); g.arc(cx, cy, 20, 0, Math.PI * 2); g.fill();
     g.fillStyle = '#facc15'; g.beginPath(); g.arc(cx, cy, 14, 0, Math.PI * 2); g.fill();
     g.fillStyle = '#ef4444'; g.strokeStyle = '#0f172a'; g.lineWidth = 2.5;
@@ -16232,9 +16549,10 @@ function startLuckyWheelGame() {
 }
 
 // -------------------------------------------------------------------------
-// MINI-GAME 4: 🎯 BẮN BÓNG BAY HỘI CHỢ (BALLOON POP GALLERY — 18s!)
+// MINI-GAME 4: 🎯 BẮN BÓNG BAY HỘI CHỢ (FREE FUN ARCADE + HIGH SCORE!)
 // -------------------------------------------------------------------------
 function startBalloonPopGame() {
+  ensureSaveParkRecords();
   const box = document.getElementById('park-game-body');
   if (!box) return;
   let score = 0, timeLeft = 18;
@@ -16256,12 +16574,11 @@ function startBalloonPopGame() {
 
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:6px 10px;background:#fefce8;border:2px solid var(--ink);border-radius:9px;font-weight:900;font-size:0.84rem;">
-      <span>🎯 Điểm: <span id="pop-score" style="color:#16a34a;">0</span></span>
-      <span>🎈 Đỏ +10 • 🔵 Xanh +20 • ⭐ Vàng +45 • 💣 -20</span>
+      <span>🎯 Điểm: <span id="pop-score" style="color:#16a34a;">0</span> (Kỷ lục: ${save.parkRecords.shoot || 0})</span>
       <span class="btl-timer-pill" id="pop-timer">⏱️ 18s</span>
     </div>
     <canvas id="popCanvas" width="440" height="230" style="width:100%;max-width:440px;display:block;margin:0 auto 8px;border:3px solid #17152e;border-radius:12px;background:linear-gradient(180deg,#0c4a6e,#1e3a8a);cursor:crosshair;"></canvas>
-    <div id="pop-res" style="text-align:center;font-weight:800;font-size:0.84rem;min-height:22px;">Click / Chạm trực tiếp vào bóng bay đang bay để bắn nổ!</div>
+    <div id="pop-res" style="text-align:center;font-weight:800;font-size:0.82rem;min-height:22px;">Miễn phí giải trí • 🎈 +10 • 🔵 +20 • ⭐ +45 • Né 💣 -20!</div>
   `;
 
   const cvP = document.getElementById('popCanvas');
@@ -16294,20 +16611,19 @@ function startBalloonPopGame() {
     if (balloons.length < 8) spawnBalloon();
     if (timeLeft <= 0) {
       clearInterval(_parkGameTimer); _parkGameTimer = null;
-      const xu = Math.min(95, Math.max(10, Math.round(score * 0.4)));
-      save.coins = (save.coins || 0) + xu;
-      save.xp = (save.xp || 0) + 25;
+      const isNewRec = score > (save.parkRecords.shoot || 0);
+      if (isNewRec) save.parkRecords.shoot = score;
+      save.xp = (save.xp || 0) + 15;
       if (typeof persistSave === 'function') persistSave();
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
-      if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
-      document.getElementById('pop-res').innerHTML = `<div style="padding:9px;background:#dcfce7;border:2px solid #16a34a;border-radius:10px;color:#14532d;">🎉 XUẤT SẮC! Tổng điểm: <strong>${score}đ</strong> → Thưởng <strong>+${xu} Xu &amp; +25 XP</strong>!<br><button type="button" class="c-btn sm mint" style="margin-top:7px;" onclick="startBalloonPopGame()">🔁 Bắn Tiếp!</button></div>`;
+      if (isNewRec && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
+      document.getElementById('pop-res').innerHTML = `<div style="padding:9px;background:#dcfce7;border:2px solid #16a34a;border-radius:10px;color:#14532d;">🎉 XUẤT SẮC! Điểm: <strong>${score}đ</strong> ${isNewRec ? '🏆 KỶ LỤC MỚI!' : `(Kỷ lục: ${save.parkRecords.shoot}đ)`} • +15 XP thư giãn!<br><button type="button" class="c-btn sm mint" style="margin-top:7px;" onclick="startBalloonPopGame()">🔁 Bắn Tiếp!</button></div>`;
     }
   }, 1000);
 
   const loop = () => {
     if (_activeParkGame !== 'shoot') return;
     g.clearRect(0, 0, 440, 230);
-    // Carnival stripes backdrop
     for (let s = 0; s < 11; s++) {
       g.fillStyle = s % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)';
       g.fillRect(s * 40, 0, 40, 230);
@@ -16317,10 +16633,8 @@ function startBalloonPopGame() {
       if (timeLeft > 0) b.x += b.vx;
       if (b.x > 470) { balloons.splice(i, 1); spawnBalloon(); continue; }
       const by = b.y + Math.sin(Date.now() * 0.005 + b.ph) * 7;
-      // String
       g.strokeStyle = '#e2e8f0'; g.lineWidth = 1.5;
       g.beginPath(); g.moveTo(b.x, by + b.r); g.lineTo(b.x - 4, by + b.r + 18); g.stroke();
-      // Balloon circle
       g.fillStyle = b.col; g.beginPath(); g.arc(b.x, by, b.r, 0, Math.PI * 2); g.fill();
       g.strokeStyle = '#0f172a'; g.lineWidth = 2.5; g.stroke();
       g.fillStyle = 'rgba(255,255,255,0.45)'; g.beginPath(); g.arc(b.x - 5, by - 5, 4, 0, Math.PI * 2); g.fill();

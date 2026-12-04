@@ -778,9 +778,9 @@ window.RPG_COURSES = [
         "particle": "petal",
         "story": {
           "chapter": "🎡 CÔNG VIÊN GIẢI TRÍ SGU LAND (MIỄN PHÍ CHO CẢ NHÓM!)",
-          "crisis": "Khu vui chơi giải trí 16-bit mở cửa tự do cho cả 4 thành viên xả stress sau giờ ôn thi: Đu Quay Khổng Lồ, Tàu Lượn Siêu Tốc, Ngựa Gỗ, Pháo Hoa & 4 Gian Hàng Mini-Game kiếm Xu cực cuốn!",
-          "whyWild": "Click hoặc bấm Space vào bất kỳ trò chơi nào: 🎡 Đu Quay, 🎢 Tàu Lượn, 🎠 Ngựa Gỗ, 🍿 Bắp Rang, 🎆 Pháo Hoa!",
-          "whyBoss": "Thử sức 4 gian hàng Hội Chợ phía Nam: 🔨 Đập Bug, 🕹️ Máy Gắp Thú, 🎰 Vòng Quay May Mắn & 🎯 Bắn Bóng Bay để săn hàng trăm Xu!"
+          "crisis": "Khu vui chơi giải trí 16-bit mở cửa tự do cho cả 4 thành viên xả stress sau giờ ôn thi: Tàu Lượn Siêu Tốc chạy vòng quanh TOÀN BỘ Zone, Đu Quay Khổng Lồ 12 cabin, Ngựa Gỗ Hoàng Gia & 4 Gian Hàng Mini-Game giải trí!",
+          "whyWild": "Click hoặc bấm Space vào 🎡 Đu Quay Khổng Lồ, 🎢 Ga Tàu Lượn Vòng Zone, 🎠 Ngựa Gỗ Hoàng Gia, 🍿 Bắp Rang & 🎆 Pháo Hoa!",
+          "whyBoss": "Chơi xả stress ở 4 gian hàng Hội Chợ phía Nam: 🔨 Đập Bug & 🎯 Bắn Bóng Bay (đua kỷ lục), 🕹️ Gắp Thú sưu tầm & 🎰 Vòng Quay vật phẩm!"
         },
         "theme": {
           "grass": "#86efac",
@@ -874,23 +874,23 @@ window.RPG_COURSES = [
           {
             "kind": "ferris_wheel",
             "x": 5,
-            "y": 3,
-            "w": 6,
-            "h": 6
+            "y": 2,
+            "w": 8,
+            "h": 8
           },
           {
-            "kind": "roller_coaster",
-            "x": 19,
+            "kind": "coaster_station",
+            "x": 21,
             "y": 3,
-            "w": 10,
-            "h": 4
+            "w": 5,
+            "h": 3
           },
           {
             "kind": "carousel",
-            "x": 36,
+            "x": 35,
             "y": 3,
-            "w": 5,
-            "h": 4
+            "w": 7,
+            "h": 6
           },
           {
             "kind": "firework",
@@ -1009,7 +1009,7 @@ window.RPG_COURSES = [
               "boots": "#facc15",
               "accent": "#38bdf8"
             },
-            "intro": "Chào mừng tới Công Viên Giải Trí SGU Land! 🎡 Phía trên có Đu Quay, Tàu Lượn, Ngựa Gỗ & Pháo Hoa; hai bên đường có 4 gian hàng Mini-Game (🔨 Đập Bug, 🕹️ Gắp Thú, 🎰 Vòng Quay, 🎯 Bắn Bóng) để kiếm Xu cực vui nhé!",
+            "intro": "Chào mừng tới Công Viên Giải Trí SGU Land! 🎡 Phía trên có Đu Quay Khổng Lồ 12 cabin, Ga Tàu Lượn chạy vòng quanh TOÀN BỘ công viên & Ngựa Gỗ Hoàng Gia; phía Nam có 4 gian hàng giải trí đua kỷ lục & gắp thú sưu tầm nhé!",
             "knowledgeTitle": "Bản Đồ Trò Chơi SGU Land",
             "knowledgeHtml": "• <strong>Phía Bắc:</strong> 🎡 Vòng Đu Quay Khổng Lồ, 🎢 Tàu Lượn Siêu Tốc, 🎠 Vòng Xoay Ngựa Gỗ (click vào để ngồi chơi!).<br>• <strong>Trung Tâm:</strong> ⛲ Đài Phun Nước, 🍿 Xe Bắp Rang, 🥤 Máy Bán Nước, 🎆 2 Bệ Pháo Hoa.<br>• <strong>Phía Nam:</strong> 4 Gian Hàng Mini-Game: 🔨 Đập Bug, 🕹️ Máy Gắp Thú, 🎰 Vòng Quay May Mắn, 🎯 Bắn Bóng Bay!"
           }
@@ -3982,9 +3982,9 @@ window.RPG_COURSES = [
         "particle": "petal",
         "story": {
           "chapter": "🎡 CÔNG VIÊN GIẢI TRÍ SGU LAND (MIỄN PHÍ CHO CẢ NHÓM!)",
-          "crisis": "Khu vui chơi giải trí 16-bit mở cửa tự do cho cả 4 thành viên xả stress sau giờ ôn thi: Đu Quay Khổng Lồ, Tàu Lượn Siêu Tốc, Ngựa Gỗ, Pháo Hoa & 4 Gian Hàng Mini-Game kiếm Xu cực cuốn!",
-          "whyWild": "Click hoặc bấm Space vào bất kỳ trò chơi nào: 🎡 Đu Quay, 🎢 Tàu Lượn, 🎠 Ngựa Gỗ, 🍿 Bắp Rang, 🎆 Pháo Hoa!",
-          "whyBoss": "Thử sức 4 gian hàng Hội Chợ phía Nam: 🔨 Đập Bug, 🕹️ Máy Gắp Thú, 🎰 Vòng Quay May Mắn & 🎯 Bắn Bóng Bay để săn hàng trăm Xu!"
+          "crisis": "Khu vui chơi giải trí 16-bit mở cửa tự do cho cả 4 thành viên xả stress sau giờ ôn thi: Tàu Lượn Siêu Tốc chạy vòng quanh TOÀN BỘ Zone, Đu Quay Khổng Lồ 12 cabin, Ngựa Gỗ Hoàng Gia & 4 Gian Hàng Mini-Game giải trí!",
+          "whyWild": "Click hoặc bấm Space vào 🎡 Đu Quay Khổng Lồ, 🎢 Ga Tàu Lượn Vòng Zone, 🎠 Ngựa Gỗ Hoàng Gia, 🍿 Bắp Rang & 🎆 Pháo Hoa!",
+          "whyBoss": "Chơi xả stress ở 4 gian hàng Hội Chợ phía Nam: 🔨 Đập Bug & 🎯 Bắn Bóng Bay (đua kỷ lục), 🕹️ Gắp Thú sưu tầm & 🎰 Vòng Quay vật phẩm!"
         },
         "theme": {
           "grass": "#86efac",
@@ -4078,23 +4078,23 @@ window.RPG_COURSES = [
           {
             "kind": "ferris_wheel",
             "x": 5,
-            "y": 3,
-            "w": 6,
-            "h": 6
+            "y": 2,
+            "w": 8,
+            "h": 8
           },
           {
-            "kind": "roller_coaster",
-            "x": 19,
+            "kind": "coaster_station",
+            "x": 21,
             "y": 3,
-            "w": 10,
-            "h": 4
+            "w": 5,
+            "h": 3
           },
           {
             "kind": "carousel",
-            "x": 36,
+            "x": 35,
             "y": 3,
-            "w": 5,
-            "h": 4
+            "w": 7,
+            "h": 6
           },
           {
             "kind": "firework",
@@ -4213,7 +4213,7 @@ window.RPG_COURSES = [
               "boots": "#facc15",
               "accent": "#38bdf8"
             },
-            "intro": "Chào mừng tới Công Viên Giải Trí SGU Land! 🎡 Phía trên có Đu Quay, Tàu Lượn, Ngựa Gỗ & Pháo Hoa; hai bên đường có 4 gian hàng Mini-Game (🔨 Đập Bug, 🕹️ Gắp Thú, 🎰 Vòng Quay, 🎯 Bắn Bóng) để kiếm Xu cực vui nhé!",
+            "intro": "Chào mừng tới Công Viên Giải Trí SGU Land! 🎡 Phía trên có Đu Quay Khổng Lồ 12 cabin, Ga Tàu Lượn chạy vòng quanh TOÀN BỘ công viên & Ngựa Gỗ Hoàng Gia; phía Nam có 4 gian hàng giải trí đua kỷ lục & gắp thú sưu tầm nhé!",
             "knowledgeTitle": "Bản Đồ Trò Chơi SGU Land",
             "knowledgeHtml": "• <strong>Phía Bắc:</strong> 🎡 Vòng Đu Quay Khổng Lồ, 🎢 Tàu Lượn Siêu Tốc, 🎠 Vòng Xoay Ngựa Gỗ (click vào để ngồi chơi!).<br>• <strong>Trung Tâm:</strong> ⛲ Đài Phun Nước, 🍿 Xe Bắp Rang, 🥤 Máy Bán Nước, 🎆 2 Bệ Pháo Hoa.<br>• <strong>Phía Nam:</strong> 4 Gian Hàng Mini-Game: 🔨 Đập Bug, 🕹️ Máy Gắp Thú, 🎰 Vòng Quay May Mắn, 🎯 Bắn Bóng Bay!"
           }
@@ -7033,9 +7033,9 @@ window.RPG_COURSES = [
         "particle": "petal",
         "story": {
           "chapter": "🎡 CÔNG VIÊN GIẢI TRÍ SGU LAND (MIỄN PHÍ CHO CẢ NHÓM!)",
-          "crisis": "Khu vui chơi giải trí 16-bit mở cửa tự do cho cả 4 thành viên xả stress sau giờ ôn thi: Đu Quay Khổng Lồ, Tàu Lượn Siêu Tốc, Ngựa Gỗ, Pháo Hoa & 4 Gian Hàng Mini-Game kiếm Xu cực cuốn!",
-          "whyWild": "Click hoặc bấm Space vào bất kỳ trò chơi nào: 🎡 Đu Quay, 🎢 Tàu Lượn, 🎠 Ngựa Gỗ, 🍿 Bắp Rang, 🎆 Pháo Hoa!",
-          "whyBoss": "Thử sức 4 gian hàng Hội Chợ phía Nam: 🔨 Đập Bug, 🕹️ Máy Gắp Thú, 🎰 Vòng Quay May Mắn & 🎯 Bắn Bóng Bay để săn hàng trăm Xu!"
+          "crisis": "Khu vui chơi giải trí 16-bit mở cửa tự do cho cả 4 thành viên xả stress sau giờ ôn thi: Tàu Lượn Siêu Tốc chạy vòng quanh TOÀN BỘ Zone, Đu Quay Khổng Lồ 12 cabin, Ngựa Gỗ Hoàng Gia & 4 Gian Hàng Mini-Game giải trí!",
+          "whyWild": "Click hoặc bấm Space vào 🎡 Đu Quay Khổng Lồ, 🎢 Ga Tàu Lượn Vòng Zone, 🎠 Ngựa Gỗ Hoàng Gia, 🍿 Bắp Rang & 🎆 Pháo Hoa!",
+          "whyBoss": "Chơi xả stress ở 4 gian hàng Hội Chợ phía Nam: 🔨 Đập Bug & 🎯 Bắn Bóng Bay (đua kỷ lục), 🕹️ Gắp Thú sưu tầm & 🎰 Vòng Quay vật phẩm!"
         },
         "theme": {
           "grass": "#86efac",
@@ -7129,23 +7129,23 @@ window.RPG_COURSES = [
           {
             "kind": "ferris_wheel",
             "x": 5,
-            "y": 3,
-            "w": 6,
-            "h": 6
+            "y": 2,
+            "w": 8,
+            "h": 8
           },
           {
-            "kind": "roller_coaster",
-            "x": 19,
+            "kind": "coaster_station",
+            "x": 21,
             "y": 3,
-            "w": 10,
-            "h": 4
+            "w": 5,
+            "h": 3
           },
           {
             "kind": "carousel",
-            "x": 36,
+            "x": 35,
             "y": 3,
-            "w": 5,
-            "h": 4
+            "w": 7,
+            "h": 6
           },
           {
             "kind": "firework",
@@ -7264,7 +7264,7 @@ window.RPG_COURSES = [
               "boots": "#facc15",
               "accent": "#38bdf8"
             },
-            "intro": "Chào mừng tới Công Viên Giải Trí SGU Land! 🎡 Phía trên có Đu Quay, Tàu Lượn, Ngựa Gỗ & Pháo Hoa; hai bên đường có 4 gian hàng Mini-Game (🔨 Đập Bug, 🕹️ Gắp Thú, 🎰 Vòng Quay, 🎯 Bắn Bóng) để kiếm Xu cực vui nhé!",
+            "intro": "Chào mừng tới Công Viên Giải Trí SGU Land! 🎡 Phía trên có Đu Quay Khổng Lồ 12 cabin, Ga Tàu Lượn chạy vòng quanh TOÀN BỘ công viên & Ngựa Gỗ Hoàng Gia; phía Nam có 4 gian hàng giải trí đua kỷ lục & gắp thú sưu tầm nhé!",
             "knowledgeTitle": "Bản Đồ Trò Chơi SGU Land",
             "knowledgeHtml": "• <strong>Phía Bắc:</strong> 🎡 Vòng Đu Quay Khổng Lồ, 🎢 Tàu Lượn Siêu Tốc, 🎠 Vòng Xoay Ngựa Gỗ (click vào để ngồi chơi!).<br>• <strong>Trung Tâm:</strong> ⛲ Đài Phun Nước, 🍿 Xe Bắp Rang, 🥤 Máy Bán Nước, 🎆 2 Bệ Pháo Hoa.<br>• <strong>Phía Nam:</strong> 4 Gian Hàng Mini-Game: 🔨 Đập Bug, 🕹️ Máy Gắp Thú, 🎰 Vòng Quay May Mắn, 🎯 Bắn Bóng Bay!"
           }
@@ -10084,9 +10084,9 @@ window.RPG_COURSES = [
         "particle": "petal",
         "story": {
           "chapter": "🎡 CÔNG VIÊN GIẢI TRÍ SGU LAND (MIỄN PHÍ CHO CẢ NHÓM!)",
-          "crisis": "Khu vui chơi giải trí 16-bit mở cửa tự do cho cả 4 thành viên xả stress sau giờ ôn thi: Đu Quay Khổng Lồ, Tàu Lượn Siêu Tốc, Ngựa Gỗ, Pháo Hoa & 4 Gian Hàng Mini-Game kiếm Xu cực cuốn!",
-          "whyWild": "Click hoặc bấm Space vào bất kỳ trò chơi nào: 🎡 Đu Quay, 🎢 Tàu Lượn, 🎠 Ngựa Gỗ, 🍿 Bắp Rang, 🎆 Pháo Hoa!",
-          "whyBoss": "Thử sức 4 gian hàng Hội Chợ phía Nam: 🔨 Đập Bug, 🕹️ Máy Gắp Thú, 🎰 Vòng Quay May Mắn & 🎯 Bắn Bóng Bay để săn hàng trăm Xu!"
+          "crisis": "Khu vui chơi giải trí 16-bit mở cửa tự do cho cả 4 thành viên xả stress sau giờ ôn thi: Tàu Lượn Siêu Tốc chạy vòng quanh TOÀN BỘ Zone, Đu Quay Khổng Lồ 12 cabin, Ngựa Gỗ Hoàng Gia & 4 Gian Hàng Mini-Game giải trí!",
+          "whyWild": "Click hoặc bấm Space vào 🎡 Đu Quay Khổng Lồ, 🎢 Ga Tàu Lượn Vòng Zone, 🎠 Ngựa Gỗ Hoàng Gia, 🍿 Bắp Rang & 🎆 Pháo Hoa!",
+          "whyBoss": "Chơi xả stress ở 4 gian hàng Hội Chợ phía Nam: 🔨 Đập Bug & 🎯 Bắn Bóng Bay (đua kỷ lục), 🕹️ Gắp Thú sưu tầm & 🎰 Vòng Quay vật phẩm!"
         },
         "theme": {
           "grass": "#86efac",
@@ -10180,23 +10180,23 @@ window.RPG_COURSES = [
           {
             "kind": "ferris_wheel",
             "x": 5,
-            "y": 3,
-            "w": 6,
-            "h": 6
+            "y": 2,
+            "w": 8,
+            "h": 8
           },
           {
-            "kind": "roller_coaster",
-            "x": 19,
+            "kind": "coaster_station",
+            "x": 21,
             "y": 3,
-            "w": 10,
-            "h": 4
+            "w": 5,
+            "h": 3
           },
           {
             "kind": "carousel",
-            "x": 36,
+            "x": 35,
             "y": 3,
-            "w": 5,
-            "h": 4
+            "w": 7,
+            "h": 6
           },
           {
             "kind": "firework",
@@ -10315,7 +10315,7 @@ window.RPG_COURSES = [
               "boots": "#facc15",
               "accent": "#38bdf8"
             },
-            "intro": "Chào mừng tới Công Viên Giải Trí SGU Land! 🎡 Phía trên có Đu Quay, Tàu Lượn, Ngựa Gỗ & Pháo Hoa; hai bên đường có 4 gian hàng Mini-Game (🔨 Đập Bug, 🕹️ Gắp Thú, 🎰 Vòng Quay, 🎯 Bắn Bóng) để kiếm Xu cực vui nhé!",
+            "intro": "Chào mừng tới Công Viên Giải Trí SGU Land! 🎡 Phía trên có Đu Quay Khổng Lồ 12 cabin, Ga Tàu Lượn chạy vòng quanh TOÀN BỘ công viên & Ngựa Gỗ Hoàng Gia; phía Nam có 4 gian hàng giải trí đua kỷ lục & gắp thú sưu tầm nhé!",
             "knowledgeTitle": "Bản Đồ Trò Chơi SGU Land",
             "knowledgeHtml": "• <strong>Phía Bắc:</strong> 🎡 Vòng Đu Quay Khổng Lồ, 🎢 Tàu Lượn Siêu Tốc, 🎠 Vòng Xoay Ngựa Gỗ (click vào để ngồi chơi!).<br>• <strong>Trung Tâm:</strong> ⛲ Đài Phun Nước, 🍿 Xe Bắp Rang, 🥤 Máy Bán Nước, 🎆 2 Bệ Pháo Hoa.<br>• <strong>Phía Nam:</strong> 4 Gian Hàng Mini-Game: 🔨 Đập Bug, 🕹️ Máy Gắp Thú, 🎰 Vòng Quay May Mắn, 🎯 Bắn Bóng Bay!"
           }
