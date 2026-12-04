@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.14.0';
+  const APP_VERSION = '0.14.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.14.1',
+      date: '05/12/2026',
+      title: '🎬 Cố Định Khung Video Player 1P Rạp Phim (Bỏ Xoay Nghiêng Méo Hình + Thêm Nút 📌 Ghim Video)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẢI TIẾN', text: '🎬 Gỡ bỏ hiệu ứng xoay nghiêng `rotateY` làm méo khung video player khi xoay góc nhìn 1P trong rạp chiếu — khung video giờ nằm **cố định phẳng chuẩn 16:9** trên tường Bắc, đồng thời bắp rang & nước ngọt cố định theo mặt trước ghế thay vì bám theo mắt khi ngoái ra sau!' },
+        { tag: 'MỚI', text: '📌 Thêm nút **[📌 Ghim Video]** ngay thanh điều khiển 1P: bật lên để giữ cứng khung video player đứng yên giữa màn hình trong lúc bạn vẫn thoải mái xoay 360° ngắm phòng chiếu & bạn bè đi lại xung quanh!' }
+      ]
+    },
     {
       version: '0.14.0',
       date: '05/12/2026',
       title: '🏙️ ĐẠI CẬP NHẬT: Thành Phố SGU (Zone 89) + 🏡 Nhà & Khu Vườn Của Tôi (Zone 90–91) + 🌾 Trồng Lúa Bán Xu + 🤝 Kết Bạn & Thăm Nhà!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: '🏙️ Mở khóa vùng đất mới **[🏙️ Thành Phố SGU — Zone 89]** đi trực tiếp từ **Zone 1** hoặc **Công Viên SGU Land (Zone 95)** (và hiển thị trên Bản Đồ Thế Giới): gồm **🪑 Siêu Thị Nội & Ngoại Thất (24 món)**, **🌾 Sạp Thu Mua Lúa & Hạt Giống (25 Xu/bó)**, **⚒️ Tiệm Công Cụ Nông Trại** & **🏡 Cổng Khu Dân Cư**!' },
         { tag: 'MỚI', text: '🏡 Ra mắt **[🏡 Khu Vườn Nhà Tôi — Zone 90]** & **[🛋️ Bên Trong Nhà Tôi — Zone 91]**: có mảnh ruộng riêng để trồng lúa, sân vườn ngoài trời và không gian phòng riêng bên trong — hỗ trợ **đặt, xoay 4 hướng (`🔄 Xoay` / phím `R`) và cất đồ Nội/Ngoại thất** lưu thẳng lên Cloud!' },

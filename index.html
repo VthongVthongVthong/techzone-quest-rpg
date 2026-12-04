@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.14.0-mx98nf0j" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.0-mx98nf0j" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.0-mx98nf0j" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.0-mx98nf0j" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.0-mx98nf0j" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.0-mx98nf0j" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.0-mx98nf0j" />
+  <link rel="manifest" href="./manifest.json?v=0.14.1-mx98qlcv" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.14.1-mx98qlcv" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.14.1-mx98qlcv" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.14.1-mx98qlcv" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.14.1-mx98qlcv" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.14.1-mx98qlcv" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.14.1-mx98qlcv" />
   <script>
-    window.APP_BUILD_ID = "0.14.0-mx98nf0j";
+    window.APP_BUILD_ID = "0.14.1-mx98qlcv";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3200,6 +3200,7 @@
             <button type="button" id="wp-look-left" title="Giữ để xoay trái (hoặc phím A / ←)">◀ Trái</button>
             <button type="button" id="wp-look-center" onclick="recenterCinemaFpvLook()" title="Nhìn thẳng màn chiếu (phím R)">🎯 Màn Hình</button>
             <button type="button" id="wp-look-right" title="Giữ để xoay phải (hoặc phím D / →)">Phải ▶</button>
+            <button type="button" id="wp-btn-pin-vid" onclick="toggleCinemaPinVideo()" title="Ghim cố định khung video khi xoay 360°">📌 Ghim Video</button>
           </div>
         </div>
 
@@ -3282,17 +3283,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.14.0-mx98nf0j so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.14.1-mx98qlcv so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.14.0-mx98nf0j"></script>
-<script src="./courses_data.js?v=0.14.0-mx98nf0j"></script>
-<script src="./exam_bank.js?v=0.14.0-mx98nf0j"></script>
-<script src="./member_db_guides.js?v=0.14.0-mx98nf0j"></script>
-<script src="./code_previews.js?v=0.14.0-mx98nf0j"></script>
-<script src="./changelog_data.js?v=0.14.0-mx98nf0j"></script>
-<script src="./world_map_ui.js?v=0.14.0-mx98nf0j"></script>
-<script src="./locate_files.js?v=0.14.0-mx98nf0j"></script>
-<script src="./cloze_bank.js?v=0.14.0-mx98nf0j"></script>
+<script src="./config.js?v=0.14.1-mx98qlcv"></script>
+<script src="./courses_data.js?v=0.14.1-mx98qlcv"></script>
+<script src="./exam_bank.js?v=0.14.1-mx98qlcv"></script>
+<script src="./member_db_guides.js?v=0.14.1-mx98qlcv"></script>
+<script src="./code_previews.js?v=0.14.1-mx98qlcv"></script>
+<script src="./changelog_data.js?v=0.14.1-mx98qlcv"></script>
+<script src="./world_map_ui.js?v=0.14.1-mx98qlcv"></script>
+<script src="./locate_files.js?v=0.14.1-mx98qlcv"></script>
+<script src="./cloze_bank.js?v=0.14.1-mx98qlcv"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -26115,6 +26116,7 @@ function renderCinemaQueueAndMeta() {
 }
 
 let _wpFpvMode = false;
+let _wpFpvPinVideo = false; // true = keep video player pinned fixed in center even while rotating 360°!
 let _wpFpvRaf = null;
 let _wpFpvYaw = 0;         // radians offset from North (-PI/2); full 360°!
 let _wpFpvTargetYaw = 0;
@@ -26136,6 +26138,22 @@ window.recenterCinemaFpvLook = function () {
   _wpFpvTargetYaw = 0;
   _wpFpvTargetPitch = 0;
   if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+};
+
+window.toggleCinemaPinVideo = function () {
+  _wpFpvPinVideo = !_wpFpvPinVideo;
+  const btn = document.getElementById('wp-btn-pin-vid');
+  if (btn) {
+    btn.textContent = _wpFpvPinVideo ? '🧱 Gắn Tường 3D' : '📌 Ghim Video';
+    btn.style.background = _wpFpvPinVideo ? '#15803d' : '';
+    btn.style.borderColor = _wpFpvPinVideo ? '#4ade80' : '';
+  }
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  if (typeof showZoneToast === 'function') {
+    showZoneToast(_wpFpvPinVideo
+      ? '📌 Đã ghim cố định khung Video Player! Bạn có thể xoay 360° ngắm rạp mà video vẫn đứng yên!'
+      : '🧱 Video Player nằm cố định phẳng trên tường Bắc của rạp (không bị xoay nghiêng)!');
+  }
 };
 
 function seatHeroInCinemaChair() {
@@ -26550,33 +26568,43 @@ function _drawCinemaFpvOverlay() {
   });
 
   // =========================================================================
-  // LAYER 2 (#wp-video-mount, z=2): LIVE VIDEO SCREEN BOLTED IN 3D TO NORTH WALL!
+  // LAYER 2 (#wp-video-mount, z=2): FIXED FLAT VIDEO PLAYER (ZERO ROTATE-Y DISTORTION!)
   // =========================================================================
   const mount = document.getElementById('wp-video-mount');
   if (mount) {
-    const scrCenter = _cinProject(10.0, 1.5, 2.35, cam, W, hy, 0.4);
-    const scrL = _cinProject(4.4, 1.5, 2.35, cam, W, hy, 0.3);
-    const scrR = _cinProject(15.6, 1.5, 2.35, cam, W, hy, 0.3);
-    const facingNorth = Math.cos(_wpFpvYaw) > 0.22;
-    if (facingNorth && scrCenter && scrL && scrR && scrR.sx > scrL.sx + 20) {
-      const pxW = Math.max(120, Math.min(W * 1.15, scrR.sx - scrL.sx));
-      const pxH = pxW * (9 / 16);
-      const cxPct = (scrCenter.sx / W) * 100;
-      const cyPct = (scrCenter.sy / H) * 100;
-      const wPct = (pxW / W) * 100;
-      const hPct = (pxH / H) * 100;
-      const rotY = Math.max(-44, Math.min(44, -_wpFpvYaw * 48));
+    if (_wpFpvPinVideo) {
+      // Pinned mode: Video Player stays completely stationary while you look 360° around the theater!
       mount.style.opacity = '1';
       mount.style.pointerEvents = 'auto';
-      mount.style.left = (cxPct - wPct / 2).toFixed(2) + '%';
-      mount.style.top = (cyPct - hPct / 2).toFixed(2) + '%';
-      mount.style.width = wPct.toFixed(2) + '%';
-      mount.style.height = hPct.toFixed(2) + '%';
-      mount.style.transform = `perspective(760px) rotateY(${rotY.toFixed(1)}deg)`;
+      mount.style.left = '15%';
+      mount.style.top = '7%';
+      mount.style.width = '70%';
+      mount.style.height = '62%';
+      mount.style.transform = 'none';
     } else {
-      // Smoothly hide video element while looking at back/side of room (keeps audio playing!)
-      mount.style.opacity = '0';
-      mount.style.pointerEvents = 'none';
+      // Wall-fixed flat mode: Video Player sits fixed flat on the North wall (no swivel / rotateY distortion!)
+      const scrCenter = _cinProject(10.0, 1.55, 2.35, cam, W, hy, 0.5);
+      const facingNorth = Math.cos(_wpFpvYaw) > 0.25;
+      if (facingNorth && scrCenter) {
+        const pxW = Math.max(140, Math.min(W * 0.90, scrCenter.scale * 11.2));
+        const pxH = pxW * (9 / 16);
+        const cxPct = (scrCenter.sx / W) * 100;
+        const cyPct = (scrCenter.sy / H) * 100;
+        const wPct = (pxW / W) * 100;
+        const hPct = (pxH / H) * 100;
+        mount.style.opacity = '1';
+        mount.style.pointerEvents = 'auto';
+        mount.style.left = (cxPct - wPct / 2).toFixed(2) + '%';
+        mount.style.top = (cyPct - hPct / 2).toFixed(2) + '%';
+        mount.style.width = wPct.toFixed(2) + '%';
+        mount.style.height = hPct.toFixed(2) + '%';
+        mount.style.transform = 'none';
+      } else {
+        // Smoothly hide video element while looking at back/side of room (keeps audio playing!)
+        mount.style.opacity = '0';
+        mount.style.pointerEvents = 'none';
+        mount.style.transform = 'none';
+      }
     }
   }
 
@@ -26667,29 +26695,35 @@ function _drawCinemaFpvOverlay() {
     }
   }
 
-  // 3C. First-Person Popcorn Bucket (Bottom-Left) & Soda Cup (Bottom-Right) on your armrests!
-  const swayX = Math.round(-Math.sin(_wpFpvYaw) * 18);
-  const popX = 20 + swayX, popY = H - 56;
-  ctx.fillStyle = '#020617'; ctx.fillRect(popX - 2, popY + 12, 42, 46);
-  for (let s = 0; s < 5; s++) {
-    ctx.fillStyle = s % 2 === 0 ? '#dc2626' : '#f8fafc';
-    ctx.fillRect(popX + s * 8, popY + 14, 8, 42);
-  }
-  ctx.fillStyle = '#facc15'; ctx.fillRect(popX + 4, popY + 28, 32, 10);
-  ctx.fillStyle = '#7f1d1d'; ctx.font = 'bold 8px Consolas'; ctx.textAlign = 'center';
-  ctx.fillText('SGU', popX + 20, popY + 36);
-  [[5, 8], [13, 4], [21, 6], [29, 5], [34, 9]].forEach(([kx, ky], ki) => {
-    ctx.fillStyle = ki % 2 === 0 ? '#fef08a' : '#fef9c3';
-    ctx.fillRect(popX + kx, popY + ky, 8, 7);
-  });
+  // 3C. First-Person Popcorn Bucket & Soda Cup anchored to front armrests (only when facing forward!)
+  if (Math.cos(_wpFpvYaw) > 0.35) {
+    const swayX = Math.round(-Math.sin(_wpFpvYaw) * 260);
+    const popX = 20 + swayX, popY = H - 56;
+    if (popX > -60 && popX < W + 20) {
+      ctx.fillStyle = '#020617'; ctx.fillRect(popX - 2, popY + 12, 42, 46);
+      for (let s = 0; s < 5; s++) {
+        ctx.fillStyle = s % 2 === 0 ? '#dc2626' : '#f8fafc';
+        ctx.fillRect(popX + s * 8, popY + 14, 8, 42);
+      }
+      ctx.fillStyle = '#facc15'; ctx.fillRect(popX + 4, popY + 28, 32, 10);
+      ctx.fillStyle = '#7f1d1d'; ctx.font = 'bold 8px Consolas'; ctx.textAlign = 'center';
+      ctx.fillText('SGU', popX + 20, popY + 36);
+      [[5, 8], [13, 4], [21, 6], [29, 5], [34, 9]].forEach(([kx, ky], ki) => {
+        ctx.fillStyle = ki % 2 === 0 ? '#fef08a' : '#fef9c3';
+        ctx.fillRect(popX + kx, popY + ky, 8, 7);
+      });
+    }
 
-  const cupX = W - 66 + swayX, cupY = H - 58;
-  ctx.fillStyle = '#f8fafc'; ctx.fillRect(cupX + 16, cupY - 8, 4, 22);
-  ctx.fillStyle = '#ef4444'; ctx.fillRect(cupX + 16, cupY - 8, 12, 4);
-  ctx.fillStyle = '#020617'; ctx.fillRect(cupX + 2, cupY + 12, 34, 50);
-  ctx.fillStyle = '#0284c7'; ctx.fillRect(cupX + 5, cupY + 18, 28, 42);
-  ctx.fillStyle = '#38bdf8'; ctx.fillRect(cupX + 8, cupY + 20, 7, 38);
-  ctx.fillStyle = '#e2e8f0'; ctx.fillRect(cupX, cupY + 11, 38, 7);
+    const cupX = W - 66 + swayX, cupY = H - 58;
+    if (cupX > -60 && cupX < W + 20) {
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(cupX + 16, cupY - 8, 4, 22);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(cupX + 16, cupY - 8, 12, 4);
+      ctx.fillStyle = '#020617'; ctx.fillRect(cupX + 2, cupY + 12, 34, 50);
+      ctx.fillStyle = '#0284c7'; ctx.fillRect(cupX + 5, cupY + 18, 28, 42);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(cupX + 8, cupY + 20, 7, 38);
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(cupX, cupY + 11, 38, 7);
+    }
+  }
 
   // 3D. Live 360° Compass & Audience Counter Pill at Top of Theater!
   const deg = Math.round(((_wpFpvYaw * 180 / Math.PI) % 360 + 360) % 360);
