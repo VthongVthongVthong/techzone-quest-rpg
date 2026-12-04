@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.10.0';
+  const APP_VERSION = '0.10.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.10.1',
+      date: '04/12/2026',
+      title: '🔄 Nâng Cấp Góc Nhìn 1P Lên 360° Free-Look + Chiếu 3D Đúng Tọa Độ Toàn Bộ 27 Khu Chơi & Thấy Rõ Đồng Đội Xung Quanh!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: '🔄 Xoay đầu 360° & ngước lên/cúi xuống tự do trong chế độ 1P POV bằng cách KÉO CHUỘT / VUỐT CẢM ỨNG trực tiếp trên màn hình (hoặc phím A/D/W/S trên 5 trò tự chạy), kèm thanh La Bàn (N/NE/E/SE/S/SW/W/NW) và nút [🎯 Nhìn Thẳng [R]] / double-click để trả về chính diện!' },
+        { tag: 'MỚI', text: '🎡 Chiếu phối cảnh 3D ĐÚNG TỌA ĐỘ THẬT của toàn bộ 27 công trình trong Zone 95 (Đu Quay, Tháp Rơi, Ngựa Gỗ, Tàu Cướp Biển, Nhà Ma, Bar Club, Hồ Thiên Nga, Sân Xe Điện 12×7, 7 Gian Hàng Hội Chợ, Đài Nước, Chú Hề, đường ray Tàu Lượn trên cao & Pháo Hoa đang nổ) theo đúng vị trí thật của bạn!' },
+        { tag: 'MỚI', text: '👥 Thấy trực tiếp TẤT CẢ BẠN BÈ ONLINE xung quanh (đúng nhân vật pixel thật, thú cưng, bảng tên, bong bóng chat & biểu cảm) dù họ đang đi bộ, chơi gian hàng, lái thuyền vịt/xe điện hay đang ngồi ghế kế bên bạn trên cùng trò chơi!' }
+      ]
+    },
     {
       version: '0.10.0',
       date: '04/12/2026',
       title: '👁️ CHẾ ĐỘ GÓC NHÌN THỨ NHẤT (1P POV 16-BIT) CHO CẢ 7 TRÒ CHƠI & PHƯƠNG TIỆN SGU LAND!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: '👁️ Thêm nút [👁️ Góc Nhìn 1P [C]] / [🎥 Góc Nhìn 3P [C]] (hoặc bấm phím C) ngay trên thanh điều khiển khi lên 7 trò chơi — chuyển mượt tức thì giữa góc nhìn thứ 3 & góc nhìn thứ nhất 16-Bit Pseudo-3D mà vẫn giữ nguyên Mini-Map, HUD, Chụp Ảnh [K] & đồng bộ Multiplayer!' },
         { tag: 'MỚI', text: '🎢🗼🏴‍☠️ Cảm giác mạnh 1P POV: Tàu Lượn Siêu Tốc (đường ray đỏ-vàng 3D lao vút, nghiêng cua, thấy toa phía trước & thanh chắn rung), Tháp Rơi Tự Do (công viên thu nhỏ dần ở độ cao 65m dưới chân lủng lẳng + rơi tự do rung lắc cực phê) & Tàu Cướp Biển (chân trời nghiêng/lắc ±65° qua mũi tàu & buồm đầu lâu)!' },

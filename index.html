@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.10.0-mx94sebo" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.10.0-mx94sebo" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.10.0-mx94sebo" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.10.0-mx94sebo" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.10.0-mx94sebo" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.10.0-mx94sebo" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.10.0-mx94sebo" />
+  <link rel="manifest" href="./manifest.json?v=0.10.1-mx9520gd" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.10.1-mx9520gd" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.10.1-mx9520gd" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.10.1-mx9520gd" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.10.1-mx9520gd" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.10.1-mx9520gd" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.10.1-mx9520gd" />
   <script>
-    window.APP_BUILD_ID = "0.10.0-mx94sebo";
+    window.APP_BUILD_ID = "0.10.1-mx9520gd";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2870,17 +2870,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.10.0-mx94sebo so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.10.1-mx9520gd so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.10.0-mx94sebo"></script>
-<script src="./courses_data.js?v=0.10.0-mx94sebo"></script>
-<script src="./exam_bank.js?v=0.10.0-mx94sebo"></script>
-<script src="./member_db_guides.js?v=0.10.0-mx94sebo"></script>
-<script src="./code_previews.js?v=0.10.0-mx94sebo"></script>
-<script src="./changelog_data.js?v=0.10.0-mx94sebo"></script>
-<script src="./world_map_ui.js?v=0.10.0-mx94sebo"></script>
-<script src="./locate_files.js?v=0.10.0-mx94sebo"></script>
-<script src="./cloze_bank.js?v=0.10.0-mx94sebo"></script>
+<script src="./config.js?v=0.10.1-mx9520gd"></script>
+<script src="./courses_data.js?v=0.10.1-mx9520gd"></script>
+<script src="./exam_bank.js?v=0.10.1-mx9520gd"></script>
+<script src="./member_db_guides.js?v=0.10.1-mx9520gd"></script>
+<script src="./code_previews.js?v=0.10.1-mx9520gd"></script>
+<script src="./changelog_data.js?v=0.10.1-mx9520gd"></script>
+<script src="./world_map_ui.js?v=0.10.1-mx9520gd"></script>
+<script src="./locate_files.js?v=0.10.1-mx9520gd"></script>
+<script src="./cloze_bank.js?v=0.10.1-mx9520gd"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -8195,6 +8195,7 @@ cv.addEventListener('click', e => {
       return;
     }
   }
+  if (window.parkFirstPersonMode) return;
 
   const gx = Math.floor((vx + cam.x) / TILE);
   const gy = Math.floor((vy + cam.y) / TILE);
@@ -8416,6 +8417,12 @@ document.addEventListener('keydown', e => {
   if (e.code === 'KeyC' && !battleOpen && !dialogueOpen) {
     if (typeof isAnyFpvRideActive === 'function' && isAnyFpvRideActive() && typeof toggleParkFirstPersonMode === 'function') {
       toggleParkFirstPersonMode();
+      return;
+    }
+  }
+  if (e.code === 'KeyR' && !battleOpen && !dialogueOpen) {
+    if (window.parkFirstPersonMode && typeof recenterParkFpvLook === 'function') {
+      recenterParkFpvLook();
       return;
     }
   }
@@ -17489,7 +17496,8 @@ function updateParkRideControlsUi() {
   if (key === _lastRideCtrlKey) return;
   _lastRideCtrlKey = key;
 
-  const fpvBtn = `<button type="button" class="c-btn sm ${isFpv ? 'mint' : 'purple'}" onclick="if(typeof toggleParkFirstPersonMode==='function')toggleParkFirstPersonMode()">${isFpv ? '🎥 Góc Nhìn 3P [C]' : '👁️ Góc Nhìn 1P [C]'}</button>`;
+  const fpvBtn = `<button type="button" class="c-btn sm ${isFpv ? 'mint' : 'purple'}" onclick="if(typeof toggleParkFirstPersonMode==='function')toggleParkFirstPersonMode()">${isFpv ? '🎥 Góc Nhìn 3P [C]' : '👁️ Góc Nhìn 1P [C]'}</button>`
+    + (isFpv ? `<button type="button" class="c-btn sm white" onclick="if(typeof recenterParkFpvLook==='function')recenterParkFpvLook()">🎯 Nhìn Thẳng [R]</button>` : '');
   bar.style.display = 'flex';
   if (isBoarding) {
     const slotsTxt = `${cnt}/${maxS} ghế`;
@@ -20722,7 +20730,8 @@ function updateFreeVehicleControlsUi() {
     bar.innerHTML = '';
     return;
   }
-  const fpvBtn = `<button type="button" class="c-btn sm ${isFpv ? 'mint' : 'purple'}" onclick="if(typeof toggleParkFirstPersonMode==='function')toggleParkFirstPersonMode()">${isFpv ? '🎥 Góc Nhìn 3P [C]' : '👁️ Góc Nhìn 1P [C]'}</button>`;
+  const fpvBtn = `<button type="button" class="c-btn sm ${isFpv ? 'mint' : 'purple'}" onclick="if(typeof toggleParkFirstPersonMode==='function')toggleParkFirstPersonMode()">${isFpv ? '🎥 Góc Nhìn 3P [C]' : '👁️ Góc Nhìn 1P [C]'}</button>`
+    + (isFpv ? `<button type="button" class="c-btn sm white" onclick="if(typeof recenterParkFpvLook==='function')recenterParkFpvLook()">🎯 Nhìn Thẳng [R]</button>` : '');
   bar.style.display = 'flex';
   if (baseMode === 'SWAN') {
     bar.innerHTML = `
@@ -21155,16 +21164,13 @@ function registerParkV090ChannelEvents(ch) {
 }
 
 // =========================================================================
-// TECHZONE QUEST — 👁️ 16-BIT FIRST-PERSON POV (FPV) ENGINE FOR SGU LAND!
-// Supports ALL 7 Rides & Vehicles with live 1P <-> 3P toggle ([C] or button):
-//   1. 🎢 Tàu Lượn Siêu Tốc  (Pseudo-3D Projected Track + Banking + Front Cars)
-//   2. 🗼 Tháp Rơi Tự Do     (65m Shrinking Park Below + Dangling Boots + Freefall)
-//   3. 🏴‍☠️ Tàu Cướp Biển      (±65° Pendulum Horizon Pitch + Prow + Skull Sail)
-//   4. 🎡 Đu Quay Khổng Lồ   (360° Panoramic Glass Cabin + Altitude Lift)
-//   5. 🎠 Ngựa Gỗ Hoàng Gia  (Bobbing Horse Head + Brass Pole + 360° Tent Spin)
-//   6. 🦢 Đạp Vịt Thiên Nga  (Free-Steer Lagoon Waves + Lily Pads + Peer Swans)
-//   7. 🚗 Xe Điện Đụng       (Steering Wheel + Neon Rink + 3D Projected Fleet!)
-// Plus: Live Side-Peek of Equipped Pet in its Mini Side-Vehicle!
+// TECHZONE QUEST — 👁️ 16-BIT 360° FREE-LOOK FIRST-PERSON POV ENGINE (v0.10.1)
+//  - Drag Mouse / Touch (or A/D/W/S on auto-rides) to look around 360° & up/down!
+//  - Press [R] or Double-Click to smoothly recenter forward!
+//  - True 3D Spatial Projection of ALL 27 REAL Zone 95 Structures, Terrain,
+//    Overhead Roller Coaster Track, Live Fireworks, Chú Hề NPC,
+//    AND ALL Online Friends (walking, playing booths, OR seated right beside you!)
+//  - Supports ALL 7 SGU Land Rides & Vehicles + Equipped Pet Mini Side-Vehicle!
 // =========================================================================
 
 window.parkFirstPersonMode = false;
@@ -21174,6 +21180,16 @@ let _fpvCoasterRoll = 0;
 let _fpvCoasterPitch = 0;
 let _fpvBumpFlashUntil = 0;
 let _fpvLastBumpCd = 0;
+
+// 360° Free-Look Head Offset relative to ride/vehicle forward heading
+let _fpvLookYaw = 0;      // radians (unrestricted 360°!)
+let _fpvLookPitch = 0;    // px offset (-135..+135)
+let _fpvTargetYaw = 0;
+let _fpvTargetPitch = 0;
+let _fpvDragging = false;
+let _fpvDragPtrId = null;
+let _fpvDragLastX = 0;
+let _fpvDragLastY = 0;
 
 function isAnyFpvRideActive() {
   if (typeof window !== 'undefined' && (window.myFreeSwan || window.myFreeBumper)) return true;
@@ -21188,12 +21204,21 @@ function getActiveFpvKind() {
   return null;
 }
 
+function recenterParkFpvLook() {
+  _fpvTargetYaw = 0;
+  _fpvTargetPitch = 0;
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+}
+
 function toggleParkFirstPersonMode() {
   if (!isAnyFpvRideActive()) {
     window.parkFirstPersonMode = false;
     return;
   }
   window.parkFirstPersonMode = !window.parkFirstPersonMode;
+  _fpvLookYaw = 0; _fpvLookPitch = 0;
+  _fpvTargetYaw = 0; _fpvTargetPitch = 0;
+  _fpvDragging = false;
   if (typeof unlockAudio === 'function') unlockAudio();
   if (typeof SFX !== 'undefined' && SFX.door) SFX.door();
   if (typeof updateParkRideControlsUi === 'function') {
@@ -21206,14 +21231,70 @@ function toggleParkFirstPersonMode() {
   }
   if (typeof showZoneToast === 'function') {
     showZoneToast(window.parkFirstPersonMode
-      ? '👁️ Đã chuyển sang GÓC NHÌN THỨ NHẤT (1P POV 16-Bit)! Bấm [C] để đổi lại góc nhìn!'
+      ? '👁️ GÓC NHÌN THỨ NHẤT 360°! Kéo chuột/vuốt để xoay nhìn bạn bè & xung quanh • [R] nhìn thẳng • [C] đổi 3P!'
       : '🎥 Đã chuyển về GÓC NHÌN THỨ 3 (Toàn cảnh)!');
   }
 }
 
 function resetParkFirstPersonMode() {
   window.parkFirstPersonMode = false;
+  _fpvLookYaw = 0; _fpvLookPitch = 0;
+  _fpvTargetYaw = 0; _fpvTargetPitch = 0;
+  _fpvDragging = false;
 }
+
+// Wire 360° Mouse & Touch Free-Look Drag + Double-Click Recenter on #gameCanvas
+(function bindFpvLookListeners() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  const attach = () => {
+    const c = document.getElementById('gameCanvas');
+    if (!c || c._fpvLookBound) return;
+    c._fpvLookBound = true;
+
+    c.addEventListener('pointerdown', e => {
+      if (!window.parkFirstPersonMode || !isAnyFpvRideActive()) return;
+      if (document.querySelector('.modal-bg.open')) return;
+      if (window._joyIsDragging) return;
+      // Don't hijack Mini-Map click in top-right corner!
+      const rect = c.getBoundingClientRect();
+      const vx = ((e.clientX - rect.left) / rect.width) * 768;
+      const vy = ((e.clientY - rect.top) / rect.height) * 480;
+      if (vx >= 768 - 148 && vy <= 112) return;
+      _fpvDragging = true;
+      _fpvDragPtrId = e.pointerId;
+      _fpvDragLastX = e.clientX;
+      _fpvDragLastY = e.clientY;
+      try { c.setPointerCapture(e.pointerId); } catch {}
+    });
+
+    c.addEventListener('pointermove', e => {
+      if (!_fpvDragging || e.pointerId !== _fpvDragPtrId) return;
+      if (!window.parkFirstPersonMode || !isAnyFpvRideActive()) { _fpvDragging = false; return; }
+      const dx = e.clientX - _fpvDragLastX;
+      const dy = e.clientY - _fpvDragLastY;
+      _fpvDragLastX = e.clientX;
+      _fpvDragLastY = e.clientY;
+      _fpvTargetYaw += dx * 0.0075;
+      _fpvTargetPitch = Math.max(-130, Math.min(130, _fpvTargetPitch + dy * 0.85));
+    });
+
+    const endDrag = e => {
+      if (_fpvDragging && (e.pointerId === _fpvDragPtrId || !e.pointerId)) {
+        _fpvDragging = false;
+        _fpvDragPtrId = null;
+      }
+    };
+    c.addEventListener('pointerup', endDrag);
+    c.addEventListener('pointercancel', endDrag);
+
+    c.addEventListener('dblclick', () => {
+      if (window.parkFirstPersonMode && isAnyFpvRideActive()) recenterParkFpvLook();
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attach);
+  else attach();
+  setTimeout(attach, 400);
+})();
 
 function _fpvWrapAngle(a) {
   while (a > Math.PI) a -= Math.PI * 2;
@@ -21232,163 +21313,594 @@ function _fpvDirToYaw(dir) {
 function _fpvGetSkyTheme() {
   const hr = (typeof getGameHour === 'function') ? getGameHour() : new Date().getHours();
   if (hr >= 19 || hr < 5) {
-    return { isNight: true, top: '#020617', mid: '#1e1b4b', low: '#312e81', sunCol: '#fef9c3', cloud: 'rgba(148,163,184,0.18)', ground: '#14532d', ground2: '#166534' };
+    return { isNight: true, top: '#020617', mid: '#1e1b4b', low: '#312e81', sunCol: '#fef9c3', cloud: 'rgba(148,163,184,0.18)', ground: '#14532d', ground2: '#052e16' };
   }
   if (hr >= 16 || hr === 5) {
-    return { isNight: false, top: '#7c2d12', mid: '#ec4899', low: '#fde047', sunCol: '#fef08a', cloud: 'rgba(254,215,170,0.65)', ground: '#15803d', ground2: '#22c55e' };
+    return { isNight: false, top: '#7c2d12', mid: '#ec4899', low: '#fde047', sunCol: '#fef08a', cloud: 'rgba(254,215,170,0.65)', ground: '#15803d', ground2: '#166534' };
   }
-  return { isNight: false, top: '#0284c7', mid: '#38bdf8', low: '#bae6fd', sunCol: '#fef08a', cloud: 'rgba(255,255,255,0.82)', ground: '#22c55e', ground2: '#4ade80' };
+  return { isNight: false, top: '#0284c7', mid: '#38bdf8', low: '#bae6fd', sunCol: '#fef08a', cloud: 'rgba(255,255,255,0.82)', ground: '#22c55e', ground2: '#16a34a' };
 }
 
-// Shared 16-bit Atmospheric Sky + Clouds/Stars + 360° SGU Land Landmark Skyline!
-function drawFpvSkyAndHorizon(ctx, W, H, horizonY, yawRad, tickNow, opts = {}) {
+// Tick keyboard look (A/D/W/S or Arrows on auto-rides!) + smooth head interpolation
+function _fpvTickHeadLook(kind) {
+  const isFreeDrive = (kind === 'swan_free' || kind === 'bumper_free');
+  if (!isFreeDrive && typeof keysHeld !== 'undefined') {
+    if (keysHeld['ArrowLeft'] || keysHeld['KeyA']) _fpvTargetYaw -= 0.046;
+    if (keysHeld['ArrowRight'] || keysHeld['KeyD']) _fpvTargetYaw += 0.046;
+    if (keysHeld['ArrowUp'] || keysHeld['KeyW']) _fpvTargetPitch = Math.min(130, _fpvTargetPitch + 3.2);
+    if (keysHeld['ArrowDown'] || keysHeld['KeyS']) _fpvTargetPitch = Math.max(-130, _fpvTargetPitch - 3.2);
+  }
+  _fpvLookYaw += (_fpvTargetYaw - _fpvLookYaw) * 0.24;
+  _fpvLookPitch += (_fpvTargetPitch - _fpvLookPitch) * 0.24;
+}
+
+// =========================================================================
+// REAL-WORLD 3D CAMERA PROJECTION ENGINE (ZONE 95: 64x40 TILES!)
+// =========================================================================
+function _fpvProject(wx, wy, wz, cam, W, horizonY, minFwd = 0.28) {
+  const dx = wx - cam.x, dy = wy - cam.y;
+  const fwd = dx * cam.cosY - dy * cam.sinY;
+  if (fwd < minFwd) return null;
+  const right = dx * cam.sinY + dy * cam.cosY;
+  const focal = 395;
+  const sx = W / 2 + (right / fwd) * focal;
+  const sy = horizonY + ((cam.z - wz) / fwd) * focal;
+  const scale = focal / fwd; // pixels per 1 tile at this depth!
+  return { sx, sy, scale, fwd, right };
+}
+
+// Clip a 3D world-space ground polygon against near plane (fwd >= 0.4) and paint it in 3D!
+function _fpvDrawGroundPoly(ctx, ptsWorld, cam, W, horizonY, fillStyle, strokeStyle = null) {
+  // Transform to camera space (fwd, right)
+  const camPts = ptsWorld.map(([wx, wy]) => {
+    const dx = wx - cam.x, dy = wy - cam.y;
+    return { f: dx * cam.cosY - dy * cam.sinY, r: dx * cam.sinY + dy * cam.cosY };
+  });
+  // Sutherland-Hodgman near-plane clip (f >= 0.45)
+  const near = 0.45;
+  const clipped = [];
+  for (let i = 0; i < camPts.length; i++) {
+    const a = camPts[i], b = camPts[(i + 1) % camPts.length];
+    const aIn = a.f >= near, bIn = b.f >= near;
+    if (aIn) clipped.push(a);
+    if (aIn !== bIn) {
+      const t = (near - a.f) / (b.f - a.f);
+      clipped.push({ f: near, r: a.r + (b.r - a.r) * t });
+    }
+  }
+  if (clipped.length < 3) return;
+  const focal = 395;
+  ctx.beginPath();
+  clipped.forEach((p, idx) => {
+    const sx = W / 2 + (p.r / p.f) * focal;
+    const sy = horizonY + (cam.z / p.f) * focal;
+    if (idx === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+  });
+  ctx.closePath();
+  ctx.fillStyle = fillStyle;
+  ctx.fill();
+  if (strokeStyle) {
+    ctx.strokeStyle = strokeStyle; ctx.lineWidth = 2; ctx.stroke();
+  }
+}
+
+// Compute ANY peer's TRUE 3D (x, y, z) position in Zone 95 (walking, swan, bumper, or ON ANY RIDE!)
+function _fpvGetPeerWorld3D(rp, z, nowMs, tickNow) {
+  let wx = (rp.rx || rp.px || 32) + 0.5;
+  let wy = (rp.ry || rp.py || 20) + 0.5;
+  let wz = 0;
+  let tag = '';
+
+  if (rp.freeSwan) {
+    wx = rp.freeSwan.rx; wy = rp.freeSwan.ry; wz = 0.1; tag = '🦢';
+  } else if (rp.freeBumper) {
+    wx = rp.freeBumper.rx; wy = rp.freeBumper.ry; wz = 0.15; tag = '🚗';
+  } else if (rp.parkRide && rp.parkRide.kind) {
+    const k = rp.parkRide.kind;
+    const sIdx = rp.parkRide.seatIdx || 0;
+    const st = (z.structures || []).find(s => s.kind === k);
+    if (k === 'coaster_station' && typeof sampleCoasterAt === 'function') {
+      const sess = typeof PARK_RIDE_SESSIONS !== 'undefined' ? PARK_RIDE_SESSIONS.coaster_station : null;
+      const meta = typeof PARK_RIDE_META !== 'undefined' ? PARK_RIDE_META.coaster_station : { durationMs: 18500 };
+      const run = Boolean(sess && sess.state === 'running');
+      const frac = run ? Math.min(1, Math.max(0, (nowMs - (sess.startedAt || nowMs)) / meta.durationMs)) : 0;
+      const leadU = (run && typeof sampleCoasterByProgress === 'function') ? sampleCoasterByProgress(frac).u : 0;
+      const pt = sampleCoasterAt(leadU - sIdx * 0.013);
+      wx = pt.x; wy = pt.y; wz = pt.elev / 12; tag = '🎢';
+    } else if (k === 'ferris_wheel' && st) {
+      const ang0 = typeof getSyncedFerrisAngle === 'function' ? getSyncedFerrisAngle(nowMs, tickNow) : nowMs * 0.0007;
+      const cabs = (typeof FERRIS_SEAT_CABINS !== 'undefined') ? FERRIS_SEAT_CABINS : [0, 11, 1, 10];
+      const a = ang0 + (cabs[sIdx % cabs.length] / 12) * Math.PI * 2;
+      wx = st.x + 4.0 + Math.cos(a) * 3.1;
+      wy = st.y + 4.5;
+      wz = 0.7 + ((1 - Math.sin(a)) / 2) * 6.8;
+      tag = '🎡';
+    } else if (k === 'drop_tower' && st) {
+      const dt = typeof getSyncedDropTowerState === 'function' ? getSyncedDropTowerState(nowMs) : { normH: 0 };
+      wx = st.x + 1.1 + (sIdx % 4) * 0.62;
+      wy = st.y + 5.8;
+      wz = 0.6 + dt.normH * 12.2;
+      tag = '🗼';
+    } else if (k === 'pirate_ship' && st) {
+      const ang = Math.sin(nowMs * 0.0033) * 1.12;
+      const localX = -1.1 + (sIdx % 4) * 0.74;
+      wx = st.x + 3.0 + localX * Math.cos(ang) - 2.2 * Math.sin(ang);
+      wy = st.y + 3.6;
+      wz = 0.6 + Math.max(0, (1 - Math.cos(ang)) * 3.6 - localX * Math.sin(ang));
+      tag = '🏴‍☠️';
+    } else if (k === 'carousel' && st) {
+      const a = nowMs * 0.0029 + sIdx * (Math.PI / 4);
+      wx = st.x + 3.5 + Math.cos(a) * 2.1;
+      wy = st.y + 3.8 + Math.sin(a) * 1.5;
+      wz = 0.45 + Math.sin(nowMs * 0.0096 + sIdx * 1.3) * 0.25;
+      tag = '🎠';
+    }
+  }
+  return { x: wx, y: wy, z: wz, tag };
+}
+
+// Draw a rich, instantly recognizable 16-bit 3D Billboard for ANY real Zone 95 structure!
+function _fpvDrawStructure3D(ctx, st, pr, tickNow, isNight) {
+  const O = '#020617';
+  const sx = Math.round(pr.sx), sy = Math.round(pr.sy);
+  const s = pr.scale; // px per tile
+  const k = st.kind;
+
+  if (k === 'ferris_wheel') {
+    const r = Math.max(8, Math.round(s * 3.2));
+    const cy = sy - r - Math.round(s * 0.6);
+    // Support A-frame legs
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = Math.max(2, s * 0.14);
+    ctx.beginPath(); ctx.moveTo(sx, cy); ctx.lineTo(sx - r * 0.65, sy); ctx.moveTo(sx, cy); ctx.lineTo(sx + r * 0.65, sy); ctx.stroke();
+    // Concentric Neon Wheel Rings
+    ctx.strokeStyle = O; ctx.lineWidth = Math.max(3, s * 0.22); ctx.beginPath(); ctx.arc(sx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = Math.max(2, s * 0.12); ctx.beginPath(); ctx.arc(sx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#ec4899'; ctx.lineWidth = Math.max(1, s * 0.07); ctx.beginPath(); ctx.arc(sx, cy, r * 0.84, 0, Math.PI * 2); ctx.stroke();
+    const ang0 = typeof getSyncedFerrisAngle === 'function' ? getSyncedFerrisAngle(Date.now(), tickNow) : tickNow * 0.01;
+    const cols = ['#f43f5e', '#38bdf8', '#4ade80', '#facc15', '#c084fc', '#fb923c'];
+    for (let i = 0; i < 12; i++) {
+      const a = ang0 + (i / 12) * Math.PI * 2;
+      const gx = Math.round(sx + Math.cos(a) * r), gy = Math.round(cy + Math.sin(a) * r);
+      if (r > 18) {
+        ctx.strokeStyle = 'rgba(226,232,240,0.5)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(sx, cy); ctx.lineTo(gx, gy); ctx.stroke();
+      }
+      const cw = Math.max(4, Math.round(s * 0.45));
+      ctx.fillStyle = cols[i % 6]; ctx.fillRect(gx - cw / 2, gy, cw, cw);
+    }
+    ctx.fillStyle = '#ec4899'; ctx.beginPath(); ctx.arc(sx, cy, Math.max(3, r * 0.14), 0, Math.PI * 2); ctx.fill();
+  } else if (k === 'drop_tower') {
+    const tw = Math.max(8, Math.round(s * 1.15)), th = Math.max(26, Math.round(s * 8.2));
+    ctx.fillStyle = O; ctx.fillRect(sx - tw / 2, sy - th, tw, th);
+    ctx.fillStyle = '#334155'; ctx.fillRect(sx - tw / 2 + 2, sy - th + 2, Math.max(2, tw - 4), th - 2);
+    // Flashing Neon LEDs up spire
+    const dt = typeof getSyncedDropTowerState === 'function' ? getSyncedDropTowerState(Date.now()) : { normH: 0 };
+    const carY = Math.round(sy - Math.max(8, s * 0.7) - dt.normH * (th - Math.max(14, s * 1.4)));
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx - tw * 0.75, sy - th - Math.max(3, s * 0.25), tw * 1.5, Math.max(4, s * 0.3));
+    ctx.fillStyle = (Math.floor(tickNow / 8) % 2 === 0) ? '#ef4444' : '#fef08a';
+    ctx.fillRect(sx - Math.max(2, s * 0.14), sy - th - Math.max(8, s * 0.65), Math.max(4, s * 0.28), Math.max(4, s * 0.28));
+    // Moving 4-seat yellow gondola car!
+    const gw = Math.max(12, Math.round(s * 2.1)), gh = Math.max(5, Math.round(s * 0.6));
+    ctx.fillStyle = O; ctx.fillRect(sx - gw / 2, carY - gh, gw, gh);
+    ctx.fillStyle = dt.phase === 'drop' ? '#f43f5e' : '#facc15'; ctx.fillRect(sx - gw / 2 + 2, carY - gh + 2, Math.max(2, gw - 4), Math.max(2, gh - 4));
+  } else if (k === 'carousel') {
+    const w = Math.max(16, Math.round(s * 5.2)), h = Math.max(14, Math.round(s * 3.4));
+    ctx.fillStyle = '#92400e'; ctx.fillRect(sx - w / 2, sy - Math.round(h * 0.22), w, Math.round(h * 0.22));
+    // Spinning colorful horses under canopy
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx - Math.round(w * 0.12), sy - Math.round(h * 0.62), Math.round(w * 0.24), Math.round(h * 0.44));
+    for (let i = 0; i < 4; i++) {
+      const a = Date.now() * 0.003 + i * (Math.PI / 2);
+      const hx = Math.round(sx + Math.cos(a) * w * 0.34);
+      const hy = Math.round(sy - h * 0.34 + Math.sin(Date.now() * 0.009 + i) * Math.max(2, s * 0.12));
+      ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#fbcfe8';
+      ctx.fillRect(hx - Math.max(3, s * 0.22), hy, Math.max(6, s * 0.44), Math.max(4, s * 0.28));
+    }
+    // Red & Cream Striped Royal Tent Cone
+    ctx.fillStyle = '#e11d48';
+    ctx.beginPath(); ctx.moveTo(sx, sy - h); ctx.lineTo(sx + w / 2, sy - Math.round(h * 0.56)); ctx.lineTo(sx - w / 2, sy - Math.round(h * 0.56)); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fef9c3';
+    ctx.beginPath(); ctx.moveTo(sx, sy - h); ctx.lineTo(sx + w * 0.18, sy - Math.round(h * 0.56)); ctx.lineTo(sx - w * 0.18, sy - Math.round(h * 0.56)); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#831843'; ctx.fillRect(sx - w / 2, sy - Math.round(h * 0.58), w, Math.max(3, Math.round(h * 0.12)));
+  } else if (k === 'pirate_ship') {
+    const w = Math.max(14, Math.round(s * 4.5)), h = Math.max(14, Math.round(s * 3.8));
+    const pivotY = sy - h;
+    ctx.strokeStyle = '#dc2626'; ctx.lineWidth = Math.max(2, s * 0.15);
+    ctx.beginPath(); ctx.moveTo(sx, pivotY); ctx.lineTo(sx - w * 0.42, sy); ctx.moveTo(sx, pivotY); ctx.lineTo(sx + w * 0.42, sy); ctx.stroke();
+    const ang = Math.sin(Date.now() * 0.0033) * 1.05;
+    ctx.save(); ctx.translate(sx, pivotY); ctx.rotate(ang);
+    const arm = h * 0.72;
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = Math.max(1.5, s * 0.08);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, arm); ctx.stroke();
+    const bw = Math.max(10, Math.round(s * 2.4)), bh = Math.max(5, Math.round(s * 0.65));
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(-bw * 0.25, arm - bh * 2.2, bw * 0.5, bh * 1.4); // skull sail
+    ctx.fillStyle = '#92400e'; ctx.fillRect(-bw / 2, arm - bh * 0.4, bw, bh);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(-bw / 2, arm - bh * 0.4, bw, Math.max(2, bh * 0.25));
+    ctx.restore();
+  } else if (k === 'haunted_house') {
+    const w = Math.max(14, Math.round(s * 4.2)), h = Math.max(14, Math.round(s * 3.5));
+    ctx.fillStyle = O; ctx.fillRect(sx - w / 2, sy - h * 0.72, w, h * 0.72);
+    ctx.fillStyle = '#3b0764'; ctx.fillRect(sx - w / 2 + 2, sy - h * 0.7 + 2, Math.max(2, w - 4), h * 0.7 - 2);
+    // Pointed haunted roof + glowing spooky windows
+    ctx.fillStyle = '#1e1b4b';
+    ctx.beginPath(); ctx.moveTo(sx, sy - h); ctx.lineTo(sx + w * 0.56, sy - h * 0.68); ctx.lineTo(sx - w * 0.56, sy - h * 0.68); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#facc15';
+    const ww = Math.max(3, Math.round(w * 0.14));
+    ctx.fillRect(sx - w * 0.28, sy - h * 0.5, ww, ww);
+    ctx.fillRect(sx + w * 0.14, sy - h * 0.5, ww, ww);
+    ctx.fillStyle = '#f43f5e'; ctx.fillRect(sx - ww / 2, sy - h * 0.26, ww, h * 0.26);
+  } else if (k === 'disco_club') {
+    const w = Math.max(14, Math.round(s * 4.4)), h = Math.max(12, Math.round(s * 3.1));
+    ctx.fillStyle = O; ctx.fillRect(sx - w / 2, sy - h, w, h);
+    ctx.fillStyle = '#1e1b4b'; ctx.fillRect(sx - w / 2 + 2, sy - h + 2, Math.max(2, w - 4), h - 4);
+    ctx.fillStyle = (Math.floor(tickNow / 8) % 2 === 0) ? '#ec4899' : '#38bdf8';
+    ctx.fillRect(sx - w * 0.44, sy - h + Math.max(3, h * 0.14), w * 0.88, Math.max(3, h * 0.18));
+    ctx.fillStyle = '#4ade80'; ctx.fillRect(sx - w * 0.14, sy - h * 0.42, w * 0.28, h * 0.42);
+  } else if (k === 'coaster_station') {
+    const w = Math.max(14, Math.round(s * 4.2)), h = Math.max(10, Math.round(s * 2.4));
+    ctx.fillStyle = O; ctx.fillRect(sx - w / 2, sy - h, w, h);
+    ctx.fillStyle = '#991b1b'; ctx.fillRect(sx - w / 2 + 2, sy - h + 2, Math.max(2, w - 4), h * 0.45);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx - w / 2 + 2, sy - h + 2, Math.max(2, w - 4), Math.max(2, h * 0.14));
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(sx - w / 2 + 4, sy - h * 0.52, Math.max(2, w - 8), h * 0.5);
+  } else if (k === 'fountain') {
+    const w = Math.max(10, Math.round(s * 1.9)), h = Math.max(8, Math.round(s * 1.5));
+    ctx.fillStyle = '#cbd5e1'; ctx.fillRect(sx - w / 2, sy - h * 0.4, w, h * 0.4);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx - w * 0.4, sy - h * 0.45, w * 0.8, h * 0.22);
+    const jet = Math.round(Math.sin(tickNow * 0.25) * Math.max(2, h * 0.14));
+    ctx.fillStyle = '#bae6fd'; ctx.fillRect(sx - Math.max(2, w * 0.12), sy - h - jet, Math.max(4, w * 0.24), h * 0.65 + jet);
+  } else if (k === 'popcorn_cart' || k === 'vending') {
+    const w = Math.max(8, Math.round(s * 1.4)), h = Math.max(10, Math.round(s * 1.8));
+    ctx.fillStyle = O; ctx.fillRect(sx - w / 2, sy - h, w, h);
+    ctx.fillStyle = k === 'vending' ? '#0284c7' : '#ef4444';
+    ctx.fillRect(sx - w / 2 + 2, sy - h + 2, Math.max(2, w - 4), h - 4);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(sx - w * 0.34, sy - h * 0.72, w * 0.68, h * 0.32);
+  } else if (k && k.startsWith('booth_')) {
+    const bCols = {
+      booth_mole: '#16a34a', booth_claw: '#db2777', booth_wheel: '#7c3aed',
+      booth_shoot: '#0284c7', booth_hoops: '#ea580c', booth_punch: '#b91c1c', booth_arcade: '#4f46e5'
+    };
+    const w = Math.max(12, Math.round(s * (st.w || 3) * 0.92)), h = Math.max(10, Math.round(s * 2.15));
+    ctx.fillStyle = O; ctx.fillRect(sx - w / 2, sy - h, w, h);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx - w / 2 + 2, sy - h + 2, Math.max(2, w - 4), h - 4);
+    ctx.fillStyle = bCols[k] || '#ec4899';
+    ctx.fillRect(sx - w / 2 + 2, sy - h + 2, Math.max(2, w - 4), Math.round(h * 0.36));
+    ctx.fillRect(sx - w / 2 + 2, sy - Math.round(h * 0.3), Math.max(2, w - 4), Math.round(h * 0.28));
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(sx - w * 0.36, sy - h + Math.max(3, h * 0.12), w * 0.72, Math.max(2, h * 0.14));
+  } else if (k === 'swan_dock') {
+    const w = Math.max(10, Math.round(s * 2.6)), h = Math.max(5, Math.round(s * 0.7));
+    ctx.fillStyle = '#78350f'; ctx.fillRect(sx - w / 2, sy - h, w, h);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx - w * 0.35, sy - h * 1.7, w * 0.7, h * 0.6);
+  } else if (k === 'firework' || k === 'bench') {
+    const w = Math.max(6, Math.round(s * 1.2)), h = Math.max(4, Math.round(s * 0.65));
+    ctx.fillStyle = k === 'firework' ? '#e11d48' : '#b45309';
+    ctx.fillRect(sx - w / 2, sy - h, w, h);
+  }
+
+  // Crisp Vietnamese 16-bit floating signboard when within 28 tiles!
+  if (pr.fwd < 28 && s >= 12) {
+    const names = {
+      ferris_wheel: '🎡 Đu Quay', drop_tower: '🗼 Tháp Rơi', carousel: '🎠 Ngựa Gỗ',
+      pirate_ship: '🏴‍☠️ Tàu Cướp Biển', coaster_station: '🎢 Ga Tàu Lượn',
+      haunted_house: '👻 Nhà Ma', disco_club: '🪩 Bar Club', popcorn_cart: '🍿 Bắp Rang',
+      vending: '🥤 Máy Nước', swan_dock: '🦢 Bến Vịt', fountain: '⛲ Đài Nước',
+      booth_mole: '🔨 Đập Bug', booth_claw: '🕹️ Gắp Thú', booth_wheel: '🎰 Vòng Quay',
+      booth_shoot: '🎯 Bắn Bóng', booth_hoops: '🏀 Bóng Rổ', booth_punch: '🥊 Đấm 999',
+      booth_arcade: '🎮 Arcade 2P'
+    };
+    const lbl = names[k];
+    if (lbl) {
+      const topH = k === 'drop_tower' ? Math.round(s * 8.6) : (k === 'ferris_wheel' ? Math.round(s * 7.2) : (k === 'carousel' || k === 'pirate_ship' ? Math.round(s * 4.0) : Math.round(s * 2.6)));
+      const ly = Math.max(44, sy - topH);
+      ctx.font = 'bold 9.5px Consolas, monospace';
+      const tw = Math.ceil(ctx.measureText(lbl).width) + 10;
+      ctx.fillStyle = 'rgba(7,5,20,0.84)'; ctx.fillRect(sx - tw / 2, ly - 13, tw, 15);
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.2; ctx.strokeRect(sx - tw / 2, ly - 13, tw, 15);
+      ctx.fillStyle = '#fef08a'; ctx.textAlign = 'center';
+      ctx.fillText(lbl, sx, ly - 2);
+    }
+  }
+}
+
+// Draw REAL Online Friend (Actual Pixel Avatar + Pet + Nameplate + Live Chat & Emote!) in 3D!
+function _fpvDrawPeer3D(ctx, rp, pr, tag, tickNow) {
+  const sx = Math.round(pr.sx), sy = Math.round(pr.sy);
+  const s = pr.scale;
+  const frames = typeof getFramesForAvatar === 'function' ? getFramesForAvatar(rp.avatarCfg, rp.preset) : null;
+  const isMov = Math.abs((rp.px || 0) - (rp.rx || 0)) + Math.abs((rp.py || 0) - (rp.ry || 0)) > 0.08;
+  const fIdx = isMov ? (Math.floor(tickNow / 8) % 4) : 0;
+  const spr = frames && frames.down ? (frames.down[fIdx] || frames.down[0]) : null;
+  const dh = Math.max(14, Math.min(230, Math.round(s * 1.45)));
+  const dw = Math.max(12, Math.round(dh * (40 / 48)));
+
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  // Shadow underneath friend
+  ctx.fillStyle = 'rgba(2,6,23,0.35)';
+  ctx.beginPath(); ctx.ellipse(sx, sy, Math.max(4, dw * 0.38), Math.max(2, dw * 0.14), 0, 0, Math.PI * 2); ctx.fill();
+
+  // If peer is driving Swan Boat or Bumper Car, draw their vehicle hull beneath them!
+  if (rp.freeSwan) {
+    ctx.fillStyle = '#020617'; ctx.fillRect(sx - dw * 0.72, sy - dh * 0.34, dw * 1.44, dh * 0.36);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(sx - dw * 0.66, sy - dh * 0.30, dw * 1.32, dh * 0.28);
+    ctx.fillStyle = '#f97316'; ctx.fillRect(sx + dw * 0.52, sy - dh * 0.56, Math.max(4, dw * 0.22), Math.max(3, dh * 0.12));
+  } else if (rp.freeBumper) {
+    const fleet = typeof BUMPER_FLEET !== 'undefined' ? BUMPER_FLEET : [];
+    const car = fleet[rp.freeBumper.carIdx] || { col: '#ef4444' };
+    ctx.fillStyle = '#020617'; ctx.fillRect(sx - dw * 0.72, sy - dh * 0.38, dw * 1.44, dh * 0.4);
+    ctx.fillStyle = car.col; ctx.fillRect(sx - dw * 0.64, sy - dh * 0.33, dw * 1.28, dh * 0.22);
+    ctx.fillStyle = '#334155'; ctx.fillRect(sx - dw * 0.68, sy - dh * 0.14, dw * 1.36, dh * 0.14);
+  }
+
+  // Friend's REAL 16-bit Pixel Avatar Sprite!
+  if (spr) {
+    ctx.drawImage(spr, Math.round(sx - dw / 2), Math.round(sy - dh), dw, dh);
+  } else {
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx - dw / 3, sy - dh, dw * 0.66, dh);
+  }
+
+  // Friend's Equipped Pet right beside them!
+  if (rp.activePet && typeof ensurePetSprites === 'function') {
+    const pSet = ensurePetSprites()[rp.activePet];
+    const pSpr = pSet && (rp.activePet === 'bird' ? pSet.perch : pSet.sit);
+    if (pSpr) {
+      const pSz = Math.max(8, Math.round(dh * 0.45));
+      const px = rp.activePet === 'bird' ? (sx - dw * 0.35) : (sx + dw * 0.52);
+      const py = rp.activePet === 'bird' ? (sy - dh * 0.92) : (sy - pSz);
+      ctx.drawImage(pSpr, Math.round(px), Math.round(py), pSz, pSz);
+    }
+  }
+
+  // Crisp Green Nameplate + Ride Tag + Live Chat / Emote Bubble!
+  const shortN = (rp.displayName || 'Bạn').split(' ').slice(-1)[0];
+  const label = tag ? `${tag} ${shortN}` : shortN;
+  const ny = sy - dh - 6;
+  if (typeof drawNameplate === 'function') {
+    drawNameplate(sx, ny, label, 'rgba(16,185,129,0.94)', '#ffffff');
+  }
+  if (rp.chatText && Date.now() < (rp.chatUntil || 0) && typeof drawChatBubble === 'function') {
+    drawChatBubble(sx, ny - 16, rp.chatText);
+  }
+  if (rp.emote && typeof drawEmoteBubble === 'function') {
+    drawEmoteBubble(ctx, sx, ny - 16, rp.emote, tickNow);
+  }
+  ctx.restore();
+}
+
+// MASTER REAL-WORLD 3D SCENE RENDERER (Sky + Terrain + Overhead Coaster + 27 Real Structures + ALL Friends & NPCs!)
+function drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, opts = {}) {
   const sky = _fpvGetSkyTheme();
   const hy = Math.round(horizonY);
-  const gSky = ctx.createLinearGradient(0, Math.min(0, hy - 260), 0, Math.max(hy, 40));
+  const now = Date.now();
+
+  // 1. Atmospheric Sky Gradient + Stars/Moon or Sun/Clouds
+  const gSky = ctx.createLinearGradient(0, Math.min(0, hy - 280), 0, Math.max(hy, 40));
   gSky.addColorStop(0, sky.top);
   gSky.addColorStop(0.55, sky.mid);
   gSky.addColorStop(1, sky.low);
   ctx.fillStyle = gSky;
-  ctx.fillRect(-120, -180, W + 240, hy + 200);
+  ctx.fillRect(-160, -220, W + 320, hy + 240);
 
-  // Stars / Moon OR Sun / Pixel Clouds
-  const panPx = ((yawRad / (Math.PI * 2)) * 960) % 960;
+  const panPx = ((cam.yaw / (Math.PI * 2)) * 960) % 960;
   if (sky.isNight) {
-    for (let i = 0; i < 38; i++) {
+    for (let i = 0; i < 40; i++) {
       const sx = (((i * 97 + 40 - panPx * 0.5) % (W + 160)) + (W + 160)) % (W + 160) - 80;
-      const sy = ((i * 53) % Math.max(60, Math.min(260, hy + 80))) - 40;
+      const sy = ((i * 53) % Math.max(60, Math.min(260, hy + 90))) - 50;
       if (sy > hy - 6) continue;
       ctx.fillStyle = ((i + Math.floor(tickNow / 14)) % 3 === 0) ? '#ffffff' : '#fef08a';
       ctx.fillRect(Math.round(sx), Math.round(sy), (i % 4 === 0) ? 3 : 2, (i % 4 === 0) ? 3 : 2);
     }
     const moonX = (((220 - panPx * 0.4) % (W + 200)) + (W + 200)) % (W + 200) - 80;
-    ctx.fillStyle = '#fef9c3';
-    ctx.fillRect(Math.round(moonX), Math.round(hy - 145), 26, 26);
-    ctx.fillStyle = sky.mid;
-    ctx.fillRect(Math.round(moonX) + 8, Math.round(hy - 145), 18, 18);
+    ctx.fillStyle = '#fef9c3'; ctx.fillRect(Math.round(moonX), Math.round(hy - 145), 26, 26);
+    ctx.fillStyle = sky.mid; ctx.fillRect(Math.round(moonX) + 8, Math.round(hy - 145), 18, 18);
   } else {
     const sunX = (((310 - panPx * 0.45) % (W + 240)) + (W + 240)) % (W + 240) - 100;
-    ctx.fillStyle = 'rgba(254,240,138,0.28)';
-    ctx.fillRect(Math.round(sunX) - 10, Math.round(hy - 155), 52, 52);
-    ctx.fillStyle = sky.sunCol;
-    ctx.fillRect(Math.round(sunX), Math.round(hy - 145), 32, 32);
+    ctx.fillStyle = 'rgba(254,240,138,0.28)'; ctx.fillRect(Math.round(sunX) - 10, Math.round(hy - 155), 52, 52);
+    ctx.fillStyle = sky.sunCol; ctx.fillRect(Math.round(sunX), Math.round(hy - 145), 32, 32);
   }
-
-  // Drifting 16-bit Pixel Clouds
   for (let i = 0; i < 7; i++) {
     const cx = (((i * 155 + tickNow * 0.18 - panPx * 0.65) % (W + 240)) + (W + 240)) % (W + 240) - 120;
-    const cy = hy - 125 + (i % 3) * 28;
+    const cy = hy - 128 + (i % 3) * 28;
     if (cy > hy - 18) continue;
     ctx.fillStyle = sky.cloud;
     ctx.fillRect(Math.round(cx), Math.round(cy), 54, 14);
     ctx.fillRect(Math.round(cx) + 10, Math.round(cy) - 8, 30, 10);
   }
 
-  // Distant Rolling Park Treeline & SGU Land 360° Landmarks!
-  if (!opts.skipSkyline) {
-    const wrapW = 960;
-    const projectYaw = (ang) => {
-      const diff = _fpvWrapAngle(ang - yawRad);
-      return W / 2 + (diff / (Math.PI * 0.65)) * (W / 2);
-    };
-    const sc = opts.landmarkScale || 1.0;
+  // Distant park perimeter treeline
+  ctx.fillStyle = sky.isNight ? '#064e3b' : '#15803d';
+  for (let x = -140; x < W + 160; x += 26) {
+    const bump = Math.round(Math.sin((x + panPx) * 0.035) * 7 + Math.cos((x + panPx) * 0.08) * 4);
+    ctx.fillRect(x, hy - 14 - bump, 28, 18 + bump);
+  }
 
-    // Distant pine/park hills strip
-    ctx.fillStyle = sky.isNight ? '#064e3b' : '#16a34a';
-    for (let x = -80; x < W + 120; x += 24) {
-      const bump = Math.round(Math.sin((x + panPx) * 0.03) * 8 + Math.cos((x + panPx) * 0.07) * 5);
-      ctx.fillRect(x, hy - 16 - bump, 26, 20 + bump);
+  // 2. Ground Plane + Real Projected Zone 95 Terrain Features!
+  const gGrd = ctx.createLinearGradient(0, hy, 0, H + 180);
+  gGrd.addColorStop(0, sky.ground);
+  gGrd.addColorStop(1, sky.ground2);
+  ctx.fillStyle = gGrd;
+  ctx.fillRect(-160, hy, W + 320, H - hy + 240);
+
+  // Project real Zone 95 golden promenades, Swan Lagoon, East Pond & Bumper Car Rink!
+  _fpvDrawGroundPoly(ctx, [[3, 10], [61, 10], [61, 11.2], [3, 11.2]], cam, W, hy, '#eab308');
+  _fpvDrawGroundPoly(ctx, [[3, 20], [61, 20], [61, 21.2], [3, 21.2]], cam, W, hy, '#eab308');
+  _fpvDrawGroundPoly(ctx, [[3, 33], [61, 33], [61, 35], [3, 35]], cam, W, hy, '#eab308');
+  _fpvDrawGroundPoly(ctx, [[20, 20], [22, 20], [22, 34], [20, 34]], cam, W, hy, '#ca8a04');
+  // Swan Lagoon (SW lake!)
+  _fpvDrawGroundPoly(ctx, [[5, 23], [19, 23], [19, 32], [5, 32]], cam, W, hy, sky.isNight ? '#0c4a6e' : '#0ea5e9', '#bae6fd');
+  // East Pond
+  _fpvDrawGroundPoly(ctx, [[57, 13], [62, 13], [62, 19], [57, 19]], cam, W, hy, sky.isNight ? '#0c4a6e' : '#38bdf8');
+  // 12x7 Neon Bumper Arena Floor
+  _fpvDrawGroundPoly(ctx, [[3, 12], [15, 12], [15, 19], [3, 19]], cam, W, hy, '#1e293b', '#38bdf8');
+
+  // 3. Project the REAL Elevated Perimeter Roller Coaster Track + Moving Coaster Train in the Sky!
+  if (opts.drawCoasterTrack !== false && typeof ensureCoasterLut === 'function') {
+    const { pts } = ensureCoasterLut();
+    ctx.save();
+    ctx.lineJoin = 'round';
+    let prev = null;
+    for (let i = 0; i <= pts.length; i += 2) {
+      const pt = pts[i % pts.length];
+      const pr = _fpvProject(pt.x, pt.y, pt.elev / 12, cam, W, hy, 0.8);
+      if (pr && prev && Math.abs(pr.sx - prev.sx) < W * 0.9) {
+        const lw = Math.max(1.5, Math.min(12, pr.scale * 0.16));
+        ctx.strokeStyle = '#e11d48'; ctx.lineWidth = lw;
+        ctx.beginPath(); ctx.moveTo(prev.sx, prev.sy); ctx.lineTo(pr.sx, pr.sy); ctx.stroke();
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = Math.max(1, lw * 0.35);
+        ctx.beginPath(); ctx.moveTo(prev.sx, prev.sy - 1); ctx.lineTo(pr.sx, pr.sy - 1); ctx.stroke();
+      }
+      prev = pr;
     }
-
-    // Landmark 1: Giant Ferris Wheel silhouette (NW)
-    const fwX = projectYaw(-2.2);
-    if (fwX > -120 && fwX < W + 120) {
-      const r = Math.round(44 * sc);
-      const cy = hy - r - 8;
-      ctx.strokeStyle = sky.isNight ? '#facc15' : '#e11d48'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(fwX, cy, r, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(fwX, cy); ctx.lineTo(fwX - r * 0.6, hy); ctx.moveTo(fwX, cy); ctx.lineTo(fwX + r * 0.6, hy); ctx.stroke();
-      for (let k = 0; k < 8; k++) {
-        const a = tickNow * 0.01 + k * (Math.PI / 4);
-        ctx.fillStyle = k % 2 === 0 ? '#38bdf8' : '#f472b6';
-        ctx.fillRect(Math.round(fwX + Math.cos(a) * r) - 3, Math.round(cy + Math.sin(a) * r) - 2, 6, 6);
+    // Moving 4-Car Coaster Train visible zooming around the sky!
+    if (typeof sampleCoasterAt === 'function') {
+      const sess = typeof PARK_RIDE_SESSIONS !== 'undefined' ? PARK_RIDE_SESSIONS.coaster_station : null;
+      const meta = typeof PARK_RIDE_META !== 'undefined' ? PARK_RIDE_META.coaster_station : { durationMs: 18500 };
+      let leadU = typeof _bgCoasterU !== 'undefined' ? _bgCoasterU : 0;
+      if (sess && sess.state === 'boarding') leadU = 0;
+      else if (sess && sess.state === 'running' && typeof sampleCoasterByProgress === 'function') {
+        leadU = sampleCoasterByProgress(Math.min(1, Math.max(0, (now - sess.startedAt) / meta.durationMs))).u;
+      }
+      const cCols = ['#facc15', '#38bdf8', '#f472b6', '#4ade80'];
+      for (let c = 0; c < 4; c++) {
+        const pt = sampleCoasterAt(leadU - c * 0.013);
+        const pr = _fpvProject(pt.x, pt.y, pt.elev / 12, cam, W, hy, 1.4);
+        if (!pr) continue;
+        const cw = Math.max(6, Math.round(pr.scale * 0.9)), ch = Math.max(4, Math.round(pr.scale * 0.5));
+        ctx.fillStyle = '#020617'; ctx.fillRect(pr.sx - cw / 2, pr.sy - ch, cw, ch);
+        ctx.fillStyle = cCols[c]; ctx.fillRect(pr.sx - cw / 2 + 1, pr.sy - ch + 1, Math.max(2, cw - 2), Math.max(2, ch - 2));
       }
     }
+    ctx.restore();
+  }
 
-    // Landmark 2: Royal Carousel Striped Tent Dome (North)
-    const crX = projectYaw(-1.1);
-    if (crX > -120 && crX < W + 120) {
-      const tw = Math.round(68 * sc), th = Math.round(36 * sc);
-      ctx.fillStyle = '#e11d48';
-      ctx.beginPath(); ctx.moveTo(crX, hy - th - 16); ctx.lineTo(crX + tw / 2, hy - 16); ctx.lineTo(crX - tw / 2, hy - 16); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#fef08a';
-      ctx.fillRect(Math.round(crX - tw / 2 + 4), hy - 18, tw - 8, 18);
-      ctx.fillStyle = '#facc15'; ctx.fillRect(Math.round(crX) - 1, hy - th - 26, 3, 12);
-    }
+  // 4. Collect ALL Real 3D Renderables (27 Structures + Chú Hề NPC + ALL Online Friends + Bumper Fleet Cars!)
+  const drawList = [];
 
-    // Landmark 3: Drop Tower Spire + Blinking Beacon (NE)
-    const dtX = projectYaw(-0.45);
-    if (dtX > -100 && dtX < W + 100) {
-      const th = Math.round(105 * sc);
-      ctx.fillStyle = '#334155'; ctx.fillRect(Math.round(dtX) - 7, hy - th, 14, th);
-      ctx.fillStyle = '#facc15'; ctx.fillRect(Math.round(dtX) - 11, hy - th - 5, 22, 6);
-      ctx.fillStyle = (Math.floor(tickNow / 10) % 2 === 0) ? '#ef4444' : '#fef08a';
-      ctx.fillRect(Math.round(dtX) - 3, hy - th - 13, 6, 6);
-    }
+  // 4A. All 27 Real Structures in Zone 95
+  if (z && Array.isArray(z.structures)) {
+    z.structures.forEach(st => {
+      if (st.kind === 'bumper_arena') return; // already drawn as 3D ground rink polygon!
+      const cx = st.x + (st.w || 2) / 2;
+      const cy = st.y + (st.h || 2) / 2;
+      if (opts.skipStructKind === st.kind && Math.hypot(cx - cam.x, cy - cam.y) < 5.5) return;
+      const pr = _fpvProject(cx, cy, 0, cam, W, hy, 1.0);
+      if (!pr || pr.sx < -220 || pr.sx > W + 220) return;
+      drawList.push({ type: 'struct', fwd: pr.fwd, st, pr });
+    });
+  }
 
-    // Landmark 4: Haunted Mansion Spires (East)
-    const hhX = projectYaw(0.45);
-    if (hhX > -120 && hhX < W + 120) {
-      ctx.fillStyle = '#3b0764';
-      ctx.fillRect(Math.round(hhX) - 26, hy - 38, 52, 38);
-      ctx.fillRect(Math.round(hhX) - 10, hy - 56, 20, 20);
-      ctx.fillStyle = '#facc15';
-      ctx.fillRect(Math.round(hhX) - 16, hy - 26, 7, 8);
-      ctx.fillRect(Math.round(hhX) + 9, hy - 26, 7, 8);
-    }
+  // 4B. Chú Hề SGU Land & any Zone NPCs!
+  if (z && Array.isArray(z.npcs)) {
+    z.npcs.forEach(n => {
+      const pr = _fpvProject(n.x + 0.5, n.y + 0.5, 0, cam, W, hy, 0.7);
+      if (!pr || pr.sx < -120 || pr.sx > W + 120) return;
+      drawList.push({ type: 'npc', fwd: pr.fwd, npc: n, pr });
+    });
+  }
 
-    // Landmark 5: SGU Bar Club Neon Sign (South)
-    const clX = projectYaw(1.65);
-    if (clX > -120 && clX < W + 120) {
-      ctx.fillStyle = '#1e1b4b'; ctx.fillRect(Math.round(clX) - 34, hy - 34, 68, 34);
-      ctx.fillStyle = (Math.floor(tickNow / 8) % 2 === 0) ? '#ec4899' : '#38bdf8';
-      ctx.fillRect(Math.round(clX) - 30, hy - 30, 60, 8);
+  // 4C. ALL Real Online Friends in Zone 95 (Walking, Playing Booths, Swan, Bumper, OR Seated Right Beside You!)
+  if (typeof remotePlayers !== 'undefined') {
+    Object.values(remotePlayers).forEach(rp => {
+      if (!rp || rp.zoneId !== 95) return;
+      if (typeof isPeerAlive === 'function' && !isPeerAlive(rp)) return;
+      const p3 = _fpvGetPeerWorld3D(rp, z, now, tickNow);
+      const pr = _fpvProject(p3.x, p3.y, p3.z, cam, W, hy, 0.25);
+      if (!pr || pr.sx < -140 || pr.sx > W + 140) return;
+      drawList.push({ type: 'peer', fwd: pr.fwd, rp, tag: p3.tag, pr });
+    });
+  }
+
+  // 4D. Unoccupied/AI Bumper Cars in BUMPER_FLEET (visible both inside Bumper POV & from nearby rides!)
+  if (typeof BUMPER_FLEET !== 'undefined') {
+    const peerDrivers = typeof getPeerBumperDriversMap === 'function' ? getPeerBumperDriversMap() : {};
+    const myCarId = window.myFreeBumper ? window.myFreeBumper.carIdx : -1;
+    BUMPER_FLEET.forEach(car => {
+      if (car.id === myCarId || peerDrivers[car.id]) return; // peer-driven cars already drawn in 4C with real avatar!
+      const pr = _fpvProject(car.rx, car.ry, 0.05, cam, W, hy, 0.55);
+      if (!pr || pr.sx < -140 || pr.sx > W + 140) return;
+      drawList.push({ type: 'ai_bumper', fwd: pr.fwd, car, pr });
+    });
+  }
+
+  // 5. Painter's Algorithm: Sort STRICTLY FAR -> NEAR and render cleanly!
+  drawList.sort((a, b) => b.fwd - a.fwd);
+  for (const item of drawList) {
+    if (item.type === 'struct') {
+      _fpvDrawStructure3D(ctx, item.st, item.pr, tickNow, sky.isNight);
+    } else if (item.type === 'npc') {
+      const n = item.npc, pr = item.pr;
+      const spr = typeof getNpcSprite === 'function' ? getNpcSprite(n.id) : null;
+      const dh = Math.max(14, Math.min(200, Math.round(pr.scale * 1.45)));
+      const dw = Math.max(12, Math.round(dh * (40 / 48)));
+      if (spr) ctx.drawImage(spr, Math.round(pr.sx - dw / 2), Math.round(pr.sy - dh), dw, dh);
+      if (pr.fwd < 22 && typeof drawNameplate === 'function') drawNameplate(Math.round(pr.sx), Math.round(pr.sy - dh - 5), n.name);
+    } else if (item.type === 'peer') {
+      _fpvDrawPeer3D(ctx, item.rp, item.pr, item.tag, tickNow);
+    } else if (item.type === 'ai_bumper') {
+      const car = item.car, pr = item.pr;
+      const cw = Math.max(12, Math.round(pr.scale * 1.25)), ch = Math.max(8, Math.round(pr.scale * 0.65));
+      const x0 = Math.round(pr.sx - cw / 2), y0 = Math.round(pr.sy - ch);
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = Math.max(1.2, pr.scale * 0.04);
+      ctx.beginPath(); ctx.moveTo(pr.sx + cw * 0.3, y0); ctx.lineTo(pr.sx + cw * 0.34, y0 - Math.round(ch * 1.1)); ctx.stroke();
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(pr.sx + cw * 0.3, y0 - Math.round(ch * 1.2), Math.max(3, cw * 0.1), Math.max(3, cw * 0.1));
+      if (car.ai) {
+        ctx.fillStyle = '#020617'; ctx.fillRect(pr.sx - cw * 0.18, y0 - ch * 0.48, cw * 0.36, ch * 0.5);
+        ctx.fillStyle = car.trim; ctx.fillRect(pr.sx - cw * 0.14, y0 - ch * 0.42, cw * 0.28, ch * 0.38);
+      }
+      ctx.fillStyle = '#020617'; ctx.fillRect(x0, y0, cw, ch);
+      ctx.fillStyle = car.col; ctx.fillRect(x0 + 2, y0 + 2, Math.max(2, cw - 4), Math.round(ch * 0.56));
+      ctx.fillStyle = '#334155'; ctx.fillRect(x0 + 1, y0 + Math.round(ch * 0.62), Math.max(2, cw - 2), Math.round(ch * 0.34));
+      if (pr.fwd < 10 && typeof drawNameplate === 'function') drawNameplate(Math.round(pr.sx), y0 - Math.round(ch * 0.6), car.name);
     }
+  }
+
+  // 6. Live Map Fireworks bursting in the 3D sky!
+  if (typeof mapFireworks !== 'undefined' && Array.isArray(mapFireworks)) {
+    mapFireworks.forEach(fw => {
+      if (!fw || fw.zoneId !== 95) return;
+      const pr = _fpvProject((fw.x || 1000) / 32, (fw.y || 400) / 32, 4.5, cam, W, hy, 1.5);
+      if (!pr) return;
+      const rr = Math.max(8, Math.min(85, pr.scale * 1.4));
+      for (let k = 0; k < 10; k++) {
+        const a = (k / 10) * Math.PI * 2 + tickNow * 0.04;
+        ctx.fillStyle = k % 2 === 0 ? '#facc15' : '#ec4899';
+        ctx.fillRect(Math.round(pr.sx + Math.cos(a) * rr), Math.round(pr.sy + Math.sin(a) * rr), 4, 4);
+      }
+    });
   }
   return sky;
 }
 
-// 🐾 Cute 16-Bit Side-Peek of Player's Equipped Pet in its Mini Side-Vehicle (or Bird on Cockpit Rail!)
+// 🐾 Side-Peek of Equipped Pet in its Mini Side-Vehicle (shifts naturally when you turn your head!)
 function drawFpvPetSidePeek(ctx, W, H, vehKind, tickNow, extraY = 0) {
   const petId = (typeof save !== 'undefined' && save) ? save.activePet : null;
   if (!petId || typeof ensurePetSprites !== 'function') return;
   const pSet = ensurePetSprites()[petId];
   if (!pSet) return;
   const O = '#020617';
+  const headShiftX = Math.round(-_fpvWrapAngle(_fpvLookYaw) * 280);
 
   ctx.save();
   ctx.imageSmoothingEnabled = false;
   if (petId === 'bird') {
-    // Golden Oriole perched cutely on the bottom-left cockpit bar chirping!
     const bSpr = pSet.perch || pSet.fly0;
-    const bx = 92, by = H - 108 + Math.round(Math.sin(tickNow * 0.14) * 2) + extraY;
-    if (bSpr) ctx.drawImage(bSpr, bx, by, 42, 42);
-    if (Math.floor(tickNow / 45) % 2 === 0) {
-      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 14px Consolas'; ctx.fillText('♪', bx + 36, by + 6);
+    const bx = 92 + headShiftX, by = H - 108 + Math.round(Math.sin(tickNow * 0.14) * 2) + extraY;
+    if (bx > -60 && bx < W + 60 && bSpr) {
+      ctx.drawImage(bSpr, bx, by, 42, 42);
+      if (Math.floor(tickNow / 45) % 2 === 0) {
+        ctx.fillStyle = '#fef08a'; ctx.font = 'bold 14px Consolas'; ctx.fillText('♪', bx + 36, by + 6);
+      }
     }
     ctx.restore();
     return;
   }
 
-  // Ground pet (Cat / Dog) cruising right beside your cockpit in its OWN mini side-vehicle!
   const pSpr = (Math.floor(tickNow / 14) % 2 === 0 ? pSet.sit : (pSet.walk0 || pSet.sit));
   if (!pSpr) { ctx.restore(); return; }
   const bob = Math.round(Math.sin(tickNow * 0.18) * 3) + extraY;
-  const px = W - 96;
+  // Pet sits to your right (angle +0.75 rad) so turning slightly right brings Pet right into center view!
+  const px = W - 96 + headShiftX;
   const py = H - 82 + bob;
+  if (px < -100 || px > W + 100) { ctx.restore(); return; }
 
-  // Mini side-vehicle silhouette behind/around pet
   const labels = {
     swan:    { col: '#facc15', tag: '🐥 Phao Vịt Mini' },
     bumper:  { col: '#ec4899', tag: '🏎️ Xe Điện Mini' },
@@ -21419,10 +21931,14 @@ function drawFpvPetSidePeek(ctx, W, H, vehKind, tickNow, extraY = 0) {
   ctx.restore();
 }
 
+function _fpvMakeCam(x, y, z, yaw) {
+  return { x, y, z, yaw, cosY: Math.cos(-yaw), sinY: Math.sin(-yaw) };
+}
+
 // =========================================================================
-// 1. 🎢 ROLLER COASTER FIRST-PERSON POV (TRUE PROJECTED TRACK + CURVES!)
+// 1. 🎢 ROLLER COASTER 360° FREE-LOOK POV
 // =========================================================================
-function drawFpvRollerCoaster(ctx, W, H, tickNow) {
+function drawFpvRollerCoaster(ctx, z, W, H, tickNow) {
   const now = Date.now();
   const sess = typeof PARK_RIDE_SESSIONS !== 'undefined' ? PARK_RIDE_SESSIONS.coaster_station : null;
   const meta = typeof PARK_RIDE_META !== 'undefined' ? PARK_RIDE_META.coaster_station : { durationMs: 18500 };
@@ -21435,647 +21951,324 @@ function drawFpvRollerCoaster(ctx, W, H, tickNow) {
   const p0 = typeof sampleCoasterAt === 'function' ? sampleCoasterAt(myU) : { x: 28, y: 4, elev: 10, spd: 1 };
   const p1 = typeof sampleCoasterAt === 'function' ? sampleCoasterAt(myU + 0.012) : { x: 30, y: 4, elev: 14, spd: 1 };
   const p2 = typeof sampleCoasterAt === 'function' ? sampleCoasterAt(myU + 0.028) : { x: 32, y: 4, elev: 18, spd: 1 };
-
-  const yaw0 = Math.atan2(p1.y - p0.y, p1.x - p0.x);
-  const yaw1 = Math.atan2(p2.y - p1.y, p2.x - p1.x);
-  const dYaw = _fpvWrapAngle(yaw1 - yaw0);
+  const baseYaw = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+  const dYaw = _fpvWrapAngle(Math.atan2(p2.y - p1.y, p2.x - p1.x) - baseYaw);
   const dElev = (p1.elev - p0.elev);
 
-  const targetRoll = running ? Math.max(-0.26, Math.min(0.26, -dYaw * 0.7)) : 0;
-  const targetPitch = running ? Math.max(-95, Math.min(115, -dElev * 16)) : 0;
-  _fpvCoasterRoll += (targetRoll - _fpvCoasterRoll) * 0.14;
-  _fpvCoasterPitch += (targetPitch - _fpvCoasterPitch) * 0.14;
+  _fpvCoasterRoll += ((running ? Math.max(-0.24, Math.min(0.24, -dYaw * 0.65)) : 0) - _fpvCoasterRoll) * 0.14;
+  _fpvCoasterPitch += ((running ? Math.max(-85, Math.min(100, -dElev * 14)) : 0) - _fpvCoasterPitch) * 0.14;
 
-  const vibe = running ? Math.sin(tickNow * 0.9) * (p0.spd > 1.25 ? 2.4 : 0.9) : 0;
-  const horizonY = Math.round(H * 0.44 + _fpvCoasterPitch + vibe);
+  const vibe = running ? Math.sin(tickNow * 0.9) * (p0.spd > 1.25 ? 2.2 : 0.8) : 0;
+  const camYaw = baseYaw + _fpvLookYaw;
+  const horizonY = Math.round(H * 0.45 + _fpvCoasterPitch + _fpvLookPitch + vibe);
+  const cam = _fpvMakeCam(p0.x, p0.y, 0.85 + p0.elev / 12, camYaw);
 
   ctx.save();
   ctx.translate(W / 2, H / 2);
-  ctx.rotate(_fpvCoasterRoll);
+  ctx.rotate(_fpvCoasterRoll * Math.cos(_fpvLookYaw));
   ctx.translate(-W / 2, -H / 2);
 
-  const sky = drawFpvSkyAndHorizon(ctx, W, H, horizonY, yaw0, tickNow);
+  drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, { drawCoasterTrack: true });
 
-  // Perspective Ground below the elevated coaster track!
-  const gGrd = ctx.createLinearGradient(0, horizonY, 0, H + 120);
-  gGrd.addColorStop(0, sky.ground);
-  gGrd.addColorStop(1, sky.isNight ? '#052e16' : '#15803d');
-  ctx.fillStyle = gGrd;
-  ctx.fillRect(-140, horizonY, W + 280, H - horizonY + 180);
-
-  // Scrolling ground reference strips rushing below
-  const scrollGround = running ? ((myU * 900) % 1) : 0;
-  for (let s = 1; s <= 12; s++) {
-    const z = s - scrollGround;
-    if (z <= 0.15) continue;
-    const py = horizonY + (160 + p0.elev * 2.5) / z;
-    if (py > H + 80) continue;
-    ctx.fillStyle = (s % 2 === 0) ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.12)';
-    ctx.fillRect(-140, Math.round(py), W + 280, Math.max(2, Math.round(28 / z)));
-  }
-
-  // Project upcoming 22 real coaster track segments into Pseudo-3D!
-  const segs = [];
-  const N = 22;
-  for (let k = N; k >= 1; k--) {
-    const du = k * 0.0055;
-    const pk = typeof sampleCoasterAt === 'function' ? sampleCoasterAt(myU + du) : p0;
-    const dx = pk.x - p0.x, dy = pk.y - p0.y;
-    const cosY = Math.cos(-yaw0), sinY = Math.sin(-yaw0);
-    const fwd = Math.max(0.35, dx * cosY - dy * sinY);
-    const side = dx * sinY + dy * cosY;
-    const relElev = pk.elev - p0.elev;
-    const zDepth = Math.max(0.45, k * 0.42);
-    const sx = W / 2 + (side * 120) / zDepth;
-    const sy = horizonY + (200 - relElev * 7.2) / zDepth;
-    const halfW = 115 / zDepth;
-    segs.push({ sx, sy, halfW, zDepth, k, elev: pk.elev });
-  }
-
-  // Steel support pillars underneath distant track segments
-  for (let i = 0; i < segs.length; i += 2) {
-    const sg = segs[i];
-    if (sg.sy > H + 60) continue;
-    const pilW = Math.max(2, Math.round(10 / sg.zDepth));
-    ctx.fillStyle = '#334155';
-    ctx.fillRect(Math.round(sg.sx - sg.halfW * 0.65), Math.round(sg.sy), pilW, H + 120 - Math.round(sg.sy));
-    ctx.fillRect(Math.round(sg.sx + sg.halfW * 0.65) - pilW, Math.round(sg.sy), pilW, H + 120 - Math.round(sg.sy));
-  }
-
-  // Draw red steel twin rails + yellow crossties + blinking bulbs from far -> near!
-  for (let i = 0; i < segs.length - 1; i++) {
-    const a = segs[i], b = segs[i + 1];
-    // Crosstie plank
-    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = Math.max(2, 10 / b.zDepth);
-    ctx.beginPath(); ctx.moveTo(b.sx - b.halfW, b.sy); ctx.lineTo(b.sx + b.halfW, b.sy); ctx.stroke();
-    ctx.strokeStyle = '#facc15'; ctx.lineWidth = Math.max(1, 5 / b.zDepth);
-    ctx.beginPath(); ctx.moveTo(b.sx - b.halfW * 0.94, b.sy); ctx.lineTo(b.sx + b.halfW * 0.94, b.sy); ctx.stroke();
-
-    // Left & right thick red tubular steel rails
-    const rw = Math.max(2, 14 / b.zDepth);
-    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = rw + 3;
-    ctx.beginPath();
-    ctx.moveTo(a.sx - a.halfW, a.sy); ctx.lineTo(b.sx - b.halfW, b.sy);
-    ctx.moveTo(a.sx + a.halfW, a.sy); ctx.lineTo(b.sx + b.halfW, b.sy);
-    ctx.stroke();
-
-    ctx.strokeStyle = '#e11d48'; ctx.lineWidth = rw;
-    ctx.beginPath();
-    ctx.moveTo(a.sx - a.halfW, a.sy); ctx.lineTo(b.sx - b.halfW, b.sy);
-    ctx.moveTo(a.sx + a.halfW, a.sy); ctx.lineTo(b.sx + b.halfW, b.sy);
-    ctx.stroke();
-
-    ctx.strokeStyle = '#fef08a'; ctx.lineWidth = Math.max(1, rw * 0.25);
-    ctx.beginPath();
-    ctx.moveTo(a.sx - a.halfW, a.sy - 1); ctx.lineTo(b.sx - b.halfW, b.sy - 1);
-    ctx.moveTo(a.sx + a.halfW, a.sy - 1); ctx.lineTo(b.sx + b.halfW, b.sy - 1);
-    ctx.stroke();
-  }
-
-  // If riding in Car #2/#3/#4, show the back of the car(s) directly in front of you!
-  const carCols = ['#facc15', '#38bdf8', '#f472b6', '#4ade80'];
-  if (seatIdx > 0) {
-    const frontCol = carCols[(seatIdx - 1) % 4];
-    const fx = W / 2 + Math.round(dYaw * 60), fy = H - 154 + Math.round(vibe * 1.4);
-    ctx.fillStyle = '#020617'; ctx.fillRect(fx - 92, fy - 42, 184, 72);
-    ctx.fillStyle = frontCol; ctx.fillRect(fx - 86, fy - 36, 172, 60);
-    ctx.fillStyle = '#1e293b'; ctx.fillRect(fx - 66, fy - 28, 132, 22);
-    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 11px Consolas'; ctx.textAlign = 'center';
-    ctx.fillText(`TOA #${seatIdx} PHÍA TRƯỚC`, fx, fy + 8);
-  }
-  ctx.restore();
-
-  // High-Speed Thrill Wind Streaks on edges
-  if (running && (myParkRide.speedKmh || 0) > 65) {
-    ctx.strokeStyle = 'rgba(255,255,255,0.48)'; ctx.lineWidth = 2;
-    for (let i = 0; i < 12; i++) {
-      const ang = (i / 12) * Math.PI * 2 + (tickNow * 0.02);
-      const r0 = 150 + ((tickNow * 14 + i * 37) % 190);
+  // Draw near-field heavy red/gold coaster rails directly beneath/ahead of your car in TRUE 3D!
+  if (typeof sampleCoasterAt === 'function') {
+    const railPts = [];
+    for (let k = 18; k >= 1; k--) {
+      const pk = sampleCoasterAt(myU + k * 0.005);
+      const pr = _fpvProject(pk.x, pk.y, pk.elev / 12, cam, W, horizonY, 0.35);
+      if (pr) railPts.push(pr);
+    }
+    for (let i = 0; i < railPts.length - 1; i++) {
+      const a = railPts[i], b = railPts[i + 1];
+      const hwA = a.scale * 0.36, hwB = b.scale * 0.36;
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = Math.max(1.5, b.scale * 0.08);
+      ctx.beginPath(); ctx.moveTo(b.sx - hwB, b.sy); ctx.lineTo(b.sx + hwB, b.sy); ctx.stroke();
+      ctx.strokeStyle = '#e11d48'; ctx.lineWidth = Math.max(2, b.scale * 0.14);
       ctx.beginPath();
-      ctx.moveTo(W / 2 + Math.cos(ang) * r0, H / 2 + Math.sin(ang) * r0 * 0.6);
-      ctx.lineTo(W / 2 + Math.cos(ang) * (r0 + 55), H / 2 + Math.sin(ang) * (r0 + 55) * 0.6);
+      ctx.moveTo(a.sx - hwA, a.sy); ctx.lineTo(b.sx - hwB, b.sy);
+      ctx.moveTo(a.sx + hwA, a.sy); ctx.lineTo(b.sx + hwB, b.sy);
       ctx.stroke();
     }
   }
+  ctx.restore();
 
-  // Foreground Coaster Car Cockpit Hood + Vibrating Padded Safety Lap Bar!
+  // Foreground Coaster Car Cockpit Hood + Safety Bar (shifts smoothly when looking sideways!)
+  const carCols = ['#facc15', '#38bdf8', '#f472b6', '#4ade80'];
   const myCol = carCols[seatIdx % 4];
   const jolt = Math.round(vibe);
-  ctx.fillStyle = '#020617'; ctx.fillRect(0, H - 72 + jolt, W, 90);
-  ctx.fillStyle = myCol; ctx.fillRect(14, H - 64 + jolt, W - 28, 72);
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(24, H - 60 + jolt, W - 48, 5);
-  // Heavy padded safety bar
-  ctx.fillStyle = '#0f172a'; ctx.fillRect(110, H - 98 + jolt, W - 220, 26);
-  ctx.fillStyle = '#334155'; ctx.fillRect(116, H - 94 + jolt, W - 232, 16);
-  ctx.fillStyle = '#facc15'; ctx.fillRect(W / 2 - 64, H - 92 + jolt, 128, 12);
-  ctx.fillStyle = '#020617'; ctx.font = 'bold 9.5px Consolas'; ctx.textAlign = 'center';
-  ctx.fillText('🎢 SAFETY BAR LOCKED', W / 2, H - 83 + jolt);
-
+  const headShiftX = Math.round(-_fpvWrapAngle(_fpvLookYaw) * 260);
+  if (Math.abs(_fpvWrapAngle(_fpvLookYaw)) < 1.35) {
+    ctx.fillStyle = '#020617'; ctx.fillRect(headShiftX - 80, H - 68 + jolt, W + 160, 86);
+    ctx.fillStyle = myCol; ctx.fillRect(headShiftX - 66, H - 60 + jolt, W + 132, 70);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(110 + headShiftX, H - 94 + jolt, W - 220, 24);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(W / 2 - 64 + headShiftX, H - 88 + jolt, 128, 12);
+    ctx.fillStyle = '#020617'; ctx.font = 'bold 9.5px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText('🎢 SAFETY BAR LOCKED', W / 2 + headShiftX, H - 79 + jolt);
+  }
   drawFpvPetSidePeek(ctx, W, H, 'coaster', tickNow, jolt);
+  return camYaw;
 }
 
 // =========================================================================
-// 2. 🗼 DROP TOWER FIRST-PERSON POV (65M SHRINKING PARK + DANGLING BOOTS!)
+// 2. 🗼 DROP TOWER 360° FREE-LOOK POV (65M OVER REAL SGU LAND + FRIENDS!)
 // =========================================================================
-function drawFpvDropTower(ctx, W, H, tickNow) {
-  const st = typeof getSyncedDropTowerState === 'function' ? getSyncedDropTowerState(Date.now()) : { normH: 0, phase: 'dock', altM: 2, speedKmh: 0 };
-  const h = st.normH; // 0 (ground) .. 1 (65m peak!)
-  const shakeX = st.phase === 'drop' ? Math.round(Math.sin(tickNow * 2.2) * 6) : 0;
-  const shakeY = st.phase === 'drop' ? Math.round(Math.cos(tickNow * 2.7) * 5) : 0;
-  // As you climb high, the horizon rises gently & park ground below shrinks dramatically!
-  const horizonY = Math.round(135 + h * 75);
+function drawFpvDropTower(ctx, z, W, H, tickNow) {
+  const dt = typeof getSyncedDropTowerState === 'function' ? getSyncedDropTowerState(Date.now()) : { normH: 0, phase: 'dock', altM: 2, speedKmh: 0 };
+  const st = (myParkRide && myParkRide.st) || { x: 48, y: 3 };
+  const seatIdx = (myParkRide && myParkRide.seatIdx) || 0;
+  const shakeX = dt.phase === 'drop' ? Math.round(Math.sin(tickNow * 2.2) * 6) : 0;
+  const shakeY = dt.phase === 'drop' ? Math.round(Math.cos(tickNow * 2.7) * 5) : 0;
+
+  // Looking South over ALL of SGU Land by default (baseYaw = PI/2), free to look 360° including left/right at co-riders!
+  const baseYaw = Math.PI * 0.5;
+  const camYaw = baseYaw + _fpvLookYaw;
+  const camX = st.x + 1.1 + (seatIdx % 4) * 0.62;
+  const camY = st.y + 5.8;
+  const camZ = 1.0 + dt.normH * 12.2;
+  const horizonY = Math.round(145 + dt.normH * 65 + _fpvLookPitch);
+  const cam = _fpvMakeCam(camX, camY, camZ, camYaw);
 
   ctx.save();
   ctx.translate(shakeX, shakeY);
-  const sky = drawFpvSkyAndHorizon(ctx, W, H, horizonY, Math.PI * 0.5, tickNow, { landmarkScale: 1 - h * 0.45 });
+  drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, { skipStructKind: 'drop_tower' });
 
-  // Bird's-Eye Shrinking SGU Land Park Below Your Feet!
-  const gGrd = ctx.createLinearGradient(0, horizonY, 0, H);
-  gGrd.addColorStop(0, sky.ground);
-  gGrd.addColorStop(1, sky.isNight ? '#052e16' : '#14532d');
-  ctx.fillStyle = gGrd;
-  ctx.fillRect(-20, horizonY, W + 40, H - horizonY + 20);
-
-  // Perspective grid of SGU Land plazas & booths shrinking smaller as altitude climbs!
-  const gridScale = 1 / (1 + h * 2.6);
-  const cx = W / 2;
-  ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1.5;
-  for (let i = -6; i <= 6; i++) {
-    ctx.beginPath();
-    ctx.moveTo(cx + i * 28 * gridScale, horizonY);
-    ctx.lineTo(cx + i * 190 * gridScale, H + 40);
-    ctx.stroke();
-  }
-  for (let r = 1; r <= 9; r++) {
-    const ry = horizonY + Math.pow(r / 9, 1.8) * (H - horizonY);
-    ctx.beginPath(); ctx.moveTo(0, ry); ctx.lineTo(W, ry); ctx.stroke();
-  }
-  // Miniature park landmarks below (Swan Lake blue patch, Red Carnival Midway, Ferris Wheel)
-  const lakeW = Math.round(160 * gridScale), lakeH = Math.round(52 * gridScale);
-  ctx.fillStyle = '#0284c7'; ctx.fillRect(Math.round(cx - 210 * gridScale), Math.round(horizonY + 80 + h * 40), lakeW, lakeH);
-  ctx.fillStyle = '#facc15'; ctx.fillRect(Math.round(cx - 70 * gridScale), Math.round(horizonY + 60 + h * 35), Math.round(140 * gridScale), Math.round(20 * gridScale));
-  ctx.fillStyle = '#e11d48'; ctx.fillRect(Math.round(cx + 95 * gridScale), Math.round(horizonY + 95 + h * 45), Math.round(90 * gridScale), Math.round(34 * gridScale));
-
-  // Left & Right Steel Tower Guide Tracks rushing vertically!
-  const railScroll = ((h * 560) % 44);
-  for (const rx of [18, W - 44]) {
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(rx, 0, 26, H);
-    ctx.fillStyle = '#334155'; ctx.fillRect(rx + 3, 0, 20, H);
-    for (let y = -44; y < H + 44; y += 44) {
-      const yy = Math.round(y + railScroll);
-      ctx.fillStyle = st.phase === 'hold' ? '#ef4444' : (st.phase === 'drop' ? '#f43f5e' : '#38bdf8');
-      ctx.fillRect(rx + 8, yy, 10, 12);
-    }
-  }
-
-  // Intense vertical rush lines during FREEFALL DROP!
-  if (st.phase === 'drop') {
+  if (dt.phase === 'drop') {
     ctx.strokeStyle = 'rgba(254, 240, 138, 0.65)'; ctx.lineWidth = 3;
-    for (let i = 0; i < 16; i++) {
-      const lx = 60 + ((i * 47) % (W - 120));
+    for (let i = 0; i < 14; i++) {
+      const lx = 50 + ((i * 53) % (W - 100));
       const ly = ((tickNow * 38 + i * 73) % (H + 90)) - 45;
       ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly - 75); ctx.stroke();
     }
   }
-
-  // Tense Hold Warning Banner at 65m Summit!
-  if (st.phase === 'hold') {
+  if (dt.phase === 'hold') {
     const pulse = Math.floor(tickNow / 6) % 2 === 0;
     ctx.fillStyle = pulse ? 'rgba(185,28,28,0.88)' : 'rgba(15,23,42,0.88)';
-    ctx.fillRect(W / 2 - 170, 96, 340, 32);
-    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.strokeRect(W / 2 - 170, 96, 340, 32);
-    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 14px Consolas, monospace'; ctx.textAlign = 'center';
-    ctx.fillText('⚠️ ĐỈNH 65M — CHUẨN BỊ RƠI TỰ DO!! ⚠️', W / 2, 117);
+    ctx.fillRect(W / 2 - 170, 92, 340, 30);
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.strokeRect(W / 2 - 170, 92, 340, 30);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 13px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText('⚠️ ĐỈNH 65M — CHUẨN BỊ RƠI TỰ DO!! ⚠️', W / 2, 112);
   }
 
-  // Dangling Pixel Boots of Hero swinging in mid-air at bottom!
-  const kick = Math.round(Math.sin(tickNow * (st.phase === 'drop' ? 0.65 : 0.14)) * 10);
-  const pantsCol = (profile && profile.avatarCfg && profile.avatarCfg.pants) || '#1e293b';
-  const bootsCol = (profile && profile.avatarCfg && profile.avatarCfg.boots) || '#78350f';
-  for (const [lx, k] of [[W / 2 - 58, kick], [W / 2 + 22, -kick]]) {
-    ctx.fillStyle = '#020617'; ctx.fillRect(lx - 3, H - 84 + k, 42, 74);
-    ctx.fillStyle = pantsCol; ctx.fillRect(lx, H - 80 + k, 36, 40);
-    ctx.fillStyle = bootsCol; ctx.fillRect(lx, H - 40 + k, 36, 26);
-    ctx.fillStyle = '#facc15'; ctx.fillRect(lx + 4, H - 20 + k, 28, 4);
+  // Dangling Boots + Safety Harness (shifts out of the way when turning head left/right to see friends!)
+  const headShiftX = Math.round(-_fpvWrapAngle(_fpvLookYaw) * 280);
+  if (Math.abs(_fpvWrapAngle(_fpvLookYaw)) < 1.15) {
+    const kick = Math.round(Math.sin(tickNow * (dt.phase === 'drop' ? 0.65 : 0.14)) * 10);
+    const pantsCol = (profile && profile.avatarCfg && profile.avatarCfg.pants) || '#1e293b';
+    const bootsCol = (profile && profile.avatarCfg && profile.avatarCfg.boots) || '#78350f';
+    for (const [lx, k] of [[W / 2 - 58 + headShiftX, kick], [W / 2 + 22 + headShiftX, -kick]]) {
+      ctx.fillStyle = '#020617'; ctx.fillRect(lx - 3, H - 80 + k, 42, 70);
+      ctx.fillStyle = pantsCol; ctx.fillRect(lx, H - 76 + k, 36, 36);
+      ctx.fillStyle = bootsCol; ctx.fillRect(lx, H - 40 + k, 36, 26);
+    }
+    ctx.fillStyle = '#020617'; ctx.fillRect(120 + headShiftX, H - 106, W - 240, 26);
+    ctx.fillStyle = dt.phase === 'drop' ? '#f43f5e' : '#facc15';
+    ctx.fillRect(126 + headShiftX, H - 101, W - 252, 16);
+    ctx.fillStyle = '#020617'; ctx.font = 'bold 10.5px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText(`🗼 ${dt.altM}M • ${dt.speedKmh} KM/H • KÉO CHUỘT XEM BẠN BÈ`, W / 2 + headShiftX, H - 89);
   }
-
-  // Over-The-Shoulder Heavy Steel Safety Harness & Yellow Lap Bar!
-  ctx.fillStyle = '#020617';
-  ctx.fillRect(128, 0, 26, H); ctx.fillRect(W - 154, 0, 26, H);
-  ctx.fillStyle = '#475569';
-  ctx.fillRect(132, 0, 18, H); ctx.fillRect(W - 150, 0, 18, H);
-  ctx.fillStyle = '#020617'; ctx.fillRect(120, H - 114, W - 240, 30);
-  ctx.fillStyle = st.phase === 'drop' ? '#f43f5e' : '#facc15';
-  ctx.fillRect(126, H - 109, W - 252, 20);
-  ctx.fillStyle = '#020617'; ctx.font = 'bold 11px Consolas'; ctx.textAlign = 'center';
-  ctx.fillText(`🗼 ALT: ${st.altM}M  •  ${st.speedKmh} KM/H  •  HARNESS LOCKED`, W / 2, H - 95);
-
   ctx.restore();
   drawFpvPetSidePeek(ctx, W, H, 'drop', tickNow, shakeY);
+  return camYaw;
 }
 
 // =========================================================================
-// 3. 🏴‍☠️ PIRATE SHIP FIRST-PERSON POV (±65° PENDULUM HORIZON PITCH!)
+// 3. 🏴‍☠️ PIRATE SHIP 360° FREE-LOOK POV (±65° SWINGING GALLEON!)
 // =========================================================================
-function drawFpvPirateShip(ctx, W, H, tickNow) {
+function drawFpvPirateShip(ctx, z, W, H, tickNow) {
   const now = Date.now();
-  const ang = Math.sin(now * 0.0033) * 1.12; // -1.12..+1.12 rad
+  const st = (myParkRide && myParkRide.st) || { x: 15, y: 5 };
   const seatIdx = (myParkRide && myParkRide.seatIdx) || 0;
-  // Pitch horizon dramatically UP & DOWN as the pirate galleon swings!
-  const pitchShift = Math.round(Math.sin(ang) * 165);
-  const horizonY = Math.round(H * 0.48 + pitchShift);
+  const ang = Math.sin(now * 0.0033) * 1.12;
+  const localX = -1.1 + (seatIdx % 4) * 0.74;
+  const camX = st.x + 3.0 + localX * Math.cos(ang) - 2.2 * Math.sin(ang);
+  const camY = st.y + 3.6;
+  const camZ = 1.2 + Math.max(0, (1 - Math.cos(ang)) * 3.6 - localX * Math.sin(ang));
+
+  const baseYaw = 0; // Looking East along the galleon prow (toward Coaster/Carousel/Plaza!)
+  const camYaw = baseYaw + _fpvLookYaw;
+  const pitchShift = Math.round(Math.sin(ang) * 145 * Math.cos(_fpvLookYaw));
+  const rollShift = Math.sin(ang) * 0.28 * Math.sin(_fpvLookYaw);
+  const horizonY = Math.round(H * 0.46 + pitchShift + _fpvLookPitch);
+  const cam = _fpvMakeCam(camX, camY, camZ, camYaw);
 
   ctx.save();
   ctx.translate(W / 2, H / 2);
-  ctx.rotate(ang * 0.16);
+  ctx.rotate(ang * 0.14 + rollShift);
   ctx.translate(-W / 2, -H / 2);
 
-  const sky = drawFpvSkyAndHorizon(ctx, W, H, horizonY, Math.PI * 0.25 + ang * 0.25, tickNow);
+  drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, { skipStructKind: 'pirate_ship' });
 
-  // Park ground below swings into view when you dive downward!
-  ctx.fillStyle = sky.ground;
-  ctx.fillRect(-140, horizonY, W + 280, H - horizonY + 240);
-  ctx.fillStyle = '#92400e';
-  ctx.fillRect(W / 2 - 220, horizonY + 12, 440, 26); // wooden boarding dock below!
-
-  // Giant Red A-Frame Support Pillars looming on both sides
-  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 22;
-  ctx.beginPath();
-  ctx.moveTo(W / 2, -60); ctx.lineTo(30, H + 120);
-  ctx.moveTo(W / 2, -60); ctx.lineTo(W - 30, H + 120);
-  ctx.stroke();
-  ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 14;
-  ctx.beginPath();
-  ctx.moveTo(W / 2, -60); ctx.lineTo(30, H + 120);
-  ctx.moveTo(W / 2, -60); ctx.lineTo(W - 30, H + 120);
-  ctx.stroke();
-
-  // Giant Wooden Mast & Billowing Pixel Skull Sail right ahead on the deck!
-  const sailSway = Math.round(Math.sin(tickNow * 0.12) * 6);
-  ctx.fillStyle = '#78350f'; ctx.fillRect(W / 2 - 9, 40, 18, H - 110);
-  ctx.fillStyle = '#020617'; ctx.fillRect(W / 2 - 98 + sailSway, 72, 196, 126);
-  ctx.fillStyle = '#1e293b'; ctx.fillRect(W / 2 - 92 + sailSway, 78, 184, 114);
-  // Crisp Pixel Skull Emblem on Sail
-  ctx.fillStyle = '#f8fafc';
-  ctx.fillRect(W / 2 - 26 + sailSway, 102, 52, 38);
-  ctx.fillRect(W / 2 - 16 + sailSway, 140, 32, 16);
-  ctx.fillStyle = '#020617';
-  ctx.fillRect(W / 2 - 16 + sailSway, 116, 10, 12);
-  ctx.fillRect(W / 2 + 6 + sailSway, 116, 10, 12);
-  ctx.fillRect(W / 2 - 10 + sailSway, 146, 4, 8);
-  ctx.fillRect(W / 2 - 2 + sailSway, 146, 4, 8);
-  ctx.fillRect(W / 2 + 6 + sailSway, 146, 4, 8);
-
-  // Sweeping Viking Galleon Wooden Prow curving up in front!
-  ctx.fillStyle = '#020617';
-  ctx.beginPath();
-  ctx.moveTo(50, H - 90); ctx.lineTo(W / 2, H - 175); ctx.lineTo(W - 50, H - 90);
-  ctx.lineTo(W + 40, H + 40); ctx.lineTo(-40, H + 40); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#92400e';
-  ctx.beginPath();
-  ctx.moveTo(68, H - 82); ctx.lineTo(W / 2, H - 162); ctx.lineTo(W - 68, H - 82);
-  ctx.lineTo(W + 20, H + 40); ctx.lineTo(-20, H + 40); ctx.closePath(); ctx.fill();
-  // Golden Figurehead Crest at Bow
-  ctx.fillStyle = '#facc15'; ctx.fillRect(W / 2 - 16, H - 188, 32, 28);
-  ctx.fillStyle = '#fef08a'; ctx.fillRect(W / 2 - 10, H - 182, 20, 16);
-  // Wooden Deck Planks & Safety Bar
-  ctx.fillStyle = '#451a03'; ctx.fillRect(60, H - 82, W - 120, 82);
-  ctx.fillStyle = '#d97706'; ctx.fillRect(90, H - 72, W - 180, 14);
-  ctx.fillStyle = '#020617'; ctx.fillRect(100, H - 104, W - 200, 18);
-  ctx.fillStyle = '#cbd5e1'; ctx.fillRect(104, H - 101, W - 208, 12);
+  // Wooden Galleon Prow & Skull Sail (shifts with head turn so looking sideways shows Ferris Wheel / Friends!)
+  const headShiftX = Math.round(-_fpvWrapAngle(_fpvLookYaw) * 280);
+  if (Math.abs(_fpvWrapAngle(_fpvLookYaw)) < 1.3) {
+    ctx.fillStyle = '#020617';
+    ctx.beginPath();
+    ctx.moveTo(60 + headShiftX, H - 86); ctx.lineTo(W / 2 + headShiftX, H - 156); ctx.lineTo(W - 60 + headShiftX, H - 86);
+    ctx.lineTo(W + 120 + headShiftX, H + 50); ctx.lineTo(-120 + headShiftX, H + 50); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#92400e';
+    ctx.beginPath();
+    ctx.moveTo(78 + headShiftX, H - 78); ctx.lineTo(W / 2 + headShiftX, H - 144); ctx.lineTo(W - 78 + headShiftX, H - 78);
+    ctx.lineTo(W + 100 + headShiftX, H + 50); ctx.lineTo(-100 + headShiftX, H + 50); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#facc15'; ctx.fillRect(W / 2 - 14 + headShiftX, H - 166, 28, 24);
+    ctx.fillStyle = '#020617'; ctx.fillRect(100 + headShiftX, H - 96, W - 200, 16);
+    ctx.fillStyle = '#cbd5e1'; ctx.fillRect(104 + headShiftX, H - 93, W - 208, 10);
+  }
   ctx.restore();
-
-  drawFpvPetSidePeek(ctx, W, H, 'pirate', tickNow, Math.round(Math.sin(ang) * 8));
+  drawFpvPetSidePeek(ctx, W, H, 'pirate', tickNow, Math.round(Math.sin(ang) * 7));
+  return camYaw;
 }
 
 // =========================================================================
-// 4. 🎡 FERRIS WHEEL FIRST-PERSON POV (PANORAMIC GLASS CABIN VIEW!)
+// 4. 🎡 FERRIS WHEEL 360° FREE-LOOK PANORAMIC GLASS CABIN POV
 // =========================================================================
-function drawFpvFerrisWheel(ctx, W, H, tickNow) {
+function drawFpvFerrisWheel(ctx, z, W, H, tickNow) {
   const now = Date.now();
+  const st = (myParkRide && myParkRide.st) || { x: 4, y: 3 };
   const ang0 = typeof getSyncedFerrisAngle === 'function' ? getSyncedFerrisAngle(now, tickNow) : now * 0.0007;
   const seatIdx = (myParkRide && myParkRide.seatIdx) || 0;
-  const cabins = (typeof FERRIS_SEAT_CABINS !== 'undefined') ? FERRIS_SEAT_CABINS : [0, 11, 1, 10];
-  const myCab = cabins[seatIdx % cabins.length];
+  const cabs = (typeof FERRIS_SEAT_CABINS !== 'undefined') ? FERRIS_SEAT_CABINS : [0, 11, 1, 10];
+  const myCab = cabs[seatIdx % cabs.length];
   const a = ang0 + (myCab / 12) * Math.PI * 2;
-  const normAlt = (1 - Math.sin(a)) / 2; // 0 (bottom) .. 1 (35m summit!)
-  const sway = Math.round(Math.sin(tickNow * 0.06) * 4);
-  const horizonY = Math.round(185 + normAlt * 115);
+  const normAlt = (1 - Math.sin(a)) / 2;
 
-  const sky = drawFpvSkyAndHorizon(ctx, W, H, horizonY, -0.6 + Math.cos(a) * 0.28, tickNow, { landmarkScale: 1 - normAlt * 0.35 });
+  const camX = st.x + 4.0 + Math.cos(a) * 3.1;
+  const camY = st.y + 4.5;
+  const camZ = 1.2 + normAlt * 6.8;
+  const baseYaw = Math.PI * 0.35; // Sweeping SE view over entire SGU Land!
+  const camYaw = baseYaw + _fpvLookYaw;
+  const sway = Math.round(Math.sin(tickNow * 0.06) * 3);
+  const horizonY = Math.round(175 + normAlt * 72 + _fpvLookPitch);
+  const cam = _fpvMakeCam(camX, camY, camZ, camYaw);
 
-  // Sweeping SGU Land Park Panorama below!
-  const gGrd = ctx.createLinearGradient(0, horizonY, 0, H);
-  gGrd.addColorStop(0, sky.ground);
-  gGrd.addColorStop(1, sky.isNight ? '#064e3b' : '#15803d');
-  ctx.fillStyle = gGrd;
-  ctx.fillRect(0, horizonY, W, H - horizonY);
+  drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, { skipStructKind: 'ferris_wheel' });
 
-  // Sparkling Carnival Lights & Park Paths spread across the valley below!
-  const scale = 1 / (1 + normAlt * 1.4);
-  ctx.fillStyle = '#eab308';
-  ctx.fillRect(0, Math.round(horizonY + 40 * scale), W, Math.max(8, Math.round(24 * scale)));
-  const bCols = ['#f43f5e', '#38bdf8', '#facc15', '#4ade80', '#a855f7', '#fb923c'];
-  for (let i = 0; i < 10; i++) {
-    const bx = Math.round(55 + i * 72 + Math.cos(a) * 28);
-    const by = Math.round(horizonY + (52 + (i % 3) * 32) * scale);
-    ctx.fillStyle = bCols[i % bCols.length];
-    ctx.fillRect(bx, by, Math.round(38 * scale), Math.round(22 * scale));
-    if (sky.isNight) {
-      ctx.fillStyle = '#fef08a';
-      ctx.fillRect(bx + 6, by + 6, Math.round(8 * scale), Math.round(6 * scale));
-    }
-  }
-
-  // Neighboring Ferris Gondola & Golden Wheel Spokes drifting gracefully outside the glass!
-  ctx.strokeStyle = 'rgba(250,204,21,0.55)'; ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.moveTo(0, H * 0.25 + sway); ctx.lineTo(W, H * 0.78 + sway); ctx.stroke();
-  const nextCabX = Math.round(135 + Math.cos(a + 0.5) * 36);
-  const nextCabY = Math.round(145 + Math.sin(a + 0.5) * 45);
-  ctx.fillStyle = '#020617'; ctx.fillRect(nextCabX - 24, nextCabY - 22, 48, 44);
-  ctx.fillStyle = '#e0f2fe'; ctx.fillRect(nextCabX - 20, nextCabY - 14, 40, 18);
-  ctx.fillStyle = bCols[(myCab + 1) % bCols.length]; ctx.fillRect(nextCabX - 20, nextCabY + 4, 40, 14);
-
-  // Foreground Panoramic Glass Gondola Cabin Frame!
+  // Panoramic Cabin Glass Frame (rim stays around window like looking out of a real 360° glass pod!)
   const gCols = ['#f43f5e', '#38bdf8', '#4ade80', '#facc15', '#c084fc', '#fb923c'];
   const cabCol = gCols[myCab % gCols.length];
-  // Glass reflection diagonal sheen
-  ctx.fillStyle = 'rgba(224,242,254,0.10)';
-  ctx.beginPath(); ctx.moveTo(80, 0); ctx.lineTo(175, 0); ctx.lineTo(75, H); ctx.lineTo(-20, H); ctx.closePath(); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(W - 140, 0); ctx.lineTo(W - 95, 0); ctx.lineTo(W - 195, H); ctx.lineTo(W - 240, H); ctx.closePath(); ctx.fill();
-  // Cabin Roof Canopy + Window Pillars + Colored Lower Wall
+  ctx.fillStyle = 'rgba(224,242,254,0.08)';
+  ctx.beginPath(); ctx.moveTo(80, 0); ctx.lineTo(165, 0); ctx.lineTo(65, H); ctx.lineTo(-20, H); ctx.closePath(); ctx.fill();
   ctx.fillStyle = '#020617';
-  ctx.fillRect(0, 0, W, 38); ctx.fillRect(0, H - 76, W, 76);
-  ctx.fillRect(0, 0, 26, H); ctx.fillRect(W - 26, 0, 26, H);
-  ctx.fillRect(W / 2 - 5, 34, 10, H - 108); // center mullion
-  ctx.fillStyle = '#fef08a'; ctx.fillRect(24, 30, W - 48, 6);
-  ctx.fillStyle = cabCol; ctx.fillRect(20, H - 68, W - 40, 62);
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(26, H - 64, W - 52, 4);
+  ctx.fillRect(0, 0, W, 32); ctx.fillRect(0, H - 64, W, 64);
+  ctx.fillRect(0, 0, 20, H); ctx.fillRect(W - 20, 0, 20, H);
+  ctx.fillStyle = '#fef08a'; ctx.fillRect(20, 26, W - 40, 5);
+  ctx.fillStyle = cabCol; ctx.fillRect(16, H - 56, W - 32, 52);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(24, H - 52, W - 48, 4);
 
   drawFpvPetSidePeek(ctx, W, H, 'ferris', tickNow, sway);
+  return camYaw;
 }
 
 // =========================================================================
-// 5. 🎠 ROYAL CAROUSEL FIRST-PERSON POV (BOBBING HORSE + 360° TENT SPIN!)
+// 5. 🎠 ROYAL CAROUSEL 360° FREE-LOOK POV
 // =========================================================================
-function drawFpvCarousel(ctx, W, H, tickNow) {
+function drawFpvCarousel(ctx, z, W, H, tickNow) {
   const now = Date.now();
+  const st = (myParkRide && myParkRide.st) || { x: 36, y: 4 };
   const seatIdx = (myParkRide && myParkRide.seatIdx) || 0;
-  const phase = now * 0.0029 + seatIdx * (Math.PI / 4);
-  const gallop = Math.round(Math.sin(now * 0.0096 + seatIdx * 1.3) * 18);
-  const horizonY = Math.round(220 + gallop * 0.45);
+  const a = now * 0.0029 + seatIdx * (Math.PI / 4);
+  const gallop = Math.round(Math.sin(now * 0.0096 + seatIdx * 1.3) * 16);
 
-  const sky = drawFpvSkyAndHorizon(ctx, W, H, horizonY, phase, tickNow);
+  const camX = st.x + 3.5 + Math.cos(a) * 2.1;
+  const camY = st.y + 3.8 + Math.sin(a) * 1.5;
+  const camZ = 1.0 + Math.sin(now * 0.0096 + seatIdx * 1.3) * 0.25;
+  const baseYaw = a + Math.PI * 0.5; // tangent direction horse is galloping!
+  const camYaw = baseYaw + _fpvLookYaw;
+  const horizonY = Math.round(215 + gallop * 0.4 + _fpvLookPitch);
+  const cam = _fpvMakeCam(camX, camY, camZ, camYaw);
 
-  // Carousel Circular Wooden Deck Floor & Park Outside
-  ctx.fillStyle = sky.ground;
-  ctx.fillRect(0, horizonY, W, H - horizonY);
-  ctx.fillStyle = '#92400e';
-  ctx.fillRect(0, horizonY + 52, W, H - horizonY);
-  ctx.fillStyle = '#d97706';
-  for (let i = -2; i <= 8; i++) {
-    const px = Math.round((((i * 110 - (phase * 180)) % 990) + 990) % 990 - 110);
-    ctx.fillRect(px, horizonY + 56, 54, H - horizonY);
-  }
+  drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow, { skipStructKind: 'carousel' });
 
-  // Ornate Golden Mirrored Center Column on Left Side!
-  ctx.fillStyle = '#020617'; ctx.fillRect(-10, 60, 124, H - 60);
-  ctx.fillStyle = '#facc15'; ctx.fillRect(-6, 64, 114, H - 64);
-  ctx.fillStyle = '#bae6fd'; ctx.fillRect(14, 92, 74, 240);
-  ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fillRect(24, 108, 22, 180);
-
-  // The Horse directly AHEAD of you bobbing up & down on its brass pole!
-  const aheadBob = Math.round(Math.sin(now * 0.0096 + (seatIdx + 1) * 1.3) * 16);
-  const hCols = ['#ffffff', '#fbcfe8', '#bae6fd', '#fef08a', '#e9d5ff', '#fed7aa', '#bbf7d0', '#fecdd3'];
-  const aheadCol = hCols[(seatIdx + 1) % 8];
-  const ax = W / 2 + 88, ay = 260 + aheadBob;
-  ctx.fillStyle = '#eab308'; ctx.fillRect(ax - 4, 65, 8, H - 65);
-  ctx.fillStyle = '#020617'; ctx.fillRect(ax - 32, ay - 22, 64, 44);
-  ctx.fillStyle = aheadCol; ctx.fillRect(ax - 28, ay - 18, 56, 36);
-  ctx.fillStyle = '#ec4899'; ctx.fillRect(ax - 6, ay - 28, 12, 24); // flowing tail/mane
-
-  // Striped Royal Circus Canopy Ceiling Overhead + Twinkling Fairy Bulbs!
+  // Striped Royal Circus Tent Canopy Ceiling Overhead!
   for (let i = 0; i < 12; i++) {
-    const x0 = Math.round((((i * 80 - phase * 140) % 960) + 960) % 960 - 80);
+    const x0 = Math.round((((i * 80 - camYaw * 140) % 960) + 960) % 960 - 80);
     ctx.fillStyle = i % 2 === 0 ? '#e11d48' : '#fef9c3';
-    ctx.fillRect(x0, 0, 82, 62);
+    ctx.fillRect(x0, 0, 82, 54);
   }
-  ctx.fillStyle = '#020617'; ctx.fillRect(0, 58, W, 24);
-  ctx.fillStyle = '#831843'; ctx.fillRect(0, 62, W, 16);
+  ctx.fillStyle = '#020617'; ctx.fillRect(0, 50, W, 22);
+  ctx.fillStyle = '#831843'; ctx.fillRect(0, 54, W, 14);
   const blink = Math.floor(tickNow / 8) % 2;
   for (let i = 0; i < 18; i++) {
     ctx.fillStyle = ((i + blink) % 2 === 0) ? '#fef08a' : '#38bdf8';
-    ctx.fillRect(16 + i * 44, 66, 8, 8);
+    ctx.fillRect(16 + i * 44, 58, 7, 7);
   }
 
-  // Foreground: YOUR Royal Carousel Horse's Brass Pole, Pixel Head, Ears & Flowing Pink Mane!
-  const myCol = hCols[seatIdx % 8];
-  const hx = W / 2, hy = H - 88 + gallop;
-  // Brass pole rising right in front of your hands
-  ctx.fillStyle = '#020617'; ctx.fillRect(hx - 11, 78, 22, H);
-  ctx.fillStyle = '#eab308'; ctx.fillRect(hx - 7, 78, 14, H);
-  ctx.fillStyle = '#fef08a'; ctx.fillRect(hx - 3, 78, 4, H);
-  // Horse neck, pixel head, cute ears & mane bobbing!
-  ctx.fillStyle = '#020617';
-  ctx.fillRect(hx - 48, hy - 56, 96, 150);
-  ctx.fillRect(hx - 36, hy - 86, 22, 34); // left ear
-  ctx.fillRect(hx + 14, hy - 86, 22, 34); // right ear
-  ctx.fillStyle = myCol;
-  ctx.fillRect(hx - 42, hy - 50, 84, 142);
-  ctx.fillRect(hx - 32, hy - 80, 14, 28);
-  ctx.fillRect(hx + 18, hy - 80, 14, 28);
-  // Flowing pink mane crest & golden bridle
-  ctx.fillStyle = '#ec4899'; ctx.fillRect(hx - 14, hy - 66, 28, 86);
-  ctx.fillStyle = '#f472b6'; ctx.fillRect(hx - 8, hy - 60, 16, 74);
-  ctx.fillStyle = '#facc15'; ctx.fillRect(hx - 44, hy - 14, 88, 10);
-
+  // Your Horse's Brass Pole & Bobbing Pixel Head (shifts sideways when you turn your head!)
+  const headShiftX = Math.round(-_fpvWrapAngle(_fpvLookYaw) * 280);
+  if (Math.abs(_fpvWrapAngle(_fpvLookYaw)) < 1.25) {
+    const hCols = ['#ffffff', '#fbcfe8', '#bae6fd', '#fef08a', '#e9d5ff', '#fed7aa', '#bbf7d0', '#fecdd3'];
+    const myCol = hCols[seatIdx % 8];
+    const hx = W / 2 + headShiftX, hy = H - 84 + gallop;
+    ctx.fillStyle = '#020617'; ctx.fillRect(hx - 10, 70, 20, H);
+    ctx.fillStyle = '#eab308'; ctx.fillRect(hx - 6, 70, 12, H);
+    ctx.fillStyle = '#020617'; ctx.fillRect(hx - 44, hy - 50, 88, 140);
+    ctx.fillRect(hx - 32, hy - 78, 20, 30); ctx.fillRect(hx + 12, hy - 78, 20, 30);
+    ctx.fillStyle = myCol; ctx.fillRect(hx - 38, hy - 44, 76, 132);
+    ctx.fillRect(hx - 28, hy - 72, 12, 24); ctx.fillRect(hx + 16, hy - 72, 12, 24);
+    ctx.fillStyle = '#ec4899'; ctx.fillRect(hx - 12, hy - 58, 24, 78);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(hx - 40, hy - 12, 80, 9);
+  }
   drawFpvPetSidePeek(ctx, W, H, 'carousel', tickNow, Math.round(gallop * 0.5));
+  return camYaw;
 }
 
 // =========================================================================
-// 6. 🦢 SWAN PEDAL BOAT FIRST-PERSON POV (FREE-STEER LAGOON + PEER SWANS!)
+// 6. 🦢 SWAN PEDAL BOAT 360° FREE-LOOK POV (REAL PARK + LAGOON + FRIENDS!)
 // =========================================================================
-function drawFpvSwanBoat(ctx, W, H, tickNow) {
+function drawFpvSwanBoat(ctx, z, W, H, tickNow) {
   const sw = window.myFreeSwan || (typeof getSyncedSwanBoatState === 'function' ? getSyncedSwanBoatState(Date.now()) : { rx: 11.5, ry: 26, dir: 'down' });
   const targetYaw = _fpvDirToYaw(sw.dir || 'down');
-  _fpvSwanYaw += _fpvWrapAngle(targetYaw - _fpvSwanYaw) * 0.14;
+  _fpvSwanYaw += _fpvWrapAngle(targetYaw - _fpvSwanYaw) * 0.15;
 
-  const bob = Math.round(Math.sin(tickNow * 0.14) * 5);
-  const horizonY = 186 + bob;
-  const sky = drawFpvSkyAndHorizon(ctx, W, H, horizonY, _fpvSwanYaw, tickNow);
+  const camYaw = _fpvSwanYaw + _fpvLookYaw;
+  const bob = Math.round(Math.sin(tickNow * 0.14) * 4);
+  const horizonY = Math.round(186 + bob + _fpvLookPitch);
+  const cam = _fpvMakeCam(sw.rx, sw.ry, 0.85, camYaw);
 
-  // Shimmering Pseudo-3D Lake Water stretching from horizon to bow!
-  const gWater = ctx.createLinearGradient(0, horizonY, 0, H);
-  gWater.addColorStop(0, sky.isNight ? '#0c4a6e' : '#0284c7');
-  gWater.addColorStop(0.55, sky.isNight ? '#075985' : '#0ea5e9');
-  gWater.addColorStop(1, '#38bdf8');
-  ctx.fillStyle = gWater;
-  ctx.fillRect(0, horizonY, W, H - horizonY);
+  drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow);
 
-  // Animated rushing pixel water wave bands!
-  const moving = Boolean(window.myFreeSwan && (typeof getMobileMoveVector === 'function' && (getMobileMoveVector().dx !== 0 || getMobileMoveVector().dy !== 0 || window.myFreeSwan.returning)));
-  const waveScroll = (tickNow * (moving ? 0.12 : 0.025)) % 1;
-  for (let s = 1; s <= 11; s++) {
-    const z = s - waveScroll;
-    if (z <= 0.15) continue;
-    const wy = horizonY + 190 / z;
-    if (wy > H) continue;
-    ctx.fillStyle = (s % 2 === 0) ? 'rgba(224,242,254,0.32)' : 'rgba(2,132,199,0.22)';
-    const wLen = Math.round(140 / z);
-    for (let k = -2; k <= 2; k++) {
-      const wx = Math.round(W / 2 + k * (260 / z) + Math.sin(s * 2 + _fpvSwanYaw * 3) * 40);
-      ctx.fillRect(wx - wLen / 2, Math.round(wy), wLen, Math.max(2, Math.round(7 / z)));
-    }
+  // Foreground White Swan Neck & Pink Ribbon (shifts aside when looking around 360°!)
+  const headShiftX = Math.round(-_fpvWrapAngle(_fpvLookYaw) * 280);
+  if (Math.abs(_fpvWrapAngle(_fpvLookYaw)) < 1.35) {
+    const swX = W / 2 + headShiftX, swY = H - 68 + bob;
+    ctx.fillStyle = '#020617'; ctx.fillRect(headShiftX - 80, H - 54 + bob, W + 160, 72);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(headShiftX - 66, H - 46 + bob, W + 132, 56);
+    ctx.fillStyle = '#020617'; ctx.fillRect(swX - 22, swY - 114, 44, 124);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(swX - 16, swY - 108, 32, 114);
+    ctx.fillStyle = '#ec4899'; ctx.fillRect(swX - 20, swY - 42, 40, 14);
+    ctx.fillStyle = '#f97316'; ctx.fillRect(swX - 14, swY - 120, 28, 14);
+    ctx.fillStyle = '#020617'; ctx.fillRect(swX - 10, swY - 96, 5, 5); ctx.fillRect(swX + 5, swY - 96, 5, 5);
   }
-
-  // Project distant Lily Pads & ANY Online Teammates riding Swan Boats on the Lagoon!
-  const projLagoon = (tx, ty) => {
-    const dx = tx - sw.rx, dy = ty - sw.ry;
-    const cosY = Math.cos(-_fpvSwanYaw), sinY = Math.sin(-_fpvSwanYaw);
-    const fwd = dx * cosY - dy * sinY;
-    const side = dx * sinY + dy * cosY;
-    if (fwd <= 0.45) return null;
-    return {
-      x: Math.round(W / 2 + (side / fwd) * 340),
-      y: Math.round(horizonY + 195 / fwd),
-      sc: Math.min(2.2, 2.2 / fwd),
-      fwd
-    };
-  };
-  // Scenic floating lotus lily pads on Swan Lagoon
-  [[7.5, 25.5], [14.5, 28.5], [10.0, 29.0], [16.0, 25.0]].forEach(([lx, ly]) => {
-    const pr = projLagoon(lx, ly);
-    if (!pr || pr.y > H - 40) return;
-    ctx.fillStyle = '#15803d';
-    ctx.fillRect(pr.x - Math.round(16 * pr.sc), pr.y - Math.round(4 * pr.sc), Math.round(32 * pr.sc), Math.round(8 * pr.sc));
-    ctx.fillStyle = '#f472b6';
-    ctx.fillRect(pr.x - Math.round(4 * pr.sc), pr.y - Math.round(9 * pr.sc), Math.round(8 * pr.sc), Math.round(6 * pr.sc));
-  });
-  // Online teammates' Swan Boats visible in 3D right on the lake!
-  if (typeof remotePlayers !== 'undefined') {
-    Object.values(remotePlayers).forEach(rp => {
-      if (!rp || rp.zoneId !== 95 || !rp.freeSwan) return;
-      if (typeof isPeerAlive === 'function' && !isPeerAlive(rp)) return;
-      const pr = projLagoon(rp.freeSwan.rx, rp.freeSwan.ry);
-      if (!pr || pr.y > H - 20) return;
-      const w = Math.round(46 * pr.sc), h = Math.round(28 * pr.sc);
-      ctx.fillStyle = '#020617'; ctx.fillRect(pr.x - w / 2, pr.y - h, w, h);
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(pr.x - w / 2 + 3, pr.y - h + 3, w - 6, h - 6);
-      ctx.fillStyle = '#f97316'; ctx.fillRect(pr.x + w / 4, pr.y - h - Math.round(6 * pr.sc), Math.round(8 * pr.sc), Math.round(6 * pr.sc));
-      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px Consolas'; ctx.textAlign = 'center';
-      ctx.fillText(rp.displayName.split(' ').slice(-1)[0], pr.x, pr.y - h - 10);
-    });
-  }
-
-  // Foreground: Sculpted White Swan Neck, Pink Bow Ribbon, Orange Beak & Cockpit Rim!
-  const swX = W / 2, swY = H - 72 + bob;
-  // White Swan Cockpit Boat Rim
-  ctx.fillStyle = '#020617'; ctx.fillRect(0, H - 58 + bob, W, 72);
-  ctx.fillStyle = '#e0f2fe'; ctx.fillRect(10, H - 52 + bob, W - 20, 62);
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(24, H - 46 + bob, W - 48, 48);
-  // Graceful Curved Swan Neck rising straight in front of you!
-  ctx.fillStyle = '#020617'; ctx.fillRect(swX - 24, swY - 122, 48, 134);
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(swX - 18, swY - 116, 36, 124);
-  ctx.fillStyle = '#e0f2fe'; ctx.fillRect(swX - 18, swY - 116, 10, 124);
-  // Cute Pink Ribbon around Swan's neck + Orange Beak peeking at top!
-  ctx.fillStyle = '#ec4899'; ctx.fillRect(swX - 22, swY - 46, 44, 16);
-  ctx.fillStyle = '#f472b6'; ctx.fillRect(swX - 10, swY - 50, 20, 24);
-  ctx.fillStyle = '#f97316'; ctx.fillRect(swX - 16, swY - 128, 32, 16);
-  ctx.fillStyle = '#020617'; ctx.fillRect(swX - 12, swY - 102, 5, 5); ctx.fillRect(swX + 7, swY - 102, 5, 5);
-
   drawFpvPetSidePeek(ctx, W, H, 'swan', tickNow, bob);
+  return camYaw;
 }
 
 // =========================================================================
-// 7. 🚗 BUMPER CAR FIRST-PERSON POV (STEERING WHEEL + 3D PROJECTED FLEET!)
+// 7. 🚗 BUMPER CAR 360° FREE-LOOK POV (REAL PARK + 4-CAR FLEET + FRIENDS!)
 // =========================================================================
-function drawFpvBumperCar(ctx, W, H, tickNow) {
+function drawFpvBumperCar(ctx, z, W, H, tickNow) {
   const b = window.myFreeBumper;
-  if (!b) return;
+  if (!b) return 0;
   const targetYaw = _fpvDirToYaw(b.dir || 'right');
   _fpvBumperYaw += _fpvWrapAngle(targetYaw - _fpvBumperYaw) * 0.18;
   const spd = Math.hypot(b.vx || 0, b.vy || 0);
   const kmh = Math.round(spd * 260);
   const vibe = spd > 0.01 ? Math.round(Math.sin(tickNow * 0.9) * 2) : 0;
 
-  // Detect fresh BOING collision for full-screen windshield spark burst!
   if ((b.bumpCd || 0) > _fpvLastBumpCd) {
     _fpvLastBumpCd = b.bumpCd;
     _fpvBumpFlashUntil = Date.now() + 420;
   }
 
-  const horizonY = 178 + vibe;
-  const sky = drawFpvSkyAndHorizon(ctx, W, H, horizonY, _fpvBumperYaw, tickNow);
+  const camYaw = _fpvBumperYaw + _fpvLookYaw;
+  const horizonY = Math.round(182 + vibe + _fpvLookPitch);
+  const cam = _fpvMakeCam(b.rx, b.ry, 0.85, camYaw);
 
-  // Overhead Electric Spark Mesh Ceiling of the Bumper Rink!
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.72)'; ctx.fillRect(0, 0, W, 56);
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)'; ctx.lineWidth = 2;
-  for (let x = 0; x < W; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 18, 56); ctx.stroke(); }
-  ctx.fillStyle = (Math.floor(tickNow / 4) % 2 === 0) ? '#38bdf8' : '#fef08a';
-  ctx.fillRect(W / 2 + 120, 44, 12, 12);
+  drawFpvRealWorld3DScene(ctx, z, W, H, cam, horizonY, tickNow);
 
-  // Pseudo-3D Neon Checkered Bumper Arena Floor!
-  ctx.fillStyle = '#1e293b'; ctx.fillRect(0, horizonY, W, H - horizonY);
-  const floorScroll = (tickNow * (spd * 1.4)) % 1;
-  for (let s = 1; s <= 10; s++) {
-    const z = s - floorScroll;
-    if (z <= 0.2) continue;
-    const fy = horizonY + 195 / z;
-    if (fy > H) continue;
-    ctx.fillStyle = (s % 2 === 0) ? '#273549' : '#1e293b';
-    ctx.fillRect(0, Math.round(fy), W, Math.max(2, Math.round(32 / z)));
-    ctx.fillStyle = 'rgba(56,189,248,0.18)';
-    ctx.fillRect(0, Math.round(fy), W, 2);
-  }
-  // Glowing Cyan Perimeter Wall ahead!
-  ctx.fillStyle = '#0f172a'; ctx.fillRect(0, horizonY - 22, W, 26);
-  ctx.fillStyle = (Math.floor(tickNow / 8) % 2 === 0) ? '#38bdf8' : '#f472b6';
-  ctx.fillRect(0, horizonY - 20, W, 5);
-  ctx.fillStyle = '#facc15'; ctx.fillRect(0, horizonY - 2, W, 4);
-
-  // Project the OTHER 3 REAL BUMPER CARS in BUMPER_FLEET into 3D perspective!!
-  const fleet = typeof BUMPER_FLEET !== 'undefined' ? BUMPER_FLEET : [];
-  const peerDrivers = typeof getPeerBumperDriversMap === 'function' ? getPeerBumperDriversMap() : {};
-  const projected = [];
-  for (const car of fleet) {
-    if (car.id === b.carIdx) continue;
-    const dx = car.rx - b.rx, dy = car.ry - b.ry;
-    const cosY = Math.cos(-_fpvBumperYaw), sinY = Math.sin(-_fpvBumperYaw);
-    const fwd = dx * cosY - dy * sinY;
-    const side = dx * sinY + dy * cosY;
-    if (fwd <= 0.45) continue;
-    projected.push({
-      car, fwd,
-      sx: Math.round(W / 2 + (side / fwd) * 340),
-      sy: Math.round(horizonY + 210 / fwd),
-      sc: Math.min(2.8, 2.3 / fwd),
-      peer: peerDrivers[car.id]
-    });
-  }
-  projected.sort((a, c) => c.fwd - a.fwd).forEach(p => {
-    const cw = Math.round(86 * p.sc), ch = Math.round(44 * p.sc);
-    const x0 = p.sx - Math.round(cw / 2), y0 = p.sy - ch;
-    // Electric spark pole
-    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = Math.max(1.5, 2.5 * p.sc);
-    ctx.beginPath(); ctx.moveTo(p.sx + cw * 0.3, y0); ctx.lineTo(p.sx + cw * 0.35, y0 - Math.round(52 * p.sc)); ctx.stroke();
-    ctx.fillStyle = '#38bdf8'; ctx.fillRect(p.sx + Math.round(cw * 0.32), y0 - Math.round(56 * p.sc), Math.round(6 * p.sc), Math.round(6 * p.sc));
-    // Driver head (Peer or Robot!)
-    ctx.fillStyle = '#020617'; ctx.fillRect(p.sx - Math.round(16 * p.sc), y0 - Math.round(24 * p.sc), Math.round(32 * p.sc), Math.round(26 * p.sc));
-    ctx.fillStyle = p.peer ? '#fde68a' : p.car.trim;
-    ctx.fillRect(p.sx - Math.round(13 * p.sc), y0 - Math.round(21 * p.sc), Math.round(26 * p.sc), Math.round(20 * p.sc));
-    // Car Shell + Headlights + Heavy Rubber Bumper Ring!
-    ctx.fillStyle = '#020617'; ctx.fillRect(x0, y0, cw, ch);
-    ctx.fillStyle = p.car.col; ctx.fillRect(x0 + 4, y0 + 4, cw - 8, Math.round(ch * 0.56));
-    ctx.fillStyle = '#fef08a';
-    ctx.fillRect(x0 + 8, y0 + 10, Math.round(10 * p.sc), Math.round(8 * p.sc));
-    ctx.fillRect(x0 + cw - 8 - Math.round(10 * p.sc), y0 + 10, Math.round(10 * p.sc), Math.round(8 * p.sc));
-    ctx.fillStyle = '#334155'; ctx.fillRect(x0 + 2, y0 + Math.round(ch * 0.62), cw - 4, Math.round(ch * 0.32));
-    // Nameplate
-    const nm = p.peer ? p.peer.displayName.split(' ').slice(-1)[0] : p.car.name;
-    ctx.fillStyle = 'rgba(2,6,23,0.85)'; ctx.fillRect(p.sx - 44, y0 - Math.round(42 * p.sc), 88, 15);
-    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9.5px Consolas'; ctx.textAlign = 'center';
-    ctx.fillText(nm, p.sx, y0 - Math.round(42 * p.sc) + 11);
-  });
+  // Overhead Electric Spark Mesh Bar of the Bumper Rink
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.52)'; ctx.fillRect(0, 0, W, 36);
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.32)'; ctx.lineWidth = 1.5;
+  for (let x = 0; x < W; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 16, 36); ctx.stroke(); }
 
   // 💥 BOING!! Windshield Spark Flash on Collision!
   if (Date.now() < _fpvBumpFlashUntil) {
@@ -22086,36 +22279,37 @@ function drawFpvBumperCar(ctx, W, H, tickNow) {
     ctx.fillText('💥 BOING!! ⚡', W / 2, H / 2 - 20);
   }
 
-  // Foreground: Colored Car Hood + Neon Dashboard + Interactive Turning Steering Wheel!
-  const myCar = fleet[b.carIdx] || { col: '#ef4444', trim: '#fef08a', name: 'Xe Điện SGU' };
-  const steer = (typeof keysHeld !== 'undefined' && (keysHeld['KeyA'] || keysHeld['ArrowLeft'])) ? -0.45 : ((typeof keysHeld !== 'undefined' && (keysHeld['KeyD'] || keysHeld['ArrowRight'])) ? 0.45 : 0);
-  ctx.fillStyle = '#020617'; ctx.fillRect(0, H - 94 + vibe, W, 110);
-  ctx.fillStyle = myCar.col; ctx.fillRect(12, H - 88 + vibe, W - 24, 96);
-  ctx.fillStyle = myCar.trim; ctx.fillRect(28, H - 82 + vibe, W - 56, 6);
-  // Digital Arcade Speedometer Panel
-  ctx.fillStyle = '#090617'; ctx.fillRect(W / 2 - 210, H - 68 + vibe, 130, 44);
-  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.strokeRect(W / 2 - 210, H - 68 + vibe, 130, 44);
-  ctx.fillStyle = '#4ade80'; ctx.font = 'bold 16px Consolas'; ctx.textAlign = 'center';
-  ctx.fillText(`${String(kmh).padStart(2, '0')} KM/H`, W / 2 - 145, H - 40 + vibe);
-
-  // Turning 16-Bit Pixel Steering Wheel!
-  ctx.save();
-  ctx.translate(W / 2, H - 24 + vibe);
-  ctx.rotate(steer);
-  ctx.strokeStyle = '#020617'; ctx.lineWidth = 22;
-  ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = '#334155'; ctx.lineWidth = 14;
-  ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5;
-  ctx.beginPath(); ctx.moveTo(-70, 0); ctx.lineTo(70, 0); ctx.moveTo(0, 0); ctx.lineTo(0, 70); ctx.stroke();
-  ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill();
-  ctx.restore();
-
+  // Foreground Steering Wheel & Car Hood (shifts aside naturally if looking sideways/behind!)
+  const headShiftX = Math.round(-_fpvWrapAngle(_fpvLookYaw) * 260);
+  if (Math.abs(_fpvWrapAngle(_fpvLookYaw)) < 1.35) {
+    const fleet = typeof BUMPER_FLEET !== 'undefined' ? BUMPER_FLEET : [];
+    const myCar = fleet[b.carIdx] || { col: '#ef4444', trim: '#fef08a' };
+    const steer = (typeof keysHeld !== 'undefined' && (keysHeld['KeyA'] || keysHeld['ArrowLeft'])) ? -0.45 : ((typeof keysHeld !== 'undefined' && (keysHeld['KeyD'] || keysHeld['ArrowRight'])) ? 0.45 : 0);
+    ctx.fillStyle = '#020617'; ctx.fillRect(headShiftX - 80, H - 88 + vibe, W + 160, 106);
+    ctx.fillStyle = myCar.col; ctx.fillRect(headShiftX - 66, H - 82 + vibe, W + 132, 92);
+    ctx.fillStyle = myCar.trim; ctx.fillRect(headShiftX - 50, H - 76 + vibe, W + 100, 5);
+    // Digital Speedometer
+    ctx.fillStyle = '#090617'; ctx.fillRect(W / 2 - 210 + headShiftX, H - 64 + vibe, 126, 40);
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.strokeRect(W / 2 - 210 + headShiftX, H - 64 + vibe, 126, 40);
+    ctx.fillStyle = '#4ade80'; ctx.font = 'bold 15px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText(`${String(kmh).padStart(2, '0')} KM/H`, W / 2 - 147 + headShiftX, H - 38 + vibe);
+    // Turning Steering Wheel
+    ctx.save();
+    ctx.translate(W / 2 + headShiftX, H - 22 + vibe);
+    ctx.rotate(steer);
+    ctx.strokeStyle = '#020617'; ctx.lineWidth = 20; ctx.beginPath(); ctx.arc(0, 0, 70, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 13; ctx.beginPath(); ctx.arc(0, 0, 70, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(-66, 0); ctx.lineTo(66, 0); ctx.moveTo(0, 0); ctx.lineTo(0, 66); ctx.stroke();
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
   drawFpvPetSidePeek(ctx, W, H, 'bumper', tickNow, vibe);
+  return camYaw;
 }
 
 // =========================================================================
-// MASTER FIRST-PERSON POV RENDER DISPATCHER (CALLED FROM MAIN GAME LOOP!)
+// MASTER FIRST-PERSON 360° POV RENDER DISPATCHER + LIVE COMPASS HUD
 // =========================================================================
 function drawParkFirstPersonView(ctx, z, VIEW_W, VIEW_H, tickNow) {
   if (!window.parkFirstPersonMode) return false;
@@ -22123,24 +22317,50 @@ function drawParkFirstPersonView(ctx, z, VIEW_W, VIEW_H, tickNow) {
   const kind = getActiveFpvKind();
   if (!kind) { window.parkFirstPersonMode = false; return false; }
 
+  _fpvTickHeadLook(kind);
+
   ctx.save();
   ctx.imageSmoothingEnabled = false;
-  if (kind === 'coaster_station')      drawFpvRollerCoaster(ctx, VIEW_W, VIEW_H, tickNow);
-  else if (kind === 'drop_tower')      drawFpvDropTower(ctx, VIEW_W, VIEW_H, tickNow);
-  else if (kind === 'pirate_ship')     drawFpvPirateShip(ctx, VIEW_W, VIEW_H, tickNow);
-  else if (kind === 'ferris_wheel')    drawFpvFerrisWheel(ctx, VIEW_W, VIEW_H, tickNow);
-  else if (kind === 'carousel')        drawFpvCarousel(ctx, VIEW_W, VIEW_H, tickNow);
-  else if (kind === 'swan_dock' || kind === 'swan_free') drawFpvSwanBoat(ctx, VIEW_W, VIEW_H, tickNow);
-  else if (kind === 'bumper_free')     drawFpvBumperCar(ctx, VIEW_W, VIEW_H, tickNow);
+  let camYaw = 0;
+  if (kind === 'coaster_station')           camYaw = drawFpvRollerCoaster(ctx, z, VIEW_W, VIEW_H, tickNow);
+  else if (kind === 'drop_tower')           camYaw = drawFpvDropTower(ctx, z, VIEW_W, VIEW_H, tickNow);
+  else if (kind === 'pirate_ship')          camYaw = drawFpvPirateShip(ctx, z, VIEW_W, VIEW_H, tickNow);
+  else if (kind === 'ferris_wheel')         camYaw = drawFpvFerrisWheel(ctx, z, VIEW_W, VIEW_H, tickNow);
+  else if (kind === 'carousel')             camYaw = drawFpvCarousel(ctx, z, VIEW_W, VIEW_H, tickNow);
+  else if (kind === 'swan_dock' || kind === 'swan_free') camYaw = drawFpvSwanBoat(ctx, z, VIEW_W, VIEW_H, tickNow);
+  else if (kind === 'bumper_free')          camYaw = drawFpvBumperCar(ctx, z, VIEW_W, VIEW_H, tickNow);
   else { ctx.restore(); return false; }
 
-  // Crisp Top-Left 16-Bit "CAM 1P POV" Live Indicator Pill!
+  // Top-Left 16-Bit "CAM 1P 360°" Indicator + Drag Hint
   const recBlink = Math.floor(tickNow / 24) % 2 === 0;
-  ctx.fillStyle = 'rgba(7, 5, 20, 0.86)'; ctx.fillRect(12, 12, 168, 24);
-  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.strokeRect(12, 12, 168, 24);
-  ctx.fillStyle = recBlink ? '#ef4444' : '#7f1d1d'; ctx.fillRect(20, 19, 10, 10);
-  ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10.5px Consolas, monospace'; ctx.textAlign = 'left';
-  ctx.fillText('1P POV • [C] ĐỔI 3P', 36, 28);
+  ctx.fillStyle = 'rgba(7, 5, 20, 0.86)'; ctx.fillRect(10, 10, 260, 24);
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.strokeRect(10, 10, 260, 24);
+  ctx.fillStyle = recBlink ? '#ef4444' : '#7f1d1d'; ctx.fillRect(18, 17, 10, 10);
+  ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9.5px Consolas, monospace'; ctx.textAlign = 'left';
+  ctx.fillText('1P 360° • KÉO XOAY • [R] THẲNG • [C] 3P', 33, 25);
+
+  // Top-Center Live 16-Bit Compass Strip (E / SE / S / SW / W / NW / N / NE!)
+  const compassDirs = [
+    { a: -Math.PI * 0.5, lbl: 'N' }, { a: -Math.PI * 0.25, lbl: 'NE' },
+    { a: 0, lbl: 'E' },              { a: Math.PI * 0.25, lbl: 'SE' },
+    { a: Math.PI * 0.5, lbl: 'S' },  { a: Math.PI * 0.75, lbl: 'SW' },
+    { a: Math.PI, lbl: 'W' },        { a: -Math.PI * 0.75, lbl: 'NW' }
+  ];
+  const cw = 180, cx0 = Math.round(VIEW_W / 2 - cw / 2);
+  ctx.fillStyle = 'rgba(7, 5, 20, 0.84)'; ctx.fillRect(cx0, 10, cw, 22);
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.8; ctx.strokeRect(cx0, 10, cw, 22);
+  ctx.save();
+  ctx.beginPath(); ctx.rect(cx0 + 2, 10, cw - 4, 22); ctx.clip();
+  ctx.font = 'bold 10px Consolas, monospace'; ctx.textAlign = 'center';
+  compassDirs.forEach(d => {
+    const diff = _fpvWrapAngle(d.a - camYaw);
+    if (Math.abs(diff) > 1.35) return;
+    const tx = Math.round(VIEW_W / 2 + (diff / 1.2) * (cw / 2));
+    ctx.fillStyle = d.lbl.length === 1 ? '#facc15' : '#94a3b8';
+    ctx.fillText(d.lbl, tx, 25);
+  });
+  ctx.restore();
+  ctx.fillStyle = '#ef4444'; ctx.fillRect(VIEW_W / 2 - 1, 8, 2, 6);
 
   ctx.restore();
   return true;
