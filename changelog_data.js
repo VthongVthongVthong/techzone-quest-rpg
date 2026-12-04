@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.9.0';
+  const APP_VERSION = '0.9.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.9.1',
+      date: '04/12/2026',
+      title: '🛠️ Sửa Đứng Màn Hình Khi Bấm Biểu Cảm [G] Lúc Đang Chơi Trò Chơi, Nâng Cấp Giao Diện Máy Arcade Pixel CRT 16-Bit & Thêm Menu Xe Bắp Rang!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: 'Sửa triệt để lỗi đứng màn hình khi bấm phím [G] biểu cảm lúc đang ngồi trên Đu Quay/Tàu Lượn/Ngựa Gỗ/Tháp Rơi/Đạp Vịt/Xe Điện (thiếu tham số canvas ctx trong drawEmoteBubble) & chặn mở vòng tròn G/V khi đang mở modal!' },
+        { tag: 'CẢI TIẾN', text: '🕹️ Thiết kế lại toàn bộ màn hình PRESS START, Bảng Xếp Hạng HALL OF FAME, Máy Bán Nước & Xe Bắp theo chuẩn 16-Bit Coin-Op Arcade CRT (viền vuông pixel, sọc scanline, icon SVG pixel riêng cho từng máy, dòng nhấp nháy FREE PLAY / CREDIT 01)!' },
+        { tag: 'MỚI', text: '🍿 Xe Bắp Rang & Kẹo Bông SGU Land nay có Menu mua 5 món (Bắp Bơ, Phô Mai, Caramel, Kẹo Bông Cầu Vồng, Combo Bắp+Kẹo) kèm hiệu ứng rung xe nổ bắp bay tung tóe!' }
+      ]
+    },
     {
       version: '0.9.0',
       date: '04/12/2026',
       title: '🪩 ĐẠI NÂNG CẤP SGU LAND: Bar Club Audition Nhạc Riêng, Arcade Start & BXH + Hoạt Cảnh Chơi Trực Tiếp, Đạp Vịt & Xe Điện Tự Do, Máy Nước Rung Rớt Lon & Nhà Ma Random Map!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: '🕹️ Màn hình PRESS START phong cách máy Arcade + nút 🏆 Bảng Xếp Hạng đồng bộ nhóm cho Gắp Thú, Vòng Quay, Đập Bug, Bắn Bóng, Bóng Rổ, Đấm 999 & Audition — đồng đội đứng ngoài nhìn vào thấy ngay hoạt cảnh quăng bóng rổ, đập bug, quay vòng quay, đấm bao cát & gắp thú sống động!' },
         { tag: 'MỚI', text: '🦢 Đạp Vịt Tự Do: bấm xác nhận lên thuyền Thiên Nga rồi dùng WASD / Mũi tên tự do bơi khắp Hồ Tây Nam, bấm [Q] sẽ tự đạp vịt bơi về bờ (đồng đội thấy trực tiếp trên hồ)!' },

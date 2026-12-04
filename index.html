@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.9.0-mx9358wt" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.9.0-mx9358wt" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.9.0-mx9358wt" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.9.0-mx9358wt" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.9.0-mx9358wt" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.9.0-mx9358wt" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.9.0-mx9358wt" />
+  <link rel="manifest" href="./manifest.json?v=0.9.1-mx93fux9" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.9.1-mx93fux9" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.9.1-mx93fux9" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.9.1-mx93fux9" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.9.1-mx93fux9" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.9.1-mx93fux9" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.9.1-mx93fux9" />
   <script>
-    window.APP_BUILD_ID = "0.9.0-mx9358wt";
+    window.APP_BUILD_ID = "0.9.1-mx93fux9";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1780,6 +1780,95 @@
       cursor: pointer; box-shadow: 0 2px 0 var(--ink);
     }
     .toggle-pill.active { background: #fef08a; border-color: #1d4ed8; color: #1e3a8a; }
+    /* ==================== 16-BIT PIXEL ARCADE CABINET CRT THEME (v0.9.1) ==================== */
+    @keyframes arcBlink { 0%,49%{opacity:1;} 50%,100%{opacity:0.22;} }
+    @keyframes arcFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+    .arc-cabinet {
+      background: #070514;
+      border: 4px solid #facc15;
+      border-radius: 0 !important;
+      box-shadow: inset 0 0 0 4px #1e1b4b, inset 0 0 28px rgba(56,189,248,0.18), 0 6px 0 #020617;
+      padding: 14px 12px 12px;
+      color: #f8fafc;
+      font-family: Consolas, 'Courier New', monospace;
+      position: relative;
+      overflow: hidden;
+      image-rendering: pixelated;
+    }
+    .arc-cabinet::after {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 2px, transparent 2px, transparent 4px);
+    }
+    .arc-cabinet > * { position: relative; z-index: 1; }
+    .arc-marquee {
+      background: repeating-linear-gradient(90deg, #b91c1c 0 14px, #facc15 14px 28px);
+      border: 3px solid #020617;
+      padding: 4px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 0 #020617;
+    }
+    .arc-marquee-inner {
+      background: #090617;
+      border: 2px solid #fef08a;
+      padding: 5px 8px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.88rem;
+      letter-spacing: 1.5px;
+      color: #fef08a;
+      text-shadow: 2px 2px 0 #b91c1c;
+    }
+    .arc-title-px {
+      font-size: 1.28rem; font-weight: 900; letter-spacing: 2px;
+      color: #fef08a; text-shadow: 3px 3px 0 #020617, -1px -1px 0 #ec4899;
+      margin: 4px 0;
+    }
+    .arc-blink { animation: arcBlink 1s steps(2, end) infinite; }
+    .arc-float { animation: arcFloat 1.6s ease-in-out infinite; display: inline-block; }
+    .arc-px-btn {
+      border-radius: 0 !important;
+      border: 3px solid #020617 !important;
+      font-family: Consolas, 'Courier New', monospace !important;
+      font-weight: 900 !important;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.06s;
+    }
+    .arc-px-btn:active { transform: translateY(3px); }
+    .arc-px-btn.start {
+      background: #facc15; color: #020617;
+      box-shadow: inset 3px 3px 0 #fef9c3, inset -3px -3px 0 #ca8a04, 0 4px 0 #713f12;
+      padding: 10px 22px; font-size: 0.98rem;
+    }
+    .arc-px-btn.lb {
+      background: #0ea5e9; color: #ffffff;
+      box-shadow: inset 3px 3px 0 #7dd3fc, inset -3px -3px 0 #0369a1, 0 4px 0 #0c4a6e;
+      padding: 10px 15px; font-size: 0.84rem;
+    }
+    .arc-px-btn.back {
+      background: #334155; color: #f8fafc;
+      box-shadow: inset 2px 2px 0 #64748b, inset -2px -2px 0 #0f172a, 0 3px 0 #020617;
+      padding: 8px 14px; font-size: 0.8rem;
+    }
+    .arc-lb-row {
+      display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 8px;
+      padding: 5px 8px; margin-bottom: 4px;
+      background: #110d24; border: 2px solid #334155;
+      font-size: 0.82rem; font-weight: 900;
+    }
+    .arc-lb-row.top1 { background: #2e1065; border-color: #facc15; color: #fef08a; }
+    .arc-footer-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 12px; padding-top: 8px; border-top: 2px dashed #334155;
+      font-size: 0.72rem; font-weight: 900; color: #94a3b8; letter-spacing: 1px;
+    }
+    .arc-snack-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 9px; background: #110d24; border: 2px solid #f472b6;
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.08), 0 3px 0 #020617;
+    }
 </style>
 </head>
 <body>
@@ -2675,17 +2764,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.9.0-mx9358wt so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.9.1-mx93fux9 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.9.0-mx9358wt"></script>
-<script src="./courses_data.js?v=0.9.0-mx9358wt"></script>
-<script src="./exam_bank.js?v=0.9.0-mx9358wt"></script>
-<script src="./member_db_guides.js?v=0.9.0-mx9358wt"></script>
-<script src="./code_previews.js?v=0.9.0-mx9358wt"></script>
-<script src="./changelog_data.js?v=0.9.0-mx9358wt"></script>
-<script src="./world_map_ui.js?v=0.9.0-mx9358wt"></script>
-<script src="./locate_files.js?v=0.9.0-mx9358wt"></script>
-<script src="./cloze_bank.js?v=0.9.0-mx9358wt"></script>
+<script src="./config.js?v=0.9.1-mx93fux9"></script>
+<script src="./courses_data.js?v=0.9.1-mx93fux9"></script>
+<script src="./exam_bank.js?v=0.9.1-mx93fux9"></script>
+<script src="./member_db_guides.js?v=0.9.1-mx93fux9"></script>
+<script src="./code_previews.js?v=0.9.1-mx93fux9"></script>
+<script src="./changelog_data.js?v=0.9.1-mx93fux9"></script>
+<script src="./world_map_ui.js?v=0.9.1-mx93fux9"></script>
+<script src="./locate_files.js?v=0.9.1-mx93fux9"></script>
+<script src="./cloze_bank.js?v=0.9.1-mx93fux9"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -4670,19 +4759,35 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     ctx.fillText('🎠 NGỰA GỖ HOÀNG GIA', cx, sy + 55);
     if (typeof drawParkRideWorldStatus === 'function') drawParkRideWorldStatus(ctx, 'carousel', cx, sy - 24);
   } else if (st.kind === 'popcorn_cart') {
-    // 2x2 tiles = 64x64 px Striped Popcorn & Cotton Candy Cart!
+    // 2x2 tiles = 64x64 px Striped Popcorn & Cotton Candy Cart (With Shake & Popping Kernels Anim!)
+    const pa = (typeof window !== 'undefined' && window._popcornAnim && window._popcornAnim.stX === st.x && window._popcornAnim.stY === st.y) ? window._popcornAnim : null;
+    const paEl = pa ? (Date.now() - pa.startedAt) : 99999;
+    const popping = pa && paEl < 1200;
+    const shX = (pa && paEl < 650) ? Math.round(Math.sin(paEl * 0.1) * 2.5) : 0;
+    const px0 = sx + shX;
     ctx.fillStyle = 'rgba(15,23,42,0.26)'; ctx.fillRect(sx + 6, sy + 52, 52, 8);
-    ctx.fillStyle = O; ctx.fillRect(sx + 8, sy + 10, 48, 44);
+    ctx.fillStyle = O; ctx.fillRect(px0 + 8, sy + 10, 48, 44);
     for (let i = 0; i < 6; i++) {
       ctx.fillStyle = i % 2 === 0 ? '#ef4444' : '#ffffff';
-      ctx.fillRect(sx + 10 + i * 7, sy + 12, 7, 12);
+      ctx.fillRect(px0 + 10 + i * 7, sy + 12, 7, 12);
     }
-    ctx.fillStyle = '#e0f2fe'; ctx.fillRect(sx + 12, sy + 24, 40, 16);
-    ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 16, sy + 29, 14, 9); // popcorn mound
-    ctx.fillStyle = '#f472b6'; ctx.fillRect(sx + 34, sy + 27, 12, 11); // pink cotton candy
-    ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 10, sy + 40, 44, 12);
+    ctx.fillStyle = popping ? '#fef9c3' : '#e0f2fe'; ctx.fillRect(px0 + 12, sy + 24, 40, 16);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(px0 + 16, sy + 29, 14, 9);
+    ctx.fillStyle = '#f472b6'; ctx.fillRect(px0 + 34, sy + 27, 12, 11);
+    ctx.fillStyle = '#b91c1c'; ctx.fillRect(px0 + 10, sy + 40, 44, 12);
     ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8px Consolas, monospace'; ctx.textAlign = 'center';
-    ctx.fillText('🍿 BẮP RANG', sx + 32, sy + 49);
+    ctx.fillText('🍿 BẮP RANG', px0 + 32, sy + 49);
+    if (popping) {
+      const t = paEl / 1200;
+      for (let k = 0; k < 5; k++) {
+        const kx = sx + 22 + k * 5 + Math.round(Math.sin(t * 9 + k * 2) * 8);
+        const ky = sy + 24 - Math.round(Math.sin(Math.min(1, t * 1.4) * Math.PI) * (16 + k * 4));
+        ctx.fillStyle = k % 2 === 0 ? '#fef08a' : (pa.col || '#f472b6');
+        ctx.fillRect(kx, ky, 4, 4);
+      }
+      ctx.font = '16px Segoe UI';
+      ctx.fillText(pa.icon || '🍿', sx + 32, sy + 8 - Math.round(t * 16));
+    }
   } else if (st.kind === 'booth_mole' || st.kind === 'booth_claw' || st.kind === 'booth_wheel' || st.kind === 'booth_shoot') {
     // 3x2 tiles = 96x64 px Vibrant Carnival Mini-Game Booth!
     const w = 3 * S, h = 2 * S;
@@ -8163,7 +8268,8 @@ document.addEventListener('keydown', e => {
     if (typeof followTargetHandle !== 'undefined') followTargetHandle = null;
     if (typeof radialWheel !== 'undefined' && radialWheel.open) closeRadialWheel(false);
   }
-  if (!dialogueOpen && typeof handleRadialKeyDown === 'function' && handleRadialKeyDown(e)) {
+  const anyModalOpen = Boolean(document.querySelector('.modal-bg.open'));
+  if (!dialogueOpen && !anyModalOpen && typeof handleRadialKeyDown === 'function' && handleRadialKeyDown(e)) {
     return;
   }
   if (!dialogueOpen && /^Digit[1-6]$/.test(e.code) && typeof triggerEmote === 'function') {
@@ -11690,6 +11796,7 @@ function drawBreadSplatOnFace(ctx, sx, sy, breadUntil, tickNow) {
 }
 
 function drawEmoteBubble(ctx, cx, cy, em, tickNow) {
+  if (!ctx || typeof ctx.fillRect !== 'function') return;
   if (!em || Date.now() >= em.until) return;
   const bob = Math.sin(tickNow * 0.25) * 3;
   const label = `${em.icon} ${em.text}`;
@@ -16849,7 +16956,7 @@ function drawSeatedRidePassenger(ctx, rider, seatX, seatY, dir, opts = {}) {
       drawChatBubble(Math.round(seatX), ny - 14, rider.chatText);
     }
     if (rider.emote && typeof drawEmoteBubble === 'function') {
-      drawEmoteBubble(Math.round(seatX), ny - 14, rider.emote, Math.floor(Date.now() / 16));
+      drawEmoteBubble(ctx, Math.round(seatX), ny - 14, rider.emote, Math.floor(Date.now() / 16));
     }
   }
   ctx.restore();
@@ -17488,6 +17595,7 @@ function interactParkAttraction(st) {
   if (st.kind === 'booth_arcade') { if (typeof openArcade2PModal === 'function') openArcade2PModal(); return true; }
 
   if (st.kind === 'popcorn_cart') {
+    if (typeof openPopcornCartMenuModal === 'function') { openPopcornCartMenuModal(st); return true; }
     if ((save.coins || 0) < 10) {
       showZoneToast('🍿 Xe Bắp Rang & Kẹo Bông: Chỉ 10 Xu/phần thôi bạn ơi!');
       return true;
@@ -19257,7 +19365,21 @@ function getLocalBestForArcade(kind) {
   return (save.parkRecords && save.parkRecords[kind]) || 0;
 }
 
-// Retro CRT Arcade Start Screen + Leaderboard Switcher!
+// Custom 16-bit Pixel SVG Cabinet Mascot Icons for authentic retro CRT start screens!
+function getArcadePixelIconSvg(kind) {
+  const svgs = {
+    mole:  `<svg viewBox="0 0 16 16" width="60" height="60" shape-rendering="crispEdges"><rect x="2" y="11" width="12" height="3" fill="#334155"/><rect x="4" y="6" width="8" height="6" fill="#22c55e"/><rect x="5" y="5" width="6" height="2" fill="#4ade80"/><rect x="5" y="8" width="2" height="2" fill="#020617"/><rect x="9" y="8" width="2" height="2" fill="#020617"/><rect x="10" y="1" width="5" height="3" fill="#f59e0b"/><rect x="12" y="4" width="2" height="6" fill="#92400e"/></svg>`,
+    claw:  `<svg viewBox="0 0 16 16" width="60" height="60" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="5" fill="#94a3b8"/><rect x="4" y="5" width="8" height="2" fill="#facc15"/><rect x="3" y="7" width="2" height="4" fill="#e2e8f0"/><rect x="11" y="7" width="2" height="4" fill="#e2e8f0"/><rect x="5" y="10" width="6" height="5" fill="#ec4899"/><rect x="6" y="11" width="1" height="1" fill="#020617"/><rect x="9" y="11" width="1" height="1" fill="#020617"/></svg>`,
+    wheel: `<svg viewBox="0 0 16 16" width="60" height="60" shape-rendering="crispEdges"><rect x="4" y="2" width="8" height="12" fill="#facc15"/><rect x="2" y="4" width="12" height="8" fill="#ef4444"/><rect x="4" y="4" width="4" height="4" fill="#38bdf8"/><rect x="8" y="4" width="4" height="4" fill="#4ade80"/><rect x="4" y="8" width="4" height="4" fill="#a855f7"/><rect x="8" y="8" width="4" height="4" fill="#f97316"/><rect x="7" y="7" width="2" height="2" fill="#ffffff"/><rect x="7" y="0" width="2" height="3" fill="#fef08a"/></svg>`,
+    shoot: `<svg viewBox="0 0 16 16" width="60" height="60" shape-rendering="crispEdges"><rect x="5" y="2" width="6" height="7" fill="#ef4444"/><rect x="4" y="3" width="8" height="5" fill="#f43f5e"/><rect x="6" y="3" width="2" height="2" fill="#ffffff"/><rect x="7" y="9" width="2" height="5" fill="#cbd5e1"/><rect x="1" y="5" width="4" height="2" fill="#facc15"/><rect x="11" y="5" width="4" height="2" fill="#facc15"/></svg>`,
+    hoops: `<svg viewBox="0 0 16 16" width="60" height="60" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="7" fill="#e2e8f0"/><rect x="5" y="4" width="6" height="4" fill="#ef4444"/><rect x="4" y="8" width="8" height="2" fill="#f97316"/><rect x="5" y="10" width="1" height="4" fill="#ffffff"/><rect x="8" y="10" width="1" height="4" fill="#ffffff"/><rect x="10" y="10" width="1" height="4" fill="#ffffff"/><rect x="6" y="11" width="4" height="4" fill="#ea580c"/></svg>`,
+    punch: `<svg viewBox="0 0 16 16" width="60" height="60" shape-rendering="crispEdges"><rect x="3" y="4" width="10" height="8" fill="#dc2626"/><rect x="2" y="6" width="12" height="5" fill="#ef4444"/><rect x="4" y="5" width="4" height="2" fill="#fca5a5"/><rect x="4" y="12" width="8" height="3" fill="#facc15"/><rect x="1" y="1" width="3" height="2" fill="#fef08a"/><rect x="12" y="1" width="3" height="2" fill="#fef08a"/></svg>`,
+    dance: `<svg viewBox="0 0 16 16" width="60" height="60" shape-rendering="crispEdges"><rect x="2" y="6" width="3" height="3" fill="#ec4899"/><rect x="5" y="10" width="3" height="3" fill="#38bdf8"/><rect x="8" y="3" width="3" height="3" fill="#4ade80"/><rect x="11" y="6" width="3" height="3" fill="#facc15"/><rect x="6" y="6" width="4" height="4" fill="#ffffff"/></svg>`
+  };
+  return svgs[kind] || svgs.mole;
+}
+
+// Retro 16-Bit Coin-Op Arcade CRT Start Screen + Classic High-Score Table!
 function renderArcadeCabinetStartScreen(kind, showLb = false) {
   if (typeof ensureSaveParkRecords === 'function') ensureSaveParkRecords();
   const meta = PARK_ARCADE_META[kind] || PARK_ARCADE_META.mole;
@@ -19266,49 +19388,64 @@ function renderArcadeCabinetStartScreen(kind, showLb = false) {
   if (titleEl) titleEl.textContent = `${meta.icon} ${meta.title} • ARCADE 16-BIT`;
   if (!box) return;
 
-  // Ensure our own saved record is reflected in the leaderboard
   const myBest = getLocalBestForArcade(kind);
   if (myBest > 0) submitParkLeaderboardScore(kind, myBest);
   const rows = (parkTeamLeaderboard[kind] || []).slice(0, 8);
+  const rankLabels = ['1ST', '2ND', '3RD', '4TH', '5TH', '6TH', '7TH', '8TH'];
 
   if (showLb) {
-    const medals = ['🥇', '🥈', '🥉'];
     box.innerHTML = `
-      <div style="background:#090617;border:3px solid #facc15;border-radius:14px;padding:14px;color:#f8fafc;box-shadow:inset 0 0 24px rgba(250,204,21,0.16);">
-        <div style="text-align:center;font-family:Consolas,monospace;font-weight:900;font-size:1.05rem;color:#fef08a;letter-spacing:1px;margin-bottom:10px;">
-          🏆 HIGH SCORES — ${meta.icon} ${meta.title}
+      <div class="arc-cabinet">
+        <div class="arc-marquee"><div class="arc-marquee-inner">★ HALL OF FAME • HIGH SCORES ★</div></div>
+        <div style="text-align:center;font-size:0.84rem;font-weight:900;color:${meta.accent};margin-bottom:8px;letter-spacing:1px;">
+          ${meta.icon} ${meta.title}
+        </div>
+        <div style="display:grid;grid-template-columns:44px 1fr auto;gap:8px;padding:3px 8px;font-size:0.7rem;color:#94a3b8;font-weight:900;letter-spacing:1px;">
+          <span>RANK</span><span>PLAYER</span><span>SCORE</span>
         </div>
         ${rows.length ? rows.map((r, i) => `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;margin-bottom:5px;background:${i === 0 ? 'rgba(250,204,21,0.18)' : 'rgba(30,41,59,0.78)'};border:2px solid ${i === 0 ? '#facc15' : '#334155'};border-radius:9px;font-weight:800;font-size:0.84rem;">
-            <span>${medals[i] || `#${i + 1}`} ${esc(r.name)}</span>
-            <span style="color:${meta.accent};font-family:Consolas,monospace;font-size:0.94rem;">${r.score}${meta.unit}</span>
+          <div class="arc-lb-row ${i === 0 ? 'top1' : ''}">
+            <span style="color:${i === 0 ? '#facc15' : (i === 1 ? '#38bdf8' : (i === 2 ? '#fb923c' : '#94a3b8'))};">${rankLabels[i]}</span>
+            <span>${i === 0 ? '👑 ' : ''}${esc(r.name)}</span>
+            <span style="color:${meta.accent};font-size:0.9rem;">${String(r.score).padStart(4, '0')}${meta.unit}</span>
           </div>
-        `).join('') : `<div style="text-align:center;padding:22px;color:#94a3b8;font-weight:800;">Chưa có kỷ lục nào! Hãy là người đầu tiên ghi danh nhé! 🚀</div>`}
-        <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;">
-          <button type="button" class="c-btn sm mint" onclick="launchParkArcadeNow('${kind}')">▶ PRESS START!</button>
-          <button type="button" class="c-btn sm white" onclick="renderArcadeCabinetStartScreen('${kind}', false)">◀ Quay Lại</button>
+        `).join('') : `<div style="text-align:center;padding:24px 8px;color:#94a3b8;font-weight:900;border:2px dashed #334155;">-- NO RECORDS YET • BE THE 1ST PLAYER! --</div>`}
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:12px;">
+          <button type="button" class="arc-px-btn start" onclick="launchParkArcadeNow('${kind}')">▶ PRESS START</button>
+          <button type="button" class="arc-px-btn back" onclick="renderArcadeCabinetStartScreen('${kind}', false)">◀ TITLE</button>
         </div>
+        <div class="arc-footer-bar"><span>SGU GAME CORNER</span><span class="arc-blink" style="color:#facc15;">CREDIT 01</span></div>
       </div>
     `;
     return;
   }
 
   box.innerHTML = `
-    <div style="background:radial-gradient(circle at 50% 25%, ${meta.color}44, #090617 78%);border:3.5px solid #facc15;border-radius:14px;padding:16px 14px;text-align:center;color:#f8fafc;position:relative;overflow:hidden;">
-      <div style="display:inline-block;padding:2px 10px;background:#0f172a;border:2px solid ${meta.accent};border-radius:999px;font-family:Consolas,monospace;font-size:0.72rem;font-weight:900;color:${meta.accent};margin-bottom:8px;">
-        ★ SGU LAND ARCADE • ${meta.cost} ★
+    <div class="arc-cabinet" style="text-align:center;">
+      <div class="arc-marquee"><div class="arc-marquee-inner">★ SGU LAND COIN-OP ARCADE 16-BIT ★</div></div>
+      <div class="arc-float" style="margin:6px 0 2px;">${getArcadePixelIconSvg(kind)}</div>
+      <div class="arc-title-px">${meta.title}</div>
+      <div class="arc-blink" style="font-size:0.78rem;font-weight:900;color:#4ade80;letter-spacing:2px;margin-bottom:8px;">
+        — ${meta.cost === 'MIỄN PHÍ' ? 'FREE PLAY • PRESS START' : `INSERT ${meta.cost}`} —
       </div>
-      <div style="font-size:3.2rem;line-height:1.1;margin-bottom:6px;filter:drop-shadow(0 4px 0 #020617);">${meta.icon}</div>
-      <div style="font-family:Consolas,monospace;font-size:1.22rem;font-weight:900;color:#fef08a;text-shadow:2px 2px 0 #020617;letter-spacing:1px;">${meta.title}</div>
-      <div style="font-size:0.8rem;color:#cbd5e1;font-weight:700;max-width:390px;margin:7px auto 12px;line-height:1.45;">${meta.desc}</div>
-      <div style="display:inline-flex;gap:14px;padding:6px 14px;background:rgba(15,23,42,0.85);border:2px solid #475569;border-radius:10px;font-family:Consolas,monospace;font-size:0.82rem;font-weight:900;margin-bottom:14px;">
-        <span>🏅 Kỷ lục của bạn: <strong style="color:#4ade80;">${myBest}${meta.unit}</strong></span>
-        <span>👑 Top 1: <strong style="color:#facc15;">${rows[0] ? `${rows[0].score}${meta.unit} (${esc(rows[0].name.split(' ').slice(-1)[0])})` : '--'}</strong></span>
+      <div style="font-size:0.77rem;color:#cbd5e1;font-weight:700;max-width:390px;margin:0 auto 10px;padding:7px 9px;background:#110d24;border:2px solid #334155;line-height:1.45;">
+        ${meta.desc}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px;margin:0 auto 14px;">
+        <div style="background:#0f172a;border:2px solid #4ade80;padding:5px 6px;">
+          <div style="font-size:0.65rem;color:#86efac;letter-spacing:1px;">YOUR BEST</div>
+          <div style="font-size:0.95rem;font-weight:900;color:#ffffff;">${String(myBest).padStart(3, '0')}${meta.unit}</div>
+        </div>
+        <div style="background:#0f172a;border:2px solid #facc15;padding:5px 6px;">
+          <div style="font-size:0.65rem;color:#fef08a;letter-spacing:1px;">HI-SCORE #1</div>
+          <div style="font-size:0.95rem;font-weight:900;color:#facc15;">${rows[0] ? `${rows[0].score}${meta.unit}` : '---'}</div>
+        </div>
       </div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-        <button type="button" class="c-btn" style="background:linear-gradient(180deg,#fde047,#eab308);color:#0f172a;font-family:Consolas,monospace;font-size:1.0rem;font-weight:900;padding:10px 24px;box-shadow:0 4px 0 #854d0e;" onclick="launchParkArcadeNow('${kind}')">▶ PRESS START</button>
-        <button type="button" class="c-btn blue" style="font-size:0.86rem;padding:10px 14px;" onclick="renderArcadeCabinetStartScreen('${kind}', true)">🏆 Bảng Xếp Hạng</button>
+        <button type="button" class="arc-px-btn start" onclick="launchParkArcadeNow('${kind}')">▶ PRESS START</button>
+        <button type="button" class="arc-px-btn lb" onclick="renderArcadeCabinetStartScreen('${kind}', true)">🏆 BẢNG XẾP HẠNG</button>
       </div>
+      <div class="arc-footer-bar"><span>1P / REALTIME SYNC</span><span style="color:#38bdf8;">© 2026 SGU LAND</span><span class="arc-blink" style="color:#facc15;">CREDIT 01</span></div>
     </div>
   `;
 }
@@ -20054,30 +20191,28 @@ function openVendingMenuModal(st) {
   if (!box) return;
   const coins = (typeof save !== 'undefined' && save) ? (save.coins || 0) : 0;
   box.innerHTML = `
-    <div style="background:#0f172a;border:3px solid #ef4444;border-radius:12px;padding:10px;color:#f8fafc;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:5px 9px;background:#1e293b;border-radius:8px;font-weight:900;font-size:0.82rem;">
-        <span>Chọn đồ uống bạn muốn mua:</span>
-        <span style="color:#facc15;">🪙 ${coins} Xu</span>
-      </div>
+    <div class="arc-cabinet">
+      <div class="arc-marquee"><div class="arc-marquee-inner">🥤 VENDING MACHINE 16-BIT • 🪙 ${coins} XU</div></div>
       <div style="display:flex;flex-direction:column;gap:7px;">
         ${VENDING_DRINKS.map(d => {
           const canAfford = coins >= d.cost;
           return `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:#1e293b;border:2px solid ${d.col};border-radius:10px;">
+            <div class="arc-snack-row" style="border-color:${d.col};">
               <div style="display:flex;align-items:center;gap:9px;">
-                <span style="font-size:1.55rem;">${d.icon}</span>
+                <span style="font-size:1.5rem;">${d.icon}</span>
                 <div>
-                  <div style="font-weight:900;font-size:0.85rem;color:#fef08a;">${d.name}</div>
-                  <div style="font-size:0.74rem;color:#cbd5e1;font-weight:700;">${d.desc}</div>
+                  <div style="font-weight:900;font-size:0.84rem;color:#fef08a;">${d.name}</div>
+                  <div style="font-size:0.72rem;color:#cbd5e1;font-weight:700;">${d.desc}</div>
                 </div>
               </div>
-              <button type="button" class="c-btn sm ${canAfford ? 'mint' : 'white'}" ${canAfford ? '' : 'disabled'} onclick="buyVendingDrink('${d.id}')">
-                ${d.cost === 0 ? '🎁 Lấy' : `🪙 ${d.cost} Xu`}
+              <button type="button" class="arc-px-btn ${canAfford ? 'start' : 'back'}" style="padding:6px 11px;font-size:0.74rem;" ${canAfford ? '' : 'disabled'} onclick="buyVendingDrink('${d.id}')">
+                ${d.cost === 0 ? 'FREE' : `${d.cost} XU`}
               </button>
             </div>
           `;
         }).join('')}
       </div>
+      <div class="arc-footer-bar"><span>SELECT DRINK</span><span class="arc-blink" style="color:#4ade80;">READY</span></div>
     </div>
   `;
   if (typeof openModal === 'function') openModal('modal-park-game');
@@ -20119,6 +20254,89 @@ function buyVendingDrink(drinkId) {
   }
   if (typeof showZoneToast === 'function') {
     showZoneToast(`🥤 *RẦM... CẠCH!* Máy rung rớt ra ${d.icon} ${d.name}! ${d.cost ? `(-${d.cost} Xu)` : '(Miễn phí)'}${d.turboMs ? ' ⚡ TURBO 8s!' : ''}`);
+  }
+}
+
+// =========================================================================
+// 7. 🍿 INTERACTIVE POPCORN & COTTON CANDY CART MENU + POPPING KERNELS ANIM!
+// =========================================================================
+const POPCORN_MENU_ITEMS = [
+  { id: 'butter',  icon: '🍿', name: 'Bắp Rang Bơ Truyền Thống',   cost: 8,  col: '#facc15', desc: 'Thơm lừng giòn rụm! (+12 XP + Emote 🍿)',      xp: 12, emote: 'Thơm quá!' },
+  { id: 'cheese',  icon: '🧀', name: 'Bắp Rang Phô Mai Béo Ngậy',  cost: 12, col: '#fb923c', desc: 'Lắc ngập phô mai SGU! (+18 XP + Emote 🧀)',    xp: 18, emote: 'Béo ngậy!' },
+  { id: 'caramel', icon: '🍫', name: 'Bắp Rang Caramel Socola',    cost: 12, col: '#b45309', desc: 'Ngọt giòn nạp năng lượng! (+18 XP)',           xp: 18, emote: 'Giòn rụm!' },
+  { id: 'cotton',  icon: '🍭', name: 'Kẹo Bông Gòn Cầu Vồng SGU',  cost: 10, col: '#f472b6', desc: 'Tan ngay trong miệng! (+15 XP + Emote 🍭)',    xp: 15, emote: 'Ngọt xỉu!' },
+  { id: 'combo',   icon: '🎪', name: 'Combo Bắp Lớn + Kẹo Bông',   cost: 20, col: '#ec4899', desc: 'Nhận +1 🧃 Hồi HP + 25 XP + Turbo 6s!',        xp: 25, healItem: 1, turboMs: 6000, emote: 'Combo xịn!' }
+];
+window._popcornAnim = null;
+let _activePopcornStruct = null;
+
+function openPopcornCartMenuModal(st) {
+  _activePopcornStruct = st;
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  const titleEl = document.getElementById('park-game-title');
+  const box = document.getElementById('park-game-body');
+  if (titleEl) titleEl.textContent = '🍿 XE BẮP RANG & KẸO BÔNG SGU LAND';
+  if (!box) return;
+  const coins = (typeof save !== 'undefined' && save) ? (save.coins || 0) : 0;
+  box.innerHTML = `
+    <div class="arc-cabinet">
+      <div class="arc-marquee"><div class="arc-marquee-inner">🍿 CARNIVAL SNACK CART • 🪙 ${coins} XU</div></div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        ${POPCORN_MENU_ITEMS.map(item => {
+          const canAfford = coins >= item.cost;
+          return `
+            <div class="arc-snack-row" style="border-color:${item.col};">
+              <div style="display:flex;align-items:center;gap:9px;">
+                <span style="font-size:1.5rem;">${item.icon}</span>
+                <div>
+                  <div style="font-weight:900;font-size:0.84rem;color:#fef08a;">${item.name}</div>
+                  <div style="font-size:0.72rem;color:#cbd5e1;font-weight:700;">${item.desc}</div>
+                </div>
+              </div>
+              <button type="button" class="arc-px-btn ${canAfford ? 'start' : 'back'}" style="padding:6px 11px;font-size:0.74rem;" ${canAfford ? '' : 'disabled'} onclick="buyPopcornSnack('${item.id}')">
+                ${item.cost} XU
+              </button>
+            </div>
+          `;
+        }).join('')}
+      </div>
+      <div class="arc-footer-bar"><span>FRESH POPPED 16-BIT</span><span class="arc-blink" style="color:#f472b6;">YUMMY!</span></div>
+    </div>
+  `;
+  if (typeof openModal === 'function') openModal('modal-park-game');
+}
+
+function buyPopcornSnack(snackId) {
+  const item = POPCORN_MENU_ITEMS.find(x => x.id === snackId);
+  if (!item) return;
+  if ((save.coins || 0) < item.cost) {
+    if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+    return;
+  }
+  save.coins -= item.cost;
+  save.xp = (save.xp || 0) + (item.xp || 0);
+  if (item.healItem && save.items) save.items.heal = (save.items.heal || 0) + item.healItem;
+  if (item.turboMs && typeof window._boostPadUntil !== 'undefined') {
+    window._boostPadUntil = Math.max(window._boostPadUntil || 0, Date.now() + item.turboMs);
+  }
+  if (typeof closeParkMiniGame === 'function') closeParkMiniGame();
+  if (typeof recordMapPropInteraction === 'function') recordMapPropInteraction();
+  if (typeof persistSave === 'function') persistSave();
+
+  const st = _activePopcornStruct;
+  if (st) {
+    window._popcornAnim = { stX: st.x, stY: st.y, col: item.col, icon: item.icon, startedAt: Date.now() };
+    if (typeof tone === 'function') {
+      tone(420, 0.06, 'square', 0.12, 0, 1400);
+      tone(560, 0.06, 'square', 0.12, 0.09, 1600);
+      tone(740, 0.08, 'triangle', 0.14, 0.18, 2000);
+    }
+    if (typeof spawnSocialBurst === 'function') spawnSocialBurst((st.x + 1) * 32, (st.y + 0.8) * 32, ['#fef08a', item.col, '#ffffff'], 20);
+  }
+  if (typeof myEmote !== 'undefined') myEmote = { icon: item.icon, text: item.emote, until: Date.now() + 4500 };
+  if (typeof broadcastMyState === 'function') broadcastMyState();
+  if (typeof showZoneToast === 'function') {
+    showZoneToast(`${item.icon} *BỐP-BỐP!* Mua thành công ${item.name}! (-${item.cost} Xu, +${item.xp} XP)${item.turboMs ? ' ⚡ TURBO 6s!' : ''}`);
   }
 }
 
