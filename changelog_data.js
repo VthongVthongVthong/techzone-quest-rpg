@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.15.0';
+  const APP_VERSION = '0.15.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.15.1',
+      date: '05/12/2026',
+      title: '🔑 Sửa Lỗi Báo "Đã Đăng Nhập Trên Thiết Bị Khác" Nhầm Khi Đăng Nhập!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SỬA LỖI', text: '🔑 Mọi tín hiệu "đá phiên" (từ tab khác cùng máy, Realtime hay nhịp kiểm tra 8 giây) giờ đều phải được **Database xác nhận 2 lần liên tiếp** mới đăng xuất — loại bỏ hoàn toàn các lần bị đá nhầm do trễ mạng hoặc 2 tab cùng mở.' },
+        { tag: 'SỬA LỖI', text: '📴 Phiên chơi offline / dự phòng (không có token máy chủ) không còn gọi đồng bộ Cloud hay kiểm tra phiên, nên không thể bị báo đăng nhập ở thiết bị khác nữa. Thông báo đá phiên có thêm mã (hb / sync / rt / tab) để dễ chẩn đoán.' }
+      ]
+    },
     {
       version: '0.15.0',
       date: '05/12/2026',
       title: '🏦 Nâng Cấp Hệ Thống Kinh Tế & Nông Trại Server-Authoritative — Chặn Triệt Để Hack Xu / XP / Đồ Bằng F12!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'BẢO MẬT', text: '🏦 Chuyển toàn bộ **Ví Xu, XP, Thú Cưng, Hào Quang, Ván Trượt, Công Cụ, Nội/Ngoại Thất & Nông Trại Lúa** sang quản lý trực tiếp trên máy chủ Database (`07_server_authoritative_economy.sql`) — client sửa `save.coins` hay `ownedPets` bằng F12 sẽ bị máy chủ tự động xóa bỏ và kéo về số dư thật!' },
         { tag: 'BẢO MẬT', text: '🌾 Nông trại lúa kiểm tra **đồng hồ máy chủ (Server Clock)** đủ 2 tiếng (1 tiếng khi tưới nước) mới cho gặt & bán lúa (+25 Xu), miễn nhiễm hoàn toàn với việc chỉnh giờ máy tính!' },

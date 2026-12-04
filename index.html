@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.15.0-mx9b3dif" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.15.0-mx9b3dif" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.15.0-mx9b3dif" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.15.0-mx9b3dif" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.15.0-mx9b3dif" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.15.0-mx9b3dif" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.15.0-mx9b3dif" />
+  <link rel="manifest" href="./manifest.json?v=0.15.1-mx9bkiou" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.15.1-mx9bkiou" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.15.1-mx9bkiou" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.15.1-mx9bkiou" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.15.1-mx9bkiou" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.15.1-mx9bkiou" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.15.1-mx9bkiou" />
   <script>
-    window.APP_BUILD_ID = "0.15.0-mx9b3dif";
+    window.APP_BUILD_ID = "0.15.1-mx9bkiou";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3452,17 +3452,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.15.0-mx9b3dif so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.15.1-mx9bkiou so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.15.0-mx9b3dif"></script>
-<script src="./courses_data.js?v=0.15.0-mx9b3dif"></script>
-<script src="./exam_bank.js?v=0.15.0-mx9b3dif"></script>
-<script src="./member_db_guides.js?v=0.15.0-mx9b3dif"></script>
-<script src="./code_previews.js?v=0.15.0-mx9b3dif"></script>
-<script src="./changelog_data.js?v=0.15.0-mx9b3dif"></script>
-<script src="./world_map_ui.js?v=0.15.0-mx9b3dif"></script>
-<script src="./locate_files.js?v=0.15.0-mx9b3dif"></script>
-<script src="./cloze_bank.js?v=0.15.0-mx9b3dif"></script>
+<script src="./config.js?v=0.15.1-mx9bkiou"></script>
+<script src="./courses_data.js?v=0.15.1-mx9bkiou"></script>
+<script src="./exam_bank.js?v=0.15.1-mx9bkiou"></script>
+<script src="./member_db_guides.js?v=0.15.1-mx9bkiou"></script>
+<script src="./code_previews.js?v=0.15.1-mx9bkiou"></script>
+<script src="./changelog_data.js?v=0.15.1-mx9bkiou"></script>
+<script src="./world_map_ui.js?v=0.15.1-mx9bkiou"></script>
+<script src="./locate_files.js?v=0.15.1-mx9bkiou"></script>
+<script src="./cloze_bank.js?v=0.15.1-mx9bkiou"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -8208,6 +8208,7 @@ let lastCloudSyncErr = '';
 // =========================================================================
 const TAB_CLAIM_KEY = 'tz_tab_claim_v1';
 let activeSessionToken = null;
+let sessionIsCloud = false; // true only when token was minted by the server (fn_login_player / verified remembered session)
 let sessionRtChannel = null;
 let sessionHeartbeatTimer = null;
 let tabBroadcastCh = null;
@@ -8273,32 +8274,57 @@ function forceKickLogout(reasonMsg) {
 
 const LOCAL_TAB_ID = generateUuid();
 
+// Ask the authoritative DB whether OUR token is still the active one. Returns the kicked-info object, or null if we are still valid / unknown.
+// Re-checks once after a short delay so a transient race (e.g. a login in flight) can NEVER cause a false "logged in elsewhere" logout.
+async function _confirmSessionKicked(retryDelayMs = 1500) {
+  const cli = ensureSbClient();
+  if (!cli || !sessionIsCloud || !activeSessionToken) return null;
+  const tokenAtStart = activeSessionToken;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const { data, error } = await cli.rpc('fn_check_session', { p_handle: profile.handle, p_session_token: tokenAtStart });
+      if (error || !data) return null;
+      if (!data.kicked) return null;
+      if (activeSessionToken !== tokenAtStart || !isLoggedIn) return null;
+      if (attempt === 0) await new Promise(r => setTimeout(r, retryDelayMs));
+      else return data;
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+function _kickMessageFromInfo(info, code) {
+  const dev = (info && info.new_device) || 'thiết bị/tab khác';
+  const at = info && info.login_at ? ` lúc ${new Date(info.login_at).toLocaleTimeString('vi-VN')}` : '';
+  return `Tài khoản "${profile.username}" vừa đăng nhập trên ${dev}${at}! Mỗi tài khoản chỉ được chơi ở 1 tab/thiết bị nên phiên này đã tự động đăng xuất. (mã: ${code})`;
+}
+
+let _kickCheckInFlight = false;
 async function handleIncomingSessionKick(payload, fromRemote = false) {
   if (!isLoggedIn || !payload) return;
   if (payload.handle !== profile.handle) return;
+  if (!fromRemote && (!payload.tabId || payload.tabId === LOCAL_TAB_ID)) return;
 
-  // Remote Realtime kick MUST be verified with authoritative DB (prevents spoofed kicks & never needs token on wire!)
-  if (fromRemote) {
-    const cli = ensureSbClient();
-    if (!cli || !activeSessionToken) return;
+  // Cloud sessions: the DATABASE is the single source of truth. Local/Realtime pings are only a hint to check NOW.
+  if (sessionIsCloud) {
+    if (_kickCheckInFlight) return;
+    _kickCheckInFlight = true;
     try {
-      const { data, error } = await cli.rpc('fn_check_session', {
-        p_handle: profile.handle,
-        p_session_token: activeSessionToken
-      });
-      if (error || !data || !data.kicked) return;
-      const dev = data.new_device || 'Thiết bị/Tab khác';
-      const at = data.login_at ? ` lúc ${new Date(data.login_at).toLocaleTimeString('vi-VN')}` : '';
-      forceKickLogout(`Tài khoản "${profile.username}" vừa đăng nhập trên ${dev}${at}! Mỗi tài khoản chỉ được chơi ở 1 tab/thiết bị nên phiên này đã tự động đăng xuất.`);
-    } catch {}
+      const info = await _confirmSessionKicked(fromRemote ? 1500 : 2500);
+      if (info) forceKickLogout(_kickMessageFromInfo(info, fromRemote ? 'rt' : 'tab'));
+    } finally {
+      _kickCheckInFlight = false;
+    }
     return;
   }
 
-  // Same-browser local multi-tab kick (trusted same-origin BroadcastChannel / localStorage, uses tabId, never leaks token)
-  if (!payload.tabId || payload.tabId === LOCAL_TAB_ID) return;
+  // Offline / local-only sessions: trust same-browser tab signal (never leaks any token)
+  if (fromRemote) return;
   const dev = payload.device || 'Tab khác trên máy này';
   const at = payload.at ? ` lúc ${payload.at}` : '';
-  forceKickLogout(`Tài khoản "${profile.username}" vừa đăng nhập trên ${dev}${at}! Mỗi tài khoản chỉ được chơi ở 1 tab/thiết bị nên phiên này đã tự động đăng xuất.`);
+  forceKickLogout(`Tài khoản "${profile.username}" vừa mở ở ${dev}${at}! Phiên này đã tự động đăng xuất. (mã: local)`);
 }
 
 // Layer 3 listeners: Same-browser multi-tab instant kick (works even offline!)
@@ -8313,9 +8339,10 @@ window.addEventListener('storage', ev => {
   try { handleIncomingSessionKick(JSON.parse(ev.newValue), false); } catch {}
 });
 
-function startSessionGuard(handle, token, broadcastKick = true) {
+function startSessionGuard(handle, token, broadcastKick = true, isCloud = true) {
   stopSessionGuard();
   activeSessionToken = token;
+  sessionIsCloud = Boolean(isCloud);
   const localKickPayload = {
     handle,
     tabId: LOCAL_TAB_ID,
@@ -8337,7 +8364,7 @@ function startSessionGuard(handle, token, broadcastKick = true) {
 
   // Layer 2: Dedicated Supabase Realtime per-account kick ping (receiver verifies against DB via fn_check_session!)
   const cli = ensureSbClient();
-  if (cli) {
+  if (cli && sessionIsCloud) {
     try {
       sessionRtChannel = cli.channel('tz_sess_' + handle, { config: { broadcast: { self: false } } });
       sessionRtChannel
@@ -8351,24 +8378,21 @@ function startSessionGuard(handle, token, broadcastKick = true) {
 
     // Layer 1: Authoritative DB heartbeat every 8 seconds (catches asleep/reconnected devices!)
     sessionHeartbeatTimer = setInterval(async () => {
-      if (!isLoggedIn || !activeSessionToken) return;
+      if (!isLoggedIn || !activeSessionToken || !sessionIsCloud || _kickCheckInFlight) return;
+      _kickCheckInFlight = true;
       try {
-        const { data, error } = await cli.rpc('fn_check_session', {
-          p_handle: profile.handle,
-          p_session_token: activeSessionToken
-        });
-        if (!error && data && data.kicked) {
-          const at = data.login_at ? new Date(data.login_at).toLocaleTimeString('vi-VN') : '';
-          forceKickLogout(`Tài khoản "${profile.username}" vừa đăng nhập trên ${data.new_device || 'thiết bị/tab khác'}${at ? ' lúc ' + at : ''}! Phiên này đã tự động đăng xuất.`);
-        }
-      } catch {}
+        const info = await _confirmSessionKicked(1500);
+        if (info) forceKickLogout(_kickMessageFromInfo(info, 'hb'));
+      } finally {
+        _kickCheckInFlight = false;
+      }
     }, 8000);
   }
 }
 
 async function pushCloudSaveNow() {
   const cli = ensureSbClient();
-  if (!isLoggedIn || !cli) return false;
+  if (!isLoggedIn || !cli || !sessionIsCloud) return false;
   try {
     const bCnt = Object.values(save.badges).filter(Boolean).length;
     const rpcArgs = {
@@ -8392,7 +8416,9 @@ async function pushCloudSaveNow() {
       return false;
     }
     if (data && data.kicked) {
-      forceKickLogout(`Tài khoản "${profile.username}" đang được đăng nhập trên ${data.new_device || 'thiết bị/tab khác'}! Phiên cũ đã tự động đăng xuất để không ghi đè dữ liệu mới.`);
+      // Never trust a single response: confirm against the DB once more before logging the player out.
+      const info = await _confirmSessionKicked(1200);
+      if (info) forceKickLogout(_kickMessageFromInfo(info, 'sync'));
       return false;
     }
     if (data && data.economy && typeof window.applyAuthoritativeEconomy === 'function') {
@@ -8494,7 +8520,7 @@ function _isMissingRpcError(err) {
 
 window.serverEconBuy = async function (category, itemId, qty = 1) {
   const cli = ensureSbClient();
-  if (!cli || !isLoggedIn || !activeSessionToken) return { ok: true, fallbackOffline: true };
+  if (!cli || !isLoggedIn || !activeSessionToken || !sessionIsCloud) return { ok: true, fallbackOffline: true };
   try {
     const { data, error } = await cli.rpc('fn_econ_buy', {
       p_handle: profile.handle,
@@ -8521,7 +8547,7 @@ window.serverEconBuy = async function (category, itemId, qty = 1) {
 
 window.serverEconFarmAction = async function (action, tiles = []) {
   const cli = ensureSbClient();
-  if (!cli || !isLoggedIn || !activeSessionToken) return { ok: true, fallbackOffline: true };
+  if (!cli || !isLoggedIn || !activeSessionToken || !sessionIsCloud) return { ok: true, fallbackOffline: true };
   try {
     const { data, error } = await cli.rpc('fn_econ_farm_action', {
       p_handle: profile.handle,
@@ -8547,7 +8573,7 @@ window.serverEconFarmAction = async function (action, tiles = []) {
 
 window.serverEconClaimReward = async function (source, uniqueKey = null, tier = 1) {
   const cli = ensureSbClient();
-  if (!cli || !isLoggedIn || !activeSessionToken) return { ok: true, fallbackOffline: true };
+  if (!cli || !isLoggedIn || !activeSessionToken || !sessionIsCloud) return { ok: true, fallbackOffline: true };
   try {
     const { data, error } = await cli.rpc('fn_econ_claim_reward', {
       p_handle: profile.handle,
@@ -8569,7 +8595,7 @@ window.serverEconClaimReward = async function (source, uniqueKey = null, tier = 
 
 window.serverEconUseBattleItem = async function (itemKey) {
   const cli = ensureSbClient();
-  if (!cli || !isLoggedIn || !activeSessionToken) return { ok: true, fallbackOffline: true };
+  if (!cli || !isLoggedIn || !activeSessionToken || !sessionIsCloud) return { ok: true, fallbackOffline: true };
   try {
     const { data, error } = await cli.rpc('fn_econ_use_battle_item', {
       p_handle: profile.handle,
@@ -11469,8 +11495,8 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
   btn.textContent = '🚀 Đăng Nhập';
   closeModal('modal-auth');
   persistSave(false);
-  startSessionGuard(profile.handle, newSessionToken, true);
-  pullCloudAccountState(profile.handle, true);
+  startSessionGuard(profile.handle, newSessionToken, true, Boolean(authedPlayer.session_token));
+  if (authedPlayer.session_token) pullCloudAccountState(profile.handle, true);
   SFX.win();
 
   if (profile.supabaseUrl && profile.supabaseKey) {
@@ -12686,8 +12712,8 @@ setTimeout(async () => {
         save = readCourseSave(profile.handle, profile.courseSlug) || defaultCourseSave();
         isLoggedIn = true;
         try { persistSave(false); } catch (e) { console.error('Boot persistSave error:', e); }
-        startSessionGuard(profile.handle, freshToken, true);
-        pullCloudAccountState(profile.handle, true);
+        startSessionGuard(profile.handle, freshToken, true, Boolean(cli && sess.sessionToken));
+        if (cli && sess.sessionToken) pullCloudAccountState(profile.handle, true);
         if (profile.supabaseUrl && profile.supabaseKey) connectMultiplayer();
         const needsBranch = !meta.branchPickedDone && !BUILTIN_ACCOUNTS.some(b => b.handle === profile.handle);
         if (!profile.firstLoginDone) openSkinModal(true, needsBranch);
