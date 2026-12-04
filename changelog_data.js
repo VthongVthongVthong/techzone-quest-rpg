@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.11.1';
+  const APP_VERSION = '0.11.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.11.2',
+      date: '04/12/2026',
+      title: '🏔️ Toàn Cảnh 360° Các Zone Khác Ở Phía Xa Trong Góc Nhìn 1P + Nâng Cấp Tay Lái Xe Điện & Đạp Vịt Siêu Mượt!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: '🏔️ Giả lập toàn cảnh 360° các Zone khác ngoài biên Công Viên SGU Land trong góc nhìn 1P (đúng phương hướng Bản Đồ Thế Giới + đồng bộ Sáng/Tối/Bình Minh/Hoàng Hôn/Thời Tiết): Tây thấy Z1 Làng SGU & Phòng Thi, Tây Bắc thấy Z2 Hẻm Núi 3NF, Đông Bắc thấy Z3 Pháo Đài Cyber phát sáng Neon & Z5 Đỉnh Tuyết cực quang, Đông thấy Z4 Mùa Thu & Z6 Thành Trì Chung Kết cột sáng vàng, Nam thấy Biển Xanh & Đảo Nhà Hải Đăng!' },
+        { tag: 'CẢI TIẾN', text: '🚗🦢 Lột xác cảm giác lái Xe Điện Đụng & Đạp Vịt Thiên Nga dễ điều khiển hơn hẳn: trong góc nhìn 1P lái chuẩn Arcade thật ([W/S] tiến/lùi theo đúng mũi xe/thuyền, [A/D] bẻ lái xoay mượt 360° không bị đảo ngược hướng); ở góc nhìn 3P tăng tốc độ, độ bám đường & phanh gọn không còn trôi trượt!' }
+      ]
+    },
     {
       version: '0.11.1',
       date: '04/12/2026',
       title: '🚑 Sửa Nóng Lỗi Đứng Màn Hình Khi Dịch Chuyển Qua Bản Đồ / Vào Zone 1–6!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: '🚑 Sửa triệt để lỗi biến `m` bị ra ngoài phạm vi khối `if (isFpvActive)` khi vẽ Mini-Map ở các Zone có Boss (Zone 1–6), vốn làm ngắt vòng lặp `gameLoop` khiến màn hình bị đứng ngay khi dịch chuyển hoặc đăng nhập lại!' },
         { tag: 'SỬA LỖI', text: '🛡️ Bọc an toàn `try/catch` quanh `drawWorld` trong `gameLoop` và kiểm tra ô hợp lệ khi bay tới đồng đội trên World Map để tránh kẹt trong công trình/hồ nước.' }
