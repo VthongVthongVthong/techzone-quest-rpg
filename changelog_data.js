@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.4.2';
+  const APP_VERSION = '0.4.3';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.4.3',
+      date: '04/12/2026',
+      title: '⚡ Chuột Phải Vào Đồng Đội Mở Ngay Menu Tương Tác Nhanh 16-Bit!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MỚI', text: 'Nhấp Chuột Phải trực tiếp lên nhân vật đồng đội bất kỳ trên bản đồ để bật ngay Menu Tương Tác Nhanh 16-Bit ngay cạnh con trỏ: Quăng Bánh Mì 🥖, Quăng Poop 💩, Đi Theo 👣, Thách Đấu 1v1 ⚔️, Tặng Trà Sữa 🧃 / 20 Xu 🪙, Ping vị trí 📍 hoặc mở Bảng Chi Tiết 🪪!' },
+        { tag: 'CẢI TIẾN', text: 'Chuột phải vào nền đất trống vẫn kích hoạt Ping gọi bạn bè / giữ kéo 4 hướng mượt mà như trước.' }
+      ]
+    },
     {
       version: '0.4.2',
       date: '04/12/2026',
       title: '📍 Chuột Phải Ping Gọi Bạn Bè Realtime + Vòng Quay 4 Loại Ping 16-Bit!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MỚI', text: 'Nhấp Chuột Phải bất kỳ vị trí nào trên bản đồ để bắn tín hiệu [📍 Tới đây!] Realtime (sóng sonar + cột sáng + âm thanh "Ting!" + nhấp nháy trên Mini-Map)!' },
         { tag: 'MỚI', text: 'Nhấn giữ Chuột Phải và kéo 4 hướng để chọn nhanh 4 tín hiệu gọi nhóm: ↑ 🔥 Đánh Boss • → ❓ Hỏi bài • ↓ 🎉 Tập trung • ← 👀 Xem chỗ này!' },

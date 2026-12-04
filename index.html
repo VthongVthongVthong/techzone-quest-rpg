@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.4.2-mx8kxfql" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.4.2-mx8kxfql" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.4.2-mx8kxfql" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.4.2-mx8kxfql" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.4.2-mx8kxfql" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.4.2-mx8kxfql" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.4.2-mx8kxfql" />
+  <link rel="manifest" href="./manifest.json?v=0.4.3-mx8m0eiq" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.4.3-mx8m0eiq" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.4.3-mx8m0eiq" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.4.3-mx8m0eiq" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.4.3-mx8m0eiq" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.4.3-mx8m0eiq" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.4.3-mx8m0eiq" />
   <script>
-    window.APP_BUILD_ID = "0.4.2-mx8kxfql";
+    window.APP_BUILD_ID = "0.4.3-mx8m0eiq";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -994,6 +994,36 @@
     .loc-nudge-group {
       display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap;
     }
+    /* 16-Bit Pixel Right-Click Peer Interaction Context Menu */
+    .peer-ctx-menu {
+      position: fixed; z-index: 620; min-width: 224px; max-width: 260px;
+      background: linear-gradient(180deg, #1e293b, #0f172a);
+      border: 3px solid #facc15; border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.72), 4px 4px 0 #020617;
+      padding: 6px; color: #f8fafc; font-family: inherit;
+      display: none; flex-direction: column; gap: 4px;
+      user-select: none; -webkit-user-select: none;
+    }
+    .peer-ctx-menu.open { display: flex; }
+    .peer-ctx-head {
+      display: flex; align-items: center; gap: 8px;
+      padding: 5px 6px 6px; border-bottom: 2px solid #334155; margin-bottom: 2px;
+    }
+    .peer-ctx-btn {
+      display: flex; align-items: center; gap: 7px; width: 100%;
+      padding: 6px 8px; border: 2px solid #334155; border-radius: 7px;
+      background: #1e293b; color: #f8fafc; font-family: inherit;
+      font-size: 0.78rem; font-weight: 800; cursor: pointer; text-align: left;
+      transition: transform 0.06s, background 0.08s, border-color 0.08s;
+    }
+    .peer-ctx-btn:hover { background: #334155; border-color: #facc15; transform: translateX(2px); }
+    .peer-ctx-btn.warm { background: #78350f; border-color: #f59e0b; color: #fef08a; }
+    .peer-ctx-btn.warm:hover { background: #92400e; }
+    .peer-ctx-btn.mint { background: #14532d; border-color: #4ade80; color: #dcfce7; }
+    .peer-ctx-btn.mint:hover { background: #166534; }
+    .peer-ctx-btn.coral { background: #881337; border-color: #fb7185; color: #ffe4e6; }
+    .peer-ctx-btn.coral:hover { background: #9f1239; }
+    .peer-ctx-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
     .ig-chat-drawer #btn-chat-send {
       border-radius: 0; border: 2px solid #020617;
       background: #22c55e; color: #020617;
@@ -2503,17 +2533,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.4.2-mx8kxfql so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.4.3-mx8m0eiq so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js?v=0.4.2-mx8kxfql"></script>
-<script src="./courses_data.js?v=0.4.2-mx8kxfql"></script>
-<script src="./exam_bank.js?v=0.4.2-mx8kxfql"></script>
-<script src="./member_db_guides.js?v=0.4.2-mx8kxfql"></script>
-<script src="./code_previews.js?v=0.4.2-mx8kxfql"></script>
-<script src="./changelog_data.js?v=0.4.2-mx8kxfql"></script>
-<script src="./world_map_ui.js?v=0.4.2-mx8kxfql"></script>
-<script src="./locate_files.js?v=0.4.2-mx8kxfql"></script>
-<script src="./cloze_bank.js?v=0.4.2-mx8kxfql"></script>
+<script src="./config.js?v=0.4.3-mx8m0eiq"></script>
+<script src="./courses_data.js?v=0.4.3-mx8m0eiq"></script>
+<script src="./exam_bank.js?v=0.4.3-mx8m0eiq"></script>
+<script src="./member_db_guides.js?v=0.4.3-mx8m0eiq"></script>
+<script src="./code_previews.js?v=0.4.3-mx8m0eiq"></script>
+<script src="./changelog_data.js?v=0.4.3-mx8m0eiq"></script>
+<script src="./world_map_ui.js?v=0.4.3-mx8m0eiq"></script>
+<script src="./locate_files.js?v=0.4.3-mx8m0eiq"></script>
+<script src="./cloze_bank.js?v=0.4.3-mx8m0eiq"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -10816,6 +10846,76 @@ function handleIncomingMapPing(payload) {
   }
 }
 
+function closePeerContextMenu() {
+  const el = document.getElementById('peer-ctx-menu');
+  if (el) el.classList.remove('open');
+}
+
+function openPeerContextMenu(rp, clientX, clientY, gx, gy) {
+  if (!rp) return;
+  let el = document.getElementById('peer-ctx-menu');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'peer-ctx-menu';
+    el.className = 'peer-ctx-menu';
+    el.addEventListener('contextmenu', ev => ev.preventDefault());
+    document.body.appendChild(el);
+  }
+  const isFollowing = followTargetHandle === rp.handle;
+  let avUrl = '';
+  try { avUrl = getFramesForAvatar(rp.avatarCfg, rp.preset).down[0].toDataURL(); } catch {}
+  const h = esc(rp.handle);
+
+  el.innerHTML = `
+    <div class="peer-ctx-head">
+      ${avUrl ? `<img src="${avUrl}" style="width:32px;height:32px;image-rendering:pixelated;border:2px solid #facc15;border-radius:6px;background:#020617;flex:none;" />` : ''}
+      <div style="min-width:0;flex:1;">
+        <div style="font-size:0.84rem;font-weight:900;color:#fef08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(rp.displayName)}</div>
+        <div style="font-size:0.68rem;color:#93c5fd;font-weight:800;">🏅 ${rp.badges || 0}/6 Huy hiệu • Chuột phải</div>
+      </div>
+    </div>
+    <div class="peer-ctx-row">
+      <button type="button" class="peer-ctx-btn warm" onclick="closePeerContextMenu();throwBreadAtPeer('${h}')">🥖 Bánh Mì</button>
+      <button type="button" class="peer-ctx-btn warm" onclick="closePeerContextMenu();throwPoopAtPeer('${h}')">💩 Quăng Poop</button>
+    </div>
+    <button type="button" class="peer-ctx-btn ${isFollowing ? 'coral' : 'mint'}" onclick="closePeerContextMenu();toggleFollowPeer('${h}')">
+      ${isFollowing ? '✋ Dừng Đi Theo Bạn Này' : '👣 Đi Theo Đồng Đội Này'}
+    </button>
+    <button type="button" class="peer-ctx-btn coral" onclick="closePeerContextMenu();sendPvpInvite('${h}','mixed')">
+      ⚔️ Thách Đấu Vấn Đáp 1v1 (Đề Trộn)
+    </button>
+    <div class="peer-ctx-row">
+      <button type="button" class="peer-ctx-btn" onclick="closePeerContextMenu();sendGiftToPeer('${h}','heal')">🧃 Tặng Trà Sữa</button>
+      <button type="button" class="peer-ctx-btn" onclick="closePeerContextMenu();sendGiftToPeer('${h}','coins')">🪙 Tặng 20 Xu</button>
+    </div>
+    <div class="peer-ctx-row">
+      <button type="button" class="peer-ctx-btn" onclick="closePeerContextMenu();sendMapPing(${gx},${gy},'rally')">📍 Ping Chỗ Này</button>
+      <button type="button" class="peer-ctx-btn" style="border-color:#38bdf8;color:#7dd3fc;" onclick="closePeerContextMenu();openPeerActionModal(remotePlayers['${h}'])">🪪 Bảng Đầy Đủ</button>
+    </div>
+  `;
+
+  el.classList.add('open');
+  // Measure & clamp neatly inside viewport
+  const mw = el.offsetWidth || 236;
+  const mh = el.offsetHeight || 240;
+  const left = Math.max(8, Math.min(window.innerWidth - mw - 8, clientX + 6));
+  const top = Math.max(8, Math.min(window.innerHeight - mh - 8, clientY + 6));
+  el.style.left = left + 'px';
+  el.style.top = top + 'px';
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+}
+
+function findPeerAtWorldPx(wx, wy) {
+  const list = Object.values(remotePlayers || {});
+  for (const rp of list) {
+    if (!rp || rp.zoneId !== save.zoneId || !isPeerAlive(rp)) continue;
+    const cx = rp.rx * TILE + 16;
+    const cy = rp.ry * TILE;
+    if (Math.abs(wx - cx) <= 22 && wy >= cy - 22 && wy <= cy + 30) return rp;
+  }
+  return null;
+}
+
 function initMapPingControls() {
   if (_pingControlsBound || typeof cv === 'undefined' || !cv) return;
   _pingControlsBound = true;
@@ -10832,6 +10932,17 @@ function initMapPingControls() {
     e.preventDefault();
   });
 
+  // Dismiss floating Peer Context Menu on left-click outside or Escape
+  window.addEventListener('mousedown', e => {
+    const m = document.getElementById('peer-ctx-menu');
+    if (m && m.classList.contains('open') && !m.contains(e.target)) {
+      closePeerContextMenu();
+    }
+  });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closePeerContextMenu();
+  });
+
   cv.addEventListener('mousedown', e => {
     if (e.button !== 2) return;
     if (!isLoggedIn || skinModalOpen || examModalOpen || dialogueOpen || battleOpen || warping) return;
@@ -10840,6 +10951,17 @@ function initMapPingControls() {
     const z = getZone(), { cols, rows } = getZoneDims(z);
     const gx = Math.max(0, Math.min(cols - 1, Math.floor((vx + cam.x) / TILE)));
     const gy = Math.max(0, Math.min(rows - 1, Math.floor((vy + cam.y) / TILE)));
+
+    // Right-clicking directly on another online teammate opens the 16-Bit Peer Interaction Menu!
+    const hitPeer = findPeerAtWorldPx(vx + cam.x, vy + cam.y);
+    if (hitPeer) {
+      e.stopPropagation();
+      _pingWheel.active = false;
+      openPeerContextMenu(hitPeer, e.clientX, e.clientY, gx, gy);
+      return;
+    }
+
+    closePeerContextMenu();
     _pingWheel = { active: true, vx, vy, curVx: vx, curVy: vy, gx, gy, startedAt: Date.now(), selected: 'rally' };
   });
 
