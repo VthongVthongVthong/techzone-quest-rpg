@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.16.2';
+  const APP_VERSION = '0.16.3';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.16.3',
+      date: '06/12/2026',
+      title: '🎯 Tinh Chỉnh Câu Hỏi Thực Chiến Nghiệp Vụ & Công Nghệ — Đúng 100% Phần Làm Từng Thành Viên (Bỏ Hỏi Migration & Bỏ AI Ở Tuyến Thông)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CÔNG NGHỆ', text: '🛠️ Bổ sung bộ câu hỏi thực chiến đúng trọng tâm vấn đáp cho cả 4 nhánh: **Bcrypt + JWT HS256 + FastAPI RBAC** (phân quyền & mã hóa), **Recharts SVG** (render biểu đồ), **`openpyxl` + `BytesIO` + CSV UTF-8 BOM** (xuất/nhập Excel), **ReportLab PDF vs CSS `@media print` + `window.print()`** (in A4), **Pillow + Cloudinary SHA-1**, và **TrackAsia Map + Haversine + `ipaddress` CIDR**!' },
+        { tag: 'CHÍNH XÁC', text: '✅ Rà soát lại 100% quyền sở hữu mã nguồn theo lịch sử git của từng bạn: **gỡ sạch mọi câu hỏi AI khỏi tuyến Huỳnh Viễn Thông** (chỉ Hải phụ trách AI Copilot), chuyển backend `overtime_requests.py` về đúng chủ sở hữu **Đoàn Trung Kiên**, và tặng **Võ Hoàng Bảo** thêm bài tô đen code `reapply_payroll_adjustments` & `flag_payroll_recalc`!' },
+        { tag: 'TINH GỌN', text: '🧹 Loại bỏ toàn bộ câu hỏi tên/số file migration (`2026xxxx`) trên cả 4 tuyến, tập trung hoàn toàn vào **nghiệp vụ, công nghệ sử dụng, kiến trúc 3 lớp và hành vi DB thực tế**!' }
+      ]
+    },
     {
       version: '0.16.2',
       date: '06/12/2026',
       title: '🎓 Bộ Câu Hỏi Vấn Đáp Tuần 15 Chuẩn vandap.html — Phủ Trọn 7 Views, 14 Triggers Supabase & Toàn Bộ Module Lõi 4 Thành Viên!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SUPABASE', text: '🗄️ Kiểm kê trực tiếp Supabase LIVE (60 bảng, 134 FKs, 32 UNIQUE, 7 Views, 14 Triggers, 26 Functions, 2 SPs) và tích hợp câu hỏi về `v_user_active_permissions`, `v_attendance_photo_proof_monitor`, `v_payroll_period_working_days`, `v_overtime_verified_current`, 2 trigger khóa kỳ lương đã chốt và cảnh báo rà soát bảng `payroll_period_overrides_bak_20261123` (chống "DB lủng" `vandap.html`).' },
         { tag: 'CODE MỚI', text: '🔍 Phủ thêm các module lõi chưa có trong README cũ: `fixed_schedules.py` (ca cố định 90 ngày), `ot_cap.py` (trần OT 40h cộng 3 nguồn), `employee_status.py` (`THAI_SAN` & múi giờ UTC/VN), `salary_band.py` (`Decimal` 422), và `ai_chatbot_cache.py` (Redis + LRU SHA-256 theo role).' },

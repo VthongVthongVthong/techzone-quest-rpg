@@ -208,7 +208,7 @@ async def get_payroll_fund_summary(
     },
     db_stored_procedures: {
       title: '2 Stored Procedures chính trong PostgreSQL',
-      file: 'backend/migrations/*payroll* & *commission*',
+      file: 'PostgreSQL Stored Procedures (public schema)',
       lines: 'sp_generate_monthly_payroll & sp_calculate_monthly_commission',
       lang: 'SQL',
       docId: 'db_erd',
@@ -302,7 +302,7 @@ CREATE TABLE role_permissions (
     // -------------------- THÔNG: ZONE 3 (SECURITY & RBAC) --------------------
     revoke_public_api: {
       title: 'Khóa PostgREST Public API trên Supabase',
-      file: 'backend/migrations/20261106_revoke_public_api_access.sql',
+      file: 'PostgreSQL Security Policy (public schema)',
       lines: 'L1–L9',
       lang: 'SQL',
       docId: 'db_erd',
@@ -863,20 +863,6 @@ const load = async <K extends keyof ReportsData>(key: K, fetchData: () => Promis
         meta_ws = wb.create_sheet(title="_TZ_META")
         meta_ws.sheet_state = "veryHidden"  # Ẩn sâu khỏi thanh sheet tab Excel`
     },
-    config_ai_validator: {
-      title: 'config.py — LLM_TEMPERATURE & validate_ai_model',
-      file: 'backend/app/core/config.py',
-      lines: 'L91–L147 (Commit 6f1e241)',
-      lang: 'Python',
-      docId: 'config.py',
-      highlight: ['LLM_TEMPERATURE', 'validate_ai_model', 'normalize_ai_model'],
-      code: `LLM_TEMPERATURE: float = 0.0
-
-@field_validator("LLM_MODEL", "EMBEDDING_MODEL", mode="before")
-@classmethod
-def validate_ai_model(cls, value: Optional[str]) -> Optional[str]:
-    return normalize_ai_model(value)`
-    },
 
     // -------------------- HẢI / BẢO / KIÊN KEY LIVE FUNCTIONS --------------------
     bao_lock_payroll: {
@@ -1078,7 +1064,7 @@ WHERE e.join_date <= :end
 -- 5. v_hr_demographics_report   6. v_monthly_hr_status_report   7. v_annual_salary_summary
 -- 14 LIVE Triggers: khóa kỳ lương đã chốt (trg_public_holidays/overrides_protect_closed_period),
 -- khóa 10 cột HĐ (trg_contracts_protect_terms), append-only OT events (ERRCODE 55000), sync OT & updated_at!
--- Lưu ý rà soát DB lủng (vandap.html #2): dọn bảng sao lưu migration payroll_period_overrides_bak_20261123 (không PK)!`
+-- Toàn vẹn 3NF: 59 bảng nghiệp vụ đủ PK, 134 Foreign Keys, 32 UNIQUE constraints và 3 Generated Columns!`
     },
     hai_employee_status_cache: {
       title: 'employee_status.py & ai_chatbot_cache.py — Đồng bộ trạng thái & Cache 2 tầng',
@@ -1162,13 +1148,15 @@ return round(float(ledger or 0) + float(planned or 0) + float(pending or 0), 2)
     w6_2: 'bao_lock_payroll',
     w6_3: 'vietnamese_number',
     w6_4: 'store_filter_sql',
-    // Hải / Bảo / Kiên targeted highlights
-    w1_7: 'config_ai_validator',
+    // Hải / Bảo / Kiên & Tech-stack targeted highlights
+    w1_7: 'bcrypt_jwt',
     w3_7: 'branch_dashboard_stats',
     w4_7: 'overlay_mousedown_ref',
     w4_8: 'audit_logs_pagination',
     w5_7: 'headcount_trend_cte',
     w5_8: 'reports_scope_lazyload',
+    w5_9: 'reports_main_subform',
+    w5_10: 'excel_multisheet',
     w6_7: 'excel_protect_meta',
     hw1_6: 'hai_work_history',
     hw1_7: 'hai_work_history',
@@ -1208,7 +1196,7 @@ return round(float(ledger or 0) + float(planned or 0) + float(pending or 0), 2)
     { re: /main\.py|config\.py|ClientIPMiddleware/i, key: 'main_config' },
     { re: /\?token=|getBlob|tải báo cáo excel/i, key: 'api_get_blob' },
     { re: /ApiClient|api\.ts/i, key: 'api_client' },
-    { re: /20261106|revoke_public_api|REVOKE ALL/i, key: 'revoke_public_api' },
+    { re: /revoke_public_api|REVOKE ALL|PostgREST/i, key: 'revoke_public_api' },
     { re: /require_strict_roles/i, key: 'require_strict_roles' },
     { re: /staff_scope|ADMIN bypass|ADMIN gọi vào \/api\/v1\/reports/i, key: 'staff_scope' },
     { re: /refreshUser|AuthContext/i, key: 'refresh_user' },
@@ -1245,14 +1233,13 @@ return round(float(ledger or 0) + float(planned or 0) + float(pending or 0), 2)
     { re: /branch-dashboard-stats/i, key: 'branch_dashboard_stats' },
     { re: /lazy-load theo tab|scope\.values/i, key: 'reports_scope_lazyload' },
     { re: /protect_readonly|editable_keys|_TZ_META/i, key: 'excel_protect_meta' },
-    { re: /validate_ai_model|LLM_TEMPERATURE/i, key: 'config_ai_validator' },
     { re: /work-history|position_histories|list_employee_page/i, key: 'hai_work_history' },
-    { re: /ai_chatbot_models|POLICY_VECTOR_DIMENSIONS/i, key: 'hai_ai_models' },
+    { re: /ai_chatbot_models|POLICY_VECTOR_DIMENSIONS|LLM_TEMPERATURE/i, key: 'hai_ai_models' },
     { re: /v_annual_salary_summary|get_annual_salary/i, key: 'bao_annual_salary' },
     { re: /PayslipHoverItem|ManualAdjustmentRow|isPinned/i, key: 'bao_payslip_hover' },
     { re: /attendance_calendar|calendar_day|monthly_calendar/i, key: 'kien_attendance_calendar' },
     { re: /5f3e1bd|resignation_date >= :start|lọc roster/i, key: 'kien_roster_filter' },
-    { re: /v_user_active_permissions|v_attendance_photo_proof_monitor|v_overtime_verified_current|payroll_period_overrides_bak_20261123/i, key: 'supabase_views_triggers' },
+    { re: /v_user_active_permissions|v_attendance_photo_proof_monitor|v_overtime_verified_current|134 Foreign Keys/i, key: 'supabase_views_triggers' },
     { re: /employee_status\.py|PolicyResponseCache|ai_chatbot_cache/i, key: 'hai_employee_status_cache' },
     { re: /fixed_schedules\.py|HORIZON_DAYS|ot_cap\.py|OT_MONTHLY_CAP_EXCEEDED|committed_ot_hours/i, key: 'kien_fixed_schedule_otcap' },
     { re: /trg_public_holidays_protect_closed_period|trg_overrides_protect_closed_period|fn_payroll_employee_eligible/i, key: 'bao_closed_period_triggers' },
@@ -1267,19 +1254,19 @@ return round(float(ledger or 0) + float(planned or 0) + float(pending or 0), 2)
   }
 
   const DOC_KEYWORD_RULES = [
-    { re: /20261201|split_vietnamese_names|department_positions|salary-band/i, docId: 'hai_catalog' },
+    { re: /split_vietnamese_names|department_positions|salary-band/i, docId: 'hai_catalog' },
     { re: /fn_contract_effective_terms|chồng chéo ngày|contracts|hợp đồng/i, docId: 'hai_contracts' },
-    { re: /AUTO_ROLE_CODES|apply_request|20261203|20261204|promotion_requests|phụ lục hợp đồng|contract_amendments/i, docId: 'hai_promotions' },
+    { re: /AUTO_ROLE_CODES|apply_request|promotion_requests|phụ lục hợp đồng|contract_amendments/i, docId: 'hai_promotions' },
     { re: /resignation|thôi việc/i, docId: 'hai_resignations' },
-    { re: /fn_attendance_payable_hours|20261122|20261123|public_holidays|fn_employee_holiday_paid_days|ngày lễ/i, docId: 'bao_fixed_shift' },
-    { re: /20261205|PROJECT_ALLOWANCE|phụ cấp dự án|Excel cũ|_TZ_META|import\/preview|import\/revert/i, docId: 'bao_import_tier' },
+    { re: /fn_attendance_payable_hours|public_holidays|fn_employee_holiday_paid_days|ngày lễ/i, docId: 'bao_fixed_shift' },
+    { re: /PROJECT_ALLOWANCE|phụ cấp dự án|Excel cũ|_TZ_META|import\/preview|import\/revert/i, docId: 'bao_import_tier' },
     { re: /9feaa5d|annual_salary|CONFIRMED\/PAID|ensure_fresh_payroll|unconfirm|reopen-period/i, docId: 'bao_payroll_flow' },
     { re: /ensure_leave_payroll_open|đơn nghỉ phép|leave_requests|leaves\.py/i, docId: 'bao_leaves' },
     { re: /sp_generate_monthly_payroll|khóa kỳ lương/i, docId: 'bao_payroll_lock' },
     { re: /schedule_rules|Điều 105|BLLĐ 2019|xếp ca/i, docId: 'kien_schedule' },
     { re: /chấm công ngược|MANUAL_SUPPLEMENT|CLOSED_AT_SHIFT_END|TIME_ADJUSTED/i, docId: 'kien_operations' },
-    { re: /overtime_reconciliation_events|overtime_reconciliations|20261107/i, docId: 'kien_ot_recon' },
-    { re: /giả GPS|chụp ảnh màn hình|điểm danh di động|geofence|mobile_attendance/i, docId: 'kien_geofence' },
+    { re: /overtime_reconciliation_events|overtime_reconciliations|ot_reconciliation_source_signature/i, docId: 'kien_ot_recon' },
+    { re: /giả GPS|chụp ảnh màn hình|điểm danh di động|geofence|mobile_attendance|TrackAsia|poi-search/i, docId: 'kien_geofence' },
     { re: /hoa hồng bán lẻ|overtime_approvals|sp_calculate_monthly_commission/i, docId: 'kien_commission' }
   ];
 

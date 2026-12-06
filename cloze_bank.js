@@ -154,13 +154,13 @@
       exp: 'currency_to_vietnamese_words() in dòng "Bằng chữ:" trên phiếu A4; tiền tố \\ufeff (UTF-8 BOM) giúp Excel hiển thị đúng dấu tiếng Việt!'
     },
     {
-      id: 'clz_th_17', type: 'cloze', course: 'thong_hrm', zoneId: 1,
-      file: 'backend/app/core/config.py',
-      q: 'Hoàn thiện validator chuẩn hóa tên mô hình AI trong config.py (commit 6f1e241) kèm tham số LLM_TEMPERATURE:',
-      code: 'LLM_TEMPERATURE: float = 0.0\n\n@field_validator("LLM_MODEL", "EMBEDDING_MODEL", mode="before")\n@classmethod\ndef validate_ai_model(cls, value):\n    return normalize_ai_model(value)',
-      blanks: ['LLM_TEMPERATURE', 'field_validator', 'normalize_ai_model'],
-      hint: 'Thuộc tính nhiệt độ LLM mặc định 0.0, decorator Pydantic v2 và hàm chuẩn hóa tên model.',
-      exp: 'Pydantic @field_validator giúp fail-fast cho biến bảo mật và tự động chuẩn hóa tên LLM_MODEL / EMBEDDING_MODEL!'
+      id: 'clz_th_17', type: 'cloze', course: 'thong_hrm', zoneId: 5,
+      file: 'frontend-web/src/pages/ReportsPage.tsx',
+      q: 'Điền state khóa animation biểu đồ Recharts sau 900ms để chống giật nhãn khi hover/đổi tab trong ReportsPage.tsx:',
+      code: 'const [isChartAnimated, setIsChartAnimated] = useState(true);\nuseEffect(() => {\n  const t = setTimeout(() => setIsChartAnimated(false), 900);\n  return () => clearTimeout(t);\n}, [activeTab]);',
+      blanks: ['isChartAnimated', '900', 'activeTab'],
+      hint: 'Biến state điều khiển animation Recharts, thời gian khóa 900ms và biến tab báo cáo đang chọn.',
+      exp: 'ReportsPage.tsx dùng Recharts vẽ 4 loại biểu đồ SVG và tự khóa isChartAnimated sau 900ms để tooltip/nhãn không bị giật!'
     },
     {
       id: 'clz_th_18', type: 'cloze', course: 'thong_hrm', zoneId: 4,
@@ -540,13 +540,13 @@
       exp: 'Nén ảnh ≤ 1MB và đẩy lên Cloudinary CDN trả HTTPS URL giúp database Supabase không bị phình dung lượng!'
     },
     {
-      id: 'clz_bao_15', type: 'cloze', course: 'bao_hrm', zoneId: 6,
-      file: 'backend/app/api/v1/endpoints/overtime_requests.py',
-      q: 'Điền tên HTTP Header chống gửi trùng lặp đơn đăng ký tăng ca (bấm đúp nút Gửi) trong overtime_requests.py:',
-      code: '@router.post("", status_code=201)\nasync def create_request(\n    req: OvertimeRequestCreate,\n    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key")\n):',
-      blanks: ['201', 'Idempotency-Key'],
-      hint: 'Mã HTTP Created và tên Header chuẩn chống tạo trùng request.',
-      exp: 'Header Idempotency-Key bảo đảm dù mạng lag bấm Gửi 2 lần cũng chỉ tạo duy nhất 1 đơn đăng ký OT!'
+      id: 'clz_bao_15', type: 'cloze', course: 'bao_hrm', zoneId: 4,
+      file: 'backend/app/api/v1/endpoints/payrolls.py',
+      q: 'Điền tên Stored Procedure tính lương và hàm tự áp lại khoản điều chỉnh thủ công trong payrolls.py:',
+      code: 'await db.execute(text("CALL sp_generate_monthly_payroll(:p, :u, NULL)"), params)\nawait reapply_payroll_adjustments(db, period, adjustments)',
+      blanks: ['sp_generate_monthly_payroll', 'reapply_payroll_adjustments'],
+      hint: 'Tên Stored Procedure sinh bảng lương tháng và hàm áp lại các dòng điều chỉnh tay từ payroll_manual_adjustments.',
+      exp: 'reapply_payroll_adjustments() bảo toàn các khoản cộng/trừ thủ công có lý do của HR mỗi khi chạy tính lại lương!'
     },
     {
       id: 'clz_bao_16', type: 'cloze', course: 'bao_hrm', zoneId: 6,
@@ -568,7 +568,7 @@
     },
     {
       id: 'clz_bao_18', type: 'cloze', course: 'bao_hrm', zoneId: 3,
-      file: 'backend/migrations/20261205_payroll_import_and_project_tier.sql',
+      file: 'PostgreSQL SP: sp_generate_monthly_payroll (PROJECT_ALLOWANCE)',
       q: 'Điền điều kiện bậc 100% và 50% của phụ cấp dự án PROJECT_ALLOWANCE (Option 2a):',
       code: 'CASE\n  WHEN active_days = month_days THEN 100\n  WHEN active_days * 2 >= month_days THEN 50\n  ELSE 0\nEND AS tier_pct',
       blanks: ['active_days', 'month_days', 'tier_pct'],
@@ -788,11 +788,11 @@
     },
     {
       id: 'clz_kien_20', type: 'cloze', course: 'kien_hrm', zoneId: 5,
-      file: 'backend/migrations/20261107_fix_ot_reconciliation_signature.sql',
+      file: 'PostgreSQL Function: ot_reconciliation_source_signature',
       q: 'Điền tên hàm băm MD5 kiểm chứng nguồn dữ liệu đối soát OT và nhóm trạng thái cấm /reopen kỳ lương:',
       code: '-- Hàm băm MD5 loại trừ overtime_hours, status, notes, updated_at:\nSELECT public.ot_reconciliation_source_signature(:request_id);\n-- Chặn /reopen nếu kỳ lương đã: CONFIRMED, PAID',
       blanks: ['ot_reconciliation_source_signature', 'overtime_hours', 'CONFIRMED'],
-      hint: 'Tên hàm băm MD5 trong migration 20261107, cột giờ OT bị loại trừ tránh vòng lặp và trạng thái lương đã duyệt.',
+      hint: 'Tên hàm băm MD5 nguồn đối soát OT, cột giờ OT bị loại trừ tránh vòng lặp và trạng thái lương đã duyệt.',
       exp: 'Loại trừ overtime_hours/status/notes/updated_at khỏi MD5 giúp trigger đồng bộ không tự làm vô hiệu hóa chữ ký VERIFIED!'
     },
     {
@@ -812,6 +812,15 @@
       blanks: ['ledger', 'planned', 'OT_MONTHLY_CAP_EXCEEDED'],
       hint: 'Giờ OT đã duyệt, giờ OT kế hoạch của ca Full và mã lỗi vượt trần OT tháng.',
       exp: 'committed_ot_hours() cộng đủ ledger + planned + pending để không thể lách trần 40 giờ OT/tháng (BLLĐ 2019)!'
+    },
+    {
+      id: 'clz_kien_23', type: 'cloze', course: 'kien_hrm', zoneId: 5,
+      file: 'backend/app/api/v1/endpoints/overtime_requests.py',
+      q: 'Điền tên HTTP Header chống gửi trùng lặp đơn đăng ký tăng ca (bấm đúp nút Gửi) trong overtime_requests.py:',
+      code: '@router.post("", status_code=201)\nasync def create_request(\n    req: OvertimeRequestCreate,\n    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key")\n):',
+      blanks: ['201', 'Idempotency-Key'],
+      hint: 'Mã HTTP Created và tên Header chuẩn chống tạo trùng request.',
+      exp: 'Header Idempotency-Key bảo đảm dù mạng lag bấm Gửi 2 lần cũng chỉ tạo duy nhất 1 đơn đăng ký OT!'
     }
   ];
 

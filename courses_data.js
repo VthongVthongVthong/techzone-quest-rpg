@@ -94,9 +94,9 @@ window.RPG_COURSES = [
         "id": "config.py",
         "title": "config.py",
         "tag": "CONFIG .ENV",
-        "path": "backend/app/core/config.py (L28–L157 • Commit 6f1e241)",
-        "explain": "<strong>Quản lý biến môi trường an toàn bằng Pydantic Settings:</strong> Đọc từ file ẩn <code>backend/.env</code>. Bắt buộc có <code>DATABASE_URL</code>, <code>SYNC_DATABASE_URL</code>, <code>JWT_SECRET_KEY</code> (fail-fast). Ngoài <code>ENABLE_DEMO_ACCOUNTS = False</code> &amp; <code>TRUST_TRUE_CLIENT_IP</code>, commit <code>6f1e241</code> bổ sung <code>LLM_TEMPERATURE</code> và <code>@field_validator(\"LLM_MODEL\", \"EMBEDDING_MODEL\")</code> gọi <code>normalize_ai_model()</code>.",
-        "code": "# backend/app/core/config.py (L91–L147)\nclass Settings(BaseSettings):\n    PROJECT_NAME: str = \"TechZone HRM API\"\n    API_V1_STR: str = \"/api/v1\"\n\n    DATABASE_URL: str              # Bắt buộc trong .env (postgresql+asyncpg://...)\n    SYNC_DATABASE_URL: str         # Bắt buộc trong .env\n    JWT_SECRET_KEY: str            # Khóa bí mật ký JWT HS256\n    ALGORITHM: str = \"HS256\"\n    ACCESS_TOKEN_EXPIRE_MINUTES: int = 480  # 8 giờ làm việc\n    ENABLE_DEMO_ACCOUNTS: bool = False      # Tắt /auth/test-accounts trên production\n    TRUST_TRUE_CLIENT_IP: bool = False      # Bật khi chạy sau Cloudflare/Render\n    LLM_TEMPERATURE: float = 0.0            # Điều khiển độ ổn định AI Chatbot\n\n    @field_validator(\"DATABASE_URL\", \"SYNC_DATABASE_URL\", \"JWT_SECRET_KEY\", mode=\"before\")\n    @classmethod\n    def require_security_configuration(cls, value):\n        if not isinstance(value, str) or not value.strip():\n            raise ValueError(\"Required backend setting must not be empty\")\n        return value.strip()\n\n    @field_validator(\"LLM_MODEL\", \"EMBEDDING_MODEL\", mode=\"before\")\n    @classmethod\n    def validate_ai_model(cls, value: Optional[str]) -> Optional[str]:\n        return normalize_ai_model(value)",
+        "path": "backend/app/core/config.py (L28–L157)",
+        "explain": "<strong>Quản lý biến môi trường an toàn bằng Pydantic Settings:</strong> Đọc từ file ẩn <code>backend/.env</code> (không hardcode mật khẩu DB hay JWT key vào Git!). Bắt buộc phải có <code>DATABASE_URL</code>, <code>SYNC_DATABASE_URL</code>, <code>JWT_SECRET_KEY</code> — nếu thiếu sẽ fail-fast báo lỗi rõ ngay lúc khởi động. <code>ENABLE_DEMO_ACCOUNTS = False</code> mặc định để tắt API lộ tài khoản demo.",
+        "code": "# backend/app/core/config.py (L91–L143)\nclass Settings(BaseSettings):\n    PROJECT_NAME: str = \"TechZone HRM API\"\n    API_V1_STR: str = \"/api/v1\"\n\n    DATABASE_URL: str              # Bắt buộc trong .env (postgresql+asyncpg://...)\n    SYNC_DATABASE_URL: str         # Bắt buộc trong .env\n    JWT_SECRET_KEY: str            # Khóa bí mật ký JWT HS256\n    ALGORITHM: str = \"HS256\"\n    ACCESS_TOKEN_EXPIRE_MINUTES: int = 480  # 8 giờ làm việc\n    ENABLE_DEMO_ACCOUNTS: bool = False      # Tắt /auth/test-accounts trên production\n    TRUST_TRUE_CLIENT_IP: bool = False      # Bật khi chạy sau Cloudflare/Render\n\n    @field_validator(\"DATABASE_URL\", \"SYNC_DATABASE_URL\", \"JWT_SECRET_KEY\", mode=\"before\")\n    @classmethod\n    def require_security_configuration(cls, value):\n        if not isinstance(value, str) or not value.strip():\n            raise ValueError(\"Required backend setting must not be empty\")\n        return value.strip()",
         "zone": 1
       },
       {
@@ -1735,16 +1735,16 @@ window.RPG_COURSES = [
             {
               "id": "w1_7",
               "type": "quiz",
-              "q": "Trong config.py (cập nhật 6f1e241), decorator @field_validator(\"LLM_MODEL\", \"EMBEDDING_MODEL\") làm nhiệm vụ gì?",
+              "q": "Trong dự án TechZone HRM, nhóm dùng những công nghệ/thư viện nào để mã hóa mật khẩu, xác thực đăng nhập và phân quyền API ở Backend?",
               "opts": [
-                "Mã hóa tên mô hình AI bằng Bcrypt trước khi gửi sang máy chủ PostgreSQL",
-                "Tự động chuẩn hóa tên model qua normalize_ai_model(value) cùng cấu hình LLM_TEMPERATURE khi nạp Settings",
-                "Xóa sạch biến môi trường LLM_MODEL nếu giá trị LLM_TEMPERATURE bằng 0.0",
-                "Chuyển đổi định dạng chuỗi kết nối DATABASE_URL từ đồng bộ psycopg2 sang bất đồng bộ asyncpg"
+                "Lưu mật khẩu dạng văn bản thuần, xác thực bằng cookie không ký số và ẩn nút giao diện trên trình duyệt",
+                "Băm mật khẩu 1 chiều bằng Bcrypt (kèm salt ngẫu nhiên), xác thực phiên bằng JWT (HS256, hạn 480 phút) và phân quyền RBAC qua FastAPI Depends (deps.py)",
+                "Mã hóa mật khẩu bằng thuật toán MD5 hai chiều để có thể giải mã gửi lại mật khẩu gốc qua email khi người dùng quên",
+                "Dùng mã hóa Base64 cho mật khẩu và truyền quyền hạn người dùng qua tham số ?role=ADMIN trên URL"
               ],
               "ans": 1,
-              "exp": "Chính xác! config.py kết hợp require_security_configuration (fail-fast) và validate_ai_model() giúp cấu hình luôn sạch và an toàn ngay lúc khởi động!",
-              "coach": "Nhớ 2 nhóm validator trong <code>config.py</code>: nhóm 1 chặn trống <code>DATABASE_URL</code>, <code>SYNC_DATABASE_URL</code>, <code>JWT_SECRET_KEY</code>; nhóm 2 (<code>6f1e241</code>) gọi <code>normalize_ai_model()</code> cho <code>LLM_MODEL</code>, <code>EMBEDDING_MODEL</code> kèm <code>LLM_TEMPERATURE</code>!"
+              "exp": "Chuẩn câu hỏi nền tảng cô hay hỏi đầu buổi! Nêu rõ bộ 3: Bcrypt (security.py) + JWT HS256 + FastAPI Depends RBAC (deps.py)!",
+              "coach": "Câu tủ vấn đáp phần Thông: Mã hóa mật khẩu = <strong>Bcrypt</strong> (<code>bcrypt.gensalt/hashpw/checkpw</code>); Xác thực = <strong>JWT HS256</strong> (480 phút); Phân quyền = <strong>FastAPI Depends</strong> (<code>get_current_user</code>, <code>require_roles</code>, <code>require_strict_roles</code>, <code>staff_scope</code>)!"
             }
           ]
         },
@@ -2133,16 +2133,16 @@ window.RPG_COURSES = [
             {
               "id": "w2_7",
               "type": "quiz",
-              "q": "Kiểm kê trực tiếp trên Supabase LIVE (06/12/2026), 7 Database Views và 14 Triggers bảo vệ dữ liệu gồm những điểm sáng nào, và cần lưu ý bảng nào khi rà soát \"DB lủng\" (vandap.html #2)?",
+              "q": "Kiểm kê trực tiếp trên PostgreSQL LIVE của hệ thống, các Database Views và Triggers bảo vệ dữ liệu gồm những điểm cốt lõi nào để chứng minh DB chặt chẽ (không bị lủng)?",
               "opts": [
-                "Gồm v_user_active_permissions (nối 6 bảng RBAC), v_attendance_photo_proof_monitor, 14 Triggers (khóa kỳ chốt/hợp đồng/audit) và lưu ý dọn bảng bak tạm payroll_period_overrides_bak_20261123 (không PK)",
+                "Gồm 7 Views (như v_user_active_permissions nối 6 bảng RBAC, v_hr_demographics_report, v_payroll_period_working_days), 134 Foreign Keys, 32 UNIQUE, 3 Generated Columns và 14 Triggers bảo vệ dữ liệu lõi",
                 "Toàn bộ 7 Views chỉ dùng để hiển thị danh sách nhân viên đang nghỉ phép và DB không có bất kỳ Trigger nào",
                 "Database không có khóa ngoại FOREIGN KEY để tăng tốc độ ghi bảng attendances và payroll_details",
                 "Chỉ có duy nhất 1 View v_annual_salary_summary và bảng users bị trùng khóa chính với bảng employees"
               ],
               "ans": 0,
-              "exp": "Nắm trọn lòng bàn tay Supabase LIVE (60 bảng, 134 FKs, 32 UNIQUE, 7 Views, 14 Triggers, 26 Functions, 2 SPs)! Và cực kỳ tinh ý khi biết trước bảng bak 20261123!",
-              "coach": "Khi cô rà soát \"DB lủng\" (Yêu cầu #2 <code>vandap.html</code>), nhớ 2 ý ăn điểm: (1) 59 bảng nghiệp vụ đủ PK, 134 FK, 32 UNIQUE, 3 Generated Columns; (2) Giải thích hoặc dọn sẵn bảng sao lưu migration <code>payroll_period_overrides_bak_20261123</code> trên DB Local!"
+              "exp": "Nắm trọn kiến trúc PostgreSQL LIVE: 134 Foreign Keys, 32 UNIQUE, 3 Generated Columns, 7 Views, 14 Triggers và 2 Stored Procedures!",
+              "coach": "Khi cô rà soát \"DB lủng\" (Yêu cầu #2 <code>vandap.html</code>), tự tin nêu các con số thật: <strong>134 Foreign Keys</strong>, <strong>32 UNIQUE</strong>, <strong>3 Generated Columns</strong>, <strong>7 Views</strong> (như <code>v_user_active_permissions</code> nối 6 bảng chuẩn 3NF) và <strong>14 Triggers</strong> bảo vệ kỳ chốt/hợp đồng/lịch sử!"
             },
             {
               "id": "w2_8",
@@ -2423,7 +2423,7 @@ window.RPG_COURSES = [
             },
             "intro": "Chào mừng tới Pháo Đài RBAC! Nghe kỹ bí kíp staff_scope và cấm truyền ?token= trên URL!",
             "knowledgeTitle": "staff_scope, 5 Roles & Khóa Supabase Public API",
-            "knowledgeHtml": "\n          • <strong>5 Roles:</strong> <code>ADMIN</code>, <code>DIRECTOR</code>, <code>HR_MANAGER</code>, <code>STORE_MANAGER</code>, <code>EMPLOYEE</code>.<br>\n          • <strong>staff_scope (router.py &amp; deps.py):</strong> Mọi router nghiệp vụ gắn <code>Depends(staff_scope)</code> → đổi <code>ADMIN</code> thành <code>EMPLOYEE</code>! ADMIN chỉ dùng cổng <code>/admin</code>.<br>\n          • <strong>Cấm ?token= trên URL:</strong> Tải Excel bằng <code>api.getBlob()</code> gửi <code>Authorization: Bearer</code>.<br>\n          • <strong>Migration 20261106:</strong> <code>REVOKE ALL</code> khóa public PostgREST API của Supabase."
+            "knowledgeHtml": "\n          • <strong>5 Roles:</strong> <code>ADMIN</code>, <code>DIRECTOR</code>, <code>HR_MANAGER</code>, <code>STORE_MANAGER</code>, <code>EMPLOYEE</code>.<br>\n          • <strong>staff_scope (router.py &amp; deps.py):</strong> Mọi router nghiệp vụ gắn <code>Depends(staff_scope)</code> → đổi <code>ADMIN</code> thành <code>EMPLOYEE</code>! ADMIN chỉ dùng cổng <code>/admin</code>.<br>\n          • <strong>Cấm ?token= trên URL:</strong> Tải Excel bằng <code>api.getBlob()</code> gửi <code>Authorization: Bearer</code>.<br>\n          • <strong>Khóa PostgREST công khai:</strong> <code>REVOKE ALL</code> đối với <code>anon</code> và <code>authenticated</code> trên schema <code>public</code> của Supabase."
           },
           {
             "id": "npc_3_2",
@@ -2481,11 +2481,11 @@ window.RPG_COURSES = [
             {
               "id": "w3_2",
               "type": "quiz",
-              "q": "Tệp migration 20261106_revoke_public_api_access.sql trên Supabase thực hiện cơ chế bảo vệ nào?",
+              "q": "Trên Supabase PostgreSQL, hệ thống khóa quyền truy cập API tự sinh (PostgREST) bằng cơ chế bảo vệ nào để chặn kẻ lạ dùng anon key đọc thẳng bảng lương?",
               "opts": [
                 "Xóa bỏ toàn bộ khóa ngoại công khai và chuyển các bảng nhân sự sang một schema ẩn mới",
                 "Cấp quyền chỉ đọc (SELECT) cho vai trò anon để Frontend truy vấn nhanh mà không cần qua FastAPI",
-                "Chạy REVOKE ALL trên mọi bảng, View và hàm đối với vai trò anon và authenticated để khóa PostgREST công khai",
+                "Chạy REVOKE ALL trên mọi bảng, View và hàm thuộc schema public đối với vai trò anon và authenticated để ép mọi luồng đi qua FastAPI",
                 "Mã hóa toàn bộ cột lương trong bảng payrolls bằng thuật toán Bcrypt trước khi đẩy lên Supabase"
               ],
               "ans": 2,
@@ -3385,6 +3385,34 @@ window.RPG_COURSES = [
               "ans": 1,
               "exp": "Chính xác tuyệt đối! Nhờ bỏ prefetch/cache toàn cục cũ và chuyển sang lazy-load theo Tab (activeTab) bằng scope, số truy vấn đồng thời giảm mạnh mà Subform vẫn mở 0ms!",
               "coach": "Cẩn thận câu gài này! Phiên bản LIVE từ <code>fc218b4</code> đã XÓA <code>prefetchReportsOverview</code> ở Sidebar và chuyển <code>ReportsPage.tsx</code> sang <strong>lazy-load theo Tab qua <code>scope</code></strong> (chỉ giữ <code>payrollsCacheRef</code> + khóa animation 900ms <code>isChartAnimated</code> + CSS vars <code>CHART_COLORS</code>)!"
+            },
+            {
+              "id": "w5_9",
+              "type": "quiz",
+              "q": "Trên Trung tâm Báo cáo (ReportsPage.tsx), nhóm sử dụng thư viện nào để vẽ biểu đồ trực quan và dùng kỹ thuật gì chống giật nhãn khi mở Subform?",
+              "opts": [
+                "Vẽ biểu đồ bằng thẻ <table> HTML thuần kết hợp độ rộng % bằng CSS inline",
+                "Dùng thư viện Recharts (SVG: AreaChart, BarChart, ComposedChart, PieChart) và khóa animation bằng state isChartAnimated sau 900ms chống giật nhãn <tspan>",
+                "Dùng Python Matplotlib vẽ ảnh PNG trên Backend rồi gửi chuỗi Base64 về trình duyệt hiển thị",
+                "Dùng Flash Player tích hợp sẵn để dựng biểu đồ 3D tương tác trên trình duyệt"
+              ],
+              "ans": 1,
+              "exp": "Chuẩn bài trả lời câu hỏi công nghệ Render Chart! Nêu rõ Recharts (4 loại biểu đồ) + khóa animation 900ms!",
+              "coach": "Khi cô hỏi \"Em dùng gì để vẽ biểu đồ?\": trả lời ngay <strong>Recharts</strong> (nền SVG: <code>AreaChart</code> biến động nhân sự, <code>BarChart</code> học vấn/thâm niên, <code>ComposedChart</code> Quỹ lương vs Ngân sách, <code>PieChart</code> cơ cấu lương/chuyên cần) + khóa <code>isChartAnimated</code> sau 900ms!"
+            },
+            {
+              "id": "w5_10",
+              "type": "quiz",
+              "q": "Trong phân hệ Báo cáo của Thông, nhóm triển khai xuất file Excel (.xlsx), CSV tiếng Việt và in PDF báo cáo A4 bằng những công nghệ/cách thức nào?",
+              "opts": [
+                "Excel dùng thư viện openpyxl ở Backend (stream qua io.BytesIO + api.getBlob() kèm Bearer header); CSV chèn UTF-8 BOM (\\uFEFF); PDF báo cáo A4 dùng ReportsPrintModal.tsx + CSS @media print + window.print()",
+                "Cả Excel, CSV lẫn PDF đều chụp ảnh màn hình trình duyệt rồi lưu trực tiếp xuống ổ đĩa C:\\ của máy chủ",
+                "Dùng Microsoft Office cài sẵn trên máy chủ Linux để tự mở phần mềm Excel và bấm Save As PDF",
+                "Chỉ cho phép xuất văn bản .txt thuần không định dạng và yêu cầu người dùng tự copy dán vào Word"
+              ],
+              "ans": 0,
+              "exp": "Trọn bộ 3 định dạng xuất báo cáo! Nhớ phân biệt: Báo cáo/Phiếu lương A4 dùng CSS @media print, còn Hợp đồng pháp lý dùng ReportLab ở Backend!",
+              "coach": "Câu cực hay gặp khi vấn đáp: <strong>Excel</strong> = <code>openpyxl</code> + <code>BytesIO</code> + <code>api.getBlob()</code>; <strong>CSV</strong> = thêm <code>\\uFEFF</code> (UTF-8 BOM) chống lỗi font Windows; <strong>PDF Báo cáo A4</strong> = <code>ReportsPrintModal.tsx</code> + <code>@media print</code> + <code>window.print()</code>!"
             }
           ]
         },
@@ -3871,8 +3899,8 @@ window.RPG_COURSES = [
         "zone": 1,
         "title": "catalog.py & Department Positions",
         "tag": "Zone 1",
-        "path": "backend/app/api/v1/endpoints/catalog.py + migrations/20261130..20261202",
-        "explain": "<strong>Ràng buộc Phòng ban–Chức vụ &amp; Tách Họ/Tên VN (Live 12/2026):</strong><br>\n        • Bảng <code>department_positions(department_id, position_id)</code> khóa cặp hợp lệ khi tạo/chuyển nhân sự.<br>\n        • <code>positions.default_role_id</code> gắn role mặc định (<code>STORE_MGR→STORE_MANAGER</code>, <code>HR_DIR→HR_MANAGER</code>, <code>DIRECTOR→DIRECTOR</code>, <code>ADMIN_SYS→ADMIN</code>).<br>\n        • Migration <code>20261201_split_vietnamese_names.sql</code> chuẩn hóa <code>last_name</code> chỉ chứa đúng 1 từ Họ, còn Tên đệm + Tên nằm trong <code>first_name</code>.<br>\n        • Commit <code>a0a7986</code>: <code>list_employee_page</code> gộp phân trang bằng 1 CTE <code>WITH matching AS MATERIALIZED</code>, <code>get_lookups</code> gộp 5 bảng bằng <code>ARRAY(SELECT row_to_json(...))</code> và thêm <code>GET /employees/{id}/work-history</code> cho <code>EmployeeWorkHistory.tsx</code>.",
+        "path": "backend/app/api/v1/endpoints/catalog.py + employees.py",
+        "explain": "<strong>Ràng buộc Phòng ban–Chức vụ &amp; Chuẩn hóa Họ/Tên VN:</strong><br>\n        • Bảng <code>department_positions(department_id, position_id)</code> khóa cặp hợp lệ khi tạo/chuyển nhân sự.<br>\n        • <code>positions.default_role_id</code> gắn role mặc định (<code>STORE_MGR→STORE_MANAGER</code>, <code>HR_DIR→HR_MANAGER</code>, <code>DIRECTOR→DIRECTOR</code>, <code>ADMIN_SYS→ADMIN</code>).<br>\n        • Chuẩn hóa họ tên tiếng Việt trên <code>employees</code>: <code>last_name</code> chỉ chứa đúng 1 từ Họ, còn Tên đệm + Tên nằm trong <code>first_name</code> (giữ nguyên cột tự sinh <code>full_name</code>).<br>\n        • <code>list_employee_page</code> gộp phân trang bằng 1 CTE <code>WITH matching AS MATERIALIZED</code>, <code>get_lookups</code> gộp 5 bảng bằng <code>ARRAY(SELECT row_to_json(...))</code> và <code>GET /employees/{id}/work-history</code> phục vụ <code>EmployeeWorkHistory.tsx</code>.",
         "code": "async def _position_rows(db: AsyncSession, today: date, position_id: Optional[int] = None):\n    rows = (await db.execute(text(\"\"\"\n        SELECT p.position_id, p.position_code, p.position_name, p.base_salary_min, p.base_salary_max,\n               p.position_allowance, p.is_store_role, p.is_active, dr.role_code AS default_role_code,\n               (SELECT count(*) FROM employees e\n                  JOIN contracts c ON c.employee_id = e.employee_id AND c.status = 'ACTIVE'\n                  CROSS JOIN LATERAL public.fn_contract_effective_terms(c.contract_id, :today) t\n                 WHERE e.position_id = p.position_id AND e.employment_status = ANY(:working)\n                   AND ((p.base_salary_min IS NOT NULL AND t.basic_salary < p.base_salary_min)\n                        OR (p.base_salary_max IS NOT NULL AND t.basic_salary > p.base_salary_max))) AS out_of_band_count\n        FROM positions p JOIN roles dr ON dr.role_id = p.default_role_id\n        ORDER BY p.is_active DESC, p.position_name\n    \"\"\"), {\"working\": list(WORKING_STATUSES), \"today\": today})).mappings().all()"
       },
       {
@@ -3889,7 +3917,7 @@ window.RPG_COURSES = [
         "zone": 3,
         "title": "promotions.py & Phụ lục Bất biến",
         "tag": "Zone 3",
-        "path": "backend/app/api/v1/endpoints/promotions.py + migrations/20261129..20261204",
+        "path": "backend/app/api/v1/endpoints/promotions.py + core/promotion_service.py",
         "explain": "<strong>Thăng chức / Điều chuyển / Giáng chức &amp; Phụ lục PL-YYYY-NNNN:</strong><br>\n        • Bảng <code>promotion_requests</code> (<code>TRANSFER | PROMOTION | DEMOTION</code>), trạng thái <code>PENDING → APPROVED → SIGNED → APPLIED</code>.<br>\n        • Trigger <code>trg_contracts_protect_terms</code> khóa 10 cột điều khoản cốt lõi của <code>contracts</code> khi không còn <code>DRAFT</code> — mọi thay đổi đều phải qua <code>contract_amendments</code> mã <code>PL-YYYY-NNNN</code>.<br>\n        • <code>AUTO_ROLE_CODES = (\"EMPLOYEE\", \"STORE_MANAGER\", \"HR_MANAGER\")</code> — không bao giờ tự gán <code>ADMIN</code> hay <code>DIRECTOR</code>!",
         "code": "@amendments_router.post(\"/amendments/{amendment_id}/file\", summary=\"Tải bản phụ lục đã ký\")\nasync def upload_amendment_file(\n    amendment_id: int, file: UploadFile = File(...),\n    current_user: dict = Depends(require_roles(HR_OR_DIRECTOR)),\n    db: AsyncSession = Depends(get_db),\n):\n    content = await _read_upload(file, {\"application/pdf\"})\n    url = await upload_file_to_storage(content=content, filename=file.filename, folder=\"contract_amendments\", content_type=\"application/pdf\")\n    await svc.set_amendment_file(db, current_user, amendment_id, url)\n    return {\"message\": \"Tải phụ lục đã ký thành công\", \"file_url\": url}\n\n@amendments_router.post(\"/amendments/{amendment_id}/activate\", summary=\"Kích hoạt phụ lục (cần bản đã ký)\")\nasync def activate_amendment(amendment_id: int, body: Optional[AmendmentActivate] = None,\n                             current_user: dict = Depends(require_roles(HR_OR_DIRECTOR)), db: AsyncSession = Depends(get_db)):\n    return await svc.activate_amendment(db, current_user, amendment_id, body.signed_date if body else None)"
       },
@@ -3898,7 +3926,7 @@ window.RPG_COURSES = [
         "zone": 4,
         "title": "resignations.py & No Self-Approval",
         "tag": "Zone 4",
-        "path": "backend/app/api/v1/endpoints/resignations.py + 20261020_director_role.sql",
+        "path": "backend/app/api/v1/endpoints/resignations.py + core/resignation_service.py",
         "explain": "<strong>Quy trình Thôi việc &amp; Nguyên tắc Chống Tự Duyệt (DIRECTOR):</strong><br>\n        • Đơn tự nộp (<code>POST /resignations/me</code>) kiểm tra báo trước tối thiểu 1 tháng lịch bằng <code>relativedelta(months=1)</code>.<br>\n        • <strong>No Self-Approval:</strong> Đơn của <code>HR_MANAGER</code>/<code>ADMIN</code> bắt buộc do <code>DIRECTOR</code> duyệt; ngược lại <code>DIRECTOR</code> chỉ duyệt đơn của <code>HR_MANAGER</code>/<code>ADMIN</code>.<br>\n        • Khi hoàn tất (<code>/finalize</code> hoặc ngày nghỉ cuối ≤ hôm nay): chuyển nhân viên sang <code>RESIGNED</code>, khóa <code>users.is_active = FALSE</code> và chấm dứt hợp đồng. Commit <code>a0a7986</code> chặn <code>terminate_contract</code> / <code>finalize_resignation</code> trước ngày hiệu lực (<code>HTTP 400</code>) và thêm bộ lọc <code>contract_id</code>.",
         "code": "applicant_roles = [r[\"role_code\"] for r in applicant_roles_res.mappings().all()]\nis_hr_or_admin_resigner = any(r in applicant_roles for r in (\"HR_MANAGER\", \"ADMIN\"))\nis_director = \"DIRECTOR\" in user_roles\n\nif is_hr_or_admin_resigner and not is_director:\n    raise HTTPException(\n        status_code=403,\n        detail=\"Đơn thôi việc của Trưởng phòng Nhân sự / Quản trị viên chỉ được Giám đốc phê duyệt (No Self-Approval).\"\n    )\nif is_director and not is_hr_or_admin_resigner:\n    raise HTTPException(\n        status_code=403,\n        detail=\"Giám đốc chỉ duyệt đơn thôi việc của Trưởng phòng Nhân sự / Quản trị viên.\"\n    )"
       },
@@ -4981,7 +5009,7 @@ window.RPG_COURSES = [
         "story": {
           "chapter": "CHƯƠNG 1 (HẢI) • RÀNG BUỘC PHÒNG BAN – CHỨC VỤ & HỌ TÊN VN",
           "crisis": "Dữ liệu nhân sự cũ từng bị nhập nhầm chức vụ sai phòng ban và lưu ghép 2–3 chữ vào cột last_name. Nếu không chuẩn hóa bằng department_positions và catalog.py, phân quyền mặc định theo chức vụ sẽ sai lệch!",
-          "whyWild": "Hoàn thành 5/5 thử thách bụi cỏ về department_positions, default_role_id, tách họ tên 20261201 và kiểm tra lương ngoài khung.",
+          "whyWild": "Hoàn thành 5/5 thử thách bụi cỏ về department_positions, default_role_id, chuẩn hóa tách họ tên VN và kiểm tra lương ngoài khung.",
           "whyBoss": "Hạ Bóng Ma Hồ Sơ Lộn Xộn để bảo vệ nền tảng quản trị tổ chức sạch chuẩn 3NF!"
         },
         "signText": "🏛️ Làng Tổ Chức (Hải): Gặp Chuyên Gia Catalog & Kỹ Sư Nhân Sự, xử lý đủ 5/5 sự cố trong bụi cỏ để mở cổng đấu Boss!",
@@ -5001,9 +5029,9 @@ window.RPG_COURSES = [
               "accent": "#fde047",
               "glasses": true
             },
-            "intro": "Chào Hải! Nắm chắc bảng department_positions, positions.default_role_id và migration tách họ/tên tiếng Việt 20261201 nhé!",
+            "intro": "Chào Hải! Nắm chắc bảng department_positions, positions.default_role_id và quy tắc tách họ/tên tiếng Việt nhé!",
             "knowledgeTitle": "Catalog Phòng Ban–Chức Vụ & Tách Họ Tên Tiếng Việt",
-            "knowledgeHtml": "• Bảng <code>hai_catalog</code> (<code>department_positions</code>) chặn gán chức vụ không thuộc phòng ban.<br>• <code>positions.default_role_id</code> quy định vai trò mặc định: <code>STORE_MGR→STORE_MANAGER</code>, <code>HR_DIR→HR_MANAGER</code>, <code>DIRECTOR→DIRECTOR</code>, <code>ADMIN_SYS→ADMIN</code>.<br>• <code>20261201_split_vietnamese_names.sql</code> tách <code>last_name</code> chỉ còn đúng 1 từ Họ."
+            "knowledgeHtml": "• Bảng <code>hai_catalog</code> (<code>department_positions</code>) chặn gán chức vụ không thuộc phòng ban.<br>• <code>positions.default_role_id</code> quy định vai trò mặc định: <code>STORE_MGR→STORE_MANAGER</code>, <code>HR_DIR→HR_MANAGER</code>, <code>DIRECTOR→DIRECTOR</code>, <code>ADMIN_SYS→ADMIN</code>.<br>• Chuẩn hóa họ tên VN trên <code>employees</code>: <code>last_name</code> chỉ giữ đúng 1 từ Họ, đẩy tên đệm sang <code>first_name</code>."
           },
           {
             "id": "h_npc_1_2",
@@ -5066,7 +5094,7 @@ window.RPG_COURSES = [
             {
               "id": "hw1_1",
               "type": "quiz",
-              "q": "Bảng public.department_positions trong migration 20261130 có khóa chính và mục đích nghiệp vụ gì?",
+              "q": "Bảng public.department_positions trong phân hệ Tổ chức (catalog.py) có khóa chính và mục đích nghiệp vụ gì?",
               "opts": [
                 "Khóa chính ghép (department_id, position_id) nhằm ràng buộc mỗi phòng ban chỉ gán được các chức vụ hợp lệ",
                 "Khóa chính tự tăng serial cho phép một nhân viên giữ đồng thời nhiều phòng ban khác nhau trong cùng một tháng",
@@ -5080,16 +5108,16 @@ window.RPG_COURSES = [
             {
               "id": "hw1_2",
               "type": "quiz",
-              "q": "Migration 20261201_split_vietnamese_names.sql xử lý dữ liệu họ tên trên bảng employees như thế nào?",
+              "q": "Hệ thống chuẩn hóa dữ liệu Họ và Tên tiếng Việt trên bảng employees như thế nào mà không làm thay đổi cột full_name?",
               "opts": [
                 "Gộp toàn bộ last_name và first_name vào một cột văn bản duy nhất rồi xóa bỏ cột generated full_name",
-                "Tách sao cho last_name chỉ giữ đúng 1 từ Họ và chuyển phần Tên đệm + Tên sang first_name mà không làm đổi full_name",
+                "Tách sao cho last_name chỉ giữ đúng 1 từ Họ và chuyển phần Tên đệm + Tên sang first_name; vì full_name là Generated Column nên giữ nguyên 100%",
                 "Chuyển đổi toàn bộ họ tên nhân viên sang chữ không dấu tiếng Anh để phục vụ xuất hóa đơn điện tử",
                 "Tự động viết hoa toàn bộ chữ cái trong tên nhân viên và xóa bỏ mọi khoảng trắng thừa ở giữa tên"
               ],
               "ans": 1,
-              "exp": "Chuẩn dữ liệu tên tiếng Việt! Có cả khối DO $$ kiểm chứng không còn dòng last_name nhiều từ.",
-              "coach": "Lưu ý: <code>20261201_split_vietnamese_names.sql</code> dùng <code>split_part(btrim(last_name), ' ', 1)</code> giữ 1 từ Họ trong <code>last_name</code>, đẩy tên đệm sang <code>first_name</code> nên cột generated <code>full_name</code> vẫn giữ nguyên!"
+              "exp": "Chuẩn dữ liệu tên tiếng Việt! Giúp sắp xếp và tìm kiếm theo tên chính xác mà không làm đổi full_name.",
+              "coach": "Lưu ý: dùng <code>split_part(btrim(last_name), ' ', 1)</code> giữ 1 từ Họ trong <code>last_name</code>, đẩy tên đệm sang <code>first_name</code> nên cột generated <code>full_name</code> vẫn giữ nguyên!"
             },
             {
               "id": "hw1_3",
@@ -5860,7 +5888,7 @@ window.RPG_COURSES = [
             },
             "intro": "Chú ý quy tắc AUTO_ROLE_CODES và hiệu lực ngày 1 đầu tháng của lương vs ngày bổ nhiệm nhé!",
             "knowledgeTitle": "Đồng bộ Role An Toàn & Hiệu Lực Lương/Điều Chuyển",
-            "knowledgeHtml": "• <code>AUTO_ROLE_CODES = (\"EMPLOYEE\", \"STORE_MANAGER\", \"HR_MANAGER\")</code> — tuyệt đối không tự leo thang lên <code>ADMIN</code> hay <code>DIRECTOR</code>.<br>• <code>PROMOTION/DEMOTION</code> đổi lương có hiệu lực từ ngày mùng 1 đầu tháng (<code>EXTRACT(DAY)=1</code>); riêng <code>TRANSFER</code> đổi chi nhánh được phép chọn ngày bất kỳ (<code>20261204</code>)."
+            "knowledgeHtml": "• <code>AUTO_ROLE_CODES = (\"EMPLOYEE\", \"STORE_MANAGER\", \"HR_MANAGER\")</code> — tuyệt đối không tự leo thang lên <code>ADMIN</code> hay <code>DIRECTOR</code>.<br>• <code>PROMOTION/DEMOTION</code> đổi lương có hiệu lực từ ngày mùng 1 đầu tháng (<code>EXTRACT(DAY)=1</code>); riêng <code>TRANSFER</code> đổi chi nhánh được phép chọn ngày bất kỳ."
           }
         ],
         "wild": {
@@ -5928,10 +5956,10 @@ window.RPG_COURSES = [
             {
               "id": "hw3_4",
               "type": "quiz",
-              "q": "Theo migration 20261203 & 20261204, quy định ngày hiệu lực (effective_date) giữa TRANSFER và PROMOTION khác nhau thế nào?",
+              "q": "Trong quy trình bổ nhiệm (promotion_requests), quy định ngày hiệu lực (effective_date) giữa điều chuyển (TRANSFER) và thăng chức (PROMOTION) khác nhau thế nào?",
               "opts": [
                 "Cả TRANSFER và PROMOTION đều bắt buộc chọn ngày 15 giữa tháng để khớp kỳ tạm ứng lương",
-                "PROMOTION giữ ngày hiệu lực lương vào mùng 1 tháng kế tiếp (appointment_date bổ nhiệm tổ chức), còn TRANSFER được đổi ngày bất kỳ",
+                "PROMOTION giữ ngày hiệu lực lương vào mùng 1 tháng kế tiếp (appointment_date bổ nhiệm tổ chức), còn TRANSFER thuần đổi chi nhánh được chọn ngày bất kỳ",
                 "TRANSFER bắt buộc chờ sang đầu năm dương lịch mới còn PROMOTION có hiệu lực ngay lập tức trong giờ hành chính",
                 "Không có ràng buộc CHECK ngày hiệu lực ở DB, chỉ kiểm tra bằng cảnh báo vàng trên giao diện Web"
               ],
@@ -7346,25 +7374,25 @@ window.RPG_COURSES = [
         "zone": 1,
         "title": "payrolls.py — Lock & Fault-Tolerant Calc",
         "tag": "Zone 1",
-        "path": "backend/app/api/v1/endpoints/payrolls.py + 20261120_payroll_fault_tolerant_single_recalc.sql",
+        "path": "backend/app/api/v1/endpoints/payrolls.py + sp_generate_monthly_payroll",
         "explain": "<strong>Chốt lương Chống Tranh chấp &amp; Tính lại Từng Nhân Viên (Live):</strong><br>\n        • <code>lock_payroll_period(db, period)</code> dùng <code>pg_advisory_xact_lock(hashtext('payroll:' || period))</code> khóa giao dịch cả khi kỳ chưa có dòng nào.<br>\n        • <code>sp_generate_monthly_payroll(p_period, p_hr_user_id, p_employee_id DEFAULT NULL)</code> hỗ trợ tính lại 1 người mà không đụng phiếu <code>CONFIRMED/PAID</code>; nhân viên chưa có HĐ hợp lệ được bỏ qua an toàn vào <code>skipped_employees</code>.<br>\n        • <code>ensure_payroll_ot_procedure_is_approval_gated</code> soi <code>pg_get_functiondef</code> đảm bảo SP chỉ tính OT đã duyệt trong <code>attendance_overtime_approvals</code>.",
         "code": "async def lock_payroll_period(db, period):\n    await db.execute(text(\"SELECT pg_advisory_xact_lock(hashtext(:key))\"), {\"key\": f\"payroll:{period}\"})\n\nasync def execute_payroll_calculation(db, period: str, hr_id: int, employee_id: int | None = None) -> dict:\n    await lock_payroll_period(db, period)\n    await ensure_period_not_finalized(db, period)\n    await ensure_payroll_ot_procedure_is_approval_gated(db)\n    await ensure_ot_period_policy(db, period)\n    if employee_id is None:\n        await db.execute(text(\"CALL sp_calculate_monthly_commission(:period)\"), {\"period\": period})\n    await db.execute(\n        text(\"CALL sp_generate_monthly_payroll(:period, :hr_id, :emp_id)\"),\n        {\"period\": period, \"hr_id\": hr_id, \"emp_id\": employee_id}\n    )"
       },
       {
         "id": "bao_fixed_shift",
         "zone": 2,
-        "title": "20261122 & 20261123 — Giờ Ca & Ngày Lễ",
+        "title": "Giờ Ca Cố Định & Ngày Lễ Có Lương",
         "tag": "Zone 2",
-        "path": "backend/migrations/20261122_payroll_fixed_shift_hours.sql + 20261123_holiday_paid_leave_standardization.sql",
-        "explain": "<strong>Chuẩn hóa Giờ Ca Cố Định &amp; Ngày Lễ Có Lương (Live):</strong><br>\n        • <code>fn_attendance_payable_hours</code> chỉ tính phần <strong>giao thoa</strong> <code>[check_in, check_out] ∩ [shift_start, shift_end]</code> — ở lại ngoài ca không bù được đi trễ; trừ giờ nghỉ giữa ca nếu bao trùm <code>midpoint</code>.<br>\n        • <code>20261123</code> thêm cột <code>payrolls.holiday_paid_days</code>: công chuẩn <code>auto_standard_days</code> chỉ trừ <strong>Chủ Nhật</strong> (không trừ ngày lễ khỏi mẫu số nữa), còn ngày lễ được cộng qua <code>fn_employee_holiday_paid_days</code>!",
+        "path": "PostgreSQL Functions: fn_attendance_payable_hours + fn_employee_holiday_paid_days",
+        "explain": "<strong>Chuẩn hóa Giờ Ca Cố Định &amp; Ngày Lễ Có Lương (Live):</strong><br>\n        • <code>fn_attendance_payable_hours</code> chỉ tính phần <strong>giao thoa</strong> <code>[check_in, check_out] ∩ [shift_start, shift_end]</code> — ở lại ngoài ca không bù được đi trễ; trừ giờ nghỉ giữa ca nếu bao trùm <code>midpoint</code>.<br>\n        • Cột <code>payrolls.holiday_paid_days</code>: công chuẩn <code>auto_standard_days</code> chỉ trừ <strong>Chủ Nhật</strong> (không trừ ngày lễ khỏi mẫu số nữa), còn ngày lễ được cộng qua <code>fn_employee_holiday_paid_days</code>!",
         "code": "v_overlap_hours := LEAST(\n    GREATEST(0, COALESCE(p_actual_hours, 0)),\n    GREATEST(0, EXTRACT(EPOCH FROM (\n        LEAST(p_check_out, v_window_end) - GREATEST(p_check_in, v_window_start)\n    )) / 3600.0)\n);\nv_midpoint := v_window_start + ((v_window_end - v_window_start) * 0.5);\nIF v_break_minutes > 0 AND p_check_in <= v_midpoint AND p_check_out >= v_midpoint THEN\n    v_break_hours := LEAST(v_credited_before_break, v_break_minutes / 60.0);\nEND IF;\nRETURN ROUND(GREATEST(0, LEAST(v_cap_hours, v_credited_before_break - v_break_hours)), 2);"
       },
       {
         "id": "bao_import_tier",
         "zone": 3,
-        "title": "20261205 — Excel Round-Trip & Dự Án 0/50/100%",
+        "title": "Excel Round-Trip & Phụ Cấp Dự Án 0/50/100%",
         "tag": "Zone 3",
-        "path": "backend/migrations/20261205_payroll_import_and_project_tier.sql + core/payroll_import.py",
+        "path": "backend/app/core/payroll_import.py + core/excel_exporter.py",
         "explain": "<strong>Excel Export–Import Round-trip &amp; Phụ cấp Dự án Theo Bậc (Live 01/12):</strong><br>\n        • File Export nhúng sheet ẩn <code>_TZ_META</code> (chứa <code>template_stamp</code> chống ghi đè cũ &amp; baseline từng NV để chỉ ghi đè khi số ngày thực sự bị sửa).<br>\n        • <code>POST /payrolls/import/preview</code> chạy thử toàn bộ <code>execute_payroll_calculation</code> trong transaction để hiện chính xác <code>net_before / net_after</code> rồi <strong>luôn gọi <code>await db.rollback()</code> trong <code>finally:</code></strong>!<br>\n        • <strong>PROJECT_ALLOWANCE (Option 2a):</strong> đủ cả tháng = <code>100%</code>, <code>active_days * 2 &gt;= month_days</code> = <code>50%</code>, dưới nửa tháng = <code>0%</code>!",
         "code": "CASE\n    WHEN base.active_days = base.month_days THEN 100\n    WHEN base.active_days * 2 >= base.month_days THEN 50\n    ELSE 0\nEND AS tier_pct,\nCASE\n    WHEN base.active_days = base.month_days THEN base.monthly_allowance\n    WHEN base.active_days * 2 >= base.month_days THEN ROUND(base.monthly_allowance * 0.5, 0)\n    ELSE 0\nEND AS earned_amount\n-- Từ project_members JOIN projects WHERE prj.status IN ('IN_PROGRESS', 'ACTIVE', 'COMPLETED')"
       },
@@ -7389,10 +7417,10 @@ window.RPG_COURSES = [
       {
         "id": "bao_storage_ot",
         "zone": 6,
-        "title": "storage.py & overtime_requests.py",
+        "title": "storage.py, In A4 & Giao Diện Đơn Từ",
         "tag": "Zone 6",
-        "path": "backend/app/core/storage.py + endpoints/overtime_requests.py",
-        "explain": "<strong>Cloudinary CDN Fallback &amp; Tách Đề Xuất Đơn OT (Live):</strong><br>\n        • <code>storage.py</code> ký upload REST Cloudinary bằng <code>SHA-1</code> (timeout 45s, không cần SDK nặng); nếu lỗi mạng tự fallback lưu cục bộ <code>backend/uploads/{folder}/</code>.<br>\n        • <code>overtime_requests.py</code> tách rời hoàn toàn khỏi SP tính lương (tiền lương chỉ lấy từ <code>attendance_overtime_approvals</code> đã đối soát), kiểm tra trần <strong>40 giờ OT/tháng</strong> và giữ thứ tự khóa nhất quán <code>employees FOR UPDATE → overtime_requests FOR UPDATE</code>.",
+        "path": "backend/app/core/storage.py + PayslipPrint.css + LeavePrint.css + OvertimeRequestsPage.tsx",
+        "explain": "<strong>Cloudinary CDN Fallback, In A4 &amp; Ranh Giới Đơn OT — Lương (Live):</strong><br>\n        • <code>storage.py</code> ký upload REST Cloudinary bằng <code>SHA-1</code> (timeout 45s, không cần SDK nặng); nếu lỗi mạng tự fallback lưu cục bộ <code>backend/uploads/{folder}/</code>. Ảnh nghỉ ốm được <strong>Pillow</strong> nén ≤ 1MB trước khi tải lên.<br>\n        • In A4 Phiếu lương &amp; Đơn nghỉ dùng <code>PayslipPrint.css</code> / <code>LeavePrint.css</code> (<code>@media print</code> + <code>window.print()</code>). Giao diện tách sub-menu <code>OvertimeRequestsPage.tsx</code>, còn động cơ lương <strong>chỉ</strong> đọc sổ cái <code>attendance_overtime_approvals</code> đã đối soát (Kiên).",
         "code": "raw_to_sign = f\"public_id={public_id}&timestamp={timestamp}{api_secret}\"\nsignature = hashlib.sha1(raw_to_sign.encode()).hexdigest()\nupload_url = f\"https://api.cloudinary.com/v1_1/{cloud_name}/{resource_type}/upload\"\n\nasync with httpx.AsyncClient(timeout=45.0) as client:\n    res = await client.post(upload_url, data={\"api_key\": api_key, \"timestamp\": timestamp, \"public_id\": public_id, \"signature\": signature}, files={\"file\": (filename, content, content_type)})\n    if res.status_code == 200 and res.json().get(\"secure_url\"):\n        return res.json()[\"secure_url\"]\n# Nếu lỗi hoặc chưa cấu hình Cloudinary -> tự động lưu cục bộ backend/uploads/{folder}/"
       },
       {
@@ -8477,7 +8505,7 @@ window.RPG_COURSES = [
               "glasses": true
             },
             "intro": "Chào Bảo! Nhớ hàm sp_generate_monthly_payroll nay có 3 tham số hỗ trợ tính lại 1 người (p_employee_id) và không bao giờ đụng phiếu CONFIRMED/PAID nhé!",
-            "knowledgeTitle": "Lock Kỳ Lương & Tính Lại Chống Lỗi (20261120)",
+            "knowledgeTitle": "Lock Kỳ Lương & Tính Lại Chống Lỗi",
             "knowledgeHtml": "• Xem <code>bao_payroll_lock</code>: <code>pg_advisory_xact_lock(hashtext('payroll:' || period))</code> khóa toàn kỳ kể cả khi chưa có dòng nào.<br>• Nhân viên thiếu hợp đồng được bỏ qua an toàn vào <code>skipped_employees</code> thay vì crash cả kỳ.<br>• <code>ensure_payroll_ot_procedure_is_approval_gated</code> kiểm tra mã nguồn SP trước khi chạy!"
           },
           {
@@ -8555,7 +8583,7 @@ window.RPG_COURSES = [
             {
               "id": "bw1_2",
               "type": "quiz",
-              "q": "Theo migration 20261120_payroll_fault_tolerant_single_recalc.sql, khi chạy tính lương toàn chuỗi mà có 1 nhân viên chưa có hợp đồng hợp lệ thì hệ thống xử lý ra sao?",
+              "q": "Trong Stored Procedure tính lương sp_generate_monthly_payroll, khi chạy tính lương toàn chuỗi mà có 1 nhân viên chưa có hợp đồng hợp lệ thì hệ thống xử lý ra sao?",
               "opts": [
                 "Hủy bỏ (ROLLBACK) toàn bộ đợt tính lương của cả 60 nhân viên và trả về mã lỗi 500 Internal Server Error",
                 "Bỏ qua an toàn nhân viên thiếu hợp đồng, vẫn tính bình thường cho các nhân viên còn lại và báo cáo trong skipped_employees",
@@ -8564,7 +8592,7 @@ window.RPG_COURSES = [
               ],
               "ans": 1,
               "exp": "Rất thực tế! Một hồ sơ thiếu hợp đồng không làm kẹt lương của cả chuỗi cửa hàng.",
-              "coach": "Nhớ nâng cấp <code>20261120</code>: <code>sp_generate_monthly_payroll(p_period, p_hr_user_id, p_employee_id DEFAULT NULL)</code> chịu lỗi (fault-tolerant) và trả <code>skipped_employees</code>!"
+              "coach": "Nhớ cơ chế fault-tolerant: <code>sp_generate_monthly_payroll(p_period, p_hr_user_id, p_employee_id DEFAULT NULL)</code> chịu lỗi từng hồ sơ và trả danh sách <code>skipped_employees</code>!"
             },
             {
               "id": "bw1_3",
@@ -8888,14 +8916,14 @@ window.RPG_COURSES = [
         "story": {
           "chapter": "CHƯƠNG 2 (BẢO) • GIAO THOA CA CỐ ĐỊNH & NGÀY LỄ CÓ LƯƠNG",
           "crisis": "Tháng có ngày lễ 2/9 hay 30/4 từng dễ bị tính trùng công hoặc trừ sai mẫu số ngày công chuẩn! Còn nhân viên đi trễ 1 tiếng rồi nán lại sau ca 1 tiếng có được bù giờ vào lương chính không?",
-          "whyWild": "Hoàn thành 5/5 thử thách về fn_attendance_payable_hours (20261122), midpoint break, holiday_paid_days (20261123) và chống đếm trùng ngày lễ.",
+          "whyWild": "Hoàn thành 5/5 thử thách về fn_attendance_payable_hours, midpoint break, holiday_paid_days và chống đếm trùng ngày lễ.",
           "whyBoss": "Hạ Quái Vật Lệch Công Ngày Lễ để chứng minh công thức tính công tuyệt đối chính xác!"
         },
-        "signText": "⏰ Hang Giờ Ca & Ngày Lễ (Bảo): Nắm chắc 20261122 & 20261123 (giao thoa ca, midpoint break, holiday_paid_days), vượt 5/5 bụi cỏ để đấu Boss!",
+        "signText": "⏰ Hang Giờ Ca & Ngày Lễ (Bảo): Nắm chắc giao thoa ca cố định, midpoint break & holiday_paid_days, vượt 5/5 bụi cỏ để đấu Boss!",
         "npcs": [
           {
             "id": "b_npc_2_1",
-            "name": "Thợ Mỏ Giờ Ca 20261122",
+            "name": "Thợ Mỏ Giờ Ca Cố Định",
             "x": 12,
             "y": 5,
             "spriteCfg": {
@@ -8907,8 +8935,8 @@ window.RPG_COURSES = [
               "pants": "#1e293b",
               "accent": "#fde047"
             },
-            "intro": "Chú ý quy tắc mới ở migration 20261122: giờ công chính chỉ tính phần giao thoa với khung ca — không lấy giờ ở lại ngoài ca để bù đi trễ!",
-            "knowledgeTitle": "Giao Thoa Ca Cố Định & Midpoint Break (20261122)",
+            "intro": "Chú ý quy tắc tính giờ công chính: chỉ tính phần giao thoa với khung ca — không lấy giờ ở lại ngoài ca để bù đi trễ!",
+            "knowledgeTitle": "Giao Thoa Ca Cố Định & Midpoint Break",
             "knowledgeHtml": "• Xem <code>bao_fixed_shift</code>: <code>v_overlap_hours = LEAST(actual, (LEAST(check_out, shift_end) - GREATEST(check_in, shift_start))/3600)</code>.<br>• Chỉ trừ giờ nghỉ giữa ca (<code>break_minutes</code>) khi phiên làm việc phủ qua điểm giữa ca (<code>check_in &lt;= midpoint AND check_out &gt;= midpoint</code>).<br>• Grace 15p chỉ miễn phạt 50k, không cộng thêm giờ công chính!"
           },
           {
@@ -8926,8 +8954,8 @@ window.RPG_COURSES = [
               "accent": "#38bdf8",
               "glasses": true
             },
-            "intro": "Migration 20261123 đã chuẩn hóa cực đẹp: công chuẩn chỉ trừ Chủ Nhật, còn ngày lễ được hưởng lương riêng qua holiday_paid_days!",
-            "knowledgeTitle": "Chuẩn Hóa Ngày Lễ Có Lương (20261123)",
+            "intro": "Quy tắc chuẩn hóa ngày lễ cực đẹp: công chuẩn chỉ trừ Chủ Nhật, còn ngày lễ được hưởng lương riêng qua holiday_paid_days!",
+            "knowledgeTitle": "Chuẩn Hóa Ngày Lễ Có Lương",
             "knowledgeHtml": "• <code>v_payroll_period_working_days</code> tính <code>auto_standard_days</code> chỉ loại <strong>Chủ Nhật</strong> (không trừ ngày lễ khỏi mẫu số).<br>• <code>fn_employee_holiday_paid_days</code> cộng ngày lễ có lương cho nhân viên đủ điều kiện (không nghỉ thai sản, có hợp đồng hợp lệ).<br>• Chống đếm trùng: CTE chấm công thường loại trừ ngày lễ (<code>AND NOT d.is_holiday</code>)!"
           }
         ],
@@ -8954,7 +8982,7 @@ window.RPG_COURSES = [
             {
               "id": "bw2_1",
               "type": "quiz",
-              "q": "Theo hàm fn_attendance_payable_hours (migration 20261122), nếu nhân viên đi trễ 1 giờ trong ca 08:00–17:00 rồi tự ý ở lại tới 18:00 thì giờ công chính được tính thế nào?",
+              "q": "Theo hàm tính giờ công fn_attendance_payable_hours, nếu nhân viên đi trễ 1 giờ trong ca 08:00–17:00 rồi tự ý ở lại tới 18:00 thì giờ công chính được tính thế nào?",
               "opts": [
                 "Vẫn tính đủ 8 giờ công chính vì tổng thời gian ở tại cửa hàng đủ 8 tiếng",
                 "Chỉ tính phần giao thoa với khung ca [08:00, 17:00] nên bị thiếu 1 giờ; ở lại ngoài ca không được bù cho đi trễ",
@@ -8982,7 +9010,7 @@ window.RPG_COURSES = [
             {
               "id": "bw2_3",
               "type": "quiz",
-              "q": "Trong migration 20261123, ngày lễ công cộng (public_holidays) được hạch toán thế nào vào công chuẩn tháng và bảng lương?",
+              "q": "Trong quy trình tính lương, ngày lễ công cộng (public_holidays) được hạch toán thế nào vào công chuẩn tháng và bảng lương?",
               "opts": [
                 "Trừ ngày lễ ra khỏi mẫu số công chuẩn tháng nên tháng có nhiều lễ thì đơn giá một ngày công tăng vọt",
                 "Mẫu số auto_standard_days chỉ trừ Chủ Nhật; ngày lễ đủ điều kiện được ghi nhận hưởng lương qua cột payrolls.holiday_paid_days",
@@ -8991,7 +9019,7 @@ window.RPG_COURSES = [
               ],
               "ans": 1,
               "exp": "Chuẩn quy chế kế toán hiện đại! Giữ đơn giá công ổn định và minh bạch số ngày nghỉ lễ hưởng lương.",
-              "coach": "Nhớ 2 thay đổi lớn của <code>20261123</code>: mẫu số chỉ loại Chủ Nhật (<code>DOW &lt;&gt; 0</code>) và cộng ngày lễ qua <code>fn_employee_holiday_paid_days</code> vào cột <code>holiday_paid_days</code>!"
+              "coach": "Nhớ 2 điểm quan trọng: mẫu số chỉ loại Chủ Nhật (<code>DOW &lt;&gt; 0</code>) và cộng ngày lễ qua <code>fn_employee_holiday_paid_days</code> vào cột <code>holiday_paid_days</code>!"
             },
             {
               "id": "bw2_4",
@@ -9280,7 +9308,7 @@ window.RPG_COURSES = [
         "story": {
           "chapter": "CHƯƠNG 3 (BẢO) • EXCEL EXPORT–IMPORT ROUND-TRIP & PHỤ CẤP DỰ ÁN",
           "crisis": "Kế toán thường muốn xuất Excel ra chỉnh phụ cấp/thưởng rồi nhập ngược lại — nếu không có cơ chế Preview Rollback và _TZ_META baseline, file cũ sẽ ghi đè hỏng sạch dữ liệu chấm công thật!",
-          "whyWild": "Vượt qua 5/5 thử thách về _TZ_META template_stamp, Preview rollback trong finally:, revert batch và Phụ cấp Dự án 0%/50%/100% (20261205).",
+          "whyWild": "Vượt qua 5/5 thử thách về _TZ_META template_stamp, Preview rollback trong finally:, revert batch và Phụ cấp Dự án 0%/50%/100%.",
           "whyBoss": "Đánh bại Hacker File Excel Cũ để làm chủ quy trình Import/Export an toàn chuẩn doanh nghiệp!"
         },
         "signText": "📊 Pháo Đài Excel & Dự Án (Bảo): Nắm chắc _TZ_META, Preview Rollback & Phụ cấp dự án 0/50/100%, vượt 5/5 bụi cỏ để đấu Boss!",
@@ -9300,9 +9328,9 @@ window.RPG_COURSES = [
               "pants": "#0f172a",
               "accent": "#facc15"
             },
-            "intro": "Điểm ăn tiền nhất ở commit 944d3c4 là luồng Export → Sửa 7 cột → Import Preview chạy thử SP rồi ROLLBACK trong finally:!",
+            "intro": "Điểm ăn tiền nhất là luồng Export → Sửa cột được phép → Import Preview chạy thử SP rồi ROLLBACK trong finally:!",
             "knowledgeTitle": "Excel Round-Trip, _TZ_META & Revert Batch",
-            "knowledgeHtml": "• Xem <code>bao_import_tier</code>: file Export 29 cột nhúng sheet ẩn <code>_TZ_META</code> (chứa <code>template_stamp</code> &amp; baseline ngày công từng NV).<br>• <code>POST /import/preview</code> mô phỏng tính lương thật ra <code>net_before/net_after</code> rồi <strong>luôn <code>await db.rollback()</code></strong>.<br>• <code>POST /import/revert</code> hoàn tác cả lô <code>payroll_import_batches</code> về công máy chấm công."
+            "knowledgeHtml": "• Xem <code>bao_import_tier</code>: file Export nhúng sheet ẩn <code>_TZ_META</code> (chứa <code>template_stamp</code> &amp; baseline ngày công từng NV) bằng thư viện <code>openpyxl</code>.<br>• <code>POST /import/preview</code> mô phỏng tính lương thật ra <code>net_before/net_after</code> rồi <strong>luôn <code>await db.rollback()</code></strong>.<br>• <code>POST /import/revert</code> hoàn tác cả lô <code>payroll_import_batches</code> về công máy chấm công."
           },
           {
             "id": "b_npc_3_2",
@@ -9319,8 +9347,8 @@ window.RPG_COURSES = [
               "accent": "#4ade80",
               "glasses": true
             },
-            "intro": "Nhớ công thức phụ cấp dự án 3 mức (0% / 50% / 100%) ở migration mới nhất 20261205 nhé!",
-            "knowledgeTitle": "Phụ Cấp Dự Án Theo Bậc (20261205)",
+            "intro": "Nhớ công thức phụ cấp dự án 3 mức (0% / 50% / 100%) dựa trên số ngày tham gia dự án trong tháng nhé!",
+            "knowledgeTitle": "Phụ Cấp Dự Án Theo Bậc (0% / 50% / 100%)",
             "knowledgeHtml": "• Chỉ tính cho dự án ở trạng thái <code>IN_PROGRESS</code>, <code>ACTIVE</code>, <code>COMPLETED</code> (loại <code>PLANNING/CANCELLED</code>).<br>• So số ngày tham gia <code>active_days</code> với số ngày trong tháng <code>month_days</code>:<br>  - Đủ tháng (<code>=</code>): <strong>100%</strong> • Từ nửa tháng (<code>*2 &gt;=</code>): <strong>50%</strong> • Dưới nửa tháng: <strong>0%</strong>."
           }
         ],
@@ -9375,7 +9403,7 @@ window.RPG_COURSES = [
             {
               "id": "bw3_3",
               "type": "quiz",
-              "q": "Theo migration 20261205, một nhân viên tham gia dự án ACTIVE đúng 15 ngày trong tháng có 30 ngày sẽ nhận bao nhiêu % phụ cấp dự án (PROJECT_ALLOWANCE)?",
+              "q": "Theo quy tắc phụ cấp dự án bậc thang (PROJECT_ALLOWANCE), một nhân viên tham gia dự án ACTIVE đúng 15 ngày trong tháng có 30 ngày sẽ nhận bao nhiêu % phụ cấp?",
               "opts": [
                 "Nhận 100% vì đã vượt mốc 14 ngày làm việc tối thiểu trong tháng",
                 "Nhận 50% vì active_days * 2 >= month_days (15 * 2 >= 30) nhưng chưa đủ trọn tháng",
@@ -9403,7 +9431,7 @@ window.RPG_COURSES = [
             {
               "id": "bw3_5",
               "type": "cloze",
-              "q": "🌿 QUÁI BỤI CỎ: Điền 2 ngưỡng bậc phụ cấp dự án (100% và 50%) trong migration 20261205!",
+              "q": "🌿 QUÁI BỤI CỎ: Điền 2 ngưỡng bậc phụ cấp dự án (100% và 50%) trong công thức PROJECT_ALLOWANCE!",
               "code": "CASE\n  WHEN active_days = month_days THEN monthly_allowance\n  WHEN active_days * 2 >= month_days THEN ROUND(monthly_allowance * 0.5, 0)\n  ELSE 0\nEND",
               "blanks": [
                 "month_days",
@@ -10404,16 +10432,16 @@ window.RPG_COURSES = [
         "biome": "final",
         "particle": "gold",
         "story": {
-          "chapter": "CHƯƠNG CUỐI (BẢO) • CLOUDINARY, ĐƠN OT & BẢO VỆ TUẦN 15",
-          "crisis": "Chặng cuối cùng trước mặt Cô Giáo! Bạn cần vững toàn diện từ lưu trữ minh chứng Cloudinary (có fallback cục bộ), quy trình tách đơn OT 40h/tháng, cho tới gõ tay SQL thống kê lương ≤ 10 dòng!",
-          "whyWild": "Hoàn thành 5/5 thử thách cuối về storage.py SHA-1 fallback, overtime_requests.py (40h/tháng, khóa FOR UPDATE), Pillow nén ảnh ≤ 1MB và quy chế chấm đồ án.",
+          "chapter": "CHƯƠNG CUỐI (BẢO) • CLOUDINARY, IN A4 & BẢO VỆ TUẦN 15",
+          "crisis": "Chặng cuối cùng trước mặt Cô Giáo! Bạn cần vững toàn diện từ lưu trữ minh chứng Cloudinary (có fallback cục bộ), tối ưu batch chống N+1 Query, công nghệ in A4 / Excel Round-trip, cho tới gõ tay SQL thống kê lương ≤ 10 dòng!",
+          "whyWild": "Hoàn thành 5/5 thử thách cuối về storage.py SHA-1 fallback, Pillow nén ảnh ≤ 1MB, attach_payroll_details_batch, PayslipPrint.css @media print và công nghệ phân hệ C&B.",
           "whyBoss": "Chinh phục FINAL BOSS Cô Giáo Chấm Đồ Án để giành trọn Gói 100%!"
         },
-        "signText": "👑 Hội Trường Chung Kết (Bảo): Nắm chắc Cloudinary fallback, Đơn OT 40h/tháng & SQL chốt hạ Gói 100%, vượt 5/5 bụi cỏ để gặp Cô!",
+        "signText": "👑 Hội Trường Chung Kết (Bảo): Nắm chắc Cloudinary fallback, chống N+1 Query, In A4/Excel & SQL chốt hạ Gói 100%, vượt 5/5 bụi cỏ để gặp Cô!",
         "npcs": [
           {
             "id": "b_npc_6_1",
-            "name": "Chuyên Gia Storage & OT",
+            "name": "Chuyên Gia Storage & In A4",
             "x": 10,
             "y": 4,
             "spriteCfg": {
@@ -10427,8 +10455,8 @@ window.RPG_COURSES = [
               "glasses": true
             },
             "intro": "Chú ý chi tiết đắt giá: storage.py tự ký SHA-1 gọi thẳng REST Cloudinary không cần SDK, và tự fallback lưu cục bộ nếu mất mạng!",
-            "knowledgeTitle": "Cloudinary SHA-1 Fallback & Đơn OT 40h/tháng",
-            "knowledgeHtml": "• Xem <code>bao_storage_ot</code>: ảnh minh chứng nghỉ ốm được Pillow tự nén ≤ 1MB rồi upload Cloudinary (fallback <code>backend/uploads/{folder}/</code>).<br>• <code>overtime_requests.py</code> kiểm tra trùng lịch ca + đơn nghỉ, giới hạn trần <strong>40 giờ/tháng</strong> và giữ đúng thứ tự khóa <code>employees → overtime_requests</code> tránh deadlock!"
+            "knowledgeTitle": "Cloudinary SHA-1 Fallback, Pillow & In A4",
+            "knowledgeHtml": "• Xem <code>bao_storage_ot</code>: ảnh minh chứng nghỉ ốm được <strong>Pillow</strong> tự nén ≤ 1MB rồi upload <strong>Cloudinary</strong> (fallback <code>backend/uploads/{folder}/</code>).<br>• In A4 Phiếu lương &amp; Đơn nghỉ dùng <code>PayslipPrint.css</code> / <code>LeavePrint.css</code> (<code>@media print</code> + <code>window.print()</code>); giao diện đơn OT được tách sub-menu <code>OvertimeRequestsPage.tsx</code>!"
           },
           {
             "id": "b_npc_6_2",
@@ -10446,7 +10474,7 @@ window.RPG_COURSES = [
             },
             "intro": "Nhớ 4 mảng của Bảo để giới thiệu mở đầu tự tin: Động cơ lương 12 cấu phần, Excel Export–Import Round-trip, Nghỉ phép 2 cấp & Mobile ESS!",
             "knowledgeTitle": "Chiến Thuật Vấn Đáp Gói 100% (Tuyến Bảo)",
-            "knowledgeHtml": "• Nhấn mạnh DB Local chạy sẵn trên laptop cá nhân, mở sẵn <code>payrolls.py</code>, <code>leaves.py</code> và <code>20261205_payroll_import_and_project_tier.sql</code>.<br>• Nắm nhanh phần đồng đội: Thông (RBAC/TCOW/Ma trận), Hải (HĐ/Thăng chức/AI), Kiên (Geofence/Snapshot/OT 3 chiều)."
+            "knowledgeHtml": "• Nhấn mạnh DB Local chạy sẵn trên laptop cá nhân, mở sẵn <code>payrolls.py</code>, <code>payroll_import.py</code>, <code>leaves.py</code> và <code>PayslipPrint.css</code>.<br>• Nắm nhanh phần đồng đội: Thông (RBAC/TCOW/Ma trận), Hải (HĐ/Thăng chức/AI), Kiên (Geofence/Snapshot/OT 3 chiều)."
           }
         ],
         "wild": {
@@ -10486,16 +10514,16 @@ window.RPG_COURSES = [
             {
               "id": "bw6_2",
               "type": "quiz",
-              "q": "Vì sao overtime_requests.py luôn khóa bảng theo thứ tự cố định employees FOR UPDATE rồi mới tới overtime_requests FOR UPDATE?",
+              "q": "Vì sao giao diện Web tách quản lý Đơn tăng ca (OvertimeRequestsPage.tsx) thành một mục riêng khỏi Đơn nghỉ phép và trên Bảng lương chỉ cộng giờ OT đã duyệt từ attendance_overtime_approvals?",
               "opts": [
-                "Để tăng tốc độ đọc chỉ mục lên gấp 10 lần khi truy vấn lịch sử đơn tăng ca",
-                "Để tránh tình trạng Deadlock khi hai giao dịch cùng lúc duyệt/tạo đơn OT cho cùng một nhân viên và kiểm tra đúng trần 40h/tháng",
-                "Vì PostgreSQL không cho phép truy vấn bảng overtime_requests nếu chưa khóa bảng employees trước",
-                "Để ngăn nhân viên khác cùng cửa hàng nhìn thấy đơn tăng ca đang chờ duyệt"
+                "Để nhân viên phải đăng nhập bằng 2 tài khoản khác nhau cho 2 loại đơn",
+                "Vì nghiệp vụ nghỉ phép (trừ phép/ngày công) và tăng ca (đối soát với máy chấm công, nhân hệ số 1.5x/2.0x/3.0x) khác hẳn nhau; Payroll chỉ chi trả giờ OT đã đối soát thật",
+                "Vì thư viện React không cho phép hiển thị quá 2 tab trên cùng một trang web",
+                "Để ẩn toàn bộ lịch sử đơn tăng ca khỏi màn hình của Phòng Nhân sự"
               ],
               "ans": 1,
-              "exp": "Kiến thức hệ quản trị CSDL quá chắc chắn! Tránh deadlock bằng thứ tự khóa nhất quán (lock ordering).",
-              "coach": "Nhớ <code>_lock_request_employee</code> trong <code>overtime_requests.py</code>: khóa nhất quán <code>employees → overtime_requests</code> vừa chống deadlock vừa chống lách trần 40 giờ OT/tháng!"
+              "exp": "Rất rõ ranh giới nghiệp vụ giữa giao diện đơn từ (Bảo) và đối soát OT (Kiên)!",
+              "coach": "Nhớ tách bạch rõ: Bảo phụ trách UI Quản lý đơn từ (<code>LeaveRequestsPage.tsx</code>, <code>OvertimeRequestsPage.tsx</code>) &amp; động cơ Lương chỉ nhận sổ cái <code>attendance_overtime_approvals</code>; Kiên phụ trách backend <code>overtime_requests.py</code> &amp; đối soát 3 chiều!"
             },
             {
               "id": "bw6_3",
@@ -10528,14 +10556,28 @@ window.RPG_COURSES = [
             {
               "id": "bw6_5",
               "type": "cloze",
-              "q": "🌿 QUÁI BỤI CỎ: Điền thuật toán băm chữ ký Cloudinary và câu khóa chống Deadlock trong overtime_requests.py!",
-              "code": "signature = hashlib.sha1(raw_to_sign.encode()).hexdigest()\nSELECT e.employee_id FROM employees e WHERE e.employee_id = :id FOR UPDATE OF e;",
+              "q": "🌿 QUÁI BỤI CỎ: Điền thuật toán băm chữ ký Cloudinary và lệnh nén ảnh max 1MB trước khi upload trong leaves.py!",
+              "code": "signature = hashlib.sha1(raw_to_sign.encode()).hexdigest()\ncompressed, ext = compress_image_if_needed(raw_bytes, max_bytes=1024 * 1024)",
               "blanks": [
                 "sha1",
-                "FOR UPDATE"
+                "compress_image_if_needed"
               ],
               "exp": "Chuẩn xác! Bước vào trận chung kết với Cô Giáo thôi!",
-              "coach": "Xem lại <code>bao_storage_ot</code>: ký <code>hashlib.sha1</code> và khóa <code>FOR UPDATE OF e</code>!"
+              "coach": "Xem lại <code>bao_storage_ot</code>: ký <code>hashlib.sha1</code> và nén ảnh bằng <code>compress_image_if_needed</code>!"
+            },
+            {
+              "id": "bw6_6",
+              "type": "quiz",
+              "q": "Trong phân hệ Lương & Nghỉ phép của Bảo, nhóm dùng những công nghệ/kỹ thuật nào để in Phiếu lương A4, in Đơn nghỉ phép A4 và xuất/nhập bảng lương Excel?",
+              "opts": [
+                "In Phiếu lương & Đơn nghỉ A4 bằng CSS @media print (PayslipPrint.css, LeavePrint.css) + window.print() kèm đọc tiền bằng chữ; xuất/nhập Excel bằng openpyxl + sheet ẩn _TZ_META",
+                "Cài đặt phần mềm Microsoft Word trên server để trộn thư in phiếu lương rồi gửi qua đường bưu điện",
+                "Vẽ phiếu lương bằng thẻ <canvas> rồi xuất thành ảnh GIF động cho nhân viên tải về",
+                "Chỉ cho phép xem số liệu trên màn hình mà không hỗ trợ in A4 hay xuất/nhập Excel"
+              ],
+              "ans": 0,
+              "exp": "Trả lời gọn gàng, trúng thẳng trọng tâm công nghệ cô hay hỏi khi vấn đáp!",
+              "coach": "Nhớ bộ công nghệ của Bảo: <strong>In A4</strong> = <code>PayslipPrint.css</code> / <code>LeavePrint.css</code> (<code>@media print</code> + <code>window.print()</code>); <strong>Excel Round-trip</strong> = <code>openpyxl</code> + <code>_TZ_META</code>; <strong>Ảnh minh chứng</strong> = <code>Pillow</code> nén ≤ 1MB + <code>Cloudinary</code> REST SHA-1!"
             }
           ]
         },
@@ -10779,7 +10821,7 @@ window.RPG_COURSES = [
         "zone": 1,
         "title": "mobile_attendance.py & CIDR Allowlist",
         "tag": "Zone 1",
-        "path": "backend/app/api/v1/endpoints/mobile_attendance.py + attendances.py + 20261012",
+        "path": "backend/app/api/v1/endpoints/mobile_attendance.py + attendances.py + stores.py",
         "explain": "<strong>Xác thực Vị trí Đa tầng (GPS Haversine + Ảnh Nonce + Web CIDR):</strong><br>\n        • <code>mobile_store_geofences</code>: bán kính mặc định <strong>150m</strong> (CHECK 10..5000m); Haversine (<code>R = 6,371,000m</code>) yêu cầu <code>distance &lt;= radius</code>, <code>accuracy &lt;= min(100, radius)</code> và GPS tươi trong <code>-15..120 giây</code>.<br>\n        • Ảnh JPEG (<code>\\xff\\xd8\\xff</code> ≤ 5MB) ký HS256 JWT kèm <code>photo_nonce</code> dùng 1 lần + <code>UNIQUE(employee_id, request_id)</code> chống gửi trùng + <code>AtomicSession</code>.<br>\n        • Chấm công Web kiểm tra <code>store_web_attendance_networks</code> (tối đa 10 CIDR/cửa hàng) dựa trên socket IP thật, không tin raw <code>X-Forwarded-For</code>!",
         "code": "def distance_meters(lat1, lon1, lat2, lon2):\n    p1, p2 = math.radians(lat1), math.radians(lat2)\n    a = math.sin((p2-p1)/2)**2 + math.cos(p1)*math.cos(p2)*math.sin(math.radians(lon2-lon1)/2)**2\n    return 6371000 * 2 * math.asin(math.sqrt(min(1, max(0, a))))\n\n# Kiểm tra GPS tươi (-15..120s) & bán kính Geofence:\ndistance = distance_meters(req.latitude, req.longitude, fence['latitude'], fence['longitude'])\nvalid = distance <= fence['radius_meters'] and req.accuracy_meters <= min(100, fence['radius_meters'])\nif valid:\n    result = await attendances.check_in(CheckInRequest(shift_id=req.shift_id), user, AtomicSession(db))\n# Lưu mobile_attendance_proofs (photo_nonce UNIQUE, request_id idempotency) rồi commit nguyên tử!"
       },
@@ -10788,7 +10830,7 @@ window.RPG_COURSES = [
         "zone": 2,
         "title": "work_schedules & JSONB Snapshot Bất Biến",
         "tag": "Zone 2",
-        "path": "backend/migrations/20261001_attendance_schedule_snapshot.sql + 20261010_work_schedules.sql",
+        "path": "backend/app/api/v1/endpoints/work_schedules.py + fixed_schedules.py",
         "explain": "<strong>Lịch Phân Ca BLLĐ 2019 &amp; Snapshot trong attendance_context JSONB (Live):</strong><br>\n        • <strong>Tránh bẫy README cũ:</strong> Không tạo bảng riêng mà lưu snapshot ngay trong cột <code>attendances.attendance_context JSONB</code> (gồm <code>schedule_status</code>, <code>planned</code>, <code>actual</code>, <code>hr_review</code>, <code>audit_history</code>)!<br>\n        • <code>PUT /work-schedules/{id}</code> trả <code>409 SCHEDULE_REFERENCED</code> nếu đã có lượt chấm công trỏ snapshot tới lịch đó.<br>\n        • Luật tuần (Điều 105 BLLĐ 2019): chặn &gt; <strong>6 ngày/tuần</strong> và &gt; <strong>48 giờ thường/tuần</strong>; partial unique index <code>WHERE cancelled_at IS NULL</code>.",
         "code": "ALTER TABLE attendances ADD COLUMN IF NOT EXISTS attendance_context JSONB;\n-- Partial unique index cho phép hủy ca cũ & xếp ca mới không xung đột:\nCREATE UNIQUE INDEX IF NOT EXISTS work_schedules_active_assignment\n ON work_schedules(employee_id, work_date, shift_id) WHERE cancelled_at IS NULL;\n\n-- Cấu trúc attendance_context JSONB khi check-in:\n-- { \"version\": 1, \"schedule_status\": \"MATCHED\",\n--   \"planned\": {\"schedule_id\": ..., \"shift_id\": ..., \"starts_at\": ...},\n--   \"actual\":  {\"shift_id\": ..., \"start_time\": \"08:00\", \"end_time\": \"17:00\", \"work_hours\": 8, \"break_minutes\": 60} }"
       },
@@ -10797,8 +10839,8 @@ window.RPG_COURSES = [
         "zone": 3,
         "title": "attendance.py — Đi Muộn, Phạt 50k & 24h Cap",
         "tag": "Zone 3",
-        "path": "backend/app/core/attendance.py + 20261122_payroll_fixed_shift_hours.sql",
-        "explain": "<strong>Logic Tính Phút Đi Muộn, Cooldown 60s &amp; Tiến hóa Make-up → Fixed Shift:</strong><br>\n        • <code>late_minutes = max(0, ceil((now - shift_start) / 60))</code> nên <code>15 phút 01 giây → 16 phút</code> (&gt; 15p grace → phạt <strong>50.000đ</strong>).<br>\n        • <code>COOLDOWN_SECONDS = 60</code> giữa check-in/out; <code>MAX_SESSION_HOURS = 24.0</code> (vượt 24h đặt <code>overtime_hours = 0</code>).<br>\n        • <strong>Cập nhật LIVE mới nhất:</strong> Cơ chế làm bù <code>20261117</code> đã được thay bằng <strong>giao thoa ca cố định</strong> ở <code>20261122</code> (commit <code>96ff739</code>)!",
+        "path": "backend/app/core/attendance.py + endpoints/attendances.py",
+        "explain": "<strong>Logic Tính Phút Đi Muộn, Cooldown 60s &amp; Giờ Ca Cố Định:</strong><br>\n        • <code>late_minutes = max(0, ceil((now - shift_start) / 60))</code> nên <code>15 phút 01 giây → 16 phút</code> (&gt; 15p grace → phạt <strong>50.000đ</strong>).<br>\n        • <code>COOLDOWN_SECONDS = 60</code> giữa check-in/out; <code>MAX_SESSION_HOURS = 24.0</code> (vượt 24h đặt <code>overtime_hours = 0</code>).<br>\n        • <strong>Quy tắc tính giờ công chính:</strong> Áp dụng <strong>giao thoa khung ca cố định</strong> (không cho tự ý ở lại ngoài ca để bù đi trễ)!",
         "code": "def late_minutes(now, shift_start):\n    # Làm tròn lên để 15m01s -> 16 phút (ngoài ngưỡng 15p ân hạn)\n    return max(0, ceil((now - shift_start).total_seconds() / 60))\n\ndef session_metrics(att, now):\n    context = att.get('attendance_context')\n    if context:\n        snapshot = context['actual']\n        att = dict(att, start_time=time.fromisoformat(snapshot['start_time']),\n                   end_time=time.fromisoformat(snapshot['end_time']), work_hours=snapshot['work_hours'])\n    elapsed = max(0, (now - local_time(att['check_in_time'])).total_seconds()) / 3600\n    capped = elapsed > MAX_SESSION_HOURS\n    hours = round(min(elapsed, MAX_SESSION_HOURS), 2)\n    late = (att['late_minutes'] or 0) > 15"
       },
       {
@@ -10815,7 +10857,7 @@ window.RPG_COURSES = [
         "zone": 5,
         "title": "ot_reconciliation.py — Đại Số Khoảng & MD5 Signature",
         "tag": "Zone 5",
-        "path": "backend/app/core/ot_reconciliation.py + 20261107_fix_ot_reconciliation_signature.sql",
+        "path": "backend/app/core/ot_reconciliation.py + endpoints/overtime_reconciliations.py",
         "explain": "<strong>Đối Soát Tăng Ca 3 Chiều Chính Xác Tới Microsecond (Live):</strong><br>\n        • Không chỉ lấy <code>MIN</code> đơn giản mà dùng <strong>đại số khoảng thời gian</strong>: giao <code>[check_in, check_out] ∩ [approved_start, approved_end]</code> → gộp <code>union_intervals</code> → trừ khoảng ca thường đã snapshot bằng <code>subtract_intervals</code> → tính chính xác từng <strong>microsecond</strong>!<br>\n        • <code>overtime_reconciliation_events</code> bất biến (trigger chặn UPDATE/DELETE với <code>ERRCODE 55000</code>).<br>\n        • <code>ot_reconciliation_source_signature</code> băm MD5 các trường lõi (loại trừ <code>overtime_hours/status/notes/updated_at</code> để tránh vòng lặp tự vô hiệu hóa khi trigger ghi ngược!).",
         "code": "worked = _overlap((check_in, check_out), approved)\nsnapshot_shift, snapshot_issue = _snapshot_shift(row, store_id)\nactual.append(worked)\nregular.append(snapshot_shift)\n...\nmerged_actual = union_intervals(actual)\neligible = subtract_intervals(merged_actual, regular)\nmicroseconds = sum(\n    (end - start).days * 86_400_000_000 + (end - start).seconds * 1_000_000 + (end - start).microseconds\n    for start, end in eligible\n)\n# Trigger fn_sync_ot_reconciliation_to_approvals() đồng bộ giờ đã VERIFIED sang attendance_overtime_approvals!"
       },
@@ -12052,6 +12094,20 @@ window.RPG_COURSES = [
               "ans": 0,
               "exp": "Rất chuẩn Supabase LIVE! Nắm rõ cả View giám sát lẫn hàm địa lý ở tầng Database.",
               "coach": "Khi cô kiểm tra Views/Functions trên Supabase, chỉ thẳng vào View <code>v_attendance_photo_proof_monitor</code> và 2 hàm <code>fn_calculate_haversine_distance</code>, <code>fn_verify_store_geofence</code>!"
+            },
+            {
+              "id": "kw1_7",
+              "type": "quiz",
+              "q": "Trong phân hệ Cửa hàng & Điểm danh của Kiên, nhóm tích hợp công nghệ/API nào để tìm địa chỉ lấy tọa độ GPS và kiểm tra mạng Wi-Fi cửa hàng?",
+              "opts": [
+                "Tích hợp TrackAsia Map API (/stores/poi-search) lấy tọa độ Lat/Lng + công thức Haversine (Mobile) và thư viện ipaddress đối chiếu dải CIDR từ socket IP thật (Web)",
+                "Dùng Google Sheets để nhân viên tự gõ tọa độ GPS bằng tay mỗi sáng",
+                "Dùng kết nối Bluetooth tầm gần giữa điện thoại nhân viên với máy in hóa đơn",
+                "Kiểm tra tên mạng Wi-Fi SSID do trình duyệt web tự gửi lên mà không cần kiểm tra IP"
+              ],
+              "ans": 0,
+              "exp": "Trả lời rõ ràng đúng bộ công nghệ cốt lõi: TrackAsia Map API + Haversine + Python ipaddress CIDR!",
+              "coach": "Câu tủ về công nghệ phần Kiên: Bản đồ/POI = <strong>TrackAsia Map API</strong>; Khoảng cách GPS = <strong>Haversine</strong> (bán kính mặc định 150m); Mạng Web = <strong>Python <code>ipaddress</code></strong> đối chiếu <code>store_web_attendance_networks</code>!"
             }
           ]
         },
@@ -12444,7 +12500,7 @@ window.RPG_COURSES = [
             {
               "id": "kw2_4",
               "type": "quiz",
-              "q": "Vì sao migration 20261010_work_schedules.sql bỏ ràng buộc UNIQUE cũ và thay bằng partial unique index WHERE cancelled_at IS NULL?",
+              "q": "Vì sao bảng work_schedules dùng partial unique index WHERE cancelled_at IS NULL thay vì ràng buộc UNIQUE toàn bảng?",
               "opts": [
                 "Để cho phép một nhân viên cùng lúc làm hai ca trùng giờ nhau trong cùng một ngày",
                 "Để khi hủy mềm một ca cũ (đặt cancelled_at), vẫn lưu lại lịch sử ca đã hủy mà không chặn việc xếp lại ca mới hợp lệ",
@@ -12494,7 +12550,7 @@ window.RPG_COURSES = [
           "encounters": [
             {
               "type": "quiz",
-              "q": "Khi chạy migration 20261010_work_schedules.sql cho ca làm việc qua đêm (ví dụ 22:00 – 06:00, tức end_time <= start_time), cột ends_at được tính thế nào?",
+              "q": "Trong bảng work_schedules, với ca làm việc qua đêm (ví dụ 22:00 – 06:00, tức end_time <= start_time), mốc thời gian ends_at được tính thế nào?",
               "opts": [
                 "Giữ nguyên cùng ngày work_date nên ends_at nhỏ hơn starts_at",
                 "Tự động cộng thêm INTERVAL '1 day' theo múi giờ Asia/Ho_Chi_Minh để ends_at rơi sang sáng ngày hôm sau",
@@ -12714,10 +12770,10 @@ window.RPG_COURSES = [
         "story": {
           "chapter": "CHƯƠNG 3 (KIÊN) • ĐI MUỘN 15P01S, COOLDOWN 60S & TIẾN HÓA GIỜ CA",
           "crisis": "Một nhân viên đi trễ 15 phút 01 giây có bị phạt 50.000đ không? Quên check-out mở phiên quá 24 giờ thì sao? Và cơ chế làm bù (make-up time) đã thay đổi thế nào ở phiên bản LIVE?",
-          "whyWild": "Hoàn thành 5/5 thử thách về ceil() 15m01s, COOLDOWN_SECONDS=60, MAX_SESSION_HOURS=24 và sự thay thế make-up time bằng fixed-shift intersection (20261122).",
+          "whyWild": "Hoàn thành 5/5 thử thách về ceil() 15m01s, COOLDOWN_SECONDS=60, MAX_SESSION_HOURS=24 và quy tắc giao thoa khung ca cố định.",
           "whyBoss": "Đánh bại Hacker Quên Check-Out để nắm chắc mọi ca biên trong attendance.py!"
         },
-        "signText": "⏱️ Pháo Đài Chấm Công (Kiên): Nắm chắc ceil() 15m01s, giới hạn 24h & chuyển đổi sang giờ ca cố định, vượt 5/5 bụi cỏ để đấu Boss!",
+        "signText": "⏱️ Pháo Đài Chấm Công (Kiên): Nắm chắc ceil() 15m01s, giới hạn 24h & giờ ca cố định, vượt 5/5 bụi cỏ để đấu Boss!",
         "npcs": [
           {
             "id": "k_npc_3_1",
@@ -12753,9 +12809,9 @@ window.RPG_COURSES = [
               "accent": "#4ade80",
               "glasses": true
             },
-            "intro": "Nhớ lịch sử nâng cấp code: commit fe3cf1e (17/11) từng thử make-up time, nhưng commit 96ff739 & migration 20261122 đã thay bằng giao thoa ca cố định chặt chẽ hơn!",
-            "knowledgeTitle": "Lịch Sử Tiến Hóa: 20261117 → 20261122 (LIVE)",
-            "knowledgeHtml": "• Ban đầu <code>20261117</code> cho phép ở lại sau ca bù giờ trễ.<br>• Ở bản <strong>LIVE hiện tại</strong> (<code>20261122</code> + commit <code>96ff739</code>), chỉ tính giao thoa trong khung ca <code>[shift_start, shift_end]</code>; 15p grace chỉ miễn phạt 50k chứ không cộng khống giờ công!"
+            "intro": "Nhớ quy tắc tính giờ công hiện hành: chỉ tính giao thoa trong khung ca cố định, không cho ở lại sau ca bù giờ đi trễ nhé!",
+            "knowledgeTitle": "Quy Tắc Giao Thoa Khung Ca Cố Định",
+            "knowledgeHtml": "• Giờ công chính chỉ tính phần giao thoa trong khung ca <code>[shift_start, shift_end]</code>.<br>• Ngưỡng ân hạn 15 phút chỉ miễn phạt 50.000đ, không cộng khống giờ công chính; giờ ở lại ngoài ca không bù cho đi trễ!"
           }
         ],
         "wild": {
@@ -12823,16 +12879,16 @@ window.RPG_COURSES = [
             {
               "id": "kw3_4",
               "type": "quiz",
-              "q": "Nếu cô hỏi về tính năng \"giờ làm bù (make-up time)\" từng xuất hiện ở commit ngày 17/11, thực tế ở code LIVE mới nhất hiện nay thế nào?",
+              "q": "Nếu nhân viên đi trễ 1 tiếng rồi tự ý ở lại thêm 1 tiếng sau giờ tan ca, hệ thống tính giờ công chính theo quy tắc nghiệp vụ nào?",
               "opts": [
-                "Vẫn đang cho phép nhân viên đi trễ 2 tiếng rồi tự ở lại làm bù 2 tiếng sau giờ tan ca",
-                "Đã được thay thế ở migration 20261122 & commit 96ff739 bằng quy tắc giao thoa ca cố định chặt chẽ hơn — không cho ở lại ngoài ca bù đi trễ",
-                "Đã bị gỡ bỏ hoàn toàn chức năng tính giờ công và chuyển sang nhập tay 100%",
-                "Chỉ áp dụng cho nhân viên thử việc còn nhân viên chính thức không dùng"
+                "Cho phép tự ý ở lại sau ca để bù trọn 1 tiếng đi trễ vào giờ công chính",
+                "Áp dụng quy tắc giao thoa khung ca cố định [shift_start, shift_end] — không cho ở lại ngoài ca tự bù giờ đi trễ",
+                "Tự động tính 1 tiếng ở lại thành 1.5 giờ OT mà không cần đơn tăng ca",
+                "Chỉ áp dụng cho nhân viên thử việc còn nhân viên chính thức không giới hạn giờ"
               ],
               "ans": 1,
-              "exp": "Trả lời cực kỳ trung thực và nắm sát từng thay đổi commit mới nhất!",
-              "coach": "Đây là điểm cộng cực lớn khi giải trình lịch sử phát triển: <code>20261117</code> từng thử make-up time, nhưng bản LIVE <code>20261122</code> đã siết thành giao thoa ca cố định!"
+              "exp": "Rất chắc nghiệp vụ! Giao thoa khung ca cố định chống nhân viên tự ý xê dịch giờ trực cửa hàng.",
+              "coach": "Quy tắc tính giờ công chính hiện hành là <strong>giao thoa khung ca cố định</strong> — giờ ở lại ngoài khung ca không bù cho đi trễ và không tự thành OT nếu chưa có đơn duyệt!"
             },
             {
               "id": "kw3_5",
@@ -13494,10 +13550,10 @@ window.RPG_COURSES = [
         "story": {
           "chapter": "CHƯƠNG 5 (KIÊN) • ĐẠI SỐ KHOẢNG OT & CHỮ KÝ MD5 CHỐNG VÒNG LẶP",
           "crisis": "Đối soát tăng ca là phần kỹ thuật khó nhất của Kiên: tính chính xác từng microsecond, loại trừ phần trùng ca thường, ngăn sửa lịch sử event và chống trigger ghi ngược làm mất hiệu lực chữ ký đối soát!",
-          "whyWild": "Hoàn thành 5/5 thử thách về union_intervals / subtract_intervals, trigger bất biến overtime_reconciliation_events, MD5 source_signature (20261107) và đồng bộ sang approvals.",
+          "whyWild": "Hoàn thành 5/5 thử thách về union_intervals / subtract_intervals, trigger bất biến overtime_reconciliation_events, MD5 source_signature và đồng bộ sang approvals.",
           "whyBoss": "Hạ Rồng Đối Soát 3 Chiều để chứng minh trình độ thuật toán & DB trigger đẳng cấp!"
         },
-        "signText": "⚡ Tháp Tuyết Đối Soát OT (Kiên): Nắm chắc đại số khoảng thời gian, MD5 source_signature (20261107) & trigger đồng bộ lương, vượt 5/5 bụi cỏ để đấu Boss!",
+        "signText": "⚡ Tháp Tuyết Đối Soát OT (Kiên): Nắm chắc đại số khoảng thời gian, MD5 source_signature & trigger đồng bộ lương, vượt 5/5 bụi cỏ để đấu Boss!",
         "npcs": [
           {
             "id": "k_npc_5_1",
@@ -13532,8 +13588,8 @@ window.RPG_COURSES = [
               "pants": "#1e293b",
               "accent": "#fef08a"
             },
-            "intro": "Nhớ bí kíp sửa lỗi cực hay ở migration 20261107: vì sao MD5 source_signature phải loại trừ overtime_hours, status, notes, updated_at!",
-            "knowledgeTitle": "MD5 Source Signature & Trigger Đồng Bộ (20261107)",
+            "intro": "Nhớ bí kíp chữ ký kiểm chứng nguồn dữ liệu OT: vì sao MD5 source_signature phải loại trừ overtime_hours, status, notes, updated_at!",
+            "knowledgeTitle": "MD5 Source Signature & Trigger Đồng Bộ",
             "knowledgeHtml": "• Khi đối soát sang <code>VERIFIED</code>, trigger <code>fn_sync_ot_reconciliation_to_approvals()</code> ghi giờ OT sang <code>attendance_overtime_approvals</code> và cập nhật <code>attendances.overtime_hours</code>.<br>• Vì thế <code>ot_reconciliation_source_signature</code> băm MD5 các trường lõi nhưng <strong>loại trừ</strong> <code>overtime_hours, status, notes, updated_at</code> để tránh tự làm lệch chữ ký!"
           }
         ],
@@ -13574,7 +13630,7 @@ window.RPG_COURSES = [
             {
               "id": "kw5_2",
               "type": "quiz",
-              "q": "Trong migration 20261107, vì sao hàm ot_reconciliation_source_signature(request_id) phải loại trừ các cột overtime_hours, status, notes và updated_at khi băm MD5?",
+              "q": "Trong cơ chế đối soát OT, vì sao hàm băm MD5 ot_reconciliation_source_signature(request_id) phải loại trừ các cột overtime_hours, status, notes và updated_at?",
               "opts": [
                 "Vì PostgreSQL không cho phép băm MD5 trên các cột có kiểu dữ liệu số thực và thời gian",
                 "Vì trigger đồng bộ sau khi VERIFIED sẽ cập nhật lại chính các cột đó trên attendances — nếu đưa vào MD5 sẽ gây tự vô hiệu hóa chữ ký (self-invalidation)",
@@ -13583,7 +13639,7 @@ window.RPG_COURSES = [
               ],
               "ans": 1,
               "exp": "Một phát hiện kỹ thuật cực kỳ sâu sắc! Giải thích câu này trước cô là ăn điểm tuyệt đối.",
-              "coach": "Ghi nhớ lỗi kinh điển đã được sửa ở <code>20261107</code>: trigger đồng bộ ghi vào <code>overtime_hours/status/notes</code> nên hàm băm <code>source_signature</code> phải loại trừ chúng để <code>v_overtime_verified_current</code> không bị tự rớt!"
+              "coach": "Ghi nhớ lỗi vòng lặp đã xử lý: trigger đồng bộ ghi vào <code>overtime_hours/status/notes</code> nên hàm băm <code>source_signature</code> phải loại trừ chúng để <code>v_overtime_verified_current</code> không bị tự rớt!"
             },
             {
               "id": "kw5_3",
@@ -13985,7 +14041,7 @@ window.RPG_COURSES = [
               ],
               "ans": 1,
               "exp": "Rất chu đáo! Phiên làm OT độc lập ngoài ca thường sẽ không bị phạt đi muộn oan!",
-              "coach": "Nhớ cơ chế của migration <code>20261107</code>: trigger đồng bộ vừa nạp giờ vào <code>attendance_overtime_approvals</code> vừa xóa false late/early trên phiên OT!"
+              "coach": "Nhớ cơ chế của trigger đồng bộ OT: vừa nạp giờ vào <code>attendance_overtime_approvals</code> vừa xóa false late/early trên phiên OT!"
             },
             {
               "id": "kw6_5",

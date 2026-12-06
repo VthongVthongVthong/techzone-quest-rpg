@@ -196,10 +196,24 @@ window.EXAM_BANK = {
       }
     },
     {
+      id: 'ex_t_b6', course: 'thong_hrm', level: 'basic', topic: 'Công nghệ Mã hóa, Phân quyền, Chart & Xuất Excel/CSV/PDF',
+      q: 'Trong các phân hệ bạn phụ trách (Auth/RBAC & Reports), nhóm dùng những công nghệ/thư viện nào để: (1) mã hóa mật khẩu & phân quyền, (2) render biểu đồ thống kê, (3) xuất Excel/CSV và in báo cáo PDF A4?',
+      rubric: '(1) Mã hóa mật khẩu bằng Bcrypt (bcrypt.gensalt + bcrypt.hashpw), xác thực JWT HS256 (PyJWT / python-jose Bearer Header), phân quyền RBAC trên PostgreSQL qua FastAPI Depends (require_roles, require_strict_roles, require_permissions, staff_scope). (2) Render biểu đồ bằng Recharts (BarChart, PieChart, AreaChart, ComposedChart SVG) kèm ResponsiveContainer và khóa isChartAnimated sau 900ms. (3) Xuất Excel bằng openpyxl ghi vào io.BytesIO và tải về qua api.getBlob() (Authorization Bearer), xuất CSV kèm UTF-8 BOM (\\uFEFF), in PDF A4 bằng ReportsPrintModal + CSS @media print + window.print().',
+      keywords: ['bcrypt', 'jwt', 'hs256', 'depends', 'rbac', 'recharts', 'openpyxl', 'bytesio', 'utf-8 bom', '@media print', 'window.print'],
+      codeTask: {
+        title: 'Viết hàm tạo JWT HS256 và băm mật khẩu Bcrypt (security.py)',
+        lang: 'Python',
+        prompt: 'Viết 2 hàm ngắn (≤9 dòng): get_password_hash(password) dùng bcrypt.gensalt()/bcrypt.hashpw và create_access_token(subject, roles) dùng jwt.encode thuật toán HS256.',
+        starter: 'def get_password_hash(password: str) -> str:\n    ...\n',
+        rubric: 'bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8"); jwt.encode({"sub": str(subject), "roles": roles, "exp": ...}, settings.JWT_SECRET_KEY, algorithm="HS256").',
+        referenceCode: 'def get_password_hash(password: str) -> str:\n    return bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")\n\ndef create_access_token(subject: str, roles: list[str], exp: int) -> str:\n    payload = {"sub": str(subject), "roles": roles, "exp": exp}\n    return jwt.encode(payload, settings.JWT_SECRET_KEY, algorithm=settings.ALGORITHM)'
+      }
+    },
+    {
       id: 'ex_t_h5', course: 'thong_hrm', level: 'hard', topic: 'Kiểm kê Supabase LIVE & Chống "DB Lủng" (vandap.html #2)',
       q: 'Trình bày quy mô Database LIVE trên Supabase (Bảng, Views, Triggers, FKs, Generated Columns) và chứng minh dự án không bị "lủng DB" theo tiêu chí chấm tuần 15 (vandap.html)?',
-      rubric: '59 bảng nghiệp vụ đủ PK (lưu ý dọn bảng bak tạm payroll_period_overrides_bak_20261123 trên DB local), 134 Foreign Keys, 32 UNIQUE constraints, 3 Generated Columns (employees.full_name, employee_sales.total_revenue, kpi_achievement_rate), 7 Views (v_user_active_permissions, v_attendance_photo_proof_monitor, v_payroll_period_working_days, v_overtime_verified_current...), 14 Triggers và 2 Stored Procedures.',
-      keywords: ['59', '60', '134', '7', '14', 'unique', 'generated', 'v_user_active_permissions', 'bak'],
+      rubric: '59 bảng nghiệp vụ đủ PK, 134 Foreign Keys, 32 UNIQUE constraints, 3 Generated Columns (employees.full_name, employee_sales.total_revenue, kpi_achievement_rate), 7 Views (v_user_active_permissions, v_attendance_photo_proof_monitor, v_payroll_period_working_days, v_overtime_verified_current...), 14 Triggers bảo vệ toàn vẹn và 2 Stored Procedures.',
+      keywords: ['59', '134', '32', '7', '14', 'unique', 'generated', 'v_user_active_permissions', 'trigger'],
       codeTask: {
         title: 'Viết SQL thống kê số nhân viên & lương Gross TB theo cửa hàng (HAVING >= 3)',
         lang: 'SQL',
@@ -227,7 +241,7 @@ window.EXAM_BANK = {
     },
     {
       id: 'ex_h_b2', course: 'hai_hrm', level: 'basic', topic: 'Chuẩn hóa Họ Tên Tiếng Việt',
-      q: 'Migration 20261201_split_vietnamese_names.sql chuẩn hóa cột last_name và first_name như thế nào mà không làm thay đổi cột full_name?',
+      q: 'Hệ thống chuẩn hóa cột last_name và first_name tiếng Việt trên bảng employees như thế nào mà không làm thay đổi cột full_name?',
       rubric: 'Dùng split_part(btrim(last_name), \' \', 1) để chỉ giữ đúng 1 từ Họ trong last_name, đẩy phần tên đệm sang đầu first_name; vì full_name là Generated Column ghép last_name || \' \' || first_name nên họ tên đầy đủ giữ nguyên vẹn 100%, giúp sắp xếp và tìm tên chính xác.',
       keywords: ['split_part', 'last_name', 'first_name', 'full_name', 'generated', 'tên đệm'],
       codeTask: {
@@ -237,6 +251,20 @@ window.EXAM_BANK = {
         starter: "UPDATE employees\nSET first_name = ...,\n    last_name = ...\nWHERE btrim(last_name) LIKE '% %';\n",
         rubric: "Dùng split_part(btrim(last_name), ' ', 1) cho last_name và substring/regexp_replace để lấy phần tên đệm nối với first_name.",
         referenceCode: "UPDATE employees\nSET first_name = btrim(substr(btrim(last_name), position(' ' IN btrim(last_name)) + 1)) || ' ' || btrim(first_name),\n    last_name = split_part(btrim(last_name), ' ', 1)\nWHERE btrim(last_name) LIKE '% %';"
+      }
+    },
+    {
+      id: 'ex_h_b3', course: 'hai_hrm', level: 'basic', topic: 'Công nghệ Xuất PDF Hợp Đồng, Lưu Ảnh & Trợ lý AI (Hải)',
+      q: 'Trong các phân hệ của Hải, nhóm dùng công nghệ nào để: (1) xuất file PDF hợp đồng lao động, (2) sao lưu DB & kiểm soát trạng thái nhân viên, (3) vận hành AI Policy Copilot?',
+      rubric: '(1) Xuất PDF hợp đồng lao động trực tiếp từ Backend bằng thư viện Python ReportLab (contract_pdf.py) nạp font Unicode tiếng Việt (Arial/DejaVu) trả StreamingResponse PDF. (2) Sao lưu DB bằng pg_dump (admin.py) và đồng bộ trạng thái bằng employee_status.py (múi giờ VN). (3) AI Policy Copilot dùng LangGraph (Self-RAG) + PostgreSQL pgvector (1024 chiều) + PolicyResponseCache (Redis + LRU) trong ai_chatbot*.py.',
+      keywords: ['reportlab', 'pdf', 'unicode', 'pg_dump', 'langgraph', 'pgvector', '1024', 'redis', 'lru'],
+      codeTask: {
+        title: 'Viết trả về PDF dạng StreamingResponse trong FastAPI (contracts.py)',
+        lang: 'Python',
+        prompt: 'Viết đoạn FastAPI (≤7 dòng) trả pdf_bytes từ ReportLab với media_type="application/pdf" và header Content-Disposition dạng attachment theo contract_number.',
+        starter: 'return StreamingResponse(\n    ...\n)\n',
+        rubric: 'Dùng io.BytesIO(pdf_bytes), media_type="application/pdf", headers={"Content-Disposition": f\'attachment; filename="{contract_number}.pdf"\'}.',
+        referenceCode: 'return StreamingResponse(\n    io.BytesIO(pdf_bytes),\n    media_type="application/pdf",\n    headers={"Content-Disposition": f\'attachment; filename="{contract_number}.pdf"\'}\n)'
       }
     },
     {
@@ -424,10 +452,24 @@ window.EXAM_BANK = {
       }
     },
     {
-      id: 'ex_b_h2', course: 'bao_hrm', level: 'hard', topic: 'Giờ Ca Cố Định (20261122) & Ngày Lễ Có Lương (20261123)',
-      q: 'Trình bày cơ chế giao thoa ca cố định (fn_attendance_payable_hours — 20261122) và chuẩn hóa ngày lễ có lương (holiday_paid_days — 20261123)?',
-      rubric: '20261122: giờ công chính chỉ tính phần giao thoa [check_in, check_out] ∩ [shift_start, shift_end] (ở lại ngoài ca không bù đi trễ) và chỉ trừ break_minutes khi phiên phủ qua midpoint. 20261123: mẫu số auto_standard_days chỉ trừ Chủ Nhật (không trừ lễ); ngày lễ hưởng lương cộng vào payrolls.holiday_paid_days qua fn_employee_holiday_paid_days (loại trừ THAI_SAN và ngày đã chấm công thường chống đếm trùng).',
-      keywords: ['giao thoa', 'midpoint', 'break', 'holiday_paid_days', 'chủ nhật', 'thai_san', '20261122', '20261123'],
+      id: 'ex_b_b3', course: 'bao_hrm', level: 'basic', topic: 'Công nghệ In A4, Excel Round-Trip & Nén Ảnh Minh Chứng (Bảo)',
+      q: 'Trong phân hệ Lương & Nghỉ phép của Bảo, nhóm dùng công nghệ nào để: (1) in Phiếu lương & Đơn nghỉ phép A4, (2) xuất/nhập bảng lương Excel round-trip, (3) xử lý ảnh minh chứng nghỉ ốm?',
+      rubric: '(1) In A4 trực tiếp từ trình duyệt bằng CSS @media print (PayslipPrint.css, LeavePrint.css) + window.print() kèm hàm đọc tiền bằng chữ tiếng Việt. (2) Xuất/nhập Excel bằng Python openpyxl kết hợp khóa ô chỉ đọc và sheet ẩn _TZ_META (veryHidden) chống sửa cột hệ thống & nạp nhầm file cũ. (3) Nén ảnh minh chứng nghỉ ốm ≤ 1MB bằng Pillow rồi tải lên Cloudinary REST API (ký SHA-1, có fallback lưu cục bộ backend/uploads/).',
+      keywords: ['@media print', 'payslipprint', 'leaveprint', 'window.print', 'openpyxl', '_tz_meta', 'pillow', 'cloudinary', 'sha-1'],
+      codeTask: {
+        title: 'Viết quy tắc CSS @media print ẩn thanh điều hướng khi in Phiếu lương A4',
+        lang: 'CSS',
+        prompt: 'Viết đoạn CSS @media print (≤8 dòng) đặt khổ giấy @page A4 portrait, ẩn .no-print và đảm bảo màu nền/viền giữ nguyên bằng print-color-adjust: exact.',
+        starter: '@media print {\n  @page { ... }\n}\n',
+        rubric: 'Có @page { size: A4 portrait; margin: ... }, .no-print { display: none !important; }, print-color-adjust: exact.',
+        referenceCode: '@media print {\n  @page { size: A4 portrait; margin: 10mm; }\n  .no-print { display: none !important; }\n  .payslip-sheet { print-color-adjust: exact; -webkit-print-color-adjust: exact; }\n}'
+      }
+    },
+    {
+      id: 'ex_b_h2', course: 'bao_hrm', level: 'hard', topic: 'Giờ Ca Cố Định (Giao Thoa) & Ngày Lễ Có Lương',
+      q: 'Trình bày cơ chế tính giờ công theo giao thoa ca cố định (fn_attendance_payable_hours) và chuẩn hóa ngày lễ có lương (holiday_paid_days)?',
+      rubric: 'Giờ công chính chỉ tính phần giao thoa [check_in, check_out] ∩ [shift_start, shift_end] (ở lại ngoài ca không bù đi trễ) và chỉ trừ break_minutes khi phiên phủ qua midpoint. Ngày lễ có lương: mẫu số auto_standard_days chỉ trừ Chủ Nhật (không trừ lễ); ngày lễ hưởng lương cộng vào payrolls.holiday_paid_days qua fn_employee_holiday_paid_days (loại trừ THAI_SAN và ngày đã chấm công thường chống đếm trùng).',
+      keywords: ['giao thoa', 'midpoint', 'break', 'holiday_paid_days', 'chủ nhật', 'thai_san', 'fn_attendance_payable_hours'],
       codeTask: {
         title: 'Viết hàm tính giờ giao thoa trong ca & trừ nghỉ giữa ca theo midpoint',
         lang: 'Python',
@@ -465,6 +507,20 @@ window.EXAM_BANK = {
         starter: 'import ipaddress\ndef is_ip_in_cidrs(client_ip: str, cidrs: list[str]) -> bool:\n    # kiểm tra...\n',
         rubric: 'Dùng ipaddress.ip_address(client_ip) và ipaddress.ip_network(c, strict=False), kiểm tra ip in net.',
         referenceCode: 'import ipaddress\ndef is_ip_in_cidrs(client_ip: str, cidrs: list[str]) -> bool:\n    ip = ipaddress.ip_address(client_ip)\n    return any(ip in ipaddress.ip_network(c, strict=False) for c in cidrs)'
+      }
+    },
+    {
+      id: 'ex_k_b3', course: 'kien_hrm', level: 'basic', topic: 'Công nghệ Bản đồ, GPS Geofence & Kiểm tra IP Wi-Fi (Kiên)',
+      q: 'Trong phân hệ Cửa hàng & Chấm công của Kiên, nhóm dùng công nghệ/thư viện nào để: (1) tìm địa chỉ & gắn tọa độ cửa hàng, (2) xác thực chấm công Mobile GPS, (3) xác thực chấm công Web qua Wi-Fi chi nhánh?',
+      rubric: '(1) Gọi proxy TrackAsia Map API (/stores/poi-search từ Backend bằng httpx/requests kèm giấu API key) để gợi ý địa chỉ & tọa độ Việt Nam cho cửa hàng. (2) Chấm công Mobile dùng công thức Haversine tính khoảng cách GPS so với tâm cửa hàng (mobile_store_geofences, bán kính mặc định 150m) + kiểm tra timestamp (-15s..120s) + ảnh JPEG kèm JWT photo_nonce. (3) Chấm công Web dùng thư viện chuẩn Python ipaddress (ip_address/ip_network) đối chiếu socket IP thật với dải CIDR cửa hàng.',
+      keywords: ['trackasia', 'poi-search', 'haversine', '150', 'photo_nonce', 'ipaddress', 'cidr', 'socket'],
+      codeTask: {
+        title: 'Tính khoảng cách GPS bằng công thức Haversine (Python)',
+        lang: 'Python',
+        prompt: 'Viết công thức Haversine (≤8 dòng) trả khoảng cách (mét) giữa 2 điểm (lat1, lon1) và (lat2, lon2) với bán kính Trái Đất R = 6371000.',
+        starter: 'import math\ndef haversine_m(lat1, lon1, lat2, lon2) -> float:\n    R = 6371000.0\n    ...\n',
+        rubric: 'Chuyển sang radians bằng math.radians, tính dlat, dlon, a = sin(dlat/2)**2 + cos(p1)*cos(p2)*sin(dlon/2)**2, trả 2 * R * math.atan2(math.sqrt(a), math.sqrt(1 - a)).',
+        referenceCode: 'import math\ndef haversine_m(lat1, lon1, lat2, lon2) -> float:\n    R = 6371000.0\n    p1, p2 = math.radians(lat1), math.radians(lat2)\n    dlat, dlon = math.radians(lat2 - lat1), math.radians(lon2 - lon1)\n    a = math.sin(dlat / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dlon / 2) ** 2\n    return 2 * R * math.atan2(math.sqrt(a), math.sqrt(1 - a))'
       }
     },
     {
