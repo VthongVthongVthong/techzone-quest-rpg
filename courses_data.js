@@ -94,9 +94,9 @@ window.RPG_COURSES = [
         "id": "config.py",
         "title": "config.py",
         "tag": "CONFIG .ENV",
-        "path": "backend/app/core/config.py (L28–L157)",
-        "explain": "<strong>Quản lý biến môi trường an toàn bằng Pydantic Settings:</strong> Đọc từ file ẩn <code>backend/.env</code> (không hardcode mật khẩu DB hay JWT key vào Git!). Bắt buộc phải có <code>DATABASE_URL</code>, <code>SYNC_DATABASE_URL</code>, <code>JWT_SECRET_KEY</code> — nếu thiếu sẽ fail-fast báo lỗi rõ ngay lúc khởi động. <code>ENABLE_DEMO_ACCOUNTS = False</code> mặc định để tắt API lộ tài khoản demo.",
-        "code": "# backend/app/core/config.py (L91–L143)\nclass Settings(BaseSettings):\n    PROJECT_NAME: str = \"TechZone HRM API\"\n    API_V1_STR: str = \"/api/v1\"\n\n    DATABASE_URL: str              # Bắt buộc trong .env (postgresql+asyncpg://...)\n    SYNC_DATABASE_URL: str         # Bắt buộc trong .env\n    JWT_SECRET_KEY: str            # Khóa bí mật ký JWT HS256\n    ALGORITHM: str = \"HS256\"\n    ACCESS_TOKEN_EXPIRE_MINUTES: int = 480  # 8 giờ làm việc\n    ENABLE_DEMO_ACCOUNTS: bool = False      # Tắt /auth/test-accounts trên production\n    TRUST_TRUE_CLIENT_IP: bool = False      # Bật khi chạy sau Cloudflare/Render\n\n    @field_validator(\"DATABASE_URL\", \"SYNC_DATABASE_URL\", \"JWT_SECRET_KEY\", mode=\"before\")\n    @classmethod\n    def require_security_configuration(cls, value):\n        if not isinstance(value, str) or not value.strip():\n            raise ValueError(\"Required backend setting must not be empty\")\n        return value.strip()",
+        "path": "backend/app/core/config.py (L28–L157 • Commit 6f1e241)",
+        "explain": "<strong>Quản lý biến môi trường an toàn bằng Pydantic Settings:</strong> Đọc từ file ẩn <code>backend/.env</code>. Bắt buộc có <code>DATABASE_URL</code>, <code>SYNC_DATABASE_URL</code>, <code>JWT_SECRET_KEY</code> (fail-fast). Ngoài <code>ENABLE_DEMO_ACCOUNTS = False</code> &amp; <code>TRUST_TRUE_CLIENT_IP</code>, commit <code>6f1e241</code> bổ sung <code>LLM_TEMPERATURE</code> và <code>@field_validator(\"LLM_MODEL\", \"EMBEDDING_MODEL\")</code> gọi <code>normalize_ai_model()</code>.",
+        "code": "# backend/app/core/config.py (L91–L147)\nclass Settings(BaseSettings):\n    PROJECT_NAME: str = \"TechZone HRM API\"\n    API_V1_STR: str = \"/api/v1\"\n\n    DATABASE_URL: str              # Bắt buộc trong .env (postgresql+asyncpg://...)\n    SYNC_DATABASE_URL: str         # Bắt buộc trong .env\n    JWT_SECRET_KEY: str            # Khóa bí mật ký JWT HS256\n    ALGORITHM: str = \"HS256\"\n    ACCESS_TOKEN_EXPIRE_MINUTES: int = 480  # 8 giờ làm việc\n    ENABLE_DEMO_ACCOUNTS: bool = False      # Tắt /auth/test-accounts trên production\n    TRUST_TRUE_CLIENT_IP: bool = False      # Bật khi chạy sau Cloudflare/Render\n    LLM_TEMPERATURE: float = 0.0            # Điều khiển độ ổn định AI Chatbot\n\n    @field_validator(\"DATABASE_URL\", \"SYNC_DATABASE_URL\", \"JWT_SECRET_KEY\", mode=\"before\")\n    @classmethod\n    def require_security_configuration(cls, value):\n        if not isinstance(value, str) or not value.strip():\n            raise ValueError(\"Required backend setting must not be empty\")\n        return value.strip()\n\n    @field_validator(\"LLM_MODEL\", \"EMBEDDING_MODEL\", mode=\"before\")\n    @classmethod\n    def validate_ai_model(cls, value: Optional[str]) -> Optional[str]:\n        return normalize_ai_model(value)",
         "zone": 1
       },
       {
@@ -105,7 +105,7 @@ window.RPG_COURSES = [
         "tag": "BACKEND CORE",
         "path": "backend/app/core/database.py (L12–L65)",
         "explain": "<strong>Ý nghĩa khi vấn đáp:</strong> Quản lý Async Connection Pool kết nối Supabase Session Pooler (cổng 5432). Giữ <code>pool_size=3, max_overflow=0</code> tránh tràn giới hạn client của Supabase, <code>pool_pre_ping=True</code> chống kết nối chết, <code>release_connection(db)</code> trả kết nối trước khi gọi API ngoài, và <code>get_db()</code> tự động <code>rollback()</code> khi lỗi + <code>close()</code> trong <code>finally</code>.",
-        "code": "# backend/app/core/database.py (L12–L65)\nengine = create_async_engine(\n    settings.DATABASE_URL,\n    echo=False, future=True,\n    pool_size=3,          # Supabase Session Pooler giới hạn client dùng chung\n    max_overflow=0,       # Không cho mở tràn kết nối khi tải tăng đột biến\n    pool_timeout=15,\n    pool_recycle=300,     # Tái tạo kết nối sau 5 phút\n    pool_pre_ping=True    # Kiểm tra kết nối còn sống trước khi cấp phát\n)\n\nAsyncSessionLocal = async_sessionmaker(\n    bind=engine, class_=AsyncSession,\n    expire_on_commit=False, autocommit=False, autoflush=False\n)\n\nasync def release_connection(db: AsyncSession) -> None:\n    \"\"\"Trả kết nối về pool sớm trước khi chờ API ngoài (AI/Cloudinary).\"\"\"\n    try:\n        await db.commit()\n    except SQLAlchemyError:\n        await db.rollback()\n\nasync def get_db() -> AsyncGenerator[AsyncSession, None]:\n    async with AsyncSessionLocal() as session:\n        try:\n            yield session\n        except Exception:\n            await session.rollback()\n            raise\n        finally:\n            await session.close()",
+        "code": "# backend/app/core/database.py (L12–L65)\nengine = create_async_engine(\n    settings.DATABASE_URL,\n    echo=False, future=True,\n    pool_size=3,          # Supabase Session Pooler giới hạn client dùng chung\n    max_overflow=0,       # Không cho mở tràn kết nối khi tải tăng đột biến\n    pool_timeout=15,\n    pool_recycle=300,     # Tái tạo kết nối sau 5 phút\n    pool_pre_ping=True    # Kiểm tra kết nối còn sống trước khi cấp phát\n)\n\nAsyncSessionLocal = async_sessionmaker(\n    bind=engine, class_=AsyncSession,\n    expire_on_commit=False, autocommit=False, autoflush=False\n)\n\nasync def release_connection(db: AsyncSession) -> None:\n    \"\"\"Trả kết nối về pool sớm — không được giữ khi chờ API ngoài (AI/Cloudinary).\"\"\"\n    try:\n        await db.commit()\n    except SQLAlchemyError:\n        await db.rollback()\n\nasync def get_db() -> AsyncGenerator[AsyncSession, None]:\n    async with AsyncSessionLocal() as session:\n        try:\n            yield session\n        except Exception:\n            await session.rollback()\n            raise\n        finally:\n            await session.close()",
         "zone": 1
       },
       {
@@ -158,7 +158,7 @@ window.RPG_COURSES = [
         "title": "audit_logs.py",
         "tag": "AUDIT & SEARCH",
         "path": "backend/app/api/v1/endpoints/audit_logs.py (L34–L140)",
-        "explain": "<strong>Tra cứu &amp; lọc phân trang Nhật ký thanh tra (Chỉ ADMIN):</strong> Xây dựng mệnh đề <code>WHERE</code> động an toàn bằng Bind Parameters (lọc theo <code>action</code>, <code>entity_name</code>, khoảng ngày <code>start_date</code>..<code>end_date</code>), đếm tổng bản ghi + phân trang <code>LIMIT :limit OFFSET :offset</code>.",
+        "explain": "<strong>Tra cứu &amp; lọc phân trang Nhật ký thanh tra (Chỉ ADMIN):</strong> Xây dựng mệnh đề <code>WHERE</code> động an toàn bằng Bind Parameters (lọc <code>action</code>, <code>entity_name</code>, khoảng ngày <code>start_date</code>/<code>end_date</code> chuẩn kiểu <code>Optional[date]</code> từ commit <code>0813ceb</code>), đếm tổng + phân trang <code>LIMIT :limit OFFSET :offset</code>.",
         "code": "# backend/app/api/v1/endpoints/audit_logs.py (L40–L108)\n@router.get(\"\", response_model=AuditLogResponse)\nasync def get_audit_logs(page: int = 1, page_size: Optional[int] = None,\n                         action: Optional[str] = None, entity_name: Optional[str] = None,\n                         start_date: Optional[date] = None, end_date: Optional[date] = None,\n                         db=Depends(get_db), current_user=Depends(require_roles([\"ADMIN\"]))):\n    where_clauses, params = [], {}\n    if action:      where_clauses.append(\"a.action = :action\");           params[\"action\"] = action\n    if entity_name: where_clauses.append(\"a.entity_name = :entity_name\"); params[\"entity_name\"] = entity_name\n    if start_date:  where_clauses.append(\"DATE(a.created_at) >= :sd\");    params[\"sd\"] = start_date\n    if end_date:    where_clauses.append(\"DATE(a.created_at) <= :ed\");    params[\"ed\"] = end_date\n    where_sql = \" AND \".join(where_clauses) if where_clauses else \"1=1\"\n    # SELECT a.*, u.username FROM audit_logs a LEFT JOIN users u ... ORDER BY a.log_id DESC LIMIT :limit OFFSET :offset",
         "zone": 4
       },
@@ -185,17 +185,17 @@ window.RPG_COURSES = [
         "title": "reports.py",
         "tag": "REPORTS & TCOW",
         "path": "backend/app/api/v1/endpoints/reports.py (2.236 dòng • 16 Endpoints)",
-        "explain": "<strong>Trái tim phân hệ Báo cáo của Thông:</strong> (1) Dùng <code>LEFT JOIN LATERAL</code> trên <code>contracts</code> cho thống kê point-in-time chính xác 100%; (2) Tính <strong>TCOW = Gross + 23.5% DN đóng</strong> &amp; cảnh báo ≥ 95% <code>budget_cap</code>; (3) Ghi đè <code>store_id</code> ở Backend chống Store Manager xem trộm chi nhánh khác; (4) 3 API Ma trận Quý/Năm; (5) Dùng Bind Parameters chống SQL Injection.",
-        "code": "# backend/app/api/v1/endpoints/reports.py\n# 1. LEFT JOIN LATERAL lấy đúng 1 hợp đồng ưu tiên (ACTIVE -> TERMINATED -> mới nhất)\nLEFT JOIN LATERAL (\n    SELECT basic_salary, status AS contract_status, termination_reason\n    FROM contracts c_sub\n    WHERE c_sub.employee_id = e.employee_id\n    ORDER BY CASE WHEN c_sub.status = 'ACTIVE' THEN 0\n                  WHEN c_sub.status = 'TERMINATED' THEN 1 ELSE 2 END,\n             c_sub.start_date DESC\n    LIMIT 1\n) c ON TRUE\n\n# 2. Server-side Data Scoping cho Cửa hàng trưởng (L732)\nif \"STORE_MANAGER\" in user_roles and not any(r in (\"DIRECTOR\", \"HR_MANAGER\") for r in user_roles):\n    store_id = current_user.get(\"store_id\")  # Luôn ghi đè, không tin URL client!\n\n# 3. Tính Tổng Chi Phí Nhân Sự Toàn Phần TCOW + Cảnh báo Ngân sách (L815–L919)\nemp_burden = round(ins_base * 0.235, 2)       # 17.5% BHXH + 3% BHYT + 1% BHTN + 2% KPCĐ\ntcow = round(gross + emp_burden, 2)\nbudget_used_percent = round((total_tcow / budget_cap_val) * 100.0, 2)\nis_budget_warning = budget_used_percent >= 95.0\n\n# 4. 3 API Ma trận 2 chiều Quý/Năm (L1814–L2234):\n# - GET /api/v1/reports/matrix/quarterly-payroll?year=2026\n# - GET /api/v1/reports/matrix/by-store?year=2026\n# - GET /api/v1/reports/matrix/by-employee?year=2026",
+        "explain": "<strong>Trái tim phân hệ Báo cáo của Thông (cập nhật <code>fc218b4</code>):</strong> (1) Tách <code>_dashboard_stats</code> &amp; thêm <code>GET /reports/branch-dashboard-stats</code> (<code>STORE_MANAGER</code>, <code>branch_only=True</code>); (2) <code>LEFT JOIN LATERAL</code> lấy 1 hợp đồng ưu tiên; (3) Tính <strong>TCOW = Gross + 23.5% DN đóng</strong> &amp; cảnh báo ≥ 95%; (4) <code>get_headcount_trend</code> tối ưu thành 1 câu SQL CTE (<code>generate_series</code> + <code>FILTER</code>) hết N+1; (5) 3 API Ma trận Quý/Năm.",
+        "code": "# backend/app/api/v1/endpoints/reports.py (L36–L88, L710–L920, L1239–L1285)\n# 1. Endpoint Dashboard riêng cho Cửa hàng trưởng (commit fc218b4)\n@router.get(\"/branch-dashboard-stats\")\nasync def get_branch_dashboard_stats(\n    period: Optional[str] = Query(None),\n    current_user: dict = Depends(require_strict_roles([\"STORE_MANAGER\"])),\n    db: AsyncSession = Depends(get_db),\n):\n    return await _dashboard_stats(period, None, current_user, db, branch_only=True)\n\n# 2. Server-side Data Scoping & LEFT JOIN LATERAL hợp đồng ưu tiên (ACTIVE -> TERMINATED)\nif \"STORE_MANAGER\" in user_roles and not any(r in (\"DIRECTOR\", \"HR_MANAGER\") for r in user_roles):\n    store_id = current_user.get(\"store_id\")  # Luôn ghi đè từ DB/JWT, không tin URL client!\n\n# 3. Single-query CTE cho get_headcount_trend (bỏ vòng lặp N+1 từng tháng)\nWITH bounds AS (...),\nmonths AS (SELECT generate_series(min_m, max_m, interval '1 month')::date AS month_start FROM bounds)\nSELECT to_char(m.month_start, 'YYYY-MM') AS period,\n       count(*) FILTER (WHERE e.join_date >= m.month_start AND ...) AS hired,\n       count(*) FILTER (WHERE e.termination_date >= m.month_start AND ...) AS resigned,\n       count(*) FILTER (WHERE e.join_date <= month_end AND ...) AS active_total\nFROM months m LEFT JOIN employees e ON true GROUP BY m.month_start ORDER BY m.month_start\n\n# 4. Tính TCOW = Gross + 23.5% DN đóng (17.5% BHXH + 3% BHYT + 1% BHTN + 2% KPCĐ) & 3 API /matrix/*",
         "zone": 5
       },
       {
         "id": "excel_exporter.py",
         "title": "excel_exporter.py",
         "tag": "EXCEL EXPORT",
-        "path": "backend/app/core/excel_exporter.py (L6–L422)",
-        "explain": "<strong>Xuất Excel chuyên nghiệp bằng OpenPyXL:</strong> Hỗ trợ xuất 1 sheet (<code>create_styled_excel</code>) và đa sheet (<code>create_multisheet_excel</code>: 4 sheet cho Overview, 2 sheet cho TCOW), tự căn độ rộng cột chống <code>###</code>, freeze panes, zebra striping, format tiền <code>#,##0 \"đ\"</code>, dòng Tổng cộng viền kép, và sheet ẩn <code>_TZ_META</code>.",
-        "code": "# backend/app/core/excel_exporter.py (L239–L422)\ndef create_multisheet_excel(sheets: List[Dict[str, Any]], company_name: Optional[str] = None) -> io.BytesIO:\n    wb = Workbook()\n    for s in sheets:\n        ws = wb.create_sheet(title=s[\"sheet_name\"][:30])\n        # Header công ty, tiêu đề in hoa, bảng dữ liệu Zebra striping\n        # Định dạng tiền tệ: cell.number_format = '#,##0 \"đ\"'\n        # Dòng TỔNG CỘNG với DOUBLE_BOTTOM_BORDER\n        # Freeze Panes (ws.freeze_panes = \"C6\") & Auto-fit column widths (13..48)\n    output = io.BytesIO()\n    wb.save(output)\n    output.seek(0)\n    return output",
+        "path": "backend/app/core/excel_exporter.py (L6–L422 • Commit 944d3c4)",
+        "explain": "<strong>Xuất Excel chuyên nghiệp bằng OpenPyXL:</strong> Hỗ trợ xuất 1 sheet (<code>create_styled_excel</code>) và đa sheet (<code>create_multisheet_excel</code>), auto-fit độ rộng cột, freeze panes, format <code>#,##0 \"đ\"</code>, tổng cộng viền kép. Cập nhật <code>944d3c4</code> bổ sung <code>editable_keys</code> (<code>EDITABLE_HEADER_FILL</code>), <code>protect_readonly</code> (khóa ô readonly bằng <code>ws.protection.sheet = True</code>) và sheet metadata <code>_TZ_META</code> (<code>veryHidden</code>).",
+        "code": "# backend/app/core/excel_exporter.py (L46–L230 & L239–L422)\ndef create_styled_excel(..., sheet_name=\"Báo cáo\", editable_keys=None, protect_readonly=False, ...):\n    # Hỗ trợ xuất template Export -> Sửa -> Import:\n    # - Cột thuộc editable_keys tô màu EDITABLE_HEADER_FILL & Protection(locked=False)\n    # - protect_readonly=True: khóa toàn bộ ô chỉ đọc & bật ws.protection.sheet = True\n    # - Ghi metadata kiểm tra toàn vẹn vào sheet \"_TZ_META\" (sheet_state = \"veryHidden\")\n\ndef create_multisheet_excel(sheets: List[Dict[str, Any]], company_name: Optional[str] = None) -> io.BytesIO:\n    wb = Workbook()\n    for s in sheets:\n        ws = wb.create_sheet(title=s[\"sheet_name\"][:30])\n        # Header công ty, tiêu đề in hoa, format '#,##0 \"đ\"', DOUBLE_BOTTOM_BORDER & freeze_panes\n    output = io.BytesIO()\n    wb.save(output)\n    output.seek(0)\n    return output",
         "zone": 5
       },
       {
@@ -211,17 +211,17 @@ window.RPG_COURSES = [
         "id": "ReportsPage.tsx",
         "title": "ReportsPage.tsx",
         "tag": "FRONTEND UI",
-        "path": "frontend-web/src/pages/ReportsPage.tsx (3.364 dòng • 4 Tabs + Main-Subform)",
-        "explain": "<strong>Màn hình điều hành trọng điểm (Yêu cầu #4 Main-Subform &amp; #6 Thống kê Quý/Tháng/Năm):</strong> Gồm 4 Tab (<code>demographics</code>, <code>payroll</code>, <code>attendance</code>, <code>matrix</code>), biểu đồ Recharts, panel <strong>Subform trượt ngang</strong> giữ nguyên ngữ cảnh Master bên trái, cache RAM <code>payrollsCacheRef</code> mở Subform 0ms, tích hợp lọc nâng cao &amp; xuất CSV/Excel/In A4.",
-        "code": "// frontend-web/src/pages/ReportsPage.tsx (L66, L358–L425)\ntype ReportTab = 'demographics' | 'payroll' | 'attendance' | 'matrix'\n\nexport function ReportsPage({ user }: ReportsPageProps) {\n  const [activeTab, setActiveTab] = useState<ReportTab>('demographics')\n\n  // State kiến trúc Main - Subform (Master - Detail side-by-side)\n  const [isSubformOpen, setIsSubformOpen] = useState<boolean>(false)\n  const [subformConfig, setSubformConfig] = useState<SubformConfig>({ ... })\n  const [subformConditions, setSubformConditions] = useState<SearchCondition[]>([])\n  const [subformMatchMode, setSubformMatchMode] = useState<'AND' | 'OR'>('AND')\n\n  // State Tab 4: 3 Ma trận thống kê 2 chiều Quý/Năm\n  const [matrixYear, setMatrixYear] = useState<number>(() => new Date().getFullYear())\n  const [matrixViewMode, setMatrixViewMode] = useState<'payroll' | 'store' | 'employee'>('payroll')\n\n  // Mở Subform trượt ngang khi click vào Biểu đồ / Chi nhánh / Ô Ma trận Quý-Năm\n  const openSubform = (config) => {\n    setSubformConfig(config)\n    setSubformConditions([])\n    setIsSubformOpen(true)\n  }\n}",
+        "path": "frontend-web/src/pages/ReportsPage.tsx (3.364 dòng • Commit fc218b4)",
+        "explain": "<strong>Màn hình điều hành trọng điểm (4 Tabs + Main-Subform + Lazy-Load theo Tab):</strong> Từ commit <code>fc218b4</code>, bỏ cache/prefetch toàn cục cũ; dùng <code>scope</code> memoized theo <code>[period, selectedStoreId, user?.user_id]</code> và <code>loadReports</code> chỉ tải endpoint của <code>activeTab</code> đang mở (giữ gọn cho pool 3 slot DB). Vẫn giữ RAM cache <code>payrollsCacheRef</code> mở Subform 0ms, <code>isChartAnimated</code> (900ms) và <code>CHART_COLORS</code> dùng CSS vars.",
+        "code": "// frontend-web/src/pages/ReportsPage.tsx (L661–L794 — Commit fc218b4)\nconst scope = useMemo(\n  () => ({ values: {} as Partial<ReportsData> }),\n  [period, selectedStoreId, user?.user_id],\n)\n\nuseEffect(() => {\n  let live = true\n  const load = async <K extends keyof ReportsData>(key: K, fetchData: () => Promise<ReportsData[K]>, fallback: ReportsData[K]) => {\n    if (key in scope.values) return // Đã tải trong scope hiện tại -> bỏ qua!\n    ...\n  }\n  if (activeTab === 'demographics') { /* load monthlyStatusFull, demographics, headcountTrend */ }\n  if (activeTab === 'payroll')      { /* load payrollTrend */ }\n  if (activeTab === 'attendance' || isPrintModalOpen) { /* load leaveSummary */ }\n  return () => { live = false }\n}, [activeTab, isPrintModalOpen, period, scope, selectedStoreId])",
         "zone": 5
       },
       {
         "id": "AdvancedSearchModal.tsx",
         "title": "AdvancedSearchModal.tsx",
         "tag": "QUERY BUILDER",
-        "path": "frontend-web/src/components/common/AdvancedSearchModal.tsx (L93–L182)",
-        "explain": "<strong>Động cơ Tìm kiếm nâng cao (Yêu cầu #5 của cô):</strong> Hỗ trợ 4 kiểu dữ liệu (<code>number</code>, <code>date</code>, <code>string</code>, <code>select</code>), 10 toán tử quan hệ (<code>=, !=, &gt;, &lt;, &gt;=, &lt;=, CONTAINS...</code>), cờ phủ định <code>isNot</code> (NOT) và nối logic <code>AND / OR</code> từ trái sang phải.",
+        "path": "frontend-web/src/components/common/AdvancedSearchModal.tsx (L1, L93–L182)",
+        "explain": "<strong>Động cơ Tìm kiếm nâng cao (Yêu cầu #5 của cô):</strong> Hỗ trợ 4 kiểu dữ liệu (<code>number</code>, <code>date</code> — nâng cấp dùng <code>&lt;DatePicker editable /&gt;</code> từ <code>0813ceb</code>, <code>string</code>, <code>select</code>), 10 toán tử quan hệ (<code>=, !=, &gt;, &lt;, &gt;=, &lt;=, CONTAINS...</code>), cờ phủ định <code>isNot</code> (NOT) và nối logic <code>AND / OR</code> từ trái sang phải.",
         "code": "// frontend-web/src/components/common/AdvancedSearchModal.tsx (L93–L182)\nexport function evaluateAdvancedSearch<T>(item: T, conditions: SearchCondition[], fieldsConfig: SearchFieldConfig[]): boolean {\n  const valid = conditions.filter(c => String(c.value ?? '').trim() !== '');\n  if (!valid.length) return true;\n  const fieldMap = new Map(fieldsConfig.map(f => [f.key, f]));\n\n  const evaluateSingle = (cond: SearchCondition): boolean => {\n    const type = fieldMap.get(cond.fieldKey)?.type || 'string';\n    const rawVal = (item as any)[cond.fieldKey];\n    let res = false;\n    if (type === 'number') {\n      const a = Number(rawVal), b = Number(cond.value);\n      res = cond.operator === '>' ? a > b : cond.operator === '>=' ? a >= b\n          : cond.operator === '<' ? a < b : cond.operator === '<=' ? a <= b\n          : cond.operator === '!=' ? a !== b : a === b;\n    } else { /* date / string CONTAINS, STARTS_WITH... */ }\n    return cond.isNot ? !res : res; // Phép toán NOT phủ định\n  };\n\n  let finalResult = evaluateSingle(valid[0]);\n  for (let i = 1; i < valid.length; i++) {\n    const cur = evaluateSingle(valid[i]);\n    finalResult = valid[i].logic === 'OR' ? (finalResult || cur) : (finalResult && cur);\n  }\n  return finalResult;\n}",
         "zone": 5
       },
@@ -273,10 +273,10 @@ window.RPG_COURSES = [
       {
         "id": "Sidebar_Topbar",
         "title": "Sidebar & Topbar.tsx",
-        "tag": "LAYOUT & PREFETCH",
-        "path": "frontend-web/src/components/layout/Sidebar.tsx & Topbar.tsx (Commit 1ce044a)",
-        "explain": "<strong>Tối ưu hiệu năng &amp; UX giao diện điều hướng:</strong> (1) Hiển thị Avatar đồng bộ tức thì từ <code>AuthContext</code>; (2) Kỹ thuật <strong>Hover / Focus Prefetch</strong> trong <code>Sidebar.tsx</code>: ngay khi người dùng rê chuột vào mục <code>/reports</code>, hệ thống gọi trước <code>prefetchReportsOverview()</code> tải sẵn dữ liệu giúp trang Báo cáo hiện gần như tức thì!",
-        "code": "// frontend-web/src/components/layout/Sidebar.tsx (Commit 1ce044a)\n<div\n  className={`nav-item ${isActive ? 'active' : ''}`}\n  onClick={() => handleNavigate(item.path)}\n  onMouseEnter={() => {\n    if (item.path === '/reports') prefetchReportsOverview() // Tải trước dữ liệu khi di chuột!\n  }}\n  onFocus={() => {\n    if (item.path === '/reports') prefetchReportsOverview()\n  }}\n>\n  {item.label}\n</div>",
+        "tag": "LAYOUT & NAVIGATION",
+        "path": "frontend-web/src/components/layout/Sidebar.tsx & Topbar.tsx (Commit fc218b4)",
+        "explain": "<strong>Kiến trúc điều hướng phân quyền &amp; đồng bộ hồ sơ tức thì:</strong> (1) Menu được tạo động theo vai trò qua <code>navigationForUser(user)</code> và ghi nhớ bằng <code>userKey</code> trong <code>useMemo</code>; (2) Avatar &amp; họ tên đọc từ <code>AuthContext</code> nên khi upload ảnh mới ở <code>AccountPage</code> sẽ cập nhật ngay; (3) Sau commit <code>fc218b4</code>, bỏ hover-prefetch cũ ở Sidebar để trang <code>ReportsPage.tsx</code> tự lazy-load gọn theo từng Tab.",
+        "code": "// frontend-web/src/components/layout/Sidebar.tsx (L33–L35 & L196–L222)\nconst userKey = `${user?.user_id || ''}-${(user?.roles || []).join(',')}-${user?.employee_id || ''}-${user?.store_id || ''}`\nconst navItems = useMemo<NavItemConfig[]>(() => navigationForUser(user), [userKey])\n\n// Mục menu điều hướng chuẩn Accessibility (aria-current & Enter/Space):\n<div\n  key={item.id}\n  className={`nav-item ${isActive ? 'active' : ''}`}\n  onClick={() => handleNavigate(item.path)}\n  onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') handleNavigate(item.path) }}\n  role=\"link\" tabIndex={0}\n  aria-current={location.pathname === item.path ? 'page' : undefined}\n>\n  {Icons[item.icon]}\n  {!collapsed && <span className=\"nav-item-label\">{item.label}</span>}\n</div>",
         "zone": 1
       },
       {
@@ -814,7 +814,7 @@ window.RPG_COURSES = [
           "#............F....................F..........F.................#",
           "#..............................................................#",
           "#..............................................................#",
-          "#..L...........L........L.........L..........L........L.....L..#",
+          "#..L.........L..........L.........L..........L........L.....L..#",
           "#..==========================================================..#",
           "#...............==........==........==.......==................#",
           "#.F.............==........==........==.......==.......F........#",
@@ -902,14 +902,14 @@ window.RPG_COURSES = [
           {
             "kind": "ferris_wheel",
             "x": 4,
-            "y": 2,
+            "y": 3,
             "w": 8,
             "h": 8
           },
           {
             "kind": "pirate_ship",
             "x": 15,
-            "y": 3,
+            "y": 5,
             "w": 6,
             "h": 5
           },
@@ -930,7 +930,7 @@ window.RPG_COURSES = [
           {
             "kind": "drop_tower",
             "x": 48,
-            "y": 2,
+            "y": 3,
             "w": 4,
             "h": 7
           },
@@ -1731,6 +1731,20 @@ window.RPG_COURSES = [
               "ans": 0,
               "exp": "Xuất sắc! Đây là bằng chứng sống động cho kiến trúc phân tầng sạch ở phía Presentation!",
               "coach": "Khi cô hỏi về luồng gọi API ở Frontend, tuyệt đối không nói chung chung! Phải chỉ thẳng vào <code>api.ts</code>: tập trung <code>VITE_API_URL</code>, tự gắn header <code>Authorization: Bearer</code>, xử lý lỗi thống nhất và có <code>getBlob()</code> để tải Excel an toàn không lộ token trên URL!"
+            },
+            {
+              "id": "w1_7",
+              "type": "quiz",
+              "q": "Trong config.py (cập nhật 6f1e241), decorator @field_validator(\"LLM_MODEL\", \"EMBEDDING_MODEL\") làm nhiệm vụ gì?",
+              "opts": [
+                "Mã hóa tên mô hình AI bằng Bcrypt trước khi gửi sang máy chủ PostgreSQL",
+                "Tự động chuẩn hóa tên model qua normalize_ai_model(value) cùng cấu hình LLM_TEMPERATURE khi nạp Settings",
+                "Xóa sạch biến môi trường LLM_MODEL nếu giá trị LLM_TEMPERATURE bằng 0.0",
+                "Chuyển đổi định dạng chuỗi kết nối DATABASE_URL từ đồng bộ psycopg2 sang bất đồng bộ asyncpg"
+              ],
+              "ans": 1,
+              "exp": "Chính xác! config.py kết hợp require_security_configuration (fail-fast) và validate_ai_model() giúp cấu hình luôn sạch và an toàn ngay lúc khởi động!",
+              "coach": "Nhớ 2 nhóm validator trong <code>config.py</code>: nhóm 1 chặn trống <code>DATABASE_URL</code>, <code>SYNC_DATABASE_URL</code>, <code>JWT_SECRET_KEY</code>; nhóm 2 (<code>6f1e241</code>) gọi <code>normalize_ai_model()</code> cho <code>LLM_MODEL</code>, <code>EMBEDDING_MODEL</code> kèm <code>LLM_TEMPERATURE</code>!"
             }
           ]
         },
@@ -2501,6 +2515,20 @@ window.RPG_COURSES = [
               "ans": 1,
               "exp": "Chuẩn React Context flow! Kết nối mượt giữa AccountPage.tsx → AuthContext.tsx → Topbar/Sidebar!",
               "coach": "Hãy nhớ luồng cập nhật real-time bạn đã code trong <code>AuthContext.tsx</code> và <code>AccountPage.tsx</code>: sau khi upload avatar lên <code>auth.py</code> thành công, Frontend gọi <code>refreshUser()</code> để lấy lại profile từ <code>/auth/me</code>, nhờ đó <code>Topbar.tsx</code> & <code>Sidebar.tsx</code> đổi ảnh ngay lập tức không cần reload!"
+            },
+            {
+              "id": "w3_7",
+              "type": "quiz",
+              "q": "Trong reports.py (commit fc218b4), vì sao tách riêng endpoint GET /api/v1/reports/branch-dashboard-stats cho Cửa hàng trưởng?",
+              "opts": [
+                "Để chỉ STORE_MANAGER (qua require_strict_roles) được gọi, ép branch_only=True lấy store_id của chính user và đếm đúng chi nhánh đó",
+                "Vì trình duyệt Chrome không cho phép STORE_MANAGER gửi request GET đến đường dẫn /reports/dashboard-stats",
+                "Để cho phép STORE_MANAGER tùy ý truyền store_id của chi nhánh khác lên URL xem đối chiếu doanh thu",
+                "Vì endpoint này trả về định dạng tệp nhị phân Excel thay vì đối tượng JSON như dashboard-stats"
+              ],
+              "ans": 0,
+              "exp": "Chuẩn bảo mật phân quyền chi nhánh! Không bao giờ để STORE_MANAGER đọc nhầm tổng số cửa hàng hay số liệu chi nhánh khác!",
+              "coach": "Mở đầu file <code>reports.py</code> sẽ thấy <code>_dashboard_stats(..., branch_only=False)</code> dùng chung cho <code>/dashboard-stats</code> (<code>DIRECTOR</code>, <code>HR_MANAGER</code>) và <code>/branch-dashboard-stats</code> (<code>require_strict_roles([\"STORE_MANAGER\"])</code>, <code>branch_only=True</code>)!"
             }
           ]
         },
@@ -2893,6 +2921,34 @@ window.RPG_COURSES = [
               "ans": 1,
               "exp": "Chuẩn hiệu năng thực tế! Kết hợp phân trang ở audit_logs.py giúp trang quản trị luôn mượt mà.",
               "coach": "Nhớ phân biệt rõ: bảng <code>users</code> ít dòng nên lọc nhanh client-side bằng <code>useMemo</code> ở <code>UserAccessPage.tsx</code>, còn <code>audit_logs.py</code> tăng trưởng liên tục theo thời gian nên bắt buộc dùng phân trang & lọc phía Server!"
+            },
+            {
+              "id": "w4_7",
+              "type": "quiz",
+              "q": "Biến overlayMouseDownTargetRef trong UserAccessPage.tsx (commit 2e02759) giải quyết lỗi UX nào khi thao tác trên Modal Thêm/Sửa user?",
+              "opts": [
+                "Ngăn modal tự đóng nhầm khi người dùng nhấn bôi đen chữ bên trong form rồi vô tình thả chuột ra ngoài vùng backdrop",
+                "Tự động lưu nháp tên đăng nhập và mật khẩu vào sessionStorage mỗi khi người dùng nhấn phím Escape",
+                "Chặn trình duyệt tự động điền mật khẩu đã lưu từ các trang web khác vào ô xác nhận mật khẩu",
+                "Khóa hoàn toàn con lăn cuộn trang của bảng danh sách tài khoản trong lúc đang gọi API xóa user"
+              ],
+              "ans": 0,
+              "exp": "Chi tiết UX cực tinh tế! Chỉ đóng modal khi CẢ mousedown VÀ click đều diễn ra trực tiếp trên chính modal-overlay (cùng với phím Escape)!",
+              "coach": "Khi cô hỏi về trải nghiệm giao diện modal ở <code>UserAccessPage.tsx</code>, nêu 3 điểm mới: xác nhận <code>confirmPassword</code> + nút mắt ẩn/hiện, phím <code>Escape</code> đóng nhanh, và <code>overlayMouseDownTargetRef</code> chống đóng nhầm khi bôi đen chữ!"
+            },
+            {
+              "id": "w4_8",
+              "type": "quiz",
+              "q": "Ở audit_logs.py và AdvancedSearchModal.tsx (commit 0813ceb), kiểu dữ liệu và bộ chọn ngày được nâng cấp thế nào?",
+              "opts": [
+                "audit_logs.py đổi start_date/end_date thành Optional[date] để validate ngay ở FastAPI; Frontend thay <input type=\"date\"> bằng <DatePicker editable />",
+                "Bỏ hoàn toàn bộ lọc ngày trong audit_logs.py và chỉ cho phép tìm theo username dạng chuỗi tự do",
+                "Lưu trường ngày lọc dưới dạng số nguyên Unix timestamp tính bằng mili-giây trong câu SQL",
+                "Dùng ô text tự gõ định dạng MM-DD-YYYY mà không qua kiểm tra kiểu Pydantic ở tầng API"
+              ],
+              "ans": 0,
+              "exp": "Chuẩn đồng bộ Backend-Frontend! Optional[date] chặn chuỗi ngày lỗi ngay ở tầng validation trước khi chạm vào SQL.",
+              "coach": "Kiểm tra lại dòng 1 của <code>AdvancedSearchModal.tsx</code> (import <code>DatePicker</code>) và chữ ký hàm <code>get_audit_logs</code> trong <code>audit_logs.py</code> (<code>start_date: Optional[date]</code>, <code>end_date: Optional[date]</code>)!"
             }
           ]
         },
@@ -3273,6 +3329,34 @@ window.RPG_COURSES = [
               "ans": 1,
               "exp": "Chuẩn yêu cầu #5 của cô! Có cả AND, OR, NOT và phép so sánh > / >= đánh giá tuần tự bằng reduce().",
               "coach": "Nhớ kiểm tra lại <code>AdvancedSearchModal.tsx</code>! Khi cô kiểm tra Yêu cầu #5, bạn phải demo tạo ít nhất 2 dòng điều kiện nối bằng <code>AND/OR</code>, bật công tắc <code>NOT</code> và chọn phép so sánh <code>&gt;</code> hoặc <code>&gt;=</code> ngay trên Subform của <code>ReportsPage.tsx</code>!"
+            },
+            {
+              "id": "w5_7",
+              "type": "quiz",
+              "q": "Trong reports.py (commit fc218b4), hàm get_headcount_trend() đã được viết lại tối ưu hiệu năng so với vòng lặp N tháng trước đây như thế nào?",
+              "opts": [
+                "Chuyển từ vòng lặp N+1 câu truy vấn từng tháng sang 1 câu SQL CTE duy nhất dùng generate_series và count(*) FILTER (WHERE ...)",
+                "Tách mỗi tháng thành 3 kết nối AsyncSession chạy song song nhằm ép mở toàn bộ giới hạn kết nối của pooler",
+                "Lưu tĩnh kết quả biến động nhân sự vào một tệp JSON trên ổ đĩa rồi trả trực tiếp không cần truy vấn DB",
+                "Chỉ tính toán quân số ở Frontend bằng cách tải toàn bộ bảng employees rồi nhóm theo tháng bằng JavaScript"
+              ],
+              "ans": 0,
+              "exp": "Đỉnh cao tối ưu SQL! Chỉ đúng 1 round-trip database với generate_series + count(*) FILTER (WHERE ...) cho toàn bộ chuỗi 6–24 tháng!",
+              "coach": "Mở ngay <code>get_headcount_trend</code> trong <code>reports.py</code>! Cú pháp CTE <code>WITH bounds AS (...), months AS (SELECT generate_series(...)) ... count(*) FILTER (WHERE ...)</code> dẹp sạch lỗi N+1 query!"
+            },
+            {
+              "id": "w5_8",
+              "type": "quiz",
+              "q": "Trên ReportsPage.tsx hiện tại (commit fc218b4), dữ liệu báo cáo được tải như thế nào để tránh quá tải Supabase pool 3 kết nối?",
+              "opts": [
+                "Tải trước toàn bộ 8 API ngay khi người dùng rê chuột vào Sidebar rồi lưu vào biến Map toàn cục reportsPageDataCache",
+                "Lazy-load theo Tab qua đối tượng scope (useMemo theo period, selectedStoreId, user_id), bỏ prefetch ở Sidebar và giữ payrollsCacheRef 0ms",
+                "Chỉ tải dữ liệu khi người dùng nhấn F5 tải lại trang, tắt hoàn toàn bộ lọc chuyển kỳ lương theo tháng",
+                "Gửi định kỳ request GET lại tất cả 4 tab mỗi 5 giây một lần bằng setInterval để làm mới biểu đồ"
+              ],
+              "ans": 1,
+              "exp": "Chính xác tuyệt đối! Nhờ bỏ prefetch/cache toàn cục cũ và chuyển sang lazy-load theo Tab (activeTab) bằng scope, số truy vấn đồng thời giảm mạnh mà Subform vẫn mở 0ms!",
+              "coach": "Cẩn thận câu gài này! Phiên bản LIVE từ <code>fc218b4</code> đã XÓA <code>prefetchReportsOverview</code> ở Sidebar và chuyển <code>ReportsPage.tsx</code> sang <strong>lazy-load theo Tab qua <code>scope</code></strong> (chỉ giữ <code>payrollsCacheRef</code> + khóa animation 900ms <code>isChartAnimated</code> + CSS vars <code>CHART_COLORS</code>)!"
             }
           ]
         },
@@ -3632,6 +3716,20 @@ window.RPG_COURSES = [
               "ans": 1,
               "exp": "Quá chuẩn kỷ luật phòng thi! DB Local + môi trường chạy mượt + mở sẵn file code là chìa khóa bình tĩnh!",
               "coach": "Cô đã dặn rất gắt trong nội quy: bắt buộc tải & chạy sẵn <strong>DB Local</strong> trước ở nhà! Mất mạng hay lỗi Supabase giữa phòng chấm mà không có DB Local là mất luôn cơ hội demo!"
+            },
+            {
+              "id": "w6_7",
+              "type": "quiz",
+              "q": "Trong excel_exporter.py (commit 944d3c4), bộ tham số editable_keys, protect_readonly và sheet _TZ_META hỗ trợ nghiệp vụ gì?",
+              "opts": [
+                "Tự động dịch toàn bộ tiêu đề cột từ tiếng Việt sang tiếng Anh bằng OpenPyXL trước khi tải file về",
+                "Xuất file mẫu có thể Import lại: khóa ô chỉ đọc (ws.protection.sheet=True), tô nổi cột editable_keys và lưu metadata vào sheet _TZ_META ở trạng thái veryHidden",
+                "Nén toàn bộ workbook .xlsx thành tệp PDF khổ A4 và gắn mật khẩu mở tệp bằng mã nhân viên",
+                "Ẩn toàn bộ cột số tiền lương thực nhận trên Excel để người dùng chỉ nhìn thấy biểu đồ cột"
+              ],
+              "ans": 1,
+              "exp": "Xuất sắc! Bảo vệ toàn vẹn mẫu Export → Sửa → Import chống sửa nhầm mã NV hoặc cột hệ thống bằng sheet protection + _TZ_META (veryHidden)!",
+              "coach": "Mở nửa đầu <code>excel_exporter.py</code> xem hàm <code>create_styled_excel</code>: có thêm <code>sheet_name</code>, <code>editable_keys</code> (<code>EDITABLE_HEADER_FILL</code>), <code>protect_readonly</code> và sheet metadata <code>_TZ_META</code> đặt <code>sheet_state = \"veryHidden\"</code>!"
             }
           ]
         },
@@ -4330,7 +4428,7 @@ window.RPG_COURSES = [
           "#............F....................F..........F.................#",
           "#..............................................................#",
           "#..............................................................#",
-          "#..L...........L........L.........L..........L........L.....L..#",
+          "#..L.........L..........L.........L..........L........L.....L..#",
           "#..==========================================================..#",
           "#...............==........==........==.......==................#",
           "#.F.............==........==........==.......==.......F........#",
@@ -4418,14 +4516,14 @@ window.RPG_COURSES = [
           {
             "kind": "ferris_wheel",
             "x": 4,
-            "y": 2,
+            "y": 3,
             "w": 8,
             "h": 8
           },
           {
             "kind": "pirate_ship",
             "x": 15,
-            "y": 3,
+            "y": 5,
             "w": 6,
             "h": 5
           },
@@ -4446,7 +4544,7 @@ window.RPG_COURSES = [
           {
             "kind": "drop_tower",
             "x": 48,
-            "y": 2,
+            "y": 3,
             "w": 4,
             "h": 7
           },
@@ -7693,7 +7791,7 @@ window.RPG_COURSES = [
           "#............F....................F..........F.................#",
           "#..............................................................#",
           "#..............................................................#",
-          "#..L...........L........L.........L..........L........L.....L..#",
+          "#..L.........L..........L.........L..........L........L.....L..#",
           "#..==========================================================..#",
           "#...............==........==........==.......==................#",
           "#.F.............==........==........==.......==.......F........#",
@@ -7781,14 +7879,14 @@ window.RPG_COURSES = [
           {
             "kind": "ferris_wheel",
             "x": 4,
-            "y": 2,
+            "y": 3,
             "w": 8,
             "h": 8
           },
           {
             "kind": "pirate_ship",
             "x": 15,
-            "y": 3,
+            "y": 5,
             "w": 6,
             "h": 5
           },
@@ -7809,7 +7907,7 @@ window.RPG_COURSES = [
           {
             "kind": "drop_tower",
             "x": 48,
-            "y": 2,
+            "y": 3,
             "w": 4,
             "h": 7
           },
@@ -11056,7 +11154,7 @@ window.RPG_COURSES = [
           "#............F....................F..........F.................#",
           "#..............................................................#",
           "#..............................................................#",
-          "#..L...........L........L.........L..........L........L.....L..#",
+          "#..L.........L..........L.........L..........L........L.....L..#",
           "#..==========================================================..#",
           "#...............==........==........==.......==................#",
           "#.F.............==........==........==.......==.......F........#",
@@ -11144,14 +11242,14 @@ window.RPG_COURSES = [
           {
             "kind": "ferris_wheel",
             "x": 4,
-            "y": 2,
+            "y": 3,
             "w": 8,
             "h": 8
           },
           {
             "kind": "pirate_ship",
             "x": 15,
-            "y": 3,
+            "y": 5,
             "w": 6,
             "h": 5
           },
@@ -11172,7 +11270,7 @@ window.RPG_COURSES = [
           {
             "kind": "drop_tower",
             "x": 48,
-            "y": 2,
+            "y": 3,
             "w": 4,
             "h": 7
           },

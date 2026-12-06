@@ -581,18 +581,18 @@ if user_id == current_user["user_id"] and "ADMIN" not in new_role_codes:
     # 3. Hash mật khẩu bằng Bcrypt -> INSERT users RETURNING -> INSERT user_roles -> record_audit_log()`
     },
     audit_logs_pagination: {
-      title: 'GET /api/v1/audit-logs — Lọc động & Phân trang Server-side',
+      title: 'GET /api/v1/audit-logs — Lọc Optional[date] & Phân trang Server-side',
       file: 'backend/app/api/v1/endpoints/audit_logs.py',
-      lines: 'L34–L92',
+      lines: 'L34–L92 (Commit 0813ceb)',
       lang: 'Python',
       docId: 'audit_logs.py',
-      highlight: ['page: int = Query(1', 'LIMIT :limit OFFSET :offset', 'COUNT(*)'],
+      highlight: ['Optional[date]', 'page: int = Query(1', 'LIMIT :limit OFFSET :offset', 'COUNT(*)'],
       code: `@router.get("", response_model=AuditLogResponse)
 async def get_audit_logs(
     page: int = Query(1, ge=1),
     page_size: Optional[int] = Query(None, ge=1, le=200),
     action: Optional[str] = None, entity_name: Optional[str] = None,
-    start_date: Optional[str] = None, end_date: Optional[str] = None,
+    start_date: Optional[date] = None, end_date: Optional[date] = None,
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(require_roles(["ADMIN"]))
 ):
@@ -784,6 +784,98 @@ if filter_store_id:
         elif unit > 0: res.append(DIGIT_NAMES[unit])
     ...
 # Dùng để in dòng "Bằng chữ: Một tỷ hai trăm triệu đồng chẵn./." trên Phiếu lương & Hợp đồng PDF`
+    },
+    headcount_trend_cte: {
+      title: 'get_headcount_trend — 1 Câu SQL CTE (generate_series + FILTER)',
+      file: 'backend/app/api/v1/endpoints/reports.py',
+      lines: 'L1239–L1285 (Commit fc218b4)',
+      lang: 'SQL',
+      docId: 'reports.py',
+      highlight: ['generate_series', 'count(*) FILTER', 'LEFT JOIN employees e ON true'],
+      code: `WITH bounds AS (
+  SELECT date_trunc('month', CURRENT_DATE)::date AS max_m,
+         (date_trunc('month', CURRENT_DATE) - ((:months - 1) || ' months')::interval)::date AS min_m
+),
+months AS (
+  SELECT generate_series(min_m, max_m, interval '1 month')::date AS month_start,
+         (generate_series(min_m, max_m, interval '1 month')::date + interval '1 month - 1 day')::date AS month_end
+  FROM bounds
+)
+SELECT to_char(m.month_start, 'YYYY-MM') AS period,
+       count(*) FILTER (WHERE e.join_date >= m.month_start AND e.join_date <= m.month_end) AS hired,
+       count(*) FILTER (WHERE e.termination_date >= m.month_start AND e.termination_date <= m.month_end) AS resigned,
+       count(*) FILTER (WHERE e.join_date <= m.month_end AND (e.termination_date IS NULL OR e.termination_date >= m.month_start)) AS active_total
+FROM months m LEFT JOIN employees e ON true
+GROUP BY m.month_start ORDER BY m.month_start;`
+    },
+    branch_dashboard_stats: {
+      title: 'GET /branch-dashboard-stats — Scope riêng cho STORE_MANAGER',
+      file: 'backend/app/api/v1/endpoints/reports.py',
+      lines: 'L36–L88 (Commit fc218b4)',
+      lang: 'Python',
+      docId: 'reports.py',
+      highlight: ['get_branch_dashboard_stats', 'require_strict_roles(["STORE_MANAGER"])', 'branch_only=True'],
+      code: `@router.get("/dashboard-stats")
+async def get_dashboard_stats(
+    period: Optional[str] = Query(None), store_id: Optional[int] = Query(None),
+    current_user: dict = Depends(require_strict_roles(["DIRECTOR", "HR_MANAGER"])),
+    db: AsyncSession = Depends(get_db),
+):
+    return await _dashboard_stats(period, store_id, current_user, db, branch_only=False)
+
+@router.get("/branch-dashboard-stats")
+async def get_branch_dashboard_stats(
+    period: Optional[str] = Query(None),
+    current_user: dict = Depends(require_strict_roles(["STORE_MANAGER"])),
+    db: AsyncSession = Depends(get_db),
+):
+    return await _dashboard_stats(period, None, current_user, db, branch_only=True)`
+    },
+    reports_scope_lazyload: {
+      title: 'ReportsPage.tsx — Lazy-load theo Tab qua scope & cache RAM',
+      file: 'frontend-web/src/pages/ReportsPage.tsx',
+      lines: 'L661–L794 (Commit fc218b4)',
+      lang: 'TypeScript',
+      docId: 'ReportsPage.tsx',
+      highlight: ['scope', 'key in scope.values', 'activeTab'],
+      code: `const scope = useMemo(() => ({ values: {} as Partial<ReportsData> }), [period, selectedStoreId, user?.user_id])
+// Chỉ fetch endpoint thuộc activeTab hiện tại, bỏ qua nếu key đã tải trong scope.values!
+const load = async <K extends keyof ReportsData>(key: K, fetchData: () => Promise<ReportsData[K]>, fallback: ReportsData[K]) => {
+  if (key in scope.values) return
+  const value = await fetchData().catch(() => fallback)
+  if (!live) return
+  scope.values[key] = value
+  setLoaded({ scope, values: { ...scope.values } })
+}`
+    },
+    excel_protect_meta: {
+      title: 'excel_exporter.py — Bảo vệ cột Readonly & Sheet _TZ_META',
+      file: 'backend/app/core/excel_exporter.py',
+      lines: 'L46–L230 (Commit 944d3c4)',
+      lang: 'Python',
+      docId: 'excel_exporter.py',
+      highlight: ['editable_keys', 'protect_readonly', '_TZ_META', 'veryHidden'],
+      code: `def create_styled_excel(..., sheet_name="Báo cáo", editable_keys=None, protect_readonly=False, meta=None):
+    # Cột trong editable_keys được mở khóa Protection(locked=False) & tô màu EDITABLE_HEADER_FILL
+    if protect_readonly:
+        ws.protection.sheet = True  # Khóa các cột chỉ đọc chống sửa nhầm trước khi Import
+    if meta:
+        meta_ws = wb.create_sheet(title="_TZ_META")
+        meta_ws.sheet_state = "veryHidden"  # Ẩn sâu khỏi thanh sheet tab Excel`
+    },
+    config_ai_validator: {
+      title: 'config.py — LLM_TEMPERATURE & validate_ai_model',
+      file: 'backend/app/core/config.py',
+      lines: 'L91–L147 (Commit 6f1e241)',
+      lang: 'Python',
+      docId: 'config.py',
+      highlight: ['LLM_TEMPERATURE', 'validate_ai_model', 'normalize_ai_model'],
+      code: `LLM_TEMPERATURE: float = 0.0
+
+@field_validator("LLM_MODEL", "EMBEDDING_MODEL", mode="before")
+@classmethod
+def validate_ai_model(cls, value: Optional[str]) -> Optional[str]:
+    return normalize_ai_model(value)`
     },
 
     // -------------------- HẢI / BẢO / KIÊN KEY LIVE FUNCTIONS --------------------

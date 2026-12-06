@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.15.5';
+  const APP_VERSION = '0.16.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.16.0',
+      date: '06/12/2026',
+      title: '📚 Đồng Bộ SGU_HRM-Project (HEAD 39979da) & Mở Rộng Kho Câu Hỏi Vấn Đáp Nhánh Thông!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'NỘI DUNG', text: '🔄 Đồng bộ toàn bộ code mẫu & lý thuyết nhánh **Huỳnh Viễn Thông** theo mã nguồn live mới nhất: `reports.py` (`_dashboard_stats`, `/branch-dashboard-stats`, `get_headcount_trend` CTE 1-query), `ReportsPage.tsx` (lazy-load theo Tab qua `scope`), `excel_exporter.py` (`protect_readonly`, `_TZ_META`), `UserAccessPage.tsx` (`overlayMouseDownTargetRef`), `audit_logs.py` (`Optional[date]`) & `config.py` (`validate_ai_model`).' },
+        { tag: 'CÂU HỎI', text: '🧠 Bổ sung thêm câu hỏi chi tiết xuyên suốt **Zones 1–6**, **+4 bài Điền Code (Cloze)**, **+4 câu Thi Thử kèm viết code tay**, **+2 bài Tô Đen Code (Locate)** và thư viện code preview tương ứng!' }
+      ]
+    },
     {
       version: '0.15.5',
       date: '05/12/2026',
       title: '🆕 Đăng Ký Nick Mới Giờ Lưu Lên Cloud: Đăng Nhập Được Trên Mọi Trình Duyệt / Ẩn Danh / Điện Thoại!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SỬA LỖI', text: '🆕 Khi máy chủ chưa có hàm đăng ký (fn_register_player), nick mới trước đây chỉ lưu trong 1 trình duyệt nên mở tab ẩn danh hoặc điện thoại là không vào được. Giờ nick mới được tạo thẳng trên máy chủ (qua fn_claim_orphan_account) nên đăng nhập được ở mọi nơi.' }
       ]

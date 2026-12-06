@@ -1,13 +1,13 @@
 // ============================================================================
-// TECHZONE QUEST — 64 LIVE-VERIFIED "🧩 ĐIỀN CODE VÀO Ô TRỐNG" (CLOZE) BANK
-// 16 puzzles per member (Thông • Hải • Bảo • Kiên) — verified to HEAD 9feaa5d!
+// TECHZONE QUEST — 68 LIVE-VERIFIED "🧩 ĐIỀN CODE VÀO Ô TRỐNG" (CLOZE) BANK
+// 20 puzzles Thông + 16×3 (Hải • Bảo • Kiên) — verified to HEAD 39979da!
 // ============================================================================
 (function () {
   'use strict';
 
   const CLOZE_BANK = [
     // =========================================================================
-    // 📘 HUỲNH VIỄN THÔNG (thong_hrm) — 16 BÀI ĐIỀN Ô TRỐNG (Zones 1..6)
+    // 📘 HUỲNH VIỄN THÔNG (thong_hrm) — 20 BÀI ĐIỀN Ô TRỐNG (Zones 1..6)
     // =========================================================================
     {
       id: 'clz_th_1', type: 'cloze', course: 'thong_hrm', zoneId: 1,
@@ -152,6 +152,42 @@
       blanks: ['currency_to_vietnamese_words', 'ufeff'],
       hint: 'Hàm chuyển số tiền sang chữ tiếng Việt và mã Byte Order Mark (4 ký tự hex sau \\u).',
       exp: 'currency_to_vietnamese_words() in dòng "Bằng chữ:" trên phiếu A4; tiền tố \\ufeff (UTF-8 BOM) giúp Excel hiển thị đúng dấu tiếng Việt!'
+    },
+    {
+      id: 'clz_th_17', type: 'cloze', course: 'thong_hrm', zoneId: 1,
+      file: 'backend/app/core/config.py',
+      q: 'Hoàn thiện validator chuẩn hóa tên mô hình AI trong config.py (commit 6f1e241) kèm tham số LLM_TEMPERATURE:',
+      code: 'LLM_TEMPERATURE: float = 0.0\n\n@field_validator("LLM_MODEL", "EMBEDDING_MODEL", mode="before")\n@classmethod\ndef validate_ai_model(cls, value):\n    return normalize_ai_model(value)',
+      blanks: ['LLM_TEMPERATURE', 'field_validator', 'normalize_ai_model'],
+      hint: 'Thuộc tính nhiệt độ LLM mặc định 0.0, decorator Pydantic v2 và hàm chuẩn hóa tên model.',
+      exp: 'Pydantic @field_validator giúp fail-fast cho biến bảo mật và tự động chuẩn hóa tên LLM_MODEL / EMBEDDING_MODEL!'
+    },
+    {
+      id: 'clz_th_18', type: 'cloze', course: 'thong_hrm', zoneId: 4,
+      file: 'frontend-web/src/pages/UserAccessPage.tsx',
+      q: 'Điền điều kiện chống đóng nhầm Modal khi người dùng kéo chuột bôi đen chữ ra ngoài khung trong UserAccessPage.tsx:',
+      code: 'const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {\n  if (e.target === e.currentTarget && overlayMouseDownTargetRef.current === e.currentTarget) {\n    setActiveModal(null)\n  }\n  overlayMouseDownTargetRef.current = null\n}',
+      blanks: ['currentTarget', 'overlayMouseDownTargetRef', 'setActiveModal'],
+      hint: 'Đích của chính lớp nền overlay, ref ghi nhận lúc nhấn chuột xuống và hàm đóng modal.',
+      exp: 'Kiểm tra cả mousedown và click đều nằm trên chính backdrop ngăn đóng nhầm modal khi đang tô đen chữ!'
+    },
+    {
+      id: 'clz_th_19', type: 'cloze', course: 'thong_hrm', zoneId: 5,
+      file: 'backend/app/api/v1/endpoints/reports.py',
+      q: 'Hoàn thiện câu SQL CTE 1-query (hết N+1) trong get_headcount_trend (commit fc218b4):',
+      code: 'months AS (\n  SELECT generate_series(min_m, max_m, interval \'1 month\')::date AS month_start FROM bounds\n)\nSELECT count(*) FILTER (WHERE e.join_date >= m.month_start) AS hired\nFROM months m LEFT JOIN employees e ON true',
+      blanks: ['generate_series', 'FILTER', 'LEFT JOIN'],
+      hint: 'Hàm sinh chuỗi ngày theo tháng của PostgreSQL, mệnh đề đếm có điều kiện và phép nối giữ đủ các tháng.',
+      exp: 'generate_series + count(*) FILTER (...) gom toàn bộ thống kê nhiều tháng về đúng 1 lần gọi Database!'
+    },
+    {
+      id: 'clz_th_20', type: 'cloze', course: 'thong_hrm', zoneId: 6,
+      file: 'backend/app/core/excel_exporter.py',
+      q: 'Hoàn thiện cơ chế khóa ô chỉ đọc và ẩn sheet metadata _TZ_META trong create_styled_excel (commit 944d3c4):',
+      code: 'if protect_readonly:\n    ws.protection.sheet = True\nif meta:\n    meta_ws = wb.create_sheet(title="_TZ_META")\n    meta_ws.sheet_state = "veryHidden"',
+      blanks: ['protect_readonly', '_TZ_META', 'veryHidden'],
+      hint: 'Tham số bật khóa sheet, tên sheet metadata nội bộ TechZone và trạng thái ẩn sâu không mở từ tab Excel.',
+      exp: 'Sheet _TZ_META ở trạng thái veryHidden kèm ws.protection.sheet = True bảo vệ template Excel khi sửa & Import lại!'
     },
 
     // =========================================================================

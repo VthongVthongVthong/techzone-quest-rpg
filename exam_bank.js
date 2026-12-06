@@ -139,6 +139,62 @@ window.EXAM_BANK = {
         referenceCode: 'SELECT s.store_name,\n  SUM(CASE WHEN es.sale_month BETWEEN 1 AND 3 THEN es.total_revenue ELSE 0 END) AS q1,\n  SUM(CASE WHEN es.sale_month BETWEEN 4 AND 6 THEN es.total_revenue ELSE 0 END) AS q2,\n  SUM(CASE WHEN es.sale_month BETWEEN 7 AND 9 THEN es.total_revenue ELSE 0 END) AS q3,\n  SUM(CASE WHEN es.sale_month BETWEEN 10 AND 12 THEN es.total_revenue ELSE 0 END) AS q4\nFROM employee_sales es\nJOIN employees e ON e.employee_id = es.employee_id\nJOIN stores s ON s.store_id = e.store_id\nWHERE es.sale_year = :year\nGROUP BY s.store_name;'
       }
     },
+    {
+      id: 'ex_t_m3', course: 'thong_hrm', level: 'mid', topic: 'Lazy-load theo Tab & Chart Stability (ReportsPage.tsx)',
+      q: 'Vì sao phiên bản mới (fc218b4) bỏ prefetchReportsOverview cũ ở Sidebar và chuyển ReportsPage.tsx sang lazy-load theo Tab với scope? Ngoài ra giữ gì để mở Subform 0ms và không giật nhãn chart?',
+      rubric: 'Bỏ prefetch ồ ạt ở Sidebar để không dồn request làm nghẽn pool 3 kết nối DB. ReportsPage dùng scope = useMemo(() => ({ values: {} }), [period, selectedStoreId, user?.user_id]) và load(key, ...) chỉ fetch đúng tab đang mở (demographics, payroll, attendance) hoặc isPrintModalOpen. Giữ payrollsCacheRef (cache RAM 0ms cho Subform) và isChartAnimated (khóa animation sau 900ms chống giật nhãn <tspan>).',
+      keywords: ['scope', 'lazy', 'tab', 'pool', 'payrollsCacheRef', 'isChartAnimated', '900', 'prefetch'],
+      codeTask: {
+        title: 'Viết mẫu hàm load() có cache theo scope trong ReportsPage.tsx',
+        lang: 'TypeScript',
+        prompt: 'Viết hàm bất đồng bộ load(key, fetcher) (≤8 dòng): nếu key đã có trong scope.values thì return sớm; ngược lại await fetcher(), gán vào scope.values[key] và cập nhật state loaded.',
+        starter: 'const load = async (key: string, fetcher: () => Promise<any>) => {\n  // Kiểm tra key in scope.values...\n}\n',
+        rubric: 'Kiểm tra if (key in scope.values) return; const value = await fetcher(); scope.values[key] = value; setLoaded({ scope, values: { ...scope.values } }).',
+        referenceCode: 'const load = async (key: string, fetcher: () => Promise<any>) => {\n  if (key in scope.values) return;\n  const value = await fetcher();\n  scope.values[key] = value;\n  setLoaded({ scope, values: { ...scope.values } });\n};'
+      }
+    },
+    {
+      id: 'ex_t_m4', course: 'thong_hrm', level: 'mid', topic: 'UX Modal Users, Tìm Tiếng Việt & Validate Ngày',
+      q: 'Nêu các nâng cấp mới trong quản trị User & Tìm kiếm: confirmPassword + overlayMouseDownTargetRef (UserAccessPage.tsx), tìm không dấu tiếng Việt (EmployeeSearchSelect.tsx) và đồng bộ ngày lọc audit_logs?',
+      rubric: 'UserAccessPage thêm confirmPassword + nút mắt ẩn/hiện, đóng bằng Escape và overlayMouseDownTargetRef (chỉ đóng khi cả mousedown & click đều trên nền overlay). EmployeeSearchSelect dùng normalize("NFD").replace(/\\p{M}/gu, "").replace(/đ/gi, "d") + compact. audit_logs.py đổi start_date/end_date sang Optional[date] khớp <DatePicker editable /> trong AdvancedSearchModal.tsx.',
+      keywords: ['overlayMouseDownTargetRef', 'escape', 'confirmPassword', 'normalize', 'nfd', 'Optional[date]', 'DatePicker'],
+      codeTask: {
+        title: 'Viết hàm handleOverlayClick chống đóng nhầm modal',
+        lang: 'TypeScript',
+        prompt: 'Viết 2 hàm handleOverlayMouseDown và handleOverlayClick (≤8 dòng) dùng overlayMouseDownTargetRef để chỉ gọi setActiveModal(null) khi cả mousedown và click đều đúng trên e.currentTarget.',
+        starter: 'const handleOverlayMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {\n  ...\n};\n',
+        rubric: 'handleOverlayMouseDown lưu overlayMouseDownTargetRef.current = e.target; handleOverlayClick kiểm tra e.target === e.currentTarget && overlayMouseDownTargetRef.current === e.currentTarget rồi setActiveModal(null) và reset ref = null.',
+        referenceCode: 'const handleOverlayMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {\n  overlayMouseDownTargetRef.current = e.target;\n};\nconst handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {\n  if (e.target === e.currentTarget && overlayMouseDownTargetRef.current === e.currentTarget) setActiveModal(null);\n  overlayMouseDownTargetRef.current = null;\n};'
+      }
+    },
+    {
+      id: 'ex_t_h3', course: 'thong_hrm', level: 'hard', topic: 'CTE Single-Query headcount-trend & /branch-dashboard-stats',
+      q: 'Phân tích 2 cải tiến Backend trong reports.py (fc218b4): (1) Viết lại get_headcount_trend bằng 1 câu SQL CTE; (2) Tách endpoint GET /reports/branch-dashboard-stats cho STORE_MANAGER.',
+      rubric: '(1) Thay vòng lặp N tháng × nhiều query bằng 1 CTE duy nhất: generate_series sinh dãy tháng + LEFT JOIN employees ON true + count(*) FILTER (WHERE ...) tính luôn hired, resigned, active_total trong 1 round-trip. (2) _dashboard_stats(..., branch_only=True) dùng cho /branch-dashboard-stats (require_strict_roles(["STORE_MANAGER"])) ép store_id = current_user["store_id"] và đếm stores đúng chi nhánh đó.',
+      keywords: ['generate_series', 'filter', 'cte', 'n+1', 'branch-dashboard-stats', 'branch_only', 'store_manager'],
+      codeTask: {
+        title: 'Viết SQL CTE sinh dãy tháng & đếm tuyển mới bằng FILTER',
+        lang: 'SQL',
+        prompt: 'Viết câu SQL (≤9 dòng) dùng generate_series sinh 6 tháng gần nhất và count(*) FILTER đếm số nhân viên gia nhập (join_date) theo từng tháng.',
+        starter: 'WITH months AS (\n  SELECT generate_series(...)::date AS month_start\n)\nSELECT ...\n',
+        rubric: 'generate_series(date_trunc(\'month\', CURRENT_DATE) - interval \'5 months\', date_trunc(\'month\', CURRENT_DATE), interval \'1 month\'), LEFT JOIN employees e ON true, count(*) FILTER (WHERE e.join_date >= m.month_start AND e.join_date < m.month_start + interval \'1 month\'), GROUP BY m.month_start.',
+        referenceCode: "WITH months AS (\n  SELECT generate_series(date_trunc('month', CURRENT_DATE) - interval '5 months', date_trunc('month', CURRENT_DATE), interval '1 month')::date AS m_start\n)\nSELECT to_char(m.m_start, 'YYYY-MM') AS period,\n       count(*) FILTER (WHERE e.join_date >= m.m_start AND e.join_date < m.m_start + interval '1 month') AS hired\nFROM months m LEFT JOIN employees e ON true\nGROUP BY m.m_start ORDER BY m.m_start;"
+      }
+    },
+    {
+      id: 'ex_t_h4', course: 'thong_hrm', level: 'hard', topic: 'Excel Protection & Hidden _TZ_META Sheet',
+      q: 'Trong excel_exporter.py (commit 944d3c4), cơ chế xuất template Excel cho phép sửa lại và Import an toàn hoạt động như thế nào?',
+      rubric: 'create_styled_excel bổ sung editable_keys, protect_readonly và sheet ẩn _TZ_META. Các cột trong editable_keys được tô header riêng (EDITABLE_HEADER_FILL) và mở khóa (Protection(locked=False)); khi protect_readonly=True sẽ khóa các cột còn lại và bật ws.protection.sheet = True; metadata kiểm tra toàn vẹn được lưu trong sheet "_TZ_META" với sheet_state = "veryHidden".',
+      keywords: ['editable_keys', 'protect_readonly', '_tz_meta', 'veryhidden', 'protection', 'locked', 'excel_exporter'],
+      codeTask: {
+        title: 'Bật sheet protection & tạo sheet metadata _TZ_META veryHidden (OpenPyXL)',
+        lang: 'Python',
+        prompt: 'Viết đoạn code Python OpenPyXL (≤8 dòng): bật bảo vệ trang tính ws, khóa ô readonly (hoặc mở khóa cột được sửa) và tạo sheet "_TZ_META" ở trạng thái "veryHidden".',
+        starter: 'if protect_readonly:\n    ws.protection.sheet = ...\n',
+        rubric: 'Đặt ws.protection.sheet = True; dùng Protection(locked=key not in editable_keys); wb.create_sheet(title="_TZ_META"); meta_ws.sheet_state = "veryHidden".',
+        referenceCode: 'if protect_readonly:\n    ws.protection.sheet = True\nmeta_ws = wb.create_sheet(title="_TZ_META")\nmeta_ws.sheet_state = "veryHidden"\n# Trên từng ô dữ liệu: cell.protection = Protection(locked=(col_key not in editable_keys))'
+      }
+    },
 
     // ==================== HẢI (NHÂN SỰ • HỢP ĐỒNG • PHỤ LỤC • BACKUP • SELF-RAG) ====================
     {
