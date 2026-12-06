@@ -195,6 +195,20 @@ window.EXAM_BANK = {
         referenceCode: 'if protect_readonly:\n    ws.protection.sheet = True\nmeta_ws = wb.create_sheet(title="_TZ_META")\nmeta_ws.sheet_state = "veryHidden"\n# Trên từng ô dữ liệu: cell.protection = Protection(locked=(col_key not in editable_keys))'
       }
     },
+    {
+      id: 'ex_t_h5', course: 'thong_hrm', level: 'hard', topic: 'Kiểm kê Supabase LIVE & Chống "DB Lủng" (vandap.html #2)',
+      q: 'Trình bày quy mô Database LIVE trên Supabase (Bảng, Views, Triggers, FKs, Generated Columns) và chứng minh dự án không bị "lủng DB" theo tiêu chí chấm tuần 15 (vandap.html)?',
+      rubric: '59 bảng nghiệp vụ đủ PK (lưu ý dọn bảng bak tạm payroll_period_overrides_bak_20261123 trên DB local), 134 Foreign Keys, 32 UNIQUE constraints, 3 Generated Columns (employees.full_name, employee_sales.total_revenue, kpi_achievement_rate), 7 Views (v_user_active_permissions, v_attendance_photo_proof_monitor, v_payroll_period_working_days, v_overtime_verified_current...), 14 Triggers và 2 Stored Procedures.',
+      keywords: ['59', '60', '134', '7', '14', 'unique', 'generated', 'v_user_active_permissions', 'bak'],
+      codeTask: {
+        title: 'Viết SQL thống kê số nhân viên & lương Gross TB theo cửa hàng (HAVING >= 3)',
+        lang: 'SQL',
+        prompt: 'Viết câu SQL (≤8 dòng) lấy tên cửa hàng, số nhân viên ACTIVE/PROBATION và trung bình gross_income kỳ :period, chỉ giữ cửa hàng có >= 3 nhân viên.',
+        starter: 'SELECT s.store_name, COUNT(DISTINCT e.employee_id) AS staff_cnt\nFROM stores s\n',
+        rubric: 'JOIN employees (ACTIVE/PROBATION), LEFT JOIN payrolls (:period), GROUP BY s.store_id, s.store_name, HAVING COUNT(DISTINCT e.employee_id) >= 3.',
+        referenceCode: "SELECT s.store_name, COUNT(DISTINCT e.employee_id) AS staff_cnt,\n       ROUND(COALESCE(AVG(p.gross_income), 0), 0) AS avg_gross\nFROM stores s\nJOIN employees e ON e.store_id = s.store_id AND e.employment_status IN ('ACTIVE', 'PROBATION')\nLEFT JOIN payrolls p ON p.employee_id = e.employee_id AND p.salary_period = :period\nGROUP BY s.store_id, s.store_name\nHAVING COUNT(DISTINCT e.employee_id) >= 3 ORDER BY avg_gross DESC;"
+      }
+    },
 
     // ==================== HẢI (NHÂN SỰ • HỢP ĐỒNG • PHỤ LỤC • BACKUP • SELF-RAG) ====================
     {
@@ -309,6 +323,20 @@ window.EXAM_BANK = {
         referenceCode: 'def split_provider_model(raw: str) -> tuple[str, str]:\n    if "/" not in raw:\n        raise ValueError("Model phải có định dạng provider/model")\n    provider, model = raw.split("/", 1)\n    return provider.strip().lower(), model.strip()'
       }
     },
+    {
+      id: 'ex_h_h3', course: 'hai_hrm', level: 'hard', topic: 'Đồng Bộ Trạng Thái Nhân Viên (employee_status.py) & AI Cache',
+      q: 'Giải thích 2 cơ chế sâu ở tầng core: (1) Trong employee_status.py, vì sao chỉ THAI_SAN mới đổi sang ON_LEAVE và phải truyền today theo giờ VN? (2) PolicyResponseCache (ai_chatbot_cache.py) tạo khóa SHA-256 như thế nào?',
+      rubric: '(1) Phép ngắn ngày đổi ON_LEAVE sẽ chặn phân ca, loại khỏi import lương và làm mất người duyệt; CURRENT_DATE trên Supabase là UTC nên phải truyền today giờ VN; job tự động đặt revive_left=False không mở lại người RESIGNED. (2) PolicyResponseCache dùng 2 tầng Redis + In-Memory LRU (1000 mục, TTL 3600s), băm SHA-256 từ LLM_MODEL:EMBEDDING_MODEL:user_role:query chống trả nhầm quyền.',
+      keywords: ['thai_san', 'on_leave', 'utc', 'revive_left', 'redis', 'lru', 'sha256', 'user_role'],
+      codeTask: {
+        title: 'Viết hàm tạo cache key SHA-256 phân biệt model & user_role',
+        lang: 'Python',
+        prompt: 'Viết hàm make_cache_key(model: str, role: str, query: str) (≤6 dòng) chuẩn hóa chữ thường/khoảng trắng, ghép model:role:query và trả 16 ký tự đầu SHA-256.',
+        starter: 'import hashlib\ndef make_cache_key(model: str, role: str, query: str) -> str:\n    ...\n',
+        rubric: 'Chuẩn hóa query bằng " ".join(query.lower().strip().split()).rstrip("?!.,;:"), ghép f"{model}:{role.upper()}:{q}", hash hashlib.sha256(...).hexdigest()[:16].',
+        referenceCode: 'import hashlib\ndef make_cache_key(model: str, role: str, query: str) -> str:\n    q = " ".join(query.lower().strip().split()).rstrip("?!.,;:")\n    raw = f"{model}:{role.upper()}:{q}"\n    return "ai_policy_cache:" + hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]'
+      }
+    },
 
     // ==================== BẢO (LƯƠNG • ADVISORY LOCK • EXCEL • NGHỈ PHÉP) ====================
     {
@@ -409,6 +437,20 @@ window.EXAM_BANK = {
         referenceCode: 'def payable_shift_hours(ci: float, co: float, s_start: float, s_end: float, break_h: float) -> float:\n    overlap = max(0.0, min(co, s_end) - max(ci, s_start))\n    midpoint = (s_start + s_end) / 2.0\n    deduct = break_h if (break_h > 0 and ci <= midpoint <= co) else 0.0\n    return round(max(0.0, overlap - deduct), 2)'
       }
     },
+    {
+      id: 'ex_b_h3', course: 'bao_hrm', level: 'hard', topic: 'DB Triggers Khóa Kỳ Lương & View v_payroll_period_working_days',
+      q: 'Ngoài kiểm tra ở FastAPI, tầng PostgreSQL trên Supabase LIVE có những Trigger và View nào bảo vệ ngày công chuẩn và ngày lễ của kỳ lương đã chốt?',
+      rubric: 'View v_payroll_period_working_days dùng generate_series(2020..2040) tính công chuẩn động (chỉ trừ Chủ Nhật) và ưu tiên locked_standard_days > manual_standard_days > auto_standard_days. 2 Trigger trg_public_holidays_protect_closed_period & trg_overrides_protect_closed_period chặn trực tiếp mọi INSERT/UPDATE/DELETE ngày lễ hoặc ghi đè công chuẩn trên kỳ đã CONFIRMED/PAID ngay tầng DB.',
+      keywords: ['v_payroll_period_working_days', 'generate_series', 'trg_public_holidays_protect_closed_period', 'trg_overrides_protect_closed_period', 'locked_standard_days'],
+      codeTask: {
+        title: 'Viết hàm BUS Python tính bậc phụ cấp dự án 0/50/100% (Gói 70/100)',
+        lang: 'Python',
+        prompt: 'Viết hàm calc_project_tier(monthly_allowance: float, active_days: int, month_days: int) (≤7 dòng): đủ tháng = 100%, active_days * 2 >= month_days = 50%, ngược lại = 0.',
+        starter: 'def calc_project_tier(monthly_allowance: float, active_days: int, month_days: int) -> float:\n    ...\n',
+        rubric: 'Kiểm tra month_days <= 0 hoặc active_days <= 0 trả 0.0; active_days >= month_days trả monthly_allowance; active_days * 2 >= month_days trả round(monthly_allowance * 0.5, 0); else 0.0.',
+        referenceCode: 'def calc_project_tier(monthly_allowance: float, active_days: int, month_days: int) -> float:\n    if month_days <= 0 or active_days <= 0:\n        return 0.0\n    if active_days >= month_days:\n        return round(monthly_allowance, 0)\n    return round(monthly_allowance * 0.5, 0) if active_days * 2 >= month_days else 0.0'
+      }
+    },
 
     // ==================== KIÊN (CHẤM CÔNG • GEOFENCE • CIDR • OT INTERVAL ALGEBRA) ====================
     {
@@ -494,6 +536,20 @@ window.EXAM_BANK = {
         rubric: 'Hai khoảng [a, b] và [c, d] giao nhau khi a < d và b > c (hoặc <=/>= tùy quy ước).',
         referenceCode: 'def has_overlap(new_in, new_out, existing_sessions) -> bool:\n    for s_in, s_out in existing_sessions:\n        if new_in < s_out and new_out > s_in:\n            return True\n    return False'
       }
+    },
+    {
+      id: 'ex_k_h3', course: 'kien_hrm', level: 'hard', topic: 'Phân Ca Cố Định 90 Ngày (fixed_schedules.py) & Trần OT 40h (ot_cap.py)',
+      q: 'Giải thích cơ chế tự sinh lịch ca cố định (fixed_schedules.py) và cách committed_ot_hours() (ot_cap.py) cộng 3 nguồn để chặn cứng trần 40 giờ OT/tháng?',
+      rubric: 'fixed_schedules.py giới hạn 1 rule mở/nhân viên (stopped_at IS NULL), mặc định weekdays="1,2,3,4,5,6", materialize() sinh lịch trong HORIZON_DAYS=90 ngày và rollback 409 nếu xung đột lịch sẵn có, ghi fixed_schedule_audits. ot_cap.py tính committed_ot_hours = ledger (approvals APPROVED) + planned (planned_overtime_hours) + pending (đơn OT APPROVED chưa đối soát), vượt 40h trả 409 OT_MONTHLY_CAP_EXCEEDED.',
+      keywords: ['horizon_days', '90', 'materialize', '409', 'ledger', 'planned', 'pending', 'ot_monthly_cap_exceeded', '40'],
+      codeTask: {
+        title: 'Viết hàm kiểm tra vượt trần OT 40 giờ/tháng (ot_cap.py)',
+        lang: 'Python',
+        prompt: 'Viết hàm check_monthly_ot_cap(ledger: float, planned: float, pending: float, additional: float, cap: float = 40.0) (≤6 dòng): tính tổng 4 khoản, nếu vượt cap raise ValueError, ngược lại trả tổng làm tròn 2 chữ số.',
+        starter: 'def check_monthly_ot_cap(ledger, planned, pending, additional, cap=40.0):\n    ...\n',
+        rubric: 'total = round(ledger + planned + pending + additional, 2); if total > cap: raise ValueError(...); return total.',
+        referenceCode: 'def check_monthly_ot_cap(ledger: float, planned: float, pending: float, additional: float, cap: float = 40.0) -> float:\n    total = round(ledger + planned + pending + additional, 2)\n    if total > cap:\n        raise ValueError(f"Vượt trần OT tháng ({total}h > {cap}h)")\n    return total'
+      }
     }
   ],
 
@@ -556,6 +612,34 @@ window.EXAM_BANK = {
         starter: 'ALLOWED = {"status", "department_id", "store_id"}\ndef build_safe_where(filters):\n    clauses, params = [], {}\n',
         rubric: 'Kiểm tra col in ALLOWED (bỏ qua hoặc raise lỗi nếu cột lạ), ghép f"{col} = :p{i}" và lưu giá trị vào params[f"p{i}"], trả (" AND ".join(clauses), params).',
         referenceCode: 'ALLOWED = {"status", "department_id", "store_id"}\ndef build_safe_where(filters):\n    clauses, params = [], {}\n    for i, f in enumerate(filters):\n        if f["col"] not in ALLOWED:\n            raise ValueError("Cột không hợp lệ")\n        clauses.append(f\'{f["col"]} = :p{i}\')\n        params[f"p{i}"] = f["val"]\n    return (" AND ".join(clauses) or "1=1"), params'
+      }
+    },
+    {
+      id: 'ch_stat_5', topic: 'Gói 70 / Challenge — Hàm Thống Kê Lớp BUS (List / ArrayList)',
+      q: '[CHALLENGE GÓI 70 — LỚP BUS] Đúng theo gợi ý của cô trong vandap.html: không viết SQL mà viết ở tầng BUS (nhận vào danh sách nhân viên đã nạp sẵn từ DB), làm sao đếm số lượng nhân viên đang làm việc (ACTIVE, PROBATION) theo từng phòng ban?',
+      rubric: 'Duyệt vòng lặp qua danh sách employees (List/ArrayList), lọc bản ghi có employment_status thuộc ("ACTIVE", "PROBATION"), lấy tên phòng ban (fallback "Chưa phân bổ" nếu null) rồi tăng biến đếm trong dictionary/Map (O(n) thời gian, 0 truy vấn DB bổ sung).',
+      keywords: ['bus', 'list', 'dict', 'active', 'probation', 'phòng ban', 'đếm'],
+      codeTask: {
+        title: 'Viết hàm BUS đếm nhân sự theo phòng ban (≤7 dòng)',
+        lang: 'Python',
+        prompt: 'Viết hàm count_by_department(employees: list[dict]) -> dict[str, int] (≤7 dòng) chỉ đếm nhân viên có employment_status thuộc ("ACTIVE", "PROBATION").',
+        starter: 'def count_by_department(employees: list[dict]) -> dict[str, int]:\n    counts = {}\n',
+        rubric: 'Duyệt for emp in employees, check employment_status in ("ACTIVE", "PROBATION"), tăng counts[dept] = counts.get(dept, 0) + 1 và return counts.',
+        referenceCode: 'def count_by_department(employees: list[dict]) -> dict[str, int]:\n    counts: dict[str, int] = {}\n    for emp in employees:\n        if emp.get("employment_status") in ("ACTIVE", "PROBATION"):\n            dept = emp.get("department_name") or "Chưa phân bổ"\n            counts[dept] = counts.get(dept, 0) + 1\n    return counts'
+      }
+    },
+    {
+      id: 'ch_stat_6', topic: 'Gói 100 — Thống Kê Quỹ Lương 12 Cấu Phần Toàn Chuỗi',
+      q: '[CHALLENGE GÓI 100 — PAYROLL DETAILS] Cô yêu cầu viết 1 truy vấn SQL ≤ 8 dòng thống kê tổng tiền của từng cấu phần lương (item_code, item_type) trên toàn công ty trong kỳ :period (chỉ tính các phiếu CONFIRMED/PAID). Giải thích tại sao phải JOIN payrolls thay vì chỉ đọc payroll_details?',
+      rubric: 'Bảng payroll_details chỉ lưu payroll_id, item_code, item_type, amount (chuẩn 3NF không lặp lại salary_period hay payment_status). Do đó bắt buộc JOIN payrolls ON pd.payroll_id = p.payroll_id để lọc WHERE p.salary_period = :period AND p.payment_status IN (\'CONFIRMED\', \'PAID\'), rồi GROUP BY pd.item_code, pd.item_type.',
+      keywords: ['3nf', 'join', 'payrolls', 'payroll_details', 'confirmed', 'paid', 'group by', 'sum'],
+      codeTask: {
+        title: 'Viết SQL tổng hợp từng cấu phần lương toàn chuỗi kỳ :period (≤8 dòng)',
+        lang: 'SQL',
+        prompt: 'Viết câu SQL thống kê item_code, item_type, số dòng (COUNT) và tổng tiền (SUM) từ payroll_details JOIN payrolls cho kỳ :period (chỉ CONFIRMED/PAID), sắp xếp giảm dần theo tổng tiền.',
+        starter: 'SELECT pd.item_code, pd.item_type,\n       COUNT(pd.detail_id) AS line_count\nFROM payroll_details pd\n',
+        rubric: 'JOIN payrolls p ON pd.payroll_id = p.payroll_id, WHERE p.salary_period = :period AND p.payment_status IN (\'CONFIRMED\', \'PAID\'), GROUP BY pd.item_code, pd.item_type, ORDER BY total_amount DESC.',
+        referenceCode: "SELECT pd.item_code, pd.item_type, COUNT(pd.detail_id) AS line_count,\n       COALESCE(SUM(pd.amount), 0) AS total_amount\nFROM payroll_details pd\nJOIN payrolls p ON pd.payroll_id = p.payroll_id\nWHERE p.salary_period = :period AND p.payment_status IN ('CONFIRMED', 'PAID')\nGROUP BY pd.item_code, pd.item_type\nORDER BY total_amount DESC;"
       }
     }
   ]

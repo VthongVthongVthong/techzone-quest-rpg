@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.16.1';
+  const APP_VERSION = '0.16.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.16.2',
+      date: '06/12/2026',
+      title: '🎓 Bộ Câu Hỏi Vấn Đáp Tuần 15 Chuẩn vandap.html — Phủ Trọn 7 Views, 14 Triggers Supabase & Toàn Bộ Module Lõi 4 Thành Viên!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SUPABASE', text: '🗄️ Kiểm kê trực tiếp Supabase LIVE (60 bảng, 134 FKs, 32 UNIQUE, 7 Views, 14 Triggers, 26 Functions, 2 SPs) và tích hợp câu hỏi về `v_user_active_permissions`, `v_attendance_photo_proof_monitor`, `v_payroll_period_working_days`, `v_overtime_verified_current`, 2 trigger khóa kỳ lương đã chốt và cảnh báo rà soát bảng `payroll_period_overrides_bak_20261123` (chống "DB lủng" `vandap.html`).' },
+        { tag: 'CODE MỚI', text: '🔍 Phủ thêm các module lõi chưa có trong README cũ: `fixed_schedules.py` (ca cố định 90 ngày), `ot_cap.py` (trần OT 40h cộng 3 nguồn), `employee_status.py` (`THAI_SAN` & múi giờ UTC/VN), `salary_band.py` (`Decimal` 422), và `ai_chatbot_cache.py` (Redis + LRU SHA-256 theo role).' },
+        { tag: 'TUẦN 15', text: '🏆 Nâng tổng kho game lên **211 câu bản đồ**, **88 bài Điền Code (22/người)**, **120 bài Tô Đen Code trên 35 file Python live**, và thêm bài thi viết code tay Gói 70 (BUS/List) & Gói 100 (SQL ≤ 10 dòng) chuẩn `vandap.html`!' }
+      ]
+    },
     {
       version: '0.16.1',
       date: '06/12/2026',
       title: '👥 Đồng Bộ Toàn Diện 3 Nhánh Hải • Bảo • Kiên Đến HEAD 39979da & Mở Rộng 80 Bài Cloze + 115 Bài Locate!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'HẢI', text: '📗 Cập nhật `employees.py` (`WITH matching AS MATERIALIZED`, `GET /work-history`, `EmployeeWorkHistory.tsx`), chặn chốt hợp đồng/thôi việc trước ngày hiệu lực (`a0a7986`) và `ai_chatbot_models.py` đa nhà cung cấp (`gemini/cohere/mistral`, 1024 chiều, `json_mode`).' },
         { tag: 'BẢO', text: '📙 Cập nhật `get_annual_salary` chỉ cộng `CONFIRMED/PAID` (bỏ `v_annual_salary_summary`), `PayslipHoverItem.tsx` (`isPinned`/`Escape`/`ManualAdjustmentRow` — `9feaa5d`) và khóa template Excel `_TZ_META` (`944d3c4`).' },

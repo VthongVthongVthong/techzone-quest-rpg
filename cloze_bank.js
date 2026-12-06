@@ -1,13 +1,13 @@
 // ============================================================================
-// TECHZONE QUEST — 80 LIVE-VERIFIED "🧩 ĐIỀN CODE VÀO Ô TRỐNG" (CLOZE) BANK
-// 20 puzzles per member (Thông • Hải • Bảo • Kiên) — verified to HEAD 39979da!
+// TECHZONE QUEST — 88 LIVE-VERIFIED "🧩 ĐIỀN CODE VÀO Ô TRỐNG" (CLOZE) BANK
+// 22 puzzles per member (Thông • Hải • Bảo • Kiên) — verified to HEAD 39979da & Live Supabase!
 // ============================================================================
 (function () {
   'use strict';
 
   const CLOZE_BANK = [
     // =========================================================================
-    // 📘 HUỲNH VIỄN THÔNG (thong_hrm) — 20 BÀI ĐIỀN Ô TRỐNG (Zones 1..6)
+    // 📘 HUỲNH VIỄN THÔNG (thong_hrm) — 22 BÀI ĐIỀN Ô TRỐNG (Zones 1..6)
     // =========================================================================
     {
       id: 'clz_th_1', type: 'cloze', course: 'thong_hrm', zoneId: 1,
@@ -189,9 +189,27 @@
       hint: 'Tham số bật khóa sheet, tên sheet metadata nội bộ TechZone và trạng thái ẩn sâu không mở từ tab Excel.',
       exp: 'Sheet _TZ_META ở trạng thái veryHidden kèm ws.protection.sheet = True bảo vệ template Excel khi sửa & Import lại!'
     },
+    {
+      id: 'clz_th_21', type: 'cloze', course: 'thong_hrm', zoneId: 2,
+      file: 'Supabase LIVE View: v_user_active_permissions',
+      q: 'Điền tên 2 bảng trung gian M-N chuẩn 3NF xuất hiện trong View v_user_active_permissions trên Supabase LIVE:',
+      code: 'SELECT u.username, r.role_code, p.permission_code\nFROM users u\nJOIN user_roles ur ON u.user_id = ur.user_id\nJOIN roles r ON ur.role_id = r.role_id\nJOIN role_permissions rp ON r.role_id = rp.role_id\nJOIN permissions p ON rp.permission_id = p.permission_id;',
+      blanks: ['user_roles', 'role_permissions'],
+      hint: 'Bảng nối User–Role và bảng nối Role–Permission đạt chuẩn 3NF.',
+      exp: 'View v_user_active_permissions nối 6 bảng chứng minh thiết kế RBAC chuẩn 3NF hoàn toàn không bị lủng DB!'
+    },
+    {
+      id: 'clz_th_22', type: 'cloze', course: 'thong_hrm', zoneId: 6,
+      file: 'backend/app/api/v1/endpoints/reports.py',
+      q: 'Hoàn thiện endpoint Dashboard riêng của Cửa hàng trưởng (commit fc218b4) với khóa chi nhánh branch_only:',
+      code: '@router.get("/branch-dashboard-stats")\nasync def get_branch_dashboard_stats(\n    current_user=Depends(require_strict_roles(["STORE_MANAGER"]))\n):\n    return await _dashboard_stats(period, None, current_user, db, branch_only=True)',
+      blanks: ['branch-dashboard-stats', 'STORE_MANAGER', 'branch_only'],
+      hint: 'Đường dẫn dashboard chi nhánh, vai trò Cửa hàng trưởng và cờ ép lọc theo chi nhánh.',
+      exp: '/branch-dashboard-stats khóa cứng store_id từ phiên server, ngăn Cửa hàng trưởng xem trộm số liệu chi nhánh khác!'
+    },
 
     // =========================================================================
-    // 📗 LÊ PHAN NGUYÊN HẢI (hai_hrm) — 20 BÀI ĐIỀN Ô TRỐNG (Zones 1..6)
+    // 📗 LÊ PHAN NGUYÊN HẢI (hai_hrm) — 22 BÀI ĐIỀN Ô TRỐNG (Zones 1..6)
     // =========================================================================
     {
       id: 'clz_hai_1', type: 'cloze', course: 'hai_hrm', zoneId: 1,
@@ -373,9 +391,27 @@
       hint: 'Số chiều vector trong policy_embeddings, tham số bật đầu ra JSON và biến cấu hình model.',
       exp: 'Chuẩn 1024 chiều đồng bộ giữa Gemini/Cohere/Mistral cùng json_mode phục vụ grader_node và đánh giá RAGAS!'
     },
+    {
+      id: 'clz_hai_21', type: 'cloze', course: 'hai_hrm', zoneId: 4,
+      file: 'backend/app/core/employee_status.py',
+      q: 'Điền loại nghỉ duy nhất đổi trạng thái sang ON_LEAVE và tham số chặn tự mở lại người đã nghỉ trong employee_status.py:',
+      code: '# Chỉ nghỉ dài hạn (THAI_SAN) mới đổi sang ON_LEAVE\n# Job tự động truyền revive_left=False và today theo giờ VN (tránh UTC)\ndef plan_status(row, revive_left=False): ...',
+      blanks: ['THAI_SAN', 'ON_LEAVE', 'revive_left'],
+      hint: 'Mã nghỉ thai sản, trạng thái tạm nghỉ dài hạn và cờ kiểm soát khôi phục người đã nghỉ.',
+      exp: 'Phép ngắn ngày không đổi ON_LEAVE để tránh chặn phân ca & mất người duyệt; job tự động không tự mở lại người RESIGNED!'
+    },
+    {
+      id: 'clz_hai_22', type: 'cloze', course: 'hai_hrm', zoneId: 6,
+      file: 'backend/app/core/ai_chatbot_cache.py',
+      q: 'Điền các thành phần ghép vào khóa cache SHA-256 trong PolicyResponseCache để chống rò rỉ câu trả lời giữa các role:',
+      code: 'key_raw = f"{settings.LLM_MODEL}:{settings.EMBEDDING_MODEL}:{user_role.upper()}:{q_clean}"\ndigest = hashlib.sha256(key_raw.encode("utf-8")).hexdigest()[:16]',
+      blanks: ['EMBEDDING_MODEL', 'user_role', 'sha256'],
+      hint: 'Tên biến model nhúng, vai trò người dùng và thuật toán băm 256-bit.',
+      exp: 'Ghép cả model + user_role vào khóa SHA-256 giúp cache Redis/LRU không bao giờ trả nhầm thông tin quản lý cho nhân viên!'
+    },
 
     // =========================================================================
-    // 📙 VÕ HOÀNG BẢO (bao_hrm) — 16 BÀI ĐIỀN Ô TRỐNG (Zones 1..6)
+    // 📙 VÕ HOÀNG BẢO (bao_hrm) — 22 BÀI ĐIỀN Ô TRỐNG (Zones 1..6)
     // =========================================================================
     {
       id: 'clz_bao_1', type: 'cloze', course: 'bao_hrm', zoneId: 1,
@@ -557,9 +593,27 @@
       hint: 'Ngưỡng phút ân hạn đi muộn, state ghim mở bảng chi tiết và phím đóng bảng.',
       exp: 'PayslipHoverItem cho phép click ghim mở giải trình chi tiết 12 cấu phần/ManualAdjustmentRow và đóng bằng Escape hoặc click ngoài!'
     },
+    {
+      id: 'clz_bao_21', type: 'cloze', course: 'bao_hrm', zoneId: 2,
+      file: 'Supabase LIVE Triggers: public_holidays & payroll_period_overrides',
+      q: 'Điền tên 2 DB Trigger trên Supabase LIVE chặn sửa ngày lễ & công chuẩn trên kỳ lương đã chốt:',
+      code: '-- 2 Trigger bảo vệ kỳ lương đã chốt ngay tầng PostgreSQL:\n-- 1. trg_public_holidays_protect_closed_period\n-- 2. trg_overrides_protect_closed_period',
+      blanks: ['trg_public_holidays_protect_closed_period', 'trg_overrides_protect_closed_period'],
+      hint: 'Trigger trên bảng public_holidays và trigger trên bảng payroll_period_overrides.',
+      exp: 'Dù bỏ qua Backend chạy SQL trực tiếp, 2 Trigger trên PostgreSQL vẫn khóa chặt kỳ lương đã chốt sổ!'
+    },
+    {
+      id: 'clz_bao_22', type: 'cloze', course: 'bao_hrm', zoneId: 2,
+      file: 'Supabase LIVE View: v_payroll_period_working_days',
+      q: 'Điền tên View tính ngày công chuẩn động và hàm DB kiểm tra nhân viên đủ điều kiện tính lương trong kỳ:',
+      code: 'SELECT applied_standard_days FROM public.v_payroll_period_working_days WHERE salary_period = :period;\nSELECT public.fn_payroll_employee_eligible(:eid, :p_start, :p_end);',
+      blanks: ['v_payroll_period_working_days', 'fn_payroll_employee_eligible'],
+      hint: 'View sinh lịch ngày công chuẩn 2020–2040 và hàm kiểm tra điều kiện hợp đồng của nhân viên.',
+      exp: 'v_payroll_period_working_days tính công chuẩn động (chỉ trừ Chủ Nhật) kết hợp fn_payroll_employee_eligible lọc đúng nhân sự!'
+    },
 
     // =========================================================================
-    // 📕 ĐOÀN TRUNG KIÊN (kien_hrm) — 20 BÀI ĐIỀN Ô TRỐNG (Zones 1..6)
+    // 📕 ĐOÀN TRUNG KIÊN (kien_hrm) — 22 BÀI ĐIỀN Ô TRỐNG (Zones 1..6)
     // =========================================================================
     {
       id: 'clz_kien_1', type: 'cloze', course: 'kien_hrm', zoneId: 1,
@@ -740,6 +794,24 @@
       blanks: ['ot_reconciliation_source_signature', 'overtime_hours', 'CONFIRMED'],
       hint: 'Tên hàm băm MD5 trong migration 20261107, cột giờ OT bị loại trừ tránh vòng lặp và trạng thái lương đã duyệt.',
       exp: 'Loại trừ overtime_hours/status/notes/updated_at khỏi MD5 giúp trigger đồng bộ không tự làm vô hiệu hóa chữ ký VERIFIED!'
+    },
+    {
+      id: 'clz_kien_21', type: 'cloze', course: 'kien_hrm', zoneId: 2,
+      file: 'backend/app/api/v1/endpoints/fixed_schedules.py',
+      q: 'Điền hằng số cửa sổ 90 ngày và hàm sinh lịch tự động từ quy tắc ca cố định trong fixed_schedules.py:',
+      code: 'if day >= today + timedelta(days=HORIZON_DAYS):\n    raise HTTPException(422, "Vượt cửa sổ 90 ngày")\ncount = await materialize(db, row, user)',
+      blanks: ['HORIZON_DAYS', '422', 'materialize'],
+      hint: 'Hằng số 90 ngày, mã lỗi Unprocessable Entity và hàm sinh work_schedules từ rule.',
+      exp: 'fixed_schedules.py quản lý quy tắc ca cố định lặp theo thứ và gọi materialize() sinh tự động lịch trong cửa sổ 90 ngày!'
+    },
+    {
+      id: 'clz_kien_22', type: 'cloze', course: 'kien_hrm', zoneId: 5,
+      file: 'backend/app/core/ot_cap.py',
+      q: 'Điền 3 nguồn giờ OT được cộng dồn và mã lỗi HTTP 409 khi vượt trần 40 giờ/tháng trong ot_cap.py:',
+      code: 'return round(float(ledger or 0) + float(planned or 0) + float(pending or 0), 2)\n# Vượt cap 40h/tháng -> raise HTTPException(409, {"code": "OT_MONTHLY_CAP_EXCEEDED"})',
+      blanks: ['ledger', 'planned', 'OT_MONTHLY_CAP_EXCEEDED'],
+      hint: 'Giờ OT đã duyệt, giờ OT kế hoạch của ca Full và mã lỗi vượt trần OT tháng.',
+      exp: 'committed_ot_hours() cộng đủ ledger + planned + pending để không thể lách trần 40 giờ OT/tháng (BLLĐ 2019)!'
     }
   ];
 

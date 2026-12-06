@@ -2129,6 +2129,34 @@ window.RPG_COURSES = [
               "ans": 1,
               "exp": "Rất chuẩn toàn vẹn dữ liệu! Kết hợp với pg_advisory_xact_lock tạo thành 2 lớp phòng thủ chống trùng lương.",
               "coach": "Lỗi trùng bảng lương là lỗi tài chính cực nặng! Nhớ: ràng buộc <code>UNIQUE (employee_id, salary_period)</code> trên bảng <code>payrolls</code> đảm bảo tầng DB không bao giờ cho phép 1 nhân viên có 2 phiếu lương cùng kỳ <code>YYYY-MM</code>!"
+            },
+            {
+              "id": "w2_7",
+              "type": "quiz",
+              "q": "Kiểm kê trực tiếp trên Supabase LIVE (06/12/2026), 7 Database Views và 14 Triggers bảo vệ dữ liệu gồm những điểm sáng nào, và cần lưu ý bảng nào khi rà soát \"DB lủng\" (vandap.html #2)?",
+              "opts": [
+                "Gồm v_user_active_permissions (nối 6 bảng RBAC), v_attendance_photo_proof_monitor, 14 Triggers (khóa kỳ chốt/hợp đồng/audit) và lưu ý dọn bảng bak tạm payroll_period_overrides_bak_20261123 (không PK)",
+                "Toàn bộ 7 Views chỉ dùng để hiển thị danh sách nhân viên đang nghỉ phép và DB không có bất kỳ Trigger nào",
+                "Database không có khóa ngoại FOREIGN KEY để tăng tốc độ ghi bảng attendances và payroll_details",
+                "Chỉ có duy nhất 1 View v_annual_salary_summary và bảng users bị trùng khóa chính với bảng employees"
+              ],
+              "ans": 0,
+              "exp": "Nắm trọn lòng bàn tay Supabase LIVE (60 bảng, 134 FKs, 32 UNIQUE, 7 Views, 14 Triggers, 26 Functions, 2 SPs)! Và cực kỳ tinh ý khi biết trước bảng bak 20261123!",
+              "coach": "Khi cô rà soát \"DB lủng\" (Yêu cầu #2 <code>vandap.html</code>), nhớ 2 ý ăn điểm: (1) 59 bảng nghiệp vụ đủ PK, 134 FK, 32 UNIQUE, 3 Generated Columns; (2) Giải thích hoặc dọn sẵn bảng sao lưu migration <code>payroll_period_overrides_bak_20261123</code> trên DB Local!"
+            },
+            {
+              "id": "w2_8",
+              "type": "quiz",
+              "q": "Theo quy chế chấm đồ án tuần 15 (vandap.html), bộ quy tắc tính điểm vấn đáp và phân gói cá nhân nào sau đây là CHÍNH XÁC?",
+              "opts": [
+                "Vấn đáp chung 12 câu (sai trừ 1đ/câu); thiếu Main-Subform trừ 1đ; DB lủng không chấm; Gói 100 gõ thống kê ≤ 10 dòng, Gói 70 gõ thống kê BUS/SQL dễ hơn, Gói 50 giải thích code & 3 thực thể",
+                "Vấn đáp chung 5 câu trắc nghiệm; chọn Gói 100 nhưng không làm được sẽ tự động hạ xuống Gói 70 lấy 7 điểm",
+                "Không bắt buộc cài đặt DB Local vì cô sẽ chấm trực tiếp qua mạng Wi-Fi trường trên bản deploy online",
+                "Chỉ cần nộp slide PowerPoint và báo phần trăm (%) đóng góp thay vì trình bày phần việc thực tế đã làm"
+              ],
+              "ans": 0,
+              "exp": "Chuẩn từng chữ quy chế vandap.html! Nhớ tránh Gói Zero (đăng ký 100/70 nhưng không làm được) và trình bày cụ thể phần việc thực tế!",
+              "coach": "Đọc kỹ <code>vandap.html</code>: (1) Tải sẵn DB Local; (2) Vấn đáp 12 câu, sai -1đ; (3) Main-Subform thiếu -1đ; (4) DB lủng không chấm; (5) Chọn Gói Challenge (50→60/70) được quyền từ chối câu thử thách an toàn!"
             }
           ]
         },
@@ -5130,6 +5158,20 @@ window.RPG_COURSES = [
               "ans": 1,
               "exp": "Chuẩn phân quyền theo cột (column-level privacy) ngay trong SQL!",
               "coach": "Xem <code>get_employee_work_history</code> trong <code>employees.py</code>: vẫn hiển thị mốc thay đổi chức vụ/phòng ban/cửa hàng nhưng ẩn <code>decision_number</code>, <code>reason</code>, <code>promotion_request_id</code> theo <code>SENSITIVE_SEARCH_ROLES</code>!"
+            },
+            {
+              "id": "hw1_8",
+              "type": "quiz",
+              "q": "Module core/salary_band.py (ensure_contract_salary_in_band) kiểm tra mức lương cơ bản theo khung chức vụ như thế nào để đảm bảo chính xác tiền tệ?",
+              "opts": [
+                "Ép kiểu sang float rồi làm tròn tới hàng triệu trước khi so sánh với mức lương tối thiểu vùng",
+                "Dùng kiểu Decimal đối chiếu với positions.base_salary_min/max (cận NULL là không giới hạn) và trả HTTP 422 nếu ngoài khung, dùng chung cho Hợp đồng & Thăng chức",
+                "Chỉ cảnh báo màu vàng ở Frontend React mà không kiểm tra ở Backend FastAPI",
+                "Tự động sửa mức lương người dùng nhập vào thành giá trị trung bình cộng của khung lương"
+              ],
+              "ans": 1,
+              "exp": "Dùng Decimal chống sai số dấu phẩy động và khóa thống nhất ở mọi điểm nhập lương (tạo/sửa/gia hạn/kích hoạt HĐ & phụ lục)!",
+              "coach": "Mở <code>core/salary_band.py</code>: hàm <code>band_message</code> &amp; <code>ensure_contract_salary_in_band</code> dùng <code>Decimal</code> và ném <code>HTTPException(422)</code>!"
             }
           ]
         },
@@ -6305,6 +6347,20 @@ window.RPG_COURSES = [
               "ans": 1,
               "exp": "Chặn khóa nhầm tài khoản sớm khi nhân viên vẫn đang trong thời gian bàn giao!",
               "coach": "Nhớ chốt kiểm tra ngày hiệu lực trong cả <code>terminate_contract</code> (<code>contracts.py</code>) và <code>finalize_resignation</code> (<code>resignations.py</code>): <code>if last_date &gt; today: raise HTTPException(400, ...)</code>!"
+            },
+            {
+              "id": "hw4_7",
+              "type": "quiz",
+              "q": "Trong core/employee_status.py (apply_status_rules & plan_status), vì sao CHỈ nghỉ thai sản (THAI_SAN) mới đổi trạng thái sang ON_LEAVE và phải truyền today từ giờ Việt Nam?",
+              "opts": [
+                "Vì phép ngắn ngày mà đổi ON_LEAVE sẽ chặn phân ca, loại khỏi import lương và mất người duyệt; còn CURRENT_DATE của DB là UTC sẽ lệch ngày so với giờ VN",
+                "Vì PostgreSQL không hỗ trợ trạng thái ON_LEAVE cho các đơn nghỉ có độ dài dưới 30 ngày",
+                "Vì nhân viên nghỉ phép năm luôn bị khóa vĩnh viễn tài khoản đăng nhập giống nhân viên RESIGNED",
+                "Vì hàm apply_status_rules chỉ chạy thủ công mỗi năm 1 lần vào ngày 1 tháng 1"
+              ],
+              "ans": 0,
+              "exp": "Chi tiết nghiệp vụ cực sâu! Thêm nữa job tự động đặt revive_left=False để không bao giờ tự mở lại tài khoản người đã nghỉ.",
+              "coach": "Mở <code>core/employee_status.py</code>: đọc ngay comment đầu file &amp; <code>plan_status(row, revive_left=False)</code> — cô hỏi về đồng bộ trạng thái &amp; múi giờ UTC trả lời câu này là hết bài!"
             }
           ]
         },
@@ -7019,6 +7075,34 @@ window.RPG_COURSES = [
               "ans": 0,
               "exp": "Thiết kế provider-agnostic cực kỳ sạch! Đổi provider trong .env mà không cần sửa đồ thị LangGraph hay script evaluate_ragas.py.",
               "coach": "Mở <code>ai_chatbot_models.py</code>: tách chuỗi <code>provider/model</code> cho <code>gemini</code>, <code>cohere</code>, <code>mistral</code>; giữ <code>POLICY_VECTOR_DIMENSIONS = 1024</code> và hỗ trợ <code>json_mode=True</code> cho <code>grader_node</code> &amp; RAGAS!"
+            },
+            {
+              "id": "hw6_7",
+              "type": "quiz",
+              "q": "Lớp PolicyResponseCache trong core/ai_chatbot_cache.py thiết kế bộ đệm câu hỏi quy chế mấy tầng và tạo khóa cache SHA-256 từ những thành phần nào?",
+              "opts": [
+                "Một tầng duy nhất lưu vào localStorage trình duyệt và chỉ lấy nguyên chuỗi câu hỏi làm khóa",
+                "Hai tầng: Redis (nếu có REDIS_URL) tự fallback sang In-Memory LRU (1000 mục, TTL 3600s); khóa SHA-256 ghép LLM_MODEL:EMBEDDING_MODEL:user_role:query",
+                "Lưu toàn bộ câu trả lời vào file văn bản .txt trên máy chủ và không bao giờ hết hạn",
+                "Chỉ dùng cho tài khoản ADMIN và bỏ qua việc phân biệt vai trò user_role trong khóa cache"
+              ],
+              "ans": 1,
+              "exp": "Quá chuẩn kỹ thuật Caching! Ghép đủ model + user_role vào SHA-256 chống trả nhầm câu trả lời nhạy cảm giữa các vai trò!",
+              "coach": "Mở <code>core/ai_chatbot_cache.py</code>: nhớ 2 tầng (Redis → In-Memory <code>OrderedDict</code> LRU TTL 3600s) và công thức <code>_normalize_key</code> gồm <code>LLM_MODEL:EMBEDDING_MODEL:user_role:q_clean</code>!"
+            },
+            {
+              "id": "hw6_8",
+              "type": "quiz",
+              "q": "Trên Supabase LIVE, hàm PostgreSQL match_policy_documents_mistral() và bộ 3 Trigger trên contracts/contract_amendments bảo vệ hệ thống ra sao?",
+              "opts": [
+                "match_policy_documents_mistral lọc user_role ngay trong truy vấn pgvector; 3 triggers (trg_contracts_protect_terms, trg_contracts_close_amendments, trg_contract_amendments_guard) bảo vệ tính bất biến hợp đồng ngay tầng DB",
+                "Cả hàm vector lẫn trigger chỉ dùng để tạo dữ liệu mẫu thử nghiệm rồi xóa đi khi chạy thật",
+                "Hàm vector search trả về toàn bộ 91 chunks không cần ngưỡng match_threshold hay user_role",
+                "Trigger tự động xóa sạch phụ lục hợp đồng cũ mỗi khi hợp đồng gốc được gia hạn"
+              ],
+              "ans": 0,
+              "exp": "Defense-in-depth từ tầng PostgreSQL thực thụ! Kể cả gọi SQL trực tiếp cũng không phá được quy tắc hợp đồng!",
+              "coach": "Nhớ các đối tượng Supabase LIVE phần Hải: hàm <code>match_policy_documents_mistral(..., user_role)</code> trên 91 chunks <code>policy_embeddings</code> + bộ 3 triggers bảo vệ <code>contracts</code> &amp; <code>contract_amendments</code>!"
             }
           ]
         },
@@ -8934,6 +9018,34 @@ window.RPG_COURSES = [
               ],
               "exp": "Chuẩn công thức giao thoa 2 đoạn thời gian!",
               "coach": "Giao thoa của <code>[A, B]</code> và <code>[C, D]</code> luôn là <code>LEAST(B, D) - GREATEST(A, C)</code>!"
+            },
+            {
+              "id": "bw2_6",
+              "type": "quiz",
+              "q": "Trên Supabase LIVE, hai DB Trigger nào chặn trực tiếp việc thêm/sửa/xóa ngày lễ hoặc ghi đè công chuẩn trên kỳ lương đã chốt (kể cả khi chạy SQL trực tiếp)?",
+              "opts": [
+                "trg_public_holidays_protect_closed_period và trg_overrides_protect_closed_period (gọi fn_protect_holidays/overrides_on_closed_periods)",
+                "Chỉ kiểm tra bằng nút disabled trên PayrollPage.tsx, không có trigger nào ở PostgreSQL",
+                "trg_payrolls_updated_at tự động xóa ngày lễ nếu ngày đó trùng với ngày Chủ Nhật",
+                "trg_users_updated_at khóa tài khoản HR nếu bấm sửa bảng public_holidays"
+              ],
+              "ans": 0,
+              "exp": "Phòng thủ tầng Database quá chắc! Kết hợp View v_payroll_period_working_days (generate_series 2020–2040) tạo chuẩn kế toán cực kỳ chặt chẽ.",
+              "coach": "Khi cô hỏi về bảo vệ dữ liệu kỳ lương đã chốt trên Supabase LIVE, nêu đủ 2 Trigger: <code>trg_public_holidays_protect_closed_period</code> và <code>trg_overrides_protect_closed_period</code>!"
+            },
+            {
+              "id": "bw2_7",
+              "type": "quiz",
+              "q": "Trên Supabase LIVE, hai hàm PostgreSQL fn_payroll_employee_eligible() và fn_payroll_contract() phối hợp trong sp_generate_monthly_payroll để làm gì?",
+              "opts": [
+                "Xác định nhân viên có hợp đồng hợp lệ giao với khoảng [p_start, p_end] của kỳ lương và chọn đúng hợp đồng áp dụng để tính lương",
+                "Tự động gửi email phiếu lương PDF cho toàn bộ khách hàng mua hàng tại TechZone",
+                "Tạo ngẫu nhiên danh sách thưởng nóng cuối năm cho 5 nhân viên may mắn",
+                "Xóa các nhân viên đang thử việc ra khỏi bảng employees trước khi tính lương"
+              ],
+              "ans": 0,
+              "exp": "Đúng thiết kế modular trong PostgreSQL! Kết hợp fn_employee_daily_standard_hours và fn_payroll_position_at đảm bảo tính lương chính xác kể cả khi nhân viên mới vào hoặc đổi chức vụ giữa tháng.",
+              "coach": "Nhớ bộ hàm DB hỗ trợ <code>sp_generate_monthly_payroll</code> trên Supabase LIVE: <code>fn_payroll_employee_eligible</code>, <code>fn_payroll_contract</code>, <code>fn_payroll_position_at</code>, <code>fn_employee_daily_standard_hours</code>!"
             }
           ]
         },
@@ -11926,6 +12038,20 @@ window.RPG_COURSES = [
               ],
               "exp": "Chuẩn xác từng con số! Sẵn sàng hạ Boss Geofence!",
               "coach": "Xem lại <code>kien_geofence</code>: bán kính Trái Đất <code>6371000</code> mét và cột <code>photo_nonce</code>!"
+            },
+            {
+              "id": "kw1_6",
+              "type": "quiz",
+              "q": "Trên Supabase LIVE, View v_attendance_photo_proof_monitor và hai hàm PostgreSQL fn_calculate_haversine_distance / fn_verify_store_geofence dùng để làm gì?",
+              "opts": [
+                "View nối attendance_photo_proofs, employees và stores để giám sát khoảng cách GPS/bán kính/ảnh/thiết bị; 2 hàm DB tính Haversine và xác thực Geofence trực tiếp trong PostgreSQL",
+                "Chỉ dùng để vẽ bản đồ thời tiết tại cửa hàng trên giao diện đăng nhập",
+                "Tự động xóa toàn bộ ảnh chấm công cũ hơn 24 giờ khỏi Cloudinary",
+                "Chuyển đổi địa chỉ IP Wi-Fi sang tọa độ GPS kinh độ/vĩ độ"
+              ],
+              "ans": 0,
+              "exp": "Rất chuẩn Supabase LIVE! Nắm rõ cả View giám sát lẫn hàm địa lý ở tầng Database.",
+              "coach": "Khi cô kiểm tra Views/Functions trên Supabase, chỉ thẳng vào View <code>v_attendance_photo_proof_monitor</code> và 2 hàm <code>fn_calculate_haversine_distance</code>, <code>fn_verify_store_geofence</code>!"
             }
           ]
         },
@@ -12340,6 +12466,20 @@ window.RPG_COURSES = [
               ],
               "exp": "Chuẩn xác tuyệt đối!",
               "coach": "Xem lại <code>kien_schedule</code>: cột <code>attendance_context</code> và điều kiện <code>cancelled_at IS NULL</code>!"
+            },
+            {
+              "id": "kw2_6",
+              "type": "quiz",
+              "q": "Trong endpoints/fixed_schedules.py (bảng fixed_schedule_rules — 62 quy tắc live), quy tắc phân ca cố định tự sinh lịch như thế nào và chặn xung đột ra sao?",
+              "opts": [
+                "Mỗi nhân viên tối đa 1 ca cố định đang mở (stopped_at IS NULL), mặc định weekdays=\"1,2,3,4,5,6\", materialize() sinh lịch trong cửa sổ HORIZON_DAYS=90 ngày và báo 409 hủy lưu nếu trùng lịch sẵn có",
+                "Cho phép tạo không giới hạn số ca cố định chồng lên nhau trong cùng một khung giờ và không ghi lịch sử kiểm toán",
+                "Chỉ sinh lịch duy nhất cho ngày hôm sau và bắt quản lý bấm tạo lại mỗi sáng",
+                "Tự động xóa toàn bộ đơn nghỉ phép đã duyệt của nhân viên để nhường chỗ cho ca cố định"
+              ],
+              "ans": 0,
+              "exp": "Rất chắc tay về phân hệ Phân ca cố định (fixed_schedules.py + PersonalSchedulesPage.tsx)!",
+              "coach": "Mở <code>endpoints/fixed_schedules.py</code>: nhớ <code>HORIZON_DAYS = 90</code>, mặc định <code>weekdays = \"1,2,3,4,5,6\"</code>, khóa 1 rule đang chạy/NV, gọi <code>materialize()</code> và ghi <code>fixed_schedule_audits</code>!"
             }
           ]
         },
@@ -13484,6 +13624,34 @@ window.RPG_COURSES = [
               ],
               "exp": "Tuyệt vời! Sẵn sàng hạ Rồng Đối Soát 3 Chiều!",
               "coach": "Xem lại <code>kien_ot_recon</code>: <code>union_intervals</code> rồi <code>subtract_intervals</code>!"
+            },
+            {
+              "id": "kw5_6",
+              "type": "quiz",
+              "q": "Trong core/ot_cap.py, hàm committed_ot_hours() tính tổng giờ OT đã cam kết trong tháng từ 3 nguồn nào để chặn cứng trần 40 giờ (409 OT_MONTHLY_CAP_EXCEEDED)?",
+              "opts": [
+                "Chỉ đếm các đơn OT đang ở trạng thái PENDING chờ duyệt của tuần cuối tháng",
+                "Cộng đủ 3 nguồn: ledger (attendance_overtime_approvals đã APPROVED) + planned (work_shifts.planned_overtime_hours ca đã xếp) + pending (đơn OT đã APPROVED chưa đối soát)",
+                "Chỉ tính tổng cột overtime_hours thô trên bảng attendances mà bỏ qua đơn OT chưa đối soát",
+                "Nhân số ngày đi làm trong tháng với hằng số cố định 1.5 giờ"
+              ],
+              "ans": 1,
+              "exp": "Chặn lách trần 40h/tháng tuyệt đối ở cả 3 nguồn phát sinh OT — đọc động MAX_MONTHLY_OT_HOURS từ payroll_policy_settings!",
+              "coach": "Mở <code>core/ot_cap.py</code>: <code>committed_ot_hours = ledger + planned + pending</code>; vượt trần <code>require_ot_within_cap</code> trả ngay <code>409 OT_MONTHLY_CAP_EXCEEDED</code>!"
+            },
+            {
+              "id": "kw5_7",
+              "type": "quiz",
+              "q": "Trên Supabase LIVE, View v_overtime_verified_current kiểm tra những điều kiện nào để bảo đảm bảng lương chỉ nhận giờ OT hợp lệ và còn hiệu lực?",
+              "opts": [
+                "Lọc r.status = VERIFIED, ot_reconciliation_request_eligible(r.request_id) và r.source_signature = ot_reconciliation_source_signature(r.request_id)",
+                "Chỉ cần đơn overtime_requests có status = PENDING là tự động xuất hiện trong View",
+                "Chỉ lọc các bản ghi có verified_microseconds > 0 mà không kiểm tra chữ ký MD5 nguồn",
+                "Chỉ lấy 10 bản ghi tăng ca mới nhất của toàn công ty trong mỗi quý"
+              ],
+              "ans": 0,
+              "exp": "Chuẩn định nghĩa View LIVE trên Supabase! Chữ ký MD5 lệch lập tức loại dòng OT đã bị sửa nguồn!",
+              "coach": "Xem định nghĩa View <code>v_overtime_verified_current</code> trên Supabase: <code>status = 'VERIFIED' AND ot_reconciliation_request_eligible(request_id) AND source_signature = ot_reconciliation_source_signature(request_id)</code>!"
             }
           ]
         },

@@ -1064,6 +1064,61 @@ WHERE e.join_date <= :end
       e.resignation_date IS NULL AND (e.employment_status IN ('ACTIVE','PROBATION','ON_LEAVE') OR EXISTS (...))
   ))
 -- Kết hợp gộp people + late_policy + standard_working_days_info trong 1 query ARRAY(SELECT row_to_json(...))!`
+    },
+    supabase_views_triggers: {
+      title: 'Supabase LIVE — 7 Views, 14 Triggers & 134 FKs (Kiểm kê 06/12)',
+      file: 'Supabase PostgreSQL public schema',
+      lines: '60 Tables • 7 Views • 14 Triggers • 26 Functions • 2 SPs',
+      lang: 'SQL',
+      docId: 'db_erd',
+      highlight: ['v_user_active_permissions', 'v_attendance_photo_proof_monitor', 'v_overtime_verified_current', 'trg_public_holidays_protect_closed_period'],
+      code: `-- 7 LIVE Views trên Supabase:
+-- 1. v_user_active_permissions (JOIN 6 bảng RBAC)   2. v_attendance_photo_proof_monitor (GPS/Ảnh/Thiết bị)
+-- 3. v_payroll_period_working_days (generate_series) 4. v_overtime_verified_current (VERIFIED + MD5 match)
+-- 5. v_hr_demographics_report   6. v_monthly_hr_status_report   7. v_annual_salary_summary
+-- 14 LIVE Triggers: khóa kỳ lương đã chốt (trg_public_holidays/overrides_protect_closed_period),
+-- khóa 10 cột HĐ (trg_contracts_protect_terms), append-only OT events (ERRCODE 55000), sync OT & updated_at!
+-- Lưu ý rà soát DB lủng (vandap.html #2): dọn bảng sao lưu migration payroll_period_overrides_bak_20261123 (không PK)!`
+    },
+    hai_employee_status_cache: {
+      title: 'employee_status.py & ai_chatbot_cache.py — Đồng bộ trạng thái & Cache 2 tầng',
+      file: 'backend/app/core/employee_status.py & ai_chatbot_cache.py',
+      lines: 'plan_status() & PolicyResponseCache',
+      lang: 'Python',
+      docId: 'hai_resignations',
+      highlight: ['THAI_SAN', 'revive_left=False', 'sha256', 'user_role'],
+      code: `# 1. employee_status.py: Chỉ THAI_SAN mới đổi ON_LEAVE; today là giờ VN (vì DB là UTC); job tự động revive_left=False
+def plan_status(row, revive_left=False): ...
+
+# 2. ai_chatbot_cache.py: Redis (nếu có) -> fallback In-Memory LRU (1000 mục, TTL 3600s)
+key_raw = f"{settings.LLM_MODEL}:{settings.EMBEDDING_MODEL}:{user_role.upper()}:{q_clean}"
+digest = hashlib.sha256(key_raw.encode("utf-8")).hexdigest()[:16]`
+    },
+    kien_fixed_schedule_otcap: {
+      title: 'fixed_schedules.py (90 ngày) & ot_cap.py (Trần OT 40h từ 3 nguồn)',
+      file: 'backend/app/api/v1/endpoints/fixed_schedules.py & core/ot_cap.py',
+      lines: 'HORIZON_DAYS=90 • committed_ot_hours()',
+      lang: 'Python',
+      docId: 'kien_schedule',
+      highlight: ['HORIZON_DAYS', 'materialize', 'ledger', 'OT_MONTHLY_CAP_EXCEEDED'],
+      code: `# 1. fixed_schedules.py: mặc định weekdays='1,2,3,4,5,6', sinh lịch 90 ngày (HORIZON_DAYS)
+count = await materialize(db, row, user)  # Trùng lịch -> HTTP 409 hủy lưu quy tắc!
+
+# 2. ot_cap.py: cộng đủ 3 nguồn (ledger + planned + pending) so với MAX_MONTHLY_OT_HOURS (40h)
+return round(float(ledger or 0) + float(planned or 0) + float(pending or 0), 2)
+# Vượt trần -> HTTP 409 {"code": "OT_MONTHLY_CAP_EXCEEDED"}`
+    },
+    bao_closed_period_triggers: {
+      title: 'DB Triggers & Functions Bảo Vệ Kỳ Lương Đã Chốt (Supabase LIVE)',
+      file: 'Supabase PostgreSQL public schema',
+      lines: 'trg_public_holidays / trg_overrides_protect_closed_period',
+      lang: 'SQL',
+      docId: 'bao_fixed_shift',
+      highlight: ['trg_public_holidays_protect_closed_period', 'trg_overrides_protect_closed_period', 'fn_payroll_employee_eligible'],
+      code: `-- 2 Trigger tầng DB chặn sửa ngày lễ & ghi đè công chuẩn thuộc kỳ lương đã CONFIRMED/PAID:
+--   trg_public_holidays_protect_closed_period -> fn_protect_holidays_on_closed_periods()
+--   trg_overrides_protect_closed_period       -> fn_protect_overrides_on_closed_periods()
+-- Kết hợp View v_payroll_period_working_days + fn_payroll_employee_eligible() + fn_payroll_contract()`
     }
   };
 
@@ -1131,6 +1186,17 @@ WHERE e.join_date <= :end
     kw4_7: 'kien_roster_filter',
     kw4_8: 'kien_roster_filter',
     kw5_1: 'kien_subtract_intervals',
+    w2_7: 'supabase_views_triggers',
+    hw1_8: 'hai_catalog',
+    hw4_7: 'hai_employee_status_cache',
+    hw6_7: 'hai_employee_status_cache',
+    hw6_8: 'supabase_views_triggers',
+    bw2_6: 'bao_closed_period_triggers',
+    bw2_7: 'bao_closed_period_triggers',
+    kw1_6: 'supabase_views_triggers',
+    kw2_6: 'kien_fixed_schedule_otcap',
+    kw5_6: 'kien_fixed_schedule_otcap',
+    kw5_7: 'supabase_views_triggers',
     kw5_5: 'kien_subtract_intervals'
   };
 
@@ -1186,6 +1252,10 @@ WHERE e.join_date <= :end
     { re: /PayslipHoverItem|ManualAdjustmentRow|isPinned/i, key: 'bao_payslip_hover' },
     { re: /attendance_calendar|calendar_day|monthly_calendar/i, key: 'kien_attendance_calendar' },
     { re: /5f3e1bd|resignation_date >= :start|lọc roster/i, key: 'kien_roster_filter' },
+    { re: /v_user_active_permissions|v_attendance_photo_proof_monitor|v_overtime_verified_current|payroll_period_overrides_bak_20261123/i, key: 'supabase_views_triggers' },
+    { re: /employee_status\.py|PolicyResponseCache|ai_chatbot_cache/i, key: 'hai_employee_status_cache' },
+    { re: /fixed_schedules\.py|HORIZON_DAYS|ot_cap\.py|OT_MONTHLY_CAP_EXCEEDED|committed_ot_hours/i, key: 'kien_fixed_schedule_otcap' },
+    { re: /trg_public_holidays_protect_closed_period|trg_overrides_protect_closed_period|fn_payroll_employee_eligible/i, key: 'bao_closed_period_triggers' },
     { re: /deps\.py và reports\.py|tầng nào/i, key: 'three_tier_deps_reports' }
   ];
 
