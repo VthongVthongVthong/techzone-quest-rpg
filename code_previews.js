@@ -965,6 +965,105 @@ await record_audit_log(db=db, user_id=current_user["user_id"], action="DATABASE_
         if cursor < end:
             remaining.append((cursor, end))
     return remaining`
+    },
+    hai_work_history: {
+      title: 'GET /employees/{id}/work-history & CTE list_employee_page',
+      file: 'backend/app/api/v1/endpoints/employees.py',
+      lines: 'L277–L301 & L408–L442 (Commit a0a7986)',
+      lang: 'Python',
+      docId: 'hai_catalog',
+      highlight: ['WITH matching AS MATERIALIZED', 'work-history', 'SENSITIVE_SEARCH_ROLES', 'CASE WHEN :show_decision'],
+      code: `@router.get("/{employee_id}/work-history")
+async def get_employee_work_history(employee_id: int, current_user=Depends(get_current_user), db=Depends(get_db)):
+    where, params, user_roles = _employee_list_scope(current_user, None, None, None, None, None)
+    params.update(employee_id=employee_id, show_decision=bool(SENSITIVE_SEARCH_ROLES.intersection(user_roles)))
+    # SELECT h.history_id, h.effective_date,
+    #        CASE WHEN :show_decision THEN h.decision_number END AS decision_number,
+    #        CASE WHEN :show_decision THEN h.reason END AS reason ...
+    # FROM employees e LEFT JOIN position_histories h ...`
+    },
+    hai_ai_models: {
+      title: 'ai_chatbot_models.py — Multi-Provider LLM & 1024-dim Embeddings',
+      file: 'backend/app/core/ai_chatbot_models.py',
+      lines: 'L5–L81 (Commit 6f1e241)',
+      lang: 'Python',
+      docId: 'hai_ai_graph',
+      highlight: ['POLICY_VECTOR_DIMENSIONS = 1024', 'def get_llm', 'json_mode', 'def get_embeddings'],
+      code: `POLICY_VECTOR_DIMENSIONS = 1024
+
+def get_llm(temperature: float | None = None, *, json_mode: bool = False):
+    provider, model = settings.LLM_MODEL.split("/", 1)
+    # Hỗ trợ linh hoạt: gemini/*, cohere/* (CohereJsonChat), mistral/* + json_mode!
+
+def get_embeddings():
+    provider, model = settings.EMBEDDING_MODEL.split("/", 1)
+    # Chuẩn vector 1024 chiều đồng bộ trên bảng policy_embeddings (pgvector)`
+    },
+    bao_annual_salary: {
+      title: 'GET /payrolls/employee/{id}/annual — Chỉ cộng CONFIRMED/PAID',
+      file: 'backend/app/api/v1/endpoints/payrolls.py',
+      lines: 'L880–L920 (Commit 9feaa5d)',
+      lang: 'Python',
+      docId: 'bao_payroll_flow',
+      highlight: ['monthly_list', 'CONFIRMED/PAID', 'net_salary_in_words', 'currency_to_vietnamese_words'],
+      code: `# Commit 9feaa5d: Bỏ đọc view v_annual_salary_summary (vốn gồm cả DRAFT)
+# Luôn tổng hợp trực tiếp từ danh sách phiếu lương CONFIRMED/PAID cho MỌI vai trò:
+row_dict = {
+    "total_paid_months": len(monthly_list),
+    "total_gross_income_year": sum(float(m.get("gross_income") or 0) for m in monthly_list),
+    "total_net_salary_year": sum(float(m.get("net_salary") or 0) for m in monthly_list),
+}
+row_dict["net_salary_in_words"] = currency_to_vietnamese_words(float(row_dict["total_net_salary_year"] or 0))`
+    },
+    bao_payslip_hover: {
+      title: 'PayslipHoverItem.tsx — Ghim mở giải trình & Escape',
+      file: 'frontend-web/src/components/common/PayslipHoverItem.tsx',
+      lines: 'L9–L55 (Commit 9feaa5d)',
+      lang: 'TypeScript',
+      docId: 'bao_payroll_flow',
+      highlight: ['LATE_GRACE_MINUTES = 15', 'isPinned', "e.key === 'Escape'"],
+      code: `const LATE_GRACE_MINUTES = 15
+export function PayslipHoverItem({ label, tooltipTitle, tooltipLines, children }: PayslipHoverItemProps) {
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const [isPinned, setIsPinned] = useState(false)
+  useEffect(() => {
+    if (!isPinned) return
+    const handleKeyDown = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsPinned(false) }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [isPinned])`
+    },
+    kien_attendance_calendar: {
+      title: 'attendance_calendar.py — Phân loại 9 trạng thái ngày & issues',
+      file: 'backend/app/core/attendance_calendar.py',
+      lines: 'L14–L90 (Commit a0a7986)',
+      lang: 'Python',
+      docId: 'kien_operations',
+      highlight: ['def calendar_day', "status = 'REVIEW'", "status = 'GRACE'", 'issues'],
+      code: `def calendar_day(schedules, sessions, leaves, now):
+    # Kiểm tra thiếu giờ vào/ra, ca đã kết thúc chưa quẹt, vừa có phép vừa đi làm, needs_hr_review, is_excluded
+    if issues: status = 'REVIEW'
+    elif leaves: status = 'LEAVE'
+    elif absent: status = 'ABSENT'
+    elif open_shift or any(s['schedule_id'] not in covered and s['ends_at'] > now for s in schedules): status = 'PENDING'
+    elif late or early: status = 'LATE_EARLY' if late and early else 'LATE' if late else 'EARLY'
+    elif any(s.get('is_grace_late') for s in worked): status = 'GRACE'
+    else: status = 'NORMAL' if worked else 'REVIEW'`
+    },
+    kien_roster_filter: {
+      title: 'operations.py — Lọc Roster Theo Ngày Vào/Nghỉ & 1-Query Metadata',
+      file: 'backend/app/api/v1/endpoints/operations.py',
+      lines: 'L823–L856 (Commits a0a7986 & 5f3e1bd)',
+      lang: 'SQL',
+      docId: 'kien_operations',
+      highlight: ['e.join_date <= :end', 'e.resignation_date >= :start', 'ARRAY(SELECT row_to_json'],
+      code: `SELECT e.employee_id, e.employee_code, e.full_name AS employee_name, d.department_name, s.store_name
+FROM employees e LEFT JOIN departments d USING(department_id) LEFT JOIN stores s USING(store_id)
+WHERE e.join_date <= :end
+  AND (e.resignation_date >= :start OR (
+      e.resignation_date IS NULL AND (e.employment_status IN ('ACTIVE','PROBATION','ON_LEAVE') OR EXISTS (...))
+  ))
+-- Kết hợp gộp people + late_policy + standard_working_days_info trong 1 query ARRAY(SELECT row_to_json(...))!`
     }
   };
 
@@ -1009,12 +1108,28 @@ await record_audit_log(db=db, user_id=current_user["user_id"], action="DATABASE_
     w6_3: 'vietnamese_number',
     w6_4: 'store_filter_sql',
     // Hải / Bảo / Kiên targeted highlights
+    w1_7: 'config_ai_validator',
+    w3_7: 'branch_dashboard_stats',
+    w4_7: 'overlay_mousedown_ref',
+    w4_8: 'audit_logs_pagination',
+    w5_7: 'headcount_trend_cte',
+    w5_8: 'reports_scope_lazyload',
+    w6_7: 'excel_protect_meta',
+    hw1_6: 'hai_work_history',
+    hw1_7: 'hai_work_history',
+    hw6_6: 'hai_ai_models',
     bw1_1: 'bao_lock_payroll',
     bw1_4: 'bao_ot_gate',
+    bw3_6: 'excel_protect_meta',
+    bw4_6: 'bao_annual_salary',
+    bw4_7: 'bao_payslip_hover',
     hw5_1: 'hai_pg_dump',
     hw5_2: 'hai_pg_dump',
     hw6_2: 'release_connection',
     kw3_2: 'kien_session_metrics',
+    kw4_6: 'kien_attendance_calendar',
+    kw4_7: 'kien_roster_filter',
+    kw4_8: 'kien_roster_filter',
     kw5_1: 'kien_subtract_intervals',
     kw5_5: 'kien_subtract_intervals'
   };
@@ -1060,6 +1175,17 @@ await record_audit_log(db=db, user_id=current_user["user_id"], action="DATABASE_
     { re: /session_metrics|quên check-out suốt 30/i, key: 'kien_session_metrics' },
     { re: /subtract_intervals|ot_reconciliation\.py/i, key: 'kien_subtract_intervals' },
     { re: /Stored Procedures|sp_generate_monthly_payroll|sp_calculate_monthly_commission/i, key: 'db_stored_procedures' },
+    { re: /headcount-trend|generate_series/i, key: 'headcount_trend_cte' },
+    { re: /branch-dashboard-stats/i, key: 'branch_dashboard_stats' },
+    { re: /lazy-load theo tab|scope\.values/i, key: 'reports_scope_lazyload' },
+    { re: /protect_readonly|editable_keys|_TZ_META/i, key: 'excel_protect_meta' },
+    { re: /validate_ai_model|LLM_TEMPERATURE/i, key: 'config_ai_validator' },
+    { re: /work-history|position_histories|list_employee_page/i, key: 'hai_work_history' },
+    { re: /ai_chatbot_models|POLICY_VECTOR_DIMENSIONS/i, key: 'hai_ai_models' },
+    { re: /v_annual_salary_summary|get_annual_salary/i, key: 'bao_annual_salary' },
+    { re: /PayslipHoverItem|ManualAdjustmentRow|isPinned/i, key: 'bao_payslip_hover' },
+    { re: /attendance_calendar|calendar_day|monthly_calendar/i, key: 'kien_attendance_calendar' },
+    { re: /5f3e1bd|resignation_date >= :start|lọc roster/i, key: 'kien_roster_filter' },
     { re: /deps\.py và reports\.py|tầng nào/i, key: 'three_tier_deps_reports' }
   ];
 

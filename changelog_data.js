@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.16.0';
+  const APP_VERSION = '0.16.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.16.1',
+      date: '06/12/2026',
+      title: '👥 Đồng Bộ Toàn Diện 3 Nhánh Hải • Bảo • Kiên Đến HEAD 39979da & Mở Rộng 80 Bài Cloze + 115 Bài Locate!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'HẢI', text: '📗 Cập nhật `employees.py` (`WITH matching AS MATERIALIZED`, `GET /work-history`, `EmployeeWorkHistory.tsx`), chặn chốt hợp đồng/thôi việc trước ngày hiệu lực (`a0a7986`) và `ai_chatbot_models.py` đa nhà cung cấp (`gemini/cohere/mistral`, 1024 chiều, `json_mode`).' },
+        { tag: 'BẢO', text: '📙 Cập nhật `get_annual_salary` chỉ cộng `CONFIRMED/PAID` (bỏ `v_annual_salary_summary`), `PayslipHoverItem.tsx` (`isPinned`/`Escape`/`ManualAdjustmentRow` — `9feaa5d`) và khóa template Excel `_TZ_META` (`944d3c4`).' },
+        { tag: 'KIÊN', text: '📕 Bổ sung module mới `core/attendance_calendar.py` (`calendar_day` 9 trạng thái + `issues` — `a0a7986`), lọc roster theo `join_date`/`resignation_date` (`5f3e1bd`), gộp metadata 1 query và mở rộng đầy đủ câu hỏi Zones, **80 bài Cloze (20/người)**, **Thi Thử viết code tay** & **115 bài Locate trên 30 file Python live**!' }
+      ]
+    },
     {
       version: '0.16.0',
       date: '06/12/2026',
       title: '📚 Đồng Bộ SGU_HRM-Project (HEAD 39979da) & Mở Rộng Kho Câu Hỏi Vấn Đáp Nhánh Thông!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'NỘI DUNG', text: '🔄 Đồng bộ toàn bộ code mẫu & lý thuyết nhánh **Huỳnh Viễn Thông** theo mã nguồn live mới nhất: `reports.py` (`_dashboard_stats`, `/branch-dashboard-stats`, `get_headcount_trend` CTE 1-query), `ReportsPage.tsx` (lazy-load theo Tab qua `scope`), `excel_exporter.py` (`protect_readonly`, `_TZ_META`), `UserAccessPage.tsx` (`overlayMouseDownTargetRef`), `audit_logs.py` (`Optional[date]`) & `config.py` (`validate_ai_model`).' },
         { tag: 'CÂU HỎI', text: '🧠 Bổ sung thêm câu hỏi chi tiết xuyên suốt **Zones 1–6**, **+4 bài Điền Code (Cloze)**, **+4 câu Thi Thử kèm viết code tay**, **+2 bài Tô Đen Code (Locate)** và thư viện code preview tương ứng!' }

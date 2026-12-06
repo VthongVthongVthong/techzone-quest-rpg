@@ -3844,7 +3844,7 @@ window.RPG_COURSES = [
         "title": "catalog.py & Department Positions",
         "tag": "Zone 1",
         "path": "backend/app/api/v1/endpoints/catalog.py + migrations/20261130..20261202",
-        "explain": "<strong>Ràng buộc Phòng ban–Chức vụ &amp; Tách Họ/Tên VN (Live 12/2026):</strong><br>\n        • Bảng <code>department_positions(department_id, position_id)</code> khóa cặp hợp lệ khi tạo/chuyển nhân sự.<br>\n        • <code>positions.default_role_id</code> gắn role mặc định (<code>STORE_MGR→STORE_MANAGER</code>, <code>HR_DIR→HR_MANAGER</code>, <code>DIRECTOR→DIRECTOR</code>, <code>ADMIN_SYS→ADMIN</code>).<br>\n        • Migration <code>20261201_split_vietnamese_names.sql</code> chuẩn hóa <code>last_name</code> chỉ chứa đúng 1 từ Họ, còn Tên đệm + Tên nằm trong <code>first_name</code>.",
+        "explain": "<strong>Ràng buộc Phòng ban–Chức vụ &amp; Tách Họ/Tên VN (Live 12/2026):</strong><br>\n        • Bảng <code>department_positions(department_id, position_id)</code> khóa cặp hợp lệ khi tạo/chuyển nhân sự.<br>\n        • <code>positions.default_role_id</code> gắn role mặc định (<code>STORE_MGR→STORE_MANAGER</code>, <code>HR_DIR→HR_MANAGER</code>, <code>DIRECTOR→DIRECTOR</code>, <code>ADMIN_SYS→ADMIN</code>).<br>\n        • Migration <code>20261201_split_vietnamese_names.sql</code> chuẩn hóa <code>last_name</code> chỉ chứa đúng 1 từ Họ, còn Tên đệm + Tên nằm trong <code>first_name</code>.<br>\n        • Commit <code>a0a7986</code>: <code>list_employee_page</code> gộp phân trang bằng 1 CTE <code>WITH matching AS MATERIALIZED</code>, <code>get_lookups</code> gộp 5 bảng bằng <code>ARRAY(SELECT row_to_json(...))</code> và thêm <code>GET /employees/{id}/work-history</code> cho <code>EmployeeWorkHistory.tsx</code>.",
         "code": "async def _position_rows(db: AsyncSession, today: date, position_id: Optional[int] = None):\n    rows = (await db.execute(text(\"\"\"\n        SELECT p.position_id, p.position_code, p.position_name, p.base_salary_min, p.base_salary_max,\n               p.position_allowance, p.is_store_role, p.is_active, dr.role_code AS default_role_code,\n               (SELECT count(*) FROM employees e\n                  JOIN contracts c ON c.employee_id = e.employee_id AND c.status = 'ACTIVE'\n                  CROSS JOIN LATERAL public.fn_contract_effective_terms(c.contract_id, :today) t\n                 WHERE e.position_id = p.position_id AND e.employment_status = ANY(:working)\n                   AND ((p.base_salary_min IS NOT NULL AND t.basic_salary < p.base_salary_min)\n                        OR (p.base_salary_max IS NOT NULL AND t.basic_salary > p.base_salary_max))) AS out_of_band_count\n        FROM positions p JOIN roles dr ON dr.role_id = p.default_role_id\n        ORDER BY p.is_active DESC, p.position_name\n    \"\"\"), {\"working\": list(WORKING_STATUSES), \"today\": today})).mappings().all()"
       },
       {
@@ -3871,7 +3871,7 @@ window.RPG_COURSES = [
         "title": "resignations.py & No Self-Approval",
         "tag": "Zone 4",
         "path": "backend/app/api/v1/endpoints/resignations.py + 20261020_director_role.sql",
-        "explain": "<strong>Quy trình Thôi việc &amp; Nguyên tắc Chống Tự Duyệt (DIRECTOR):</strong><br>\n        • Đơn tự nộp (<code>POST /resignations/me</code>) kiểm tra báo trước tối thiểu 1 tháng lịch bằng <code>relativedelta(months=1)</code>.<br>\n        • <strong>No Self-Approval:</strong> Đơn của <code>HR_MANAGER</code>/<code>ADMIN</code> bắt buộc do <code>DIRECTOR</code> duyệt; ngược lại <code>DIRECTOR</code> chỉ duyệt đơn của <code>HR_MANAGER</code>/<code>ADMIN</code>.<br>\n        • Khi hoàn tất (<code>/finalize</code> hoặc ngày nghỉ cuối ≤ hôm nay): chuyển nhân viên sang <code>RESIGNED</code>, khóa <code>users.is_active = FALSE</code> và chấm dứt hợp đồng.",
+        "explain": "<strong>Quy trình Thôi việc &amp; Nguyên tắc Chống Tự Duyệt (DIRECTOR):</strong><br>\n        • Đơn tự nộp (<code>POST /resignations/me</code>) kiểm tra báo trước tối thiểu 1 tháng lịch bằng <code>relativedelta(months=1)</code>.<br>\n        • <strong>No Self-Approval:</strong> Đơn của <code>HR_MANAGER</code>/<code>ADMIN</code> bắt buộc do <code>DIRECTOR</code> duyệt; ngược lại <code>DIRECTOR</code> chỉ duyệt đơn của <code>HR_MANAGER</code>/<code>ADMIN</code>.<br>\n        • Khi hoàn tất (<code>/finalize</code> hoặc ngày nghỉ cuối ≤ hôm nay): chuyển nhân viên sang <code>RESIGNED</code>, khóa <code>users.is_active = FALSE</code> và chấm dứt hợp đồng. Commit <code>a0a7986</code> chặn <code>terminate_contract</code> / <code>finalize_resignation</code> trước ngày hiệu lực (<code>HTTP 400</code>) và thêm bộ lọc <code>contract_id</code>.",
         "code": "applicant_roles = [r[\"role_code\"] for r in applicant_roles_res.mappings().all()]\nis_hr_or_admin_resigner = any(r in applicant_roles for r in (\"HR_MANAGER\", \"ADMIN\"))\nis_director = \"DIRECTOR\" in user_roles\n\nif is_hr_or_admin_resigner and not is_director:\n    raise HTTPException(\n        status_code=403,\n        detail=\"Đơn thôi việc của Trưởng phòng Nhân sự / Quản trị viên chỉ được Giám đốc phê duyệt (No Self-Approval).\"\n    )\nif is_director and not is_hr_or_admin_resigner:\n    raise HTTPException(\n        status_code=403,\n        detail=\"Giám đốc chỉ duyệt đơn thôi việc của Trưởng phòng Nhân sự / Quản trị viên.\"\n    )"
       },
       {
@@ -5102,6 +5102,34 @@ window.RPG_COURSES = [
               ],
               "exp": "Tuyệt vời! Bạn đã nắm chắc cấu trúc Catalog mới nhất!",
               "coach": "Xem lại <code>hai_catalog</code>: cột mới trên <code>positions</code> là <code>default_role_id</code> và bảng ánh xạ là <code>department_positions</code>."
+            },
+            {
+              "id": "hw1_6",
+              "type": "quiz",
+              "q": "Trong commit a0a7986 (employees.py), list_employee_page và get_lookups được tối ưu SQL như thế nào để giảm round-trip tới Supabase?",
+              "opts": [
+                "Tách thành 10 câu SELECT nhỏ chạy tuần tự từng bảng danh mục một để dễ debug",
+                "list_employee_page gộp COUNT(*) và phân trang thành 1 CTE (WITH matching AS MATERIALIZED); get_lookups gộp 5 danh mục bằng ARRAY(SELECT row_to_json(...))",
+                "Lưu tĩnh toàn bộ danh sách nhân viên vào tệp JSON trên máy chủ Frontend thay vì truy vấn PostgreSQL",
+                "Bỏ phân trang LIMIT/OFFSET và tải toàn bộ hàng nghìn hồ sơ nhân sự trong một lần gọi duy nhất"
+              ],
+              "ans": 1,
+              "exp": "Tối ưu cực sắc sảo cho mạng Supabase! Giảm hẳn từ 2–5 lần gọi DB xuống còn đúng 1 round-trip!",
+              "coach": "Mở <code>employees.py</code> xem <code>list_employee_page</code> (<code>WITH matching AS MATERIALIZED</code>) và <code>get_lookups</code> (<code>ARRAY(SELECT row_to_json(...))</code>)!"
+            },
+            {
+              "id": "hw1_7",
+              "type": "quiz",
+              "q": "Endpoint GET /api/v1/employees/{employee_id}/work-history (commit a0a7986) bảo vệ thông tin nhạy cảm nào đối với tài khoản không thuộc SENSITIVE_SEARCH_ROLES?",
+              "opts": [
+                "Ẩn hoàn toàn ngày hiệu lực (effective_date) và tên chức vụ mới của nhân viên",
+                "Dùng CASE WHEN :show_decision để trả NULL cho decision_number, reason và promotion_request_id khi user không thuộc SENSITIVE_SEARCH_ROLES",
+                "Trả về mã lỗi 500 Internal Server Error cho tất cả mọi vai trò ngoài ADMIN",
+                "Tự động xóa bảng position_histories sau mỗi lần hiển thị trên EmployeeWorkHistory.tsx"
+              ],
+              "ans": 1,
+              "exp": "Chuẩn phân quyền theo cột (column-level privacy) ngay trong SQL!",
+              "coach": "Xem <code>get_employee_work_history</code> trong <code>employees.py</code>: vẫn hiển thị mốc thay đổi chức vụ/phòng ban/cửa hàng nhưng ẩn <code>decision_number</code>, <code>reason</code>, <code>promotion_request_id</code> theo <code>SENSITIVE_SEARCH_ROLES</code>!"
             }
           ]
         },
@@ -6263,6 +6291,20 @@ window.RPG_COURSES = [
               ],
               "exp": "Chính xác! Cốt lõi quản trị nội bộ không ai tự duyệt mình!",
               "coach": "Xem lại <code>hai_resignations</code>: kiểm tra <code>(\"HR_MANAGER\", \"ADMIN\")</code> và yêu cầu <code>is_director</code>!"
+            },
+            {
+              "id": "hw4_6",
+              "type": "quiz",
+              "q": "Theo commit a0a7986 trong contracts.py và resignations.py, điều gì xảy ra nếu HR bấm chấm dứt hợp đồng hoặc hoàn tất thôi việc khi ngày hiệu lực lớn hơn hôm nay?",
+              "opts": [
+                "Hệ thống lập tức khóa tài khoản và chấm dứt hợp đồng ngay hôm nay dù chưa tới ngày nghỉ đã duyệt",
+                "Backend so sánh với local_now().date() và từ chối bằng HTTP 400 vì chỉ được xác nhận khi đã đến ngày hiệu lực",
+                "Hệ thống tự động sửa ngày hiệu lực lùi về ngày hôm qua để cho phép lưu thành công",
+                "Hệ thống chỉ khóa tài khoản người dùng còn giữ trạng thái hợp đồng ACTIVE đến cuối tháng"
+              ],
+              "ans": 1,
+              "exp": "Chặn khóa nhầm tài khoản sớm khi nhân viên vẫn đang trong thời gian bàn giao!",
+              "coach": "Nhớ chốt kiểm tra ngày hiệu lực trong cả <code>terminate_contract</code> (<code>contracts.py</code>) và <code>finalize_resignation</code> (<code>resignations.py</code>): <code>if last_date &gt; today: raise HTTPException(400, ...)</code>!"
             }
           ]
         },
@@ -6963,6 +7005,20 @@ window.RPG_COURSES = [
               ],
               "exp": "Xuất sắc! Đủ bản lĩnh bước vào trận chung kết với Cô Giáo!",
               "coach": "Xem lại <code>hai_ai_graph</code>: <code>auth_scope_node</code> kiểm tra quyền RBAC trước khi chạy <code>tools_node</code>, sau đó gọi <code>release_connection(db)</code>!"
+            },
+            {
+              "id": "hw6_6",
+              "type": "quiz",
+              "q": "Trong core/ai_chatbot_models.py (commit 6f1e241), hàm get_llm() và get_embeddings() hỗ trợ 3 nhà cung cấp nào và chuẩn kích thước vector bao nhiêu chiều?",
+              "opts": [
+                "Hỗ trợ gemini/*, cohere/* và mistral/* theo cấu hình .env với chuẩn POLICY_VECTOR_DIMENSIONS = 1024 và tùy chọn json_mode",
+                "Chỉ hỗ trợ duy nhất một mô hình cố định OpenAI GPT-4 với kích thước vector 1536 chiều",
+                "Chạy mô hình AI cục bộ bằng JavaScript trên trình duyệt React mà không dùng API key",
+                "Hỗ trợ 2 provider là SQLite và Redis với kích thước vector 256 chiều"
+              ],
+              "ans": 0,
+              "exp": "Thiết kế provider-agnostic cực kỳ sạch! Đổi provider trong .env mà không cần sửa đồ thị LangGraph hay script evaluate_ragas.py.",
+              "coach": "Mở <code>ai_chatbot_models.py</code>: tách chuỗi <code>provider/model</code> cho <code>gemini</code>, <code>cohere</code>, <code>mistral</code>; giữ <code>POLICY_VECTOR_DIMENSIONS = 1024</code> và hỗ trợ <code>json_mode=True</code> cho <code>grader_node</code> &amp; RAGAS!"
             }
           ]
         },
@@ -7234,7 +7290,7 @@ window.RPG_COURSES = [
         "title": "PayrollPage, Adjustments & Annual Salary",
         "tag": "Zone 4",
         "path": "backend/app/api/v1/endpoints/payrolls.py + frontend-web/src/pages/PayrollPage.tsx",
-        "explain": "<strong>Quy trình DRAFT → CONFIRMED → PAID, Điều chỉnh &amp; Tổng hợp Năm:</strong><br>\n        • <code>PUT /payrolls/{id}/adjustments</code> (0–100M VNĐ, lý do ≥ 5 ký tự, khóa <code>FOR UPDATE</code>) được giữ nguyên sau mỗi lần tính lại nhờ <code>reapply_payroll_adjustments</code>.<br>\n        • <code>ensure_fresh_payroll</code> chặn duyệt <code>CONFIRMED</code> nếu có phiếu <code>NEEDS_RECALCULATION</code> hoặc quyết định OT mới hơn <code>calculated_at</code>.<br>\n        • Commit <code>9feaa5d</code>: <code>/employee/{id}/annual</code> tổng hợp <strong>chỉ các tháng CONFIRMED/PAID</strong> cho mọi vai trò (kể cả HR_MANAGER/DIRECTOR) và kèm <code>net_salary_in_words</code>.",
+        "explain": "<strong>Quy trình DRAFT → CONFIRMED → PAID, Điều chỉnh &amp; Tổng hợp Năm:</strong><br>\n        • <code>PUT /payrolls/{id}/adjustments</code> (0–100M VNĐ, lý do ≥ 5 ký tự, khóa <code>FOR UPDATE</code>) được giữ nguyên sau mỗi lần tính lại nhờ <code>reapply_payroll_adjustments</code>.<br>\n        • <code>ensure_fresh_payroll</code> chặn duyệt <code>CONFIRMED</code> nếu có phiếu <code>NEEDS_RECALCULATION</code> hoặc quyết định OT mới hơn <code>calculated_at</code>.<br>\n        • Commit <code>9feaa5d</code>: <code>/employee/{id}/annual</code> bỏ đọc view cũ <code>v_annual_salary_summary</code> (vốn cộng cả <code>DRAFT</code>), tổng hợp trực tiếp <strong>chỉ các tháng CONFIRMED/PAID</strong> cho mọi vai trò (kể cả HR_MANAGER/DIRECTOR) kèm <code>net_salary_in_words</code>; đồng thời nâng cấp <code>PayslipHoverItem.tsx</code> (ghim <code>isPinned</code>, phím <code>Escape</code>, <code>ManualAdjustmentRow</code>) và chuẩn in PDF A4 <code>PayslipPrint.css</code>.",
         "code": "# Quy trình kiểm soát độ tươi dữ liệu trước khi confirm-all:\n# 1. Phải có bản ghi payroll_calculation_runs cho kỳ lương\n# 2. Không có quyết định OT nào cập nhật sau calculated_at\n# 3. Không có phiếu lương nào đang gắn cờ NEEDS_RECALCULATION\n# 4. standard_working_days khớp v_payroll_period_working_days.applied_standard_days\n# Sau sp_generate_monthly_payroll:\n# gross_income = total_earnings + total_allowances + total_bonuses\n# net_salary = gross_income - total_deductions (BH 10.5% + phạt trễ >15p = 50k)"
       },
       {
@@ -9243,6 +9299,20 @@ window.RPG_COURSES = [
               ],
               "exp": "Chuẩn bài! Sẵn sàng đập tan Boss Excel!",
               "coach": "Xem lại <code>bao_import_tier</code>: đủ <code>month_days</code> hưởng 100%, nửa tháng trở lên nhân <code>0.5</code>!"
+            },
+            {
+              "id": "bw3_6",
+              "type": "quiz",
+              "q": "Khi xuất file mẫu bảng lương (commit 944d3c4) để HR sửa rồi Import lại, excel_exporter.py bảo vệ các cột hệ thống như mã NV hay lương cơ bản bằng cách nào?",
+              "opts": [
+                "Xóa bỏ hoàn toàn các cột hệ thống khỏi file Excel xuất ra để HR tự điền lại tên nhân viên",
+                "Truyền editable_keys và protect_readonly=True để bật ws.protection.sheet=True khóa các cột chỉ đọc, mở khóa & tô màu riêng cột được sửa, kèm sheet _TZ_META veryHidden",
+                "Xuất file định dạng PDF không cho phép sửa bất kỳ ô dữ liệu nào trên bảng tính",
+                "Chỉ ghi một dòng cảnh báo màu đỏ ở cuối bảng mà không khóa ô trên Excel"
+              ],
+              "ans": 1,
+              "exp": "Kỹ thuật khóa sheet bảo vệ toàn vẹn template Excel round-trip cực chuyên nghiệp!",
+              "coach": "Nhớ sự kết hợp giữa <code>excel_exporter.py</code> (<code>editable_keys</code>, <code>protect_readonly</code>, <code>_TZ_META</code> trạng thái <code>veryHidden</code>) và <code>payroll_import.py</code>!"
             }
           ]
         },
@@ -9626,6 +9696,34 @@ window.RPG_COURSES = [
               ],
               "exp": "Chuẩn xác 100% theo code LIVE!",
               "coach": "Chỉ cộng <code>CONFIRMED</code> và <code>PAID</code> để số liệu thu nhập năm luôn đáng tin cậy!"
+            },
+            {
+              "id": "bw4_6",
+              "type": "quiz",
+              "q": "Vì sao commit 9feaa5d loại bỏ việc đọc view v_annual_salary_summary trong get_annual_salary() của payrolls.py?",
+              "opts": [
+                "Vì view v_annual_salary_summary không hỗ trợ tính tổng trên cột có kiểu dữ liệu số thực NUMERIC",
+                "Vì view cũ cộng gộp cả các phiếu lương nháp DRAFT làm số liệu năm HR/Director xem bị lệch so với tổng các kỳ CONFIRMED/PAID thực tế",
+                "Vì PostgreSQL trên Supabase giới hạn mỗi database chỉ được sử dụng tối đa 2 Views",
+                "Vì view đó chỉ lưu dữ liệu lương của các năm trước 2025"
+              ],
+              "ans": 1,
+              "exp": "Rất rõ nguyên nhân gốc! Tổng hợp trực tiếp từ monthly_list (CONFIRMED/PAID) đảm bảo 100% đồng nhất giữa mọi vai trò.",
+              "coach": "Xem <code>bao_payroll_flow</code> & <code>payrolls.py</code>: sau <code>9feaa5d</code>, <code>get_annual_salary</code> luôn cộng trực tiếp từ <code>monthly_list</code> đã lọc <code>CONFIRMED/PAID</code>!"
+            },
+            {
+              "id": "bw4_7",
+              "type": "quiz",
+              "q": "Component PayslipHoverItem.tsx (cập nhật 9feaa5d) nâng cao trải nghiệm đọc bảng giải trình phiếu lương bằng hai tính năng nào?",
+              "opts": [
+                "Cho phép click để ghim mở bảng chi tiết (isPinned, đóng khi click ngoài hoặc nhấn Escape) và hiển thị chi tiết đi muộn (>15p) / ManualAdjustmentRow trong SubForm",
+                "Tự động ẩn toàn bộ các khoản khấu trừ và chỉ hiển thị con số thực lĩnh Net cuối cùng",
+                "Cho phép nhân viên tự sửa trực tiếp mức lương cơ bản ngay trong khung tooltip",
+                "Chuyển đổi toàn bộ bảng giải trình lương sang định dạng âm thanh đọc tự động"
+              ],
+              "ans": 0,
+              "exp": "UX quá mượt cho cả nhân viên ESS lẫn HR đối chiếu trên PayrollPage!",
+              "coach": "Mở <code>PayslipHoverItem.tsx</code>: state <code>isPinned</code> + lắng nghe <code>mousedown</code> bên ngoài và phím <code>Escape</code>, kèm hiển thị <code>ManualAdjustmentRow</code> &amp; <code>LATE_GRACE_MINUTES = 15</code>!"
             }
           ]
         },
@@ -10594,10 +10692,10 @@ window.RPG_COURSES = [
       {
         "id": "kien_operations",
         "zone": 4,
-        "title": "operations.py — HR Chấm Công Ngược & PDF Sync",
+        "title": "operations.py & attendance_calendar.py",
         "tag": "Zone 4",
-        "path": "backend/app/api/v1/endpoints/operations.py (commits 822990a, be921e8)",
-        "explain": "<strong>HR Chấm Công Bổ Sung (MANUAL_SUPPLEMENT), Xử lý Phiên &amp; Đồng Bộ PDF:</strong><br>\n        • <code>POST /operations/attendance-sessions/manual</code> cho phép HR/Director chấm công ngược (<code>MANUAL_SUPPLEMENT</code>): chặn ngày tương lai, trước ngày vào/sau ngày nghỉ, trùng đơn phép đã duyệt, trùng phiên khác và kỳ lương đã chốt (<code>CONFIRMED/PAID</code>).<br>\n        • <code>POST /operations/attendance-sessions/{id}/resolve</code> hỗ trợ 7 quyết định (<code>CONFIRMED_RAW_WORK</code>, <code>CLOSED_AT_SHIFT_END</code>, <code>TIME_ADJUSTED</code>, <code>SHIFT_REASSIGNED</code>, <code>EXCLUDED_INVALID</code>, <code>NEEDS_MORE_INFO</code>…).<br>\n        • Commit <code>be921e8</code>: <code>EmployeeAttendancePrintModal.tsx</code> lấy trực tiếp <code>payable_hours</code> từ <code>/operations/monthly-attendance</code> giúp bản in PDF khớp 100% với bảng công &amp; bảng lương!",
+        "path": "backend/app/api/v1/endpoints/operations.py + core/attendance_calendar.py (a0a7986, 5f3e1bd)",
+        "explain": "<strong>HR Chấm Công Ngược, Lịch Công Tháng &amp; Lọc Roster Theo Ngày Làm Việc:</strong><br>\n        • <code>POST /operations/attendance-sessions/manual</code> (<code>MANUAL_SUPPLEMENT</code>) chặn ngày tương lai, ngoài ngày làm việc, trùng phép đã duyệt, trùng phiên khác và kỳ lương đã chốt; <code>/resolve</code> hỗ trợ 7 quyết định.<br>\n        • Commit <code>a0a7986</code>: thêm <code>core/attendance_calendar.py</code> (<code>calendar_day</code> phân 9 trạng thái <code>NORMAL/GRACE/LATE/EARLY/LATE_EARLY/LEAVE/ABSENT/PENDING/REVIEW</code> + gom <code>issues</code> cho <code>MonthlyAttendanceCalendar.tsx</code>) và gộp metadata <code>/monthly-attendance</code> thành 1 query.<br>\n        • Commit <code>5f3e1bd</code>: lọc roster bảng công tháng theo <code>e.join_date &lt;= :end AND (e.resignation_date &gt;= :start OR ...)</code>; <code>be921e8</code> đồng bộ 100% bản in PDF.",
         "code": "# operations.py — Tính giờ công chuẩn theo giao thoa ca cố định + nghỉ giữa ca\noverlap_seconds = max(0.0, (min(local_out, shift_end) - max(local_in, shift_start)).total_seconds())\nin_shift = overlap_seconds / 3600.0\ncredited_before_break = min(in_shift, candidate_hours)\n\nmidpoint = shift_start + (shift_end - shift_start) / 2\nbreak_hours = min(credited_before_break, break_minutes / 60.0) if (\n    break_minutes > 0 and local_in <= midpoint <= local_out\n) else 0.0\n\npayable = min(max(0.0, credited_before_break - break_hours), cap)"
       },
       {
@@ -12990,6 +13088,48 @@ window.RPG_COURSES = [
               ],
               "exp": "Chuẩn xác 100% theo commit mới nhất 30/11!",
               "coach": "Xem lại <code>kien_operations</code>: <code>MANUAL_SUPPLEMENT</code> và cờ <code>NEEDS_RECALCULATION</code>!"
+            },
+            {
+              "id": "kw4_6",
+              "type": "quiz",
+              "q": "Trong core/attendance_calendar.py (commit a0a7986), hàm calendar_day() gắn trạng thái REVIEW kèm danh sách issues trong những trường hợp bất thường nào?",
+              "opts": [
+                "Khi nhân viên đi làm đúng giờ hoặc đi trễ trong khung ân hạn ≤ 15 phút (GRACE)",
+                "Khi thiếu giờ vào/ra, ca đã kết thúc chưa có lượt chấm công khớp lịch, vừa có công vừa có phép/vắng, hoặc có phiên needs_hr_review / is_excluded",
+                "Khi ngày đó là ngày lễ công cộng trong bảng public_holidays",
+                "Khi nhân viên có đơn nghỉ phép năm đã được HR duyệt trọn ngày đó"
+              ],
+              "ans": 1,
+              "exp": "Rất chặt chẽ! Giúp quản lý nhìn lưới lịch tháng (MonthlyAttendanceCalendar.tsx) phát hiện ngay ngày nào cần xử lý đối soát.",
+              "coach": "Mở <code>core/attendance_calendar.py</code> xem hàm <code>calendar_day()</code>: ưu tiên gom toàn bộ <code>issues</code> trước → nếu có bất kỳ issue nào thì trả trạng thái <code>REVIEW</code>!"
+            },
+            {
+              "id": "kw4_7",
+              "type": "quiz",
+              "q": "Commit 5f3e1bd sửa điều kiện lọc danh sách nhân sự (roster) trong GET /operations/monthly-attendance như thế nào để tránh hiện sai nhân sự ở các tháng cũ?",
+              "opts": [
+                "Chỉ hiển thị các nhân viên có ít nhất 20 ngày công trong tháng và ẩn người mới thử việc",
+                "Lọc theo mốc làm việc e.join_date <= :end AND (e.resignation_date >= :start OR (e.resignation_date IS NULL AND ...))",
+                "Luôn hiển thị toàn bộ mọi nhân viên từng tạo trong database ở mọi tháng từ trước đến nay",
+                "Ẩn toàn bộ nhân viên đã có trạng thái RESIGNED kể cả ở những tháng trước khi họ nghỉ việc"
+              ],
+              "ans": 1,
+              "exp": "Chuẩn dữ liệu lịch sử theo thời gian! Nhân viên mới không bị hiện thừa ở tháng cũ, còn nhân viên đã nghỉ vẫn giữ đủ bảng công các tháng từng làm.",
+              "coach": "Xem trực tiếp <code>monthly_attendance</code> trong <code>operations.py</code> (commit <code>5f3e1bd</code>): điều kiện <code>e.join_date &lt;= :end</code> kết hợp <code>e.resignation_date &gt;= :start</code>!"
+            },
+            {
+              "id": "kw4_8",
+              "type": "quiz",
+              "q": "Trong commit a0a7986, GET /operations/monthly-attendance đã gộp 3 nguồn dữ liệu khởi tạo nào vào đúng 1 truy vấn SQL duy nhất?",
+              "opts": [
+                "Gộp danh sách nhân sự (people), cài đặt chính sách đi muộn (late_policy) và ngày công chuẩn (v_payroll_period_working_days) bằng ARRAY(SELECT row_to_json(...))",
+                "Gộp toàn bộ bảng employees, contracts và ai_chat_messages vào một file CSV nén",
+                "Gộp API check-in và check-out của tất cả chi nhánh thành một hàm đồng bộ",
+                "Gộp bảng stores và bảng user_roles để bỏ qua kiểm tra phân quyền chi nhánh"
+              ],
+              "ans": 0,
+              "exp": "Tối ưu round-trip database rất đẹp! Giảm tải rõ rệt cho pool 3 kết nối Supabase khi mở màn hình Công tháng / Lịch tháng.",
+              "coach": "Xem <code>monthly_attendance</code> trong <code>operations.py</code>: kiểm tra <code>to_regclass</code> rồi chạy 1 câu SQL <code>metadata</code> dùng <code>ARRAY(SELECT row_to_json(...))</code>!"
             }
           ]
         },

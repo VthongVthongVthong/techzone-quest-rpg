@@ -1,6 +1,6 @@
 // ============================================================================
-// TECHZONE QUEST — 68 LIVE-VERIFIED "🧩 ĐIỀN CODE VÀO Ô TRỐNG" (CLOZE) BANK
-// 20 puzzles Thông + 16×3 (Hải • Bảo • Kiên) — verified to HEAD 39979da!
+// TECHZONE QUEST — 80 LIVE-VERIFIED "🧩 ĐIỀN CODE VÀO Ô TRỐNG" (CLOZE) BANK
+// 20 puzzles per member (Thông • Hải • Bảo • Kiên) — verified to HEAD 39979da!
 // ============================================================================
 (function () {
   'use strict';
@@ -191,7 +191,7 @@
     },
 
     // =========================================================================
-    // 📗 LÊ PHAN NGUYÊN HẢI (hai_hrm) — 16 BÀI ĐIỀN Ô TRỐNG (Zones 1..6)
+    // 📗 LÊ PHAN NGUYÊN HẢI (hai_hrm) — 20 BÀI ĐIỀN Ô TRỐNG (Zones 1..6)
     // =========================================================================
     {
       id: 'clz_hai_1', type: 'cloze', course: 'hai_hrm', zoneId: 1,
@@ -335,7 +335,43 @@
       code: 'llm = get_llm(temperature=0.0, json_mode=True)\nembeddings = get_embeddings()',
       blanks: ['get_llm', 'get_embeddings'],
       hint: 'Hai hàm factory trong ai_chatbot_models.py trả về mô hình chat LLM và mô hình nhúng vector.',
-      exp: 'ai_chatbot_models.py tách biệt lớp provider giúp chuyển đổi linh hoạt Groq/OpenAI/Gemini/Mistral qua .env!'
+      exp: 'ai_chatbot_models.py tách biệt lớp provider giúp chuyển đổi linh hoạt gemini/*, cohere/*, mistral/* qua .env!'
+    },
+    {
+      id: 'clz_hai_17', type: 'cloze', course: 'hai_hrm', zoneId: 1,
+      file: 'backend/app/api/v1/endpoints/employees.py',
+      q: 'Hoàn thiện CTE 1-query phân trang nhân sự (commit a0a7986) gộp COUNT(*) và dữ liệu trang trong list_employee_page:',
+      code: 'WITH matching AS MATERIALIZED (\n    SELECT e.employee_id FROM employees e WHERE ...\n), page_info AS (\n    SELECT count(*) AS total FROM matching\n)',
+      blanks: ['MATERIALIZED', 'page_info', 'matching'],
+      hint: 'Từ khóa giữ kết quả CTE tạm một lần, tên CTE tính tổng số dòng và tên CTE nguồn.',
+      exp: 'WITH matching AS MATERIALIZED giúp gộp đếm tổng và truy xuất trang nhân sự trong đúng 1 round-trip DB!'
+    },
+    {
+      id: 'clz_hai_18', type: 'cloze', course: 'hai_hrm', zoneId: 1,
+      file: 'backend/app/api/v1/endpoints/employees.py',
+      q: 'Điền route Lịch sử công tác và cơ chế ẩn số quyết định nhạy cảm trong employees.py (commit a0a7986):',
+      code: '@router.get("/{employee_id}/work-history")\nasync def get_employee_work_history(...):\n    # CASE WHEN :show_decision THEN h.decision_number END (SENSITIVE_SEARCH_ROLES)',
+      blanks: ['work-history', 'show_decision', 'SENSITIVE_SEARCH_ROLES'],
+      hint: 'Hậu tố đường dẫn lịch sử công tác, tham số cờ hiện quyết định và tập vai trò được xem trường nhạy cảm.',
+      exp: 'GET /employees/{id}/work-history cấp dữ liệu cho EmployeeWorkHistory.tsx và tự ẩn số quyết định/lý do với vai trò không đủ quyền!'
+    },
+    {
+      id: 'clz_hai_19', type: 'cloze', course: 'hai_hrm', zoneId: 4,
+      file: 'backend/app/api/v1/endpoints/resignations.py',
+      q: 'Điền điều kiện chặn hoàn tất thôi việc / chấm dứt hợp đồng trước ngày hiệu lực (commit a0a7986):',
+      code: 'today = local_now().date()\nif last_date > today:\n    raise HTTPException(status_code=400, detail="Chưa đến ngày nghỉ đã duyệt")',
+      blanks: ['local_now', 'last_date', '400'],
+      hint: 'Hàm lấy giờ hiện tại theo múi giờ nội địa, biến ngày nghỉ cuối và mã lỗi Bad Request.',
+      exp: 'Kiểm tra last_date > today ngăn khóa tài khoản và thanh lý hợp đồng sớm trước ngày nhân viên chính thức nghỉ!'
+    },
+    {
+      id: 'clz_hai_20', type: 'cloze', course: 'hai_hrm', zoneId: 6,
+      file: 'backend/app/core/ai_chatbot_models.py',
+      q: 'Điền chuẩn kích thước vector pgvector và tham số ép định dạng JSON trong ai_chatbot_models.py (commit 6f1e241):',
+      code: 'POLICY_VECTOR_DIMENSIONS = 1024\ndef get_llm(temperature: float | None = None, *, json_mode: bool = False):\n    provider, model = settings.LLM_MODEL.split("/", 1)',
+      blanks: ['1024', 'json_mode', 'LLM_MODEL'],
+      hint: 'Số chiều vector trong policy_embeddings, tham số bật đầu ra JSON và biến cấu hình model.',
+      exp: 'Chuẩn 1024 chiều đồng bộ giữa Gemini/Cohere/Mistral cùng json_mode phục vụ grader_node và đánh giá RAGAS!'
     },
 
     // =========================================================================
@@ -485,9 +521,45 @@
       hint: 'Hàm kiểm tra kỳ lương còn mở và trường mã nhân viên.',
       exp: 'ensure_leave_payroll_open() bảo vệ tính bất biến của kỳ lương đã CONFIRMED/PAID, không cho sửa ngược dữ liệu!'
     },
+    {
+      id: 'clz_bao_17', type: 'cloze', course: 'bao_hrm', zoneId: 3,
+      file: 'backend/app/api/v1/endpoints/payrolls.py',
+      q: 'Hoàn thiện mẫu giao dịch Dry-Run Preview Import Excel luôn đảm bảo không thay đổi dữ liệu thật:',
+      code: 'try:\n    result = await execute_payroll_calculation(db, period, hr_id)\n    return preview_payload\nfinally:\n    await db.rollback()',
+      blanks: ['execute_payroll_calculation', 'finally', 'rollback'],
+      hint: 'Hàm chạy tính lương thử, khối luôn chạy khi kết thúc và lệnh hủy giao dịch.',
+      exp: 'Luôn gọi await db.rollback() trong finally: giúp /payrolls/import/preview tính chính xác net_before/net_after mà không làm bẩn DB!'
+    },
+    {
+      id: 'clz_bao_18', type: 'cloze', course: 'bao_hrm', zoneId: 3,
+      file: 'backend/migrations/20261205_payroll_import_and_project_tier.sql',
+      q: 'Điền điều kiện bậc 100% và 50% của phụ cấp dự án PROJECT_ALLOWANCE (Option 2a):',
+      code: 'CASE\n  WHEN active_days = month_days THEN 100\n  WHEN active_days * 2 >= month_days THEN 50\n  ELSE 0\nEND AS tier_pct',
+      blanks: ['active_days', 'month_days', 'tier_pct'],
+      hint: 'Số ngày tham gia dự án, tổng số ngày lịch trong tháng và tên cột phần trăm hưởng.',
+      exp: 'Dùng phép nhân nguyên active_days * 2 >= month_days tránh sai số dấu phẩy động khi tính ngưỡng 50%!'
+    },
+    {
+      id: 'clz_bao_19', type: 'cloze', course: 'bao_hrm', zoneId: 4,
+      file: 'backend/app/api/v1/endpoints/payrolls.py',
+      q: 'Hoàn thiện nguyên tắc tổng hợp thu nhập năm trong get_annual_salary (commit 9feaa5d — bỏ view cũ v_annual_salary_summary):',
+      code: '# Luôn tổng hợp trực tiếp từ monthly_list (chỉ gồm CONFIRMED/PAID)\nrow_dict["net_salary_in_words"] = currency_to_vietnamese_words(net_total)',
+      blanks: ['monthly_list', 'CONFIRMED', 'currency_to_vietnamese_words'],
+      hint: 'Danh sách phiếu lương tháng đã lọc, trạng thái đã duyệt và hàm đọc tiền thành chữ tiếng Việt.',
+      exp: 'Commit 9feaa5d bỏ view cũ có lẫn DRAFT, tính tổng năm trực tiếp từ phiếu CONFIRMED/PAID đồng nhất cho mọi vai trò!'
+    },
+    {
+      id: 'clz_bao_20', type: 'cloze', course: 'bao_hrm', zoneId: 4,
+      file: 'frontend-web/src/components/common/PayslipHoverItem.tsx',
+      q: 'Điền trạng thái ghim bảng giải trình phiếu lương và phím tắt đóng nhanh trong PayslipHoverItem.tsx (commit 9feaa5d):',
+      code: 'const LATE_GRACE_MINUTES = 15\nconst [isPinned, setIsPinned] = useState(false)\nif (e.key === \'Escape\') setIsPinned(false)',
+      blanks: ['15', 'isPinned', 'Escape'],
+      hint: 'Ngưỡng phút ân hạn đi muộn, state ghim mở bảng chi tiết và phím đóng bảng.',
+      exp: 'PayslipHoverItem cho phép click ghim mở giải trình chi tiết 12 cấu phần/ManualAdjustmentRow và đóng bằng Escape hoặc click ngoài!'
+    },
 
     // =========================================================================
-    // 📕 ĐOÀN TRUNG KIÊN (kien_hrm) — 16 BÀI ĐIỀN Ô TRỐNG (Zones 1..6)
+    // 📕 ĐOÀN TRUNG KIÊN (kien_hrm) — 20 BÀI ĐIỀN Ô TRỐNG (Zones 1..6)
     // =========================================================================
     {
       id: 'clz_kien_1', type: 'cloze', course: 'kien_hrm', zoneId: 1,
@@ -501,11 +573,11 @@
     {
       id: 'clz_kien_2', type: 'cloze', course: 'kien_hrm', zoneId: 1,
       file: 'backend/app/api/v1/endpoints/mobile_attendance.py',
-      q: 'Điền tên hàm tính khoảng cách mét GPS theo công thức Haversine và bán kính Geofence mặc định (50m):',
-      code: 'dist = distance_meters(req.lat, req.lng, store.latitude, store.longitude)\nif dist > store.geofence_radius_meters:\n    raise HTTPException(status_code=403, detail="Ngoài vùng Geofence 50m")',
-      blanks: ['distance_meters', 'geofence_radius_meters', '403'],
+      q: 'Điền tên hàm tính khoảng cách mét GPS theo công thức Haversine và bán kính Geofence (mặc định 150m, kiểm tra 10..5000m):',
+      code: 'dist = distance_meters(req.lat, req.lng, fence["latitude"], fence["longitude"])\nif dist > fence["radius_meters"]:\n    raise HTTPException(status_code=422, detail="Ngoài vùng Geofence")',
+      blanks: ['distance_meters', 'radius_meters', '422'],
       hint: 'Hàm Haversine tính mét giữa 2 tọa độ GPS, trường bán kính cửa hàng và mã lỗi chặn.',
-      exp: 'distance_meters() dùng công thức cầu Haversine đo khoảng cách thực tế để chặn chấm công ngoài bán kính Geofence!'
+      exp: 'distance_meters() dùng công thức cầu Haversine đo khoảng cách thực tế (mặc định 150m) để chặn chấm công ngoài vùng Geofence!'
     },
     {
       id: 'clz_kien_3', type: 'cloze', course: 'kien_hrm', zoneId: 1,
@@ -632,6 +704,42 @@
       blanks: ['preview', 'verify', 'expected_version'],
       hint: 'Route xem trước đối soát, route xác nhận duyệt và trường kiểm tra phiên bản bản ghi.',
       exp: 'Optimistic locking bằng expected_version bảo vệ trạng thái đối soát OT không bị ghi đè khi mở nhiều tab!'
+    },
+    {
+      id: 'clz_kien_17', type: 'cloze', course: 'kien_hrm', zoneId: 4,
+      file: 'backend/app/core/attendance_calendar.py',
+      q: 'Hoàn thiện thứ tự ưu tiên phân loại trạng thái ngày trong calendar_day() (commit a0a7986):',
+      code: 'if issues:\n    status = \'REVIEW\'\nelif leaves:\n    status = \'LEAVE\'\nelif any(s.get(\'is_grace_late\') for s in worked):\n    status = \'GRACE\'',
+      blanks: ['REVIEW', 'LEAVE', 'GRACE'],
+      hint: 'Trạng thái cần đối soát khi có bất thường, trạng thái nghỉ phép và trạng thái đi trễ trong khung ân hạn ≤ 15p.',
+      exp: 'calendar_day() ưu tiên gắn REVIEW nếu phát hiện bất kỳ xung đột nào trước khi phân loại LEAVE/ABSENT/LATE/GRACE/NORMAL!'
+    },
+    {
+      id: 'clz_kien_18', type: 'cloze', course: 'kien_hrm', zoneId: 4,
+      file: 'backend/app/api/v1/endpoints/operations.py',
+      q: 'Điền điều kiện lọc danh sách nhân sự (roster) theo mốc ngày vào/nghỉ trong GET /operations/monthly-attendance (commit 5f3e1bd):',
+      code: 'WHERE e.join_date <= :end\n  AND (e.resignation_date >= :start OR (\n      e.resignation_date IS NULL AND (...)\n  ))',
+      blanks: ['join_date', 'resignation_date', 'IS NULL'],
+      hint: 'Cột ngày gia nhập, cột ngày nghỉ việc và điều kiện nhân viên chưa có ngày nghỉ.',
+      exp: 'Commit 5f3e1bd đảm bảo nhân viên mới không hiện thừa ở tháng cũ, còn nhân viên đã nghỉ vẫn hiện đúng ở các tháng từng làm!'
+    },
+    {
+      id: 'clz_kien_19', type: 'cloze', course: 'kien_hrm', zoneId: 4,
+      file: 'backend/app/core/attendance_calendar.py',
+      q: 'Điền xử lý riêng loại nghỉ thai sản trên lịch chấm công tháng trong monthly_calendar() (commit a0a7986):',
+      code: 'dates = working_dates(leave_start, leave_end, holidays)\nif leave[\'type_code\'] == \'THAI_SAN\':\n    dates = [leave_start + timedelta(days=i) for i in range((leave_end - leave_start).days + 1)]',
+      blanks: ['working_dates', 'THAI_SAN', 'timedelta'],
+      hint: 'Hàm lấy ngày làm việc trừ Chủ Nhật/lễ, mã nghỉ thai sản tính theo ngày lịch và hàm cộng ngày Python.',
+      exp: 'monthly_calendar() dùng working_dates() cho phép thường và trải đủ từng ngày lịch liên tiếp đối với THAI_SAN!'
+    },
+    {
+      id: 'clz_kien_20', type: 'cloze', course: 'kien_hrm', zoneId: 5,
+      file: 'backend/migrations/20261107_fix_ot_reconciliation_signature.sql',
+      q: 'Điền tên hàm băm MD5 kiểm chứng nguồn dữ liệu đối soát OT và nhóm trạng thái cấm /reopen kỳ lương:',
+      code: '-- Hàm băm MD5 loại trừ overtime_hours, status, notes, updated_at:\nSELECT public.ot_reconciliation_source_signature(:request_id);\n-- Chặn /reopen nếu kỳ lương đã: CONFIRMED, PAID',
+      blanks: ['ot_reconciliation_source_signature', 'overtime_hours', 'CONFIRMED'],
+      hint: 'Tên hàm băm MD5 trong migration 20261107, cột giờ OT bị loại trừ tránh vòng lặp và trạng thái lương đã duyệt.',
+      exp: 'Loại trừ overtime_hours/status/notes/updated_at khỏi MD5 giúp trigger đồng bộ không tự làm vô hiệu hóa chữ ký VERIFIED!'
     }
   ];
 

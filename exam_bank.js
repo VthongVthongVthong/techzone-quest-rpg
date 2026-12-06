@@ -267,6 +267,48 @@ window.EXAM_BANK = {
         referenceCode: 'def route_after_grade(state: dict) -> str:\n    if state.get("is_relevant") or state.get("retry_count", 0) >= 2:\n        return "generate"\n    return "rewrite"'
       }
     },
+    {
+      id: 'ex_h_m3', course: 'hai_hrm', level: 'mid', topic: 'Lịch sử công tác (/work-history) & CTE Phân trang (a0a7986)',
+      q: 'Trong commit a0a7986 (employees.py), endpoint GET /employees/{id}/work-history bảo mật thông tin nhạy cảm thế nào và list_employee_page / get_lookups được tối ưu SQL ra sao?',
+      rubric: 'get_employee_work_history đọc position_histories JOIN promotion_requests, dùng CASE WHEN :show_decision (theo SENSITIVE_SEARCH_ROLES) để ẩn decision_number, reason và promotion_request_id. list_employee_page gộp COUNT(*) và lấy trang thành 1 CTE duy nhất (WITH matching AS MATERIALIZED); get_lookups gộp 5 bảng danh mục bằng ARRAY(SELECT row_to_json(...)).',
+      keywords: ['work-history', 'position_histories', 'sensitive_search_roles', 'materialized', 'row_to_json', 'cte'],
+      codeTask: {
+        title: 'Viết SQL ẩn cột quyết định theo quyền trong /work-history',
+        lang: 'SQL',
+        prompt: 'Viết câu SQL (≤8 dòng) đọc position_histories của nhân viên :eid: trả effective_date, old/new position_id và chỉ hiện decision_number, reason khi :show_decision = TRUE.',
+        starter: 'SELECT h.history_id, h.effective_date,\n       CASE WHEN :show_decision THEN ... END AS decision_number\nFROM position_histories h\n',
+        rubric: 'Dùng CASE WHEN :show_decision THEN h.decision_number END và CASE WHEN :show_decision THEN h.reason END, WHERE h.employee_id = :eid ORDER BY h.effective_date DESC.',
+        referenceCode: 'SELECT h.history_id, h.effective_date, h.old_position_id, h.new_position_id,\n       CASE WHEN :show_decision THEN h.decision_number END AS decision_number,\n       CASE WHEN :show_decision THEN h.reason END AS reason\nFROM position_histories h\nWHERE h.employee_id = :eid\nORDER BY h.effective_date DESC, h.history_id DESC;'
+      }
+    },
+    {
+      id: 'ex_h_m4', course: 'hai_hrm', level: 'mid', topic: 'Chặn Chấm Dứt HĐ & Thôi Việc Trước Ngày Hiệu Lực (a0a7986)',
+      q: 'Vì sao commit a0a7986 bổ sung chốt chặn HTTP 400 trong terminate_contract (contracts.py) và finalize_resignation (resignations.py) khi ngày hiệu lực lớn hơn hôm nay?',
+      rubric: 'Chấm dứt hợp đồng hoặc hoàn tất thôi việc sẽ lập tức chuyển employees sang RESIGNED và khóa users.is_active = FALSE. Nếu bấm sớm trước ngày nghỉ đã duyệt (approved_last_working_date > today hoặc term_date > today), nhân viên sẽ mất quyền chấm công trong những ngày bàn giao cuối cùng. Cả 2 endpoint đối chiếu local_now().date() và raise HTTP 400.',
+      keywords: ['local_now', 'today', '400', 'term_date', 'approved_last_working_date', 'resigned', 'is_active'],
+      codeTask: {
+        title: 'Chặn hoàn tất thôi việc sớm trước ngày hiệu lực',
+        lang: 'Python',
+        prompt: 'Viết đoạn kiểm tra (≤6 dòng) trong finalize_resignation: lấy today = local_now().date(), lấy last_date từ approved_last_working_date (mặc định today), nếu last_date > today thì raise HTTPException 400.',
+        starter: 'today = local_now().date()\n# kiểm tra last_date...\n',
+        rubric: 'last_date = resignation.get("approved_last_working_date") or today; if last_date > today: raise HTTPException(status_code=400, detail=...).',
+        referenceCode: 'today = local_now().date()\nlast_date = resignation.get("approved_last_working_date") or today\nif last_date > today:\n    raise HTTPException(status_code=400, detail="Chỉ có thể hoàn tất thôi việc khi đã đến ngày nghỉ đã duyệt")'
+      }
+    },
+    {
+      id: 'ex_h_h2', course: 'hai_hrm', level: 'hard', topic: 'AI Multi-Provider Factory & RAGAS Eval (6f1e241)',
+      q: 'Module core/ai_chatbot_models.py (commit 6f1e241) tổ chức get_llm() và get_embeddings() đa nhà cung cấp (Gemini, Cohere, Mistral) và json_mode như thế nào?',
+      rubric: 'Đọc chuỗi provider/model từ settings.LLM_MODEL và settings.EMBEDDING_MODEL (đã validate bởi normalize_ai_model trong config.py); rẽ nhánh tạo ChatGoogleGenerativeAI / ChatCohere / ChatMistralAI với temperature từ settings.LLM_TEMPERATURE và tùy chọn json_mode cho grader_node & evaluate_ragas.py; giữ chuẩn POLICY_VECTOR_DIMENSIONS = 1024.',
+      keywords: ['gemini', 'cohere', 'mistral', '1024', 'json_mode', 'get_llm', 'get_embeddings', 'ragas'],
+      codeTask: {
+        title: 'Viết hàm parse provider/model & chuẩn hóa tên embedding model',
+        lang: 'Python',
+        prompt: 'Viết hàm split_provider_model(raw: str) (≤6 dòng) tách "gemini/gemini-2.5-flash" thành (provider, model) và trả lỗi ValueError nếu thiếu dấu "/".',
+        starter: 'def split_provider_model(raw: str) -> tuple[str, str]:\n    ...\n',
+        rubric: 'Kiểm tra "/" in raw, gọi provider, model = raw.split("/", 1) và validate cả 2 không rỗng.',
+        referenceCode: 'def split_provider_model(raw: str) -> tuple[str, str]:\n    if "/" not in raw:\n        raise ValueError("Model phải có định dạng provider/model")\n    provider, model = raw.split("/", 1)\n    return provider.strip().lower(), model.strip()'
+      }
+    },
 
     // ==================== BẢO (LƯƠNG • ADVISORY LOCK • EXCEL • NGHỈ PHÉP) ====================
     {
@@ -325,6 +367,48 @@ window.EXAM_BANK = {
         referenceCode: 'def calc_project_allowance(base_amt: float, work_ratio: float) -> float:\n    if work_ratio < 0.5:\n        return 0.0\n    if work_ratio < 0.8:\n        return round(base_amt * 0.5, 2)\n    return round(base_amt, 2)'
       }
     },
+    {
+      id: 'ex_b_b2', course: 'bao_hrm', level: 'basic', topic: 'PayslipHoverItem & ManualAdjustmentRow (9feaa5d)',
+      q: 'Trên cổng phiếu lương ESS và PayrollPage (commit 9feaa5d), PayslipHoverItem.tsx và ManualAdjustmentRow hỗ trợ nhân viên & HR minh bạch hóa các khoản lương thế nào?',
+      rubric: 'PayslipHoverItem cho phép hover hoặc click ghim mở (isPinned) hộp giải trình chi tiết từng khoản (đi muộn > 15p LATE_GRACE_MINUTES, công thức tính lương, thưởng, bảo hiểm), tự đóng khi click ra ngoài (mousedown) hoặc nhấn Escape. ManualAdjustmentRow hiển thị rõ các khoản điều chỉnh thủ công có lý do trong SubForm và đồng bộ với PayslipPrint.css in A4.',
+      keywords: ['paysliphoveritem', 'ispinned', 'escape', 'manualadjustmentrow', '15', 'subform', 'a4'],
+      codeTask: {
+        title: 'Viết useEffect đóng tooltip đã ghim khi nhấn Escape (React TS)',
+        lang: 'TypeScript',
+        prompt: 'Viết useEffect (≤8 dòng) khi isPinned === true: lắng nghe keydown phím Escape để gọi setIsPinned(false) và dọn dẹp listener ở cleanup.',
+        starter: 'useEffect(() => {\n  if (!isPinned) return;\n  ...\n}, [isPinned]);\n',
+        rubric: 'Đăng ký document.addEventListener("keydown", handler) kiểm tra e.key === "Escape" -> setIsPinned(false), return () => document.removeEventListener("keydown", handler).',
+        referenceCode: 'useEffect(() => {\n  if (!isPinned) return;\n  const onKeyDown = (e: KeyboardEvent) => {\n    if (e.key === "Escape") setIsPinned(false);\n  };\n  document.addEventListener("keydown", onKeyDown);\n  return () => document.removeEventListener("keydown", onKeyDown);\n}, [isPinned]);'
+      }
+    },
+    {
+      id: 'ex_b_m3', course: 'bao_hrm', level: 'mid', topic: 'Tổng hợp Thu nhập Năm CONFIRMED/PAID (9feaa5d)',
+      q: 'Vì sao commit 9feaa5d bỏ đọc view v_annual_salary_summary trong get_annual_salary() (payrolls.py) và thống nhất quy tắc tổng hợp năm cho cả HR_MANAGER, DIRECTOR lẫn nhân viên?',
+      rubric: 'View cũ v_annual_salary_summary cộng gộp cả các phiếu lương nháp DRAFT khiến tổng thu nhập năm HR/Director xem bị lệch so với số liệu thực tế nhân viên thấy trên ESS. Commit 9feaa5d bỏ view này, luôn cộng trực tiếp từ monthly_list đã lọc payment_status IN (\'CONFIRMED\', \'PAID\') cho mọi vai trò và kèm net_salary_in_words.',
+      keywords: ['v_annual_salary_summary', 'draft', 'confirmed', 'paid', 'monthly_list', 'net_salary_in_words', '9feaa5d'],
+      codeTask: {
+        title: 'Viết SQL tổng hợp thu nhập năm chỉ từ phiếu CONFIRMED/PAID',
+        lang: 'SQL',
+        prompt: 'Viết câu SQL (≤7 dòng) tính số tháng đã chốt (paid_months), tổng Gross và tổng Net trong năm :year của nhân viên :eid chỉ lấy trạng thái CONFIRMED hoặc PAID.',
+        starter: 'SELECT COUNT(*) AS paid_months, COALESCE(SUM(gross_income), 0) AS total_gross\nFROM payrolls\n',
+        rubric: 'Lọc employee_id = :eid, salary_period LIKE :year || \'-%\', payment_status IN (\'CONFIRMED\', \'PAID\'), tính COUNT, SUM(gross_income), SUM(net_salary).',
+        referenceCode: "SELECT COUNT(*) AS paid_months,\n       COALESCE(SUM(gross_income), 0) AS total_gross,\n       COALESCE(SUM(net_salary), 0) AS total_net\nFROM payrolls\nWHERE employee_id = :eid\n  AND salary_period LIKE :year || '-%'\n  AND payment_status IN ('CONFIRMED', 'PAID');"
+      }
+    },
+    {
+      id: 'ex_b_h2', course: 'bao_hrm', level: 'hard', topic: 'Giờ Ca Cố Định (20261122) & Ngày Lễ Có Lương (20261123)',
+      q: 'Trình bày cơ chế giao thoa ca cố định (fn_attendance_payable_hours — 20261122) và chuẩn hóa ngày lễ có lương (holiday_paid_days — 20261123)?',
+      rubric: '20261122: giờ công chính chỉ tính phần giao thoa [check_in, check_out] ∩ [shift_start, shift_end] (ở lại ngoài ca không bù đi trễ) và chỉ trừ break_minutes khi phiên phủ qua midpoint. 20261123: mẫu số auto_standard_days chỉ trừ Chủ Nhật (không trừ lễ); ngày lễ hưởng lương cộng vào payrolls.holiday_paid_days qua fn_employee_holiday_paid_days (loại trừ THAI_SAN và ngày đã chấm công thường chống đếm trùng).',
+      keywords: ['giao thoa', 'midpoint', 'break', 'holiday_paid_days', 'chủ nhật', 'thai_san', '20261122', '20261123'],
+      codeTask: {
+        title: 'Viết hàm tính giờ giao thoa trong ca & trừ nghỉ giữa ca theo midpoint',
+        lang: 'Python',
+        prompt: 'Viết hàm payable_shift_hours(ci, co, s_start, s_end, break_h) (≤8 dòng) với các mốc tính bằng giờ (float): tính giao thoa [ci, co] ∩ [s_start, s_end], chỉ trừ break_h nếu ci <= midpoint <= co.',
+        starter: 'def payable_shift_hours(ci: float, co: float, s_start: float, s_end: float, break_h: float) -> float:\n    ...\n',
+        rubric: 'Tính overlap = max(0.0, min(co, s_end) - max(ci, s_start)), midpoint = (s_start + s_end) / 2, nếu ci <= midpoint <= co thì trừ break_h, trả round(max(0.0, ...), 2).',
+        referenceCode: 'def payable_shift_hours(ci: float, co: float, s_start: float, s_end: float, break_h: float) -> float:\n    overlap = max(0.0, min(co, s_end) - max(ci, s_start))\n    midpoint = (s_start + s_end) / 2.0\n    deduct = break_h if (break_h > 0 and ci <= midpoint <= co) else 0.0\n    return round(max(0.0, overlap - deduct), 2)'
+      }
+    },
 
     // ==================== KIÊN (CHẤM CÔNG • GEOFENCE • CIDR • OT INTERVAL ALGEBRA) ====================
     {
@@ -367,6 +451,48 @@ window.EXAM_BANK = {
         starter: 'def union_intervals(intervals):\n    if not intervals: return []\n    # sort và merge...\n',
         rubric: 'Sort theo start, duyệt từng cặp (s, e): nếu s <= merged[-1][1] thì mở rộng end = max(merged[-1][1], e), ngược lại append mới.',
         referenceCode: 'def union_intervals(intervals):\n    if not intervals:\n        return []\n    merged = []\n    for s, e in sorted(intervals):\n        if merged and s <= merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], e))\n        else:\n            merged.append((s, e))\n    return merged'
+      }
+    },
+    {
+      id: 'ex_k_b2', course: 'kien_hrm', level: 'basic', topic: 'Lọc Roster Bảng Công Tháng Theo Ngày Vào/Nghỉ (5f3e1bd)',
+      q: 'Vì sao commit 5f3e1bd bổ sung điều kiện lọc join_date và resignation_date trong GET /operations/monthly-attendance?',
+      rubric: 'Đảm bảo danh sách nhân sự (roster) của mỗi kỳ công phản ánh đúng những người thực sự thuộc công ty trong khoảng [:start, :end]: lọc e.join_date <= :end AND (e.resignation_date >= :start OR (e.resignation_date IS NULL AND ...)), tránh hiện thừa nhân viên mới ở các tháng quá khứ và giữ đủ nhân viên đã nghỉ ở các tháng họ từng làm.',
+      keywords: ['join_date', 'resignation_date', 'roster', 'monthly-attendance', 'start', 'end', '5f3e1bd'],
+      codeTask: {
+        title: 'Viết SQL lọc danh sách nhân sự thuộc kỳ công [:start, :end]',
+        lang: 'SQL',
+        prompt: 'Viết câu SQL (≤7 dòng) lấy employee_id, employee_code, full_name của các nhân viên có join_date <= :end và (resignation_date >= :start HOẶC resignation_date IS NULL và status IN (\'ACTIVE\', \'PROBATION\', \'ON_LEAVE\')).',
+        starter: 'SELECT employee_id, employee_code, full_name\nFROM employees\nWHERE ...\n',
+        rubric: 'Đúng điều kiện join_date <= :end AND (resignation_date >= :start OR (resignation_date IS NULL AND employment_status IN (\'ACTIVE\', \'PROBATION\', \'ON_LEAVE\'))).',
+        referenceCode: "SELECT employee_id, employee_code, full_name\nFROM employees\nWHERE join_date <= :end\n  AND (resignation_date >= :start\n       OR (resignation_date IS NULL AND employment_status IN ('ACTIVE', 'PROBATION', 'ON_LEAVE')))\nORDER BY full_name;"
+      }
+    },
+    {
+      id: 'ex_k_m2', course: 'kien_hrm', level: 'mid', topic: 'Lịch Chấm Công Tháng & Phát Hiện Xung Đột (attendance_calendar.py)',
+      q: 'Trong core/attendance_calendar.py (commit a0a7986), hàm calendar_day() phân loại trạng thái từng ngày như thế nào để vẽ MonthlyAttendanceCalendar.tsx?',
+      rubric: 'Đối chiếu 3 nguồn: work_schedules, attendances và leave_requests (HR_APPROVED, riêng THAI_SAN trải đủ ngày lịch). Gom danh sách issues (thiếu giờ vào/ra, ca đã kết thúc chưa quẹt, vừa có phép vừa đi làm, vừa vắng vừa đi làm, needs_hr_review hoặc is_excluded) -> có issue trả ngay REVIEW; ngược lại phân LEAVE, ABSENT, PENDING, LATE_EARLY, LATE, EARLY, GRACE (≤15p), NORMAL.',
+      keywords: ['calendar_day', 'review', 'issues', 'grace', 'leave', 'absent', 'pending', 'thai_san', 'attendance_calendar'],
+      codeTask: {
+        title: 'Viết hàm rút gọn phân loại trạng thái ngày công (calendar_day)',
+        lang: 'Python',
+        prompt: 'Viết hàm classify_day(issues, has_leave, is_absent, is_late, is_early, is_grace) (≤9 dòng) trả đúng ưu tiên: REVIEW > LEAVE > ABSENT > LATE_EARLY/LATE/EARLY > GRACE > NORMAL.',
+        starter: 'def classify_day(issues, has_leave, is_absent, is_late, is_early, is_grace) -> str:\n    ...\n',
+        rubric: 'Kiểm tra theo đúng thứ tự ưu tiên if issues -> REVIEW, elif has_leave -> LEAVE, elif is_absent -> ABSENT, elif is_late or is_early -> LATE_EARLY/LATE/EARLY, elif is_grace -> GRACE, else NORMAL.',
+        referenceCode: 'def classify_day(issues, has_leave, is_absent, is_late, is_early, is_grace) -> str:\n    if issues: return "REVIEW"\n    if has_leave: return "LEAVE"\n    if is_absent: return "ABSENT"\n    if is_late and is_early: return "LATE_EARLY"\n    if is_late: return "LATE"\n    if is_early: return "EARLY"\n    return "GRACE" if is_grace else "NORMAL"'
+      }
+    },
+    {
+      id: 'ex_k_h2', course: 'kien_hrm', level: 'hard', topic: 'HR Chấm Công Ngược (MANUAL_SUPPLEMENT) & Kiểm Soát Toàn Vẹn',
+      q: 'Khi HR dùng POST /operations/attendance-sessions/manual để chấm công bổ sung ngược, operations.py áp dụng 5 chốt kiểm soát an toàn nào?',
+      rubric: 'Kiểm tra ngữ cảnh qua /employee-day-context và chặn: (1) ngày tương lai, (2) ngoài khoảng ngày làm việc join_date/resignation_date, (3) trùng đơn nghỉ phép đã duyệt, (4) trùng khung giờ phiên chấm công khác (_check_no_session_overlap), (5) kỳ lương đã CONFIRMED/PAID (_ensure_period_editable_and_flag_draft_payroll — nếu kỳ đang DRAFT sẽ bật NEEDS_RECALCULATION).',
+      keywords: ['manual_supplement', 'tương lai', 'overlap', 'confirmed', 'paid', 'needs_recalculation', 'employee-day-context'],
+      codeTask: {
+        title: 'Viết hàm kiểm tra 2 khoảng chấm công có chồng lấn thời gian không',
+        lang: 'Python',
+        prompt: 'Viết hàm has_overlap(new_in, new_out, existing_sessions) (≤7 dòng) trả True nếu khoảng [new_in, new_out] giao với bất kỳ cặp (s_in, s_out) nào trong existing_sessions.',
+        starter: 'def has_overlap(new_in, new_out, existing_sessions) -> bool:\n    ...\n',
+        rubric: 'Hai khoảng [a, b] và [c, d] giao nhau khi a < d và b > c (hoặc <=/>= tùy quy ước).',
+        referenceCode: 'def has_overlap(new_in, new_out, existing_sessions) -> bool:\n    for s_in, s_out in existing_sessions:\n        if new_in < s_out and new_out > s_in:\n            return True\n    return False'
       }
     }
   ],
