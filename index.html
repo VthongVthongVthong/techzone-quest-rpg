@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.19.1-mxdhlpf1" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.19.1-mxdhlpf1" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.19.1-mxdhlpf1" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.19.1-mxdhlpf1" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.19.1-mxdhlpf1" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.19.1-mxdhlpf1" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.19.1-mxdhlpf1" />
+  <link rel="manifest" href="./manifest.json?v=0.20.0-mxdhyrg5" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.20.0-mxdhyrg5" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.20.0-mxdhyrg5" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.20.0-mxdhyrg5" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.20.0-mxdhyrg5" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.20.0-mxdhyrg5" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.20.0-mxdhyrg5" />
   <script>
-    window.APP_BUILD_ID = "0.19.1-mxdhlpf1";
+    window.APP_BUILD_ID = "0.20.0-mxdhyrg5";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4771,17 +4771,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.19.1-mxdhlpf1 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.20.0-mxdhyrg5 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.19.1-mxdhlpf1"></script>
-<script src="./courses_data.js?v=0.19.1-mxdhlpf1"></script>
-<script src="./exam_bank.js?v=0.19.1-mxdhlpf1"></script>
-<script src="./member_db_guides.js?v=0.19.1-mxdhlpf1"></script>
-<script src="./code_previews.js?v=0.19.1-mxdhlpf1"></script>
-<script src="./changelog_data.js?v=0.19.1-mxdhlpf1"></script>
-<script src="./world_map_ui.js?v=0.19.1-mxdhlpf1"></script>
-<script src="./locate_files.js?v=0.19.1-mxdhlpf1"></script>
-<script src="./cloze_bank.js?v=0.19.1-mxdhlpf1"></script>
+<script src="./config.js?v=0.20.0-mxdhyrg5"></script>
+<script src="./courses_data.js?v=0.20.0-mxdhyrg5"></script>
+<script src="./exam_bank.js?v=0.20.0-mxdhyrg5"></script>
+<script src="./member_db_guides.js?v=0.20.0-mxdhyrg5"></script>
+<script src="./code_previews.js?v=0.20.0-mxdhyrg5"></script>
+<script src="./changelog_data.js?v=0.20.0-mxdhyrg5"></script>
+<script src="./world_map_ui.js?v=0.20.0-mxdhyrg5"></script>
+<script src="./locate_files.js?v=0.20.0-mxdhyrg5"></script>
+<script src="./cloze_bank.js?v=0.20.0-mxdhyrg5"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -9368,35 +9368,104 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     ctx.fillStyle = 'rgba(74,222,128,0.25)'; ctx.fillRect(sx + 28, sy + 42, w - 56, h - 46);
     ctx.fillStyle = '#dcfce7'; ctx.font = 'bold 8.5px Consolas';
     ctx.fillText('▲ VỀ VƯỜN', sx + w / 2, sy + 72);
-  } else if (st.kind === 'city_furniture_shop' || st.kind === 'city_market_stall' || st.kind === 'city_tool_shop') {
+  } else if (st.kind === 'city_furniture_shop') {
+    // 6x4 Modern Glass Showroom Mall (Stepped roof + showcase sofa & bonsai windows + sliding glass doors!)
     const w = 6 * S, h = 4 * S;
-    const isFurn = st.kind === 'city_furniture_shop';
-    const isMkt = st.kind === 'city_market_stall';
-    const roofC = isFurn ? '#4338ca' : (isMkt ? '#15803d' : '#c2410c');
-    const trimC = isFurn ? '#818cf8' : (isMkt ? '#4ade80' : '#fb923c');
-    const signTxt = isFurn ? '🪑 SIÊU THỊ NỘI NGOẠI THẤT' : (isMkt ? '🌾 SẠP THU MUA LÚA & HẠT' : '⚒️ TIỆM CÔNG CỤ NÔNG TRẠI');
-    const doorTxt = isFurn ? '🛋️ MUA ĐỒ ▲' : (isMkt ? '💰 BÁN LÚA ▲' : '⛏️ CÔNG CỤ ▲');
-    ctx.fillStyle = 'rgba(15,23,42,0.4)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 12);
-    ctx.fillStyle = O; ctx.fillRect(sx, sy + 6, w, 46);
-    ctx.fillStyle = roofC; ctx.fillRect(sx + 4, sy + 10, w - 8, 38);
-    for (let i = 0; i < 6; i++) {
-      ctx.fillStyle = (i % 2 === 0) ? trimC : '#f8fafc';
-      ctx.fillRect(sx + 6 + i * 30, sy + 40, 28, 10);
-    }
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 10, sy + 16, w - 20, 18);
-    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9.5px Consolas'; ctx.textAlign = 'center';
-    ctx.fillText(signTxt, sx + w / 2, sy + 28);
-    ctx.fillStyle = O; ctx.fillRect(sx + 6, sy + 52, w - 12, h - 54);
-    ctx.fillStyle = '#fef3c7'; ctx.fillRect(sx + 10, sy + 56, w - 20, h - 62);
-    [sx + 18, sx + w - 62].forEach(wx => {
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(wx, sy + 64, 44, 34);
-      ctx.fillStyle = '#bae6fd'; ctx.fillRect(wx + 3, sy + 67, 38, 28);
-      ctx.fillStyle = trimC; ctx.fillRect(wx + 10, sy + 76, 24, 14);
+    ctx.fillStyle = 'rgba(15,23,42,0.4)'; ctx.fillRect(sx + 2, sy + h - 8, w - 4, 12);
+    // Raised rooftop glass atrium & neon showroom billboard
+    ctx.fillStyle = O; ctx.fillRect(sx + 18, sy - 6, w - 36, 28);
+    ctx.fillStyle = '#312e81'; ctx.fillRect(sx + 21, sy - 3, w - 42, 22);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8.5px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText('🪑 SIÊU THỊ NỘI THẤT', sx + w / 2, sy + 11);
+    // Wide modern mall glass facade
+    ctx.fillStyle = O; ctx.fillRect(sx - 2, sy + 20, w + 4, h - 22);
+    ctx.fillStyle = '#4338ca'; ctx.fillRect(sx + 2, sy + 24, w - 4, 16);
+    ctx.fillStyle = '#818cf8'; ctx.fillRect(sx + 2, sy + 36, w - 4, 5);
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 2, sy + 41, w - 4, h - 45);
+    // Giant panoramic showroom display windows (Left: sofa; Right: bonsai tree)
+    [sx + 8, sx + w - 66].forEach((wx, idx) => {
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(wx, sy + 47, 58, 56);
+      ctx.fillStyle = '#e0f2fe'; ctx.fillRect(wx + 3, sy + 50, 52, 50);
+      if (idx === 0) {
+        // Miniature pixel sofa display inside showroom!
+        ctx.fillStyle = '#2563eb'; ctx.fillRect(wx + 12, sy + 72, 34, 16);
+        ctx.fillStyle = '#60a5fa'; ctx.fillRect(wx + 14, sy + 66, 30, 8);
+      } else {
+        // Miniature outdoor sakura/bonsai display!
+        ctx.fillStyle = '#78350f'; ctx.fillRect(wx + 25, sy + 78, 8, 14);
+        ctx.fillStyle = '#22c55e'; ctx.fillRect(wx + 14, sy + 60, 30, 20);
+        ctx.fillStyle = '#f472b6'; ctx.fillRect(wx + 18, sy + 64, 7, 5); ctx.fillRect(wx + 32, sy + 67, 6, 5);
+      }
     });
-    ctx.fillStyle = O; ctx.fillRect(sx + 74, sy + 72, 44, 52);
-    ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 78, sy + 76, 36, 46);
+    // Automatic double sliding glass mall entrance
+    ctx.fillStyle = O; ctx.fillRect(sx + 70, sy + 58, 52, 66);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 74, sy + 62, 21, 58); ctx.fillRect(sx + 97, sy + 62, 21, 58);
+    ctx.fillStyle = '#e0f2fe'; ctx.fillRect(sx + 76, sy + 64, 6, 52); ctx.fillRect(sx + 99, sy + 64, 6, 52);
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 8px Consolas';
+    ctx.fillText('🚪 VÀO MUA', sx + w / 2, sy + 114);
+  } else if (st.kind === 'city_market_stall') {
+    // 6x4 Open-Air Vietnamese Farmers' Rice Market Stall (Bamboo roof, striped awning, golden rice sacks!)
+    const w = 6 * S, h = 4 * S;
+    ctx.fillStyle = 'rgba(15,23,42,0.34)'; ctx.fillRect(sx + 6, sy + h - 8, w - 12, 10);
+    // Pitched bamboo & emerald market tent roof
+    ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 10, w - 8, 42);
+    ctx.fillStyle = '#15803d'; ctx.fillRect(sx + 8, sy + 14, w - 16, 26);
+    for (let i = 0; i < 6; i++) {
+      ctx.fillStyle = (i % 2 === 0) ? '#22c55e' : '#fef9c3';
+      ctx.fillRect(sx + 8 + i * 29, sy + 38, 28, 12);
+    }
+    ctx.fillStyle = '#052e16'; ctx.fillRect(sx + 16, sy + 18, w - 32, 16);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText('🌾 SẠP THU MUA LÚA', sx + w / 2, sy + 30);
+    // Open wooden stall posts (no enclosed wall — true outdoor market stall!)
+    ctx.fillStyle = '#78350f';
+    ctx.fillRect(sx + 12, sy + 52, 8, 66); ctx.fillRect(sx + w - 20, sy + 52, 8, 66);
+    // Long wooden market counter + stacked golden rice baskets & sacks!
+    ctx.fillStyle = O; ctx.fillRect(sx + 14, sy + 82, w - 28, 34);
+    ctx.fillStyle = '#b45309'; ctx.fillRect(sx + 18, sy + 86, w - 36, 26);
+    ctx.fillStyle = '#fde68a'; ctx.fillRect(sx + 18, sy + 86, w - 36, 6);
+    // 3 baskets of golden paddy rice + sack on left
+    [sx + 28, sx + 78, sx + 128].forEach(bx => {
+      ctx.fillStyle = '#92400e'; ctx.fillRect(bx, sy + 68, 34, 18);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(bx + 3, sy + 62, 28, 11);
+      ctx.fillStyle = '#fef08a'; ctx.fillRect(bx + 7, sy + 64, 16, 4);
+    });
     ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8px Consolas';
-    ctx.fillText(doorTxt, sx + w / 2, sy + 114);
+    ctx.fillText('💰 BÁN LÚA 25 XU', sx + w / 2, sy + 106);
+  } else if (st.kind === 'city_tool_shop') {
+    // 6x4 Rustic Blacksmith Forge Workshop (Smoking stone chimney + glowing forge + crossed pickaxe sign!)
+    const w = 6 * S, h = 4 * S;
+    ctx.fillStyle = 'rgba(15,23,42,0.42)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 12);
+    // Tall smoking stone forge chimney on left!
+    ctx.fillStyle = O; ctx.fillRect(sx + 10, sy - 14, 28, 40);
+    ctx.fillStyle = '#475569'; ctx.fillRect(sx + 13, sy - 11, 22, 36);
+    const smY = Math.round(Math.sin(tick * 0.1) * 4);
+    ctx.fillStyle = 'rgba(203,213,225,0.75)'; ctx.fillRect(sx + 18, sy - 24 + smY, 12, 8);
+    // Sloped dark-iron forge roof
+    ctx.fillStyle = O; ctx.fillRect(sx, sy + 12, w, 40);
+    ctx.fillStyle = '#9a3412'; ctx.fillRect(sx + 4, sy + 16, w - 8, 32);
+    ctx.fillStyle = '#c2410c';
+    for (let rx = 8; rx < w - 12; rx += 16) ctx.fillRect(sx + rx, sy + 16, 8, 32);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 38, sy + 21, w - 48, 18);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText('⚒️ LÒ RÈN CÔNG CỤ', sx + w / 2 + 12, sy + 33);
+    // Stone & timber workshop wall
+    ctx.fillStyle = O; ctx.fillRect(sx + 6, sy + 52, w - 12, h - 54);
+    ctx.fillStyle = '#78716c'; ctx.fillRect(sx + 10, sy + 56, w - 20, h - 60);
+    ctx.fillStyle = '#44403c'; ctx.fillRect(sx + 10, sy + 56, 8, h - 60); ctx.fillRect(sx + w - 18, sy + 56, 8, h - 60);
+    // Glowing orange furnace window (left) + tool rack window (right)
+    const fGlow = (Math.floor(tick / 8) % 2 === 0) ? '#f97316' : '#ef4444';
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 22, sy + 64, 42, 34);
+    ctx.fillStyle = fGlow; ctx.fillRect(sx + 25, sy + 67, 36, 28);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 33, sy + 77, 20, 14);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + w - 64, sy + 64, 42, 34);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + w - 61, sy + 67, 36, 28);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + w - 52, sy + 72, 18, 5); ctx.fillRect(sx + w - 45, sy + 77, 4, 14);
+    // Heavy iron-studded workshop door
+    ctx.fillStyle = O; ctx.fillRect(sx + 74, sy + 68, 44, 56);
+    ctx.fillStyle = '#451a03'; ctx.fillRect(sx + 78, sy + 72, 36, 50);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8px Consolas';
+    ctx.fillText('🚪 VÀO RÈN', sx + w / 2, sy + 114);
   } else if (st.kind === 'city_cafe') {
     const w = 5 * S, h = 3 * S;
     ctx.fillStyle = 'rgba(15,23,42,0.34)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 10);
@@ -9417,41 +9486,38 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     ctx.fillStyle = '#fef08a'; ctx.font = 'bold 7.5px Consolas';
     ctx.fillText('VÀO', sx + w / 2, sy + 85);
   } else if (st.kind === 'city_gym') {
-    // 6x4 tiles = 192x128 px Modern 16-bit SGU Fitness Gym!
+    // 6x4 Arched Athletic Fitness Arena with Giant Rooftop 3D Pixel Dumbbell Sculpture!
     const w = 6 * S, h = 4 * S;
     ctx.fillStyle = 'rgba(15,23,42,0.42)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 12);
-    ctx.fillStyle = O; ctx.fillRect(sx, sy + 6, w, h - 8);
-    // Athletic dark-slate roof with energetic orange/cyan neon trim
-    ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 4, sy + 10, w - 8, 34);
-    ctx.fillStyle = '#f97316'; ctx.fillRect(sx + 4, sy + 10, w - 8, 5);
-    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 4, sy + 41, w - 8, 4);
-    // Glowing sign banner
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 12, sy + 18, w - 24, 19);
+    // Giant rooftop dumbbell landmark sculpture!
+    ctx.fillStyle = O; ctx.fillRect(sx + 56, sy - 14, 16, 26); ctx.fillRect(sx + w - 72, sy - 14, 16, 26); ctx.fillRect(sx + 70, sy - 4, w - 140, 8);
+    ctx.fillStyle = '#f97316'; ctx.fillRect(sx + 59, sy - 11, 10, 20); ctx.fillRect(sx + w - 69, sy - 11, 10, 20);
+    ctx.fillStyle = '#e2e8f0'; ctx.fillRect(sx + 71, sy - 2, w - 142, 4);
+    // Arched stepped gymnasium dome roof
+    ctx.fillStyle = O; ctx.fillRect(sx + 10, sy + 6, w - 20, 12); ctx.fillRect(sx, sy + 14, w, h - 16);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 14, sy + 9, w - 28, 10); ctx.fillRect(sx + 4, sy + 18, w - 8, 28);
+    ctx.fillStyle = '#f97316'; ctx.fillRect(sx + 4, sy + 18, w - 8, 4);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 4, sy + 43, w - 8, 4);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 16, sy + 23, w - 32, 18);
     ctx.fillStyle = '#facc15'; ctx.font = 'bold 9.5px Consolas'; ctx.textAlign = 'center';
-    ctx.fillText('🏋️ PHÒNG GYM SGU', sx + w / 2, sy + 31);
-    // Main gym glass & concrete facade
-    ctx.fillStyle = '#334155'; ctx.fillRect(sx + 6, sy + 46, w - 12, h - 50);
-    // Left & Right showcase gym glass windows showing silhouettes of dumbbell + bike
-    [sx + 16, sx + w - 62].forEach((wx, idx) => {
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(wx, sy + 56, 46, 40);
-      ctx.fillStyle = '#0c4a6e'; ctx.fillRect(wx + 3, sy + 59, 40, 34);
-      ctx.fillStyle = '#38bdf8'; ctx.fillRect(wx + 5, sy + 61, 14, 12);
+    ctx.fillText('🏋️ PHÒNG GYM SGU', sx + w / 2, sy + 35);
+    ctx.fillStyle = '#334155'; ctx.fillRect(sx + 6, sy + 48, w - 12, h - 52);
+    [sx + 14, sx + w - 60].forEach((wx, idx) => {
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(wx, sy + 56, 46, 44);
+      ctx.fillStyle = '#0c4a6e'; ctx.fillRect(wx + 3, sy + 59, 40, 38);
       if (idx === 0) {
-        // Dumbbell silhouette inside left window
         ctx.fillStyle = '#f97316'; ctx.fillRect(wx + 9, sy + 72, 6, 14); ctx.fillRect(wx + 31, sy + 72, 6, 14);
         ctx.fillStyle = '#e2e8f0'; ctx.fillRect(wx + 15, sy + 77, 16, 4);
       } else {
-        // Treadmill / energy bolt inside right window
-        ctx.fillStyle = '#4ade80'; ctx.fillRect(wx + 11, sy + 79, 24, 7);
-        ctx.fillStyle = '#facc15'; ctx.fillRect(wx + 27, sy + 66, 7, 15);
+        ctx.fillStyle = '#4ade80'; ctx.fillRect(wx + 11, sy + 82, 24, 7);
+        ctx.fillStyle = '#facc15'; ctx.fillRect(wx + 27, sy + 68, 7, 15);
       }
     });
-    // Center glass sliding gym entrance door
-    ctx.fillStyle = O; ctx.fillRect(sx + 74, sy + 68, 44, 56);
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 78, sy + 72, 36, 50);
-    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 80, sy + 74, 15, 44); ctx.fillRect(sx + 97, sy + 74, 15, 44);
+    ctx.fillStyle = O; ctx.fillRect(sx + 74, sy + 66, 44, 58);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 78, sy + 70, 36, 52);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 80, sy + 72, 15, 46); ctx.fillRect(sx + 97, sy + 72, 15, 46);
     ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8px Consolas';
-    ctx.fillText('🏋️ TẬP GYM', sx + w / 2, sy + 115);
+    ctx.fillText('🏋️ VÀO GYM', sx + w / 2, sy + 116);
   } else if (st.kind === 'snow_gate') {
     // 4x3 tiles = 128x96 px Icy Alpine Archway Portal to Đỉnh Tuyết SGU!
     const w = 4 * S, h = 3 * S;
@@ -9679,33 +9745,94 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     // Cute food bowl beside doorway
     ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 46, sy + 52, 10, 6);
     ctx.fillStyle = '#f59e0b'; ctx.fillRect(sx + 48, sy + 51, 6, 3);
-  } else if (st.kind === 'city_estate_office' || st.kind === 'city_land_office' || st.kind === 'city_fishing_shop') {
-    // 6x4 tiles = 192x128 px Real Estate, Land Registry & Fishing Tackle Shop!
+  } else if (st.kind === 'city_estate_office') {
+    // 6x4 Neoclassical Marble Villa Headquarters (Triangular Golden Pediment + 4 White Roman Columns!)
     const w = 6 * S, h = 4 * S;
-    const isEstate = st.kind === 'city_estate_office';
-    const isFish = st.kind === 'city_fishing_shop';
-    const roofC = isEstate ? '#92400e' : (isFish ? '#0e7490' : '#0369a1');
-    const trimC = isEstate ? '#facc15' : (isFish ? '#22d3ee' : '#38bdf8');
-    const signTxt = isEstate ? '🏛️ BẤT ĐỘNG SẢN SGU' : (isFish ? '🎣 TIỆM CÂU CÁ SGU' : '🗺️ SỞ ĐỊA CHÍNH SGU');
-    const doorTxt = isEstate ? '🏰 XÂY NHÀ' : (isFish ? '🎣 CẦN CÂU' : '🌿 MỞ ĐẤT');
-    ctx.fillStyle = 'rgba(15,23,42,0.38)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 12);
-    ctx.fillStyle = O; ctx.fillRect(sx, sy + 6, w, h - 8);
-    ctx.fillStyle = roofC; ctx.fillRect(sx + 4, sy + 10, w - 8, 36);
-    ctx.fillStyle = trimC; ctx.fillRect(sx + 4, sy + 10, w - 8, 4); ctx.fillRect(sx + 4, sy + 42, w - 8, 4);
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 10, sy + 17, w - 20, 20);
-    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Consolas'; ctx.textAlign = 'center';
-    ctx.fillText(signTxt, sx + w / 2, sy + 30);
-    ctx.fillStyle = isEstate ? '#fef3c7' : (isFish ? '#ecfeff' : '#e0f2fe'); ctx.fillRect(sx + 6, sy + 48, w - 12, h - 52);
-    [sx + 16, sx + w - 60].forEach(wx => {
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(wx, sy + 58, 44, 36);
-      ctx.fillStyle = '#bae6fd'; ctx.fillRect(wx + 3, sy + 61, 38, 30);
-      ctx.fillStyle = trimC; ctx.fillRect(wx + 9, sy + 72, 26, 12);
-      if (isFish) { ctx.fillStyle = '#f59e0b'; ctx.fillRect(wx + 14, sy + 75, 14, 6); }
+    ctx.fillStyle = 'rgba(15,23,42,0.4)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 12);
+    // Classical stepped triangular roof pediment
+    ctx.fillStyle = O; ctx.fillRect(sx + 42, sy - 6, w - 84, 14); ctx.fillRect(sx + 16, sy + 4, w - 32, 14); ctx.fillRect(sx - 2, sy + 16, w + 4, 26);
+    ctx.fillStyle = '#92400e'; ctx.fillRect(sx + 46, sy - 3, w - 92, 10); ctx.fillRect(sx + 20, sy + 7, w - 40, 12); ctx.fillRect(sx + 2, sy + 19, w - 4, 20);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + w / 2 - 8, sy - 2, 16, 8); ctx.fillRect(sx + 2, sy + 38, w - 4, 4);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 18, sy + 20, w - 36, 17);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8.5px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText('🏛️ BẤT ĐỘNG SẢN SGU', sx + w / 2, sy + 32);
+    // Marble facade with 4 tall white Greek/Roman pillars!
+    ctx.fillStyle = O; ctx.fillRect(sx + 6, sy + 42, w - 12, h - 44);
+    ctx.fillStyle = '#fef3c7'; ctx.fillRect(sx + 10, sy + 46, w - 20, h - 50);
+    [sx + 14, sx + 48, sx + w - 60, sx + w - 26].forEach(px => {
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(px, sy + 46, 12, h - 50);
+      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(px + 9, sy + 46, 3, h - 50);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(px - 2, sy + 46, 16, 5); ctx.fillRect(px - 2, sy + h - 9, 16, 5);
     });
-    ctx.fillStyle = O; ctx.fillRect(sx + 74, sy + 70, 44, 54);
-    ctx.fillStyle = roofC; ctx.fillRect(sx + 78, sy + 74, 36, 48);
+    // Grand arched entrance
+    ctx.fillStyle = O; ctx.fillRect(sx + 72, sy + 64, 48, 60);
+    ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 76, sy + 68, 40, 54);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 80, sy + 72, 32, 16);
     ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8px Consolas';
-    ctx.fillText(doorTxt, sx + w / 2, sy + 114);
+    ctx.fillText('🏰 VÀO SÀN', sx + w / 2, sy + 114);
+  } else if (st.kind === 'city_land_office') {
+    // 6x4 Modern Civic Pavilion with Rooftop Sky-Blue Dome & Golden Compass Needle!
+    const w = 6 * S, h = 4 * S;
+    ctx.fillStyle = 'rgba(15,23,42,0.38)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 12);
+    // Civic rooftop observatory dome + spinning compass spire
+    ctx.fillStyle = O; ctx.fillRect(sx + 58, sy - 10, w - 116, 24);
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(sx + 62, sy - 7, w - 124, 18);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + w / 2 - 2, sy - 18, 4, 12); ctx.fillRect(sx + w / 2 - 10, sy - 13, 20, 3);
+    ctx.fillStyle = O; ctx.fillRect(sx, sy + 12, w, h - 14);
+    ctx.fillStyle = '#0369a1'; ctx.fillRect(sx + 4, sy + 16, w - 8, 28);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 4, sy + 42, w - 8, 4);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 16, sy + 20, w - 32, 18);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8.5px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText('🗺️ SỞ ĐỊA CHÍNH SGU', sx + w / 2, sy + 32);
+    ctx.fillStyle = '#e0f2fe'; ctx.fillRect(sx + 6, sy + 46, w - 12, h - 50);
+    // Survey map display windows
+    [sx + 16, sx + w - 60].forEach(wx => {
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(wx, sy + 56, 44, 38);
+      ctx.fillStyle = '#22c55e'; ctx.fillRect(wx + 3, sy + 59, 38, 32);
+      ctx.fillStyle = '#fde68a'; ctx.fillRect(wx + 6, sy + 72, 32, 5);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(wx + 20, sy + 62, 5, 26);
+    });
+    ctx.fillStyle = O; ctx.fillRect(sx + 74, sy + 66, 44, 58);
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(sx + 78, sy + 70, 36, 52);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8px Consolas';
+    ctx.fillText('🗺️ VÀO SỞ', sx + w / 2, sy + 114);
+  } else if (st.kind === 'city_fishing_shop') {
+    // 6x4 Coastal Wooden Boat-House Tackle Shop (Nautical Striped Gable + Hanging Giant Pixel Fish + Rods!)
+    const w = 6 * S, h = 4 * S;
+    ctx.fillStyle = 'rgba(15,23,42,0.38)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 12);
+    // Giant wooden pixel fish rooftop signboard!
+    ctx.fillStyle = O; ctx.fillRect(sx + 52, sy - 12, 88, 22);
+    ctx.fillStyle = '#f59e0b'; ctx.fillRect(sx + 64, sy - 9, 64, 16);
+    ctx.fillStyle = '#fbbf24'; ctx.fillRect(sx + 55, sy - 10, 12, 18); // tail
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(sx + 114, sy - 5, 5, 5); ctx.fillStyle = '#020617'; ctx.fillRect(sx + 116, sy - 4, 2, 2);
+    // Coastal blue-white striped boathouse roof
+    ctx.fillStyle = O; ctx.fillRect(sx, sy + 10, w, 36);
+    for (let i = 0; i < 6; i++) {
+      ctx.fillStyle = (i % 2 === 0) ? '#0e7490' : '#f8fafc';
+      ctx.fillRect(sx + 4 + i * 31, sy + 14, 30, 28);
+    }
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 16, sy + 19, w - 32, 18);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8.5px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText('🎣 TIỆM CÂU CÁ SGU', sx + w / 2, sy + 31);
+    // Warm cedar boathouse planks + porch rod rack
+    ctx.fillStyle = O; ctx.fillRect(sx + 6, sy + 46, w - 12, h - 50);
+    ctx.fillStyle = '#b45309'; ctx.fillRect(sx + 10, sy + 50, w - 20, h - 56);
+    ctx.fillStyle = '#92400e';
+    for (let py = 56; py < h - 10; py += 10) ctx.fillRect(sx + 12, sy + py, w - 24, 3);
+    // Aquarium window left + standing fishing rods right!
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 18, sy + 58, 44, 36);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 21, sy + 61, 38, 30);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 30 + Math.round(Math.sin(tick * 0.08) * 6), sy + 74, 12, 6);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + w - 62, sy + 58, 44, 36);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + w - 59, sy + 61, 38, 30);
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(sx + w - 52, sy + 88); ctx.lineTo(sx + w - 30, sy + 64); ctx.stroke();
+    ctx.strokeStyle = '#38bdf8';
+    ctx.beginPath(); ctx.moveTo(sx + w - 42, sy + 88); ctx.lineTo(sx + w - 24, sy + 66); ctx.stroke();
+    ctx.fillStyle = O; ctx.fillRect(sx + 74, sy + 66, 44, 58);
+    ctx.fillStyle = '#0e7490'; ctx.fillRect(sx + 78, sy + 70, 36, 52);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8px Consolas';
+    ctx.fillText('🎣 VÀO TIỆM', sx + w / 2, sy + 114);
   } else if (st.kind === 'disco_floor') {
     // 6x4 tiles = 192x128 px WALKABLE PULSING RAINBOW LED DISCO FLOOR!
     const w = 6 * S, h = 4 * S;
@@ -12676,6 +12803,11 @@ function updateHUD() {
   else if (z.isHomeInterior) { epIcon = 'home'; epTxt = (typeof isViewingOwnHome === 'function' && !isViewingOwnHome()) ? `Nhà: ${getActiveHomeOwnerName()}` : 'Trong Nhà Tôi'; }
   else if (z.isCafeRoom) { epIcon = 'shop'; epTxt = 'SGU Cà Phê'; }
   else if (z.isGymRoom) { epIcon = 'bolt'; epTxt = 'Phòng Gym SGU'; }
+  else if (z.isFurnShopRoom) { epIcon = 'shop'; epTxt = 'Siêu Thị Nội Thất'; }
+  else if (z.isToolShopRoom) { epIcon = 'shop'; epTxt = 'Lò Rèn Công Cụ'; }
+  else if (z.isEstateOfficeRoom) { epIcon = 'city'; epTxt = 'Sàn Bất Động Sản'; }
+  else if (z.isLandOfficeRoom) { epIcon = 'map'; epTxt = 'Sở Địa Chính'; }
+  else if (z.isFishingShopRoom) { epIcon = 'shop'; epTxt = 'Tiệm Câu Cá SGU'; }
   else if (z.isHauntedRoom) { epIcon = 'ghost'; epTxt = 'Nhà Ma 16-Bit'; }
   else if (z.isDiscoClubRoom) { epIcon = 'music'; epTxt = 'Bar Club'; }
   else if (z.isCinemaRoom) { epIcon = 'cinema'; epTxt = 'SGU Cinema'; }
@@ -12777,9 +12909,15 @@ function updateHUD() {
   } else if (z.isGymRoom) {
     ql.innerHTML = `
       ${storyBox}
-      <div>🏋️ Chạm trực tiếp (hoặc đứng cạnh bấm <strong>Space / A</strong>) các máy tập để chơi minigame nhận <strong>+XP &amp; +Xu</strong>:</div>
-      <div>• <strong>🏋️ Máy Đẩy Tạ (trái)</strong> • <strong>🚴 Máy Đạp Chân (giữa)</strong> • <strong>🏃 Máy Chạy Bộ (phải)</strong>!</div>
+      <div>🏋️ Chạm trực tiếp (hoặc đứng cạnh bấm <strong>Space / A</strong>) 5 dàn máy tập thực tế nhận <strong>+XP &amp; +Xu</strong>:</div>
+      <div>• <strong>🏋️ Đẩy Tạ</strong> • <strong>🦵 Đạp Đùi 45°</strong> • <strong>🚴 Đạp Xe</strong> • <strong>💪 Kéo Xô Cáp</strong> • <strong>🏃 Chạy Bộ</strong>!</div>
       <div>🚪 Bước xuống <strong>Thảm PHỐ</strong> phía dưới để quay lại <strong>🏙️ Thành Phố SGU</strong>.</div>
+    `;
+  } else if (z.isFurnShopRoom || z.isToolShopRoom || z.isEstateOfficeRoom || z.isLandOfficeRoom || z.isFishingShopRoom) {
+    ql.innerHTML = `
+      ${storyBox}
+      <div>🏬 Bạn đang ở trong <strong>${esc(z.name)}</strong> — chạm vào <strong>quầy hàng / bục trưng bày</strong> hoặc nói chuyện với NPC phía trước quầy để mua bán &amp; nâng cấp!</div>
+      <div>🚪 Bước xuống <strong>Thảm PHỐ</strong> phía dưới để ra lại <strong>🏙️ Thành Phố SGU</strong>.</div>
     `;
   } else if (z.isCinemaRoom) {
     ql.innerHTML = `
@@ -12834,15 +12972,15 @@ function updateHUD() {
 
   const zjl = document.getElementById('zone-jump-list');
   zjl.innerHTML = '';
-  const freeRoamJumpIds = new Set([86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
+  const freeRoamJumpIds = new Set([81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
   const jumpZones = isNoBranchMode() ? getZones().filter(zn => freeRoamJumpIds.has(zn.id)) : getZones();
   jumpZones.forEach(zn => {
     const b = document.createElement('button');
     b.className = 'zj-btn' + (zn.id === save.zoneId ? ' active' : '');
     const locked = isNoBranchMode() ? false : (zn.isPetShopRoom ? (save.unlockedZone < 2) : (zn.isAuraShopRoom ? (save.unlockedZone < 3) : (zn.isMountShopRoom ? (save.unlockedZone < 4) : (!zn.isIndoor && !zn.isParkZone && !zn.isCityZone && !zn.isHomeGarden && !zn.isSnowZone && zn.id > save.unlockedZone))));
     b.disabled = locked;
-    b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isPetShopRoom ? (locked ? '🔒 🐾 Pet Shop (Z2)' : '🐾 Pet Shop (Z2)') : (zn.isAuraShopRoom ? (locked ? '🔒 ✨ Hào Quang (Z3)' : '✨ Hào Quang (Z3)') : (zn.isMountShopRoom ? (locked ? '🔒 🛹 Tiệm Xe (Z4)' : '🛹 Tiệm Xe (Z4)') : (zn.isParkZone ? '🎡 Công Viên SGU Land' : (zn.isCityZone ? '🏙️ Thành Phố SGU' : (zn.isSnowZone ? '❄️ Đỉnh Tuyết SGU' : (zn.isHomeGarden ? '🏡 Vườn Nhà Tôi' : (zn.isHomeInterior ? '🛋️ Trong Nhà Tôi' : (zn.isCafeRoom ? '☕ SGU Cà Phê' : (zn.isGymRoom ? '🏋️ Phòng Gym SGU' : (zn.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (zn.isDiscoClubRoom ? '🪩 SGU Bar Club' : (zn.isCinemaRoom ? '🎬 SGU Cinema' : (zn.isIndoor ? '🏠 Phòng KTX' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' ')))))))))))))));
-    b.addEventListener('click', () => { if (zn.id === 90 || zn.id === 91) window.visitingHome = null; closeModal('modal-questmap'); warpToZone(zn.id, zn.spawn.x, zn.spawn.y, (zn.isClassroom || zn.isPetShopRoom || zn.isAuraShopRoom || zn.isMountShopRoom || zn.isParkZone || zn.isCityZone || zn.isSnowZone || zn.isHomeGarden || zn.isHomeInterior || zn.isCafeRoom || zn.isGymRoom || zn.isHauntedRoom || zn.isDiscoClubRoom || zn.isCinemaRoom) ? 'up' : (zn.isIndoor ? 'down' : 'right')); });
+    b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isPetShopRoom ? (locked ? '🔒 🐾 Pet Shop (Z2)' : '🐾 Pet Shop (Z2)') : (zn.isAuraShopRoom ? (locked ? '🔒 ✨ Hào Quang (Z3)' : '✨ Hào Quang (Z3)') : (zn.isMountShopRoom ? (locked ? '🔒 🛹 Tiệm Xe (Z4)' : '🛹 Tiệm Xe (Z4)') : (zn.isParkZone ? '🎡 Công Viên SGU Land' : (zn.isCityZone ? '🏙️ Thành Phố SGU' : (zn.isSnowZone ? '❄️ Đỉnh Tuyết SGU' : (zn.isHomeGarden ? '🏡 Vườn Nhà Tôi' : (zn.isHomeInterior ? '🛋️ Trong Nhà Tôi' : (zn.isFurnShopRoom ? '🪑 Siêu Thị Nội Thất' : (zn.isToolShopRoom ? '⚒️ Lò Rèn Công Cụ' : (zn.isEstateOfficeRoom ? '🏛️ Sàn Bất Động Sản' : (zn.isLandOfficeRoom ? '🗺️ Sở Địa Chính' : (zn.isFishingShopRoom ? '🎣 Tiệm Câu Cá' : (zn.isCafeRoom ? '☕ SGU Cà Phê' : (zn.isGymRoom ? '🏋️ Phòng Gym SGU' : (zn.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (zn.isDiscoClubRoom ? '🪩 SGU Bar Club' : (zn.isCinemaRoom ? '🎬 SGU Cinema' : (zn.isIndoor ? '🏠 Phòng KTX' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' '))))))))))))))))))));
+    b.addEventListener('click', () => { if (zn.id === 90 || zn.id === 91) window.visitingHome = null; closeModal('modal-questmap'); warpToZone(zn.id, zn.spawn.x, zn.spawn.y, (zn.isClassroom || zn.isPetShopRoom || zn.isAuraShopRoom || zn.isMountShopRoom || zn.isParkZone || zn.isCityZone || zn.isSnowZone || zn.isHomeGarden || zn.isHomeInterior || zn.isFurnShopRoom || zn.isToolShopRoom || zn.isEstateOfficeRoom || zn.isLandOfficeRoom || zn.isFishingShopRoom || zn.isCafeRoom || zn.isGymRoom || zn.isHauntedRoom || zn.isDiscoClubRoom || zn.isCinemaRoom) ? 'up' : (zn.isIndoor ? 'down' : 'right')); });
     zjl.appendChild(b);
   });
 
@@ -12965,7 +13103,7 @@ function spawnStepParticles(wx, wy, terrain, theme) {
   }
 }
 
-const FREE_ROAM_ALLOWED_ZONES = new Set([86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
+const FREE_ROAM_ALLOWED_ZONES = new Set([81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
 
 function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true, warpMeta = null) {
   // Smart return when exiting Pet/Aura/Mount shop that was entered from SGU City (or in Free-Roam mode!)
@@ -13158,7 +13296,8 @@ function isSolid(x, y) {
   else if (z.isCinemaRoom) { if (['W', 'S', 'K', 'P'].includes(ch)) return true; }
   else if (z.isHomeInterior) { if (['W', 'V', 'b', 'u', 's', 'k', 'g'].includes(ch)) return true; if (typeof isHomeFurnitureSolidAt === 'function' && isHomeFurnitureSolidAt(z, x, y)) return true; }
   else if (z.isCafeRoom) { if (['W', 'V', 'M', 'B', 'T', 'P', 'J'].includes(ch)) return true; }
-  else if (z.isGymRoom) { if (['W', 'M', 'D', 'G', 'K', 'T'].includes(ch)) return true; if (ch === 'R' && !(y === 10 && (x === 8 || x === 9))) return true; }
+  else if (z.isGymRoom) { if (['W', 'M', 'D', 'G', 'L', 'K', 'P', 'T'].includes(ch)) return true; if (ch === 'R' && !(y === rows - 2 && (x === 9 || x === 10))) return true; }
+  else if (z.isFurnShopRoom || z.isToolShopRoom || z.isEstateOfficeRoom || z.isLandOfficeRoom || z.isFishingShopRoom) { if (!['.', 'R', 'E'].includes(ch)) return true; }
   else if (z.isIndoor) { if (['W', 'I', 'B', 'K', 'S', 'V', 'P'].includes(ch)) return true; }
   else {
     if (['#', '-', 'L', 'T'].includes(ch)) return true;
@@ -13326,9 +13465,15 @@ function interactIndoorTile(ch) {
     if (['b', 'u', 's', 'k', 'g'].includes(ch) && typeof interactHomeRoomTile === 'function') return interactHomeRoomTile(ch);
     return false;
   }
+  if (z.isFurnShopRoom || z.isToolShopRoom || z.isEstateOfficeRoom || z.isLandOfficeRoom || z.isFishingShopRoom) {
+    if (typeof interactCityShopInteriorTile === 'function') return interactCityShopInteriorTile(z, ch);
+    return false;
+  }
   if (z.isGymRoom) {
     if (ch === 'G') { if (typeof openGymWorkoutGame === 'function') openGymWorkoutGame('bench'); return true; }
+    if (ch === 'L') { if (typeof openGymWorkoutGame === 'function') openGymWorkoutGame('legpress'); return true; }
     if (ch === 'K') { if (typeof openGymWorkoutGame === 'function') openGymWorkoutGame('cycle'); return true; }
+    if (ch === 'P') { if (typeof openGymWorkoutGame === 'function') openGymWorkoutGame('pulldown'); return true; }
     if (ch === 'T') { if (typeof openGymWorkoutGame === 'function') openGymWorkoutGame('treadmill'); return true; }
     if (ch === 'D') {
       if (typeof myEmote !== 'undefined') myEmote = { icon: '💧', text: 'Tiếp nước!', until: Date.now() + 4000 };
@@ -13441,14 +13586,14 @@ function interactFront() {
       if (petHouseSt && typeof interactHomePetHouse === 'function') { interactHomePetHouse(); return; }
       const cityShopSt = z.structures.find(st => ['city_furniture_shop', 'city_market_stall', 'city_tool_shop', 'city_estate_office', 'city_land_office', 'city_fishing_shop', 'city_cafe', 'city_gym'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (cityShopSt) {
-        if (cityShopSt.kind === 'city_furniture_shop' && typeof openCityFurnitureShop === 'function') openCityFurnitureShop('indoor');
+        if (cityShopSt.kind === 'city_furniture_shop') warpToZone(85, 11, 13, 'up');
         else if (cityShopSt.kind === 'city_market_stall' && typeof openCityMarketStall === 'function') openCityMarketStall();
-        else if (cityShopSt.kind === 'city_tool_shop' && typeof openCityToolShop === 'function') openCityToolShop();
-        else if (cityShopSt.kind === 'city_estate_office' && typeof openCityEstateOffice === 'function') openCityEstateOffice('house');
-        else if (cityShopSt.kind === 'city_land_office' && typeof openCityLandOffice === 'function') openCityLandOffice();
-        else if (cityShopSt.kind === 'city_fishing_shop' && typeof openCityFishingShop === 'function') openCityFishingShop('rods');
+        else if (cityShopSt.kind === 'city_tool_shop') warpToZone(84, 7, 9, 'up');
+        else if (cityShopSt.kind === 'city_estate_office') warpToZone(83, 9, 11, 'up');
+        else if (cityShopSt.kind === 'city_land_office') warpToZone(82, 8, 9, 'up');
+        else if (cityShopSt.kind === 'city_fishing_shop') warpToZone(81, 8, 9, 'up');
         else if (cityShopSt.kind === 'city_cafe') warpToZone(88, 7, 9, 'up');
-        else if (cityShopSt.kind === 'city_gym') warpToZone(87, 8, 9, 'up');
+        else if (cityShopSt.kind === 'city_gym') warpToZone(87, 9, 10, 'up');
         return;
       }
       const raidSt = z.structures.find(st => st.kind === 'raid_altar' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
@@ -13670,14 +13815,14 @@ cv.addEventListener('click', e => {
         warpToZone(91, gLay ? gLay.inLayout.doorX : 7, gLay ? (gLay.inLayout.doorY - 1) : 10, 'up');
       }
       else if (hitCitySt.kind === 'pet_house' && typeof interactHomePetHouse === 'function') interactHomePetHouse();
-      else if (hitCitySt.kind === 'city_furniture_shop' && typeof openCityFurnitureShop === 'function') openCityFurnitureShop('indoor');
+      else if (hitCitySt.kind === 'city_furniture_shop') warpToZone(85, 11, 13, 'up');
       else if (hitCitySt.kind === 'city_market_stall' && typeof openCityMarketStall === 'function') openCityMarketStall();
-      else if (hitCitySt.kind === 'city_tool_shop' && typeof openCityToolShop === 'function') openCityToolShop();
-      else if (hitCitySt.kind === 'city_estate_office' && typeof openCityEstateOffice === 'function') openCityEstateOffice('house');
-      else if (hitCitySt.kind === 'city_land_office' && typeof openCityLandOffice === 'function') openCityLandOffice();
-      else if (hitCitySt.kind === 'city_fishing_shop' && typeof openCityFishingShop === 'function') openCityFishingShop('rods');
+      else if (hitCitySt.kind === 'city_tool_shop') warpToZone(84, 7, 9, 'up');
+      else if (hitCitySt.kind === 'city_estate_office') warpToZone(83, 9, 11, 'up');
+      else if (hitCitySt.kind === 'city_land_office') warpToZone(82, 8, 9, 'up');
+      else if (hitCitySt.kind === 'city_fishing_shop') warpToZone(81, 8, 9, 'up');
       else if (hitCitySt.kind === 'city_cafe') warpToZone(88, 7, 9, 'up');
-      else if (hitCitySt.kind === 'city_gym') warpToZone(87, 8, 9, 'up');
+      else if (hitCitySt.kind === 'city_gym') warpToZone(87, 9, 10, 'up');
     };
     addClickRipple(tx, ty, '#38bdf8');
     const adjOnly = ['city_cafe', 'snowman', 'snow_ski_lodge', 'snow_cable_car', 'snow_flappy_tower', 'snow_gate', 'pet_house', 'city_estate_office', 'city_land_office', 'city_fishing_shop'].includes(hitCitySt.kind);
@@ -13797,11 +13942,15 @@ cv.addEventListener('click', e => {
     acceptAdj = true; col = '#f59e0b';
     const ch = z.map[gy][gx];
     onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
-  } else if (z.isGymRoom && ['G', 'K', 'T', 'D', 'R'].includes(z.map[gy][gx]) && !(z.map[gy][gx] === 'R' && gy === 10 && (gx === 8 || gx === 9))) {
+  } else if (z.isGymRoom && ['G', 'L', 'K', 'P', 'T', 'D', 'R'].includes(z.map[gy][gx]) && !(z.map[gy][gx] === 'R' && gy === z.map.length - 2 && (gx === 9 || gx === 10))) {
     acceptAdj = true; col = '#f97316';
     const ch = z.map[gy][gx];
     onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
-  } else if (z.isIndoor && !z.isClassroom && !z.isPetShopRoom && !z.isAuraShopRoom && !z.isMountShopRoom && !z.isDiscoClubRoom && !z.isCinemaRoom && !z.isHauntedRoom && !z.isCafeRoom && !z.isGymRoom && ['K', 'S', 'B', 'V'].includes(z.map[gy][gx])) {
+  } else if ((z.isFurnShopRoom || z.isToolShopRoom || z.isEstateOfficeRoom || z.isLandOfficeRoom || z.isFishingShopRoom) && !['.', 'W', 'V', 'R', 'E', 'P'].includes(z.map[gy][gx])) {
+    acceptAdj = true; col = '#facc15';
+    const ch = z.map[gy][gx];
+    onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
+  } else if (z.isIndoor && !z.isClassroom && !z.isPetShopRoom && !z.isAuraShopRoom && !z.isMountShopRoom && !z.isDiscoClubRoom && !z.isCinemaRoom && !z.isHauntedRoom && !z.isCafeRoom && !z.isGymRoom && !z.isFurnShopRoom && !z.isToolShopRoom && !z.isEstateOfficeRoom && !z.isLandOfficeRoom && !z.isFishingShopRoom && ['K', 'S', 'B', 'V'].includes(z.map[gy][gx])) {
     acceptAdj = true; col = '#facc15';
     const ch = z.map[gy][gx];
     onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
@@ -14180,7 +14329,7 @@ function getMiniMapStaticCanvas(z, cols, rows, ms) {
   const cv = document.createElement('canvas');
   cv.width = cols * ms; cv.height = rows * ms;
   const g = cv.getContext('2d');
-  const indoorFloor = z.isHauntedRoom ? '#1e1b4b' : (z.isCinemaRoom ? '#312e81' : (z.isDiscoClubRoom ? '#3b0764' : (z.isCafeRoom ? '#92400e' : (z.isGymRoom ? '#1e293b' : '#334155'))));
+  const indoorFloor = z.isHauntedRoom ? '#1e1b4b' : (z.isCinemaRoom ? '#312e81' : (z.isDiscoClubRoom ? '#3b0764' : (z.isCafeRoom ? '#92400e' : (z.isGymRoom ? '#1e293b' : (z.isFurnShopRoom ? '#4f46e5' : (z.isToolShopRoom ? '#44403c' : (z.isEstateOfficeRoom ? '#854d0e' : (z.isLandOfficeRoom ? '#0369a1' : (z.isFishingShopRoom ? '#0e7490' : '#334155')))))))));
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const ch = z.map[r][c];
     if (z.isIndoor) {
@@ -14279,6 +14428,8 @@ function drawWorld(dt60 = 1) {
     if (typeof drawCafeInteriorRoom === 'function') drawCafeInteriorRoom(ctx, z, cols, rows, ox, oy, tick);
   } else if (z.isGymRoom) {
     if (typeof drawGymInteriorRoom === 'function') drawGymInteriorRoom(ctx, z, cols, rows, ox, oy, tick);
+  } else if (z.isFurnShopRoom || z.isToolShopRoom || z.isEstateOfficeRoom || z.isLandOfficeRoom || z.isFishingShopRoom) {
+    if (typeof drawCityShopInteriorRoom === 'function') drawCityShopInteriorRoom(ctx, z, cols, rows, ox, oy, tick);
   } else if (z.isClassroom) {
     const rx0 = -ox, ry0 = -oy, rw = cols * TILE, rh = rows * TILE;
     ctx.fillStyle = '#0f172a'; ctx.fillRect(rx0 - 8, ry0 - 8, rw + 16, rh + 16);
@@ -16829,7 +16980,7 @@ async function commitBranchSelection() {
     // Spawn Free-Roam new accounts right in SGU City central plaza!
     nextSave.zoneId = 89; nextSave.px = 31; nextSave.py = 23; nextSave.dir = 'up';
     nextSave.metProfIntro = true;
-  } else if (isNoBranchMode(profile.courseSlug) && ![86, 87, 88, 89, 90, 91, 92, 93, 94, 95].includes(nextSave.zoneId)) {
+  } else if (isNoBranchMode(profile.courseSlug) && ![81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95].includes(nextSave.zoneId)) {
     nextSave.zoneId = 89; nextSave.px = 31; nextSave.py = 23; nextSave.dir = 'up';
     nextSave.metProfIntro = true;
   }
@@ -18832,7 +18983,7 @@ function followTargetToZone(rp, instantSilent = false) {
   const tz = getZones().find(z => z.id === rp.zoneId);
   if (!tz) return;
   const isFree = typeof isNoBranchMode === 'function' && isNoBranchMode();
-  const freeRoamLocked = isFree && ![86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98].includes(tz.id);
+  const freeRoamLocked = isFree && ![81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98].includes(tz.id);
   const locked = freeRoamLocked || (!isFree && (tz.isPetShopRoom ? (save.unlockedZone < 2) : (tz.isAuraShopRoom ? (save.unlockedZone < 3) : (tz.isMountShopRoom ? (save.unlockedZone < 4) : (!tz.isIndoor && !tz.isParkZone && !tz.isCityZone && !tz.isHomeGarden && !tz.isSnowZone && tz.id > save.unlockedZone)))));
   if (locked) {
     if (_lastFollowLockedWarnZone !== tz.id) {
@@ -19090,7 +19241,7 @@ function openPeerActionModal(rp) {
   const cObj = COURSES.find(x => x.slug === rp.courseSlug);
   const cTitle = peerIsFree ? '🌿 Không Nhánh (Tự Do)' : (cObj ? `📘 ${cObj.shortTitle}` : `📘 ${rp.courseSlug || 'SGU HRM'}`);
   const statusTxt = rp.status === 'boss' ? '⚔️ Đang đấu Boss' : (rp.status === 'wild' ? '🌿 Đang săn bụi cỏ' : (rp.status === 'code' ? '📚 Đang soi Code' : '🚶 Đang khám phá'));
-  const zLbl = rp.zoneId === 0 ? 'Phòng KTX' : (rp.zoneId === 86 ? '❄️ Đỉnh Tuyết SGU' : (rp.zoneId === 87 ? '🏋️ Phòng Gym SGU' : (rp.zoneId === 88 ? '☕ SGU Cà Phê' : (rp.zoneId === 89 ? '🏙️ TP SGU' : (rp.zoneId === 90 ? '🏡 Vườn Nhà' : (rp.zoneId === 91 ? '🛋️ Trong Nhà' : (rp.zoneId === 92 ? '🎬 Rạp Phim' : (rp.zoneId === 95 ? '🎡 SGU Land' : (rp.zoneId === 98 ? '🐾 Pet Shop' : (rp.zoneId === 97 ? '✨ Tiệm Hào Quang' : (rp.zoneId === 96 ? '🚗 Tiệm Xe' : `Zone ${rp.zoneId}`)))))))))));
+  const zLbl = rp.zoneId === 0 ? 'Phòng KTX' : (rp.zoneId === 81 ? '🎣 Tiệm Câu Cá' : (rp.zoneId === 82 ? '🗺️ Sở Địa Chính' : (rp.zoneId === 83 ? '🏛️ Sàn Bất Động Sản' : (rp.zoneId === 84 ? '⚒️ Lò Rèn Công Cụ' : (rp.zoneId === 85 ? '🪑 Siêu Thị Nội Thất' : (rp.zoneId === 86 ? '❄️ Đỉnh Tuyết SGU' : (rp.zoneId === 87 ? '🏋️ Phòng Gym SGU' : (rp.zoneId === 88 ? '☕ SGU Cà Phê' : (rp.zoneId === 89 ? '🏙️ TP SGU' : (rp.zoneId === 90 ? '🏡 Vườn Nhà' : (rp.zoneId === 91 ? '🛋️ Trong Nhà' : (rp.zoneId === 92 ? '🎬 Rạp Phim' : (rp.zoneId === 95 ? '🎡 SGU Land' : (rp.zoneId === 98 ? '🐾 Pet Shop' : (rp.zoneId === 97 ? '✨ Tiệm Hào Quang' : (rp.zoneId === 96 ? '🚗 Tiệm Xe' : `Zone ${rp.zoneId}`))))))))))))))));
   const titleDef = (typeof getTitleDef === 'function' && rp.activeTitle) ? getTitleDef(rp.activeTitle) : null;
   let avUrl = '';
   try { avUrl = getFramesForAvatar(rp.avatarCfg, rp.preset).down[0].toDataURL(); } catch {}
@@ -20057,6 +20208,11 @@ function getZoneShortLabelForPing(zoneId) {
   if (zoneId === 88) return '☕ SGU Cà Phê';
   if (zoneId === 87) return '🏋️ Phòng Gym SGU';
   if (zoneId === 86) return '❄️ Đỉnh Tuyết SGU';
+  if (zoneId === 85) return '🪑 Siêu Thị Nội Thất';
+  if (zoneId === 84) return '⚒️ Lò Rèn Công Cụ';
+  if (zoneId === 83) return '🏛️ Sàn Bất Động Sản';
+  if (zoneId === 82) return '🗺️ Sở Địa Chính';
+  if (zoneId === 81) return '🎣 Tiệm Câu Cá';
   if (zoneId === 90) return '🏡 Vườn Nhà Tôi';
   if (zoneId === 91) return '🛋️ Trong Nhà Tôi';
   return `Zone ${zoneId}`;
@@ -34445,11 +34601,17 @@ const SGU_CITY_ZONE_TEMPLATE = {
     { x: 0,  y: 20, toZone: 90, toX: 21, toY: 7,  toDir: 'left',  label: 'Về Khu Vườn Nhà Tôi' },
     { x: 1,  y: 20, toZone: 90, toX: 21, toY: 7,  toDir: 'left',  label: 'Về Khu Vườn Nhà Tôi' },
     { x: 5,  y: 18, toZone: 90, toX: 21, toY: 7,  toDir: 'left',  label: 'Về Khu Vườn Nhà Tôi' },
+    // Enclosed City Shops & Offices — Enterable Interiors (Zones 81..88)!
+    { x: 7,  y: 7,  toZone: 85, toX: 11, toY: 13, toDir: 'up',    label: 'Vào Siêu Thị Nội Thất' },
+    { x: 25, y: 7,  toZone: 84, toX: 7,  toY: 9,  toDir: 'up',    label: 'Vào Tiệm Công Cụ' },
+    { x: 39, y: 7,  toZone: 87, toX: 9,  toY: 10, toDir: 'up',    label: 'Vào Phòng Gym SGU' },
+    { x: 48, y: 7,  toZone: 83, toX: 9,  toY: 11, toDir: 'up',    label: 'Vào Sàn Bất Động Sản' },
+    { x: 57, y: 7,  toZone: 81, toX: 8,  toY: 9,  toDir: 'up',    label: 'Vào Tiệm Câu Cá SGU' },
     { x: 6,  y: 26, toZone: 98, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Pet Shop SGU' },
     { x: 13, y: 26, toZone: 97, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Tiệm Hào Quang' },
     { x: 20, y: 26, toZone: 88, toX: 7,  toY: 9,  toDir: 'up',    label: 'Vào Tiệm SGU Cà Phê' },
     { x: 40, y: 26, toZone: 96, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Tiệm Phương Tiện' },
-    { x: 39, y: 7,  toZone: 87, toX: 8,  toY: 9,  toDir: 'up',    label: 'Vào Phòng Gym SGU' },
+    { x: 48, y: 26, toZone: 82, toX: 8,  toY: 9,  toDir: 'up',    label: 'Vào Sở Địa Chính SGU' },
     { x: 31, y: 36, toZone: 86, toX: 15, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
     { x: 32, y: 36, toZone: 86, toX: 16, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
     { x: 31, y: 37, toZone: 86, toX: 15, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
@@ -34458,52 +34620,18 @@ const SGU_CITY_ZONE_TEMPLATE = {
     { x: 32, y: 39, toZone: 86, toX: 16, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' }
   ],
   npcs: [
-    {
-      id: 'npc_city_furn', name: 'Kiến Trúc Sư An', x: 7, y: 9, cityShopKind: 'furniture',
-      spriteCfg: { hair: '#1e293b', skin: '#fde68a', coat: '#6366f1', trim: '#facc15', pants: '#0f172a', hat: 'none', glasses: 'round' },
-      intro: 'Chào mừng bạn đến Siêu Thị Nội & Ngoại Thất SGU! Mình có 24 món đồ 16-bit cực đẹp để bạn trang trí Khu Vườn & Phòng Riêng (xoay đủ 4 hướng)!',
-      knowledgeTitle: '🪑 Mẹo Trang Trí Nhà Của Tôi (Zone 90–91)',
-      knowledgeHtml: '• Mua <strong>🛋️ Nội Thất</strong> để đặt bên trong nhà (Zone 91) và <strong>🌳 Ngoại Thất</strong> để trang trí sân vườn (Zone 90).<br>• Bấm nút <strong>[🪑 Trang Trí]</strong> ở thanh phía dưới, nhấn phím <strong>R</strong> (hoặc click lại món đã đặt) để xoay 4 hướng 0°/90°/180°/270°!'
-    },
+    // Outdoor Open-Air Farmers Market Stall NPC (stays outdoors!) + Plaza Branch Advisor
     {
       id: 'npc_city_market', name: 'Cô Ba Chợ Lúa', x: 16, y: 9, cityShopKind: 'market',
       spriteCfg: { hair: '#451a03', skin: '#fed7aa', coat: '#16a34a', trim: '#fef08a', pants: '#14532d', hat: 'cap', glasses: 'none' },
-      intro: 'Lúa mới gặt đây con ơi! Sạp cô thu mua Lúa chín giá 25 Xu/bó không giới hạn, ai chăm trồng lúa ở vườn là giàu to luôn nha!',
+      intro: 'Lúa mới gặt đây con ơi! Sạp cô bán ngoài trời thu mua Lúa chín giá 25 Xu/bó không giới hạn, ai chăm trồng lúa ở vườn là giàu to luôn nha!',
       knowledgeTitle: '🌾 Hướng Dẫn Trồng Lúa Kiếm Xu',
       knowledgeHtml: '• Về <strong>🏡 Khu Vườn Nhà Tôi</strong> (cổng Tây Thành Phố): bạn có sẵn miễn phí <strong>⛏️ Cuốc Gỗ</strong> và <strong>5 🌱 Hạt Giống Lúa</strong>.<br>• Dùng Cuốc cày ô đất nâu → Gieo hạt → Chờ chín vàng (<strong>2 tiếng</strong>, tưới nước còn <strong>1 tiếng</strong> — vẫn tự lớn khi offline!) → Gặt ra <strong>+1 🌾 Bó Lúa (bán 25 Xu) &amp; rơi +2 🌱 Hạt Giống</strong>!'
     },
     {
-      id: 'npc_city_tool', name: 'Thợ Rèn Minh', x: 25, y: 9, cityShopKind: 'tools',
-      spriteCfg: { hair: '#7c2d12', skin: '#fdba74', coat: '#ea580c', trim: '#cbd5e1', pants: '#1e293b', hat: 'none', glasses: 'none' },
-      intro: 'Muốn làm nông nhanh gấp nhiều lần? Ghé tiệm mình nâng cấp Bình Tưới Nước, Cuốc Sắt hoặc Cuốc Hoàng Kim 3×3 nhé!',
-      knowledgeTitle: '⚒️ Bảng Nâng Cấp Công Cụ Nông Trại',
-      knowledgeHtml: '• <strong>⛏️ Cuốc Gỗ:</strong> Miễn phí mặc định (cuốc &amp; gặt 1 ô).<br>• <strong>💧 Bình Tưới (80 Xu):</strong> Tưới ruộng giúp lúa chín nhanh gấp 2 lần!<br>• <strong>⚒️ Cuốc Sắt (180 Xu):</strong> Cuốc/gặt 3 ô ngang • <strong>✨ Cuốc Hoàng Kim (450 Xu):</strong> Quét 3×3 ô &amp; thưởng thêm lúa vàng!'
-    },
-    {
-      id: 'npc_city_estate', name: 'Thầu Xây Dựng Phát', x: 48, y: 9, cityShopKind: 'estate',
-      spriteCfg: { hair: '#0f172a', skin: '#fde0c4', coat: '#d97706', trim: '#fef08a', pants: '#1e293b', hat: 'cap', glasses: 'none' },
-      intro: 'Chào chủ nhân tương lai! Ở Sàn Bất Động Sản SGU mình nhận nâng cấp Nhà lên Biệt Thự & Dinh Thự (bên trong rộng gấp nhiều lần!), đổi màu mái & tường nhà, xây thêm Phòng Ngủ / Phòng Tắm / Phòng Bếp / Phòng Game và xây Nhà Riêng Cho Pet!',
-      knowledgeTitle: '🏰 Dịch Vụ Xây Dựng & Biệt Thự SGU',
-      knowledgeHtml: '• Nâng cấp <strong>4 cấp nhà</strong>: Nhà Gỗ → Nhà Phố 2 Tầng → Biệt Thự Sân Vườn → Dinh Thự Hoàng Gia (cả ngoại thất & nội thất đều to hơn!).<br>• Mua thêm <strong>4 phòng chức năng</strong>: Phòng Ngủ, Phòng Tắm Spa (có bồn tắm bong bóng!), Phòng Bếp, Phòng Giải Trí + <strong>Nhà Cho Pet</strong>!'
-    },
-    {
-      id: 'npc_city_fishing', name: 'Lão Ngư Ông Hải', x: 57, y: 9, cityShopKind: 'fishing',
-      spriteCfg: { hair: '#e2e8f0', skin: '#fed7aa', coat: '#0284c7', trim: '#fef08a', pants: '#0f172a', hat: 'cap', glasses: 'none' },
-      intro: 'Hô hô! Muốn câu cá giải trí kiếm bộn Xu? Ghé tiệm ta sắm Cần Trúc (chỉ 30 Xu!), nâng cấp lên Cần Hoàng Kim, mua Mồi rồi đứng sát BẤT KỲ HỒ NƯỚC NÀO (ngay 2 hồ phía Nam TP SGU, Đỉnh Tuyết, SGU Land hay hồ Nhà Tôi) để thả cần nhé!',
-      knowledgeTitle: '🎣 Hướng Dẫn Câu Cá Mọi Hồ Nước',
-      knowledgeHtml: '• Đứng sát mép bất kỳ hồ nước nào và bấm nút <strong>[🎣 Thả Cần]</strong> (hoặc <strong>Space / A</strong>).<br>• Chờ phao chìm hiện <strong>❗ CÁ CẮN</strong> rồi giật ngay, sau đó giữ <strong>Space / Chạm</strong> giữ con cá trong vùng xanh để kéo lên!<br>• Mang cá về đây bán lấy Xu (mỗi vùng có loài cá hiếm riêng!).'
-    },
-    {
-      id: 'npc_city_land', name: 'Kỹ Sư Địa Chính Lan', x: 48, y: 28, cityShopKind: 'land',
-      spriteCfg: { hair: '#581c87', skin: '#fde68a', coat: '#0284c7', trim: '#7dd3fc', pants: '#0f172a', hat: 'none', glasses: 'round' },
-      intro: 'Xin chào! Sở Địa Chính SGU giúp bạn mua thêm sổ đỏ mở rộng Khu Vườn Nhà Tôi theo đúng hướng bạn chọn: Bắc, Nam, Đông hoặc Tây (+4 ô mỗi lần, tối đa 40×34 siêu rộng) mà không làm mất cây lúa hay đồ đã đặt!',
-      knowledgeTitle: '🗺️ Quy Hoạch Mở Rộng Sân Vườn 4 Hướng',
-      knowledgeHtml: '• Chọn tự do hướng mở rộng: <strong>⬆️ Bắc, ⬇️ Nam, ⬅️ Tây, ➡️ Đông</strong> (mỗi hướng nâng tối đa 2 cấp = +8 ô!).<br>• Mọi món ngoại thất &amp; luống lúa đang trồng sẽ tự động giữ nguyên vị trí an toàn!'
-    },
-    {
       id: 'npc_city_branch', name: 'Cố Vấn Phân Nhánh', x: 34, y: 22, isBranchGuide: true,
       spriteCfg: { hair: '#1e1b4b', skin: '#fde0c4', coat: '#4f46e5', trim: '#facc15', pants: '#1e293b', hat: 'none', glasses: 'round' },
-      intro: 'Chào bạn đến Thành Phố SGU! Nói chuyện với mình bất cứ lúc nào nếu muốn chuyển đổi giữa chế độ Tự Do & các tuyến học tập HRM!',
+      intro: 'Chào bạn đến Thành Phố SGU! Các cửa hàng lớn nay đều đi thẳng vào bên trong tham quan được; nói chuyện với mình bất cứ lúc nào nếu muốn đổi chế độ chơi!',
       knowledgeTitle: '🧭 Đổi Chế Độ Chơi',
       knowledgeHtml: '• Bạn có thể chuyển đổi tự do giữa <strong>🌿 Không Nhánh (Giải trí)</strong> và 4 tuyến học tập HRM mà không mất Xu, Pet, Nhà hay Đồ trang trí!'
     }
@@ -34627,46 +34755,47 @@ const SGU_CAFE_ROOM_TEMPLATE = {
   }
 };
 
-// ZONE 87: 🏋️ PHÒNG TẬP GYM SGU (INTERACTIVE WORKOUT MACHINES: BENCH PRESS, LEG CYCLE, TREADMILL!)
+// ZONE 87: 🏋️ PHÒNG TẬP GYM SGU (5 REALISTIC WORKOUT MACHINES: BENCH PRESS, LEG PRESS, SPIN BIKE, LAT PULLDOWN, TREADMILL!)
 const SGU_GYM_ROOM_TEMPLATE = {
   id: 87,
   code: 'SGU GYM',
-  name: '🏋️ Phòng Tập Gym SGU • Fitness 16-Bit',
+  name: '🏋️ Phòng Tập Gym SGU • 5 Dàn Máy Thực Tế 16-Bit',
   badgeName: '🏋️ Phòng Gym SGU',
   isIndoor: true,
   isGymRoom: true,
   biome: 'indoor',
   particle: 'none',
-  spawn: { x: 8, y: 9 },
+  spawn: { x: 9, y: 10 },
   map: [
-    'WWWWWWWWWWWWWWWWWW',
-    'WW.MMMMMMMMMMMM.WW',
-    'WR..............DW',
-    'W..G..G..K..K..T.W',
-    'W................W',
-    'W................W',
-    'W..G..G..K..K..T.W',
-    'W................W',
-    'W................W',
-    'W................W',
-    'WR......RR......DW',
-    'WWWWWWWWEEWWWWWWWW'
+    'WWWWWWWWWWWWWWWWWWWW',
+    'WW.MMMMMMMMMMMMMM.WW',
+    'WR................DW',
+    'W..G...L...K...P..TW',
+    'W..................W',
+    'W..................W',
+    'W..G...L...K...P..TW',
+    'W..................W',
+    'W..................W',
+    'W..................W',
+    'W..................W',
+    'WR.......RR.......DW',
+    'WWWWWWWWWEEWWWWWWWWW'
   ],
   warps: [
-    { x: 8, y: 11, toZone: 89, toX: 39, toY: 9, toDir: 'down', label: 'Ra Thành Phố SGU' },
-    { x: 9, y: 11, toZone: 89, toX: 39, toY: 9, toDir: 'down', label: 'Ra Thành Phố SGU' }
+    { x: 9,  y: 12, toZone: 89, toX: 39, toY: 9, toDir: 'down', label: 'Ra Thành Phố SGU' },
+    { x: 10, y: 12, toZone: 89, toX: 39, toY: 9, toDir: 'down', label: 'Ra Thành Phố SGU' }
   ],
   npcs: [
     {
-      id: 'npc_gym_coach', name: 'HLV Thể Hình Hùng', x: 14, y: 9, isGymCoach: true,
+      id: 'npc_gym_coach', name: 'HLV Thể Hình Hùng', x: 14, y: 10, isGymCoach: true,
       spriteCfg: { hair: '#0f172a', skin: '#fdba74', coat: '#ef4444', trim: '#facc15', pants: '#1e293b', hat: 'none', glasses: 'none' },
-      intro: 'HÊ LÔ ĐỒNG MÔN!! Muốn vai rộng, chân khỏe, chạy bền? Lại gần các máy tập bấm [Space / A] hoặc chạm trực tiếp vào: 🏋️ Máy Đẩy Tạ (bên trái), 🚴 Máy Đạp Chân (ở giữa), 🏃 Máy Chạy Bộ (bên phải) — tập xong đều nhận +XP & +Xu thưởng!'
+      intro: 'HÊ LÔ ĐỒNG MÔN!! Phòng Gym SGU vừa nhập đủ 5 dàn máy tập thực tế: 🏋️ Giàn Đẩy Tạ Nằm (Bench Press), 🦵 Máy Đạp Đùi 45° (Leg Press), 🚴 Xe Đạp Tập Chân (Spin Bike), 💪 Giàn Kéo Xô Cáp (Lat Pulldown) & 🏃 Máy Chạy Bộ Điện! Tất cả đều dễ làm quen lúc đầu rồi tăng dần độ khó — tập xong nhận +XP & +Xu!'
     }
   ],
   structures: [],
   story: {
     chapter: '🏋️ Phòng Tập Gym SGU',
-    crisis: 'Thử sức với 3 dàn máy tập 16-bit: Đẩy Tạ (Bench Press), Đạp Chân (Leg Cycle) và Máy Chạy Bộ (Treadmill) để rèn thể lực nhận Xu & XP!',
+    crisis: 'Trải nghiệm 5 dàn máy tập thực tế (Đẩy Tạ, Đạp Đùi 45°, Đạp Xe, Kéo Xô Cáp & Chạy Bộ) hỗ trợ cả PC lẫn Điện Thoại!',
     whyWild: '', whyBoss: ''
   }
 };
@@ -35171,12 +35300,12 @@ function drawGymInteriorRoom(ctx, z, cols, rows, ox, oy, tickNow) {
       ctx.fillStyle = '#e0f2fe'; ctx.fillRect(sx + 4, sy + 6, 8, TILE - 16);
       ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx, sy + TILE - 4, TILE, 3);
     } else if (ch === 'R') {
-      if (r === 10 && (c === 8 || c === 9)) {
+      if (r === rows - 2 && (c === 9 || c === 10)) {
         // Entrance red rug
         ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 8);
         ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(sx + 4, sy + 6, TILE - 8, TILE - 12);
       } else {
-        // Dumbbell rack on left wall
+        // Multi-tier Olympic Dumbbell Rack
         ctx.fillStyle = O; ctx.fillRect(sx + 3, sy + 3, 26, 26);
         ctx.fillStyle = '#334155'; ctx.fillRect(sx + 5, sy + 5, 22, 22);
         [9, 17, 23].forEach(dy => {
@@ -35185,7 +35314,6 @@ function drawGymInteriorRoom(ctx, z, cols, rows, ox, oy, tickNow) {
         });
       }
     } else if (ch === 'D') {
-      // Cold water cooler dispenser
       ctx.fillStyle = O; ctx.fillRect(sx + 6, sy + 2, 20, 28);
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 8, sy + 12, 16, 16);
       ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 9, sy + 4, 14, 9);
@@ -35193,38 +35321,61 @@ function drawGymInteriorRoom(ctx, z, cols, rows, ox, oy, tickNow) {
       ctx.fillStyle = '#ef4444'; ctx.fillRect(sx + 11, sy + 16, 4, 3);
       ctx.fillStyle = '#2563eb'; ctx.fillRect(sx + 17, sy + 16, 4, 3);
     } else if (ch === 'G') {
-      // 🏋️ BENCH PRESS MACHINE (Đẩy Tạ)
+      // 🏋️ REALISTIC OLYMPIC BENCH PRESS RACK
       ctx.fillStyle = 'rgba(239,68,68,0.18)'; ctx.fillRect(sx - 2, sy - 2, TILE + 4, TILE + 4);
-      ctx.fillStyle = O; ctx.fillRect(sx + 8, sy + 3, 16, 27);
-      ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 10, sy + 5, 12, 23); // red padded bench
-      ctx.fillStyle = '#ef4444'; ctx.fillRect(sx + 11, sy + 6, 10, 8);
-      // Chrome upright stands & barbell across top!
-      const liftY = Math.round(Math.sin(tickNow * 0.1 + c) * 1.5);
-      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(sx + 2, sy + 8 + liftY, 28, 3); // steel bar
-      ctx.fillStyle = O; ctx.fillRect(sx, sy + 4 + liftY, 6, 11); ctx.fillRect(sx + 26, sy + 4 + liftY, 6, 11);
-      ctx.fillStyle = '#f97316'; ctx.fillRect(sx + 1, sy + 5 + liftY, 4, 9); ctx.fillRect(sx + 27, sy + 5 + liftY, 4, 9);
-      ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 5, sy + 6 + liftY, 2, 7); ctx.fillRect(sx + 25, sy + 6 + liftY, 2, 7);
+      ctx.fillStyle = O; ctx.fillRect(sx + 8, sy + 4, 16, 26);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 6, sy + 2, 3, 18); ctx.fillRect(sx + 23, sy + 2, 3, 18); // steel J-hook uprights
+      ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 10, sy + 6, 12, 22);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(sx + 11, sy + 7, 10, 8);
+      const liftY = Math.round(Math.sin(tickNow * 0.08 + c) * 1.2);
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(sx + 1, sy + 7 + liftY, 30, 3); // Olympic bar
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(sx + 1, sy + 3 + liftY, 4, 11); ctx.fillRect(sx + 27, sy + 3 + liftY, 4, 11); // 20kg red bumper plates
+      ctx.fillStyle = '#3b82f6'; ctx.fillRect(sx + 5, sy + 4 + liftY, 3, 9); ctx.fillRect(sx + 24, sy + 4 + liftY, 3, 9);   // 15kg blue plates
+    } else if (ch === 'L') {
+      // 🦵 REALISTIC 45-DEGREE ANGLED LEG PRESS SLED
+      ctx.fillStyle = 'rgba(249,115,22,0.18)'; ctx.fillRect(sx - 2, sy - 2, TILE + 4, TILE + 4);
+      ctx.fillStyle = O; ctx.fillRect(sx + 3, sy + 3, 26, 27);
+      ctx.fillStyle = '#334155'; ctx.fillRect(sx + 5, sy + 5, 22, 23);
+      // Angled twin chrome guide rails
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(sx + 8, sy + 26); ctx.lineTo(sx + 24, sy + 7); ctx.stroke();
+      // Heavy footplate carriage & weight plates
+      ctx.fillStyle = '#f97316'; ctx.fillRect(sx + 14, sy + 5, 13, 10);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 16, sy + 7, 9, 4);
+      // Angled padded backrest seat
+      ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 6, sy + 18, 12, 9);
     } else if (ch === 'K') {
-      // 🚴 LEG CYCLE / STATIONARY BIKE (Đạp Chân)
+      // 🚴 REALISTIC SPIN BIKE (Curved frame + weighted front flywheel + LED monitor)
       ctx.fillStyle = 'rgba(56,189,248,0.18)'; ctx.fillRect(sx - 2, sy - 2, TILE + 4, TILE + 4);
       ctx.fillStyle = O; ctx.fillRect(sx + 5, sy + 4, 22, 25);
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 7, sy + 23, 18, 4); // base bar
-      ctx.fillStyle = '#0284c7'; ctx.fillRect(sx + 16, sy + 8, 9, 14); // flywheel casing
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 7, sy + 23, 18, 4);
+      ctx.fillStyle = '#0284c7'; ctx.fillRect(sx + 16, sy + 8, 9, 14);
       ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 18, sy + 10, 5, 10);
-      // Spinning pedal gleam
       const sp = (Math.floor(tickNow / 8) % 2 === 0);
       ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 19, sp ? sy + 11 : sy + 16, 3, 3);
-      // Saddle + handlebar + LED screen
       ctx.fillStyle = '#f43f5e'; ctx.fillRect(sx + 7, sy + 13, 8, 4);
       ctx.fillStyle = '#94a3b8'; ctx.fillRect(sx + 10, sy + 17, 3, 6);
       ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 17, sy + 4, 7, 4);
+    } else if (ch === 'P') {
+      // 💪 REALISTIC CABLE LAT PULLDOWN TOWER (Tall weight stack + pulley + overhead bar)
+      ctx.fillStyle = 'rgba(168,85,247,0.18)'; ctx.fillRect(sx - 2, sy - 2, TILE + 4, TILE + 4);
+      ctx.fillStyle = O; ctx.fillRect(sx + 5, sy + 1, 22, 29);
+      ctx.fillStyle = '#475569'; ctx.fillRect(sx + 7, sy + 3, 18, 25);
+      // Black iron weight stack bricks!
+      for (let wy = 7; wy <= 19; wy += 4) {
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 9, sy + wy, 14, 3);
+        ctx.fillStyle = '#a855f7'; ctx.fillRect(sx + 14, sy + wy, 4, 2);
+      }
+      // Top pulley bar & red seat pad
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(sx + 4, sy + 3, 24, 3);
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(sx + 10, sy + 23, 12, 5);
     } else if (ch === 'T') {
-      // 🏃 TREADMILL (Máy Chạy Bộ)
+      // 🏃 REALISTIC MOTORIZED TREADMILL
       ctx.fillStyle = 'rgba(74,222,128,0.18)'; ctx.fillRect(sx - 2, sy - 2, TILE + 4, TILE + 4);
       ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 2, 24, 28);
-      ctx.fillStyle = '#475569'; ctx.fillRect(sx + 6, sy + 4, 20, 7); // front LED console
-      ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 9, sy + 5, 14, 4); // live screen
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 8, sy + 11, 16, 17); // moving belt
+      ctx.fillStyle = '#475569'; ctx.fillRect(sx + 6, sy + 4, 20, 7);
+      ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 9, sy + 5, 14, 4);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 8, sy + 11, 16, 17);
       const beltOff = Math.floor(tickNow / 4) % 6;
       ctx.fillStyle = '#334155';
       for (let by = 12 + beltOff; by < 27; by += 6) ctx.fillRect(sx + 9, sy + by, 14, 2);
@@ -35238,11 +35389,13 @@ function drawGymInteriorRoom(ctx, z, cols, rows, ox, oy, tickNow) {
   }
 
   if (typeof drawNameplate === 'function') {
-    drawNameplate(9 * TILE - ox, 1 * TILE - oy + 11, '🏋️ PHÒNG TẬP GYM SGU • FITNESS 16-BIT', 'rgba(15,23,42,0.95)', '#facc15');
-    drawNameplate(5 * TILE - ox, 3 * TILE - oy - 5, '🏋️ ĐẨY TẠ', 'rgba(185,28,28,0.92)', '#fef08a');
-    drawNameplate(11 * TILE - ox, 3 * TILE - oy - 5, '🚴 ĐẠP CHÂN', 'rgba(2,132,199,0.92)', '#fef08a');
-    drawNameplate(15.5 * TILE - ox, 3 * TILE - oy - 5, '🏃 CHẠY BỘ', 'rgba(21,128,61,0.92)', '#fef08a');
-    drawNameplate(9 * TILE - ox, 11 * TILE - oy - 4, '🚪 Ra TP SGU', 'rgba(21,128,61,0.92)', '#fef08a');
+    drawNameplate(10 * TILE - ox, 1 * TILE - oy + 11, '🏋️ PHÒNG TẬP GYM SGU • 5 DÀN MÁY THỰC TẾ', 'rgba(15,23,42,0.95)', '#facc15');
+    drawNameplate(3.5 * TILE - ox, 3 * TILE - oy - 5, '🏋️ ĐẨY TẠ', 'rgba(185,28,28,0.92)', '#fef08a');
+    drawNameplate(7.5 * TILE - ox, 3 * TILE - oy - 5, '🦵 ĐẠP ĐÙI', 'rgba(194,65,12,0.92)', '#fef08a');
+    drawNameplate(11.5 * TILE - ox, 3 * TILE - oy - 5, '🚴 ĐẠP XE', 'rgba(2,132,199,0.92)', '#fef08a');
+    drawNameplate(15.5 * TILE - ox, 3 * TILE - oy - 5, '💪 KÉO XÔ', 'rgba(126,34,206,0.92)', '#fef08a');
+    drawNameplate(18.5 * TILE - ox, 3 * TILE - oy - 5, '🏃 CHẠY BỘ', 'rgba(21,128,61,0.92)', '#fef08a');
+    drawNameplate(10 * TILE - ox, 12 * TILE - oy - 4, '🚪 Ra TP SGU', 'rgba(21,128,61,0.92)', '#fef08a');
   }
 }
 
@@ -35345,11 +35498,25 @@ window.openGymWorkoutGame = function (kind) {
       hint: 'Luân phiên nhấn [A / ←] (Chân Trái) và [D / →] (Chân Phải) hoặc chạm 2 nút bên dưới để bứt tốc vòng đạp!'
     },
     treadmill: {
-      title: '🏃 MÁY CHẠY BỘ (TREADMILL) • GYM SGU',
+      title: '🏃 MÁY CHẠY BỘ ĐIỆN (TREADMILL) • GYM SGU',
       badge: 'CHẠY BỘ',
       accent: '#4ade80',
       unit: 'MÉT',
-      hint: 'Nhấn [Space / ↑] hoặc nút [🏃 NHẢY / BỨT TỐC] để nhảy qua tạ lăn & giữ nhịp chạy trên băng chuyền!'
+      hint: 'Chạm màn hình / nút [🏃 NHẢY] hoặc [Space / ↑] nhảy qua tạ lăn! Tốc độ tăng dần từ 1.0x → 2.4x!'
+    },
+    legpress: {
+      title: '🦵 MÁY ĐẠP ĐÙI 45° (LEG PRESS) • GYM SGU',
+      badge: 'ĐẠP ĐÙI',
+      accent: '#f97316',
+      unit: 'REPS',
+      hint: 'Bấm [🦵 ĐẠP MẠNH!] hoặc [Space] đúng lúc con trỏ chạy vào VÙNG XANH! Dễ ở những rep đầu, nhanh dần về sau!'
+    },
+    pulldown: {
+      title: '💪 GIÀN KÉO XÔ CÁP (LAT PULLDOWN) • GYM SGU',
+      badge: 'KÉO XÔ',
+      accent: '#a855f7',
+      unit: 'REPS',
+      hint: 'GIỮ nút [💪 GIỮ KÉO XÔ] hoặc [Space] kéo thanh cáp chạm đỉnh vùng tím rồi THẢ RA để ăn 1 Rep! Tăng tốc dần theo mức tạ!'
     }
   }[kind] || null;
   if (!meta) return;
@@ -35428,13 +35595,53 @@ window.openGymWorkoutGame = function (kind) {
   let obsTimer = 45;
   let stumbleTick = 0;
 
+  // 4. Leg Press (rhythm green-zone push: starts slow & wide -> gets faster & narrower!)
+  let lpCursor = 50, lpDir = 1, lpPushAnim = 0, lpWeight = 80;
+  // 5. Lat Pulldown (hold to pull stack up into target zone & release cleanly!)
+  let pdProg = 0, pdHolding = false, pdWeight = 35, pdTargetMin = 72;
+
   const updateHudNums = () => {
     if (scoreEl) scoreEl.textContent = `${score} ${meta.unit}`;
     if (timeEl) timeEl.textContent = `${timeLeft}s`;
     if (subValEl) {
       if (kind === 'bench') subValEl.textContent = `${weightKg} kg`;
+      else if (kind === 'legpress') subValEl.textContent = `${lpWeight} kg`;
+      else if (kind === 'pulldown') subValEl.textContent = `${pdWeight} kg`;
       else if (kind === 'cycle') subValEl.textContent = `${Math.round(rpm)} RPM`;
       else subValEl.textContent = `${speedMult.toFixed(1)}x`;
+    }
+  };
+
+  const triggerLegPress = () => {
+    if (!running) return;
+    const halfZone = Math.max(11, 24 - score * 0.9); // Easy wide 48% zone -> tighter 22% zone!
+    if (Math.abs(lpCursor - 50) <= halfZone) {
+      score++;
+      lpWeight = Math.min(260, 80 + score * 10);
+      lpPushAnim = 14;
+      if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+      spawnBurst(215, 76, '#4ade80', 12);
+    } else {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      spawnBurst(215, 110, '#ef4444', 6);
+    }
+    updateHudNums();
+  };
+
+  const releasePulldown = () => {
+    if (!running || !pdHolding) return;
+    pdHolding = false;
+    if (pdProg >= pdTargetMin && pdProg <= 98) {
+      score++;
+      pdWeight = Math.min(130, 35 + score * 5);
+      pdTargetMin = Math.min(82, 70 + score * 0.8);
+      if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+      spawnBurst(190, 96, '#c084fc', 12);
+      pdProg = 0;
+      updateHudNums();
+    } else if (pdProg > 25) {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      pdProg = Math.max(0, pdProg - 35);
     }
   };
 
@@ -35496,12 +35703,25 @@ window.openGymWorkoutGame = function (kind) {
 
   if (ctrlEl) {
     if (kind === 'bench') {
-      ctrlEl.innerHTML = `<button type="button" id="gym-btn-push" class="arc-px-btn start" style="min-width:210px;font-size:0.92rem;">💪 ĐẨY TẠ LÊN! [SPACE]</button>`;
+      ctrlEl.innerHTML = `<button type="button" id="gym-btn-push" class="arc-px-btn start" style="min-width:220px;min-height:46px;font-size:0.94rem;touch-action:none;">💪 ĐẨY TẠ LÊN! [SPACE]</button>`;
       bindFastTap(document.getElementById('gym-btn-push'), triggerBenchPush);
+      cv.addEventListener('pointerdown', (e) => { e.preventDefault(); triggerBenchPush(); });
+    } else if (kind === 'legpress') {
+      ctrlEl.innerHTML = `<button type="button" id="gym-btn-lp" class="arc-px-btn start" style="min-width:220px;min-height:46px;font-size:0.94rem;touch-action:none;">🦵 ĐẠP ĐÙI MẠNH! [SPACE]</button>`;
+      bindFastTap(document.getElementById('gym-btn-lp'), triggerLegPress);
+      cv.addEventListener('pointerdown', (e) => { e.preventDefault(); triggerLegPress(); });
+    } else if (kind === 'pulldown') {
+      ctrlEl.innerHTML = `<button type="button" id="gym-btn-pd" class="arc-px-btn purple" style="min-width:240px;min-height:46px;font-size:0.94rem;touch-action:none;">💪 GIỮ KÉO XÔ → THẢ RA! [SPACE]</button>`;
+      const bPd = document.getElementById('gym-btn-pd');
+      const pdDown = (e) => { e.preventDefault(); if (running) pdHolding = true; };
+      bPd.addEventListener('pointerdown', pdDown);
+      cv.addEventListener('pointerdown', pdDown);
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => bPd.addEventListener(ev, releasePulldown));
+      window.addEventListener('pointerup', releasePulldown);
     } else if (kind === 'cycle') {
       ctrlEl.innerHTML = `
-        <button type="button" id="gym-btn-l" class="arc-px-btn lb" style="min-width:140px;font-size:0.88rem;">⬅️ CHÂN TRÁI [A]</button>
-        <button type="button" id="gym-btn-r" class="arc-px-btn start" style="min-width:140px;font-size:0.88rem;">CHÂN PHẢI [D] ➡️</button>
+        <button type="button" id="gym-btn-l" class="arc-px-btn lb" style="min-width:144px;min-height:46px;font-size:0.88rem;touch-action:none;">⬅️ CHÂN TRÁI [A]</button>
+        <button type="button" id="gym-btn-r" class="arc-px-btn start" style="min-width:144px;min-height:46px;font-size:0.88rem;touch-action:none;">CHÂN PHẢI [D] ➡️</button>
       `;
       btnL = document.getElementById('gym-btn-l');
       btnR = document.getElementById('gym-btn-r');
@@ -35509,8 +35729,9 @@ window.openGymWorkoutGame = function (kind) {
       bindFastTap(btnR, () => triggerCycleFoot('R'));
       refreshCycleBtns();
     } else {
-      ctrlEl.innerHTML = `<button type="button" id="gym-btn-jump" class="arc-px-btn mint" style="min-width:210px;font-size:0.92rem;">🏃 NHẢY QUA TẠ! [SPACE]</button>`;
+      ctrlEl.innerHTML = `<button type="button" id="gym-btn-jump" class="arc-px-btn mint" style="min-width:220px;min-height:46px;font-size:0.94rem;touch-action:none;">🏃 NHẢY QUA TẠ! [SPACE]</button>`;
       bindFastTap(document.getElementById('gym-btn-jump'), triggerTreadmillJump);
+      cv.addEventListener('pointerdown', (e) => { e.preventDefault(); triggerTreadmillJump(); });
     }
   }
 
@@ -35518,6 +35739,10 @@ window.openGymWorkoutGame = function (kind) {
     if (!running) return;
     if (kind === 'bench' && (e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowUp' || e.code === 'KeyW')) {
       e.preventDefault(); triggerBenchPush();
+    } else if (kind === 'legpress' && (e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowUp' || e.code === 'KeyW')) {
+      e.preventDefault(); triggerLegPress();
+    } else if (kind === 'pulldown' && (e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowDown' || e.code === 'KeyS')) {
+      e.preventDefault(); pdHolding = true;
     } else if (kind === 'cycle') {
       if (e.code === 'KeyA' || e.code === 'ArrowLeft') { e.preventDefault(); triggerCycleFoot('L'); }
       else if (e.code === 'KeyD' || e.code === 'ArrowRight') { e.preventDefault(); triggerCycleFoot('R'); }
@@ -35525,13 +35750,19 @@ window.openGymWorkoutGame = function (kind) {
       e.preventDefault(); triggerTreadmillJump();
     }
   };
+  const onGymKeyUp = (e) => {
+    if (kind === 'pulldown' && (e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowDown' || e.code === 'KeyS')) releasePulldown();
+  };
   window.addEventListener('keydown', onGymKey);
+  window.addEventListener('keyup', onGymKeyUp);
 
   const cleanupGym = () => {
     running = false;
     clearInterval(timerId); timerId = null;
     cancelAnimationFrame(rafId); rafId = null;
     window.removeEventListener('keydown', onGymKey);
+    window.removeEventListener('keyup', onGymKeyUp);
+    window.removeEventListener('pointerup', releasePulldown);
   };
   window._discoKeyCleanup = cleanupGym;
 
@@ -35546,10 +35777,13 @@ window.openGymWorkoutGame = function (kind) {
       }
       if (hiEl) hiEl.textContent = String(save.parkRecords[gameKey] || score);
     }
-    const perfRatio = kind === 'bench' ? (score / 18) : (kind === 'cycle' ? (score / 55) : (score / 220));
+    const perfRatio = kind === 'bench' ? (score / 18) : (kind === 'cycle' ? (score / 55) : (kind === 'treadmill' ? (score / 220) : (score / 14)));
     const xpGain = Math.max(12, Math.min(48, Math.round(12 + perfRatio * 34)));
     const coinGain = Math.max(6, Math.min(30, Math.round(6 + perfRatio * 22)));
-    const rewardLabel = kind === 'bench' ? `Đẩy Tạ (${score} reps • ${weightKg}kg)` : (kind === 'cycle' ? `Đạp Chân (${score} vòng)` : `Chạy Bộ (${score}m)`);
+    const rewardLabel = kind === 'bench' ? `Đẩy Tạ (${score} reps • ${weightKg}kg)`
+      : (kind === 'legpress' ? `Đạp Đùi 45° (${score} reps • ${lpWeight}kg)`
+      : (kind === 'pulldown' ? `Kéo Xô Cáp (${score} reps • ${pdWeight}kg)`
+      : (kind === 'cycle' ? `Đạp Xe (${score} vòng)` : `Chạy Bộ (${score}m)`)));
     if (typeof window.awardParkXp === 'function') {
       window.awardParkXp(xpGain, rewardLabel, false, coinGain);
     }
@@ -35632,6 +35866,69 @@ window.openGymWorkoutGame = function (kind) {
       }
       g.fillStyle = '#fef08a'; g.font = 'bold 12px Consolas'; g.textAlign = 'center';
       g.fillText(`${weightKg} KG`, 190, 32);
+    } else if (kind === 'legpress') {
+      // Progressive Easy->Hard timing speed!
+      if (running) {
+        const lpSpd = Math.min(3.4, 1.15 + score * 0.16);
+        lpCursor += lpDir * lpSpd;
+        if (lpCursor >= 96) { lpCursor = 96; lpDir = -1; }
+        if (lpCursor <= 4)  { lpCursor = 4;  lpDir = 1; }
+        if (lpPushAnim > 0) lpPushAnim--;
+      }
+      // 45-degree angled Leg Press machine!
+      const sledOff = lpPushAnim > 0 ? 18 : 0;
+      g.strokeStyle = '#94a3b8'; g.lineWidth = 6;
+      g.beginPath(); g.moveTo(130, 152); g.lineTo(270, 56); g.stroke();
+      // Backrest & athlete seated pushing sled up!
+      g.fillStyle = '#b91c1c'; g.fillRect(102, 118, 46, 20);
+      g.fillStyle = '#fde0c4'; g.fillRect(106, 94, 20, 20);
+      g.fillStyle = '#2563eb'; g.fillRect(126, 108, 34, 18);
+      g.fillStyle = '#0f172a'; g.fillRect(156, 94 - Math.round(sledOff * 0.5), 44 + sledOff, 12);
+      // Heavy weight sled on angled rails
+      const sx = 200 + sledOff, sy = 76 - Math.round(sledOff * 0.7);
+      g.fillStyle = '#f97316'; g.fillRect(sx, sy, 36, 26);
+      g.fillStyle = '#facc15'; g.fillRect(sx + 6, sy + 5, 24, 14);
+      g.fillStyle = '#fef08a'; g.font = 'bold 11px Consolas'; g.textAlign = 'center';
+      g.fillText(`${lpWeight} KG`, 190, 28);
+      // Timing Rhythm Meter at bottom (Wide green zone starts easy -> narrows smoothly!)
+      const halfZone = Math.max(11, 24 - score * 0.9);
+      g.fillStyle = '#020617'; g.fillRect(46, 166, 288, 22);
+      g.fillStyle = '#1e293b'; g.fillRect(50, 170, 280, 14);
+      const gzX = 50 + ((50 - halfZone) / 100) * 280;
+      const gzW = ((halfZone * 2) / 100) * 280;
+      g.fillStyle = '#22c55e'; g.fillRect(Math.round(gzX), 170, Math.round(gzW), 14);
+      const curX = 50 + (lpCursor / 100) * 280;
+      g.fillStyle = '#fef08a'; g.fillRect(Math.round(curX) - 3, 164, 6, 26);
+    } else if (kind === 'pulldown') {
+      // Progressive Hold & Release Lat Pulldown!
+      if (running) {
+        const pullSpd = Math.min(3.0, 1.35 + score * 0.12);
+        if (pdHolding) pdProg = Math.min(100, pdProg + pullSpd);
+        else pdProg = Math.max(0, pdProg - 1.6);
+      }
+      // Tall steel cable tower + iron weight stack rising as you pull bar down!
+      g.fillStyle = '#475569'; g.fillRect(154, 24, 72, 142);
+      g.fillStyle = '#1e293b'; g.fillRect(160, 30, 60, 130);
+      const stackLift = Math.round((pdProg / 100) * 56);
+      for (let i = 0; i < 6; i++) {
+        g.fillStyle = '#0f172a'; g.fillRect(168, 132 - i * 8 - stackLift, 44, 6);
+        g.fillStyle = '#a855f7'; g.fillRect(184, 133 - i * 8 - stackLift, 12, 3);
+      }
+      // Hanging lat bar pulling down
+      const barY = 34 + Math.round((pdProg / 100) * 68);
+      g.fillStyle = '#cbd5e1'; g.fillRect(189, 24, 2, barY - 24);
+      g.fillStyle = '#e2e8f0'; g.fillRect(138, barY, 104, 5);
+      // Right vertical target zone gauge
+      g.fillStyle = '#020617'; g.fillRect(326, 24, 26, 144);
+      g.fillStyle = '#1e293b'; g.fillRect(329, 27, 20, 138);
+      const tTop = 27 + Math.round(((100 - 98) / 100) * 138);
+      const tBot = 27 + Math.round(((100 - pdTargetMin) / 100) * 138);
+      g.fillStyle = 'rgba(168, 85, 247, 0.55)'; g.fillRect(329, tTop, 20, tBot - tTop);
+      const fillH = Math.round((pdProg / 100) * 138);
+      g.fillStyle = (pdProg >= pdTargetMin && pdProg <= 98) ? '#4ade80' : '#c084fc';
+      g.fillRect(329, 165 - fillH, 20, fillH);
+      g.fillStyle = '#fef08a'; g.font = 'bold 11px Consolas'; g.textAlign = 'center';
+      g.fillText(`${pdWeight} KG`, 190, 20);
     } else if (kind === 'cycle') {
       if (running) {
         rpm = Math.max(0, rpm * 0.985 - 0.15);
@@ -38821,6 +39118,545 @@ function renderCityFishingShop() {
 
   bodyEl.innerHTML = tabsHtml + html;
 }
+
+// ============================================================================
+// 🏬 SGU CITY BESPOKE INTERIOR ROOMS ENGINE (v0.20.0 — ZONES 81..85)
+// Every enclosed shop/office in SGU City has its OWN enterable interior room,
+// proportional floor size (Supermarket 24x16 >> Forge 16x12), custom 16-bit
+// showcases, NPC at counter, minimap & exit mat back to SGU City (Zone 89)!
+//  - Zone 85: 🪑 Siêu Thị Nội & Ngoại Thất SGU (24x16 — Huge Showroom!)
+//  - Zone 84: ⚒️ Lò Rèn & Tiệm Công Cụ Nông Trại (16x12 — Warm Blacksmith Forge)
+//  - Zone 83: 🏛️ Sàn Bất Động Sản & Xây Dựng SGU (20x14 — Villa Scale Model Hall)
+//  - Zone 82: 🗺️ Sở Địa Chính & Quy Hoạch SGU (18x12 — Land Survey Map Hall)
+//  - Zone 81: 🎣 Tiệm Dụng Cụ Câu & Chợ Cá SGU (18x12 — Dockside Fish Aquarium Shop)
+// ============================================================================
+
+const SGU_FURN_SHOP_ROOM_TEMPLATE = {
+  id: 85,
+  code: 'FURN MALL',
+  name: '🪑 Siêu Thị Nội & Ngoại Thất SGU • Showroom 24×16',
+  badgeName: '🪑 Siêu Thị Nội Thất',
+  isIndoor: true,
+  isFurnShopRoom: true,
+  biome: 'indoor',
+  particle: 'none',
+  spawn: { x: 11, y: 13 },
+  map: [
+    'WWWWWWWWWWWWWWWWWWWWWWWW',
+    'WW.VVV.WW.MMMM.WW.VVV.WW',
+    'WP.......CCCCCC.......PW',
+    'W......................W',
+    'W..1..2..3....4..5..6..W',
+    'W......................W',
+    'W......................W',
+    'W..7..8..9....A..B..D..W',
+    'W......................W',
+    'W......................W',
+    'W..G..H..I....J..K..L..W',
+    'W......................W',
+    'W......................W',
+    'W......................W',
+    'WP.........RR.........PW',
+    'WWWWWWWWWWWEEWWWWWWWWWWW'
+  ],
+  warps: [
+    { x: 11, y: 15, toZone: 89, toX: 7, toY: 8, toDir: 'down', label: 'Ra Thành Phố SGU' },
+    { x: 12, y: 15, toZone: 89, toX: 7, toY: 8, toDir: 'down', label: 'Ra Thành Phố SGU' }
+  ],
+  npcs: [
+    {
+      id: 'npc_city_furn', name: 'Kiến Trúc Sư An', x: 11, y: 3, cityShopKind: 'furniture',
+      spriteCfg: { hair: '#1e293b', skin: '#fde68a', coat: '#6366f1', trim: '#facc15', pants: '#0f172a', hat: 'none', glasses: 'round' },
+      intro: 'Chào mừng tới Siêu Thị Nội & Ngoại Thất SGU rộng 24×16! Bên trái trưng bày Nội Thất (Giường, Sofa, TV, PC, Piano...), bên phải trưng bày Ngoại Thất (Hồ Cá Koi, Anh Đào, BBQ, Đài Phun Nước...) — chạm bất kỳ bục nào hoặc quầy thu ngân để mua ngay!',
+      knowledgeTitle: '🪑 Hướng Dẫn Mua & Trang Trí Nhà',
+      knowledgeHtml: '• <strong>Cánh Trái:</strong> Nội Thất (Zone 91) • <strong>Cánh Phải:</strong> Ngoại Thất (Zone 90).<br>• Chạm vào bất kỳ bục trưng bày nào để mở ngay danh mục tương ứng!'
+    }
+  ],
+  structures: [],
+  story: {
+    chapter: '🪑 Siêu Thị Nội & Ngoại Thất SGU',
+    crisis: 'Tham quan 2 phân khu trưng bày Nội Thất & Ngoại Thất 16-bit cỡ lớn, bấm vào bất kỳ bục trưng bày nào hoặc Kiến Trúc Sư An để mua sắm!',
+    whyWild: '', whyBoss: ''
+  }
+};
+
+const SGU_TOOL_SHOP_ROOM_TEMPLATE = {
+  id: 84,
+  code: 'TOOL FORGE',
+  name: '⚒️ Lò Rèn & Tiệm Công Cụ SGU',
+  badgeName: '⚒️ Tiệm Công Cụ',
+  isIndoor: true,
+  isToolShopRoom: true,
+  biome: 'indoor',
+  particle: 'none',
+  spawn: { x: 7, y: 9 },
+  map: [
+    'WWWWWWWWWWWWWWWW',
+    'WW.FF.MMMM.FF.WW',
+    'W..AA.CCCC.QQ..W',
+    'W..............W',
+    'W..1..2..3..4..W',
+    'W..............W',
+    'W..............W',
+    'W..B........B..W',
+    'W..............W',
+    'W..............W',
+    'W......RR......W',
+    'WWWWWWWEEWWWWWWW'
+  ],
+  warps: [
+    { x: 7, y: 11, toZone: 89, toX: 25, toY: 8, toDir: 'down', label: 'Ra Thành Phố SGU' },
+    { x: 8, y: 11, toZone: 89, toX: 25, toY: 8, toDir: 'down', label: 'Ra Thành Phố SGU' }
+  ],
+  npcs: [
+    {
+      id: 'npc_city_tool', name: 'Thợ Rèn Minh', x: 7, y: 3, cityShopKind: 'tools',
+      spriteCfg: { hair: '#7c2d12', skin: '#fdba74', coat: '#ea580c', trim: '#cbd5e1', pants: '#1e293b', hat: 'none', glasses: 'none' },
+      intro: 'Chào mừng tới Lò Rèn Công Cụ SGU! Trên kệ trưng bày có đủ Cuốc Gỗ, Bình Tưới Nước, Cuốc Sắt 3 ô & Cuốc Hoàng Kim 3×3 — chạm kệ hàng hoặc nói chuyện với mình để nâng cấp ngay!',
+      knowledgeTitle: '⚒️ Bảng Nâng Cấp Công Cụ Nông Trại',
+      knowledgeHtml: '• <strong>💧 Bình Tưới (80 Xu):</strong> Lúa chín nhanh gấp 2!<br>• <strong>⚒️ Cuốc Sắt (180 Xu):</strong> 3 ô ngang • <strong>✨ Cuốc Hoàng Kim (450 Xu):</strong> 3×3 ô &amp; thưởng lúa vàng!'
+    }
+  ],
+  structures: [],
+  story: {
+    chapter: '⚒️ Lò Rèn & Tiệm Công Cụ SGU',
+    crisis: 'Ghé lò rèn đỏ lửa nâng cấp Bình Tưới, Cuốc Sắt & Cuốc Hoàng Kim cùng Thợ Rèn Minh!',
+    whyWild: '', whyBoss: ''
+  }
+};
+
+const SGU_ESTATE_OFFICE_ROOM_TEMPLATE = {
+  id: 83,
+  code: 'ESTATE HQ',
+  name: '🏛️ Sàn Bất Động Sản & Xây Dựng SGU',
+  badgeName: '🏛️ Bất Động Sản',
+  isIndoor: true,
+  isEstateOfficeRoom: true,
+  biome: 'indoor',
+  particle: 'none',
+  spawn: { x: 9, y: 11 },
+  map: [
+    'WWWWWWWWWWWWWWWWWWWW',
+    'WW.VV.MM.SS.MM.VV.WW',
+    'WP.....CCCCCC.....PW',
+    'W..................W',
+    'W...1..........2...W',
+    'W..................W',
+    'W.......BBBB.......W',
+    'W.......BBBB.......W',
+    'W..................W',
+    'W...3..........4...W',
+    'W..................W',
+    'W..................W',
+    'WP.......RR.......PW',
+    'WWWWWWWWWEEWWWWWWWWW'
+  ],
+  warps: [
+    { x: 9,  y: 13, toZone: 89, toX: 48, toY: 8, toDir: 'down', label: 'Ra Thành Phố SGU' },
+    { x: 10, y: 13, toZone: 89, toX: 48, toY: 8, toDir: 'down', label: 'Ra Thành Phố SGU' }
+  ],
+  npcs: [
+    {
+      id: 'npc_city_estate', name: 'Thầu Xây Dựng Phát', x: 9, y: 3, cityShopKind: 'estate',
+      spriteCfg: { hair: '#0f172a', skin: '#fde0c4', coat: '#d97706', trim: '#fef08a', pants: '#1e293b', hat: 'cap', glasses: 'none' },
+      intro: 'Chào mừng tới Sảnh Bất Động Sản SGU! Giữa phòng là Sa Bàn Biệt Thự 4 cấp, 4 góc là bảng chọn Sơn Mái/Tường, Mở Phòng Ngủ/Tắm/Bếp/Game và Nhà Cho Pet — chạm bất kỳ khu nào để thi công ngay!',
+      knowledgeTitle: '🏰 Dịch Vụ Xây Dựng & Biệt Thự SGU',
+      knowledgeHtml: '• Nâng cấp <strong>4 cấp Nhà &amp; Biệt Thự</strong> (ngoại thất &amp; nội thất đều to rộng hơn!).<br>• Đổi 8 màu mái, 6 màu tường, mở 4 phòng chức năng &amp; xây Nhà Cho Pet!'
+    }
+  ],
+  structures: [],
+  story: {
+    chapter: '🏛️ Sàn Bất Động Sản SGU',
+    crisis: 'Xem Sa Bàn Biệt Thự giữa sảnh hoặc gặp Thầu Xây Dựng Phát để nâng cấp nhà, đổi màu mái, mở phòng & xây nhà Pet!',
+    whyWild: '', whyBoss: ''
+  }
+};
+
+const SGU_LAND_OFFICE_ROOM_TEMPLATE = {
+  id: 82,
+  code: 'LAND DEPT',
+  name: '🗺️ Sở Địa Chính & Quy Hoạch Đất SGU',
+  badgeName: '🗺️ Sở Địa Chính',
+  isIndoor: true,
+  isLandOfficeRoom: true,
+  biome: 'indoor',
+  particle: 'none',
+  spawn: { x: 8, y: 9 },
+  map: [
+    'WWWWWWWWWWWWWWWWWW',
+    'WW.VV.MMMMMM.VV.WW',
+    'WF....CCCCCC....FW',
+    'W................W',
+    'W................W',
+    'W.....TTTTTT.....W',
+    'W.....TTTTTT.....W',
+    'W................W',
+    'W..F..........F..W',
+    'W................W',
+    'WP......RR......PW',
+    'WWWWWWWWEEWWWWWWWW'
+  ],
+  warps: [
+    { x: 8, y: 11, toZone: 89, toX: 48, toY: 27, toDir: 'down', label: 'Ra Thành Phố SGU' },
+    { x: 9, y: 11, toZone: 89, toX: 48, toY: 27, toDir: 'down', label: 'Ra Thành Phố SGU' }
+  ],
+  npcs: [
+    {
+      id: 'npc_city_land', name: 'Kỹ Sư Địa Chính Lan', x: 8, y: 3, cityShopKind: 'land',
+      spriteCfg: { hair: '#581c87', skin: '#fde68a', coat: '#0284c7', trim: '#7dd3fc', pants: '#0f172a', hat: 'none', glasses: 'round' },
+      intro: 'Chào mừng tới Sở Địa Chính SGU! Bàn Bản Đồ Quy Hoạch 4 Hướng giữa phòng cho phép bạn chọn mở rộng Khu Vườn Nhà Tôi theo hướng Bắc, Nam, Đông hoặc Tây (+4 ô/lần, tối đa 40×34 ô)!',
+      knowledgeTitle: '🗺️ Quy Hoạch Mở Rộng Sân Vườn 4 Hướng',
+      knowledgeHtml: '• Chạm <strong>Bàn Bản Đồ Quy Hoạch</strong> giữa phòng hoặc quầy tiếp dân để chọn hướng mở rộng đất!'
+    }
+  ],
+  structures: [],
+  story: {
+    chapter: '🗺️ Sở Địa Chính SGU',
+    crisis: 'Xem Bàn Bản Đồ Quy Hoạch 4 Hướng cùng Kỹ Sư Địa Chính Lan để mở rộng diện tích Khu Vườn Nhà Tôi!',
+    whyWild: '', whyBoss: ''
+  }
+};
+
+const SGU_FISHING_SHOP_ROOM_TEMPLATE = {
+  id: 81,
+  code: 'FISH SHOP',
+  name: '🎣 Tiệm Dụng Cụ Câu & Chợ Cá SGU',
+  badgeName: '🎣 Tiệm Câu Cá',
+  isIndoor: true,
+  isFishingShopRoom: true,
+  biome: 'indoor',
+  particle: 'none',
+  spawn: { x: 8, y: 9 },
+  map: [
+    'WWWWWWWWWWWWWWWWWW',
+    'WW.AA.AA..AA.AA.WW',
+    'W.....CCCCCC.....W',
+    'W................W',
+    'W..1..2....3..4..W',
+    'W................W',
+    'W................W',
+    'W..K..K....B..B..W',
+    'W................W',
+    'W................W',
+    'WP......RR......PW',
+    'WWWWWWWWEEWWWWWWWW'
+  ],
+  warps: [
+    { x: 8, y: 11, toZone: 89, toX: 57, toY: 8, toDir: 'down', label: 'Ra Thành Phố SGU' },
+    { x: 9, y: 11, toZone: 89, toX: 57, toY: 8, toDir: 'down', label: 'Ra Thành Phố SGU' }
+  ],
+  npcs: [
+    {
+      id: 'npc_city_fishing', name: 'Lão Ngư Ông Hải', x: 8, y: 3, cityShopKind: 'fishing',
+      spriteCfg: { hair: '#e2e8f0', skin: '#fed7aa', coat: '#0284c7', trim: '#fef08a', pants: '#0f172a', hat: 'cap', glasses: 'none' },
+      intro: 'Hô hô! Bước vào tiệm câu cá ven hồ của ta nào! Phía trên có bể kính cá bơi, bên trái trưng bày 4 cấp Cần Câu & thùng cân thu mua cá, bên phải là thùng Mồi Câu tươi sống — chạm vào từng quầy hoặc gặp ta để mua bán nhé!',
+      knowledgeTitle: '🎣 Hướng Dẫn Câu Cá Mọi Hồ Nước',
+      knowledgeHtml: '• Mua <strong>🎋 Cần Trúc (30 Xu)</strong> rồi đứng trước bất kỳ hồ nước nào bấm <strong>🎣 Thả Cần</strong>!<br>• Mang cá về đây bán lấy Xu &amp; lấp đầy <strong>📘 Sổ Tay 12 Loài Cá</strong>!'
+    }
+  ],
+  structures: [],
+  story: {
+    chapter: '🎣 Tiệm Dụng Cụ Câu & Chợ Cá SGU',
+    crisis: 'Tham quan bể cá trưng bày, mua 4 cấp Cần Câu, Mồi tươi và bán cá thu về bộn Xu!',
+    whyWild: '', whyBoss: ''
+  }
+};
+
+// ============================================================================
+// CUSTOM 16-BIT INTERIOR RENDERERS FOR ZONES 85, 84, 83, 82, 81
+// ============================================================================
+const _FURN_SHOWCASE_MAP = {
+  '1': 'in_bed', '2': 'in_sofa', '3': 'in_tv',
+  '7': 'in_pc',  '8': 'in_piano','9': 'in_bookshelf',
+  'G': 'in_fridge','H': 'in_table','I': 'in_lamp',
+  '4': 'out_sakura', '5': 'out_pond', '6': 'out_fountain',
+  'A': 'out_bbq',    'B': 'out_picnic','D': 'out_bonsai',
+  'J': 'out_bench',  'K': 'out_lamp',  'L': 'out_mailbox'
+};
+
+window.drawCityShopInteriorRoom = function (ctx, z, cols, rows, ox, oy, tickNow) {
+  const TILE = 32;
+  const O = '#020617';
+  ctx.fillStyle = '#0c111d';
+  ctx.fillRect(0, 0, 768, 480);
+
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
+    if (sx < -TILE || sx > 800 || sy < -TILE || sy > 520) continue;
+
+    // 1. Bespoke floor theme per shop!
+    if (z.isFurnShopRoom) {
+      // Bright marble showroom split: Warm cream (Indoor West) & Mint-stone (Outdoor East)!
+      if (c < 12) ctx.fillStyle = ((r + c) % 2 === 0) ? '#f8fafc' : '#f1f5f9';
+      else ctx.fillStyle = ((r + c) % 2 === 0) ? '#ecfdf5' : '#dcfce7';
+      ctx.fillRect(sx, sy, TILE, TILE);
+      ctx.fillStyle = 'rgba(15,23,42,0.06)'; ctx.fillRect(sx, sy + TILE - 1, TILE, 1);
+    } else if (z.isToolShopRoom) {
+      // Dark forge stone tiles
+      ctx.fillStyle = ((r + c) % 2 === 0) ? '#334155' : '#2b3648';
+      ctx.fillRect(sx, sy, TILE, TILE);
+      ctx.fillStyle = 'rgba(2,6,23,0.22)'; ctx.fillRect(sx, sy + TILE - 1, TILE, 1);
+    } else if (z.isEstateOfficeRoom) {
+      // Luxury marble & royal carpet walkway
+      ctx.fillStyle = (c >= 8 && c <= 11) ? '#991b1b' : (((r + c) % 2 === 0) ? '#fef9c3' : '#fef3c7');
+      ctx.fillRect(sx, sy, TILE, TILE);
+    } else if (z.isLandOfficeRoom) {
+      // Crisp bright civic oak & sky tile
+      ctx.fillStyle = ((r + c) % 2 === 0) ? '#e0f2fe' : '#dbeafe';
+      ctx.fillRect(sx, sy, TILE, TILE);
+    } else if (z.isFishingShopRoom) {
+      // Warm weathered harbor pier wooden planks
+      ctx.fillStyle = (r % 2 === 0) ? '#a16207' : '#854d0e';
+      ctx.fillRect(sx, sy, TILE, TILE);
+      ctx.fillStyle = 'rgba(2,6,23,0.24)'; ctx.fillRect(sx, sy + TILE - 1, TILE, 1);
+    }
+
+    // 2. Walls, Windows, Counters, Rugs & Exit Mats
+    if (ch === 'W') {
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx, sy, TILE, TILE);
+      const wallMid = z.isToolShopRoom ? '#475569' : (z.isEstateOfficeRoom ? '#78350f' : (z.isFishingShopRoom ? '#0e7490' : (z.isLandOfficeRoom ? '#0369a1' : '#312e81')));
+      const wallHi  = z.isToolShopRoom ? '#64748b' : (z.isEstateOfficeRoom ? '#facc15' : (z.isFishingShopRoom ? '#22d3ee' : (z.isLandOfficeRoom ? '#38bdf8' : '#6366f1')));
+      ctx.fillStyle = wallMid; ctx.fillRect(sx + 1, sy + 2, TILE - 2, TILE - 6);
+      ctx.fillStyle = wallHi;  ctx.fillRect(sx, sy + TILE - 5, TILE, 3);
+    } else if (ch === 'V') {
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(sx, sy, TILE, TILE);
+      ctx.fillStyle = '#7dd3fc'; ctx.fillRect(sx + 3, sy + 4, TILE - 6, TILE - 10);
+      ctx.fillStyle = '#e0f2fe'; ctx.fillRect(sx + 5, sy + 6, 8, 8);
+    } else if (ch === 'M') {
+      // Wall display sign/menu board
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx, sy, TILE, TILE);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 1, sy + 4, TILE - 2, 22);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 4, sy + 9, TILE - 8, 3);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 4, sy + 16, TILE - 10, 3);
+    } else if (ch === 'C') {
+      // Reception / Cash Register Counter
+      ctx.fillStyle = O; ctx.fillRect(sx, sy + 3, TILE, TILE - 5);
+      ctx.fillStyle = z.isToolShopRoom ? '#78350f' : (z.isEstateOfficeRoom ? '#92400e' : '#1e3a8a');
+      ctx.fillRect(sx, sy + 10, TILE, TILE - 12);
+      ctx.fillStyle = '#fef08a'; ctx.fillRect(sx, sy + 5, TILE, 6);
+    } else if (ch === 'P') {
+      ctx.fillStyle = O; ctx.fillRect(sx + 8, sy + 16, 16, 14);
+      ctx.fillStyle = '#b45309'; ctx.fillRect(sx + 10, sy + 18, 12, 10);
+      ctx.fillStyle = '#16a34a'; ctx.fillRect(sx + 5, sy + 5, 22, 14);
+      ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 9, sy + 7, 8, 7);
+    } else if (ch === 'R') {
+      ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 8);
+      ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(sx + 4, sy + 6, TILE - 8, TILE - 12);
+    } else if (ch === 'E') {
+      ctx.fillStyle = '#15803d'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 6);
+      ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 4, sy + 6, TILE - 8, TILE - 10);
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9.5px Consolas'; ctx.textAlign = 'center';
+      ctx.fillText('PHỐ', sx + 16, sy + 20);
+    }
+
+    // 3. Unique Shop-Specific Showcase Props!
+    if (z.isFurnShopRoom && _FURN_SHOWCASE_MAP[ch]) {
+      // Glowing showroom pedestal + actual 16-bit furniture model!
+      ctx.fillStyle = 'rgba(99, 102, 241, 0.22)'; ctx.fillRect(sx - 2, sy - 2, TILE + 4, TILE + 4);
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(sx + 1, sy + 24, TILE - 2, 7);
+      if (typeof drawHomeFurniturePixel === 'function') {
+        drawHomeFurniturePixel(ctx, _FURN_SHOWCASE_MAP[ch], sx, sy - 2, 0, tickNow);
+      }
+    } else if (z.isToolShopRoom) {
+      if (ch === 'F') {
+        // Blazing Blacksmith Furnace!
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(sx, sy, TILE, TILE);
+        ctx.fillStyle = '#7c2d12'; ctx.fillRect(sx + 3, sy + 6, TILE - 6, TILE - 8);
+        const fl = (Math.floor(tickNow / 6) % 2 === 0);
+        ctx.fillStyle = fl ? '#f97316' : '#ef4444'; ctx.fillRect(sx + 6, sy + 11, TILE - 12, 14);
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 10, sy + 15, TILE - 20, 8);
+      } else if (ch === 'A') {
+        // Iron Anvil
+        ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 10, 24, 18);
+        ctx.fillStyle = '#475569'; ctx.fillRect(sx + 6, sy + 12, 20, 8);
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(sx + 10, sy + 20, 12, 6);
+      } else if (ch === 'Q') {
+        // Water Quench Barrel
+        ctx.fillStyle = O; ctx.fillRect(sx + 5, sy + 5, 22, 24);
+        ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 7, sy + 7, 18, 20);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 9, sy + 9, 14, 7);
+      } else if (['1', '2', '3', '4'].includes(ch)) {
+        // Tool display racks (Wood Hoe, Watering Can, Iron Hoe, Gold Hoe!)
+        const tCols = { '1': '#b45309', '2': '#38bdf8', '3': '#cbd5e1', '4': '#facc15' };
+        ctx.fillStyle = O; ctx.fillRect(sx + 3, sy + 3, 26, 26);
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 5, sy + 5, 22, 22);
+        ctx.fillStyle = tCols[ch]; ctx.fillRect(sx + 9, sy + 8, 14, 12);
+        ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 14, sy + 16, 4, 9);
+      } else if (ch === 'B') {
+        ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 5, sy + 6, 22, 20);
+        ctx.fillStyle = '#92400e'; ctx.fillRect(sx + 7, sy + 8, 18, 16);
+      }
+    } else if (z.isEstateOfficeRoom) {
+      if (ch === 'S') {
+        // Wall Roof/Paint Swatch Display
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(sx, sy, TILE, TILE);
+        ['#ef4444', '#3b82f6', '#22c55e', '#a855f7', '#f59e0b', '#ec4899'].forEach((col, i) => {
+          ctx.fillStyle = col; ctx.fillRect(sx + 2 + (i % 3) * 9, sy + 6 + Math.floor(i / 3) * 10, 8, 8);
+        });
+      } else if (ch === 'B') {
+        // Center 3D Architectural Villa Scale Model Table!
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(sx, sy, TILE, TILE);
+        ctx.fillStyle = '#16a34a'; ctx.fillRect(sx + 2, sy + 2, TILE - 4, TILE - 4);
+        if ((c === 9 || c === 10) && r === 6) {
+          ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 4, sy + 4, 24, 12);
+          ctx.fillStyle = '#fef3c7'; ctx.fillRect(sx + 6, sy + 16, 20, 12);
+          ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 12, sy + 20, 8, 8);
+        }
+      } else if (['1', '2', '3', '4'].includes(ch)) {
+        const kCols = { '1': '#f59e0b', '2': '#ec4899', '3': '#38bdf8', '4': '#4ade80' };
+        ctx.fillStyle = O; ctx.fillRect(sx + 2, sy + 2, 28, 28);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 4, sy + 4, 24, 24);
+        ctx.fillStyle = kCols[ch]; ctx.fillRect(sx + 7, sy + 7, 18, 14);
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 9, sy + 23, 14, 3);
+      }
+    } else if (z.isLandOfficeRoom) {
+      if (ch === 'T') {
+        // Giant 4-Direction Land Survey Map Table in center!
+        ctx.fillStyle = '#451a03'; ctx.fillRect(sx, sy, TILE, TILE);
+        ctx.fillStyle = '#22c55e'; ctx.fillRect(sx + 2, sy + 2, TILE - 4, TILE - 4);
+        ctx.fillStyle = '#fde68a'; ctx.fillRect(sx + 4, sy + 12, TILE - 8, 4);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 13, sy + 4, 4, TILE - 8);
+      } else if (ch === 'F') {
+        // Land Deed Filing Cabinet
+        ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 2, 24, 28);
+        ctx.fillStyle = '#64748b'; ctx.fillRect(sx + 6, sy + 4, 20, 24);
+        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(sx + 8, sy + 7, 16, 6); ctx.fillRect(sx + 8, sy + 17, 16, 6);
+      }
+    } else if (z.isFishingShopRoom) {
+      if (ch === 'A') {
+        // Illuminated Wall Aquarium Tank with animated swimming pixel fish!
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(sx, sy, TILE, TILE);
+        ctx.fillStyle = '#0284c7'; ctx.fillRect(sx + 1, sy + 4, TILE - 2, 22);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 2, sy + 5, TILE - 4, 8);
+        const fx = sx + 5 + Math.round(((Math.sin(tickNow * 0.06 + c) + 1) * 0.5) * 14);
+        ctx.fillStyle = (c % 2 === 0) ? '#facc15' : '#fb7185';
+        ctx.fillRect(fx, sy + 13, 8, 5);
+      } else if (['1', '2', '3', '4'].includes(ch)) {
+        // 4 Fishing Rod Display Stands!
+        const rCols = { '1': '#84cc16', '2': '#38bdf8', '3': '#a855f7', '4': '#facc15' };
+        ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 2, 24, 28);
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 6, sy + 4, 20, 24);
+        ctx.strokeStyle = rCols[ch]; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(sx + 9, sy + 24); ctx.lineTo(sx + 23, sy + 7); ctx.stroke();
+      } else if (ch === 'K') {
+        // Fish Ice Crate & Weighing Scale (Sell Fish!)
+        ctx.fillStyle = O; ctx.fillRect(sx + 3, sy + 4, 26, 24);
+        ctx.fillStyle = '#bae6fd'; ctx.fillRect(sx + 5, sy + 6, 22, 16);
+        ctx.fillStyle = '#f59e0b'; ctx.fillRect(sx + 9, sy + 11, 14, 6);
+      } else if (ch === 'B') {
+        // Live Bait Buckets (Worm / Shrimp / Golden Pearl)
+        ctx.fillStyle = O; ctx.fillRect(sx + 5, sy + 6, 22, 22);
+        ctx.fillStyle = '#dc2626'; ctx.fillRect(sx + 7, sy + 8, 18, 18);
+        ctx.fillStyle = '#fde047'; ctx.fillRect(sx + 9, sy + 10, 14, 6);
+      }
+    }
+  }
+
+  // Crisp Shop Section Nameplates!
+  if (typeof drawNameplate === 'function') {
+    if (z.isFurnShopRoom) {
+      drawNameplate(12 * TILE - ox, 1 * TILE - oy + 11, '🪑 SIÊU THỊ NỘI & NGOẠI THẤT SGU (24×16)', 'rgba(49,46,129,0.95)', '#fef08a');
+      drawNameplate(6 * TILE - ox, 4 * TILE - oy - 8, '🛋️ KHU NỘI THẤT (TRONG NHÀ)', 'rgba(79,70,229,0.9)', '#fef08a');
+      drawNameplate(18 * TILE - ox, 4 * TILE - oy - 8, '🌳 KHU NGOẠI THẤT (SÂN VƯỜN)', 'rgba(21,128,61,0.9)', '#fef08a');
+    } else if (z.isToolShopRoom) {
+      drawNameplate(8 * TILE - ox, 1 * TILE - oy + 11, '⚒️ LÒ RÈN & TIỆM CÔNG CỤ SGU', 'rgba(154,52,18,0.94)', '#fef08a');
+    } else if (z.isEstateOfficeRoom) {
+      drawNameplate(10 * TILE - ox, 1 * TILE - oy + 11, '🏛️ SÀN BẤT ĐỘNG SẢN & XÂY DỰNG SGU', 'rgba(120,53,15,0.94)', '#fef08a');
+      drawNameplate(10 * TILE - ox, 6 * TILE - oy - 6, '🏰 SA BÀN BIỆT THỰ', 'rgba(180,83,9,0.92)', '#fef08a');
+      drawNameplate(4.5 * TILE - ox, 4 * TILE - oy - 6, '🏰 Nâng Nhà', 'rgba(15,23,42,0.9)', '#facc15');
+      drawNameplate(15.5 * TILE - ox, 4 * TILE - oy - 6, '🎨 Sơn Mái', 'rgba(15,23,42,0.9)', '#f472b6');
+      drawNameplate(4.5 * TILE - ox, 9 * TILE - oy - 6, '🚪 Mở Phòng', 'rgba(15,23,42,0.9)', '#38bdf8');
+      drawNameplate(15.5 * TILE - ox, 9 * TILE - oy - 6, '🐾 Nhà Pet', 'rgba(15,23,42,0.9)', '#4ade80');
+    } else if (z.isLandOfficeRoom) {
+      drawNameplate(9 * TILE - ox, 1 * TILE - oy + 11, '🗺️ SỞ ĐỊA CHÍNH & MỞ RỘNG VƯỜN SGU', 'rgba(3,105,161,0.94)', '#fef08a');
+      drawNameplate(9 * TILE - ox, 5 * TILE - oy - 6, '🧭 BÀN QUY HOẠCH 4 HƯỚNG', 'rgba(21,128,61,0.92)', '#fef08a');
+    } else if (z.isFishingShopRoom) {
+      drawNameplate(9 * TILE - ox, 1 * TILE - oy + 11, '🎣 TIỆM DỤNG CỤ CÂU & CHỢ CÁ SGU', 'rgba(14,116,144,0.94)', '#fef08a');
+      drawNameplate(5 * TILE - ox, 4 * TILE - oy - 6, '🎣 Cần Câu', 'rgba(15,23,42,0.9)', '#38bdf8');
+      drawNameplate(13 * TILE - ox, 4 * TILE - oy - 6, '👑 Cần VIP', 'rgba(15,23,42,0.9)', '#facc15');
+      drawNameplate(5 * TILE - ox, 7 * TILE - oy - 6, '🐟 Bán Cá', 'rgba(21,128,61,0.9)', '#fef08a');
+      drawNameplate(13 * TILE - ox, 7 * TILE - oy - 6, '🪱 Mồi Câu', 'rgba(185,28,28,0.9)', '#fef08a');
+    }
+    drawNameplate((cols / 2) * TILE - ox, (rows - 1) * TILE - oy - 4, '🚪 Ra TP SGU', 'rgba(21,128,61,0.92)', '#fef08a');
+  }
+};
+
+window.interactCityShopInteriorTile = function (z, ch) {
+  if (z.isFurnShopRoom) {
+    if (ch === 'C' || ['1', '2', '3', '7', '8', '9', 'G', 'H', 'I'].includes(ch)) {
+      if (typeof openCityFurnitureShop === 'function') openCityFurnitureShop('indoor');
+      return true;
+    }
+    if (['4', '5', '6', 'A', 'B', 'D', 'J', 'K', 'L'].includes(ch)) {
+      if (typeof openCityFurnitureShop === 'function') openCityFurnitureShop('outdoor');
+      return true;
+    }
+    return false;
+  }
+  if (z.isToolShopRoom) {
+    if (['C', '1', '2', '3', '4', 'A', 'F'].includes(ch)) {
+      if (typeof openCityToolShop === 'function') openCityToolShop();
+      return true;
+    }
+    return false;
+  }
+  if (z.isEstateOfficeRoom) {
+    if (ch === 'C' || ch === 'B' || ch === '1') { if (typeof openCityEstateOffice === 'function') openCityEstateOffice('house'); return true; }
+    if (ch === '2' || ch === 'S') { if (typeof openCityEstateOffice === 'function') openCityEstateOffice('paint'); return true; }
+    if (ch === '3') { if (typeof openCityEstateOffice === 'function') openCityEstateOffice('rooms'); return true; }
+    if (ch === '4') { if (typeof openCityEstateOffice === 'function') openCityEstateOffice('pet'); return true; }
+    return false;
+  }
+  if (z.isLandOfficeRoom) {
+    if (['C', 'T', 'F'].includes(ch)) { if (typeof openCityLandOffice === 'function') openCityLandOffice(); return true; }
+    return false;
+  }
+  if (z.isFishingShopRoom) {
+    if (['C', '1', '2', '3', '4'].includes(ch)) { if (typeof openCityFishingShop === 'function') openCityFishingShop('rods'); return true; }
+    if (ch === 'B') { if (typeof openCityFishingShop === 'function') openCityFishingShop('baits'); return true; }
+    if (ch === 'K') { if (typeof openCityFishingShop === 'function') openCityFishingShop('sell'); return true; }
+    if (ch === 'A') { if (typeof openCityFishingShop === 'function') openCityFishingShop('dex'); return true; }
+    return false;
+  }
+  return false;
+};
+
+// Inject Zones 85, 84, 83, 82, 81 into every course at startup!
+(function injectCityShopInteriorZones() {
+  if (typeof COURSES === 'undefined' || !Array.isArray(COURSES)) return;
+  const templates = [
+    SGU_FURN_SHOP_ROOM_TEMPLATE,
+    SGU_TOOL_SHOP_ROOM_TEMPLATE,
+    SGU_ESTATE_OFFICE_ROOM_TEMPLATE,
+    SGU_LAND_OFFICE_ROOM_TEMPLATE,
+    SGU_FISHING_SHOP_ROOM_TEMPLATE
+  ];
+  COURSES.forEach(c => {
+    if (!c || !Array.isArray(c.zones)) return;
+    templates.forEach(tpl => {
+      if (!c.zones.some(z => z.id === tpl.id)) {
+        c.zones.push({
+          ...tpl,
+          warps: tpl.warps.map(w => ({ ...w })),
+          npcs: tpl.npcs.map(n => ({ ...n })),
+          structures: []
+        });
+      }
+      if (typeof NPC_SPRITES !== 'undefined' && typeof buildChibiSprite === 'function') {
+        tpl.npcs.forEach(n => {
+          const cfg = {
+            skin: '#fde0c4', skinSh: '#e7b992', hair: n.spriteCfg.hair || '#1e293b', hairHi: '#94a3b8',
+            longHair: false, hatStyle: n.spriteCfg.hat === 'cap' ? 'cap' : 'none', hatColor: '#16a34a', cap: null,
+            coat: n.spriteCfg.coat || '#2563eb', coatSh: '#1e293b', coatHi: n.spriteCfg.trim || '#facc15',
+            pants: n.spriteCfg.pants || '#0f172a', boots: '#78350f', accent: '#facc15', scarf: null,
+            glasses: n.spriteCfg.glasses === 'round', apron: false
+          };
+          NPC_SPRITES[c.slug + ':' + n.id] = buildChibiSprite(cfg, 'down', 0);
+        });
+      }
+    });
+  });
+})();
 
 // ============================================================================
 // ❄️ ĐỈNH TUYẾT SGU (ZONE 86) • Y-SLOPED ALPINE PEAK + CABLE CAR + FULL-SCREEN GAMES (v0.19.0)

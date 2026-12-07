@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.19.1';
+  const APP_VERSION = '0.20.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.20.0',
+      date: '07/12/2026',
+      title: '🏋️ Phòng Gym 5 Máy Tập Thực Tế + Chuẩn Mobile • 🏛️ 7 Kiến Trúc Riêng TP SGU • 🚪 Đi Vào Bên Trong Tất Cả Các Tiệm (Không Gian Riêng Theo Quy Mô)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'GYM 5 MÁY THỰC TẾ', text: '🏋️ Mở rộng **Phòng Tập Gym SGU (`20×13` ô)** với **5 máy tập đồ họa thực tế chơi được thật**: **🏋️ Olympic Bench Press**, **🦵 45° Leg Press Sled**, **🚴 Spin Bike**, **⛓️ Cable Lat Pulldown** & **🏃 Motorized Treadmill** — mọi game khởi đầu **Dễ & Chậm → tăng dần Khó & Nhanh**, bổ sung **nút cảm ứng Mobile lớn (`≥46px`) + chạm/giữ trực tiếp trên màn hình game**!' },
+        { tag: '7 KIẾN TRÚC RIÊNG', text: '🏛️ Vẽ mới hoàn toàn **7 kiến trúc 16-bit riêng biệt** cho TP SGU thay thế khối hộp vuông: **Showroom Kính Siêu Thị Nội Thất**, **Sạp Tre Mái Bạt Chợ Lúa**, **Lò Rèn Ống Khói**, **Nhà Thi Đấu Gym Tạ Khổng Lồ**, **Biệt Điện Cột La Mã BĐS**, **Sở Địa Chính Mái Vòm La Bàn** & **Nhà Gỗ Cảng Cá**!' },
+        { tag: '5 KHÔNG GIAN TIỆM', text: '🚪 Ngoại trừ **Sạp Thu Mua Lúa** bán ngoài trời, toàn bộ **5 tiệm TP SGU nay đều đi thẳng vào bên trong được** với **không gian & kích thước riêng tương xứng**: **🪑 Siêu Thị Nội Ngoại Thất (`24×16` siêu rộng)**, **🏛️ Sàn Bất Động Sản (`20×14` có sa bàn Biệt Thự 3D)**, **🗺️ Sở Địa Chính (`18×12` bàn bản đồ 4 hướng)**, **🎣 Tiệm Câu Cá (`18×12` 2 bể cá kính)** & **⚒️ Lò Rèn Công Cụ (`16×12` lò lửa & đe sắt)**!' }
+      ]
+    },
     {
       version: '0.19.1',
       date: '07/12/2026',
       title: '🎣 Câu Cá Tại Bất Kỳ Hồ Nước Nào • 🐟 Tiệm Cần Câu & Chợ Cá SGU • 🏙️ Mở Rộng Thành Phố SGU Siêu Thoáng (64×40)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CÂU CÁ', text: '🎣 Đứng trước **BẤT KỲ HỒ NƯỚC NÀO** trên mọi bản đồ (*2 hồ công viên TP SGU, Hồ Băng Đỉnh Tuyết, Hồ Đạp Vịt SGU Land, Zone 1–6 hay Hồ Cá Koi Nhà Tôi*) sẽ tự hiện nút **🎣 Thả Cần Câu** (hoặc bấm `Space`/`A`) mở minigame **Câu Cá 16-Bit kiểu Stardew** (chờ phao cắn → giữ thanh xanh kéo cá), sưu tầm **12 loài cá** theo vùng & lưu kỷ lục `cm`!' },
         { tag: 'TIỆM CÂU CÁ', text: '🐟 Mở **🎣 Tiệm Dụng Cụ Câu & Chợ Cá SGU** (*Lão Ngư Ông Hải*, góc Đông Bắc TP SGU): bán **4 cấp Cần Câu** (*Cần Trúc 30 Xu → Carbon → Titan → Hoàng Kim*), **3 loại Mồi Câu**, **Bán Cá lấy Xu** và **📘 Sổ Tay Bách Khoa Cá**!' },

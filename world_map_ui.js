@@ -48,11 +48,11 @@
     return [];
   }
 
-  const FREE_ROAM_ALL_ZONES = new Set([86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
+  const FREE_ROAM_ALL_ZONES = new Set([81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
 
   function isZoneUnlockedOnMap(id) {
     if (isFreeRoamMapMode()) return FREE_ROAM_ALL_ZONES.has(id);
-    if (id === 0 || id === 86 || id === 87 || id === 88 || id === 89 || id === 90 || id === 91 || id === 99 || id === 95 || id === 94 || id === 93 || id === 92 || id === 1) return true;
+    if (id === 0 || (id >= 81 && id <= 95) || id === 99 || id === 1) return true;
     const unl = (typeof save !== 'undefined' && save) ? (save.unlockedZone || 1) : 1;
     return id <= unl;
   }
@@ -346,7 +346,7 @@
       }
       if (zid === 94 || zid === 93 || zid === 92) return 95;
       if (zid === 91) return 90;
-      if (zid === 88 || zid === 87) return 89;
+      if (zid >= 81 && zid <= 88 && zid !== 86) return 89;
       return zid;
     };
     const drawMiniFacePin = (spr, cx, cy, borderCol, bgCol, sz, nameShort) => {
