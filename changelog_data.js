@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.18.6';
+  const APP_VERSION = '0.18.7';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.18.7',
+      date: '07/12/2026',
+      title: '🏰 Nâng Cấp Biệt Thự & Dinh Thự • 🎨 Đổi Màu Mái/Tường • 🚪 Mở Phòng Ngủ/Tắm/Bếp/Game • 🐾 Nhà Pet • 🗺️ Mở Rộng Vườn 4 Hướng + Mở Rộng TP SGU!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'TP SGU LỚN HƠN', text: '🏙️ **Mở rộng Thành Phố SGU (54×34 ô)** thoáng rộng hơn hẳn với 2 khu văn phòng mới: **🏛️ Sàn Bất Động Sản SGU** (*Thầu Xây Dựng Phát* — góc Đông Bắc) & **🗺️ Sở Địa Chính SGU** (*Kỹ Sư Địa Chính Lan* — góc Đông Nam)!' },
+        { tag: 'BIỆT THỰ & MÁI', text: '🏰 **Nâng cấp 4 cấp Nhà** (*Nhà Gỗ → Nhà Phố 2 Tầng → Biệt Thự Sân Vườn 8×4 → Dinh Thự Hoàng Gia 8×5*): **cả nhà ngoài vườn lẫn phòng bên trong đều to rộng hơn thật sự** (`16×12` → `28×18` ô), kèm **8 màu mái nhà** & **6 màu tường** đổi tự do!' },
+        { tag: 'PHÒNG & NHÀ PET', text: '🚪 **Mở rộng 4 Phòng Chức Năng** nối thẳng vào nhà: **🛏️ Phòng Ngủ (Giường King Size)**, **🛁 Phòng Tắm Spa (Bồn Tắm Bong Bóng tương tác)**, **🍳 Phòng Bếp** & **🎮 Phòng Game RGB**, cùng **🐶 Nhà Gỗ / 🐾 Biệt Thự Pet** ngoài vườn có thú cưng ra chơi & vuốt ve nhận XP!' },
+        { tag: 'MỞ VƯỜN 4 HƯỚNG', text: '🌿 **Chọn hướng mở rộng Khu Vườn** (*⬆️ Bắc, ⬇️ Nam, ⬅️ Tây, ➡️ Đông*, tối đa **40×34 ô**) tại Sở Địa Chính SGU — tự động bảo toàn 100% ruộng lúa đang trồng & mọi món ngoại thất đã đặt!' }
+      ]
+    },
     {
       version: '0.18.6',
       date: '07/12/2026',
       title: '❄️ Ra Mắt Map Mới: ĐỈNH TUYẾT SGU (Không Nhánh Vào Được) • 🎿 Trượt Tuyết Sương Mù (Fog + Mốc) • 🪽 Flappy Hero Tuyết!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MAP MỚI', text: '❄️ Khai mở **Đỉnh Tuyết SGU (Zone 86)** — bản đồ mùa đông tuyết rơi có thể đi từ **Cổng Đỉnh Tuyết phía Nam Thành Phố SGU** hoặc bấm thẳng nút **❄️ ĐỈNH TUYẾT** trên Bản Đồ Thế Giới (mở sẵn cho cả chế độ **🌿 Không Nhánh / Tự Do** lẫn các tuyến học tập)!' },
         { tag: 'TRƯỢT TUYẾT', text: '🎿 **Trạm Trượt Tuyết Đổ Dốc 16-Bit**: nhân vật của bạn trượt tuyết tránh Cây Thông, Đá & Quả Cầu Tuyết với **đồ họa Sương Mù (Fog) động + Mốc Thời Gian tăng thử thách** (*0s Dốc Nắng → 15s Sương Mù Fog Lv.1 → 30s Bão Tuyết + Đèn Pha → 50s Bão Cực Quang x3 điểm*), thưởng Xu & XP + lưu kỷ lục!' },
