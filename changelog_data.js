@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.17.3';
+  const APP_VERSION = '0.17.4';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.17.4',
+      date: '07/12/2026',
+      title: '🔕 Tùy Chọn "Không Hiển Thị Thông Tin Update Ở Các Lần Sau" Trong Bảng Nhật Ký Cập Nhật!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'TIỆN ÍCH', text: '☑️ Thêm ô tích **"Không hiển thị thông tin update ở các lần sau"** ngay dưới bảng Nhật Ký Cập Nhật (lưu đồng bộ cả Local lẫn Cloud DB): ai tích rồi sẽ không tự bật bảng thông tin update khi vào game ở các phiên bản sau nữa (vẫn có thể xem lại hoặc bỏ tích bất kỳ lúc nào trong **Cài đặt → Nhật Ký Cập Nhật**).' }
+      ]
+    },
     {
       version: '0.17.3',
       date: '07/12/2026',
       title: '📱 Full Icon Pixel 16-Bit Trên Điện Thoại • 💬 Chat Trực Tiếp & Chat Nhanh • 🅱️ Nút B Mở Biểu Cảm/Tư Thế • 🎬 Scrollbar Riêng Khung Chat Rạp!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'RẠP PHIM', text: '🎬 Cố định chiều cao & thêm **thanh cuộn pixel riêng (scrollbar)** cho khung **Chat Trong Rạp (`#wp-chat-log`)** kèm `overscroll-behavior: contain` — chat dài bao nhiêu cũng chỉ cuộn trong khung chat, không bao giờ đẩy trôi màn hình video player!' },
         { tag: 'MOBILE CHAT', text: '💬 Thêm **Khung Chat Trực Tiếp nổi (`#m-live-chat`)** trên điện thoại (cả **màn dọc & màn ngang**): thấy ngay tin nhắn mới của đồng đội mà không cần mở bảng chat, kèm nút **Chat nhanh 1 chạm** (5 câu gửi nhanh + ô nhập gọn) và nút thu gọn `−` / mở full `▲`!' },
@@ -1079,6 +1087,10 @@
     selectedVer = APP_VERSION;
     const seen = typeof window.getSeenAppVersion === 'function' ? window.getSeenAppVersion() : '0.0.0';
     renderChangelogModal(seen);
+    const hideCb = document.getElementById('cl-hide-future');
+    if (hideCb && typeof window.isChangelogAutoHidden === 'function') {
+      hideCb.checked = window.isChangelogAutoHidden();
+    }
     const ackBtn = document.getElementById('btn-cl-ack');
     if (ackBtn) {
       ackBtn.textContent = isAuto

@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.17.3-mxddo18z" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.3-mxddo18z" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.3-mxddo18z" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.3-mxddo18z" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.3-mxddo18z" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.3-mxddo18z" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.3-mxddo18z" />
+  <link rel="manifest" href="./manifest.json?v=0.17.4-mxddquxv" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.4-mxddquxv" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.4-mxddquxv" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.4-mxddquxv" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.4-mxddquxv" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.4-mxddquxv" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.4-mxddquxv" />
   <script>
-    window.APP_BUILD_ID = "0.17.3-mxddo18z";
+    window.APP_BUILD_ID = "0.17.4-mxddquxv";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3704,7 +3704,11 @@
       <div class="cl-toc" id="cl-toc"></div>
       <div class="cl-detail" id="cl-detail"></div>
     </div>
-    <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;">
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <label for="cl-hide-future" style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:0.78rem;font-weight:800;color:#e2e8f0;background:#0f172a;border:2px solid #475569;padding:6px 10px;box-shadow:0 2px 0 #020617;user-select:none;">
+        <input type="checkbox" id="cl-hide-future" onchange="if(typeof setChangelogAutoHidden==='function')setChangelogAutoHidden(this.checked, true)" style="width:16px;height:16px;accent-color:#facc15;cursor:pointer;margin:0;" />
+        <span>Không hiển thị thông tin update ở các lần sau</span>
+      </label>
       <button type="button" class="c-btn mint" id="btn-cl-ack" onclick="acknowledgeChangelogAndClose()">✅ Đã Đọc &amp; Lưu DB!</button>
     </div>
   </div>
@@ -4463,17 +4467,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.17.3-mxddo18z so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.17.4-mxddquxv so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.17.3-mxddo18z"></script>
-<script src="./courses_data.js?v=0.17.3-mxddo18z"></script>
-<script src="./exam_bank.js?v=0.17.3-mxddo18z"></script>
-<script src="./member_db_guides.js?v=0.17.3-mxddo18z"></script>
-<script src="./code_previews.js?v=0.17.3-mxddo18z"></script>
-<script src="./changelog_data.js?v=0.17.3-mxddo18z"></script>
-<script src="./world_map_ui.js?v=0.17.3-mxddo18z"></script>
-<script src="./locate_files.js?v=0.17.3-mxddo18z"></script>
-<script src="./cloze_bank.js?v=0.17.3-mxddo18z"></script>
+<script src="./config.js?v=0.17.4-mxddquxv"></script>
+<script src="./courses_data.js?v=0.17.4-mxddquxv"></script>
+<script src="./exam_bank.js?v=0.17.4-mxddquxv"></script>
+<script src="./member_db_guides.js?v=0.17.4-mxddquxv"></script>
+<script src="./code_previews.js?v=0.17.4-mxddquxv"></script>
+<script src="./changelog_data.js?v=0.17.4-mxddquxv"></script>
+<script src="./world_map_ui.js?v=0.17.4-mxddquxv"></script>
+<script src="./locate_files.js?v=0.17.4-mxddquxv"></script>
+<script src="./cloze_bank.js?v=0.17.4-mxddquxv"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -12838,6 +12842,40 @@ async function performRegister(usernameRaw, password, confirmPassword, remember,
 }
 
 let _changelogCheckedThisSession = false;
+window.isChangelogAutoHidden = function () {
+  const h = (profile && profile.handle) ? profile.handle : 'guest';
+  let localFlag = null;
+  try { localFlag = localStorage.getItem('tz_hide_cl_' + h); } catch {}
+  if (localFlag === '1') return true;
+  if (localFlag === '0') return false;
+  if (profile && profile.avatarCfg && typeof profile.avatarCfg._hideCl === 'boolean') return profile.avatarCfg._hideCl;
+  if (save && typeof save.hideChangelogAuto === 'boolean') return save.hideChangelogAuto;
+  return false;
+};
+
+window.setChangelogAutoHidden = function (hide, silent = false) {
+  const val = Boolean(hide);
+  const h = (profile && profile.handle) ? profile.handle : 'guest';
+  try { localStorage.setItem('tz_hide_cl_' + h, val ? '1' : '0'); } catch {}
+  if (profile) {
+    profile.avatarCfg = { ...(profile.avatarCfg || getDefaultHeroCfg(profile.preset)), _hideCl: val };
+    saveProfile();
+    if (profile.handle) saveAccountMeta(profile.handle, { avatarCfg: profile.avatarCfg });
+  }
+  if (save) {
+    save.hideChangelogAuto = val;
+    persistSave(false);
+  }
+  if (isLoggedIn) {
+    try { pushCloudSaveNow(); } catch {}
+  }
+  if (!silent && typeof showZoneToast === 'function') {
+    showZoneToast(val
+      ? '🔕 Đã tắt tự động hiện thông tin update các lần sau (vẫn xem được trong Cài đặt).'
+      : '🔔 Đã bật lại tự động hiện thông tin update khi có bản mới!');
+  }
+};
+
 window.getSeenAppVersion = function () {
   const candidates = [
     profile._dbSeenVer,
@@ -12851,11 +12889,16 @@ window.getSeenAppVersion = function () {
 
 function checkAndShowChangelogModal() {
   if (_changelogCheckedThisSession || !window.APP_VERSION || typeof window.openChangelogModal !== 'function') return;
+  if (window.isChangelogAutoHidden()) {
+    _changelogCheckedThisSession = true;
+    setTimeout(() => { if (typeof window.checkAndShowDailyCheckinPopup === 'function') window.checkAndShowDailyCheckinPopup(false); }, 350);
+    return;
+  }
   const seen = window.getSeenAppVersion();
   if (window.compareSemver(window.APP_VERSION, seen) > 0) {
     _changelogCheckedThisSession = true;
     setTimeout(() => {
-      if (isLoggedIn && !skinModalOpen && !branchModalOpen && !battleOpen && !examModalOpen) {
+      if (isLoggedIn && !skinModalOpen && !branchModalOpen && !battleOpen && !examModalOpen && !window.isChangelogAutoHidden()) {
         window.openChangelogModal(true);
       }
     }, 350);
@@ -12864,27 +12907,38 @@ function checkAndShowChangelogModal() {
 
 window.acknowledgeChangelogAndClose = async function () {
   const ver = window.APP_VERSION || '0.1.8';
+  const hideCb = document.getElementById('cl-hide-future');
+  const prevHide = window.isChangelogAutoHidden();
+  const nextHide = hideCb ? Boolean(hideCb.checked) : prevHide;
   closeModal('modal-changelog');
   if (typeof SFX !== 'undefined') SFX.coin();
   if (!isLoggedIn) return;
 
   const already = window.compareSemver(ver, window.getSeenAppVersion()) <= 0;
   profile._dbSeenVer = ver;
-  profile.avatarCfg = { ...(profile.avatarCfg || getDefaultHeroCfg(profile.preset)), _seenVer: ver };
+  profile.avatarCfg = { ...(profile.avatarCfg || getDefaultHeroCfg(profile.preset)), _seenVer: ver, _hideCl: nextHide };
   save.lastSeenVersion = ver;
-  try { localStorage.setItem('tz_seen_ver_' + profile.handle, ver); } catch {}
+  save.hideChangelogAuto = nextHide;
+  try {
+    localStorage.setItem('tz_seen_ver_' + profile.handle, ver);
+    localStorage.setItem('tz_hide_cl_' + profile.handle, nextHide ? '1' : '0');
+  } catch {}
   saveProfile();
   saveAccountMeta(profile.handle, { avatarCfg: profile.avatarCfg });
   persistSave(false);
 
-  if (!already) {
+  if (!already || nextHide !== prevHide) {
     // Save directly to Supabase DB (players.avatar_cfg + enrollments.state_json + optional players.last_seen_version)
     pushCloudSaveNow();
     const cli = ensureSbClient();
-    if (cli) {
+    if (cli && !already) {
       try { await _rpcWithSessionFallback(cli, 'fn_mark_changelog_seen', { p_handle: profile.handle, p_version: ver }); } catch {}
     }
-    showZoneToast(`📜 Đã đánh dấu đã đọc bản cập nhật v${ver} trong DB!`);
+    if (nextHide && nextHide !== prevHide) {
+      showZoneToast('🔕 Đã lưu: không tự hiện thông tin update ở các lần vào game sau!');
+    } else if (!already) {
+      showZoneToast(`📜 Đã đánh dấu đã đọc bản cập nhật v${ver} trong DB!`);
+    }
   }
   setTimeout(() => { if (typeof window.checkAndShowDailyCheckinPopup === 'function') window.checkAndShowDailyCheckinPopup(false); }, 280);
 };
