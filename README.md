@@ -2,7 +2,7 @@
 
 > **Chơi Online ngay:** https://vthongvthongvthong.github.io/techzone-quest-rpg/  
 > **App Windows Portable (8 KB, tự cập nhật):** Tải `TechZoneQuest.exe` ngay trong mục `⚙️ Cài Đặt` của game!  
-> **Phiên bản hiện tại:** `v0.27.1`
+> **Phiên bản hiện tại:** `v0.28.0`
 
 **TechZone Quest** là tựa game **16-bit Pixel RPG & Social Life-Sim** (lấy cảm hứng từ Pokémon Black 2 / White 2 & Stardew Valley) được xây dựng cho nhóm **4 thành viên đồ án SGU TechZone HRM** vừa ôn luyện thực chiến trước buổi **Bảo vệ Tuần 15** (ngồi hàng ngang 1 laptop/người, DB Local, chuẩn 3NF, Main–Subform, tìm kiếm AND/OR, thống kê Quý/Tháng/Năm & gõ code tay), vừa mở rộng thành một thế giới giải trí trực tuyến nhiều người chơi với **Thành Phố SGU, Công Viên SGU Land, Nhà Của Tôi (Biệt Thự & Nông Trại) và Đỉnh Tuyết SGU**.
 
@@ -20,7 +20,7 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
 
 ---
 
-## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.27.1`)
+## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.28.0`)
 
 ### 🗺️ 1. Thế Giới Pixel 16-Bit Liên Kết & Bản Đồ Lục Địa
 - **Hệ thống bản đồ mở rộng đa vùng:** Phòng KTX (`Zone 0`), 6 Zone học tập (`Zone 1–6`), Phòng Thi Thử (`Zone 99`), **Thành Phố SGU 64×40 (`Zone 89`)**, **5 Không Gian Nội Thất Cửa Hàng TP SGU (`Zone 81–85`)**, **Khu Vườn & Trong Nhà Riêng (`Zone 90–91`)**, **Công Viên SGU Land (`Zone 95` + Rạp Phim `92`, Bar Club `93`, Nhà Ma `94`)**, **SGU Cà Phê Phố (`Zone 88`)**, **Phòng Tập Gym SGU (`Zone 87`)**, **Đỉnh Tuyết SGU (`Zone 86`)**, và 3 shop nội thất (**Pet Shop `98`, Tiệm Hào Quang `97`, Tiệm Phương Tiện `96`**).
@@ -47,9 +47,10 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
 
 ### 🏰 3. Nhà Của Tôi (`Zone 90–91`): Biệt Thự Nhiều Tầng, Cửa Sổ 1P, Di Chuyển Nội Thất Mọi Phòng & UI Cho Mọi Vật Dụng
 - **4 Cấp Nâng Cấp Nhà & Biệt Thự** (*Nhà Gỗ `16×12` → Nhà Phố 2 Tầng `20×14` → Biệt Thự Sân Vườn `8×4 / 24×16` → Dinh Thự Hoàng Gia `8×5 / 28×18`*): nâng cấp làm **cả ngoại thất lẫn không gian bên trong to rộng hơn thật sự**.
-- **🏢 Tầng Trệt → Tầng 1 → Tầng 2 → Tầng 3, Cầu Thang Lên/Xuống & Mua Phòng Ở Từng Tầng:** Chuẩn hóa tên tầng (**Tầng Trệt**, **Tầng 1**, **Tầng 2**, **Tầng 3 Sky Penthouse**), đi **Cầu Thang Lên/Xuống thật** giữa mọi tầng và **mua mở rộng Phòng Ngủ / Phòng Tắm / Phòng Bếp / Phòng Game độc lập cho từng tầng** ngay tại **Sàn Bất Động Sản** (*Thầu Xây Dựng Phát*)!
-- **🌿 Mua Xây Thêm Ban Công Ngoài Trời (`140 Xu/tầng`) & Nhìn Thấy Nhau 2 Chiều (Realtime):** Đi thẳng qua cửa kính trượt ra **Ban Công ngoài trời** ở các tầng lầu — đứng ngoài Ban Công nhìn thấy trực tiếp sân vườn & bạn bè đi dạo phía dưới, và **người khác ngoài sân vườn cũng nhìn thấy bạn đứng trên Ban Công tầng trên** theo thời gian thực!
-- **🛗 Thang Máy Kính (`180 Xu`) & 🎢 Thang Cuốn (`150 Xu`) tại Siêu Thị Nội Thất:** Đặt tự do trong nhà; bấm vào **Thang Máy Kính** mở bảng chọn số tầng (`[G] Tầng Trệt` → `[3] Tầng 3`) kèm **hiệu ứng cửa thang máy đóng → buồng chạy đếm số tầng + âm chuông → mở cửa ra tầng mới**; **Thang Cuốn** giúp di chuyển nhanh lên/xuống tầng!
+- **🏢 Tất Cả Các Tầng Gộp Chung Trong 1 Zone 91 Thật — Đi Cầu Thang Bộ & Thang Cuốn Liên Tục Không Tele + 🛗 Thang Máy Kính Đóng/Mở Cửa & Lướt Tầng Ngoài Map Chính:**
+  - Toàn bộ **Tầng Trệt → Tầng 1 → Tầng 2 → Tầng 3** được xếp liền mạch trong **duy nhất 1 bản đồ Zone 91**! Nhân vật bước đi thật từng bậc từ dưới lên trên / trên xuống dưới trên **🪜 Cầu Thang Bộ** hoặc lướt êm trên **🎢 Thang Cuốn 2 Chiều** (**không hề có hiệu ứng dịch chuyển hay chuyển màn hình**), tầng bạn vừa rời sẽ **tự làm mờ dịu** trong khi tầng bạn bước tới sáng rõ tức thì — hỗ trợ cả **Click-to-Walk tự tìm đường leo thẳng nhiều tầng**!
+  - Khi đổi sang **🛗 Thang Máy Kính** trong mục **🪑 Decor**, bước vào cửa thang mở **bảng bấm chọn số tầng gọn ngay góc màn hình** — nhấn số tầng xong bảng tự đóng và **hiệu ứng cửa thang máy đóng lại trước mặt nhân vật → buồng thang máy kính chở nhân vật chạy thật dọc trục xuyên các tầng kèm đèn LED số tầng & tiếng chuông → cửa mở ra ở tầng đích** diễn ra **trực tiếp ngay trên màn hình game chính**!
+- **✋ Gộp Nút Di Chuyển Toàn Diện Ngoài Khu Vườn (`Zone 90`):** Bỏ nút `🚜 Dời Ruộng` rời; chỉ cần bấm **`✋ Di Chuyển`** để **chạm trực tiếp hoặc chọn nhanh trên thanh dock để dời bất kỳ công trình nào trong sân**: **🏠 Ngôi Nhà**, **🌾 Ruộng Lúa `7×7`** (*giữ nguyên 100% cây đang trồng*), **🚘 Xưởng Gara Xe**, **🐾 Nhà Cho Pet** (*dời kèm Pet & khay ăn*), **🌳 Cây Lớn** và toàn bộ đồ ngoại thất (có khung xanh/vàng xem trước diện tích thật)!
 - **🪟 Cửa Sổ & Ban Công 1P Pixel Mode-7 Thật (Đồng Bộ Thời Gian & Thời Tiết):** Nhấn vào bất kỳ cửa sổ hoặc lan can Ban Công nào để ngắm **mô phỏng 1P Pixel SNES Mode-7 y chang 100% khu vườn thật của bạn** (từng luống cây, cây lớn, nội ngoại thất đã đặt, Nhà Pet + Pet đang nghỉ, Gara xe & bạn bè đang đứng ngoài sân), **tự động đồng bộ Thời Gian (*Bình Minh / Sáng / Hoàng Hôn / Đêm Sao*) & Thời Tiết (*Nắng / Mưa / Bão Sét / Tuyết Rơi*)**!
 - **🎨 Đổi Màu Mái (8 màu) & Màu Tường (6 màu)** — mua 1 lần đổi miễn phí mãi mãi.
 - **🚪 Mua Thêm 4 Phòng Chức Năng + Tự Do Di Chuyển Nội Thất (`✋ Di Chuyển`):** **🛏️ Phòng Ngủ Riêng** (*Giường King Size ngủ thật `Zzz`*), **🛁 Phòng Tắm Spa** (*Bồn Tắm Bong Bóng & Gương Soi*), **🍳 Phòng Bếp** (*Bếp Gas & Tủ Lạnh*) & **🎮 Phòng Giải Trí RGB** (*Góc Gaming 2 Màn Hình & Sofa*) — toàn bộ đồ đi kèm trong các phòng đều là **vật dụng thật có thể nhấc lên di chuyển, xoay 4 hướng, đổi phòng hoặc mang lên tầng trên tự do**!

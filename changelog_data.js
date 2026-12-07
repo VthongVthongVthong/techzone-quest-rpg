@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.27.1';
+  const APP_VERSION = '0.28.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.28.0',
+      date: '08/12/2026',
+      title: '🏢 Toàn Bộ Các Tầng Trong 1 Zone 91 Thật (Đi Cầu Thang Bộ / Thang Cuốn Liên Tục Không Tele) • 🛗 Thang Máy Đóng/Mở Cửa & Chạy Xuyên Tầng Trực Tiếp Ngoài Game Chính • ✋ Gộp Dời Nhà, Gara, Nhà Pet, Ruộng 7×7 Vào Nút Di Chuyển!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'ĐA TẦNG 1 ZONE THẬT', text: '🏢 Gộp tất cả các tầng (**Tầng Trệt → Tầng 1 → Tầng 2 → Tầng 3**) vào **cùng 1 bản đồ Zone 91 duy nhất**! Nhân vật bước đi thật từng bậc trên **🪜 Cầu Thang Bộ** hoặc lướt nhanh trên **🎢 Thang Cuốn 2 Chiều** (**bỏ hoàn toàn tele / chuyển zone**) — tầng cũ tự làm mờ dần và tầng mới tự sáng lên theo bước chân, hỗ trợ cả click chuột tự leo thang sang tầng khác!' },
+        { tag: 'THANG MÁY NGOÀI GAME', text: '🛗 Khi bật **Thang Máy Kính** trong Decor, bước vào thang chỉ mở **bảng phím số tầng gọn ở góc màn hình** — bấm số tầng xong bảng tự đóng để bạn xem trực tiếp ngoài màn hình game chính: **cửa sắt kính đóng sập trước mặt nhân vật → buồng thang máy kính chở nhân vật chạy dọc trục xuyên các tầng kèm đèn LED & chuông → cửa tự mở ra tại tầng đích**!' },
+        { tag: 'DI CHUYỂN TOÀN VƯỜN', text: '✋ Gộp chức năng dời ruộng vào ngay nút **`✋ Di Chuyển`** ngoài Khu Vườn (bỏ nút Dời Ruộng rời) — nay cho phép **chạm trực tiếp hoặc chọn nhanh trên thanh công cụ để di chuyển tự do 🏠 Ngôi Nhà, 🚘 Xưởng Gara, 🐾 Nhà Cho Pet, 🌾 Ruộng Lúa 7×7 (giữ 100% cây), 🌳 Cây Lớn và mọi đồ ngoại thất** kèm khung xem trước diện tích thật!' }
+      ]
+    },
     {
       version: '0.27.1',
       date: '08/12/2026',
       title: '🐾 Tương Tác Pet Trực Tiếp Ngoài Bản Đồ (Như Tương Tác Bạn Bè) • 🥣 Phải Mua Đồ Ăn (Trừ Số Lượng) & Mua Banh Mới Chơi Được • 🏡 Khay Thức Ăn Tự Động Tại Nhà Pet Cho Pet Tự Ăn Theo Thời Gian!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'TƯƠNG TÁC NGOÀI MAP', text: '🐾 Click vào Pet nay mở **bảng chọn gọn kiểu tương tác bạn bè** — bấm phát đóng menu và **tương tác diễn ra trực tiếp ngoài bản đồ chính** (ném banh nảy thật trên đường để Pet chạy đuổi vồ, đặt bát đồ ăn ngay trước mặt Pet, tim bay khi vuốt ve)!' },
         { tag: 'MUA ĐỒ ĂN & BANH', text: '🥣🧶 Thêm **3 loại Đồ Ăn Pet** (*🥣 Hạt Dinh Dưỡng 15 Xu, 🍼 Sữa Tăng Trưởng 20 Xu, 🥫 Pate Cá Hồi 25 Xu*) tại Pet Shop — **bắt buộc phải mua đồ ăn (trừ `-1` mỗi lần cho ăn) và phải mua banh/đồ chơi mới ném banh được** (không tặng sẵn)!' },

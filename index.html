@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.27.1-mxdlef13" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.27.1-mxdlef13" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.27.1-mxdlef13" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.27.1-mxdlef13" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.27.1-mxdlef13" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.27.1-mxdlef13" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.27.1-mxdlef13" />
+  <link rel="manifest" href="./manifest.json?v=0.28.0-mxdlw456" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.28.0-mxdlw456" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.28.0-mxdlw456" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.28.0-mxdlw456" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.28.0-mxdlw456" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.28.0-mxdlw456" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.28.0-mxdlw456" />
   <script>
-    window.APP_BUILD_ID = "0.27.1-mxdlef13";
+    window.APP_BUILD_ID = "0.28.0-mxdlw456";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4772,17 +4772,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.27.1-mxdlef13 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.28.0-mxdlw456 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.27.1-mxdlef13"></script>
-<script src="./courses_data.js?v=0.27.1-mxdlef13"></script>
-<script src="./exam_bank.js?v=0.27.1-mxdlef13"></script>
-<script src="./member_db_guides.js?v=0.27.1-mxdlef13"></script>
-<script src="./code_previews.js?v=0.27.1-mxdlef13"></script>
-<script src="./changelog_data.js?v=0.27.1-mxdlef13"></script>
-<script src="./world_map_ui.js?v=0.27.1-mxdlef13"></script>
-<script src="./locate_files.js?v=0.27.1-mxdlef13"></script>
-<script src="./cloze_bank.js?v=0.27.1-mxdlef13"></script>
+<script src="./config.js?v=0.28.0-mxdlw456"></script>
+<script src="./courses_data.js?v=0.28.0-mxdlw456"></script>
+<script src="./exam_bank.js?v=0.28.0-mxdlw456"></script>
+<script src="./member_db_guides.js?v=0.28.0-mxdlw456"></script>
+<script src="./code_previews.js?v=0.28.0-mxdlw456"></script>
+<script src="./changelog_data.js?v=0.28.0-mxdlw456"></script>
+<script src="./world_map_ui.js?v=0.28.0-mxdlw456"></script>
+<script src="./locate_files.js?v=0.28.0-mxdlw456"></script>
+<script src="./cloze_bank.js?v=0.28.0-mxdlw456"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -13306,8 +13306,16 @@ function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true, warpMeta =
   if (zoneId === 91 && save.zoneId !== 91) {
     window._activeHomeFloor = 1;
   }
+  if (zoneId !== 91) {
+    window._inWorldElevator = null;
+    if (typeof closeInWorldElevatorKeypad === 'function') closeInWorldElevatorKeypad();
+  }
   if ((zoneId === 90 || zoneId === 91) && typeof applyActiveHomeLayout === 'function') {
-    applyActiveHomeLayout(false);
+    const prevLay = applyActiveHomeLayout(false);
+    if (zoneId === 91 && prevLay && prevLay.inLayout && (tx === undefined || ty === undefined || ty < (prevLay.inLayout.doorY - prevLay.inLayout.mainH))) {
+      tx = prevLay.inLayout.doorX;
+      ty = prevLay.inLayout.doorY - 1;
+    }
   }
   const target = getZones().find(x => x.id === zoneId);
   if (!target || (!target.isIndoor && !target.isParkZone && !target.isCityZone && !target.isHomeGarden && !target.isSnowZone && zoneId > save.unlockedZone) || warping) return;
@@ -13446,7 +13454,7 @@ function isSolid(x, y) {
   else if (z.isHauntedRoom) { if (['W', 'P'].includes(ch)) return true; }
   else if (z.isDiscoClubRoom) { if (['W', 'S', 'J', 'B', 'C'].includes(ch)) return true; }
   else if (z.isCinemaRoom) { if (['W', 'S', 'K', 'P'].includes(ch)) return true; }
-  else if (z.isHomeInterior) { if (['W', 'V', 'N', ' ', 'b', 'u', 's', 'k', 'g'].includes(ch)) return true; if (typeof isHomeFurnitureSolidAt === 'function' && isHomeFurnitureSolidAt(z, x, y)) return true; }
+  else if (z.isHomeInterior) { if (['W', 'V', 'N', ' ', '#', 'S', 'b', 'u', 's', 'k', 'g'].includes(ch)) return true; if (typeof isHomeFurnitureSolidAt === 'function' && isHomeFurnitureSolidAt(z, x, y)) return true; }
   else if (z.isCafeRoom) { if (['W', 'V', 'M', 'B', 'T', 'P', 'J'].includes(ch)) return true; }
   else if (z.isGymRoom) { if (['W', 'M', 'D', 'G', 'L', 'K', 'P', 'T'].includes(ch)) return true; if (ch === 'R' && !(y === rows - 2 && (x === 9 || x === 10))) return true; }
   else if (z.isHomeGarageRoom || z.isAutoShopRoom) { if (!['.', 'R', 'E'].includes(ch)) return true; }
@@ -13467,15 +13475,15 @@ function isSolid(x, y) {
 function startStep(dir) {
   if (dialogueOpen || battleOpen || moveAnim.active || warping) return;
   if (typeof myParkRide !== 'undefined' && myParkRide) return;
-  if (window.myFreeSwan || window.myFreeBumper || window.myFreeIceSkate || (window.mySnowCableCar && window.mySnowCableCar.phase === 'riding')) return;
+  if (window.myFreeSwan || window.myFreeBumper || window.myFreeIceSkate || (window.mySnowCableCar && window.mySnowCableCar.phase === 'riding') || (window._inWorldElevator && window._inWorldElevator.active)) return;
   save.dir = dir;
   const dx = dir === 'left' ? -1 : dir === 'right' ? 1 : 0;
   const dy = dir === 'up' ? -1 : dir === 'down' ? 1 : 0;
   const nx = save.px + dx, ny = save.py + dy;
   const z = getZone();
 
-  if (z.isHomeInterior && z.map[ny] && (z.map[ny][nx] === 'U' || z.map[ny][nx] === 'D')) {
-    if (typeof stepHomeStairs === 'function' && stepHomeStairs(z.map[ny][nx] === 'U' ? 'up' : 'down')) return;
+  if (z.isHomeInterior && typeof closeInWorldElevatorKeypad === 'function') {
+    if (!z.map[ny] || z.map[ny][nx] !== 'L') closeInWorldElevatorKeypad();
   }
   if (z.warps) {
     const wp = z.warps.find(w => w.x === nx && w.y === ny);
@@ -13493,12 +13501,16 @@ function startStep(dir) {
     const nextCh = z.map[ny][nx];
     const inWater = !z.isIndoor && (nextCh === '~' || nextCh === 'O');
     const inTall = !z.isIndoor && nextCh === '"';
-    const baseStepMs = inWater ? (running ? 120 : 175) : (running ? 95 : 140);
+    const onHomeEscalator = Boolean(z.isHomeInterior && (nextCh === 'U' || nextCh === 'D') && typeof getActiveHomeData === 'function' && getActiveHomeData()?.verticalTransport === 'escalator');
+    const baseStepMs = onHomeEscalator ? 76 : (inWater ? (running ? 120 : 175) : (running ? 95 : 140));
     const mountMult = (!inWater && typeof getMountSpeedMultiplier === 'function') ? getMountSpeedMultiplier() : 1;
     const boostMult = (!inWater && typeof getSpeedBoostMultiplier === 'function') ? getSpeedBoostMultiplier() : 1;
     const stepMs = Math.max(52, Math.round(baseStepMs * mountMult * boostMult));
     moveAnim = { active: true, fromX: save.px, fromY: save.py, toX: nx, toY: ny, t: 0, dur: stepMs, stepIdx: (moveAnim.stepIdx + 1) % 4 };
     save.px = nx; save.py = ny;
+    if (z.isHomeInterior && nextCh === 'L' && typeof openInWorldElevatorKeypad === 'function') {
+      setTimeout(() => { if (save.zoneId === 91 && z.map[save.py] && z.map[save.py][save.px] === 'L') openInWorldElevatorKeypad(); }, stepMs + 20);
+    }
     spawnStepParticles(nx * TILE, ny * TILE, inWater ? 'water' : inTall, z.theme);
     if (inWater) SFX.splash(); else if (inTall) SFX.rustle(); else SFX.step();
     if (!z.isIndoor && !inWater && save.activeMount && typeof tickVehicleStepUsage === 'function') tickVehicleStepUsage(z);
@@ -13621,8 +13633,7 @@ function interactIndoorTile(ch) {
   if (z.isHomeInterior) {
     if (ch === 'V' && typeof openHomeWindowPov === 'function') { openHomeWindowPov(false); return true; }
     if (ch === 'N' && typeof openHomeWindowPov === 'function') { openHomeWindowPov(true); return true; }
-    if (ch === 'U' && typeof stepHomeStairs === 'function') return stepHomeStairs('up');
-    if (ch === 'D' && typeof stepHomeStairs === 'function') return stepHomeStairs('down');
+    if (ch === 'L' && typeof openInWorldElevatorKeypad === 'function') return openInWorldElevatorKeypad();
     if (['b', 'u', 's', 'k', 'g'].includes(ch) && typeof interactHomeRoomTile === 'function') return interactHomeRoomTile(ch);
     return false;
   }
@@ -14163,10 +14174,9 @@ cv.addEventListener('click', e => {
   } else if (z.isHomeInterior && z.map[gy][gx] === 'N') {
     if (typeof openHomeWindowPov === 'function') openHomeWindowPov(true);
     return;
-  } else if (z.isHomeInterior && (z.map[gy][gx] === 'U' || z.map[gy][gx] === 'D')) {
-    acceptAdj = true; col = '#38bdf8';
-    const ch = z.map[gy][gx];
-    onArrive = () => { if (typeof stepHomeStairs === 'function') stepHomeStairs(ch === 'U' ? 'up' : 'down'); };
+  } else if (z.isHomeInterior && z.map[gy][gx] === 'L') {
+    acceptAdj = false; col = '#38bdf8';
+    onArrive = () => { if (typeof openInWorldElevatorKeypad === 'function') openInWorldElevatorKeypad(); };
   } else if (z.isHomeInterior && ['b', 'u', 's', 'k', 'g'].includes(z.map[gy][gx])) {
     acceptAdj = true; col = '#fde047';
     const ch = z.map[gy][gx];
@@ -14634,10 +14644,11 @@ function drawWorld(dt60 = 1) {
   const freeBumperPos = (z.isParkZone && typeof tickFreeBumperMovement === 'function') ? tickFreeBumperMovement(dt60) : null;
   const freeIcePos = (z.isSnowZone && typeof tickSnowIceSkateMovement === 'function') ? tickSnowIceSkateMovement(dt60, tick) : null;
   const cableCarPos = (z.isSnowZone && typeof tickSnowCableCarRide === 'function') ? tickSnowCableCarRide(dt60, tick) : null;
+  const homeElevPos = (z.isHomeInterior && typeof tickInWorldHomeElevator === 'function') ? tickInWorldHomeElevator(dt60) : null;
   if (z.isParkZone && typeof updateFreeVehicleControlsUi === 'function') updateFreeVehicleControlsUi();
   if (typeof updateSnowActivityControlsUi === 'function') updateSnowActivityControlsUi();
   if (typeof updateVehicleHudGauge === 'function') updateVehicleHudGauge();
-  const activeRideOrVeh = ridePos || freeSwanPos || freeBumperPos || freeIcePos || cableCarPos;
+  const activeRideOrVeh = ridePos || freeSwanPos || freeBumperPos || freeIcePos || cableCarPos || homeElevPos;
   const hideHeroEntity = Boolean(ridePos || freeSwanPos || freeBumperPos || cableCarPos);
   if (activeRideOrVeh) {
     rx = activeRideOrVeh.rx; ry = activeRideOrVeh.ry;
@@ -15136,6 +15147,7 @@ function drawWorld(dt60 = 1) {
     drawParkCoasterTrainOverlay(ctx, z, ox, oy, tick, TILE, rx, ry, ridingCoaster);
   }
   if (z.isSnowZone && typeof drawSnowCableCarOverlay === 'function') drawSnowCableCarOverlay(ctx, z, ox, oy, tick, TILE);
+  if (z.isHomeInterior && typeof drawInWorldHomeElevatorOverlay === 'function') drawInWorldHomeElevatorOverlay(ctx, z, ox, oy, tick, TILE);
   if (tick % 12 === 0 && typeof window.updateFishingNearbyPrompt === 'function') window.updateFishingNearbyPrompt();
   if (typeof drawSocialProjectiles === 'function') drawSocialProjectiles(ctx, ox, oy, dt60);
   if (typeof drawMapPings === 'function') drawMapPings(ctx, ox, oy, VIEW_W, VIEW_H, tick);
@@ -37566,18 +37578,37 @@ function drawHomeActionPreview(ctx, z, ox, oy, tickNow, TILE = 32) {
   } else if (_homeMode === 'pickup') {
     ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.5;
     ctx.strokeRect(sx + 1, sy + 1, TILE - 2, TILE - 2);
-  } else if (_homeMode === 'move_farm' && z.isHomeGarden) {
-    const chk = (typeof canMoveHomeFarmFieldTo === 'function') ? canMoveHomeFarmFieldTo(target.x, target.y) : { ok: true };
-    ctx.fillStyle = chk.ok ? 'rgba(250,204,21,0.24)' : 'rgba(239,68,68,0.28)';
-    ctx.fillRect(sx, sy, 7 * TILE, 7 * TILE);
+  } else if (_homeMode === 'move' && z.isHomeGarden && window._homeMovingGardenTarget) {
+    const mt = window._homeMovingGardenTarget;
+    const fp = (typeof getGardenMoveObjectFootprint === 'function') ? getGardenMoveObjectFootprint(mt.kind) : { w: mt.w || 1, h: mt.h || 1, icon: '🏠', label: mt.label || 'Công trình' };
+    const chk = (typeof canMoveGardenObjectTo === 'function') ? canMoveGardenObjectTo(mt.kind, target.x, target.y, mt.tree || null) : { ok: true };
+    const pw = fp.w * TILE, ph = fp.h * TILE;
+    ctx.fillStyle = chk.ok ? 'rgba(250,204,21,0.24)' : 'rgba(239,68,68,0.30)';
+    ctx.fillRect(sx, sy, pw, ph);
     ctx.strokeStyle = chk.ok ? '#facc15' : '#ef4444';
     ctx.lineWidth = 3;
     ctx.setLineDash([6, 4]);
-    ctx.strokeRect(sx + 1, sy + 1, 7 * TILE - 2, 7 * TILE - 2);
+    ctx.strokeRect(sx + 1, sy + 1, pw - 2, ph - 2);
     ctx.setLineDash([]);
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 24, sy + 3 * TILE - 10, 176, 22);
-    ctx.fillStyle = chk.ok ? '#fef08a' : '#fca5a5'; ctx.font = 'bold 11px Consolas'; ctx.textAlign = 'center';
-    ctx.fillText(chk.ok ? '🚜 ĐẶT RUỘNG 7×7 TẠI ĐÂY' : '⛔ VỊ TRÍ BỊ VƯỚNG!', sx + 3.5 * TILE, sy + 3 * TILE + 5);
+    const badgeW = Math.max(128, Math.min(210, pw + 46));
+    const bx = Math.round(sx + pw / 2 - badgeW / 2);
+    const by = Math.round(sy + ph / 2 - 11);
+    ctx.fillStyle = 'rgba(15,23,42,0.92)'; ctx.fillRect(bx, by, badgeW, 22);
+    ctx.strokeStyle = chk.ok ? '#facc15' : '#ef4444'; ctx.lineWidth = 1.5; ctx.strokeRect(bx, by, badgeW, 22);
+    ctx.fillStyle = chk.ok ? '#fef08a' : '#fca5a5'; ctx.font = 'bold 10px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText(chk.ok ? `${fp.icon} ĐẶT ${fp.label.toUpperCase()}` : '⛔ VỊ TRÍ BỊ VƯỚNG!', sx + pw / 2, by + 15);
+  } else if (_homeMode === 'move' && window._homeMovingItem && window._homeMovingItem.item) {
+    const mv = window._homeMovingItem.item;
+    ctx.globalAlpha = 0.65;
+    drawHomeFurniturePixel(ctx, mv.itemId, sx, sy, mv.rot || 0, tickNow, mv);
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.5;
+    ctx.setLineDash([5, 3]);
+    ctx.strokeRect(sx + 1, sy + 1, TILE - 2, TILE - 2);
+    ctx.setLineDash([]);
+  } else if (_homeMode === 'move') {
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+    ctx.strokeRect(sx + 1, sy + 1, TILE - 2, TILE - 2);
   } else if (_homeMode === 'hoe' || _homeMode === 'seed' || _homeMode === 'water') {
     ctx.strokeStyle = _homeMode === 'water' ? '#38bdf8' : '#facc15';
     ctx.lineWidth = 2.5;
@@ -37593,16 +37624,18 @@ function getTileInFrontOfHero() {
   return { x: save.px + dx, y: save.py + dy };
 }
 
-// Collision check for placed non-walkable furniture in Zone 90 & Zone 91 (floor-aware)!
+// Collision check for placed non-walkable furniture in Zone 90 & Stacked Zone 91 (floor-aware)!
 function isHomeFurnitureSolidAt(z, x, y) {
   if (!z || (!z.isHomeGarden && !z.isHomeInterior)) return false;
   const hd = getActiveHomeData();
-  const curF = z.isHomeInterior && typeof getActiveHomeFloor === 'function' ? getActiveHomeFloor() : 1;
-  const list = z.isHomeInterior
-    ? (hd.indoorItems || []).filter(it => (it.floor || 1) === curF)
-    : (hd.outdoorItems || []);
+  if (z.isHomeInterior) {
+    const loc = (typeof stackedToLocalInteriorY === 'function')
+      ? stackedToLocalInteriorY(z, y)
+      : { floor: (typeof getActiveHomeFloor === 'function' ? getActiveHomeFloor() : 1), localY: y };
+    return (hd.indoorItems || []).some(it => (it.floor || 1) === loc.floor && it.x === x && it.y === loc.localY && !getFurnDef(it.itemId)?.walkable);
+  }
   if (z.isHomeGarden && Array.isArray(hd.gardenTrees) && hd.gardenTrees.some(tr => tr.x === x && tr.y === y)) return true;
-  return list.some(it => it.x === x && it.y === y && !getFurnDef(it.itemId)?.walkable);
+  return (hd.outdoorItems || []).some(it => it.x === x && it.y === y && !getFurnDef(it.itemId)?.walkable);
 }
 
 // -------------------------------------------------------------------------
@@ -37655,34 +37688,67 @@ function handleHomeTileAction(gx, gy) {
   if (gx < 0 || gx >= cols || gy < 0 || gy >= rows) return false;
   const ch = z.map[gy][gx];
 
-  const curFloor = z.isHomeInterior && typeof getActiveHomeFloor === 'function' ? getActiveHomeFloor() : 1;
+  const locCoord = (z.isHomeInterior && typeof stackedToLocalInteriorY === 'function')
+    ? stackedToLocalInteriorY(z, gy)
+    : { floor: (z.isHomeInterior && typeof getActiveHomeFloor === 'function' ? getActiveHomeFloor() : 1), localY: gy };
+  const curFloor = locCoord.floor;
+  const localGy = locCoord.localY;
 
-  // 0A. MOVE ENTIRE 7x7 FARM FIELD MODE (Zone 90 Garden — keeps 100% of crops!)
-  if (_homeMode === 'move_farm' && z.isHomeGarden) {
-    if (typeof moveHomeFarmFieldTo === 'function') moveHomeFarmFieldTo(gx, gy);
-    return true;
-  }
-
-  // 0. MOVE FURNITURE MODE (Works in ANY room & across floors!)
+  // 0. UNIFIED MOVE MODE (Zone 90: House, Garage, Pet House, 7x7 Farm Field, Trees & Furniture! Zone 91: Indoor Furniture across all stacked floors!)
   if (_homeMode === 'move') {
+    // 0A. Placing a picked-up Garden Building / Farm Field / Tree in Zone 90!
+    if (z.isHomeGarden && window._homeMovingGardenTarget) {
+      const mt = window._homeMovingGardenTarget;
+      if (typeof moveGardenObjectTo === 'function') moveGardenObjectTo(mt.kind, gx, gy, mt.tree || null);
+      return true;
+    }
+
     const list = z.isHomeInterior ? hd.indoorItems : hd.outdoorItems;
-    const matchAt = (x, y) => list.find(it => it.x === x && it.y === y && (!z.isHomeInterior || (it.floor || 1) === curFloor));
+    const matchAt = (x, ly) => list.find(it => it.x === x && it.y === ly && (!z.isHomeInterior || (it.floor || 1) === curFloor));
+
     if (!window._homeMovingItem) {
-      const target = matchAt(gx, gy);
+      // Zone 90: Check direct click on House / Garage / Pet House / 7x7 Farm Field / Big Tree / Outdoor Furniture!
+      if (z.isHomeGarden) {
+        const hitSt = Array.isArray(z.structures) && z.structures.find(st => gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
+        if (hitSt) {
+          const kindMap = { my_home_house: 'house', home_garage: 'garage', pet_house: 'pet_house' };
+          const k = kindMap[hitSt.kind];
+          if (k && typeof pickGardenObjectToMove === 'function') {
+            pickGardenObjectToMove(k);
+            return true;
+          }
+        }
+        if (ch === 'D' && typeof pickGardenObjectToMove === 'function') {
+          pickGardenObjectToMove('farm');
+          return true;
+        }
+        const hitTree = (hd.gardenTrees || []).find(tr => tr.x === gx && tr.y === gy);
+        if (hitTree && typeof pickGardenObjectToMove === 'function') {
+          pickGardenObjectToMove('tree', hitTree);
+          return true;
+        }
+      }
+
+      const target = matchAt(gx, z.isHomeInterior ? localGy : gy);
       if (!target) {
-        if (typeof showZoneToast === 'function') showZoneToast('✋ Hãy chạm/click vào 1 món đồ đang đặt để nhấc lên di chuyển!');
+        if (typeof showZoneToast === 'function') {
+          showZoneToast(z.isHomeGarden
+            ? '✋ Chạm vào 🏠 Nhà, 🌾 Ruộng, 🚘 Gara, 🐾 Nhà Pet, 🌳 Cây Lớn hoặc đồ ngoại thất (hoặc chọn nút bên dưới) để di chuyển!'
+            : '✋ Hãy chạm/click vào 1 món đồ nội thất đang đặt để nhấc lên di chuyển!');
+        }
         return true;
       }
       window._homeMovingItem = { item: target, zoneId: z.id };
       if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
-      if (typeof showZoneToast === 'function') showZoneToast(`✋ Đang cầm ${getFurnDef(target.itemId)?.icon || '🪑'} ${getFurnDef(target.itemId)?.name || 'nội thất'}! Chạm ô trống bất kỳ (có thể đổi phòng/đổi tầng) để đặt xuống!`);
+      if (typeof showZoneToast === 'function') showZoneToast(`✋ Đang cầm ${getFurnDef(target.itemId)?.icon || '🪑'} ${getFurnDef(target.itemId)?.name || 'nội thất'}! Chạm ô trống bất kỳ để đặt xuống!`);
       updateHomeDockBar(true);
       return true;
     } else {
       const mv = window._homeMovingItem.item;
       const def = getFurnDef(mv.itemId);
+      const tgtY = z.isHomeInterior ? localGy : gy;
       // Clicking the same item rotates it 90°!
-      if (mv.x === gx && mv.y === gy && (!z.isHomeInterior || (mv.floor || 1) === curFloor)) {
+      if (mv.x === gx && mv.y === tgtY && (!z.isHomeInterior || (mv.floor || 1) === curFloor)) {
         mv.rot = ((mv.rot || 0) + 1) % 4;
         if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
         if (typeof showZoneToast === 'function') showZoneToast(`🔄 Đã xoay ${def?.name || 'đồ vật'} (${mv.rot * 90}°)! Chạm ô trống để đặt xuống.`);
@@ -37694,16 +37760,17 @@ function handleHomeTileAction(gx, gy) {
         if (typeof showZoneToast === 'function') showZoneToast('⚠️ Không thể mang nội thất ra vườn hoặc ngược lại!');
         return true;
       }
-      const occupied = matchAt(gx, gy);
+      const occupied = matchAt(gx, tgtY);
       const allowedGround = z.isHomeInterior ? ['.', 'R', '1', '2', '3', '4', 'B'].includes(ch) : (ch === '.' || ch === '=' || ch === 'F');
       const isWarp = (z.warps || []).some(w => w.x === gx && w.y === gy);
       const onStruct = z.isHomeGarden && Array.isArray(z.structures) && z.structures.some(st => gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
-      if (occupied || !allowedGround || isWarp || onStruct || (gx === save.px && gy === save.py && def && !def.walkable)) {
+      const onTree = z.isHomeGarden && Array.isArray(hd.gardenTrees) && hd.gardenTrees.some(tr => tr.x === gx && tr.y === gy);
+      if (occupied || !allowedGround || isWarp || onStruct || onTree || (gx === save.px && gy === save.py && def && !def.walkable)) {
         if (typeof showZoneToast === 'function') showZoneToast('⚠️ Vị trí này đã có vật cản — hãy chọn 1 ô sàn trống nhé!');
         return true;
       }
       mv.x = gx;
-      mv.y = gy;
+      mv.y = tgtY;
       if (z.isHomeInterior) mv.floor = curFloor;
       window._homeMovingItem = null;
       if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
@@ -37717,7 +37784,8 @@ function handleHomeTileAction(gx, gy) {
   // A. DECORATE MODE: Place selected furniture OR click existing item to ROTATE 90°!
   if (_homeMode === 'decor') {
     const list = z.isHomeInterior ? hd.indoorItems : hd.outdoorItems;
-    const existing = list.find(it => it.x === gx && it.y === gy && (!z.isHomeInterior || (it.floor || 1) === curFloor));
+    const tgtY = z.isHomeInterior ? localGy : gy;
+    const existing = list.find(it => it.x === gx && it.y === tgtY && (!z.isHomeInterior || (it.floor || 1) === curFloor));
     if (existing) {
       existing.rot = ((existing.rot || 0) + 1) % 4;
       if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
@@ -37739,16 +37807,17 @@ function handleHomeTileAction(gx, gy) {
       if (typeof showZoneToast === 'function') showZoneToast('📦 Bạn đã đặt hết món này rồi — ra 🏙️ Thành Phố SGU mua thêm nhé!');
       return true;
     }
-    // Check walkable empty tile (supports expanded rooms '1'..'4' & dynamic house/pet house footprints!)
-    const allowedGround = z.isHomeInterior ? ['.', 'R', '1', '2', '3', '4'].includes(ch) : (ch === '.' || ch === '=' || ch === 'F');
+    // Check walkable empty tile (supports expanded rooms '1'..'4', balcony 'B' & dynamic house/pet house footprints!)
+    const allowedGround = z.isHomeInterior ? ['.', 'R', '1', '2', '3', '4', 'B'].includes(ch) : (ch === '.' || ch === '=' || ch === 'F');
     const isWarp = (z.warps || []).some(w => w.x === gx && w.y === gy);
     const onStruct = z.isHomeGarden && Array.isArray(z.structures) && z.structures.some(st => gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
-    if (!allowedGround || isWarp || onStruct || (gx === save.px && gy === save.py && !def.walkable)) {
+    const onTree = z.isHomeGarden && Array.isArray(hd.gardenTrees) && hd.gardenTrees.some(tr => tr.x === gx && tr.y === gy);
+    if (!allowedGround || isWarp || onStruct || onTree || (gx === save.px && gy === save.py && !def.walkable)) {
       if (typeof showZoneToast === 'function') showZoneToast('⚠️ Không thể đặt đồ ở vị trí này (tránh tường, cửa ra vào, ruộng lúa & vị trí đang đứng)!');
       return true;
     }
     hd.furnitureInv[_homeSelectedItem]--;
-    const newItem = { id: 'f_' + Date.now() + '_' + Math.floor(Math.random() * 999), itemId: _homeSelectedItem, x: gx, y: gy, rot: _homePlaceRot };
+    const newItem = { id: 'f_' + Date.now() + '_' + Math.floor(Math.random() * 999), itemId: _homeSelectedItem, x: gx, y: tgtY, rot: _homePlaceRot };
     if (z.isHomeInterior) newItem.floor = curFloor;
     list.push(newItem);
     if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
@@ -37761,7 +37830,8 @@ function handleHomeTileAction(gx, gy) {
   // B. PICKUP / REMOVE FURNITURE MODE
   if (_homeMode === 'pickup') {
     const list = z.isHomeInterior ? hd.indoorItems : hd.outdoorItems;
-    const idx = list.findIndex(it => it.x === gx && it.y === gy && (!z.isHomeInterior || (it.floor || 1) === curFloor));
+    const tgtY = z.isHomeInterior ? localGy : gy;
+    const idx = list.findIndex(it => it.x === gx && it.y === tgtY && (!z.isHomeInterior || (it.floor || 1) === curFloor));
     if (idx < 0) {
       if (typeof showZoneToast === 'function') showZoneToast('📦 Click vào món đồ đã đặt để cất lại vào kho!');
       return true;
@@ -38023,18 +38093,36 @@ const INTERACTIVE_HOME_FURN_IDS = new Set([
 function findHomeFurnitureAt(z, gx, gy) {
   if (!z || (!z.isHomeGarden && !z.isHomeInterior)) return null;
   const hd = getActiveHomeData();
-  const curF = z.isHomeInterior && typeof getActiveHomeFloor === 'function' ? getActiveHomeFloor() : 1;
-  const list = z.isHomeInterior
-    ? (hd.indoorItems || []).filter(it => (it.floor || 1) === curF)
-    : (hd.outdoorItems || []);
-  return list.find(it => it.x === gx && it.y === gy) || null;
+  if (z.isHomeInterior) {
+    const loc = (typeof stackedToLocalInteriorY === 'function')
+      ? stackedToLocalInteriorY(z, gy)
+      : { floor: (typeof getActiveHomeFloor === 'function' ? getActiveHomeFloor() : 1), localY: gy };
+    return (hd.indoorItems || []).find(it => (it.floor || 1) === loc.floor && it.x === gx && it.y === loc.localY) || null;
+  }
+  return (hd.outdoorItems || []).find(it => it.x === gx && it.y === gy) || null;
 }
 
 window._homeMovingItem = null;
+window._homeMovingGardenTarget = null;
+
+window.pickGardenObjectToMove = function (kind, treeObj = null) {
+  if (!isViewingOwnHome()) return;
+  const z = (typeof getZone === 'function') ? getZone() : null;
+  if (!z || !z.isHomeGarden) return;
+  const fp = (typeof getGardenMoveObjectFootprint === 'function') ? getGardenMoveObjectFootprint(kind) : { w: 1, h: 1, icon: '🏠', label: kind };
+  window._homeMovingItem = null;
+  window._homeMovingGardenTarget = { kind, w: fp.w, h: fp.h, icon: fp.icon, label: fp.label, tree: treeObj || null };
+  _homeMode = 'move';
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  if (typeof showZoneToast === 'function') showZoneToast(`✋ Đang dời ${fp.icon} ${fp.label} (${fp.w}×${fp.h}) — Chạm bãi cỏ trống để đặt sang vị trí mới!`);
+  updateHomeDockBar(true);
+};
+
 window.startMovingHomeFurniture = function (item) {
   if (!item || !isViewingOwnHome()) return;
   const z = (typeof getZone === 'function') ? getZone() : null;
   if (!z) return;
+  window._homeMovingGardenTarget = null;
   window._homeMovingItem = { item, zoneId: z.id };
   _homeMode = 'move';
   if (typeof closeModal === 'function') { closeModal('modal-home-furn-ui'); closeModal('modal-home-tv'); }
@@ -38044,6 +38132,7 @@ window.startMovingHomeFurniture = function (item) {
 };
 window.cancelMovingHomeFurniture = function () {
   window._homeMovingItem = null;
+  window._homeMovingGardenTarget = null;
   _homeMode = 'walk';
   if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
   updateHomeDockBar(true);
@@ -38062,13 +38151,17 @@ function _rotToFacingDir(rot) {
 function hopHeroOntoHomeFurniture(item, poseId, dir, toastMsg) {
   if (!item) return;
   if (typeof clearAutoPath === 'function') clearAutoPath();
+  const z = (typeof getZone === 'function') ? getZone() : null;
+  const worldY = (z && z.isHomeInterior && typeof localToStackedInteriorY === 'function')
+    ? localToStackedInteriorY(z, item.floor || 1, item.y)
+    : item.y;
   if (typeof save !== 'undefined' && save) {
     save.px = item.x;
-    save.py = item.y;
+    save.py = worldY;
     save.dir = dir || _rotToFacingDir(item.rot);
   }
   if (typeof moveAnim !== 'undefined') {
-    moveAnim = { active: false, fromX: item.x, fromY: item.y, toX: item.x, toY: item.y, t: 0, dur: 140, stepIdx: 0 };
+    moveAnim = { active: false, fromX: item.x, fromY: worldY, toX: item.x, toY: worldY, t: 0, dur: 140, stepIdx: 0 };
   }
   if (typeof setMyPose === 'function') setMyPose(poseId, true);
   if (typeof broadcastMyState === 'function') broadcastMyState();
@@ -38128,8 +38221,16 @@ window.syncHomeDockMount = function () {
 };
 
 window.setHomeMode = function (mode) {
+  if (mode === 'move_farm') {
+    _homeMode = 'move';
+    if (typeof pickGardenObjectToMove === 'function') pickGardenObjectToMove('farm');
+    return;
+  }
   _homeMode = mode;
-  if (mode !== 'move') window._homeMovingItem = null;
+  if (mode !== 'move') {
+    window._homeMovingItem = null;
+    window._homeMovingGardenTarget = null;
+  }
   if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
   updateHomeDockBar(true);
 };
@@ -38176,11 +38277,13 @@ function updateHomeDockBar(force = false) {
   const activeHd = getActiveHomeData();
   const curF = z.isHomeInterior && typeof getActiveHomeFloor === 'function' ? getActiveHomeFloor() : 1;
   const maxF = z.isHomeInterior && typeof getActiveHomeMaxFloors === 'function' ? getActiveHomeMaxFloors(activeHd) : 1;
-  const mvId = (window._homeMovingItem && window._homeMovingItem.item) ? window._homeMovingItem.item.id : '';
+  const mvId = (window._homeMovingItem && window._homeMovingItem.item)
+    ? window._homeMovingItem.item.id
+    : (window._homeMovingGardenTarget ? ('g:' + window._homeMovingGardenTarget.kind) : '');
   const invSum = Object.values(myHd.furnitureInv || {}).reduce((a, b) => a + b, 0);
   const seedSig = Object.entries(myHd.seeds || {}).map(([k, v]) => k + ':' + v).join(',');
   const cropSum = Object.values(myHd.crops || {}).reduce((a, b) => a + Number(b || 0), 0);
-  const key = `${z.id}|${own}|${getActiveHomeOwnerHandle()}|${_homeMode}|${_homeSelectedItem}|${_homePlaceRot}|${seedSig}|${window._activeSeedId || 'rice'}|${cropSum}|${myHd.tools.join(',')}|${invSum}|${curF}/${maxF}|${myHd.verticalTransport || 'stairs'}|${mvId}|${_homeDockCollapsed ? 1 : 0}`;
+  const key = `${z.id}|${own}|${getActiveHomeOwnerHandle()}|${_homeMode}|${_homeSelectedItem}|${_homePlaceRot}|${seedSig}|${window._activeSeedId || 'rice'}|${cropSum}|${myHd.tools.join(',')}|${invSum}|${curF}/${maxF}|${myHd.verticalTransport || 'stairs'}|${myHd.garageLv || 0}|${myHd.petHouse || 0}|${mvId}|${_homeDockCollapsed ? 1 : 0}`;
   if (!force && key === _homeDockKey) return;
   _homeDockKey = key;
   dock.style.display = 'flex';
@@ -38256,21 +38359,33 @@ function updateHomeDockBar(force = false) {
       `).join('')}
       <button type="button" class="arc-px-btn lb sm" onclick="warpToZone(89,16,9,'up')">🌱 Mua Thêm Hạt</button>
     </div>`;
-  } else if (_homeMode === 'move_farm' && z.isHomeGarden) {
-    decorRow = `<div class="hd-decor-strip">
-      <span style="color:#fef08a;font-size:0.72rem;font-weight:900;white-space:nowrap;">🚜 Chạm bãi cỏ trống bất kỳ để dời toàn bộ Ruộng Lúa 7×7 (giữ nguyên 100% cây đang trồng)!</span>
-      <button type="button" class="arc-px-btn coral sm" onclick="setHomeMode('walk')">✖️ Hủy</button>
-    </div>`;
   } else if (_homeMode === 'move') {
-    if (window._homeMovingItem && window._homeMovingItem.item) {
+    if (z.isHomeGarden && window._homeMovingGardenTarget) {
+      const mt = window._homeMovingGardenTarget;
+      decorRow = `<div class="hd-decor-strip">
+        <span style="color:#fef08a;font-size:0.72rem;font-weight:900;white-space:nowrap;">✋ Đang dời: ${mt.icon || '🏠'} ${esc(mt.label)} (${mt.w}×${mt.h}) — Chạm bãi cỏ trống để đặt!</span>
+        <button type="button" class="arc-px-btn coral sm" onclick="window._homeMovingGardenTarget=null;updateHomeDockBar(true);">✖️ Chọn Khác</button>
+      </div>`;
+    } else if (window._homeMovingItem && window._homeMovingItem.item) {
       const mDef = getFurnDef(window._homeMovingItem.item.itemId);
       decorRow = `<div class="hd-decor-strip">
-        <span style="color:#fef08a;font-size:0.72rem;font-weight:900;white-space:nowrap;">✋ Đang cầm: ${mDef ? (mDef.icon + ' ' + esc(mDef.name)) : 'Nội thất'} — Chạm ô trống để đặt!</span>
+        <span style="color:#fef08a;font-size:0.72rem;font-weight:900;white-space:nowrap;">✋ Đang cầm: ${mDef ? (mDef.icon + ' ' + esc(mDef.name)) : 'Đồ vật'} — Chạm ô trống để đặt!</span>
         <button type="button" class="arc-px-btn purple sm" onclick="if(window._homeMovingItem){window._homeMovingItem.item.rot=((window._homeMovingItem.item.rot||0)+1)%4;broadcastMyHomeLiveUpdate();updateHomeDockBar(true);}">🔄 Xoay</button>
         <button type="button" class="arc-px-btn coral sm" onclick="cancelMovingHomeFurniture()">✖️ Hủy</button>
       </div>`;
+    } else if (z.isHomeGarden) {
+      const hasGar = (myHd.garageLv || 0) >= 1;
+      const hasPetH = (myHd.petHouse || 0) >= 1;
+      decorRow = `<div class="hd-decor-strip">
+        <span style="color:#bae6fd;font-size:0.7rem;font-weight:900;white-space:nowrap;">✋ Dời nhanh:</span>
+        <button type="button" class="arc-px-btn start sm" onclick="pickGardenObjectToMove('house')">🏠 Nhà</button>
+        <button type="button" class="arc-px-btn mint sm" onclick="pickGardenObjectToMove('farm')">🌾 Ruộng 7×7</button>
+        ${hasGar ? `<button type="button" class="arc-px-btn lb sm" onclick="pickGardenObjectToMove('garage')">🚘 Xưởng Gara</button>` : ''}
+        ${hasPetH ? `<button type="button" class="arc-px-btn purple sm" onclick="pickGardenObjectToMove('pet_house')">🐾 Nhà Pet</button>` : ''}
+        <span style="color:#94a3b8;font-size:0.68rem;font-weight:800;white-space:nowrap;">(hoặc chạm thẳng vào Nhà/Gara/Ruộng/Cây/Đồ trên sân!)</span>
+      </div>`;
     } else {
-      decorRow = `<div class="hd-decor-strip"><span style="color:#bae6fd;font-size:0.72rem;font-weight:800;white-space:nowrap;">✋ Chạm vào BẤT KỲ nội thất nào trong phòng để nhấc lên &amp; di chuyển sang vị trí mới!</span></div>`;
+      decorRow = `<div class="hd-decor-strip"><span style="color:#bae6fd;font-size:0.72rem;font-weight:800;white-space:nowrap;">✋ Chạm vào BẤT KỲ nội thất nào trong nhà để nhấc lên &amp; di chuyển sang phòng/tầng mới!</span></div>`;
     }
   } else if (_homeMode === 'decor') {
     const vMode = myHd.verticalTransport || 'stairs';
@@ -38305,8 +38420,7 @@ function updateHomeDockBar(force = false) {
         ${hasWater ? `<button type="button" class="arc-px-btn ${_homeMode === 'water' ? 'start' : 'lb'} sm" data-home-tool="water" onclick="setHomeMode('water')">💧 Tưới</button>` : ''}
       ` : ''}
       <button type="button" class="arc-px-btn ${_homeMode === 'decor' ? 'start' : 'purple'} sm" data-home-tool="decor" onclick="setHomeMode('decor')">🪑 Decor</button>
-      <button type="button" class="arc-px-btn ${_homeMode === 'move' ? 'start' : 'lb'} sm" data-home-tool="move" onclick="setHomeMode('move')">✋ Di Chuyển</button>
-      ${z.isHomeGarden ? `<button type="button" class="arc-px-btn ${_homeMode === 'move_farm' ? 'start' : 'mint'} sm" data-home-tool="move_farm" onclick="setHomeMode('move_farm')" title="Di chuyển toàn bộ khu ruộng lúa 7x7 trong sân vườn">🚜 Dời Ruộng</button>` : ''}
+      <button type="button" class="arc-px-btn ${_homeMode === 'move' ? 'start' : 'lb'} sm" data-home-tool="move" onclick="setHomeMode('move')" title="${z.isHomeGarden ? 'Di chuyển Nhà, Ruộng 7x7, Gara, Nhà Pet, Cây Lớn & đồ ngoại thất' : 'Di chuyển đồ nội thất'}">✋ Di Chuyển</button>
       <button type="button" class="arc-px-btn ${_homeMode === 'pickup' ? 'coral' : 'back'} sm" data-home-tool="pickup" onclick="setHomeMode('pickup')">📦 Cất</button>
       ${floorBtnsHtml}
       ${z.isHomeInterior ? `<button type="button" class="arc-px-btn mint sm" onclick="if(typeof openHomeWindowPov==='function')openHomeWindowPov()" title="Ngắm cảnh ngoài nhà góc nhìn thứ nhất">🪟 Cửa Sổ 1P</button>` : ''}
@@ -39227,6 +39341,15 @@ function ensureHomeEstateFields(hd) {
   if (!hd.farmShift || typeof hd.farmShift !== 'object') hd.farmShift = { dx: 0, dy: 0 };
   hd.farmShift.dx = Number(hd.farmShift.dx || 0);
   hd.farmShift.dy = Number(hd.farmShift.dy || 0);
+  if (!hd.houseShift || typeof hd.houseShift !== 'object') hd.houseShift = { dx: 0, dy: 0 };
+  hd.houseShift.dx = Number(hd.houseShift.dx || 0);
+  hd.houseShift.dy = Number(hd.houseShift.dy || 0);
+  if (!hd.garageShift || typeof hd.garageShift !== 'object') hd.garageShift = { dx: 0, dy: 0 };
+  hd.garageShift.dx = Number(hd.garageShift.dx || 0);
+  hd.garageShift.dy = Number(hd.garageShift.dy || 0);
+  if (!hd.petHouseShift || typeof hd.petHouseShift !== 'object') hd.petHouseShift = { dx: 0, dy: 0 };
+  hd.petHouseShift.dx = Number(hd.petHouseShift.dx || 0);
+  hd.petHouseShift.dy = Number(hd.petHouseShift.dy || 0);
   if (!['stairs', 'escalator', 'elevator'].includes(hd.verticalTransport)) hd.verticalTransport = 'stairs';
   hd.petHouseFood = Math.max(0, Number(hd.petHouseFood || 0));
   if (!hd.lastPetAutoFeedAt) hd.lastPetAutoFeedAt = Date.now();
@@ -39237,6 +39360,9 @@ function ensureHomeEstateFields(hd) {
 }
 
 window._activeHomeFloor = window._activeHomeFloor || 1;
+window._homeFloorVisAlpha = window._homeFloorVisAlpha || { 1: 1, 2: 0.35, 3: 0.35, 4: 0.35 };
+window._inWorldElevator = null;
+
 window.getActiveHomeMaxFloors = function (hd) {
   const h = hd || (typeof getActiveHomeData === 'function' ? getActiveHomeData() : null);
   if (!h) return 1;
@@ -39249,6 +39375,44 @@ window.getActiveHomeFloor = function () {
   window._activeHomeFloor = f;
   return f;
 };
+
+// Stacked Multi-Floor Zone 91 Coordinate Helpers (ALL floors live physically inside ONE Zone 91!)
+window.getHomeFloorBand = function (z, floorNum) {
+  if (!z || !Array.isArray(z._floorBands) || !z._floorBands.length) return null;
+  const f = Number(floorNum || 1);
+  return z._floorBands.find(b => b.floor === f) || z._floorBands[z._floorBands.length - 1];
+};
+
+window.getHomeFloorBandAtY = function (z, worldY) {
+  if (!z || !Array.isArray(z._floorBands) || !z._floorBands.length) return null;
+  const y = Number(worldY || 0);
+  // Bands are ordered top (maxFloors) to bottom (Floor 1); pick the band whose midpoint-split span contains y!
+  for (let i = 0; i < z._floorBands.length; i++) {
+    const b = z._floorBands[i];
+    const nextB = z._floorBands[i + 1];
+    // Split smoothly halfway through the staircase/connector band between upper floor and lower floor!
+    const splitY = nextB ? ((b.y1 + nextB.y0) * 0.5) : (b.totalEndY + 999);
+    if (y <= splitY) return b;
+  }
+  return z._floorBands[z._floorBands.length - 1];
+};
+
+window.getHomeFloorAtY = function (z, worldY) {
+  const b = window.getHomeFloorBandAtY(z, worldY);
+  return b ? b.floor : window.getActiveHomeFloor();
+};
+
+window.localToStackedInteriorY = function (z, floorNum, localY) {
+  const b = window.getHomeFloorBand(z, floorNum);
+  return b ? (b.y0 + Number(localY || 0)) : Number(localY || 0);
+};
+
+window.stackedToLocalInteriorY = function (z, worldY) {
+  const b = window.getHomeFloorBandAtY(z, worldY);
+  if (!b) return { floor: window.getActiveHomeFloor(), localY: Number(worldY || 0) };
+  return { floor: b.floor, localY: Number(worldY || 0) - b.y0 };
+};
+
 window.hasOwnedHomeTransport = function (hd, mode) {
   if (mode === 'stairs') return true;
   if (!hd) return false;
@@ -39267,8 +39431,9 @@ window.setHomeVerticalTransport = function (mode) {
     }
     return;
   }
-  // Toggle off back to stairs if clicking already-active escalator/elevator
   hd.verticalTransport = (hd.verticalTransport === mode && mode !== 'stairs') ? 'stairs' : mode;
+  window._inWorldElevator = null;
+  if (typeof applyActiveHomeLayout === 'function') applyActiveHomeLayout(true);
   if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
   if (typeof broadcastMyHomeLiveUpdate === 'function') broadcastMyHomeLiveUpdate();
   if (typeof updateHomeDockBar === 'function') updateHomeDockBar(true);
@@ -39276,96 +39441,329 @@ window.setHomeVerticalTransport = function (mode) {
   if (typeof showZoneToast === 'function') showZoneToast(`✨ Đã đổi lối lên tầng trong nhà sang: ${lbl}!`);
 };
 
-// Cinematic Floor Cross-Fade Transition State (fades current floor out while stepping up/down -> fades next floor in!)
-window._homeFloorFade = null; // { phase:'out'|'in', alpha:0..1, dir:'up'|'down', targetFloor, transport, label }
+// Kept as a no-op / lightweight hook for backward compatibility (walking stairs is now 100% seamless in ONE Zone 91!)
+window._homeFloorFade = null;
 
 window.setActiveHomeFloor = function (targetFloor, opts = {}) {
   const maxF = window.getActiveHomeMaxFloors();
   const nextF = Math.max(1, Math.min(maxF, Number(targetFloor || 1)));
   const prevF = window.getActiveHomeFloor();
-  window._activeHomeFloor = nextF;
-  if (typeof applyActiveHomeLayout === 'function') applyActiveHomeLayout(false);
+  const hd = (typeof getActiveHomeData === 'function') ? getActiveHomeData() : null;
   const z91 = (typeof getZones === 'function') ? getZones().find(z => z.id === 91) : null;
-  if (z91 && typeof save !== 'undefined' && save && save.zoneId === 91) {
-    if (opts.viaStairs === 'up' && z91._stairsDown) {
-      save.px = z91._stairsDown.x; save.py = Math.min((z91._mainH || z91.map.length) - 2, z91._stairsDown.y + 2); save.dir = 'down';
-    } else if (opts.viaStairs === 'down' && z91._stairsUp) {
-      save.px = z91._stairsUp.x; save.py = Math.min((z91._mainH || z91.map.length) - 2, z91._stairsUp.y + 2); save.dir = 'down';
-    } else if (z91.spawn) {
-      save.px = z91.spawn.x; save.py = z91.spawn.y; save.dir = 'up';
-    }
-    if (typeof moveAnim !== 'undefined') moveAnim = { active: false, fromX: save.px, fromY: save.py, toX: save.px, toY: save.py, t: 0, dur: 140, stepIdx: 0 };
-    if (typeof clearAutoPath === 'function') clearAutoPath();
+
+  // If in Elevator mode and triggered from Dock / UI inside Zone 91, play the real in-world elevator ride!
+  if (!opts.instant && hd && hd.verticalTransport === 'elevator' && maxF > 1 && z91 && typeof save !== 'undefined' && save && save.zoneId === 91 && nextF !== prevF) {
+    window.startInWorldElevatorRide(nextF);
+    return nextF;
   }
-  if (typeof SFX !== 'undefined' && SFX.door && nextF !== prevF) SFX.door();
+
+  window._activeHomeFloor = nextF;
+  if (z91 && !Array.isArray(z91._floorBands) && typeof applyActiveHomeLayout === 'function') {
+    applyActiveHomeLayout(false);
+  }
+  if (z91 && typeof save !== 'undefined' && save && save.zoneId === 91) {
+    const band = window.getHomeFloorBand(z91, nextF);
+    if (band) {
+      if (opts.keepPos) {
+        // Walking continuously across stairs — keep Hero's exact continuous coordinates!
+      } else {
+        save.px = Math.max(1, Math.min(z91.map[0].length - 2, band.stairX));
+        save.py = Math.min(band.y1 - 1, band.y0 + 3);
+        save.dir = 'down';
+        if (typeof moveAnim !== 'undefined') moveAnim = { active: false, fromX: save.px, fromY: save.py, toX: save.px, toY: save.py, t: 0, dur: 140, stepIdx: 0 };
+        if (typeof clearAutoPath === 'function') clearAutoPath();
+      }
+    }
+    const tDef = hd ? getHouseTierDef(hd.houseTier) : HOME_HOUSE_TIERS[0];
+    const floorTag = maxF > 1 ? ` • ${window.getHomeFloorLabel(nextF)}` : '';
+    z91.name = `${tDef.icon} ${tDef.name}${floorTag}`;
+  }
   if (typeof updateHUD === 'function') updateHUD();
   if (typeof updateHomeDockBar === 'function') updateHomeDockBar(true);
   if (typeof broadcastMyState === 'function') broadcastMyState();
-  if (nextF !== prevF && !opts.silentToast && typeof showZoneToast === 'function') {
-    showZoneToast(`🏢 Đã lên/xuống ${window.getHomeFloorLabel(nextF)} — Nhấn cửa sổ 🪟 hoặc bước ra Ban Công ngắm khu vườn thật!`);
-  }
   return nextF;
 };
 
-window.stepHomeStairs = function (dir) {
-  if (window._homeFloorFade && window._homeFloorFade.phase === 'out') return true;
-  const hd = (typeof getActiveHomeData === 'function') ? getActiveHomeData() : null;
-  const transport = (hd && hd.verticalTransport) || 'stairs';
-  const cur = window.getActiveHomeFloor();
+// ============================================================================
+// 1B. REAL IN-WORLD GLASS ELEVATOR (COMPACT KEYPAD -> DOOR CLOSE -> GLIDE -> OPEN!)
+// ============================================================================
+window.closeInWorldElevatorKeypad = function () {
+  const el = document.getElementById('inworld-elev-keypad');
+  if (el) el.remove();
+};
+
+window.openInWorldElevatorKeypad = function () {
+  if (window._inWorldElevator && window._inWorldElevator.active) return true;
   const maxF = window.getActiveHomeMaxFloors();
-  if (transport === 'elevator' && maxF > 1 && typeof openHomeFurnitureModal === 'function') {
-    // Elevator replaces staircase: stepping into Elevator opens animated Floor Selector cabin!
-    openHomeFurnitureModal({ id: 'builtin_elevator', itemId: 'in_elevator', x: 0, y: 0, rot: 0, floor: cur, _builtinTransport: true });
+  const curF = window.getActiveHomeFloor();
+  if (maxF < 2) {
+    if (typeof showZoneToast === 'function') showZoneToast('🛗 Hãy xây thêm Tầng 1–3 tại Sàn BĐS để đi thang máy lên lầu nhé!');
     return true;
   }
-  const targetF = dir === 'up' ? (cur < maxF ? cur + 1 : 0) : (cur > 1 ? cur - 1 : 0);
-  if (!targetF) return false;
   if (typeof clearAutoPath === 'function') clearAutoPath();
-  if (typeof SFX !== 'undefined' && SFX.step) SFX.step();
-  const icon = transport === 'escalator' ? '🎢' : '🪜';
-  const verb = transport === 'escalator' ? (dir === 'up' ? 'Đang lướt thang cuốn lên' : 'Đang lướt thang cuốn xuống') : (dir === 'up' ? 'Đang bước cầu thang lên' : 'Đang bước cầu thang xuống');
-  window._homeFloorFade = {
-    phase: 'out', alpha: 0, dir, targetFloor: targetF, transport,
-    label: `${icon} ${verb} ${window.getHomeFloorLabel(targetF)}...`
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  window.closeInWorldElevatorKeypad();
+  const el = document.createElement('div');
+  el.id = 'inworld-elev-keypad';
+  el.style.cssText = 'position:fixed;right:16px;bottom:92px;z-index:9500;background:#0f172a;border:3px solid #38bdf8;box-shadow:0 12px 32px rgba(0,0,0,0.82);padding:11px 12px;width:236px;color:#f8fafc;font-family:Consolas,monospace;';
+  el.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:2px solid #334155;padding-bottom:6px;margin-bottom:8px;">
+      <span style="font-size:0.82rem;font-weight:900;color:#fef08a;">🛗 BẢNG CHỌN TẦNG</span>
+      <button type="button" class="arc-px-btn coral sm" style="padding:2px 7px;min-height:26px;" onclick="closeInWorldElevatorKeypad()">✖</button>
+    </div>
+    <div style="font-size:0.72rem;color:#7dd3fc;margin-bottom:8px;font-weight:800;">Đang ở: <strong style="color:#4ade80;">${window.getHomeFloorLabel(curF)}</strong></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+      ${Array.from({ length: maxF }, (_, i) => {
+        const fn = maxF - i; // Top floor at top like real elevator panel!
+        const isHere = fn === curF;
+        const lbl = fn === 1 ? '[G] Trệt' : `[${fn - 1}] Tầng ${fn - 1}`;
+        return `<button type="button" class="arc-px-btn ${isHere ? 'mint' : 'start'} sm" style="min-height:42px;touch-action:none;" onclick="startInWorldElevatorRide(${fn})">${isHere ? '● ' : ''}${lbl}</button>`;
+      }).join('')}
+    </div>
+  `;
+  document.body.appendChild(el);
+  return true;
+};
+
+window.startInWorldElevatorRide = function (targetFloor) {
+  window.closeInWorldElevatorKeypad();
+  if (typeof closeHomeFurnitureModal === 'function') closeHomeFurnitureModal();
+  if (window._inWorldElevator && window._inWorldElevator.active) return false;
+  const maxF = window.getActiveHomeMaxFloors();
+  const curF = window.getActiveHomeFloor();
+  const dstF = Math.max(1, Math.min(maxF, Number(targetFloor || 1)));
+  if (dstF === curF) {
+    if (typeof showZoneToast === 'function') showZoneToast(`🛗 Bạn đang ở sẵn ${window.getHomeFloorLabel(curF)} rồi!`);
+    return false;
+  }
+  const z91 = (typeof getZones === 'function') ? getZones().find(z => z.id === 91) : null;
+  if (!z91 || !Array.isArray(z91._floorBands)) {
+    window.setActiveHomeFloor(dstF, { instant: true });
+    return true;
+  }
+  const fromBand = window.getHomeFloorBand(z91, curF);
+  const toBand = window.getHomeFloorBand(z91, dstF);
+  if (!fromBand || !toBand) return false;
+  if (typeof clearAutoPath === 'function') clearAutoPath();
+
+  const cabinX = fromBand.stairX;
+  const heroX = cabinX + 0.5;
+  const fromY = fromBand.elevY;
+  const toY = toBand.elevY;
+
+  if (typeof save !== 'undefined' && save) {
+    save.px = cabinX;
+    save.py = fromY;
+    save.dir = 'down';
+  }
+  if (typeof moveAnim !== 'undefined') {
+    moveAnim = { active: false, fromX: cabinX, fromY, toX: cabinX, toY: fromY, t: 0, dur: 140, stepIdx: 0 };
+  }
+  if (typeof SFX !== 'undefined' && SFX.door) SFX.door();
+
+  const floorsDelta = Math.abs(dstF - curF);
+  window._inWorldElevator = {
+    active: true,
+    phase: 'closing',   // 'closing' -> 'moving' -> 'opening'
+    elapsed: 0,
+    closeMs: 460,
+    moveMs: Math.max(650, floorsDelta * 720),
+    openMs: 460,
+    doorOpen: 1,
+    x: cabinX,
+    heroX,
+    fromY,
+    toY,
+    curY: fromY,
+    fromFloor: curF,
+    toFloor: dstF,
+    curFloor: curF,
+    dirSign: dstF > curF ? 1 : -1,
+    lastBeepFloor: curF,
+    dingPlayed: false
   };
   return true;
 };
 
-window.drawAndTickHomeFloorFade = function (ctx, W, H, dt60 = 1) {
-  const f = window._homeFloorFade;
-  if (!f) return;
-  if (f.phase === 'out') {
-    f.alpha = Math.min(1, f.alpha + 0.085 * dt60);
-    if (f.alpha >= 1) {
-      window.setActiveHomeFloor(f.targetFloor, { viaStairs: f.dir, silentToast: true });
-      f.phase = 'in';
+window.tickInWorldHomeElevator = function (dt60 = 1) {
+  const e = window._inWorldElevator;
+  if (!e || !e.active) return null;
+  const z91 = (typeof getZones === 'function') ? getZones().find(z => z.id === 91) : null;
+  if (!z91 || (typeof save !== 'undefined' && save && save.zoneId !== 91)) {
+    window._inWorldElevator = null;
+    return null;
+  }
+  const dtMs = Math.max(4, Math.min(80, dt60 * 16.667));
+  e.elapsed += dtMs;
+
+  if (e.phase === 'closing') {
+    const p = Math.min(1, e.elapsed / e.closeMs);
+    e.doorOpen = 1 - p;
+    e.curY = e.fromY;
+    if (p >= 1) {
+      e.phase = 'moving';
+      e.elapsed = 0;
+      e.doorOpen = 0;
     }
-  } else {
-    f.alpha = Math.max(0, f.alpha - 0.075 * dt60);
-    if (f.alpha <= 0) { window._homeFloorFade = null; return; }
+  } else if (e.phase === 'moving') {
+    const p = Math.min(1, e.elapsed / e.moveMs);
+    // Smooth ease-in-out glide through the real stacked vertical shaft!
+    const ease = p < 0.5 ? (2 * p * p) : (1 - Math.pow(-2 * p + 2, 2) / 2);
+    e.curY = e.fromY + (e.toY - e.fromY) * ease;
+    e.doorOpen = 0;
+    const liveFloor = window.getHomeFloorAtY(z91, e.curY);
+    if (liveFloor !== e.curFloor) {
+      e.curFloor = liveFloor;
+      window._activeHomeFloor = liveFloor;
+      if (liveFloor !== e.lastBeepFloor) {
+        e.lastBeepFloor = liveFloor;
+        if (typeof tone === 'function') tone(e.dirSign > 0 ? (440 + liveFloor * 75) : (660 - liveFloor * 60), 0.11, 'sine', 0.12);
+      }
+    }
+    if (p >= 1) {
+      e.phase = 'opening';
+      e.elapsed = 0;
+      e.curY = e.toY;
+      e.curFloor = e.toFloor;
+      window._activeHomeFloor = e.toFloor;
+      if (!e.dingPlayed) {
+        e.dingPlayed = true;
+        if (typeof tone === 'function') { tone(880, 0.16, 'triangle', 0.15, 0); tone(1175, 0.24, 'triangle', 0.15, 0.13); }
+        else if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+      }
+    }
+  } else if (e.phase === 'opening') {
+    const p = Math.min(1, e.elapsed / e.openMs);
+    e.doorOpen = p;
+    e.curY = e.toY;
+    if (p >= 1) {
+      // Finished! Step Hero gently outside the open elevator bay so it won't re-trigger keypad!
+      const exitY = Math.min(z91.map.length - 2, Math.round(e.toY) + 1);
+      if (typeof save !== 'undefined' && save) {
+        save.px = e.x;
+        save.py = exitY;
+        save.dir = 'down';
+      }
+      if (typeof moveAnim !== 'undefined') {
+        moveAnim = { active: false, fromX: e.x, fromY: exitY, toX: e.x, toY: exitY, t: 0, dur: 140, stepIdx: 0 };
+      }
+      window._activeHomeFloor = e.toFloor;
+      const dstLbl = window.getHomeFloorLabel(e.toFloor);
+      window._inWorldElevator = null;
+      const hd = (typeof getActiveHomeData === 'function') ? getActiveHomeData() : null;
+      const tDef = hd ? getHouseTierDef(hd.houseTier) : HOME_HOUSE_TIERS[0];
+      z91.name = `${tDef.icon} ${tDef.name} • ${dstLbl}`;
+      if (typeof updateHUD === 'function') updateHUD();
+      if (typeof updateHomeDockBar === 'function') updateHomeDockBar(true);
+      if (typeof broadcastMyState === 'function') broadcastMyState();
+      if (typeof showZoneToast === 'function') showZoneToast(`✨ 🛗 Cửa thang máy đã mở tại ${dstLbl}!`);
+      return null;
+    }
   }
+  return { rx: e.heroX, ry: e.curY, dir: 'down', curFloor: e.curFloor };
+};
+
+// Drawn RIGHT AFTER Hero & entities in drawWorld so the metallic sliding doors physically close OVER the Hero!
+window.drawInWorldHomeElevatorOverlay = function (ctx, z, ox, oy, tickNow, TILE = 32) {
+  const e = window._inWorldElevator;
+  if (!e || !e.active || !z || !z.isHomeInterior) return;
+  const cx = Math.round(e.x * TILE - ox);
+  const cy = Math.round(e.curY * TILE - oy);
+  const cabW = TILE * 2;
+  const cabH = TILE + 12;
+  const topY = cy - 10;
+
   ctx.save();
-  ctx.fillStyle = `rgba(2, 6, 23, ${(f.alpha * 0.92).toFixed(3)})`;
-  ctx.fillRect(0, 0, W, H);
-  if (f.alpha > 0.25) {
-    ctx.globalAlpha = Math.min(1, f.alpha * 1.2);
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(W / 2 - 190, H / 2 - 22, 380, 44);
-    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.strokeRect(W / 2 - 190, H / 2 - 22, 380, 44);
-    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 14px Consolas'; ctx.textAlign = 'center';
-    ctx.fillText(f.label, W / 2, H / 2 + 5);
+  // Illuminated glass cabin surround & guide rails
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(cx - 2, topY - 2, cabW + 4, cabH + 4);
+
+  // Sliding Metallic + Frosted-Glass Doors closing/opening physically in front of Hero!
+  const halfW = cabW / 2;
+  const closedW = Math.round(halfW * (1 - Math.max(0, Math.min(1, e.doorOpen))));
+  if (closedW > 0) {
+    // Left door panel
+    ctx.fillStyle = '#64748b';
+    ctx.fillRect(cx, topY, closedW, cabH);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(cx + 2, topY + 2, Math.max(0, closedW - 4), cabH - 4);
+    if (closedW > 10) {
+      // Translucent glass window so you can still spot your character riding inside!
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.42)';
+      ctx.fillRect(cx + 5, topY + 6, Math.max(0, closedW - 10), cabH - 14);
+    }
+    // Right door panel
+    const rx0 = cx + cabW - closedW;
+    ctx.fillStyle = '#64748b';
+    ctx.fillRect(rx0, topY, closedW, cabH);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(rx0 + 2, topY + 2, Math.max(0, closedW - 4), cabH - 4);
+    if (closedW > 10) {
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.42)';
+      ctx.fillRect(rx0 + 5, topY + 6, Math.max(0, closedW - 10), cabH - 14);
+    }
+    // Door seam glow
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(cx + closedW - 1, topY, 2, cabH);
+    ctx.fillRect(rx0 - 1, topY, 2, cabH);
   }
+
+  // Up/down motion shimmer streaks along the glass shaft while moving!
+  if (e.phase === 'moving') {
+    ctx.fillStyle = 'rgba(250, 204, 21, 0.55)';
+    for (let i = 0; i < 4; i++) {
+      const syOff = (((tickNow * 3 * e.dirSign) + i * 11) % cabH + cabH) % cabH;
+      ctx.fillRect(cx - 5, topY + syOff, 3, 7);
+      ctx.fillRect(cx + cabW + 2, topY + syOff, 3, 7);
+    }
+  }
+
+  // Overhead Digital LED Floor Indicator Box mounted right above the real moving cabin!
+  const ledW = 74, ledH = 16;
+  const ledX = cx + Math.round((cabW - ledW) / 2);
+  const ledY = topY - 19;
+  ctx.fillStyle = '#020617';
+  ctx.fillRect(ledX, ledY, ledW, ledH);
+  ctx.strokeStyle = e.phase === 'moving' ? '#facc15' : '#4ade80';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(ledX, ledY, ledW, ledH);
+  const fTxt = e.curFloor === 1 ? 'TRỆT (G)' : `TẦNG ${e.curFloor - 1}`;
+  const arrow = e.phase === 'moving' ? (e.dirSign > 0 ? '▲ ' : '▼ ') : (e.phase === 'closing' ? '▷◁ ' : '◁▷ ');
+  ctx.fillStyle = e.phase === 'moving' ? '#facc15' : '#4ade80';
+  ctx.font = 'bold 10px Consolas';
+  ctx.textAlign = 'center';
+  ctx.fillText(`${arrow}${fTxt}`, cx + halfW, ledY + 12);
   ctx.restore();
 };
 
-// Returns live Balcony state when Hero stands on outdoor Balcony ('B') on an upper floor (for 2-way Garden visibility!)
+window.stepHomeStairs = function (dir) {
+  const hd = (typeof getActiveHomeData === 'function') ? getActiveHomeData() : null;
+  const transport = (hd && hd.verticalTransport) || 'stairs';
+  const maxF = window.getActiveHomeMaxFloors();
+  if (transport === 'elevator' && maxF > 1) {
+    return window.openInWorldElevatorKeypad();
+  }
+  // In 'stairs' and 'escalator' mode, stairs are 100% REAL WALKABLE TILES inside ONE stacked Zone 91!
+  // Return false so online_engine.startStep lets the Hero physically step onto the stair tile without teleporting!
+  return false;
+};
+
+window.drawAndTickHomeFloorFade = function () {
+  // No full-screen fade needed anymore — all floors are physically stacked in one seamless Zone 91!
+};
+
+// Returns live Balcony state when Hero stands on outdoor Balcony ('B') on any upper floor (for 2-way Garden visibility!)
 window.getMyHomeBalconyState = function () {
   if (typeof save === 'undefined' || !save || save.zoneId !== 91) return null;
   const z = (typeof getZone === 'function') ? getZone() : null;
   if (!z || !z.isHomeInterior || !z.map || !z.map[save.py]) return null;
   if (z.map[save.py][save.px] !== 'B') return null;
   const ownerHandle = (typeof getActiveHomeOwnerHandle === 'function') ? getActiveHomeOwnerHandle() : '';
-  const floor = window.getActiveHomeFloor();
-  const bx1 = z._balconyX1 || 3, bx2 = z._balconyX2 || (z.map[0].length - 4);
+  const band = window.getHomeFloorBandAtY(z, save.py);
+  const floor = band ? band.floor : window.getActiveHomeFloor();
+  const bx1 = (band && band.balconyX1) || z._balconyX1 || 3;
+  const bx2 = (band && band.balconyX2) || z._balconyX2 || (z.map[0].length - 4);
   const relX = Math.max(0, Math.min(1, (save.px - bx1) / Math.max(1, bx2 - bx1)));
   return { ownerHandle, floor, relX };
 };
@@ -39556,6 +39954,228 @@ function buildDynamicHomeInteriorLayout(hd, floorNum = 1) {
   };
 }
 
+// TRUE SINGLE-ZONE STACKED MULTI-FLOOR LAYOUT (ALL FLOORS LIVE PHYSICALLY IN ONE ZONE 91!)
+function buildStackedHomeInteriorLayout(hd) {
+  ensureHomeEstateFields(hd);
+  const tDef = getHouseTierDef(hd.houseTier);
+  const maxFloors = 1 + (hd.extraFloors || 0);
+  const vMode = hd.verticalTransport || 'stairs';
+
+  // Unified horizontal span across ALL built floors so vertical shafts & walls align perfectly!
+  let hasWestAny = false, hasEastAny = false;
+  for (let f = 1; f <= maxFloors; f++) {
+    const fRooms = hd.floorRooms[String(f)] || [];
+    if (fRooms.includes('bedroom') || fRooms.includes('kitchen')) hasWestAny = true;
+    if (fRooms.includes('bathroom') || fRooms.includes('gameroom')) hasEastAny = true;
+  }
+  const westW = hasWestAny ? 7 : 0;
+  const eastW = hasEastAny ? 7 : 0;
+  const mainW = tDef.inW;
+  const mainH = tDef.inH;
+  const totalW = mainW + westW + eastW;
+  const mx0 = westW;
+  const mx1 = westW + mainW - 1;
+  const doorX = mx0 + Math.floor(mainW / 2) - 1;
+  const stairX = mx1 - 2; // 2-tile-wide continuous vertical staircase / escalator / elevator shaft!
+
+  // Stack top (maxFloors) down to bottom (Floor 1 = Tầng Trệt)
+  const floorBands = [];
+  let curY0 = 0;
+  for (let f = maxFloors; f >= 1; f--) {
+    const hasBalcony = f >= 2 && Array.isArray(hd.balconyFloors) && hd.balconyFloors.includes(f);
+    const extraBelow = f === 1 ? 0 : (hasBalcony ? 6 : 3);
+    const balconyX1 = mx0 + 2;
+    const balconyX2 = Math.max(balconyX1 + 2, maxFloors > 1 ? (stairX - 2) : (mx1 - 2));
+    floorBands.push({
+      floor: f,
+      y0: curY0,
+      y1: curY0 + mainH - 1,
+      totalEndY: curY0 + mainH + extraBelow - 1,
+      mainH,
+      extraBelow,
+      hasBalcony,
+      balconyX1,
+      balconyX2,
+      stairX,
+      elevY: curY0 + 2,
+      doorX,
+      doorY: curY0 + mainH - 1
+    });
+    curY0 += mainH + extraBelow;
+  }
+  const totalH = Math.max(mainH, curY0);
+  const g = Array.from({ length: totalH }, () => Array(totalW).fill('#'));
+  const put = (x, y, ch) => { if (x >= 0 && x < totalW && y >= 0 && y < totalH) g[y][x] = ch; };
+  const fill = (x1, y1, x2, y2, ch) => { for (let y = y1; y <= y2; y++) for (let x = x1; x <= x2; x++) put(x, y, ch); };
+
+  const roomLabels = [];
+  const _roomSeedByFloor = {};
+  const bandsByFloor = {};
+  floorBands.forEach(b => { bandsByFloor[b.floor] = b; });
+
+  for (const band of floorBands) {
+    const f = band.floor;
+    const y0 = band.y0;
+    const fRooms = hd.floorRooms[String(f)] || [];
+
+    // Outer solid wall box for this floor's main room
+    fill(mx0, y0, mx1, y0 + mainH - 1, 'W');
+    fill(mx0 + 1, y0 + 2, mx1 - 1, y0 + mainH - 2, '.');
+
+    // North panorama windows (skip staircase/elevator column so shaft is never overwritten!)
+    const winStep = f >= 2 ? 3 : 4;
+    for (let wx = mx0 + 2; wx <= mx1 - 3; wx += winStep) {
+      if (maxFloors > 1 && wx + 1 >= stairX && wx <= stairX + 1) continue;
+      put(wx, y0 + 1, 'V'); put(wx + 1, y0 + 1, 'V');
+    }
+
+    if (f === 1) {
+      put(doorX, y0 + mainH - 2, 'R'); put(doorX + 1, y0 + mainH - 2, 'R');
+      put(doorX, y0 + mainH - 1, 'E'); put(doorX + 1, y0 + mainH - 1, 'E');
+    } else {
+      for (let wx = mx0 + 2; wx <= mx1 - 3; wx += 3) {
+        if (maxFloors > 1 && wx + 1 >= stairX && wx <= stairX + 1) continue;
+        put(wx, y0 + mainH - 1, 'V'); put(wx + 1, y0 + mainH - 1, 'V');
+      }
+      put(doorX, y0 + mainH - 3, 'R'); put(doorX + 1, y0 + mainH - 3, 'R');
+      if (band.hasBalcony) {
+        // Outdoor Garden overlook band (leaves East shaft clear!)
+        const ovRight = maxFloors > 1 ? (stairX - 2) : (totalW - 1);
+        fill(0, y0 + mainH, ovRight, y0 + mainH + band.extraBelow - 1, ' ');
+        const bDoor1 = Math.max(band.balconyX1 + 1, Math.min(band.balconyX2 - 2, doorX - 1));
+        const bDoor2 = Math.min(band.balconyX2 - 1, bDoor1 + 2);
+        fill(bDoor1, y0 + mainH - 1, bDoor2, y0 + mainH - 1, 'O');
+        fill(band.balconyX1, y0 + mainH, band.balconyX2, y0 + mainH + 1, 'B');
+        fill(band.balconyX1, y0 + mainH + 2, band.balconyX2, y0 + mainH + 2, 'N');
+        put(band.balconyX1 - 1, y0 + mainH, 'N'); put(band.balconyX1 - 1, y0 + mainH + 1, 'N'); put(band.balconyX1 - 1, y0 + mainH + 2, 'N');
+        put(band.balconyX2 + 1, y0 + mainH, 'N'); put(band.balconyX2 + 1, y0 + mainH + 1, 'N'); put(band.balconyX2 + 1, y0 + mainH + 2, 'N');
+      }
+    }
+
+    // Side Wings (Bedroom, Kitchen, Spa Bathroom, Game Room) on THIS floor!
+    const midRow = Math.floor(mainH / 2);
+    const seedCoords = {};
+    if (fRooms.includes('bedroom')) {
+      const rTop = 2, rBot = fRooms.includes('kitchen') ? (midRow - 1) : (mainH - 2);
+      fill(0, y0, mx0, y0 + rBot + 1, 'W');
+      fill(1, y0 + rTop, mx0 - 1, y0 + rBot, '1');
+      put(2, y0 + 1, 'V'); put(3, y0 + 1, 'V');
+      seedCoords.bedroom = [
+        { itemId: 'in_king_bed', x: 2, y: rTop, rot: 0 },
+        { itemId: 'in_lamp', x: 4, y: rTop, rot: 0 }
+      ];
+      const dy = Math.min(rBot - 1, rTop + 1);
+      put(mx0, y0 + dy, '1'); put(mx0, y0 + Math.min(rBot, dy + 1), '1');
+      roomLabels.push({ floor: f, x: Math.floor(mx0 / 2) + 0.5, y: y0 + rTop, text: '🛏️ PHÒNG NGỦ', bg: 'rgba(109,40,217,0.92)' });
+    }
+    if (fRooms.includes('kitchen')) {
+      const rTop = fRooms.includes('bedroom') ? (midRow + 1) : 2;
+      const rBot = mainH - 2;
+      fill(0, y0 + rTop - 1, mx0, y0 + mainH - 1, 'W');
+      fill(1, y0 + rTop, mx0 - 1, y0 + rBot, '3');
+      seedCoords.kitchen = [
+        { itemId: 'in_kitchen_stove', x: 2, y: rTop, rot: 0 },
+        { itemId: 'in_fridge', x: 4, y: rTop, rot: 0 }
+      ];
+      const dy = Math.min(rBot - 1, rTop + 1);
+      put(mx0, y0 + dy, '3'); put(mx0, y0 + Math.min(rBot, dy + 1), '3');
+      roomLabels.push({ floor: f, x: Math.floor(mx0 / 2) + 0.5, y: y0 + rTop, text: '🍳 PHÒNG BẾP', bg: 'rgba(180,83,9,0.92)' });
+    }
+    if (fRooms.includes('bathroom')) {
+      const rTop = 2, rBot = fRooms.includes('gameroom') ? (midRow - 1) : (mainH - 2);
+      fill(mx1, y0, totalW - 1, y0 + rBot + 1, 'W');
+      fill(mx1 + 1, y0 + rTop, totalW - 2, y0 + rBot, '2');
+      put(totalW - 4, y0 + 1, 'V'); put(totalW - 3, y0 + 1, 'V');
+      seedCoords.bathroom = [
+        { itemId: 'in_spa_tub', x: totalW - 3, y: rTop, rot: 0 },
+        { itemId: 'in_vanity_sink', x: mx1 + 2, y: rTop, rot: 0 }
+      ];
+      const dy = Math.min(rBot - 1, rTop + 1);
+      put(mx1, y0 + dy, '2'); put(mx1, y0 + Math.min(rBot, dy + 1), '2');
+      roomLabels.push({ floor: f, x: mx1 + Math.floor(eastW / 2) + 0.5, y: y0 + rTop, text: '🛁 PHÒNG TẮM', bg: 'rgba(2,132,199,0.92)' });
+    }
+    if (fRooms.includes('gameroom')) {
+      const rTop = fRooms.includes('bathroom') ? (midRow + 1) : 2;
+      const rBot = mainH - 2;
+      fill(mx1, y0 + rTop - 1, totalW - 1, y0 + mainH - 1, 'W');
+      fill(mx1 + 1, y0 + rTop, totalW - 2, y0 + rBot, '4');
+      seedCoords.gameroom = [
+        { itemId: 'in_arcade_rig', x: totalW - 3, y: rTop, rot: 0 },
+        { itemId: 'in_sofa', x: mx1 + 2, y: Math.min(rBot - 1, rTop + 2), rot: 0 }
+      ];
+      const dy = Math.min(rBot - 1, rTop + 1);
+      put(mx1, y0 + dy, '4'); put(mx1, y0 + Math.min(rBot, dy + 1), '4');
+      roomLabels.push({ floor: f, x: mx1 + Math.floor(eastW / 2) + 0.5, y: y0 + rTop, text: '🎮 PHÒNG GAME', bg: 'rgba(126,34,206,0.92)' });
+    }
+    _roomSeedByFloor[f] = seedCoords;
+  }
+
+  // Connect adjacent floors f <-> f+1 inside this ONE stacked Zone 91!
+  if (maxFloors >= 2) {
+    if (vMode === 'elevator') {
+      // Glass Elevator Bay ('L') on every floor + visible vertical glass shaft ('S') between floors!
+      for (const band of floorBands) {
+        put(stairX, band.elevY, 'L');
+        put(stairX + 1, band.elevY, 'L');
+        put(stairX, band.y0 + 1, 'W');
+        put(stairX + 1, band.y0 + 1, 'W');
+      }
+      for (let f = 1; f < maxFloors; f++) {
+        const lowerB = bandsByFloor[f];
+        const upperB = bandsByFloor[f + 1];
+        for (let ry = upperB.y0 + mainH; ry <= lowerB.y0; ry++) {
+          put(stairX - 1, ry, 'W');
+          put(stairX, ry, 'S');
+          put(stairX + 1, ry, 'S');
+          put(stairX + 2, ry, 'W');
+        }
+      }
+    } else {
+      // REAL CONTINUOUS WALKABLE STAIRCASE OR ESCALATOR FLIGHT connecting Floor f straight into Floor f+1!
+      for (let f = 1; f < maxFloors; f++) {
+        const lowerB = bandsByFloor[f];
+        const upperB = bandsByFloor[f + 1];
+        const topLanding = upperB.y0 + mainH - 2; // inside upper floor room
+        const botLanding = lowerB.y0 + 2;         // inside lower floor room
+        // Top landing step on upper floor
+        put(stairX, topLanding, 'D');
+        put(stairX + 1, topLanding, 'D');
+        // Continuous walkable steps bridging upper floor South wall -> inter-floor gap -> lower floor North wall!
+        for (let ry = topLanding + 1; ry < botLanding; ry++) {
+          if (ry >= upperB.y0 + mainH && ry < lowerB.y0) {
+            put(stairX - 1, ry, 'W');
+            put(stairX + 2, ry, 'W');
+          }
+          put(stairX, ry, 'U');
+          put(stairX + 1, ry, 'U');
+        }
+        // Bottom landing step on lower floor
+        put(stairX, botLanding, 'U');
+        put(stairX + 1, botLanding, 'U');
+      }
+    }
+  }
+
+  const f1Band = bandsByFloor[1];
+  return {
+    map: g.map(r => r.join('')),
+    doorX: f1Band.doorX,
+    doorY: f1Band.doorY,
+    spawn: { x: f1Band.doorX, y: f1Band.doorY - 2 },
+    mainCenterX: mx0 + mainW / 2,
+    roomLabels,
+    floorBands,
+    maxFloors,
+    mainH,
+    stairX,
+    hasBalcony: floorBands.some(b => b.hasBalcony),
+    balconyX1: mx0 + 2,
+    balconyX2: Math.max(mx0 + 4, maxFloors > 1 ? (stairX - 2) : (mx1 - 2)),
+    _roomSeedByFloor
+  };
+}
+window.buildStackedHomeInteriorLayout = buildStackedHomeInteriorLayout;
+
 function buildDynamicHomeGardenLayout(hd) {
   ensureHomeEstateFields(hd);
   const tDef = getHouseTierDef(hd.houseTier);
@@ -39574,21 +40194,24 @@ function buildDynamicHomeGardenLayout(hd) {
   for (let x = 0; x < W; x++) { put(x, 0, '#'); put(x, H - 1, '#'); }
   for (let y = 0; y < H; y++) { put(0, y, '#'); put(W - 1, y, '#'); }
 
-  // House position (scales cleanly from 6x4 to 8x4 Villa and 8x5 Royal Mansion!)
+  // House position (scales cleanly & supports free relocation via hd.houseShift!)
   const hw = tDef.extW, hh = tDef.extH;
-  const hx = (hw >= 8 ? 8 : 9) + westPad;
-  const hy = (hh >= 5 ? 1 : 2) + northPad;
+  const baseHx = (hw >= 8 ? 8 : 9) + westPad;
+  const baseHy = (hh >= 5 ? 1 : 2) + northPad;
+  const hx = Math.max(2, Math.min(W - hw - 2, baseHx + (hd.houseShift ? hd.houseShift.dx : 0)));
+  const hy = Math.max(1, Math.min(H - hh - 2, baseHy + (hd.houseShift ? hd.houseShift.dy : 0)));
   const doorX = hx + Math.floor(hw / 2) - 1;
   const doorY = hy + hh - 1;
 
-  // Paved walkway from house front door down to East-West avenue (y = 7..8 + northPad) -> straight EAST to TP SGU!
+  // Paved East-West avenue (y = 7..8 + northPad) -> straight EAST to TP SGU + path connecting house front door!
   const aveY = 7 + northPad;
-  fill(doorX, doorY + 1, doorX + 1, aveY + 1, '=');
+  const pathTopY = Math.min(doorY + 1, aveY);
+  const pathBotY = Math.max(doorY + 1, aveY + 1);
+  fill(doorX, pathTopY, doorX + 1, pathBotY, '=');
   fill(3 + westPad, aveY, W - 1, aveY + 1, '=');
   if (westPad > 0) fill(2, aveY, 3 + westPad, aveY + 1, '=');
   if (southPad > 0) fill(doorX, aveY + 2, doorX + 1, H - 3, '=');
-  if (northPad > 0) {
-    // Scenic walkway looping behind house into North backyard!
+  if (northPad > 0 && (hd.houseShift?.dx || 0) === 0 && (hd.houseShift?.dy || 0) === 0) {
     fill(hx - 2, 2, hx - 1, aveY - 1, '=');
     fill(hx - 2, 2, hx + hw + 1, 3, '=');
   }
@@ -39599,27 +40222,32 @@ function buildDynamicHomeGardenLayout(hd) {
   fill(farmX0, farmY0, farmX0 + 6, farmY0 + 6, 'D');
 
   // Pretty border flowers & gate lamps
-  put(hx - 2, hy + hh - 1, 'F'); put(hx + hw + 1, hy + hh - 1, 'F');
+  if (hx - 2 >= 2 && g[hy + hh - 1][hx - 2] === '.') put(hx - 2, hy + hh - 1, 'F');
+  if (hx + hw + 1 <= W - 3 && g[hy + hh - 1][hx + hw + 1] === '.') put(hx + hw + 1, hy + hh - 1, 'F');
   put(W - 3, aveY - 1, 'L'); put(W - 3, aveY + 2, 'L');
 
   const structures = [
     { kind: 'my_home_house', x: hx, y: hy, w: hw, h: hh, doorX, doorY }
   ];
   if (hd.petHouse >= 1) {
-    const px = Math.min(W - 4, hx + hw + 1);
-    const py = Math.max(1, hy + hh - 2);
+    const basePx = Math.min(W - 4, baseHx + hw + 1);
+    const basePy = Math.max(1, baseHy + hh - 2);
+    const px = Math.max(2, Math.min(W - 4, basePx + (hd.petHouseShift ? hd.petHouseShift.dx : 0)));
+    const py = Math.max(1, Math.min(H - 4, basePy + (hd.petHouseShift ? hd.petHouseShift.dy : 0)));
     structures.push({ kind: 'pet_house', x: px, y: py, w: 2, h: 2, lv: hd.petHouse });
   }
   if ((hd.garageLv || 0) >= 1) {
-    const gx = Math.max(2, hx - 5);
-    const gy = Math.max(2, hy + hh - 3);
+    const baseGx = Math.max(2, baseHx - 5);
+    const baseGy = Math.max(2, baseHy + hh - 3);
+    const gx = Math.max(2, Math.min(W - 6, baseGx + (hd.garageShift ? hd.garageShift.dx : 0)));
+    const gy = Math.max(1, Math.min(H - 5, baseGy + (hd.garageShift ? hd.garageShift.dy : 0)));
     structures.push({ kind: 'home_garage', x: gx, y: gy, w: 4, h: 3, lv: hd.garageLv, doorX: gx + 1, doorY: gy + 2 });
   }
 
-  const inLayoutF1 = buildDynamicHomeInteriorLayout(hd, 1);
+  const inLayoutStacked = buildStackedHomeInteriorLayout(hd);
   const warps = [
-    { x: doorX,     y: doorY, toZone: 91, toX: inLayoutF1.doorX,     toY: inLayoutF1.doorY - 1, toDir: 'up',    label: 'Vào Trong Nhà' },
-    { x: doorX + 1, y: doorY, toZone: 91, toX: inLayoutF1.doorX + 1, toY: inLayoutF1.doorY - 1, toDir: 'up',    label: 'Vào Trong Nhà' },
+    { x: doorX,     y: doorY, toZone: 91, toX: inLayoutStacked.doorX,     toY: inLayoutStacked.doorY - 1, toDir: 'up',    label: 'Vào Trong Nhà' },
+    { x: doorX + 1, y: doorY, toZone: 91, toX: inLayoutStacked.doorX + 1, toY: inLayoutStacked.doorY - 1, toDir: 'up',    label: 'Vào Trong Nhà' },
     { x: W - 1, y: aveY,     toZone: 89, toX: 2, toY: 20, toDir: 'right', label: 'Sang Thành Phố SGU' },
     { x: W - 1, y: aveY + 1, toZone: 89, toX: 2, toY: 20, toDir: 'right', label: 'Sang Thành Phố SGU' }
   ];
@@ -39636,16 +40264,16 @@ function buildDynamicHomeGardenLayout(hd) {
     map: g.map(r => r.join('')),
     structures,
     warps,
-    spawn: { x: doorX, y: aveY + 1 },
+    spawn: { x: doorX, y: Math.min(H - 2, doorY + 2) },
     houseBox: { x: hx, y: hy, w: hw, h: hh, doorX, doorY },
     farmOrigin: { x: farmX0, y: farmY0 },
     aveY,
     eastSpawn: { x: W - 3, y: aveY },
-    inLayout: inLayoutF1
+    inLayout: inLayoutStacked
   };
 }
 
-// Apply active home owner's layout dynamically to Zone 90 & Zone 91!
+// Apply active home owner's layout dynamically to Zone 90 & Stacked Zone 91!
 window.applyActiveHomeLayout = function (clampHero = true) {
   if (typeof getZones !== 'function') return null;
   const hd = (typeof getActiveHomeData === 'function') ? getActiveHomeData() : null;
@@ -39654,13 +40282,25 @@ window.applyActiveHomeLayout = function (clampHero = true) {
   const zones = getZones();
   const z90 = zones.find(z => z.id === 90);
   const z91 = zones.find(z => z.id === 91);
+
+  // Remember Hero's floor-local Y if already standing inside Zone 91 before layout rebuild!
+  let prevHeroFloor = null, prevHeroLocalY = null;
+  if (z91 && Array.isArray(z91._floorBands) && typeof save !== 'undefined' && save && save.zoneId === 91) {
+    const loc = window.stackedToLocalInteriorY(z91, save.py);
+    prevHeroFloor = loc.floor;
+    prevHeroLocalY = loc.localY;
+  }
+
   const gLay = buildDynamicHomeGardenLayout(hd);
+  const inLay = gLay.inLayout;
   const activeFloor = window.getActiveHomeFloor();
-  const inLay = activeFloor === 1 ? gLay.inLayout : buildDynamicHomeInteriorLayout(hd, activeFloor);
-  if (typeof isViewingOwnHome === 'function' && isViewingOwnHome()) {
-    const s1 = seedUnlockedRoomFurniture(hd, gLay.inLayout, 1);
-    const s2 = activeFloor > 1 ? seedUnlockedRoomFurniture(hd, inLay, activeFloor) : false;
-    if ((s1 || s2) && typeof saveGame === 'function') { try { saveGame(); } catch {} }
+
+  if (typeof isViewingOwnHome === 'function' && isViewingOwnHome() && inLay._roomSeedByFloor) {
+    let seededAny = false;
+    for (let f = 1; f <= inLay.maxFloors; f++) {
+      if (seedUnlockedRoomFurniture(hd, { _roomSeedCoords: inLay._roomSeedByFloor[f] || {} }, f)) seededAny = true;
+    }
+    if (seededAny && typeof saveGame === 'function') { try { saveGame(); } catch {} }
   }
   const tDef = getHouseTierDef(hd.houseTier);
 
@@ -39682,20 +40322,21 @@ window.applyActiveHomeLayout = function (clampHero = true) {
     z91.spawn = inLay.spawn;
     z91._mainCenterX = inLay.mainCenterX;
     z91._roomLabels = inLay.roomLabels;
+    z91._floorBands = inLay.floorBands;
     z91._homeFloor = activeFloor;
     z91._maxFloors = inLay.maxFloors;
-    z91._stairsUp = inLay.stairsUp;
-    z91._stairsDown = inLay.stairsDown;
+    z91._stairX = inLay.stairX;
     z91._hasBalcony = Boolean(inLay.hasBalcony);
     z91._balconyX1 = inLay.balconyX1 || 0;
     z91._balconyX2 = inLay.balconyX2 || 0;
     z91._mainH = inLay.mainH || inLay.map.length;
     const floorTag = inLay.maxFloors > 1 ? ` • ${window.getHomeFloorLabel(activeFloor)}` : '';
     z91.name = `${tDef.icon} ${tDef.name}${floorTag}`;
-    z91.warps = activeFloor === 1 ? [
+    // Floor 1 (Tầng Trệt) front door warps back outside to Zone 90 Garden!
+    z91.warps = [
       { x: inLay.doorX,     y: inLay.doorY, toZone: 90, toX: gLay.houseBox.doorX,     toY: gLay.houseBox.doorY + 1, toDir: 'down', label: 'Ra Khu Vườn' },
       { x: inLay.doorX + 1, y: inLay.doorY, toZone: 90, toX: gLay.houseBox.doorX + 1, toY: gLay.houseBox.doorY + 1, toDir: 'down', label: 'Ra Khu Vườn' }
-    ] : [];
+    ];
   }
   // Invalidate minimap cache for Zone 90 & 91 so resized maps redraw immediately!
   if (typeof _miniMapCache === 'object' && _miniMapCache) {
@@ -39717,16 +40358,19 @@ window.applyActiveHomeLayout = function (clampHero = true) {
       save.px = Math.max(1, Math.min(z90.map[0].length - 2, save.px));
       save.py = Math.max(1, Math.min(z90.map.length - 2, save.py));
     } else if (save.zoneId === 91 && z91) {
-      const maxY = z91._hasBalcony ? ((z91._mainH || z91.map.length) + 1) : ((z91._mainH || z91.map.length) - 2);
+      if (prevHeroFloor !== null && prevHeroLocalY !== null) {
+        const newBand = window.getHomeFloorBand(z91, prevHeroFloor);
+        if (newBand) save.py = newBand.y0 + Math.max(2, Math.min(newBand.mainH + (newBand.hasBalcony ? 1 : -2), prevHeroLocalY));
+      }
       save.px = Math.max(1, Math.min(z91.map[0].length - 2, save.px));
-      save.py = Math.max(2, Math.min(maxY, save.py));
+      save.py = Math.max(2, Math.min(z91.map.length - 2, save.py));
     }
   }
   return gLay;
 };
 
 // ============================================================================
-// 2. ENHANCED ZONE 91 ROOM RENDERER & BUILT-IN ROOM FIXTURE INTERACTIONS
+// 2. ENHANCED STACKED ZONE 91 ROOM RENDERER (ALL FLOORS IN 1 ZONE + SMOOTH DIM!)
 // ============================================================================
 window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
   const TILE = 32;
@@ -39734,200 +40378,246 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
   const hd = getActiveHomeData();
   ensureHomeEstateFields(hd);
   const wCol = getWallColorDef(hd.wallColor);
-  ctx.fillStyle = '#140f1d';
+  const vMode = hd.verticalTransport || 'stairs';
+  ctx.fillStyle = '#0c0a16';
   ctx.fillRect(0, 0, 768, 480);
 
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
-    if (sx < -TILE || sx > 800 || sy < -TILE || sy > 520) continue;
+  // Detect active floor dynamically from Hero's continuous world Y (NO teleport!)
+  let heroY = (typeof save !== 'undefined' && save) ? save.py : 4;
+  if (window._inWorldElevator && window._inWorldElevator.active) {
+    heroY = window._inWorldElevator.curY;
+  } else if (typeof moveAnim !== 'undefined' && moveAnim && moveAnim.active) {
+    const p = Math.min(1, moveAnim.t / Math.max(1, moveAnim.dur));
+    heroY = moveAnim.fromY + (moveAnim.toY - moveAnim.fromY) * p;
+  }
+  const activeFloor = Array.isArray(z._floorBands) ? window.getHomeFloorAtY(z, heroY) : window.getActiveHomeFloor();
+  if (activeFloor !== window._activeHomeFloor) {
+    window._activeHomeFloor = activeFloor;
+    z._homeFloor = activeFloor;
+    const tDef = getHouseTierDef(hd.houseTier);
+    const maxF = z._maxFloors || 1;
+    z.name = `${tDef.icon} ${tDef.name}${maxF > 1 ? ` • ${window.getHomeFloorLabel(activeFloor)}` : ''}`;
+    if (typeof updateHUD === 'function') updateHUD();
+    if (typeof updateHomeDockBar === 'function') updateHomeDockBar(false);
+  }
 
-    // Floor style per room zone!
-    if (ch === '1' || ch === 'b') {
-      // Cozy warm Bedroom carpet/wood
-      ctx.fillStyle = ((r + c) % 2 === 0) ? '#c49a6c' : '#b88b5c';
-      ctx.fillRect(sx, sy, TILE, TILE);
-      ctx.fillStyle = 'rgba(109, 40, 217, 0.14)'; ctx.fillRect(sx, sy, TILE, TILE);
-    } else if (ch === '2' || ch === 'u' || ch === 's') {
-      // Aqua mosaic Spa Bathroom tiles
-      ctx.fillStyle = ((r + c) % 2 === 0) ? '#bae6fd' : '#e0f2fe';
-      ctx.fillRect(sx, sy, TILE, TILE);
-      ctx.fillStyle = 'rgba(2, 132, 199, 0.14)'; ctx.fillRect(sx, sy + TILE - 1, TILE, 1); ctx.fillRect(sx + TILE - 1, sy, 1, TILE);
-    } else if (ch === '3' || ch === 'k') {
-      // Classic checkered Kitchen tiles
-      ctx.fillStyle = ((r + c) % 2 === 0) ? '#fef3c7' : '#fdba74';
-      ctx.fillRect(sx, sy, TILE, TILE);
-    } else if (ch === '4' || ch === 'g') {
-      // Dark Indigo Gaming / Study Room floor
-      ctx.fillStyle = ((r + c) % 2 === 0) ? '#1e1b4b' : '#2e1065';
-      ctx.fillRect(sx, sy, TILE, TILE);
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.10)'; ctx.fillRect(sx, sy + TILE - 1, TILE, 1);
-    } else {
-      const curF = z._homeFloor || 1;
-      if (curF === 2) {
-        // Warm Walnut Luxury Parquet (Floor 2)
+  // Smoothly animate per-floor visibility so the floor you leave dims gracefully while the floor you enter brightens!
+  const bands = Array.isArray(z._floorBands) ? z._floorBands : [{ floor: activeFloor, y0: 0, y1: rows - 1, totalEndY: rows - 1, mainH: z._mainH || rows, hasBalcony: z._hasBalcony, stairX: z._stairX || (cols - 3) }];
+  bands.forEach(b => {
+    const target = (b.floor === activeFloor) ? 1 : 0.34;
+    const curA = (window._homeFloorVisAlpha[b.floor] !== undefined) ? window._homeFloorVisAlpha[b.floor] : target;
+    window._homeFloorVisAlpha[b.floor] = curA + (target - curA) * 0.14;
+  });
+
+  // Helper to resolve which floor a row belongs to for tile floor style
+  const rowFloor = (r) => {
+    for (let i = 0; i < bands.length; i++) {
+      if (r >= bands[i].y0 && r <= bands[i].totalEndY) return bands[i].floor;
+    }
+    return 1;
+  };
+
+  for (let r = 0; r < rows; r++) {
+    const sy = r * TILE - oy;
+    if (sy < -TILE || sy > 520) continue;
+    const fHere = rowFloor(r);
+    for (let c = 0; c < cols; c++) {
+      const sx = c * TILE - ox;
+      if (sx < -TILE || sx > 800) continue;
+      const ch = z.map[r][c];
+
+      if (ch === '#') {
+        // Architectural floor-slab divider between stacked floors!
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(sx, sy, TILE, TILE);
+        ctx.fillStyle = 'rgba(56,189,248,0.08)';
+        ctx.fillRect(sx, sy + TILE - 2, TILE, 2);
+        continue;
+      }
+
+      // Floor style per room zone & floor level!
+      if (ch === '1' || ch === 'b') {
+        ctx.fillStyle = ((r + c) % 2 === 0) ? '#c49a6c' : '#b88b5c';
+        ctx.fillRect(sx, sy, TILE, TILE);
+        ctx.fillStyle = 'rgba(109, 40, 217, 0.14)'; ctx.fillRect(sx, sy, TILE, TILE);
+      } else if (ch === '2' || ch === 'u' || ch === 's') {
+        ctx.fillStyle = ((r + c) % 2 === 0) ? '#bae6fd' : '#e0f2fe';
+        ctx.fillRect(sx, sy, TILE, TILE);
+        ctx.fillStyle = 'rgba(2, 132, 199, 0.14)'; ctx.fillRect(sx, sy + TILE - 1, TILE, 1); ctx.fillRect(sx + TILE - 1, sy, 1, TILE);
+      } else if (ch === '3' || ch === 'k') {
+        ctx.fillStyle = ((r + c) % 2 === 0) ? '#fef3c7' : '#fdba74';
+        ctx.fillRect(sx, sy, TILE, TILE);
+      } else if (ch === '4' || ch === 'g') {
+        ctx.fillStyle = ((r + c) % 2 === 0) ? '#1e1b4b' : '#2e1065';
+        ctx.fillRect(sx, sy, TILE, TILE);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.10)'; ctx.fillRect(sx, sy + TILE - 1, TILE, 1);
+      } else if (fHere === 2) {
         ctx.fillStyle = ((r + c) % 2 === 0) ? '#b6895b' : '#a87b4e';
         ctx.fillRect(sx, sy, TILE, TILE);
         ctx.fillStyle = 'rgba(254, 240, 138, 0.08)'; ctx.fillRect(sx, sy + TILE - 1, TILE, 1);
-      } else if (curF === 3) {
-        // Cream Villa Marble (Floor 3)
+      } else if (fHere === 3) {
         ctx.fillStyle = ((r + c) % 2 === 0) ? '#e2e8f0' : '#f1f5f9';
         ctx.fillRect(sx, sy, TILE, TILE);
         ctx.fillStyle = 'rgba(148, 163, 184, 0.25)'; ctx.fillRect(sx, sy + TILE - 1, TILE, 1); ctx.fillRect(sx + TILE - 1, sy, 1, TILE);
-      } else if (curF >= 4) {
-        // Sky Penthouse Starry Slate-Marble (Floor 4)
+      } else if (fHere >= 4) {
         ctx.fillStyle = ((r + c) % 2 === 0) ? '#1e293b' : '#263449';
         ctx.fillRect(sx, sy, TILE, TILE);
         ctx.fillStyle = 'rgba(250, 204, 21, 0.14)'; ctx.fillRect(sx, sy + TILE - 1, TILE, 1);
       } else {
-        // Honey oak living room planks (Floor 1)
         ctx.fillStyle = (r % 2 === 0) ? ((c % 2 === 0) ? '#d6a46c' : '#c9945a') : ((c % 2 === 0) ? '#c9945a' : '#bd874e');
         ctx.fillRect(sx, sy, TILE, TILE);
         ctx.fillStyle = 'rgba(120, 53, 15, 0.18)'; ctx.fillRect(sx, sy + TILE - 1, TILE, 1);
       }
-    }
 
-    if (ch === 'W') {
-      ctx.fillStyle = '#451a03'; ctx.fillRect(sx, sy, TILE, TILE);
-      ctx.fillStyle = wCol.main; ctx.fillRect(sx + 1, sy + 4, TILE - 2, TILE - 10);
-      ctx.fillStyle = '#92400e'; ctx.fillRect(sx, sy + TILE - 6, TILE, 6);
-    } else if (ch === 'V') {
-      // Interactive Panorama Window (click/Space -> First-Person POV outside!)
-      const curF = z._homeFloor || 1;
-      const frameCol = hd.houseTier >= 4 ? '#b45309' : (hd.houseTier >= 3 ? '#334155' : '#78350f');
-      ctx.fillStyle = frameCol; ctx.fillRect(sx, sy, TILE, TILE);
-      ctx.fillStyle = curF >= 4 ? '#38bdf8' : (curF >= 2 ? '#60a5fa' : '#7dd3fc');
-      ctx.fillRect(sx + 3, sy + 3, TILE - 6, TILE - 6);
-      // Drifting tiny cloud & glass shimmer inside windowpane
-      const cxOff = Math.floor((tickNow * 0.25 + c * 9) % 14);
-      ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fillRect(sx + 5 + (cxOff % 12), sy + 6, 8, 4);
-      ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(sx + 5, sy + 5, 5, TILE - 10);
-      ctx.fillStyle = frameCol; ctx.fillRect(sx + 15, sy + 3, 2, TILE - 6); ctx.fillRect(sx + 3, sy + 15, TILE - 6, 2);
-      if (hd.houseTier >= 3) { ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 2, sy + 2, TILE - 4, 2); }
-    } else if (ch === ' ') {
-      // Outdoor lush Garden Lawn visible right below your upper-floor Balcony!
-      ctx.fillStyle = ((r + c) % 2 === 0) ? '#15803d' : '#166534';
-      ctx.fillRect(sx, sy, TILE, TILE);
-    } else if (ch === 'B') {
-      // Walkable Outdoor Stone Balcony Deck!
-      ctx.fillStyle = ((r + c) % 2 === 0) ? '#cbd5e1' : '#e2e8f0';
-      ctx.fillRect(sx, sy, TILE, TILE);
-      ctx.fillStyle = 'rgba(51,65,85,0.18)'; ctx.fillRect(sx, sy + TILE - 1, TILE, 1); ctx.fillRect(sx + TILE - 1, sy, 1, TILE);
-    } else if (ch === 'N') {
-      // Ornate Outdoor Balcony Railing overlooking the live Garden below!
-      ctx.fillStyle = '#15803d'; ctx.fillRect(sx, sy, TILE, TILE);
-      ctx.fillStyle = '#475569'; ctx.fillRect(sx, sy, TILE, 10);
-      ctx.fillStyle = hd.houseTier >= 3 ? '#facc15' : '#f8fafc';
-      ctx.fillRect(sx, sy + 2, TILE, 4);
-      for (let bx = 4; bx < TILE; bx += 8) ctx.fillRect(sx + bx, sy + 6, 3, 12);
-    } else if (ch === 'O') {
-      // Open Sliding Glass Balcony Doorway!
-      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(sx, sy, TILE, TILE);
-      ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx, sy + 2, TILE, 4); ctx.fillRect(sx, sy + TILE - 5, TILE, 3);
-    } else if (ch === 'U' || ch === 'D') {
-      // Dynamic Vertical Transport Slot: Real Walkable Stairs OR Escalator OR Glass Elevator (toggled in Decor!)
-      const vMode = hd.verticalTransport || 'stairs';
-      ctx.fillStyle = O; ctx.fillRect(sx, sy, TILE, TILE);
-      if (vMode === 'elevator') {
-        ctx.fillStyle = '#334155'; ctx.fillRect(sx + 1, sy + 1, TILE - 2, TILE - 2);
-        ctx.fillStyle = '#94a3b8'; ctx.fillRect(sx + 3, sy + 4, 12, TILE - 6); ctx.fillRect(sx + 17, sy + 4, 12, TILE - 6);
-        ctx.fillStyle = '#7dd3fc'; ctx.fillRect(sx + 5, sy + 6, 8, TILE - 12); ctx.fillRect(sx + 19, sy + 6, 8, TILE - 12);
-        ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 15, sy + 4, 2, TILE - 6);
-        ctx.fillStyle = (Math.floor(tickNow / 14) % 2 === 0) ? '#4ade80' : '#facc15';
-        ctx.fillRect(sx + 12, sy + 1, 8, 3);
-      } else if (vMode === 'escalator') {
-        ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 2, sy + 1, TILE - 4, TILE - 2);
-        ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 1, sy, 3, TILE); ctx.fillRect(sx + TILE - 4, sy, 3, TILE);
-        const dirSign = ch === 'U' ? -1 : 1;
-        const sh = (((Math.floor(tickNow / 4) * dirSign) % 6) + 6) % 6;
-        for (let sy2 = sh; sy2 < TILE; sy2 += 6) {
-          ctx.fillStyle = '#cbd5e1'; ctx.fillRect(sx + 5, sy + sy2, TILE - 10, 4);
-          ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 5, sy + sy2, TILE - 10, 1);
+      if (ch === 'W') {
+        ctx.fillStyle = '#451a03'; ctx.fillRect(sx, sy, TILE, TILE);
+        ctx.fillStyle = wCol.main; ctx.fillRect(sx + 1, sy + 4, TILE - 2, TILE - 10);
+        ctx.fillStyle = '#92400e'; ctx.fillRect(sx, sy + TILE - 6, TILE, 6);
+      } else if (ch === 'V') {
+        const frameCol = hd.houseTier >= 4 ? '#b45309' : (hd.houseTier >= 3 ? '#334155' : '#78350f');
+        ctx.fillStyle = frameCol; ctx.fillRect(sx, sy, TILE, TILE);
+        ctx.fillStyle = fHere >= 4 ? '#38bdf8' : (fHere >= 2 ? '#60a5fa' : '#7dd3fc');
+        ctx.fillRect(sx + 3, sy + 3, TILE - 6, TILE - 6);
+        const cxOff = Math.floor((tickNow * 0.25 + c * 9) % 14);
+        ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fillRect(sx + 5 + (cxOff % 12), sy + 6, 8, 4);
+        ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(sx + 5, sy + 5, 5, TILE - 10);
+        ctx.fillStyle = frameCol; ctx.fillRect(sx + 15, sy + 3, 2, TILE - 6); ctx.fillRect(sx + 3, sy + 15, TILE - 6, 2);
+        if (hd.houseTier >= 3) { ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 2, sy + 2, TILE - 4, 2); }
+      } else if (ch === ' ') {
+        ctx.fillStyle = ((r + c) % 2 === 0) ? '#15803d' : '#166534';
+        ctx.fillRect(sx, sy, TILE, TILE);
+      } else if (ch === 'B') {
+        ctx.fillStyle = ((r + c) % 2 === 0) ? '#cbd5e1' : '#e2e8f0';
+        ctx.fillRect(sx, sy, TILE, TILE);
+        ctx.fillStyle = 'rgba(51,65,85,0.18)'; ctx.fillRect(sx, sy + TILE - 1, TILE, 1); ctx.fillRect(sx + TILE - 1, sy, 1, TILE);
+      } else if (ch === 'N') {
+        ctx.fillStyle = '#15803d'; ctx.fillRect(sx, sy, TILE, TILE);
+        ctx.fillStyle = '#475569'; ctx.fillRect(sx, sy, TILE, 10);
+        ctx.fillStyle = hd.houseTier >= 3 ? '#facc15' : '#f8fafc';
+        ctx.fillRect(sx, sy + 2, TILE, 4);
+        for (let bx = 4; bx < TILE; bx += 8) ctx.fillRect(sx + bx, sy + 6, 3, 12);
+      } else if (ch === 'O') {
+        ctx.fillStyle = '#e2e8f0'; ctx.fillRect(sx, sy, TILE, TILE);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx, sy + 2, TILE, 4); ctx.fillRect(sx, sy + TILE - 5, TILE, 3);
+      } else if (ch === 'S') {
+        // Continuous Vertical Glass Elevator Shaft with Steel Cables & Guide Rails between floors!
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(sx, sy, TILE, TILE);
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 2, sy, TILE - 4, TILE);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 1, sy, 2, TILE); ctx.fillRect(sx + TILE - 3, sy, 2, TILE);
+        ctx.fillStyle = '#64748b'; ctx.fillRect(sx + 10, sy, 2, TILE); ctx.fillRect(sx + 20, sy, 2, TILE);
+        ctx.fillStyle = 'rgba(186,230,253,0.12)'; ctx.fillRect(sx + 4, sy, TILE - 8, TILE);
+      } else if (ch === 'L') {
+        // Real In-World Glass Elevator Bay (warm lit floor inside, metallic door frame on left/right!)
+        const isRidingHere = Boolean(window._inWorldElevator && window._inWorldElevator.active);
+        const isOpenAtFloor = !isRidingHere && fHere === activeFloor;
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(sx, sy, TILE, TILE);
+        if (isOpenAtFloor) {
+          // Open inviting glass elevator cabin floor!
+          ctx.fillStyle = '#cbd5e1'; ctx.fillRect(sx + 2, sy + 2, TILE - 4, TILE - 4);
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.25)'; ctx.fillRect(sx + 4, sy + 4, TILE - 8, TILE - 8);
+          ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx, sy, 3, TILE); ctx.fillRect(sx + TILE - 3, sy, 3, TILE);
+        } else {
+          // Closed metallic elevator doors on non-active floors (or while cabin is riding!)
+          ctx.fillStyle = '#64748b'; ctx.fillRect(sx + 1, sy + 1, TILE - 2, TILE - 2);
+          ctx.fillStyle = '#94a3b8'; ctx.fillRect(sx + 3, sy + 3, TILE - 6, TILE - 6);
+          ctx.fillStyle = 'rgba(125,211,252,0.45)'; ctx.fillRect(sx + 6, sy + 5, TILE - 12, TILE - 12);
         }
-      } else {
-        // Real Walkable 16-Bit Wooden/Marble Staircase Flight with Wooden Handrails!
-        const stepMain = ch === 'U' ? '#b45309' : '#475569';
-        const stepDark = ch === 'U' ? '#78350f' : '#334155';
-        const stepHi   = ch === 'U' ? '#fde047' : '#7dd3fc';
-        for (let st = 0; st < 4; st++) {
-          ctx.fillStyle = (st % 2 === 0) ? stepMain : stepDark;
-          ctx.fillRect(sx + 4, sy + st * 8, TILE - 8, 7);
-          ctx.fillStyle = stepHi;
-          ctx.fillRect(sx + 4, sy + st * 8, TILE - 8, 2);
+      } else if (ch === 'U' || ch === 'D') {
+        // Real Continuous Walkable Stairs OR Animated Gliding Escalator Flight!
+        const isLeftLane = (c === z._stairX);
+        ctx.fillStyle = O; ctx.fillRect(sx, sy, TILE, TILE);
+        if (vMode === 'escalator') {
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 1, sy, TILE - 2, TILE);
+          ctx.fillStyle = '#38bdf8';
+          if (isLeftLane) ctx.fillRect(sx, sy, 3, TILE);
+          else ctx.fillRect(sx + TILE - 3, sy, 3, TILE);
+          // Left lane glides UP (north), right lane glides DOWN (south) just like real twin escalators!
+          const dirSign = isLeftLane ? -1 : 1;
+          const sh = (((Math.floor(tickNow / 4) * dirSign) % 6) + 6) % 6;
+          for (let sy2 = sh; sy2 < TILE; sy2 += 6) {
+            ctx.fillStyle = '#cbd5e1'; ctx.fillRect(sx + 3, sy + sy2, TILE - 6, 4);
+            ctx.fillStyle = isLeftLane ? '#4ade80' : '#facc15';
+            ctx.fillRect(sx + 3, sy + sy2, TILE - 6, 1);
+          }
+        } else {
+          // Real Walkable 16-Bit Wooden Staircase Flight with Wooden Banister Handrails!
+          const stepMain = '#b45309';
+          const stepDark = '#78350f';
+          const stepHi   = '#fde047';
+          for (let st = 0; st < 4; st++) {
+            ctx.fillStyle = (st % 2 === 0) ? stepMain : stepDark;
+            ctx.fillRect(sx + 2, sy + st * 8, TILE - 4, 7);
+            ctx.fillStyle = stepHi;
+            ctx.fillRect(sx + 2, sy + st * 8, TILE - 4, 2);
+          }
+          ctx.fillStyle = '#451a03';
+          if (isLeftLane) { ctx.fillRect(sx, sy, 3, TILE); ctx.fillStyle = '#f59e0b'; ctx.fillRect(sx + 1, sy, 1, TILE); }
+          else { ctx.fillRect(sx + TILE - 3, sy, 3, TILE); ctx.fillStyle = '#f59e0b'; ctx.fillRect(sx + TILE - 2, sy, 1, TILE); }
         }
-        // Left & Right wooden banister handrails
-        ctx.fillStyle = '#451a03'; ctx.fillRect(sx + 1, sy, 3, TILE); ctx.fillRect(sx + TILE - 4, sy, 3, TILE);
-        ctx.fillStyle = '#f59e0b'; ctx.fillRect(sx + 2, sy, 1, TILE); ctx.fillRect(sx + TILE - 3, sy, 1, TILE);
+      } else if (ch === 'R') {
+        ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 8);
+        ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(sx + 4, sy + 6, TILE - 8, TILE - 12);
+      } else if (ch === 'E') {
+        ctx.fillStyle = '#15803d'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 6);
+        ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 4, sy + 6, TILE - 8, TILE - 10);
+        ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px Consolas'; ctx.textAlign = 'center';
+        ctx.fillText('VƯỜN', sx + 16, sy + 20);
+      } else if (ch === 'b') {
+        ctx.fillStyle = O; ctx.fillRect(sx + 1, sy + 2, 30, 28);
+        ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 2, sy + 3, 28, 6);
+        ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 3, sy + 9, 26, 7);
+        ctx.fillStyle = '#7c3aed'; ctx.fillRect(sx + 2, sy + 16, 28, 12);
+        ctx.fillStyle = '#c4b5fd'; ctx.fillRect(sx + 4, sy + 18, 24, 4);
+      } else if (ch === 'u') {
+        ctx.fillStyle = O; ctx.fillRect(sx + 1, sy + 3, 30, 26);
+        ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 3, sy + 5, 26, 22);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 5, sy + 8, 22, 16);
+        const b1 = Math.round(Math.sin(tickNow * 0.14 + c) * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(sx + 8, sy + 10 + b1, 5, 5);
+        ctx.fillRect(sx + 18, sy + 13 - b1, 6, 5);
+        ctx.fillRect(sx + 13, sy + 7 - b1, 4, 4);
+      } else if (ch === 's') {
+        ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 4, 24, 24);
+        ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 6, sy + 12, 20, 14);
+        ctx.fillStyle = '#bae6fd'; ctx.fillRect(sx + 8, sy + 5, 16, 7);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 10, sy + 15, 12, 8);
+      } else if (ch === 'k') {
+        ctx.fillStyle = O; ctx.fillRect(sx + 1, sy + 3, 30, 26);
+        ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 3, sy + 12, 26, 15);
+        ctx.fillStyle = '#e2e8f0'; ctx.fillRect(sx + 3, sy + 5, 26, 9);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 7, sy + 7, 7, 5); ctx.fillRect(sx + 18, sy + 7, 7, 5);
+        const fl = (Math.floor(tickNow / 8) % 2 === 0);
+        ctx.fillStyle = fl ? '#f97316' : '#facc15'; ctx.fillRect(sx + 9, sy + 8, 3, 3);
+      } else if (ch === 'g') {
+        ctx.fillStyle = O; ctx.fillRect(sx + 2, sy + 2, 28, 28);
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 4, sy + 14, 24, 14);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 5, sy + 4, 22, 11);
+        ctx.fillStyle = (Math.floor(tickNow / 10) % 2 === 0) ? '#38bdf8' : '#ec4899';
+        ctx.fillRect(sx + 7, sy + 6, 18, 7);
       }
-      if (r === 2) {
-        const badgeTxt = vMode === 'elevator' ? '🛗 THANG' : (vMode === 'escalator' ? (ch === 'U' ? '🎢▲LÊN' : '🎢▼XUỐNG') : (ch === 'U' ? '▲LÊN' : '▼XUỐNG'));
-        ctx.fillStyle = 'rgba(15,23,42,0.86)'; ctx.fillRect(sx + 1, sy + 10, TILE - 2, 12);
-        ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8px Consolas'; ctx.textAlign = 'center';
-        ctx.fillText(badgeTxt, sx + 16, sy + 19);
-      }
-    } else if (ch === 'R') {
-      ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 8);
-      ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(sx + 4, sy + 6, TILE - 8, TILE - 12);
-    } else if (ch === 'E') {
-      ctx.fillStyle = '#15803d'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 6);
-      ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 4, sy + 6, TILE - 8, TILE - 10);
-      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px Consolas'; ctx.textAlign = 'center';
-      ctx.fillText('VƯỜN', sx + 16, sy + 20);
-    } else if (ch === 'b') {
-      // Built-in King Size Bed
-      ctx.fillStyle = O; ctx.fillRect(sx + 1, sy + 2, 30, 28);
-      ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 2, sy + 3, 28, 6);
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 3, sy + 9, 26, 7);
-      ctx.fillStyle = '#7c3aed'; ctx.fillRect(sx + 2, sy + 16, 28, 12);
-      ctx.fillStyle = '#c4b5fd'; ctx.fillRect(sx + 4, sy + 18, 24, 4);
-    } else if (ch === 'u') {
-      // Built-in Spa Bubble Bathtub!
-      ctx.fillStyle = O; ctx.fillRect(sx + 1, sy + 3, 30, 26);
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 3, sy + 5, 26, 22);
-      ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 5, sy + 8, 22, 16);
-      // Animated soap bubbles!
-      const b1 = Math.round(Math.sin(tickNow * 0.14 + c) * 2);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(sx + 8, sy + 10 + b1, 5, 5);
-      ctx.fillRect(sx + 18, sy + 13 - b1, 6, 5);
-      ctx.fillRect(sx + 13, sy + 7 - b1, 4, 4);
-    } else if (ch === 's') {
-      // Vanity Mirror & Sink
-      ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 4, 24, 24);
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 6, sy + 12, 20, 14);
-      ctx.fillStyle = '#bae6fd'; ctx.fillRect(sx + 8, sy + 5, 16, 7);
-      ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 10, sy + 15, 12, 8);
-    } else if (ch === 'k') {
-      // Kitchen Counter & Gas Stove
-      ctx.fillStyle = O; ctx.fillRect(sx + 1, sy + 3, 30, 26);
-      ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 3, sy + 12, 26, 15);
-      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(sx + 3, sy + 5, 26, 9);
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 7, sy + 7, 7, 5); ctx.fillRect(sx + 18, sy + 7, 7, 5);
-      const fl = (Math.floor(tickNow / 8) % 2 === 0);
-      ctx.fillStyle = fl ? '#f97316' : '#facc15'; ctx.fillRect(sx + 9, sy + 8, 3, 3);
-    } else if (ch === 'g') {
-      // Home Gaming Arcade / Dual-Monitor Rig!
-      ctx.fillStyle = O; ctx.fillRect(sx + 2, sy + 2, 28, 28);
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 4, sy + 14, 24, 14);
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 5, sy + 4, 22, 11);
-      ctx.fillStyle = (Math.floor(tickNow / 10) % 2 === 0) ? '#38bdf8' : '#ec4899';
-      ctx.fillRect(sx + 7, sy + 6, 18, 7);
     }
   }
 
-  // Draw player-placed walkable rugs first, then standing indoor furniture (filtered by active floor!)
-  const activeFloor = window.getActiveHomeFloor();
-  const items = (hd.indoorItems || []).filter(it => (it.floor || 1) === activeFloor);
-  items.filter(it => getFurnDef(it.itemId)?.walkable).forEach(it => {
-    drawHomeFurniturePixel(ctx, it.itemId, it.x * TILE - ox, it.y * TILE - oy, it.rot || 0, tickNow, it);
-  });
-  items.filter(it => !getFurnDef(it.itemId)?.walkable).forEach(it => {
-    drawHomeFurniturePixel(ctx, it.itemId, it.x * TILE - ox, it.y * TILE - oy, it.rot || 0, tickNow, it);
-  });
+  // Draw ALL floors' placed indoor furniture mapped cleanly to their stacked band.y0!
+  const allItems = hd.indoorItems || [];
+  const drawFloorItem = (it) => {
+    const f = it.floor || 1;
+    const b = window.getHomeFloorBand(z, f);
+    if (!b || f > (z._maxFloors || 1)) return;
+    const wx = it.x * TILE - ox;
+    const wy = (b.y0 + it.y) * TILE - oy;
+    if (wx < -TILE || wx > 800 || wy < -TILE || wy > 520) return;
+    drawHomeFurniturePixel(ctx, it.itemId, wx, wy, it.rot || 0, tickNow, it);
+  };
+  allItems.filter(it => getFurnDef(it.itemId)?.walkable).forEach(drawFloorItem);
+  allItems.filter(it => !getFurnDef(it.itemId)?.walkable).forEach(drawFloorItem);
 
   // Highlight currently picked-up furniture in Move mode!
-  if (typeof window._homeMovingItem !== 'undefined' && window._homeMovingItem && window._homeMovingItem.zoneId === 91 && (window._homeMovingItem.item.floor || 1) === activeFloor) {
+  if (typeof window._homeMovingItem !== 'undefined' && window._homeMovingItem && window._homeMovingItem.zoneId === 91 && window._homeMovingItem.item) {
     const mv = window._homeMovingItem.item;
-    const msx = mv.x * TILE - ox, msy = mv.y * TILE - oy;
+    const b = window.getHomeFloorBand(z, mv.floor || 1);
+    const msx = mv.x * TILE - ox, msy = ((b ? b.y0 : 0) + mv.y) * TILE - oy;
     const pulse = 0.55 + 0.45 * Math.sin(tickNow * 0.22);
     ctx.save();
     ctx.strokeStyle = `rgba(250, 204, 21, ${pulse})`;
@@ -39937,28 +40627,33 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
     ctx.restore();
   }
 
-  // LIVE 2-WAY GARDEN VIEW BELOW BALCONY: 4 visible rows of live Garden yard right below the railing!
-  if (z._hasBalcony) {
-    const ownerH = String((typeof getActiveHomeOwnerHandle === 'function') ? getActiveHomeOwnerHandle() : '').toLowerCase();
-    const mainH = z._mainH || (rows - 7);
-    const railY = (mainH + 3) * TILE - oy;
-    const yardH = 4 * TILE + 24;
-    // Render lush sunlit lawn, stone front walkway, garden flowers & depth shadow below the balcony!
-    ctx.fillStyle = '#16a34a'; ctx.fillRect(0, railY, 768, yardH);
-    for (let gr = 0; gr < 4; gr++) {
-      ctx.fillStyle = (gr % 2 === 0) ? 'rgba(21,128,61,0.35)' : 'rgba(74,222,128,0.16)';
-      ctx.fillRect(0, railY + gr * TILE, 768, TILE);
+  // LIVE 2-WAY GARDEN VIEW BELOW EVERY UPPER-FLOOR BALCONY BAND!
+  const ownerH = String((typeof getActiveHomeOwnerHandle === 'function') ? getActiveHomeOwnerHandle() : '').toLowerCase();
+  const z90 = (typeof getZones === 'function') ? getZones().find(zn => zn && zn.id === 90) : null;
+  const gW = (z90 && z90.map && z90.map[0]) ? z90.map[0].length : 24;
+  const gH = (z90 && z90.map) ? z90.map.length : 18;
+  bands.forEach(band => {
+    if (!band.hasBalcony) return;
+    const railY = (band.y0 + band.mainH + 3) * TILE - oy;
+    const yardH = 3 * TILE;
+    if (railY > 520 || railY + yardH < -32) return;
+    const ovW = ((z._maxFloors || 1) > 1 ? (band.stairX - 1) : cols) * TILE - ox;
+    const ovX = Math.max(0, -ox);
+    const drawW = Math.max(0, Math.min(768, ovW) - ovX);
+    if (drawW > 0) {
+      ctx.fillStyle = '#16a34a'; ctx.fillRect(ovX, railY, drawW, yardH);
+      for (let gr = 0; gr < 3; gr++) {
+        ctx.fillStyle = (gr % 2 === 0) ? 'rgba(21,128,61,0.35)' : 'rgba(74,222,128,0.16)';
+        ctx.fillRect(ovX, railY + gr * TILE, drawW, TILE);
+      }
+      ctx.fillStyle = 'rgba(15,23,42,0.28)'; ctx.fillRect(ovX, railY, drawW, 8);
+      const pathX = (z._mainCenterX - 1.5) * TILE - ox;
+      if (pathX + 3 * TILE <= ovW) {
+        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(pathX, railY, 3 * TILE, yardH);
+      }
     }
-    ctx.fillStyle = 'rgba(15,23,42,0.28)'; ctx.fillRect(0, railY, 768, 10); // Balcony drop shadow on lawn
-    ctx.fillStyle = '#cbd5e1'; ctx.fillRect((z._mainCenterX - 1.5) * TILE - ox, railY, 3 * TILE, yardH);
-    ctx.fillStyle = '#94a3b8'; ctx.fillRect((z._mainCenterX - 1.5) * TILE - ox, railY, 3, yardH); ctx.fillRect((z._mainCenterX + 1.5) * TILE - ox - 3, railY, 3, yardH);
-
-    // Draw LIVE online friends currently walking outside in Zone 90 Garden!
     let belowCount = 0;
     if (typeof remotePlayers === 'object' && remotePlayers) {
-      const z90 = (typeof getZones === 'function') ? getZones().find(zn => zn && zn.id === 90) : null;
-      const gW = (z90 && z90.map && z90.map[0]) ? z90.map[0].length : 24;
-      const gH = (z90 && z90.map) ? z90.map.length : 18;
       Object.values(remotePlayers).forEach(rp => {
         if (!rp || rp.zoneId !== 90) return;
         const rpOwner = String(rp.homeOwner || rp.visitingHomeOwner || rp.handle || '').toLowerCase();
@@ -39966,10 +40661,11 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
         belowCount++;
         const rpx = Number(rp.rx ?? rp.px ?? (gW / 2));
         const rpy = Number(rp.ry ?? rp.py ?? 8);
-        const normX = Math.max(0.06, Math.min(0.94, rpx / Math.max(1, gW)));
-        const normY = Math.max(0.05, Math.min(0.92, (rpy - 4) / Math.max(6, gH - 5)));
-        const fx = (1 + normX * (cols - 2)) * TILE - ox;
-        const fy = railY + 18 + normY * (3.2 * TILE);
+        const normX = Math.max(0.08, Math.min(0.88, rpx / Math.max(1, gW)));
+        const normY = Math.max(0.08, Math.min(0.88, (rpy - 4) / Math.max(6, gH - 5)));
+        const maxColSpan = ((z._maxFloors || 1) > 1 ? (band.stairX - 2) : (cols - 2));
+        const fx = (1 + normX * Math.max(4, maxColSpan - 1)) * TILE - ox;
+        const fy = railY + 14 + normY * (2.2 * TILE);
         ctx.fillStyle = 'rgba(15,23,42,0.3)';
         ctx.beginPath(); ctx.ellipse(fx, fy + 10, 10, 4, 0, 0, Math.PI * 2); ctx.fill();
         const frames = (typeof getFramesForAvatar === 'function') ? getFramesForAvatar(rp.avatarCfg, rp.preset) : null;
@@ -39978,34 +40674,67 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
         if (typeof drawNameplate === 'function') {
           drawNameplate(fx, fy - 24, `🏡 ${rp.displayName || rp.handle} (Ngoài sân)`, 'rgba(21,128,61,0.92)', '#fef08a');
         }
-        if (rp.chatText && rp.chatUntil && Date.now() < rp.chatUntil && typeof drawNameplate === 'function') {
-          drawNameplate(fx, fy - 38, `💬 ${rp.chatText.slice(0, 26)}`, 'rgba(15,23,42,0.92)', '#ffffff');
-        }
       });
     }
-    if (typeof drawNameplate === 'function') {
-      drawNameplate(z._mainCenterX * TILE - ox, railY + 14, belowCount > 0 ? `🌿 SÂN VƯỜN PHÍA DƯỚI • ${belowCount} BẠN BÈ ĐANG ĐI DẠO` : '🌿 SÂN VƯỜN PHÍA DƯỚI (NHẤN LAN CAN ĐỂ NGẮM 1P)', 'rgba(15,23,42,0.82)', '#86efac');
+    if (typeof drawNameplate === 'function' && band.floor === activeFloor) {
+      drawNameplate(((band.balconyX1 + band.balconyX2 + 1) / 2) * TILE - ox, railY + 14, belowCount > 0 ? `🌿 SÂN VƯỜN DƯỚI • ${belowCount} BẠN` : '🌿 SÂN VƯỜN PHÍA DƯỚI (NHẤN LAN CAN 1P)', 'rgba(15,23,42,0.82)', '#86efac');
     }
+  });
+
+  // SMOOTH DYNAMIC FLOOR DIMMING: Dim non-active floors smoothly (leaving staircase/elevator shaft bright & clear!)
+  if (bands.length > 1) {
+    bands.forEach(band => {
+      const vis = (window._homeFloorVisAlpha[band.floor] !== undefined) ? window._homeFloorVisAlpha[band.floor] : (band.floor === activeFloor ? 1 : 0.34);
+      const dimAlpha = Math.max(0, 1 - vis);
+      if (dimAlpha < 0.02) return;
+      const by0 = band.y0 * TILE - oy;
+      const bh = (band.mainH + (band.hasBalcony ? 3 : 0)) * TILE;
+      if (by0 > 500 || by0 + bh < -20) return;
+      const shaftPxX = (band.stairX) * TILE - ox;
+      const shaftPxW = 2 * TILE;
+      ctx.save();
+      ctx.fillStyle = `rgba(2, 6, 23, ${(dimAlpha * 0.88).toFixed(3)})`;
+      // Dim left of shaft and right of shaft, keeping the vertical stairs/elevator shaft crisply visible!
+      if (shaftPxX > 0) ctx.fillRect(0, by0, Math.min(768, shaftPxX), bh);
+      if (shaftPxX + shaftPxW < 768) ctx.fillRect(Math.max(0, shaftPxX + shaftPxW), by0, 768 - Math.max(0, shaftPxX + shaftPxW), bh);
+      ctx.restore();
+    });
   }
 
+  // Floor & Room Nameplates + Staircase / Elevator Labels!
   if (typeof drawNameplate === 'function') {
     const tDef = getHouseTierDef(hd.houseTier);
     const maxF = z._maxFloors || 1;
-    const floorTitle = maxF > 1 ? ` • ${window.getHomeFloorLabel(activeFloor).toUpperCase()}` : '';
     const cx = (z._mainCenterX || cols / 2) * TILE - ox;
-    drawNameplate(cx, 1 * TILE - oy + 12, `${tDef.icon} ${tDef.name.toUpperCase()}${floorTitle} • ${getActiveHomeOwnerName().toUpperCase()}`, 'rgba(120,53,15,0.92)', '#fef08a');
-    (z._roomLabels || []).forEach(rl => {
-      drawNameplate(rl.x * TILE - ox, rl.y * TILE - oy - 4, rl.text, rl.bg, '#fef08a');
+    bands.forEach(band => {
+      const headerY = (band.y0 + 1) * TILE - oy + 12;
+      if (headerY > -30 && headerY < 510) {
+        const fLbl = window.getHomeFloorLabel(band.floor).toUpperCase();
+        const isAct = band.floor === activeFloor;
+        drawNameplate(cx, headerY, `${tDef.icon} ${fLbl}${band.floor === 1 ? ` • ${getActiveHomeOwnerName().toUpperCase()}` : ''}`, isAct ? 'rgba(120,53,15,0.94)' : 'rgba(15,23,42,0.78)', isAct ? '#fef08a' : '#94a3b8');
+      }
+      if (maxF > 1) {
+        const sxLbl = (band.stairX + 1) * TILE - ox;
+        if (vMode === 'elevator') {
+          const ey = band.elevY * TILE - oy - 4;
+          if (ey > -30 && ey < 510) drawNameplate(sxLbl, ey, `🛗 THANG MÁY (${window.getHomeFloorLabel(band.floor, true)})`, 'rgba(2,132,199,0.92)', '#fef08a');
+        } else {
+          if (band.floor < maxF) {
+            const uy = (band.y0 + 2) * TILE - oy - 4;
+            if (uy > -30 && uy < 510) drawNameplate(sxLbl, uy, vMode === 'escalator' ? `🎢 ▲ LÊN ${window.getHomeFloorLabel(band.floor + 1, true)}` : `🪜 ▲ LÊN ${window.getHomeFloorLabel(band.floor + 1, true)}`, 'rgba(180,83,9,0.92)', '#fef08a');
+          }
+          if (band.floor > 1) {
+            const dy = (band.y0 + band.mainH - 1) * TILE - oy - 4;
+            if (dy > -30 && dy < 510) drawNameplate(sxLbl, dy, vMode === 'escalator' ? `🎢 ▼ XUỐNG ${window.getHomeFloorLabel(band.floor - 1, true)}` : `🪜 ▼ XUỐNG ${window.getHomeFloorLabel(band.floor - 1, true)}`, 'rgba(15,23,42,0.92)', '#7dd3fc');
+          }
+        }
+      }
     });
-    if (z._stairsUp) {
-      drawNameplate((z._stairsUp.x + 1) * TILE - ox, z._stairsUp.y * TILE - oy - 5, `▲ LÊN ${window.getHomeFloorLabel(activeFloor + 1).toUpperCase()}`, 'rgba(180,83,9,0.92)', '#fef08a');
-    }
-    if (z._stairsDown) {
-      drawNameplate((z._stairsDown.x + 1) * TILE - ox, z._stairsDown.y * TILE - oy - 5, `▼ XUỐNG ${window.getHomeFloorLabel(activeFloor - 1).toUpperCase()}`, 'rgba(15,23,42,0.92)', '#7dd3fc');
-    }
-    if (z._hasBalcony) {
-      drawNameplate(cx, (rows - 1) * TILE - oy - 4, '🌿 BAN CÔNG ĐÓN GIÓ (Bấm lan can ngắm 1P!)', 'rgba(2,132,199,0.92)', '#fef08a');
-    }
+    (z._roomLabels || []).forEach(rl => {
+      if (rl.floor && rl.floor !== activeFloor) return;
+      const ly = rl.y * TILE - oy - 4;
+      if (ly > -30 && ly < 510) drawNameplate(rl.x * TILE - ox, ly, rl.text, rl.bg, '#fef08a');
+    });
   }
   if (typeof drawHomeActionPreview === 'function') drawHomeActionPreview(ctx, z, ox, oy, tickNow, TILE);
 };
@@ -40398,21 +41127,24 @@ window.buyHomeRoomSlot = async function (roomId, targetFloor = 1) {
   if (!rDef || fRooms.includes(roomId)) return;
   const paid = await _spendEstateCoins(rDef.price, `room_f${f}_${roomId}`);
   if (!paid.ok) return;
-  const hadWest = fRooms.includes('bedroom') || fRooms.includes('kitchen');
+  const maxF = 1 + (hd.extraFloors || 0);
+  let hadWestAny = false;
+  for (let fn = 1; fn <= maxF; fn++) {
+    const rList = hd.floorRooms[String(fn)] || [];
+    if (rList.includes('bedroom') || rList.includes('kitchen')) hadWestAny = true;
+  }
   fRooms.push(roomId);
   hd.floorRooms[fk] = fRooms;
   if (f === 1) hd.rooms = [...fRooms];
-  const nowHasWest = fRooms.includes('bedroom') || fRooms.includes('kitchen');
-  if (!hadWest && nowHasWest) {
-    (hd.indoorItems || []).forEach(it => {
-      if ((it.floor || 1) === f) it.x += 7;
-    });
-    if (typeof save !== 'undefined' && save && save.zoneId === 91 && window.getActiveHomeFloor() === f) {
+  const nowHasWestAny = hadWestAny || roomId === 'bedroom' || roomId === 'kitchen';
+  if (!hadWestAny && nowHasWestAny) {
+    (hd.indoorItems || []).forEach(it => { it.x += 7; });
+    if (typeof save !== 'undefined' && save && save.zoneId === 91) {
       save.px += 7;
     }
   }
-  const fLay = buildDynamicHomeInteriorLayout(hd, f);
-  seedUnlockedRoomFurniture(hd, fLay, f);
+  const stackedLay = buildStackedHomeInteriorLayout(hd);
+  seedUnlockedRoomFurniture(hd, { _roomSeedCoords: (stackedLay._roomSeedByFloor && stackedLay._roomSeedByFloor[f]) || {} }, f);
   _commitEstateUpgrade(`✨ Đã xây xong ${rDef.icon} ${rDef.name} tại ${window.getHomeFloorLabel(f)} kèm nội thất di chuyển tự do!`);
   renderCityEstateOffice();
 };
@@ -40812,30 +41544,77 @@ function getHomeLayoutSignature(hd) {
   ensureHomeEstateFields(hd);
   const g = hd.gardenExp || {};
   const fs = hd.farmShift || { dx: 0, dy: 0 };
-  return `${hd.houseTier}|${hd.extraFloors || 0}|${window._activeHomeFloor || 1}|${hd.verticalTransport || 'stairs'}|${JSON.stringify(hd.floorRooms || {})}|${(hd.balconyFloors || []).join(',')}|${hd.petHouse}|${hd.garageLv || 0}|${hd.garageExtraSlots || 0}|${g.north || 0},${g.south || 0},${g.west || 0},${g.east || 0}|${fs.dx || 0},${fs.dy || 0}|${typeof getActiveHomeOwnerHandle === 'function' ? getActiveHomeOwnerHandle() : ''}`;
+  const hs = hd.houseShift || { dx: 0, dy: 0 };
+  const gs = hd.garageShift || { dx: 0, dy: 0 };
+  const ps = hd.petHouseShift || { dx: 0, dy: 0 };
+  return `${hd.houseTier}|${hd.extraFloors || 0}|${hd.verticalTransport || 'stairs'}|${JSON.stringify(hd.floorRooms || {})}|${(hd.balconyFloors || []).join(',')}|${hd.petHouse}|${hd.garageLv || 0}|${hd.garageExtraSlots || 0}|${g.north || 0},${g.south || 0},${g.west || 0},${g.east || 0}|f:${fs.dx || 0},${fs.dy || 0}|h:${hs.dx || 0},${hs.dy || 0}|g:${gs.dx || 0},${gs.dy || 0}|p:${ps.dx || 0},${ps.dy || 0}|${typeof getActiveHomeOwnerHandle === 'function' ? getActiveHomeOwnerHandle() : ''}`;
 }
 
-// Validate & relocate the entire 7x7 Farm Field anywhere in Zone 90 Garden (preserving 100% of crops!)
-window.canMoveHomeFarmFieldTo = function (gx, gy) {
+window.getGardenMoveObjectFootprint = function (kind, hdOverride = null) {
+  const hd = ensureHomeEstateFields(hdOverride || (typeof ensureHomeData === 'function' ? ensureHomeData() : {}));
+  if (kind === 'farm') return { w: 7, h: 7, icon: '🌾', label: 'Ruộng Lúa 7×7', structKind: null };
+  if (kind === 'house') {
+    const tDef = getHouseTierDef(hd.houseTier);
+    return { w: tDef.extW, h: tDef.extH, icon: '🏠', label: tDef.name, structKind: 'my_home_house' };
+  }
+  if (kind === 'garage') return { w: 4, h: 3, icon: '🚘', label: 'Xưởng Gara Xe', structKind: 'home_garage' };
+  if (kind === 'pet_house') return { w: 2, h: 2, icon: '🐾', label: 'Nhà Cho Pet', structKind: 'pet_house' };
+  if (kind === 'tree') return { w: 1, h: 1, icon: '🌳', label: 'Cây Lớn', structKind: null };
+  return { w: 1, h: 1, icon: '🪑', label: 'Ngoại Thất', structKind: null };
+};
+
+// Unified Zone 90 Garden Validator for Moving House, Garage, Pet House, 7x7 Farm Field & Big Trees!
+window.canMoveGardenObjectTo = function (kind, gx, gy, extraObj = null) {
   if (typeof getZone !== 'function') return { ok: false, reason: 'Chưa vào Khu Vườn!' };
   const z = getZone();
-  if (!z || !z.isHomeGarden || !Array.isArray(z.map)) return { ok: false, reason: 'Chỉ dời ruộng khi ở ngoài Khu Vườn!' };
-  const W = z.map[0].length, H = z.map.length;
-  if (gx < 2 || gy < 2 || gx + 6 > W - 3 || gy + 6 > H - 3) {
-    return { ok: false, reason: 'Ruộng lúa 7×7 vượt ra ngoài hàng rào khu vườn!' };
-  }
+  if (!z || !z.isHomeGarden || !Array.isArray(z.map)) return { ok: false, reason: 'Chỉ di chuyển công trình khi ở ngoài Khu Vườn!' };
   const hd = ensureHomeEstateFields(ensureHomeData());
-  const hitStruct = (z.structures || []).some(st => !(gx + 6 < st.x || gx > st.x + st.w - 1 || gy + 6 < st.y || gy > st.y + st.h));
-  if (hitStruct) return { ok: false, reason: 'Ruộng lúa bị đè lên Nhà, Nhà Pet hoặc Xưởng Gara!' };
-  const hitTree = (hd.gardenTrees || []).some(tr => tr.x >= gx && tr.x <= gx + 6 && tr.y >= gy && tr.y <= gy + 6);
+  const fp = window.getGardenMoveObjectFootprint(kind, hd);
+  const W = z.map[0].length, H = z.map.length;
+  const minY = (kind === 'house' || kind === 'garage' || kind === 'pet_house') ? 1 : 2;
+  const maxY = (kind === 'house' || kind === 'garage') ? (H - fp.h - 2) : (H - fp.h - 2);
+  if (gx < 2 || gy < minY || gx + fp.w - 1 > W - 3 || gy > maxY) {
+    return { ok: false, reason: `${fp.label} (${fp.w}×${fp.h}) vượt ra ngoài hàng rào hoặc sát cổng Thành Phố!` };
+  }
+  const rectHit = (ax, ay, aw, ah, bx, by, bw, bh) => !(ax + aw - 1 < bx || ax > bx + bw - 1 || ay + ah - 1 < by || ay > by + bh - 1);
+
+  // Check collision with East City Gate avenue entrance
+  const aveY = 7 + (hd.gardenExp.north || 0) * 4;
+  if (rectHit(gx, gy, fp.w, fp.h, W - 3, aveY - 1, 3, 4)) {
+    return { ok: false, reason: 'Không được chặn cổng đi sang Thành Phố SGU!' };
+  }
+
+  // Check collision against OTHER structures (excluding the structure currently being relocated!)
+  const hitStruct = (z.structures || []).some(st => {
+    if (fp.structKind && st.kind === fp.structKind) return false;
+    const padDoor = (st.kind === 'my_home_house' || st.kind === 'home_garage') ? 1 : 0;
+    return rectHit(gx, gy, fp.w, fp.h, st.x, st.y, st.w, st.h + padDoor);
+  });
+  if (hitStruct) return { ok: false, reason: `${fp.label} bị đè lên công trình khác trong sân!` };
+
+  // Check collision against 7x7 Farm Field (unless moving the Farm Field itself!)
+  if (kind !== 'farm' && z._farmOrigin) {
+    if (rectHit(gx, gy, fp.w, fp.h, z._farmOrigin.x, z._farmOrigin.y, 7, 7)) {
+      return { ok: false, reason: `${fp.label} không thể đè lên mảnh Ruộng Lúa 7×7!` };
+    }
+  }
+
+  // Check collision against Big Trees (excluding the tree being moved!)
+  const hitTree = (hd.gardenTrees || []).some(tr => {
+    if (kind === 'tree' && extraObj && tr.id === extraObj.id) return false;
+    return rectHit(gx, gy, fp.w, fp.h, tr.x, tr.y, 1, 1);
+  });
   if (hitTree) return { ok: false, reason: 'Khu vực này đang có Cây Lớn! Hãy chọn bãi cỏ trống.' };
-  const hitOutItem = (hd.outdoorItems || []).some(it => it.x >= gx && it.x <= gx + 6 && it.y >= gy && it.y <= gy + 6);
-  if (hitOutItem) return { ok: false, reason: 'Khu vực này đang có đồ ngoại thất! Hãy cất/dời đồ trước.' };
+
+  // Check collision against placed Outdoor Furniture
+  const hitOutItem = (hd.outdoorItems || []).some(it => rectHit(gx, gy, fp.w, fp.h, it.x, it.y, 1, 1));
+  if (hitOutItem) return { ok: false, reason: 'Khu vực này đang có đồ ngoại thất! Hãy cất hoặc dời đồ trước.' };
+
   return { ok: true };
 };
 
-window.moveHomeFarmFieldTo = function (gx, gy) {
-  const chk = window.canMoveHomeFarmFieldTo(gx, gy);
+window.moveGardenObjectTo = function (kind, gx, gy, extraObj = null) {
+  const chk = window.canMoveGardenObjectTo(kind, gx, gy, extraObj);
   if (!chk.ok) {
     if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
     if (typeof showZoneToast === 'function') showZoneToast(`⚠️ ${chk.reason}`);
@@ -40844,14 +41623,61 @@ window.moveHomeFarmFieldTo = function (gx, gy) {
   const hd = ensureHomeEstateFields(ensureHomeData());
   const westPad = (hd.gardenExp.west || 0) * 4;
   const northPad = (hd.gardenExp.north || 0) * 4;
-  hd.farmShift = { dx: gx - (3 + westPad), dy: gy - (10 + northPad) };
+  const eastPad = (hd.gardenExp.east || 0) * 4;
+  const W = 24 + westPad + eastPad;
+  const tDef = getHouseTierDef(hd.houseTier);
+  const hw = tDef.extW, hh = tDef.extH;
+  const baseHx = (hw >= 8 ? 8 : 9) + westPad;
+  const baseHy = (hh >= 5 ? 1 : 2) + northPad;
+  const fp = window.getGardenMoveObjectFootprint(kind, hd);
+
+  if (kind === 'farm') {
+    hd.farmShift = { dx: gx - (3 + westPad), dy: gy - (10 + northPad) };
+  } else if (kind === 'house') {
+    hd.houseShift = { dx: gx - baseHx, dy: gy - baseHy };
+  } else if (kind === 'garage') {
+    const baseGx = Math.max(2, baseHx - 5);
+    const baseGy = Math.max(2, baseHy + hh - 3);
+    hd.garageShift = { dx: gx - baseGx, dy: gy - baseGy };
+  } else if (kind === 'pet_house') {
+    const basePx = Math.min(W - 4, baseHx + hw + 1);
+    const basePy = Math.max(1, baseHy + hh - 2);
+    hd.petHouseShift = { dx: gx - basePx, dy: gy - basePy };
+  } else if (kind === 'tree' && extraObj) {
+    extraObj.x = gx;
+    extraObj.y = gy;
+  } else {
+    return false;
+  }
+
   window.applyActiveHomeLayout(true);
+
+  // Safe unstuck: if a newly moved solid structure overlaps Hero, step Hero cleanly outside its front edge!
+  const z90 = (typeof getZones === 'function') ? getZones().find(z => z.id === 90) : null;
+  if (z90 && typeof save !== 'undefined' && save && save.zoneId === 90 && fp.structKind) {
+    const st = (z90.structures || []).find(s => s.kind === fp.structKind);
+    if (st && save.px >= st.x && save.px < st.x + st.w && save.py >= st.y && save.py < st.y + st.h) {
+      save.px = Math.max(1, Math.min(z90.map[0].length - 2, st.doorX ?? st.x));
+      save.py = Math.min(z90.map.length - 2, st.y + st.h);
+      if (typeof moveAnim !== 'undefined') moveAnim = { active: false, fromX: save.px, fromY: save.py, toX: save.px, toY: save.py, t: 0, dur: 140, stepIdx: 0 };
+    }
+  }
+
+  window._homeMovingGardenTarget = null;
+  window._homeMovingItem = null;
   if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
   if (typeof broadcastMyHomeLiveUpdate === 'function') broadcastMyHomeLiveUpdate();
-  if (typeof setHomeMode === 'function') setHomeMode('walk');
-  if (typeof showZoneToast === 'function') showZoneToast('🚜🌾 Đã di chuyển toàn bộ Ruộng Lúa 7×7 sang vị trí mới — toàn bộ cây đang trồng được giữ nguyên 100%!');
+  if (typeof updateHomeDockBar === 'function') updateHomeDockBar(true);
+  if (typeof showZoneToast === 'function') {
+    const extraMsg = kind === 'farm' ? ' — toàn bộ cây đang trồng được giữ nguyên 100%!' : ' thành công!';
+    showZoneToast(`✨ ${fp.icon} Đã di chuyển ${fp.label} sang vị trí mới${extraMsg}`);
+  }
   return true;
 };
+
+// Backward-compatible aliases
+window.canMoveHomeFarmFieldTo = function (gx, gy) { return window.canMoveGardenObjectTo('farm', gx, gy); };
+window.moveHomeFarmFieldTo = function (gx, gy) { return window.moveGardenObjectTo('farm', gx, gy); };
 
 window.ensureSyncedActiveHomeLayout = function () {
   if (typeof getActiveHomeData !== 'function') return;
@@ -41788,6 +42614,12 @@ window.drawGardenBalconyPlayers = function (ctx, z, ox, oy, tickNow, TILE = 32) 
   }
 
   window.rideHomeElevatorToFloor = function (targetFloor) {
+    // Route directly to the REAL in-world Glass Elevator cabin animation on the main stacked Zone 91 canvas!
+    if (typeof startInWorldElevatorRide === 'function' && typeof save !== 'undefined' && save && save.zoneId === 91) {
+      window.closeHomeFurnitureModal();
+      startInWorldElevatorRide(targetFloor);
+      return;
+    }
     if (_elevBusy) return;
     const curF = (typeof getActiveHomeFloor === 'function') ? getActiveHomeFloor() : 1;
     const maxF = (typeof getActiveHomeMaxFloors === 'function') ? getActiveHomeMaxFloors() : 1;
