@@ -2,7 +2,7 @@
 
 > **Chơi Online ngay:** https://vthongvthongvthong.github.io/techzone-quest-rpg/  
 > **App Windows Portable (8 KB, tự cập nhật):** Tải `TechZoneQuest.exe` ngay trong mục `⚙️ Cài Đặt` của game!  
-> **Phiên bản hiện tại:** `v0.28.0`
+> **Phiên bản hiện tại:** `v0.28.1`
 
 **TechZone Quest** là tựa game **16-bit Pixel RPG & Social Life-Sim** (lấy cảm hứng từ Pokémon Black 2 / White 2 & Stardew Valley) được xây dựng cho nhóm **4 thành viên đồ án SGU TechZone HRM** vừa ôn luyện thực chiến trước buổi **Bảo vệ Tuần 15** (ngồi hàng ngang 1 laptop/người, DB Local, chuẩn 3NF, Main–Subform, tìm kiếm AND/OR, thống kê Quý/Tháng/Năm & gõ code tay), vừa mở rộng thành một thế giới giải trí trực tuyến nhiều người chơi với **Thành Phố SGU, Công Viên SGU Land, Nhà Của Tôi (Biệt Thự & Nông Trại) và Đỉnh Tuyết SGU**.
 
@@ -20,7 +20,7 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
 
 ---
 
-## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.28.0`)
+## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.28.1`)
 
 ### 🗺️ 1. Thế Giới Pixel 16-Bit Liên Kết & Bản Đồ Lục Địa
 - **Hệ thống bản đồ mở rộng đa vùng:** Phòng KTX (`Zone 0`), 6 Zone học tập (`Zone 1–6`), Phòng Thi Thử (`Zone 99`), **Thành Phố SGU 64×40 (`Zone 89`)**, **5 Không Gian Nội Thất Cửa Hàng TP SGU (`Zone 81–85`)**, **Khu Vườn & Trong Nhà Riêng (`Zone 90–91`)**, **Công Viên SGU Land (`Zone 95` + Rạp Phim `92`, Bar Club `93`, Nhà Ma `94`)**, **SGU Cà Phê Phố (`Zone 88`)**, **Phòng Tập Gym SGU (`Zone 87`)**, **Đỉnh Tuyết SGU (`Zone 86`)**, và 3 shop nội thất (**Pet Shop `98`, Tiệm Hào Quang `97`, Tiệm Phương Tiện `96`**).
@@ -58,7 +58,7 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
 - **🐾 Hệ Thống Pet Trưởng Thành 3 Giai Đoạn, Đặt Tên, Quần Áo, Đồ Chơi Banh & Nội Thất Cat Tree:**
   - **3 giai đoạn phát triển cho mọi loài Pet** (*Mèo Con → Mèo Nhỡ Hơi Lớn → Mèo Trưởng Thành*, *Cún Con → Cún Nhỡ → Cún Trưởng Thành*, *Chim Non → Chim Chuyền → Chim Trưởng Thành*) với kích thước tăng dần thật sự (`0.74× → 0.92× → 1.12×`) và đồng bộ Realtime.
   - **Đặt tên Pet ngay sau khi mua** (hiển thị tên trên đầu Pet trên bản đồ & Nhà Pet, đổi tên bất kỳ lúc nào).
-  - **Cửa Hàng Phụ Kiện & Đồ Chơi Pet** trong Pet Shop: **5 phụ kiện đeo trực tiếp** (*🧣 Khăn Đỏ, 🎀 Nơ Hồng, 🕶️ Kính Râm, 🧥 Hoodie Xanh, 👑 Vương Miện*) & **4 đồ chơi** (*🧶 Banh Len Mèo, 🎾 Banh Tennis, 🪶 Cần Câu Lông Vũ, 🦴 Xương Chút Chít*). **Click trực tiếp vào Pet trên bản đồ** mở **Khu Chơi Pet 16-Bit** để ném banh tương tác, vuốt ve & cho ăn tăng XP trưởng thành!
+  - **Cửa Hàng Phụ Kiện, Đồ Ăn & Ném Banh Nhặt Về Tận Tay Ngoài Bản Đồ:** Trong Pet Shop có **5 phụ kiện đeo trực tiếp** (*🧣 Khăn Đỏ, 🎀 Nơ Hồng, 🕶️ Kính Râm, 🧥 Hoodie Xanh, 👑 Vương Miện*), **3 loại đồ ăn Pet** & **4 đồ chơi** (*🧶 Banh Len Mèo, 🎾 Banh Tennis, 🪶 Cần Câu Lông Vũ, 🦴 Xương Chút Chít*). **Click trực tiếp vào Pet trên bản đồ** để chọn vị trí ném banh có **đường ngắm parabol & tâm ngắm 16-bit** — **Pet chạy thẳng tới chỗ banh (kể cả khi bạn đi bất kỳ đâu trên bản đồ), ngậm banh vào miệng rồi chạy ngược về đúng chỗ bạn đang đứng để trả banh & nhận XP trưởng thành**!
   - **Nội thất cho Pet trong nhà** tại Siêu Thị Nội Thất: **🪵 Cây Leo Mèo Cat Tree 3 Tầng (`115 Xu`)**, **🧺 Ổ Nệm Tròn (`65 Xu`)** & **🥣 Khay Ăn Sữa (`50 Xu`)** — cùng **Nhà Cho Pet ngoài vườn** (trống khi chưa mua Pet, cho Pet nghỉ ở nhà hoặc đi theo chủ).
 - **🌱 6 Loại Nông Sản & 🌳 4 Loại Cây Lớn Trồng Ở BẤT KỲ Ô CỎ NÀO Trong Vườn:** Mua đa dạng hạt giống tại **Sạp Nông Sản Cô Ba** (*🌾 Lúa Vàng, 🌽 Bắp Ngọt, 🌻 Hướng Dương, 🍓 Dâu Tây, 🍉 Dưa Hấu, 🎃 Bí Ngô*) và **4 hạt giống Cây Lớn** (*🍎 Táo Đỏ, 🥭 Xoài Cát, 🌸 Anh Đào Cổ Thụ, ✨ Cây Hoàng Kim*) trồng tự do ở bất kỳ đâu trong khu vườn — lớn thành cây tán rộng, có **UI Cây Lớn** để tưới nước x2 tốc độ & thu hoạch trái lặp lại mãi mãi!
 - **🎨 Đồng Bộ UI 16-Bit Pixel Toàn Bộ Cửa Hàng:** Toàn bộ menu **🏎️ Showroom Xe SGU**, **✨ Tiệm Hào Quang**, **🐾 Pet Shop**, **🪑 Siêu Thị Nội Thất** và **🏛️ Sàn Bất Động Sản** đều dùng chung phong cách 16-bit Pixel RPG sắc nét.

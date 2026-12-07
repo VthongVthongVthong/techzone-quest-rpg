@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.28.0';
+  const APP_VERSION = '0.28.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.28.1',
+      date: '08/12/2026',
+      title: '🎯 Chọn Vị Trí Ném Banh Cho Pet Ngay Trên Bản Đồ • 🐾 Pet Chạy Tới Chỗ Banh Nhặt Banh Rồi Mang Về Đúng Chỗ Chủ Dù Bạn Đi Bất Kỳ Đâu!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'NGẮM NÉM BANH', text: '🎯 Khi bấm **Ném Banh** từ menu tương tác Pet, game chuyển sang **chế độ chọn điểm ném ngay trên bản đồ** có **đường cong ngắm parabol + vòng tâm ngắm pixel** — chạm/click vào bất kỳ vị trí nào bạn muốn để ném banh bay tới đúng chỗ đó (bấm `Esc` hoặc `✖ Hủy` để thoát)!' },
+        { tag: 'NHẶT & MANG VỀ', text: '🐾 Sau khi banh bay ra, **Pet sẽ không bị dịch chuyển theo chủ mà chạy thẳng tới đúng vị trí quả banh** dù bạn di chuyển đi bất kỳ đâu trên bản đồ — tới nơi **Pet nhặt ngậm banh vào miệng (`🐾 Mang về!`) rồi tự chạy đuổi theo vị trí mới nhất của bạn để trả banh tận tay + cộng XP trưởng thành**!' }
+      ]
+    },
     {
       version: '0.28.0',
       date: '08/12/2026',
       title: '🏢 Toàn Bộ Các Tầng Trong 1 Zone 91 Thật (Đi Cầu Thang Bộ / Thang Cuốn Liên Tục Không Tele) • 🛗 Thang Máy Đóng/Mở Cửa & Chạy Xuyên Tầng Trực Tiếp Ngoài Game Chính • ✋ Gộp Dời Nhà, Gara, Nhà Pet, Ruộng 7×7 Vào Nút Di Chuyển!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'ĐA TẦNG 1 ZONE THẬT', text: '🏢 Gộp tất cả các tầng (**Tầng Trệt → Tầng 1 → Tầng 2 → Tầng 3**) vào **cùng 1 bản đồ Zone 91 duy nhất**! Nhân vật bước đi thật từng bậc trên **🪜 Cầu Thang Bộ** hoặc lướt nhanh trên **🎢 Thang Cuốn 2 Chiều** (**bỏ hoàn toàn tele / chuyển zone**) — tầng cũ tự làm mờ dần và tầng mới tự sáng lên theo bước chân, hỗ trợ cả click chuột tự leo thang sang tầng khác!' },
         { tag: 'THANG MÁY NGOÀI GAME', text: '🛗 Khi bật **Thang Máy Kính** trong Decor, bước vào thang chỉ mở **bảng phím số tầng gọn ở góc màn hình** — bấm số tầng xong bảng tự đóng để bạn xem trực tiếp ngoài màn hình game chính: **cửa sắt kính đóng sập trước mặt nhân vật → buồng thang máy kính chở nhân vật chạy dọc trục xuyên các tầng kèm đèn LED & chuông → cửa tự mở ra tại tầng đích**!' },

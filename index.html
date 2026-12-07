@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.28.0-mxdlw456" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.28.0-mxdlw456" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.28.0-mxdlw456" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.28.0-mxdlw456" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.28.0-mxdlw456" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.28.0-mxdlw456" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.28.0-mxdlw456" />
+  <link rel="manifest" href="./manifest.json?v=0.28.1-mxdm1bp6" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.28.1-mxdm1bp6" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.28.1-mxdm1bp6" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.28.1-mxdm1bp6" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.28.1-mxdm1bp6" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.28.1-mxdm1bp6" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.28.1-mxdm1bp6" />
   <script>
-    window.APP_BUILD_ID = "0.28.0-mxdlw456";
+    window.APP_BUILD_ID = "0.28.1-mxdm1bp6";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4772,17 +4772,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.28.0-mxdlw456 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.28.1-mxdm1bp6 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.28.0-mxdlw456"></script>
-<script src="./courses_data.js?v=0.28.0-mxdlw456"></script>
-<script src="./exam_bank.js?v=0.28.0-mxdlw456"></script>
-<script src="./member_db_guides.js?v=0.28.0-mxdlw456"></script>
-<script src="./code_previews.js?v=0.28.0-mxdlw456"></script>
-<script src="./changelog_data.js?v=0.28.0-mxdlw456"></script>
-<script src="./world_map_ui.js?v=0.28.0-mxdlw456"></script>
-<script src="./locate_files.js?v=0.28.0-mxdlw456"></script>
-<script src="./cloze_bank.js?v=0.28.0-mxdlw456"></script>
+<script src="./config.js?v=0.28.1-mxdm1bp6"></script>
+<script src="./courses_data.js?v=0.28.1-mxdm1bp6"></script>
+<script src="./exam_bank.js?v=0.28.1-mxdm1bp6"></script>
+<script src="./member_db_guides.js?v=0.28.1-mxdm1bp6"></script>
+<script src="./code_previews.js?v=0.28.1-mxdm1bp6"></script>
+<script src="./changelog_data.js?v=0.28.1-mxdm1bp6"></script>
+<script src="./world_map_ui.js?v=0.28.1-mxdm1bp6"></script>
+<script src="./locate_files.js?v=0.28.1-mxdm1bp6"></script>
+<script src="./cloze_bank.js?v=0.28.1-mxdm1bp6"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -13306,6 +13306,8 @@ function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true, warpMeta =
   if (zoneId === 91 && save.zoneId !== 91) {
     window._activeHomeFloor = 1;
   }
+  if (typeof cancelPetBallAimMode === 'function') cancelPetBallAimMode();
+  window._petWorldAction = null;
   if (zoneId !== 91) {
     window._inWorldElevator = null;
     if (typeof closeInWorldElevatorKeypad === 'function') closeInWorldElevatorKeypad();
@@ -13858,6 +13860,14 @@ function getMiniMapRect(cols, rows) {
   return { ms, mw, mh, mx, my };
 }
 
+cv.addEventListener('mousemove', e => {
+  if (!window._petBallAimMode || !isLoggedIn) return;
+  const r = cv.getBoundingClientRect();
+  const vx = ((e.clientX - r.left) / r.width) * VIEW_W;
+  const vy = ((e.clientY - r.top) / r.height) * VIEW_H;
+  window._petBallHoverWorld = { x: (vx + cam.x) / TILE - 0.5, y: (vy + cam.y) / TILE - 0.5 };
+});
+
 cv.addEventListener('click', e => {
   if (!isLoggedIn || skinModalOpen || branchModalOpen || examModalOpen || dialogueOpen || battleOpen || warping) return;
   // Prevent accidental click-to-walk when touching/releasing the mobile pixel joystick or A/B buttons!
@@ -13867,6 +13877,15 @@ cv.addEventListener('click', e => {
   const vx = ((e.clientX - r.left) / r.width) * VIEW_W;
   const vy = ((e.clientY - r.top) / r.height) * VIEW_H;
   const z = getZone(), { cols, rows } = getZoneDims(z);
+
+  // AIM-THROW PET BALL MODE: Clicking ANYWHERE on the map throws the toy ball right to that exact spot!
+  if (window._petBallAimMode && typeof throwPetBallTo === 'function') {
+    const targetX = (vx + cam.x) / TILE - 0.5;
+    const targetY = (vy + cam.y) / TILE - 0.5;
+    addClickRipple(Math.floor((vx + cam.x) / TILE), Math.floor((vy + cam.y) / TILE), '#facc15');
+    throwPetBallTo(targetX, targetY);
+    return;
+  }
 
   // Clicking on the top-right Mini-Map opens the Fast-Travel Map & Quest modal (works both Outdoor & Indoor!)
   if (!window.parkFirstPersonMode) {
@@ -14315,6 +14334,7 @@ document.addEventListener('keydown', e => {
     }
     interactFront();
   }
+  else if (e.code === 'Escape' && window._petBallAimMode && typeof cancelPetBallAimMode === 'function') cancelPetBallAimMode();
   else if (e.code === 'Escape' && dialogueOpen) closeDialogue();
 });
 document.addEventListener('keyup', e => {
@@ -15148,6 +15168,7 @@ function drawWorld(dt60 = 1) {
   }
   if (z.isSnowZone && typeof drawSnowCableCarOverlay === 'function') drawSnowCableCarOverlay(ctx, z, ox, oy, tick, TILE);
   if (z.isHomeInterior && typeof drawInWorldHomeElevatorOverlay === 'function') drawInWorldHomeElevatorOverlay(ctx, z, ox, oy, tick, TILE);
+  if (typeof drawWorldPetBallAndAimOverlay === 'function') drawWorldPetBallAndAimOverlay(ctx, z, ox, oy, rx, ry, tick, TILE);
   if (tick % 12 === 0 && typeof window.updateFishingNearbyPrompt === 'function') window.updateFishingNearbyPrompt();
   if (typeof drawSocialProjectiles === 'function') drawSocialProjectiles(ctx, ox, oy, dt60);
   if (typeof drawMapPings === 'function') drawMapPings(ctx, ox, oy, VIEW_W, VIEW_H, tick);
@@ -21887,7 +21908,13 @@ function updatePetCompanion(key, petId, ownerRx, ownerRy, ownerDir, ownerMoving,
   st.isHeroPet = (key === 'hero');
   st.petProfile = petProfile || (st.isHeroPet && typeof getPetProfile === 'function' ? getPetProfile(petId) : null);
   const distToOwner = Math.hypot(ownerRx - st.x, ownerRy - st.y);
-  if (distToOwner > 7) {
+  let wa = (key === 'hero' && window._petWorldAction && window._petWorldAction.type === 'ball') ? window._petWorldAction : null;
+  if (wa && typeof save !== 'undefined' && save && wa.zoneId !== undefined && save.zoneId !== wa.zoneId) {
+    window._petWorldAction = null;
+    wa = null;
+  }
+  // Never snap/teleport Pet back to Hero while Pet is actively fetching or returning a thrown ball!
+  if (!wa && distToOwner > 7) {
     st.x = ownerRx - 0.85;
     st.y = ownerRy + 0.1;
     st.perched = false;
@@ -21900,23 +21927,71 @@ function updatePetCompanion(key, petId, ownerRx, ownerRy, ownerDir, ownerMoving,
     st.idleMs = Math.min(10000, st.idleMs + dtMs);
   }
 
-  // IN-WORLD BALL CHASE: If Hero threw a bought toy ball on the main map, Pet physically sprints & pounces on it!
-  if (key === 'hero' && window._petWorldAction && window._petWorldAction.type === 'ball' && Date.now() < window._petWorldAction.until) {
-    const wa = window._petWorldAction;
-    const tx = wa.bx, ty = wa.by;
-    const dx = tx - st.x, dy = ty - st.y;
-    const d = Math.hypot(dx, dy);
-    if (d > 0.16) {
-      const spd = Math.min(d, 0.21 * dt60);
-      st.x += (dx / d) * spd;
-      st.y += (dy / d) * spd;
-      st.moving = true;
-      st.perched = false;
-      if (Math.abs(dx) > 0.02) st.facing = dx >= 0 ? 1 : -1;
-    } else {
-      st.moving = false;
+  // IN-WORLD FETCH-AND-RETURN BALL AI:
+  // 1) 'flying' / 'chasing': Pet sprints to the thrown ball's exact spot (even if Hero walks anywhere on the map!)
+  // 2) 'returning': Pet grabs the ball in its mouth & sprints straight back to Hero's live position!
+  if (wa) {
+    const now = Date.now();
+    const fp = Math.min(1, (now - wa.startedAt) / Math.max(1, wa.flightMs || 700));
+    if (wa.phase === 'flying' || wa.phase === 'chasing') {
+      wa.curBx = wa.startX + (wa.bx - wa.startX) * fp;
+      wa.curBy = wa.startY + (wa.by - wa.startY) * fp;
+      if (wa.phase === 'flying' && fp >= 1) wa.phase = 'chasing';
+
+      const dx = wa.bx - st.x, dy = wa.by - st.y;
+      const d = Math.hypot(dx, dy);
+      if (d > 0.24) {
+        const spd = Math.min(d, (d > 7 ? 0.28 : 0.22) * dt60);
+        st.x += (dx / d) * spd;
+        st.y += (dy / d) * spd;
+        st.moving = true;
+        st.perched = false;
+        st.idleMs = 0;
+        if (Math.abs(dx) > 0.02) st.facing = dx >= 0 ? 1 : -1;
+      } else {
+        st.moving = false;
+        if (fp >= 1) {
+          // Reached ball & ball has landed -> pick up ball and head straight back to Hero!
+          wa.phase = 'returning';
+          wa.pickedUpAt = now;
+          if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+        }
+      }
+      return st;
     }
-    return st;
+
+    if (wa.phase === 'returning') {
+      const dx = ownerRx - st.x, dy = ownerRy - st.y;
+      const d = Math.hypot(dx, dy);
+      wa.curBx = st.x + st.facing * 0.34;
+      wa.curBy = st.y + 0.06;
+      if (d > 1.05) {
+        const chaseSpd = Math.max(0.24, Math.min(0.42, 0.20 + d * 0.024)) * dt60;
+        const spd = Math.min(d - 0.75, chaseSpd);
+        st.x += (dx / d) * Math.max(0.04, spd);
+        st.y += (dy / d) * Math.max(0.04, spd);
+        st.moving = true;
+        st.perched = false;
+        st.idleMs = 0;
+        if (Math.abs(dx) > 0.02) st.facing = dx >= 0 ? 1 : -1;
+      } else {
+        // Delivered ball right back to Hero's hands!
+        const pf = (typeof getPetProfile === 'function') ? getPetProfile(wa.petId) : null;
+        const pName = (pf && pf.name) ? pf.name : 'Bé Pet';
+        const tName = wa.toyName || 'banh đồ chơi';
+        const tIcon = wa.toyIcon || '🧶';
+        const xpGain = wa.xpBonus || 15;
+        const pid = wa.petId;
+        window._petWorldAction = { type: 'pet', petId: pid, startedAt: now, until: now + 1800 };
+        st.moving = false;
+        if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+        if (typeof myEmote !== 'undefined') myEmote = { icon: '♥', text: `Giỏi quá ${pName}!`, until: now + 2400 };
+        if (typeof addPetGrowthXp === 'function') {
+          addPetGrowthXp(pid, xpGain, `${tIcon} ${pName} đã nhặt ${tName} mang về tận tay bạn!`);
+        }
+      }
+      return st;
+    }
   }
 
   // BIRD SPECIAL BEHAVIOR: Flies to perch on shoulder when standing still!
@@ -22003,18 +22078,13 @@ function drawWorldPet(ctx, st, z, ox, oy, tickNow) {
   const stage = Math.max(0, Math.min(2, Number(pf.stage || 0)));
   const scaleMult = stage === 0 ? 0.74 : (stage === 1 ? 0.92 : 1.12);
 
-  // IN-WORLD LIVE PET INTERACTION VISUALS (REAL BOUNCING BALL, FOOD BOWL & HEARTS RIGHT ON MAIN MAP!)
+  // IN-WORLD LIVE PET INTERACTION VISUALS (FOOD BOWL, HEARTS & FETCH HOP — BALL RENDERED IN DEDICATED OVERLAY!)
   let toyHop = 0;
-  const wa = (st.isHeroPet && window._petWorldAction && Date.now() < window._petWorldAction.until) ? window._petWorldAction : null;
+  const wa = (st.isHeroPet && window._petWorldAction && (window._petWorldAction.type === 'ball' || Date.now() < window._petWorldAction.until)) ? window._petWorldAction : null;
   if (wa) {
     const elapsed = Date.now() - wa.startedAt;
     if (wa.type === 'ball') {
-      const p = Math.min(1, elapsed / 1200);
-      const bx = (wa.startX + (wa.bx - wa.startX) * p) * 32 - ox + 16;
-      const bounce = Math.abs(Math.sin(p * Math.PI * 3.5)) * (1 - p * 0.65);
-      const by = (wa.startY + (wa.by - wa.startY) * p) * 32 - oy + 20 - Math.round(bounce * 22);
-      if (typeof drawPetToyPixel === 'function') drawPetToyPixel(ctx, wa.toyId || 'yarn_ball', bx, by, tickNow);
-      toyHop = -Math.round(Math.abs(Math.sin(tickNow * 0.35)) * 4);
+      toyHop = -Math.round(Math.abs(Math.sin(tickNow * 0.36)) * 4);
     } else if (wa.type === 'feed') {
       const fx = sx + 16 + st.facing * 16;
       const fy = sy + 23;
@@ -23013,6 +23083,182 @@ window.confirmPetNaming = function (petId) {
 // =========================================================================
 window._activePetInteractId = null;
 window._petWorldAction = null;
+window._petBallAimMode = null;
+window._petBallHoverWorld = null;
+
+window.cancelPetBallAimMode = function () {
+  window._petBallAimMode = null;
+  window._petBallHoverWorld = null;
+  if (typeof document !== 'undefined') {
+    const bar = document.getElementById('pet-ball-aim-bar');
+    if (bar) bar.remove();
+  }
+};
+
+window.startPetBallAimMode = function (petId, toyDef) {
+  ensureSavePetFields();
+  const pf = window.getPetProfile(petId);
+  if (!pf || !toyDef) return;
+  window.closePetInteractModal();
+  window.cancelPetBallAimMode();
+  window._petBallAimMode = {
+    petId,
+    toyId: toyDef.id,
+    toyIcon: toyDef.icon,
+    toyName: toyDef.name,
+    xpBonus: toyDef.xpBonus || 15
+  };
+  if (typeof document !== 'undefined' && document.body) {
+    const bar = document.createElement('div');
+    bar.id = 'pet-ball-aim-bar';
+    bar.style.cssText = 'position:fixed;top:58px;left:50%;transform:translateX(-50%);z-index:9520;background:#0f172a;border:3px solid #facc15;box-shadow:0 8px 24px rgba(0,0,0,0.75);padding:7px 12px;display:flex;align-items:center;gap:10px;color:#fef08a;font-family:Consolas,monospace;font-size:0.78rem;font-weight:900;max-width:94vw;';
+    bar.innerHTML = `
+      <span>🎯 Chạm / Click vị trí bất kỳ trên bản đồ để ném ${toyDef.icon} ${toyDef.name} cho ${pf.name}!</span>
+      <button type="button" class="arc-px-btn coral sm" style="min-height:30px;padding:2px 8px;" onclick="cancelPetBallAimMode()">✖ Hủy</button>
+    `;
+    document.body.appendChild(bar);
+  }
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  if (typeof showZoneToast === 'function') {
+    showZoneToast(`🎯 Hãy chạm / click vị trí bất kỳ trên bản đồ để ném ${toyDef.icon} ${toyDef.name} cho ${pf.name}!`);
+  }
+};
+
+window.throwPetBallTo = function (targetTileX, targetTileY) {
+  const aim = window._petBallAimMode;
+  if (!aim) return false;
+  ensureSavePetFields();
+  const pf = window.getPetProfile(aim.petId);
+  const pName = (pf && pf.name) ? pf.name : 'Bé Pet';
+  const z = (typeof getZone === 'function') ? getZone() : null;
+  const maxW = (z && z.map && z.map[0]) ? z.map[0].length - 1.5 : 22;
+  const maxH = (z && z.map) ? z.map.length - 1.5 : 16;
+  const bx = Math.max(1, Math.min(maxW, Number(targetTileX || 5)));
+  const by = Math.max(1.2, Math.min(maxH, Number(targetTileY || 5)));
+  const startX = (typeof save !== 'undefined' && save) ? save.px : 5;
+  const startY = (typeof save !== 'undefined' && save) ? save.py : 5;
+  const dist = Math.hypot(bx - startX, by - startY);
+  const flightMs = Math.max(460, Math.min(1150, Math.round(360 + dist * 68)));
+
+  // Face Hero toward the throw destination!
+  if (typeof save !== 'undefined' && save) {
+    const fdx = bx - startX, fdy = by - startY;
+    if (Math.abs(fdx) >= Math.abs(fdy)) save.dir = fdx >= 0 ? 'right' : 'left';
+    else save.dir = fdy >= 0 ? 'down' : 'up';
+  }
+
+  window.cancelPetBallAimMode();
+  window._petWorldAction = {
+    type: 'ball',
+    phase: 'flying',
+    zoneId: (typeof save !== 'undefined' && save) ? save.zoneId : 0,
+    petId: aim.petId,
+    toyId: aim.toyId,
+    toyIcon: aim.toyIcon,
+    toyName: aim.toyName,
+    xpBonus: aim.xpBonus || 15,
+    startX,
+    startY,
+    bx,
+    by,
+    curBx: startX,
+    curBy: startY,
+    startedAt: Date.now(),
+    flightMs,
+    pickedUpAt: 0
+  };
+  if (typeof SFX !== 'undefined' && SFX.jump) SFX.jump();
+  if (typeof myEmote !== 'undefined') myEmote = { icon: aim.toyIcon, text: `Bắt đi ${pName}!`, until: Date.now() + 2600 };
+  if (typeof showZoneToast === 'function') {
+    showZoneToast(`${aim.toyIcon} Đã ném ${aim.toyName}! ${pName} sẽ chạy tới nhặt banh rồi mang về chỗ bạn dù bạn đi đâu!`);
+  }
+  return true;
+};
+
+// Renders BOTH the Click-to-Aim parabolic trajectory reticle AND the live flying/bouncing/carried toy ball on the main canvas!
+window.drawWorldPetBallAndAimOverlay = function (ctx, z, ox, oy, rx, ry, tickNow, TILE = 32) {
+  // 1. Aiming Mode Reticle + Parabolic Dotted Arc!
+  if (window._petBallAimMode) {
+    const aim = window._petBallAimMode;
+    const hDir = (typeof save !== 'undefined' && save && save.dir) || 'right';
+    const defOffX = hDir === 'left' ? -3 : (hDir === 'right' ? 3 : 0);
+    const defOffY = hDir === 'up' ? -3 : (hDir === 'down' ? 3 : 0);
+    const hov = window._petBallHoverWorld || { x: rx + defOffX, y: ry + defOffY };
+    const sx0 = rx * TILE - ox + 16, sy0 = ry * TILE - oy + 12;
+    const tx = hov.x * TILE - ox + 16, ty = hov.y * TILE - oy + 18;
+    const arcH = Math.min(90, 26 + Math.hypot(tx - sx0, ty - sy0) * 0.22);
+
+    ctx.save();
+    // Parabolic dotted throw trajectory
+    for (let i = 1; i <= 10; i++) {
+      const t = i / 11;
+      const px = sx0 + (tx - sx0) * t;
+      const py = sy0 + (ty - sy0) * t - Math.sin(t * Math.PI) * arcH;
+      ctx.fillStyle = i % 2 === 0 ? '#facc15' : '#38bdf8';
+      ctx.fillRect(Math.round(px - 2), Math.round(py - 2), 4, 4);
+    }
+    // Pulsing landing target ring
+    const pulseR = 13 + Math.sin(tickNow * 0.22) * 3;
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(tx, ty, pulseR, pulseR * 0.55, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#ec4899';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(tx - 8, ty); ctx.lineTo(tx + 8, ty); ctx.moveTo(tx, ty - 5); ctx.lineTo(tx, ty + 5); ctx.stroke();
+    if (typeof drawPetToyPixel === 'function') {
+      ctx.globalAlpha = 0.85;
+      drawPetToyPixel(ctx, aim.toyId, tx, ty - 14 + Math.round(Math.sin(tickNow * 0.2) * 3), tickNow);
+    }
+    ctx.restore();
+  }
+
+  // 2. Active Thrown Ball ('flying' -> 'chasing' -> 'returning' in Pet's mouth!)
+  const wa = window._petWorldAction;
+  if (!wa || wa.type !== 'ball') return;
+  const now = Date.now();
+  const hPet = (typeof petStates === 'object' && petStates['hero']) ? petStates['hero'] : null;
+
+  if (wa.phase === 'flying' || wa.phase === 'chasing') {
+    const fp = Math.min(1, (now - wa.startedAt) / Math.max(1, wa.flightMs || 700));
+    const curX = wa.startX + (wa.bx - wa.startX) * fp;
+    const curY = wa.startY + (wa.by - wa.startY) * fp;
+    const bx = Math.round(curX * TILE - ox + 16);
+    const groundY = Math.round(curY * TILE - oy + 22);
+    // Big parabolic throw arc + 2 lively landing bounces!
+    let lift = 0;
+    if (fp < 0.72) {
+      lift = Math.sin((fp / 0.72) * Math.PI) * Math.min(68, 22 + Math.hypot(wa.bx - wa.startX, wa.by - wa.startY) * 6);
+    } else if (fp < 1) {
+      lift = Math.abs(Math.sin(((fp - 0.72) / 0.28) * Math.PI * 2)) * 12 * (1 - fp);
+    } else {
+      // Gentle idle wiggle on ground while waiting for Pet to pounce
+      lift = Math.abs(Math.sin(tickNow * 0.18)) * 2.5;
+    }
+    ctx.save();
+    // Target landing ground shadow & cute ripple
+    ctx.fillStyle = 'rgba(15,23,42,0.36)';
+    ctx.beginPath(); ctx.ellipse(bx, groundY + 3, Math.max(4, 8 - lift * 0.06), 3.5, 0, 0, Math.PI * 2); ctx.fill();
+    if (wa.phase === 'chasing') {
+      const rr = 8 + (tickNow % 24) * 0.45;
+      ctx.strokeStyle = `rgba(250,204,21,${Math.max(0.15, 0.7 - (tickNow % 24) * 0.025)})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.ellipse(bx, groundY + 2, rr, rr * 0.5, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    if (typeof drawPetToyPixel === 'function') drawPetToyPixel(ctx, wa.toyId || 'yarn_ball', bx, Math.round(groundY - lift), tickNow);
+    ctx.restore();
+  } else if (wa.phase === 'returning' && hPet) {
+    // Draw the ball held snugly right in front of Pet's mouth as Pet runs back to Hero!
+    const bx = Math.round(hPet.x * TILE - ox + 16 + (hPet.facing || 1) * 11);
+    const by = Math.round(hPet.y * TILE - oy + 16 - Math.abs(Math.sin(tickNow * 0.36)) * 3);
+    ctx.save();
+    if (typeof drawPetToyPixel === 'function') drawPetToyPixel(ctx, wa.toyId || 'yarn_ball', bx, by, tickNow);
+    ctx.fillStyle = '#4ade80';
+    ctx.font = 'bold 10px Consolas';
+    ctx.textAlign = 'center';
+    ctx.fillText('🐾 Mang về!', Math.round(hPet.x * TILE - ox + 16), Math.round(hPet.y * TILE - oy - 16));
+    ctx.restore();
+  }
+};
 
 window.closePetInteractModal = function () {
   window._activePetInteractId = null;
@@ -23060,22 +23306,8 @@ window.petInteractAction = function (petId, act) {
     }
     const chosenToy = (pf.toy && save.ownedPetToys.includes(pf.toy)) ? pf.toy : save.ownedPetToys[0];
     const toyDef = PET_TOYS.find(t => t.id === chosenToy) || PET_TOYS[0];
-    const dir = (typeof save !== 'undefined' && save.dir) || 'right';
-    const dx = dir === 'left' ? -2.4 : (dir === 'right' ? 2.4 : (Math.random() > 0.5 ? 2.1 : -2.1));
-    const dy = dir === 'up' ? -2.2 : (dir === 'down' ? 2.2 : 0.4);
-    const sx = hPet ? hPet.x : ((typeof save !== 'undefined' ? save.px : 5) - 0.5);
-    const sy = hPet ? hPet.y : (typeof save !== 'undefined' ? save.py : 5);
-    const z = (typeof getZone === 'function') ? getZone() : null;
-    const maxW = (z && z.map && z.map[0]) ? z.map[0].length - 2 : 20;
-    const maxH = (z && z.map) ? z.map.length - 2 : 14;
-    const bx = Math.max(1.5, Math.min(maxW - 0.5, (typeof save !== 'undefined' ? save.px : sx) + dx));
-    const by = Math.max(2.0, Math.min(maxH - 0.5, (typeof save !== 'undefined' ? save.py : sy) + dy));
-
-    window.closePetInteractModal();
-    window._petWorldAction = { type: 'ball', petId, toyId: toyDef.id, startX: sx, startY: sy, bx, by, startedAt: Date.now(), until: Date.now() + 3600 };
-    if (typeof SFX !== 'undefined' && SFX.jump) SFX.jump();
-    if (typeof myEmote !== 'undefined') myEmote = { icon: toyDef.icon, text: `Bắt đi ${pf.name}!`, until: Date.now() + 3000 };
-    window.addPetGrowthXp(petId, toyDef.xpBonus || 15, `${toyDef.icon} Ném ${toyDef.name} ra ngoài bản đồ cho ${pf.name} chạy vồ siêu vui!`);
+    // Enter interactive Click-to-Aim mode so player chooses the EXACT spot on the map to throw the ball!
+    window.startPetBallAimMode(petId, toyDef);
   }
 };
 
@@ -23147,7 +23379,7 @@ window.openPetInteractModal = function (petId) {
           ? `<button type="button" class="arc-px-btn start sm" style="min-height:44px;" onclick="petInteractAction('${pid}','feed')">🥣 Cho Ăn (x${foodCount})</button>`
           : `<button type="button" class="arc-px-btn back sm" style="min-height:44px;" onclick="closePetInteractModal();setPetShopTab('acc');openPetShopModal()">🔒 Mua Đồ Ăn Pet</button>`}
         ${activeToy
-          ? `<button type="button" class="arc-px-btn lb sm" style="min-height:44px;grid-column:span 2;" onclick="petInteractAction('${pid}','ball')">${activeToy.icon} Ném ${activeToy.name} Ra Map (+${activeToy.xpBonus} XP)</button>`
+          ? `<button type="button" class="arc-px-btn lb sm" style="min-height:44px;grid-column:span 2;" onclick="petInteractAction('${pid}','ball')">🎯 Chọn Chỗ Ném ${activeToy.icon} ${activeToy.name} (+${activeToy.xpBonus} XP)</button>`
           : `<button type="button" class="arc-px-btn back sm" style="min-height:44px;grid-column:span 2;" onclick="closePetInteractModal();setPetShopTab('acc');openPetShopModal()">🔒 Chưa Mua Banh / Đồ Chơi (Ghé Shop)</button>`}
       </div>
 
