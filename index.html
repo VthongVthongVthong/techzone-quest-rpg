@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.17.4-mxddquxv" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.4-mxddquxv" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.4-mxddquxv" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.4-mxddquxv" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.4-mxddquxv" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.4-mxddquxv" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.4-mxddquxv" />
+  <link rel="manifest" href="./manifest.json?v=0.17.5-mxddxhh2" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.5-mxddxhh2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.5-mxddxhh2" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.5-mxddxhh2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.5-mxddxhh2" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.5-mxddxhh2" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.5-mxddxhh2" />
   <script>
-    window.APP_BUILD_ID = "0.17.4-mxddquxv";
+    window.APP_BUILD_ID = "0.17.5-mxddxhh2";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1895,6 +1895,11 @@
       overflow: hidden;
       transition: top 0.2s ease, left 0.2s ease;
     }
+    #px-coach-card.compact-card .px-coach-hd { padding: 5px 8px; }
+    #px-coach-card.compact-card .px-coach-title { font-size: 0.74rem; }
+    #px-coach-card.compact-card .px-coach-body { padding: 7px 9px; font-size: 0.74rem; line-height: 1.38; }
+    #px-coach-card.compact-card .px-coach-task { padding: 4px 7px; font-size: 0.72rem; margin-top: 5px; }
+    #px-coach-card.compact-card .px-coach-ft { padding: 5px 8px; }
     .px-coach-hd {
       background: #1e293b; color: #fde047; padding: 7px 10px;
       border-bottom: 3px solid #17152e;
@@ -4467,17 +4472,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.17.4-mxddquxv so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.17.5-mxddxhh2 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.17.4-mxddquxv"></script>
-<script src="./courses_data.js?v=0.17.4-mxddquxv"></script>
-<script src="./exam_bank.js?v=0.17.4-mxddquxv"></script>
-<script src="./member_db_guides.js?v=0.17.4-mxddquxv"></script>
-<script src="./code_previews.js?v=0.17.4-mxddquxv"></script>
-<script src="./changelog_data.js?v=0.17.4-mxddquxv"></script>
-<script src="./world_map_ui.js?v=0.17.4-mxddquxv"></script>
-<script src="./locate_files.js?v=0.17.4-mxddquxv"></script>
-<script src="./cloze_bank.js?v=0.17.4-mxddquxv"></script>
+<script src="./config.js?v=0.17.5-mxddxhh2"></script>
+<script src="./courses_data.js?v=0.17.5-mxddxhh2"></script>
+<script src="./exam_bank.js?v=0.17.5-mxddxhh2"></script>
+<script src="./member_db_guides.js?v=0.17.5-mxddxhh2"></script>
+<script src="./code_previews.js?v=0.17.5-mxddxhh2"></script>
+<script src="./changelog_data.js?v=0.17.5-mxddxhh2"></script>
+<script src="./world_map_ui.js?v=0.17.5-mxddxhh2"></script>
+<script src="./locate_files.js?v=0.17.5-mxddxhh2"></script>
+<script src="./cloze_bank.js?v=0.17.5-mxddxhh2"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -13693,6 +13698,7 @@ let _coachPollTimer = null;
 let _coachAdvanceTimer = null;
 let _coachBoundEl = null;
 let _coachBoundFn = null;
+let _coachLastTilledTile = null;
 
 function _isVisibleEl(el) {
   if (!el) return false;
@@ -13757,105 +13763,191 @@ function _getPixelCoachSteps() {
   return [
     {
       id: 'move',
-      title: 'BƯỚC 1/8 • DI CHUYỂN',
+      title: 'BƯỚC 1/10 • DI CHUYỂN',
       circle: true,
+      allowFreeTouch: true,
       waitFor: 'move',
       mobileSel: '#mobile-joystick',
       desktopTarget: 'hero_canvas',
       desc: mob
-        ? 'Kéo vòng <strong>Joystick 16-bit</strong> đang khoanh tròn góc dưới trái để điều khiển nhân vật! Bấm nút đỏ <strong>A (SPACE)</strong> bên phải để tương tác NPC, trồng cây &amp; chơi trò chơi.'
+        ? 'Kéo vòng <strong>Joystick 16-bit</strong> đang khoanh tròn góc dưới trái để điều khiển nhân vật! Bấm nút đỏ <strong>A (SPACE)</strong> bên phải để tương tác NPC &amp; chơi trò chơi.'
         : 'Dùng phím <span class="ng-kbd">W</span><span class="ng-kbd">A</span><span class="ng-kbd">S</span><span class="ng-kbd">D</span> (hoặc <strong>Click thẳng lên mặt đất</strong>) để đi lại! Đứng gần NPC, máy trò chơi hoặc bờ hồ bấm <span class="ng-kbd">Space</span> để tương tác.',
       task: mob ? '🎯 THỬ NGAY: Kéo Joystick di chuyển 1 bước!' : '🎯 THỬ NGAY: Bấm WASD hoặc Click quanh nhân vật để đi 1 bước!'
     },
     {
-      id: 'home_hoe',
-      title: 'BƯỚC 2/8 • TRỒNG CÂY TẠI NHÀ (1/2)',
+      id: 'home_hoe_pick',
+      title: 'BƯỚC 2/10 • CHỌN CUỐC (TRỒNG CÂY)',
       circle: false,
       ensureHome: true,
-      waitFor: 'click',
-      opensModal: false,
-      delayAfterClick: 650,
-      mobileSel: '[data-home-tool="hoe"]',
-      desktopSel: '[data-home-tool="hoe"]',
-      fallbackSel: '#home-dock-bar',
-      desc: 'Chào mừng về <strong>🏡 Sân Vườn Nhà Của Tôi</strong>! Để trồng lúa kiếm Xu: bước đầu chọn nút <strong>⛏️ Cuốc</strong> đang khoanh tròn, sau đó chạm/click lên bãi đất nâu trong vườn để xới ô trồng!',
-      task: '🎯 THỬ NGAY: Bấm vào nút ⛏️ Cuốc đang khoanh tròn!'
-    },
-    {
-      id: 'home_seed',
-      title: 'BƯỚC 3/8 • GIEO HẠT & TRANG TRÍ NHÀ (2/2)',
-      circle: false,
-      ensureHome: true,
-      waitFor: 'click',
-      opensModal: false,
-      delayAfterClick: 650,
-      mobileSel: '[data-home-tool="seed"]',
-      desktopSel: '[data-home-tool="seed"]',
-      fallbackSel: '#home-dock-bar',
-      desc: 'Sau khi xới đất, bấm <strong>🌱 Lúa</strong> để gieo hạt (mua thêm Bình Tưới/Hạt Giống &amp; bán lúa ở <strong>🏙️ Thành Phố SGU</strong>)! Đi qua cửa vào phòng riêng chọn <strong>🪑 Decor</strong> để đặt Giường, Sofa, PC Gaming, Piano!',
-      task: '🎯 THỬ NGAY: Bấm vào nút 🌱 Lúa đang khoanh tròn!'
-    },
-    {
-      id: 'open_map',
-      title: 'BƯỚC 4/8 • MỞ BẢN ĐỒ THẾ GIỚI',
-      circle: false,
       waitFor: 'click',
       opensModal: false,
       delayAfterClick: 320,
+      mobileSel: '[data-home-tool="hoe"]',
+      desktopSel: '[data-home-tool="hoe"]',
+      fallbackSel: '#home-dock-bar',
+      desc: 'Chào mừng về <strong>🏡 Sân Vườn Nhà Của Tôi</strong>! Để trồng lúa kiếm Xu, đầu tiên hãy bấm chọn công cụ <strong>⛏️ Cuốc</strong> đang khoanh tròn bên dưới.',
+      task: '🎯 THỬ NGAY: Bấm vào nút ⛏️ Cuốc đang khoanh tròn!'
+    },
+    {
+      id: 'home_hoe_act',
+      title: 'BƯỚC 3/10 • CUỐC ĐẤT THỬ',
+      circle: true,
+      ensureHome: true,
+      ensureHomeTool: 'hoe',
+      allowFreeTouch: true,
+      waitFor: 'hoe_tile',
+      farmTileMode: 'hoe',
+      desc: 'Giờ hãy <strong>chạm / click thẳng vào ô đất nâu</strong> trên mảnh ruộng đang khoanh tròn để <strong>cuốc đất thử</strong> tạo luống trồng lúa nhé!',
+      task: '🎯 THỬ NGAY: Chạm / Click vào ô đất nâu đang khoanh tròn để cuốc!'
+    },
+    {
+      id: 'home_seed_pick',
+      title: 'BƯỚC 4/10 • CHỌN HẠT GIỐNG LÚA',
+      circle: false,
+      ensureHome: true,
+      waitFor: 'click',
+      opensModal: false,
+      delayAfterClick: 320,
+      mobileSel: '[data-home-tool="seed"]',
+      desktopSel: '[data-home-tool="seed"]',
+      fallbackSel: '#home-dock-bar',
+      desc: 'Đất đã xới sẵn sàng! Tiếp theo bấm chọn nút <strong>🌱 Lúa</strong> đang khoanh tròn để cầm hạt giống lúa chuẩn bị gieo.',
+      task: '🎯 THỬ NGAY: Bấm vào nút 🌱 Lúa đang khoanh tròn!'
+    },
+    {
+      id: 'home_seed_act',
+      title: 'BƯỚC 5/10 • TRỒNG LÚA THỬ',
+      circle: true,
+      ensureHome: true,
+      ensureHomeTool: 'seed',
+      allowFreeTouch: true,
+      waitFor: 'seed_tile',
+      farmTileMode: 'seed',
+      desc: 'Hãy <strong>chạm / click vào ô đất vừa cuốc</strong> đang khoanh tròn để <strong>gieo hạt lúa thử</strong>! (Lúa vẫn tự lớn kể cả khi offline, chín vàng thì dùng Cuốc gặt rồi mang ra TP SGU bán lấy Xu!)',
+      task: '🎯 THỬ NGAY: Chạm / Click vào ô đất vừa cuốc để trồng lúa!'
+    },
+    {
+      id: 'open_map',
+      title: 'BƯỚC 6/10 • MỞ BẢN ĐỒ THẾ GIỚI',
+      circle: false,
+      waitFor: 'click',
+      opensModal: false,
+      delayAfterClick: 300,
       mobileSel: '#mh-btn-map',
       desktopSel: '#btn-questmap',
-      desc: 'Giờ hãy thử dịch chuyển nhanh bằng <strong>🗺️ Bản Đồ Pixel</strong> để đi sang <strong>🎡 Khu Vui Chơi SGU Land</strong> chơi trò chơi kiếm Xu &amp; XP nhé!',
+      desc: 'Tuyệt vời! Giờ hãy bấm nút <strong>🗺️ Map</strong> đang khoanh tròn để mở Bản Đồ Thế Giới và dịch chuyển sang <strong>🎡 Khu Vui Chơi SGU Land</strong> nhé!',
       task: '🎯 THỬ NGAY: Bấm vào nút 🗺️ Map đang khoanh tròn!'
     },
     {
       id: 'map_pick_park',
-      title: 'BƯỚC 5/8 • CHỌN KHU VUI CHƠI SGU LAND',
+      title: 'BƯỚC 7/10 • CHỌN KHU VUI CHƠI SGU LAND',
       circle: true,
       ensureWorldMap: true,
+      allowFreeTouch: true,
+      preferSide: 'auto_map',
       waitFor: 'zone',
       targetZoneId: 95,
-      mapNode: { x: 264, y: 262, r: 30 },
-      desc: 'Trên Bản Đồ Thế Giới, bấm thẳng vào điểm <strong>🎡 SGU LAND</strong> đang khoanh tròn để bay ngay tới <strong>Khu Vui Chơi Giải Trí</strong> (6 trò cảm giác mạnh 1P, 7 máy Arcade, Rạp Phim Watch Party &amp; Hồ Câu Cá — chơi đều được <strong>+XP</strong>)!',
-      task: '🎯 THỬ NGAY: Bấm vào ô tròn 🎡 SGU LAND trên bản đồ!'
+      mapNode: { x: 264, y: 262, r: 32 },
+      desc: 'Trên Bản Đồ Thế Giới, chạm thẳng vào điểm <strong>🎡 SGU LAND</strong> đang khoanh tròn để bay ngay tới <strong>Khu Vui Chơi Giải Trí</strong> (6 trò cảm giác mạnh, 7 máy Arcade, Rạp Phim &amp; Hồ Câu Cá — chơi đều được <strong>+XP</strong>)!',
+      task: '🎯 THỬ NGAY: Chạm vào ô tròn 🎡 SGU LAND trên bản đồ!'
     },
     {
-      id: 'emote_play',
-      title: 'BƯỚC 6/8 • BIỂU CẢM & CHƠI TRÒ CHƠI',
-      circle: mob ? false : true,
-      waitFor: 'click',
-      opensModal: false,
-      delayAfterClick: 1050,
-      mobileSel: '.mh-pill-row',
+      id: 'emote_open',
+      title: 'BƯỚC 8/10 • MỞ VÒNG BIỂU CẢM & TƯ THẾ',
+      circle: true,
+      allowFreeTouch: true,
+      waitFor: 'radial_open',
+      mobileSel: '#mobile-btn-b',
       desktopSel: '#btn-emote-toggle',
+      fallbackSel: '.mh-pill-row',
       desc: mob
-        ? 'Bạn đã tới <strong>🎡 SGU Land</strong>! Tới gần trò chơi / Rạp Phim / bờ hồ rồi bấm nút đỏ <strong>A</strong> để chơi nhận <strong>+XP</strong>! Ngoài ra hãy thử cụm <strong>😊 Biểu Cảm / 🧘 Tư Thế / 📍 Ping</strong> đang khoanh tròn!'
-        : 'Bạn đã tới <strong>🎡 SGU Land</strong>! Tới gần trò chơi / Rạp Phim / bờ hồ rồi bấm <span class="ng-kbd">Space</span> để chơi nhận <strong>+XP</strong>! Bấm thử nút <strong>😊 Biểu Cảm</strong> (<span class="ng-kbd">G</span>) đang khoanh tròn nhé!',
-      task: '🎯 THỬ NGAY: Bấm thử nút 😊 Biểu Cảm đang khoanh tròn!'
+        ? 'Bạn đã tới <strong>🎡 SGU Land</strong>! Hãy bấm thử nút vàng <strong>B (EMOTE)</strong> đang khoanh tròn để mở Vòng Tròn <strong>Biểu Cảm &amp; Tư Thế</strong> nhé!'
+        : 'Bạn đã tới <strong>🎡 SGU Land</strong>! Hãy bấm nút <strong>Biểu Cảm [G]</strong> đang khoanh tròn (hoặc nhấn phím <span class="ng-kbd">G</span>) để mở Vòng Tròn Biểu Cảm &amp; Tư Thế!',
+      task: mob ? '🎯 THỬ NGAY: Bấm nút B (EMOTE) đang khoanh tròn!' : '🎯 THỬ NGAY: Bấm nút Biểu Cảm [G] đang khoanh tròn!'
     },
     {
-      id: 'friends',
-      title: 'BƯỚC 7/8 • BẠN BÈ & THĂM NHÀ',
-      circle: false,
-      waitFor: 'click',
-      opensModal: true,
-      mobileSel: '#mh-btn-friends',
-      desktopSel: '#btn-friends',
-      desc: 'Mở <strong>🤝 Bạn Bè</strong> để kết bạn Online và bấm <strong>🏡 Thăm Nhà</strong> qua sân vườn / phòng riêng của nhau chơi! Dùng <strong>💬 Chat</strong> để nhắn tin hiện bong bóng trên đầu nhân vật.',
-      task: '🎯 THỬ NGAY: Bấm vào nút 🤝 Bạn Bè đang khoanh tròn!'
+      id: 'emote_pick',
+      title: 'BƯỚC 9/10 • CHỌN THỬ BIỂU CẢM / TƯ THẾ',
+      circle: true,
+      ensureRadialWheel: true,
+      allowFreeTouch: true,
+      preferSide: 'auto_wheel',
+      waitFor: 'emote_or_pose',
+      mobileSel: '#rw-svg',
+      desktopSel: '#rw-svg',
+      fallbackSel: '#ig-radial-wheel',
+      desc: 'Chạm chọn thử <strong>1 lát Biểu Cảm</strong> bất kỳ trong vòng tròn (hoặc bấm tab <strong>Tư Thế</strong> ở trên để cho nhân vật ngồi, uống trà sữa, nhảy điệu...) để thử ngay!',
+      task: '🎯 THỬ NGAY: Chạm chọn 1 Biểu Cảm hoặc Tư Thế trong vòng tròn!'
     },
     {
       id: 'settings_done',
-      title: 'BƯỚC 8/8 • ĐỔI SKIN & CÀI ĐẶT',
+      title: 'BƯỚC 10/10 • BẠN BÈ, CÀI ĐẶT & KHÁM PHÁ',
       circle: false,
       waitFor: 'click',
       opensModal: true,
       mobileSel: '#mh-btn-settings',
       desktopSel: '#btn-settings',
-      desc: 'Mọi tiện ích (<strong>🎨 Đổi Skin 16-Bit</strong>, <strong>🏡 Về Nhà Tôi</strong>, <strong>🎒 Túi Đồ Pet/Xe</strong>, <strong>🌐 Đổi Nhánh / Nhập mã</strong>, <strong>🎵 Nhạc &amp; Thời Tiết</strong>) đều nằm ở đây! Cần xem lại cứ bấm <strong>📖 Hướng Dẫn</strong> góc dưới nhé!',
-      task: '🎉 Đã nắm trọn cách chơi! Bấm ⚙️ Cài Đặt hoặc "🎉 Hoàn Thành" để tự do khám phá!'
+      desc: 'Mọi tiện ích (<strong>🎨 Đổi Skin</strong>, <strong>🎁 Điểm Danh 7 Ngày &amp; NV Ngày</strong>, <strong>🎵 Nhạc &amp; Thời Tiết</strong>) nằm tại nút <strong>Cài Đặt</strong> đang khoanh tròn! Đừng quên kết bạn ở nút <strong>Bạn Bè</strong> để qua thăm nhà nhau nhé!',
+      task: '🎉 Hoàn tất! Bấm Cài Đặt để xem thử hoặc bấm "🎉 Hoàn Thành!" để tự do khám phá!'
     }
   ];
 }
+
+function _pickCoachFarmTile(mode) {
+  const hd = typeof ensureHomeData === 'function' ? ensureHomeData() : null;
+  const plots = (hd && hd.farmPlots) ? hd.farmPlots : {};
+  const candidates = [];
+  for (let y = 10; y <= 16; y++) {
+    for (let x = 3; x <= 9; x++) {
+      const d = Math.hypot(x - 6, y - 12);
+      candidates.push({ gx: x, gy: y, d });
+    }
+  }
+  candidates.sort((a, b) => a.d - b.d);
+
+  if (mode === 'seed') {
+    if (_coachLastTilledTile) {
+      const k = _coachLastTilledTile.gx + ',' + _coachLastTilledTile.gy;
+      if (plots[k] && plots[k].state === 'tilled') return _coachLastTilledTile;
+    }
+    const tilled = candidates.find(c => plots[c.gx + ',' + c.gy] && plots[c.gx + ',' + c.gy].state === 'tilled');
+    if (tilled) return tilled;
+    // If player skipped the hoe step, auto-prepare tile (6,12) so planting trial always works smoothly!
+    const fallback = candidates.find(c => !plots[c.gx + ',' + c.gy]) || candidates[0];
+    if (hd && fallback && !plots[fallback.gx + ',' + fallback.gy]) {
+      hd.farmPlots[fallback.gx + ',' + fallback.gy] = { state: 'tilled', crop: null, plantedAt: 0, watered: false };
+    }
+    return fallback;
+  }
+
+  // mode === 'hoe'
+  const untilled = candidates.find(c => !plots[c.gx + ',' + c.gy]);
+  return untilled || candidates[0];
+}
+
+window.notifyCoachAction = function (action, meta) {
+  if (!_coachActive || _coachStepDone) return;
+  const steps = _getPixelCoachSteps();
+  const step = steps[_coachIdx];
+  if (!step || step.waitFor !== action) return;
+  if (action === 'hoe_tile' && meta && typeof meta.gx === 'number') {
+    _coachLastTilledTile = { gx: meta.gx, gy: meta.gy };
+  }
+  _coachStepDone = true;
+  if (typeof SFX !== 'undefined') SFX.win();
+  const tEl = document.getElementById('px-coach-task');
+  if (tEl) {
+    tEl.classList.add('done');
+    tEl.textContent = action === 'hoe_tile'
+      ? '✅ Chuẩn rồi! Bạn đã cuốc đất tạo luống thành công!'
+      : (action === 'seed_tile'
+        ? '✅ Tuyệt vời! Đã trồng thử cây lúa đầu tiên!'
+        : '✅ Đỉnh quá! Nhân vật đã tung biểu cảm / tư thế!');
+  }
+  _coachAdvanceTimer = setTimeout(() => {
+    if (_coachActive) window.stepPixelCoachTour(1);
+  }, action === 'emote_or_pose' ? 950 : 760);
+};
 
 function _unbindCoachTarget() {
   if (_coachBoundEl && _coachBoundFn) {
@@ -13867,6 +13959,26 @@ function _unbindCoachTarget() {
 
 function _resolveCoachTarget(step) {
   const mob = _isMobileCoachUi();
+  if (step.farmTileMode) {
+    const cv = document.getElementById('gameCanvas');
+    if (cv && _isVisibleEl(cv)) {
+      const r = cv.getBoundingClientRect();
+      const t = _pickCoachFarmTile(step.farmTileMode);
+      const sx = r.width / (cv.width || 768);
+      const sy = r.height / (cv.height || 480);
+      const camX = (typeof cam !== 'undefined' && cam) ? cam.x : 0;
+      const camY = (typeof cam !== 'undefined' && cam) ? cam.y : 0;
+      const worldX = (t.gx + 0.5) * 32 - camX;
+      const worldY = (t.gy + 0.5) * 32 - camY;
+      const cx = Math.max(r.left + 26, Math.min(r.right - 26, r.left + worldX * sx));
+      const cy = Math.max(r.top + 26, Math.min(r.bottom - 26, r.top + worldY * sy));
+      const rad = Math.max(24, Math.min(36, Math.round(28 * Math.min(sx, sy))));
+      return {
+        el: cv,
+        rect: { left: cx - rad, top: cy - rad, right: cx + rad, bottom: cy + rad, width: rad * 2, height: rad * 2 }
+      };
+    }
+  }
   if (step.mapNode) {
     const cv = document.getElementById('worldMapCanvas');
     if (cv && _isVisibleEl(cv)) {
@@ -13875,7 +13987,7 @@ function _resolveCoachTarget(step) {
       const sy = r.height / (cv.height || 350);
       const cx = r.left + step.mapNode.x * sx;
       const cy = r.top + step.mapNode.y * sy;
-      const rad = Math.max(24, Math.round((step.mapNode.r || 28) * Math.min(sx, sy)));
+      const rad = Math.max(24, Math.round((step.mapNode.r || 30) * Math.min(sx, sy)));
       return {
         el: cv,
         rect: { left: cx - rad, top: cy - rad, right: cx + rad, bottom: cy + rad, width: rad * 2, height: rad * 2 }
@@ -13954,8 +14066,8 @@ function _positionCoachOverlay(step) {
   const card = document.getElementById('px-coach-card');
   if (!mTop || !ring || !arrow || !card) return;
 
-  // On move step, NEVER block touches anywhere so Joystick + Canvas Click-to-Walk work 100% smoothly!
-  if (layer) layer.classList.toggle('allow-free-touch', step.waitFor === 'move');
+  // Allow direct free touch/click on canvas, world map, farm tiles, and radial wheel without mask interception!
+  if (layer) layer.classList.toggle('allow-free-touch', Boolean(step.allowFreeTouch || step.waitFor === 'move'));
 
   mTop.style.cssText = `top:0;left:0;width:${vw}px;height:${top}px;`;
   mBot.style.cssText = `top:${bottom}px;left:0;width:${vw}px;height:${Math.max(0, vh - bottom)}px;`;
@@ -13968,10 +14080,12 @@ function _positionCoachOverlay(step) {
   ring.style.width = w + 'px';
   ring.style.height = h + 'px';
 
-  // Reset custom width before measuring so portrait/landscape transitions stay crisp
+  // Compact card automatically on short screens / phones so spotlight targets (SGU Land, Radial Wheel, Farm) are NEVER covered!
+  const useCompact = (vh < 540 || vw < 430);
+  card.classList.toggle('compact-card', useCompact);
   card.style.width = '';
   const defaultCardW = card.offsetWidth || Math.min(340, vw - 16);
-  const cardH = card.offsetHeight || 155;
+  const cardH = card.offsetHeight || 145;
 
   const spaceAbove = top - 8;
   const spaceBelow = vh - bottom - 8;
@@ -13980,64 +14094,98 @@ function _positionCoachOverlay(step) {
 
   arrow.classList.remove('dir-up', 'dir-left', 'dir-right');
 
-  let cardLeft = 8;
-  let cardTop = 8;
-  let arrowDir = 'down';
+  function calcOverlap(cL, cT, cW, cH) {
+    const ox = Math.max(0, Math.min(cL + cW, right + 4) - Math.max(cL, left - 4));
+    const oy = Math.max(0, Math.min(cT + cH, bottom + 4) - Math.max(cT, top - 4));
+    return ox * oy;
+  }
 
-  // Priority: on landscape phone (or whenever target is near left/right edge with huge horizontal room and tight vertical room),
-  // place card to the RIGHT or LEFT so it NEVER covers the Joystick or bottom deck!
-  const fitsRight = spaceRight >= 230 && (spaceAbove < cardH + 40 || (mob && vh < vw && step.waitFor === 'move'));
-  const fitsLeft = spaceLeft >= 230 && spaceAbove < cardH + 40 && spaceBelow < cardH + 40;
+  // Evaluate all 4 directions and GUARANTEE choosing a zero-overlap placement whenever possible!
+  const candidates = [];
+  // 1. RIGHT of target
+  if (spaceRight >= 175) {
+    const rw = Math.min(defaultCardW, Math.max(170, spaceRight - 36));
+    const cL = Math.min(vw - rw - 6, right + 34);
+    const cT = Math.max(6, Math.min(vh - cardH - 6, Math.round(cy - cardH / 2)));
+    let bonus = 0;
+    if (step.preferSide === 'auto_map' && vw >= 520) bonus += 35;
+    if (step.preferSide === 'auto_wheel' && vw >= 520) bonus += 40;
+    if (mob && vh < vw && step.waitFor === 'move') bonus += 40;
+    candidates.push({ dir: 'right', w: rw, l: cL, t: cT, ov: calcOverlap(cL, cT, rw, cardH), space: spaceRight, bonus });
+  }
+  // 2. LEFT of target
+  if (spaceLeft >= 175) {
+    const lw = Math.min(defaultCardW, Math.max(170, spaceLeft - 36));
+    const cL = Math.max(6, left - lw - 34);
+    const cT = Math.max(6, Math.min(vh - cardH - 6, Math.round(cy - cardH / 2)));
+    let bonus = 0;
+    if (step.preferSide === 'auto_wheel' && vw >= 520) bonus += 25;
+    candidates.push({ dir: 'left', w: lw, l: cL, t: cT, ov: calcOverlap(cL, cT, lw, cardH), space: spaceLeft, bonus });
+  }
+  // 3. BELOW target
+  {
+    const bw = defaultCardW;
+    const gap = spaceBelow >= cardH + 34 ? 34 : 10;
+    const cL = Math.max(6, Math.min(vw - bw - 6, Math.round(cx - bw / 2)));
+    const cT = Math.min(vh - cardH - 6, bottom + gap);
+    let bonus = 0;
+    if ((step.preferSide === 'auto_map' || step.preferSide === 'auto_wheel') && vh >= vw) bonus += 45;
+    candidates.push({ dir: 'below', w: bw, l: cL, t: cT, ov: calcOverlap(cL, cT, bw, cardH), space: spaceBelow, bonus });
+  }
+  // 4. ABOVE target
+  {
+    const aw = defaultCardW;
+    const gap = spaceAbove >= cardH + 34 ? 34 : 10;
+    const cL = Math.max(6, Math.min(vw - aw - 6, Math.round(cx - aw / 2)));
+    let cT = Math.max(6, top - cardH - gap);
+    if (mob && step.waitFor === 'move' && spaceAbove >= cardH + 85) cT = 8;
+    let bonus = 10;
+    if (mob && step.waitFor === 'move' && vh >= vw) bonus += 35;
+    candidates.push({ dir: 'above', w: aw, l: cL, t: cT, ov: calcOverlap(cL, cT, aw, cardH), space: spaceAbove, bonus });
+  }
 
-  if (fitsRight) {
-    const rw = Math.min(defaultCardW, Math.max(210, spaceRight - 42));
-    card.style.width = rw + 'px';
-    const rh = card.offsetHeight || cardH;
-    cardLeft = Math.min(vw - rw - 8, right + 38);
-    cardTop = Math.max(8, Math.min(vh - rh - 8, Math.round(cy - rh / 2)));
-    arrowDir = 'left';
+  // Sort: ZERO overlap always beats any overlap; among zero-overlap, highest (bonus + space) wins!
+  candidates.sort((a, b) => {
+    const aZero = a.ov === 0 ? 1 : 0;
+    const bZero = b.ov === 0 ? 1 : 0;
+    if (aZero !== bZero) return bZero - aZero;
+    if (a.ov !== b.ov) return a.ov - b.ov;
+    return (b.bonus + Math.min(b.space, 240) * 0.15) - (a.bonus + Math.min(a.space, 240) * 0.15);
+  });
+
+  const best = candidates[0];
+  card.style.width = Math.round(best.w) + 'px';
+  const finalH = card.offsetHeight || cardH;
+  let cardLeft = best.l;
+  let cardTop = best.t;
+
+  if (best.dir === 'right') {
+    cardTop = Math.max(6, Math.min(vh - finalH - 6, Math.round(cy - finalH / 2)));
     arrow.innerHTML = _pxArrowSvg('left');
     arrow.classList.add('dir-left');
     arrow.style.left = Math.min(vw - 38, right + 2) + 'px';
-    arrow.style.top = Math.max(8, Math.min(vh - 42, Math.round(cy - 17))) + 'px';
-  } else if (fitsLeft) {
-    const lw = Math.min(defaultCardW, Math.max(210, spaceLeft - 42));
-    card.style.width = lw + 'px';
-    const lh = card.offsetHeight || cardH;
-    cardLeft = Math.max(8, left - lw - 38);
-    cardTop = Math.max(8, Math.min(vh - lh - 8, Math.round(cy - lh / 2)));
-    arrowDir = 'right';
+    arrow.style.top = Math.max(6, Math.min(vh - 40, Math.round(cy - 17))) + 'px';
+  } else if (best.dir === 'left') {
+    cardTop = Math.max(6, Math.min(vh - finalH - 6, Math.round(cy - finalH / 2)));
     arrow.innerHTML = _pxArrowSvg('right');
     arrow.classList.add('dir-right');
     arrow.style.left = Math.max(4, left - 36) + 'px';
-    arrow.style.top = Math.max(8, Math.min(vh - 42, Math.round(cy - 17))) + 'px';
-  } else if (spaceAbove >= cardH + 38 || spaceAbove >= spaceBelow) {
-    // Above target! On mobile portrait Step 1 (Joystick at bottom), pin card near TOP so middle game canvas stays wide open to watch hero walk!
-    if (mob && step.waitFor === 'move' && spaceAbove >= cardH + 90) {
-      cardTop = 8;
-    } else {
-      cardTop = Math.max(8, top - cardH - 38);
-    }
-    // Guarantee ZERO overlap with target top!
-    if (cardTop + cardH > top - 6) cardTop = Math.max(4, top - cardH - 6);
-    cardLeft = Math.max(8, Math.min(vw - defaultCardW - 8, Math.round(cx - defaultCardW / 2)));
-    arrowDir = 'down';
+    arrow.style.top = Math.max(6, Math.min(vh - 40, Math.round(cy - 17))) + 'px';
+  } else if (best.dir === 'above') {
+    cardTop = Math.min(cardTop, Math.max(4, top - finalH - 10));
     arrow.innerHTML = _pxArrowSvg('down');
-    arrow.style.left = Math.max(8, Math.min(vw - 42, Math.round(cx - 17))) + 'px';
-    arrow.style.top = Math.max(4, top - 36) + 'px';
+    arrow.style.left = Math.max(6, Math.min(vw - 40, Math.round(cx - 17))) + 'px';
+    arrow.style.top = Math.max(4, top - 34) + 'px';
   } else {
-    cardTop = Math.min(vh - cardH - 8, bottom + 38);
-    if (cardTop < bottom + 6) cardTop = Math.min(vh - cardH - 4, bottom + 6);
-    cardLeft = Math.max(8, Math.min(vw - defaultCardW - 8, Math.round(cx - defaultCardW / 2)));
-    arrowDir = 'up';
+    cardTop = Math.max(bottom + 10, Math.min(vh - finalH - 6, cardTop));
     arrow.innerHTML = _pxArrowSvg('up');
     arrow.classList.add('dir-up');
-    arrow.style.left = Math.max(8, Math.min(vw - 42, Math.round(cx - 17))) + 'px';
+    arrow.style.left = Math.max(6, Math.min(vw - 40, Math.round(cx - 17))) + 'px';
     arrow.style.top = Math.min(vh - 38, bottom + 2) + 'px';
   }
 
-  card.style.left = Math.round(cardLeft) + 'px';
-  card.style.top = Math.round(Math.max(4, Math.min(vh - (card.offsetHeight || cardH) - 4, cardTop))) + 'px';
+  card.style.left = Math.round(Math.max(4, Math.min(vw - best.w - 4, cardLeft))) + 'px';
+  card.style.top = Math.round(Math.max(4, Math.min(vh - finalH - 4, cardTop))) + 'px';
 }
 
 function _renderPixelCoachStep() {
@@ -14059,14 +14207,18 @@ function _renderPixelCoachStep() {
   if (step.ensureHome) {
     closeModal('modal-questmap');
     const curZ = typeof getZone === 'function' ? getZone() : null;
-    if (!curZ || (curZ.id !== 90 && curZ.id !== 91)) {
+    if (!curZ || curZ.id !== 90) {
       if (typeof returnToMyOwnHome === 'function') returnToMyOwnHome();
     }
     try {
       if (typeof _homeDockCollapsed !== 'undefined' && _homeDockCollapsed && typeof toggleHomeDockCollapsed === 'function') {
         toggleHomeDockCollapsed();
       }
-      if (typeof renderHomeDockBar === 'function') renderHomeDockBar(true);
+      if (step.ensureHomeTool && typeof setHomeMode === 'function') {
+        setHomeMode(step.ensureHomeTool);
+      }
+      if (typeof updateHomeDockBar === 'function') updateHomeDockBar(true);
+      else if (typeof renderHomeDockBar === 'function') renderHomeDockBar(true);
     } catch {}
   } else if (step.ensureWorldMap) {
     const wm = document.getElementById('modal-questmap');
@@ -14075,12 +14227,24 @@ function _renderPixelCoachStep() {
     }
     setTimeout(() => {
       try {
+        const bm = document.querySelector('#modal-questmap .battle-modal');
+        if (bm) bm.scrollTop = 0;
         const cv = document.getElementById('worldMapCanvas');
-        if (cv && cv.scrollIntoView) cv.scrollIntoView({ block: 'center', behavior: 'instant' });
+        if (cv && cv.scrollIntoView) cv.scrollIntoView({ block: 'nearest', behavior: 'instant' });
       } catch {}
     }, 60);
   } else {
     closeModal('modal-questmap');
+  }
+
+  if (step.ensureRadialWheel) {
+    if (typeof radialWheel !== 'undefined' && !radialWheel.open && typeof openRadialWheel === 'function') {
+      openRadialWheel('emote', null);
+    }
+  } else if (step.waitFor !== 'radial_open') {
+    if (typeof radialWheel !== 'undefined' && radialWheel.open && typeof closeRadialWheel === 'function') {
+      closeRadialWheel(false);
+    }
   }
 
   const layer = document.getElementById('px-coach-layer');
@@ -14197,6 +14361,14 @@ window.startPixelCoachTour = function (isAutoFirst = false, skipChangelogAfter =
       _coachAdvanceTimer = setTimeout(() => {
         if (_coachActive) window.stepPixelCoachTour(1);
       }, 720);
+    } else if (step.waitFor === 'radial_open' && !_coachStepDone && typeof radialWheel !== 'undefined' && radialWheel.open) {
+      _coachStepDone = true;
+      if (typeof SFX !== 'undefined') SFX.coin();
+      const tEl = document.getElementById('px-coach-task');
+      if (tEl) { tEl.classList.add('done'); tEl.textContent = '✅ Đã mở Vòng Biểu Cảm! Giờ hãy chọn thử 1 biểu cảm nhé!'; }
+      _coachAdvanceTimer = setTimeout(() => {
+        if (_coachActive) window.stepPixelCoachTour(1);
+      }, 220);
     }
     _positionCoachOverlay(step);
   }, 110);
@@ -17212,6 +17384,7 @@ function setMyPose(poseId, silent = false) {
       if (pObj && typeof showZoneToast === 'function') {
         showZoneToast(`${pObj.icon} Tư thế: ${pObj.label} (Di chuyển hoặc bấm V để đổi)`);
       }
+      if (typeof window.notifyCoachAction === 'function') window.notifyCoachAction('emote_or_pose', { type: 'pose', id: next });
     }
   }
   if (typeof broadcastMyState === 'function') broadcastMyState();
@@ -17225,6 +17398,7 @@ function clearMyPoseOnMove() {
 }
 
 function fireRadialEmote(idx) {
+  if (typeof window.notifyCoachAction === 'function') window.notifyCoachAction('emote_or_pose', { type: 'emote', idx });
   if (typeof triggerEmote === 'function') {
     triggerEmote(idx);
     return;
@@ -31119,6 +31293,7 @@ function handleHomeTileAction(gx, gy) {
             if (typeof showZoneToast === 'function') showZoneToast(`🌾 Gặt được +${res.harvested} Bó Lúa & +${res.harvested * 2} 🌱 Hạt Giống${extra}! Ra 🏙️ Thành Phố SGU bán lấy Xu nhé!`);
             if (typeof trackDailyProgress === 'function') trackDailyProgress('farm', 1);
             if (typeof checkTitleUnlocks === 'function') checkTitleUnlocks();
+            if (typeof window.notifyCoachAction === 'function') window.notifyCoachAction('hoe_tile', { gx, gy });
             broadcastMyHomeLiveUpdate();
             updateHomeDockBar(true);
             return;
@@ -31127,6 +31302,7 @@ function handleHomeTileAction(gx, gy) {
             if (typeof SFX !== 'undefined' && SFX.step) SFX.step();
             if (typeof showZoneToast === 'function') showZoneToast(`⛏️ Đã cuốc ${res.tilled} ô đất! Chuyển sang [🌱 Trồng Lúa] để gieo hạt!`);
             if (typeof trackDailyProgress === 'function') trackDailyProgress('farm', 1);
+            if (typeof window.notifyCoachAction === 'function') window.notifyCoachAction('hoe_tile', { gx, gy });
             broadcastMyHomeLiveUpdate();
             updateHomeDockBar(true);
             return;
@@ -31137,8 +31313,10 @@ function handleHomeTileAction(gx, gy) {
           if (p0 && p0.state === 'planted') {
             const pct = Math.floor(getFarmPlotProgress(p0, curNow) * 100);
             if (typeof showZoneToast === 'function') showZoneToast(`🌿 Lúa đang lớn (${pct}% • ${formatRiceRemainText(p0, curNow)}) — vẫn tự lớn kể cả khi offline!`);
+            if (typeof window.notifyCoachAction === 'function') window.notifyCoachAction('hoe_tile', { gx, gy });
           } else {
             if (typeof showZoneToast === 'function') showZoneToast('🌱 Đất đã cuốc sẵn rồi — chuyển sang [🌱 Trồng Lúa] để gieo hạt!');
+            if (typeof window.notifyCoachAction === 'function') window.notifyCoachAction('hoe_tile', { gx, gy });
           }
         });
         return true;
@@ -31180,6 +31358,7 @@ function handleHomeTileAction(gx, gy) {
             if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
             if (typeof showZoneToast === 'function') showZoneToast(`🌱 Đã gieo hạt giống lúa! Còn ${ensureHomeData().seeds.rice} hạt.`);
             if (typeof trackDailyProgress === 'function') trackDailyProgress('farm', 1);
+            if (typeof window.notifyCoachAction === 'function') window.notifyCoachAction('seed_tile', { gx, gy });
             broadcastMyHomeLiveUpdate();
             updateHomeDockBar(true);
           }

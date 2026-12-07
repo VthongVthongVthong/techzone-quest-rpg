@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.17.4';
+  const APP_VERSION = '0.17.5';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.17.5',
+      date: '07/12/2026',
+      title: '🎯 Nâng Cấp Tour Hướng Dẫn Thực Hành 10 Bước: Cuốc Đất Thử • Trồng Lúa Thử • Khoanh Tròn SGU Land Không Bị Che • Chọn Thử Biểu Cảm!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'HƯỚNG DẪN', text: '⛏️🌱 **Thực hành trồng cây thật ngay trong Tour**: Sau khi chọn **Cuốc** sẽ khoanh tròn thẳng vào ô đất nâu trên ruộng cho bấm cuốc thử; sau khi chọn **Lúa** sẽ khoanh tròn ngay vào ô đất vừa cuốc cho trồng thử cây lúa đầu tiên!' },
+        { tag: 'BẢN ĐỒ', text: '🗺️ **Khoanh tròn chuẩn 🎡 SGU LAND không bị che**: Nâng cấp thuật toán định vị chống chồng lấp cho bảng hướng dẫn (`Zero-Overlap Placement`) + tự cuộn bản đồ lên đầu khung, đảm bảo vòng khoanh `SGU LAND` luôn lộ rõ 100% trên PC, điện thoại dọc và điện thoại ngang!' },
+        { tag: 'BIỂU CẢM', text: '🎭 **Mở & chọn thử Biểu Cảm / Tư Thế**: Khoanh tròn nút **B (EMOTE)** trên điện thoại (hoặc `[G]` trên PC), sau đó giữ nguyên Vòng Tròn Biểu Cảm mở để bạn chạm chọn thử thật 1 biểu cảm hoặc tư thế trước khi sang bước tiếp theo!' }
+      ]
+    },
     {
       version: '0.17.4',
       date: '07/12/2026',
       title: '🔕 Tùy Chọn "Không Hiển Thị Thông Tin Update Ở Các Lần Sau" Trong Bảng Nhật Ký Cập Nhật!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'TIỆN ÍCH', text: '☑️ Thêm ô tích **"Không hiển thị thông tin update ở các lần sau"** ngay dưới bảng Nhật Ký Cập Nhật (lưu đồng bộ cả Local lẫn Cloud DB): ai tích rồi sẽ không tự bật bảng thông tin update khi vào game ở các phiên bản sau nữa (vẫn có thể xem lại hoặc bỏ tích bất kỳ lúc nào trong **Cài đặt → Nhật Ký Cập Nhật**).' }
       ]
