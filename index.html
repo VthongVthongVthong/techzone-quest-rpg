@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.28.1-mxdm1bp6" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.28.1-mxdm1bp6" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.28.1-mxdm1bp6" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.28.1-mxdm1bp6" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.28.1-mxdm1bp6" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.28.1-mxdm1bp6" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.28.1-mxdm1bp6" />
+  <link rel="manifest" href="./manifest.json?v=0.28.2-mxdmb8hq" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.28.2-mxdmb8hq" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.28.2-mxdmb8hq" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.28.2-mxdmb8hq" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.28.2-mxdmb8hq" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.28.2-mxdmb8hq" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.28.2-mxdmb8hq" />
   <script>
-    window.APP_BUILD_ID = "0.28.1-mxdm1bp6";
+    window.APP_BUILD_ID = "0.28.2-mxdmb8hq";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4772,17 +4772,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.28.1-mxdm1bp6 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.28.2-mxdmb8hq so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.28.1-mxdm1bp6"></script>
-<script src="./courses_data.js?v=0.28.1-mxdm1bp6"></script>
-<script src="./exam_bank.js?v=0.28.1-mxdm1bp6"></script>
-<script src="./member_db_guides.js?v=0.28.1-mxdm1bp6"></script>
-<script src="./code_previews.js?v=0.28.1-mxdm1bp6"></script>
-<script src="./changelog_data.js?v=0.28.1-mxdm1bp6"></script>
-<script src="./world_map_ui.js?v=0.28.1-mxdm1bp6"></script>
-<script src="./locate_files.js?v=0.28.1-mxdm1bp6"></script>
-<script src="./cloze_bank.js?v=0.28.1-mxdm1bp6"></script>
+<script src="./config.js?v=0.28.2-mxdmb8hq"></script>
+<script src="./courses_data.js?v=0.28.2-mxdmb8hq"></script>
+<script src="./exam_bank.js?v=0.28.2-mxdmb8hq"></script>
+<script src="./member_db_guides.js?v=0.28.2-mxdmb8hq"></script>
+<script src="./code_previews.js?v=0.28.2-mxdmb8hq"></script>
+<script src="./changelog_data.js?v=0.28.2-mxdmb8hq"></script>
+<script src="./world_map_ui.js?v=0.28.2-mxdmb8hq"></script>
+<script src="./locate_files.js?v=0.28.2-mxdmb8hq"></script>
+<script src="./cloze_bank.js?v=0.28.2-mxdmb8hq"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -39583,6 +39583,17 @@ function ensureHomeEstateFields(hd) {
   hd.petHouseShift.dx = Number(hd.petHouseShift.dx || 0);
   hd.petHouseShift.dy = Number(hd.petHouseShift.dy || 0);
   if (!['stairs', 'escalator', 'elevator'].includes(hd.verticalTransport)) hd.verticalTransport = 'stairs';
+  // Auto-return any legacy placed in_elevator/in_escalator items back to inventory (they now replace stairs via Decor!)
+  if (Array.isArray(hd.indoorItems) && hd.indoorItems.some(it => it && (it.itemId === 'in_elevator' || it.itemId === 'in_escalator'))) {
+    if (!hd.furnitureInv || typeof hd.furnitureInv !== 'object') hd.furnitureInv = {};
+    hd.indoorItems = hd.indoorItems.filter(it => {
+      if (it && (it.itemId === 'in_elevator' || it.itemId === 'in_escalator')) {
+        hd.furnitureInv[it.itemId] = (hd.furnitureInv[it.itemId] || 0) + 1;
+        return false;
+      }
+      return true;
+    });
+  }
   hd.petHouseFood = Math.max(0, Number(hd.petHouseFood || 0));
   if (!hd.lastPetAutoFeedAt) hd.lastPetAutoFeedAt = Date.now();
   ['north', 'south', 'west', 'east'].forEach(d => {
@@ -39727,7 +39738,12 @@ window.closeInWorldElevatorKeypad = function () {
 window.openInWorldElevatorKeypad = function () {
   if (window._inWorldElevator && window._inWorldElevator.active) return true;
   const maxF = window.getActiveHomeMaxFloors();
-  const curF = window.getActiveHomeFloor();
+  const z91 = (typeof getZones === 'function') ? getZones().find(z => z.id === 91) : null;
+  if (z91 && !Array.isArray(z91._floorBands) && typeof applyActiveHomeLayout === 'function') applyActiveHomeLayout(false);
+  const curF = (z91 && Array.isArray(z91._floorBands) && typeof save !== 'undefined' && save && save.zoneId === 91)
+    ? window.getHomeFloorAtY(z91, save.py)
+    : window.getActiveHomeFloor();
+  window._activeHomeFloor = curF;
   if (maxF < 2) {
     if (typeof showZoneToast === 'function') showZoneToast('🛗 Hãy xây thêm Tầng 1–3 tại Sàn BĐS để đi thang máy lên lầu nhé!');
     return true;
@@ -39762,13 +39778,17 @@ window.startInWorldElevatorRide = function (targetFloor) {
   if (typeof closeHomeFurnitureModal === 'function') closeHomeFurnitureModal();
   if (window._inWorldElevator && window._inWorldElevator.active) return false;
   const maxF = window.getActiveHomeMaxFloors();
-  const curF = window.getActiveHomeFloor();
+  const z91 = (typeof getZones === 'function') ? getZones().find(z => z.id === 91) : null;
+  if (z91 && !Array.isArray(z91._floorBands) && typeof applyActiveHomeLayout === 'function') applyActiveHomeLayout(false);
+  const curF = (z91 && Array.isArray(z91._floorBands) && typeof save !== 'undefined' && save && save.zoneId === 91)
+    ? window.getHomeFloorAtY(z91, save.py)
+    : window.getActiveHomeFloor();
+  window._activeHomeFloor = curF;
   const dstF = Math.max(1, Math.min(maxF, Number(targetFloor || 1)));
   if (dstF === curF) {
     if (typeof showZoneToast === 'function') showZoneToast(`🛗 Bạn đang ở sẵn ${window.getHomeFloorLabel(curF)} rồi!`);
     return false;
   }
-  const z91 = (typeof getZones === 'function') ? getZones().find(z => z.id === 91) : null;
   if (!z91 || !Array.isArray(z91._floorBands)) {
     window.setActiveHomeFloor(dstF, { instant: true });
     return true;
@@ -40667,6 +40687,13 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
         continue;
       }
 
+      // When on Tầng Trệt (or any other floor), hide upper floors' outdoor Balcony & Garden overlook cleanly!
+      if (fHere !== activeFloor && (ch === 'B' || ch === 'N' || ch === ' ')) {
+        ctx.fillStyle = '#0c0a16';
+        ctx.fillRect(sx, sy, TILE, TILE);
+        continue;
+      }
+
       // Floor style per room zone & floor level!
       if (ch === '1' || ch === 'b') {
         ctx.fillStyle = ((r + c) % 2 === 0) ? '#c49a6c' : '#b88b5c';
@@ -40837,6 +40864,7 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
     const f = it.floor || 1;
     const b = window.getHomeFloorBand(z, f);
     if (!b || f > (z._maxFloors || 1)) return;
+    if (f !== activeFloor && it.y >= b.mainH) return;
     const wx = it.x * TILE - ox;
     const wy = (b.y0 + it.y) * TILE - oy;
     if (wx < -TILE || wx > 800 || wy < -TILE || wy > 520) return;
@@ -40859,13 +40887,13 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
     ctx.restore();
   }
 
-  // LIVE 2-WAY GARDEN VIEW BELOW EVERY UPPER-FLOOR BALCONY BAND!
+  // LIVE 2-WAY GARDEN VIEW BELOW ACTIVE UPPER-FLOOR BALCONY ONLY (hidden when standing on Tầng Trệt or another floor!)
   const ownerH = String((typeof getActiveHomeOwnerHandle === 'function') ? getActiveHomeOwnerHandle() : '').toLowerCase();
   const z90 = (typeof getZones === 'function') ? getZones().find(zn => zn && zn.id === 90) : null;
   const gW = (z90 && z90.map && z90.map[0]) ? z90.map[0].length : 24;
   const gH = (z90 && z90.map) ? z90.map.length : 18;
   bands.forEach(band => {
-    if (!band.hasBalcony) return;
+    if (!band.hasBalcony || band.floor !== activeFloor) return;
     const railY = (band.y0 + band.mainH + 3) * TILE - oy;
     const yardH = 3 * TILE;
     if (railY > 520 || railY + yardH < -32) return;

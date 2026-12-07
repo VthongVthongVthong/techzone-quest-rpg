@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.28.1';
+  const APP_VERSION = '0.28.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.28.2',
+      date: '08/12/2026',
+      title: '🏠 Ẩn Ban Công & Sân Vườn Tầng Trên Khi Ở Tầng Trệt • 🛗 Tự Động Thu Hồi Thang Máy/Thang Cuốn Bản Cũ & Đồng Bộ Tầng Chính Xác!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'TẦNG TRỆT GỌN SẠCH', text: '🏠 Khi đứng ở **Tầng Trệt** (hoặc tầng khác), phần **Ban Công & Sân Vườn nhìn xuống của các tầng trên được ẩn hoàn toàn** — chỉ hiện rõ rực rỡ khi bạn bước lên đúng tầng có Ban Công!' },
+        { tag: 'THANG MÁY ỔN ĐỊNH', text: '🛗 Tự động thu hồi các mục thang máy/thang cuốn đặt rời bản cũ về kho (tránh xung đột) và luôn xác định tầng hiện tại chuẩn theo vị trí nhân vật khi mở bảng chọn tầng thang máy!' }
+      ]
+    },
     {
       version: '0.28.1',
       date: '08/12/2026',
       title: '🎯 Chọn Vị Trí Ném Banh Cho Pet Ngay Trên Bản Đồ • 🐾 Pet Chạy Tới Chỗ Banh Nhặt Banh Rồi Mang Về Đúng Chỗ Chủ Dù Bạn Đi Bất Kỳ Đâu!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'NGẮM NÉM BANH', text: '🎯 Khi bấm **Ném Banh** từ menu tương tác Pet, game chuyển sang **chế độ chọn điểm ném ngay trên bản đồ** có **đường cong ngắm parabol + vòng tâm ngắm pixel** — chạm/click vào bất kỳ vị trí nào bạn muốn để ném banh bay tới đúng chỗ đó (bấm `Esc` hoặc `✖ Hủy` để thoát)!' },
         { tag: 'NHẶT & MANG VỀ', text: '🐾 Sau khi banh bay ra, **Pet sẽ không bị dịch chuyển theo chủ mà chạy thẳng tới đúng vị trí quả banh** dù bạn di chuyển đi bất kỳ đâu trên bản đồ — tới nơi **Pet nhặt ngậm banh vào miệng (`🐾 Mang về!`) rồi tự chạy đuổi theo vị trí mới nhất của bạn để trả banh tận tay + cộng XP trưởng thành**!' }
