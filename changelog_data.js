@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.17.9';
+  const APP_VERSION = '0.18.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.18.0',
+      date: '07/12/2026',
+      title: '🪙 Toàn Bộ Minigame & Trò Chơi Công Viên SGU Land Đều Thưởng Xu + XP!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'THƯỞNG XU', text: '🪙 Mọi minigame tại **SGU Land** nay đều thưởng **Xu + XP** đồng bộ Cloud DB (`park_win`): **Audition 16-Bit** (+15–60 Xu), **Đập Bug / Bắn Bóng Bay / Ném Bóng Rổ / Đấm Đo Lực** (+15–45 Xu theo điểm), **Gắp Thú Bông** (+15 Xu khi gắp trúng), **Cờ Vua / Cờ Caro / Oẳn Tù Tì 2P** (+45 Xu thắng / +15 Xu tham gia), cùng **Tàu Lượn (+30 Xu)** & các trò cảm giác mạnh / xe (+15 Xu)!' }
+      ]
+    },
     {
       version: '0.17.9',
       date: '07/12/2026',
       title: '🎨 Phòng Tùy Chỉnh Skin 16-Bit Pixel • 🏷️ Gắn Biệt Hiệu Ngay Trong Túi Đồ • 📍 Tab Ping 5 Loại Trong Vòng Nút B!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SKIN STUDIO', text: '🎨 Thiết kế lại toàn bộ **Phòng Tùy Chỉnh Skin (`#modal-skin`)** theo chuẩn **16-Bit Pixel RPG**: khung nền tối viền vàng nổi khối, bệ xem trước pixel, ô chọn màu vuông có viền phát sáng vàng & nút chọn kiểu pixel bevel.' },
         { tag: 'TÚI ĐỒ', text: '🏷️ Tích hợp mục **Danh Hiệu & Biệt Hiệu** (`🗺️ Nhà Thám Hiểm SGU`, `🌾 Nông Dân Chăm Chỉ`, `🎡 Ngôi Sao SGU Land`, `🐾 Chủ Trại Pet`...) ngay trong **Túi Đồ (`#modal-bag`)** để gắn/gỡ trực tiếp và hiện trên đầu nhân vật Realtime!' },

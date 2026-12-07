@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.17.9-mxdf9ybw" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.9-mxdf9ybw" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.9-mxdf9ybw" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.9-mxdf9ybw" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.9-mxdf9ybw" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.9-mxdf9ybw" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.9-mxdf9ybw" />
+  <link rel="manifest" href="./manifest.json?v=0.18.0-mxdfdurt" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.18.0-mxdfdurt" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.18.0-mxdfdurt" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.18.0-mxdfdurt" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.18.0-mxdfdurt" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.18.0-mxdfdurt" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.18.0-mxdfdurt" />
   <script>
-    window.APP_BUILD_ID = "0.17.9-mxdf9ybw";
+    window.APP_BUILD_ID = "0.18.0-mxdfdurt";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4715,17 +4715,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.17.9-mxdf9ybw so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.18.0-mxdfdurt so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.17.9-mxdf9ybw"></script>
-<script src="./courses_data.js?v=0.17.9-mxdf9ybw"></script>
-<script src="./exam_bank.js?v=0.17.9-mxdf9ybw"></script>
-<script src="./member_db_guides.js?v=0.17.9-mxdf9ybw"></script>
-<script src="./code_previews.js?v=0.17.9-mxdf9ybw"></script>
-<script src="./changelog_data.js?v=0.17.9-mxdf9ybw"></script>
-<script src="./world_map_ui.js?v=0.17.9-mxdf9ybw"></script>
-<script src="./locate_files.js?v=0.17.9-mxdf9ybw"></script>
-<script src="./cloze_bank.js?v=0.17.9-mxdf9ybw"></script>
+<script src="./config.js?v=0.18.0-mxdfdurt"></script>
+<script src="./courses_data.js?v=0.18.0-mxdfdurt"></script>
+<script src="./exam_bank.js?v=0.18.0-mxdfdurt"></script>
+<script src="./member_db_guides.js?v=0.18.0-mxdfdurt"></script>
+<script src="./code_previews.js?v=0.18.0-mxdfdurt"></script>
+<script src="./changelog_data.js?v=0.18.0-mxdfdurt"></script>
+<script src="./world_map_ui.js?v=0.18.0-mxdfdurt"></script>
+<script src="./locate_files.js?v=0.18.0-mxdfdurt"></script>
+<script src="./cloze_bank.js?v=0.18.0-mxdfdurt"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -24762,24 +24762,39 @@ function pruneAndTickParkRideSessions(nowMs = Date.now()) {
   });
 }
 
-window.awardParkXp = function (amount, label = '', suppressToast = false) {
+window.awardParkXp = function (amount, label = '', suppressToast = false, coinGain = null) {
   const gain = Math.max(0, Math.round(Number(amount) || 0));
   if (!gain || typeof save === 'undefined' || !save) return 0;
+  // Default coin reward synced with server economy `park_win` tiers (15 / 30 / 45 / 60 Xu)
+  let coins = 0;
+  if (coinGain === null || coinGain === undefined) {
+    coins = gain >= 30 ? 30 : 15;
+  } else {
+    coins = Math.max(0, Math.round(Number(coinGain) || 0));
+  }
   const oldXp = Number(save.xp || 0);
   const oldLv = Math.min(7, Math.floor(oldXp / 160) + 1);
   save.xp = oldXp + gain;
+  if (coins > 0) {
+    save.coins = (save.coins || 0) + coins;
+    if (typeof serverEconClaimReward === 'function') {
+      const tier = Math.max(1, Math.min(4, Math.round(coins / 15)));
+      serverEconClaimReward('park_win', null, tier);
+    }
+  }
   save.parkPlays = (save.parkPlays || 0) + 1;
   const newLv = Math.min(7, Math.floor(save.xp / 160) + 1);
   if (typeof trackDailyProgress === 'function') trackDailyProgress('park', 1);
   if (typeof checkTitleUnlocks === 'function') checkTitleUnlocks();
   if (typeof updateHUD === 'function') updateHUD();
   if (typeof persistSave === 'function') persistSave(true);
+  const coinStr = coins > 0 ? ` • +${coins} Xu` : '';
   if (newLv > oldLv) {
     if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
     if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 30);
-    if (typeof showZoneToast === 'function') showZoneToast(`🎉 LÊN CẤP Lv.${newLv}!! (+${gain} XP${label ? ' • ' + label : ''})`);
+    if (typeof showZoneToast === 'function') showZoneToast(`🎉 LÊN CẤP Lv.${newLv}!! (+${gain} XP${coinStr}${label ? ' • ' + label : ''})`);
   } else if (!suppressToast && typeof showZoneToast === 'function') {
-    showZoneToast(`⭐ +${gain} XP${label ? ' • ' + label : ''}`);
+    showZoneToast(`🪙 +${gain} XP${coinStr}${label ? ' • ' + label : ''}`);
   }
   return gain;
 };
@@ -24788,17 +24803,18 @@ function finishMyParkRideWithReward(k) {
   // Suppress broadcasting idle/empty wipe on natural completion so other riders finish smoothly on their own timer!
   stopParkRide(true, true);
   const xpGain = k === 'coaster_station' ? 30 : 25;
-  window.awardParkXp(xpGain, '', true);
+  const coinGain = k === 'coaster_station' ? 30 : 15;
+  window.awardParkXp(xpGain, '', true, coinGain);
   if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
   const finishMsgs = {
-    coaster_station: `🎢 WOOOHOOO!! Vừa hoàn thành trọn 1 vòng Tàu Lượn quanh SGU Land! (+${xpGain} XP)`,
-    ferris_wheel: `🎡 Kết thúc vòng Đu Quay ngắm toàn cảnh SGU Land! (+${xpGain} XP)`,
-    carousel: `🎠 Kết thúc điệu nhạc Ngựa Gỗ Hoàng Gia! (+${xpGain} XP)`,
-    pirate_ship: `🏴‍☠️ Quá đã!! Vừa lắc lư cực phê trên Tàu Cướp Biển! (+${xpGain} XP)`,
-    drop_tower: `🗼 TIM ĐẬP THÌNH THỊCH!! Đã chinh phục Tháp Rơi Tự Do 65m! (+${xpGain} XP)`,
-    swan_dock: `🦢 Chuyến dạo hồ Đạp Vịt Thiên Nga thật chill! (+${xpGain} XP)`
+    coaster_station: `🎢 WOOOHOOO!! Vừa hoàn thành trọn 1 vòng Tàu Lượn quanh SGU Land! (+${xpGain} XP • +${coinGain} Xu)`,
+    ferris_wheel: `🎡 Kết thúc vòng Đu Quay ngắm toàn cảnh SGU Land! (+${xpGain} XP • +${coinGain} Xu)`,
+    carousel: `🎠 Kết thúc điệu nhạc Ngựa Gỗ Hoàng Gia! (+${xpGain} XP • +${coinGain} Xu)`,
+    pirate_ship: `🏴‍☠️ Quá đã!! Vừa lắc lư cực phê trên Tàu Cướp Biển! (+${xpGain} XP • +${coinGain} Xu)`,
+    drop_tower: `🗼 TIM ĐẬP THÌNH THỊCH!! Đã chinh phục Tháp Rơi Tự Do 65m! (+${xpGain} XP • +${coinGain} Xu)`,
+    swan_dock: `🦢 Chuyến dạo hồ Đạp Vịt Thiên Nga thật chill! (+${xpGain} XP • +${coinGain} Xu)`
   };
-  if (typeof showZoneToast === 'function') showZoneToast(finishMsgs[k] || `🎡 Kết thúc trò chơi! (+${xpGain} XP)`);
+  if (typeof showZoneToast === 'function') showZoneToast(finishMsgs[k] || `🎡 Kết thúc trò chơi! (+${xpGain} XP • +${coinGain} Xu)`);
 }
 
 function getRidersOnParkRide(kind) {
@@ -25973,14 +25989,15 @@ function startWhackABugGame() {
       if (isNewRec) save.parkRecords.mole = score;
       if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('mole', score);
       const moleXp = 15 + Math.min(20, Math.floor(score / 15));
-      window.awardParkXp(moleXp, 'Đập Bug 16-Bit');
+      const moleCoins = score >= 150 ? 45 : (score >= 60 ? 30 : 15);
+      window.awardParkXp(moleXp, 'Đập Bug 16-Bit', false, moleCoins);
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
       if (isNewRec && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
       const res = document.getElementById('mole-result');
       if (res) {
         res.className = 'arc-result-box';
         res.innerHTML = `<div style="color:#4ade80;font-size:0.95rem;margin-bottom:4px;">🏁 TIME UP • GAME OVER!</div>
-          <div>SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> ${isNewRec ? '🏆 NEW HI-SCORE!' : `(HI: ${save.parkRecords.mole}đ)`} • <strong style="color:#38bdf8;">+${moleXp} XP</strong></div>
+          <div>SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> ${isNewRec ? '🏆 NEW HI-SCORE!' : `(HI: ${save.parkRecords.mole}đ)`} • <strong style="color:#38bdf8;">+${moleXp} XP</strong> • <strong style="color:#fde047;">🪙 +${moleCoins} Xu</strong></div>
           <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
             <button type="button" class="arc-px-btn start sm" onclick="_launchParkMiniGameDirect('mole')">▶ CHƠI LẠI</button>
             <button type="button" class="arc-px-btn lb sm" onclick="renderArcadeCabinetStartScreen('mole', true)">🏆 BXH</button>
@@ -26104,13 +26121,13 @@ function startClawMachineGame() {
           if (isNew) save.plushies.push(caught.id);
           if (caught.item && save.items) save.items[caught.item] = (save.items[caught.item] || 0) + 1;
           if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('claw', save.plushies.length);
-          window.awardParkXp(25, `Gắp trúng ${caught.name}`);
+          window.awardParkXp(25, `Gắp trúng ${caught.name}`, false, 15);
           renderShelf();
           if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
           if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 22);
-          if (msg) msg.innerHTML = `<span style="color:#4ade80;">🎉 GẮP TRÚNG ${caught.icon} <strong>${caught.name}</strong>! ${isNew ? '✨ MỚI VÀO TỦ!' : ''} (+25 XP)</span>`;
+          if (msg) msg.innerHTML = `<span style="color:#4ade80;">🎉 GẮP TRÚNG ${caught.icon} <strong>${caught.name}</strong>! ${isNew ? '✨ MỚI VÀO TỦ!' : ''} (+25 XP • 🪙 +15 Xu)</span>`;
         } else {
-          window.awardParkXp(8, 'Thử Gắp Thú Bông', true);
+          window.awardParkXp(8, 'Thử Gắp Thú Bông', true, 0);
           if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
           if (msg) msg.innerHTML = `<span style="color:#fb7185;">😅 TUỘT TAY RỒI! (+8 XP cố gắng) CANH LẠI THỬ XEM!</span>`;
         }
@@ -26240,7 +26257,7 @@ function startLuckyWheelGame() {
         }
         save.parkRecords.wheel = (save.parkRecords.wheel || 0) + 1;
         if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('wheel', save.parkRecords.wheel);
-        window.awardParkXp(wheelXp, 'Vòng Quay May Mắn');
+        window.awardParkXp(wheelXp, 'Vòng Quay May Mắn', false, 0);
         document.getElementById('wheel-coins').textContent = `${save.coins} XU`;
         if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
         if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 22);
@@ -26369,14 +26386,15 @@ function startBalloonPopGame() {
       if (isNewRec) save.parkRecords.shoot = score;
       if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('shoot', score);
       const shootXp = 15 + Math.min(20, Math.floor(score / 15));
-      window.awardParkXp(shootXp, 'Bắn Bóng Bay');
+      const shootCoins = score >= 140 ? 45 : (score >= 60 ? 30 : 15);
+      window.awardParkXp(shootXp, 'Bắn Bóng Bay', false, shootCoins);
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
       if (isNewRec && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
       const rEl = document.getElementById('pop-res');
       if (rEl) {
         rEl.className = 'arc-result-box';
         rEl.innerHTML = `<div style="color:#4ade80;font-size:0.95rem;margin-bottom:4px;">🏁 STAGE CLEAR • TIME UP!</div>
-          <div>SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> ${isNewRec ? '🏆 NEW HI-SCORE!' : `(HI: ${save.parkRecords.shoot}đ)`} • <strong style="color:#38bdf8;">+${shootXp} XP</strong></div>
+          <div>SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> ${isNewRec ? '🏆 NEW HI-SCORE!' : `(HI: ${save.parkRecords.shoot}đ)`} • <strong style="color:#38bdf8;">+${shootXp} XP</strong> • <strong style="color:#fde047;">🪙 +${shootCoins} Xu</strong></div>
           <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
             <button type="button" class="arc-px-btn start sm" onclick="_launchParkMiniGameDirect('shoot')">▶ BẮN TIẾP</button>
             <button type="button" class="arc-px-btn lb sm" onclick="renderArcadeCabinetStartScreen('shoot', true)">🏆 BXH</button>
@@ -26786,15 +26804,16 @@ function startDiscoDanceGame() {
       if (isRec) save.parkRecords.dance = score;
       if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('dance', score);
       const danceXp = 20 + Math.min(20, Math.floor(score / 40));
-      if (typeof window.awardParkXp === 'function') window.awardParkXp(danceXp, 'Audition 16-Bit');
-      else { save.xp = (save.xp || 0) + danceXp; if (typeof persistSave === 'function') persistSave(); }
+      const danceCoins = score >= 450 ? 60 : (score >= 240 ? 45 : (score >= 100 ? 30 : 15));
+      if (typeof window.awardParkXp === 'function') window.awardParkXp(danceXp, 'Audition 16-Bit', false, danceCoins);
+      else { save.xp = (save.xp || 0) + danceXp; save.coins = (save.coins || 0) + danceCoins; if (typeof persistSave === 'function') persistSave(); }
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
       if (isRec && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
       const resEl = document.getElementById('dn-res');
       if (resEl) {
         resEl.className = 'arc-result-box';
         resEl.innerHTML = `<div style="color:#4ade80;font-size:0.95rem;margin-bottom:4px;">💃 STAGE CLEAR • KẾT THÚC BÀI NHẢY!</div>
-          <div>SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> • MAX COMBO: <span style="color:#f472b6;">${maxCombo}x</span> ${isRec ? '🏆 NEW HI!' : ''} • <strong style="color:#38bdf8;">+${danceXp} XP</strong></div>
+          <div>SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> • MAX COMBO: <span style="color:#f472b6;">${maxCombo}x</span> ${isRec ? '🏆 NEW HI!' : ''} • <strong style="color:#38bdf8;">+${danceXp} XP</strong> • <strong style="color:#fde047;">🪙 +${danceCoins} Xu</strong></div>
           <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
             <button type="button" class="arc-px-btn start sm" onclick="_launchParkMiniGameDirect('dance')">▶ NHẢY LẠI</button>
             <button type="button" class="arc-px-btn lb sm" onclick="renderArcadeCabinetStartScreen('dance', true)">🏆 BXH</button>
@@ -26901,14 +26920,15 @@ function startBasketballGame() {
       if (isRec) save.parkRecords.hoops = score;
       if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('hoops', score);
       const hoopsXp = 15 + Math.min(20, Math.floor(score / 4));
-      if (typeof window.awardParkXp === 'function') window.awardParkXp(hoopsXp, 'Ném Bóng Rổ');
-      else { save.xp = (save.xp || 0) + hoopsXp; if (typeof persistSave === 'function') persistSave(); }
+      const hoopsCoins = score >= 16 ? 45 : (score >= 8 ? 30 : 15);
+      if (typeof window.awardParkXp === 'function') window.awardParkXp(hoopsXp, 'Ném Bóng Rổ', false, hoopsCoins);
+      else { save.xp = (save.xp || 0) + hoopsXp; save.coins = (save.coins || 0) + hoopsCoins; if (typeof persistSave === 'function') persistSave(); }
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
       const resEl = document.getElementById('hp-res');
       if (resEl) {
         resEl.className = 'arc-result-box';
         resEl.innerHTML = `<div style="color:#4ade80;font-size:0.95rem;margin-bottom:4px;">🏀 BUZZER BEATER • TIME UP!</div>
-          <div>TOTAL SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> ${isRec ? '🏆 NEW HI-SCORE!' : `(HI: ${save.parkRecords.hoops}đ)`} • <strong style="color:#38bdf8;">+${hoopsXp} XP</strong></div>
+          <div>TOTAL SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> ${isRec ? '🏆 NEW HI-SCORE!' : `(HI: ${save.parkRecords.hoops}đ)`} • <strong style="color:#38bdf8;">+${hoopsXp} XP</strong> • <strong style="color:#fde047;">🪙 +${hoopsCoins} Xu</strong></div>
           <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
             <button type="button" class="arc-px-btn start sm" onclick="_launchParkMiniGameDirect('hoops')">▶ NÉM TIẾP</button>
             <button type="button" class="arc-px-btn lb sm" onclick="renderArcadeCabinetStartScreen('hoops', true)">🏆 BXH</button>
@@ -27046,8 +27066,9 @@ function startPunchMachineGame() {
             if (isRec) save.parkRecords.punch = powerKg;
             if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('punch', powerKg);
             const punchXp = 15 + Math.floor(powerKg / 100);
-            if (typeof window.awardParkXp === 'function') window.awardParkXp(punchXp, `Đấm Đo Lực ${powerKg} KG`);
-            else { save.xp = (save.xp || 0) + punchXp; if (typeof persistSave === 'function') persistSave(); }
+            const punchCoins = powerKg >= 750 ? 45 : (powerKg >= 450 ? 30 : 15);
+            if (typeof window.awardParkXp === 'function') window.awardParkXp(punchXp, `Đấm Đo Lực ${powerKg} KG`, false, punchCoins);
+            else { save.xp = (save.xp || 0) + punchXp; save.coins = (save.coins || 0) + punchCoins; if (typeof persistSave === 'function') persistSave(); }
             if (typeof tone === 'function') tone(1320, 0.18, 'triangle', 0.22, 0, 3200);
             if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
             if (powerKg >= 750 && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
@@ -27558,14 +27579,14 @@ function executeChessMove(from, to, isRemote = false) {
       arcadeState.chessWinnerName = winCol === arcadeState.chessMyColor ? profile.displayName : arcadeState.oppName;
       arcadeState.chessStatus = `🏆 CHIẾU BÍ!! ${winCol === 'w' ? 'QUÂN TRẮNG' : 'QUÂN ĐEN'} CHIẾN THẮNG!`;
       const wonChess = winCol === arcadeState.chessMyColor;
-      if (typeof window.awardParkXp === 'function') window.awardParkXp(wonChess ? 30 : 15, wonChess ? 'Thắng Cờ Vua 2P' : 'Hoàn thành Cờ Vua');
+      if (typeof window.awardParkXp === 'function') window.awardParkXp(wonChess ? 30 : 15, wonChess ? 'Thắng Cờ Vua 2P' : 'Hoàn thành Cờ Vua', false, wonChess ? 45 : 15);
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
       if (wonChess && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
     } else {
       arcadeState.chessWinner = 'DRAW';
       arcadeState.chessWinnerName = 'Hòa Pat (Hết nước đi)';
       arcadeState.chessStatus = '🤝 HÒA CỜ (PAT)!';
-      if (typeof window.awardParkXp === 'function') window.awardParkXp(15, 'Hòa Cờ Vua');
+      if (typeof window.awardParkXp === 'function') window.awardParkXp(15, 'Hòa Cờ Vua', false, 15);
       if (typeof SFX !== 'undefined' && SFX.blip) SFX.blip(520);
     }
   } else if (inCheck) {
@@ -27744,7 +27765,7 @@ function clickCaroCell(idx) {
     arcadeState.winCells = res.cells;
     arcadeState.winnerName = res.winner === 'DRAW' ? 'Hòa Cờ' : (res.winner === arcadeState.myMark ? profile.displayName : arcadeState.oppName);
     const wonCaro = res.winner === arcadeState.myMark;
-    if (typeof window.awardParkXp === 'function') window.awardParkXp(wonCaro ? 30 : 15, wonCaro ? 'Thắng Cờ Caro' : 'Hoàn thành Cờ Caro');
+    if (typeof window.awardParkXp === 'function') window.awardParkXp(wonCaro ? 30 : 15, wonCaro ? 'Thắng Cờ Caro' : 'Hoàn thành Cờ Caro', false, wonCaro ? 45 : 15);
     if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
     if (wonCaro && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
   } else {
@@ -27784,7 +27805,7 @@ function clickCaroCell(idx) {
           arcadeState.winner = r2.winner;
           arcadeState.winCells = r2.cells;
           arcadeState.winnerName = r2.winner === 'DRAW' ? 'Hòa Cờ' : 'Bot SGU';
-          if (typeof window.awardParkXp === 'function') window.awardParkXp(15, 'Hoàn thành Cờ Caro');
+          if (typeof window.awardParkXp === 'function') window.awardParkXp(15, 'Hoàn thành Cờ Caro', false, 15);
         } else arcadeState.turn = 'X';
         renderArcade2PModal();
       }
@@ -27878,7 +27899,7 @@ function resolveRpsRound() {
     arcadeState.rpsFinished = true;
     const wonRps = arcadeState.rpsMe >= arcadeState.rpsTarget;
     arcadeState.rpsWinnerName = wonRps ? profile.displayName : arcadeState.oppName;
-    if (typeof window.awardParkXp === 'function') window.awardParkXp(wonRps ? 25 : 12, wonRps ? 'Thắng Oẳn Tù Tì BO5' : 'Hoàn thành Oẳn Tù Tì');
+    if (typeof window.awardParkXp === 'function') window.awardParkXp(wonRps ? 25 : 12, wonRps ? 'Thắng Oẳn Tù Tì BO5' : 'Hoàn thành Oẳn Tù Tì', false, wonRps ? 45 : 15);
     if (wonRps && typeof burstConfetti === 'function') {
       burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
     }
