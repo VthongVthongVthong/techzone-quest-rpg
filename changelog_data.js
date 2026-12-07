@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.16.8';
+  const APP_VERSION = '0.16.9';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.16.9',
+      date: '07/12/2026',
+      title: '✅ Lưu Trạng Thái Đã Hoàn Thành Hướng Dẫn Vĩnh Viễn Trên Cả Máy & Cloud DB!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'TIỆN ÍCH', text: '✅ Người chơi nào đã hoàn thành (hoặc bấm Bỏ qua) Tour Hướng Dẫn sẽ được đánh dấu hoàn thành vĩnh viễn (`_guideDone` / `guideCompleted`) và đồng bộ ngay lên Supabase Cloud — **không tự bật lại nữa** dù tải lại trang, cập nhật bản mới hay đổi thiết bị (chỉ mở khi chủ động bấm nút **📖 Hướng Dẫn**).' }
+      ]
+    },
     {
       version: '0.16.8',
       date: '07/12/2026',
       title: '⚙️ Giao Diện Cài Đặt & Tiện Ích Phong Cách Pixel 16-Bit Đồng Bộ Với Game!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'PIXEL UI', text: '🕹️ Thiết kế lại hoàn toàn khung **⚙️ Cài Đặt & Tiện Ích** theo đúng phong cách Pixel RPG 16-bit: khung viền vàng-đen nổi khối, nền lưới scanline retro, biểu tượng bánh răng pixel, từng nhóm nút bấm nổi 3D 16-bit và bảng phím tắt kiểu terminal (tự co giãn 2 cột cực gọn trên điện thoại)!' }
       ]

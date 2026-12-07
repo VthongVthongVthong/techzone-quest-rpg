@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.16.8-mxdci38s" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.16.8-mxdci38s" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.16.8-mxdci38s" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.16.8-mxdci38s" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.16.8-mxdci38s" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.16.8-mxdci38s" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.16.8-mxdci38s" />
+  <link rel="manifest" href="./manifest.json?v=0.16.9-mxdck36q" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.16.9-mxdck36q" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.16.9-mxdck36q" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.16.9-mxdck36q" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.16.9-mxdck36q" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.16.9-mxdck36q" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.16.9-mxdck36q" />
   <script>
-    window.APP_BUILD_ID = "0.16.8-mxdci38s";
+    window.APP_BUILD_ID = "0.16.9-mxdck36q";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3870,17 +3870,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.16.8-mxdci38s so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.16.9-mxdck36q so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.16.8-mxdci38s"></script>
-<script src="./courses_data.js?v=0.16.8-mxdci38s"></script>
-<script src="./exam_bank.js?v=0.16.8-mxdci38s"></script>
-<script src="./member_db_guides.js?v=0.16.8-mxdci38s"></script>
-<script src="./code_previews.js?v=0.16.8-mxdci38s"></script>
-<script src="./changelog_data.js?v=0.16.8-mxdci38s"></script>
-<script src="./world_map_ui.js?v=0.16.8-mxdci38s"></script>
-<script src="./locate_files.js?v=0.16.8-mxdci38s"></script>
-<script src="./cloze_bank.js?v=0.16.8-mxdci38s"></script>
+<script src="./config.js?v=0.16.9-mxdck36q"></script>
+<script src="./courses_data.js?v=0.16.9-mxdck36q"></script>
+<script src="./exam_bank.js?v=0.16.9-mxdck36q"></script>
+<script src="./member_db_guides.js?v=0.16.9-mxdck36q"></script>
+<script src="./code_previews.js?v=0.16.9-mxdck36q"></script>
+<script src="./changelog_data.js?v=0.16.9-mxdck36q"></script>
+<script src="./world_map_ui.js?v=0.16.9-mxdck36q"></script>
+<script src="./locate_files.js?v=0.16.9-mxdck36q"></script>
+<script src="./cloze_bank.js?v=0.16.9-mxdck36q"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -9042,17 +9042,37 @@ async function pullCloudAccountState(handle, silent = true) {
     if (pl.display_name) profile.displayName = pl.display_name;
     if (pl.last_seen_version) profile._dbSeenVer = pl.last_seen_version;
     if (pl.avatar_cfg && pl.avatar_cfg.coat) {
-      profile.avatarCfg = { ...getDefaultHeroCfg(pl.member_preset || profile.preset), ...pl.avatar_cfg };
+      const localGuideDone = hasSeenNewbieGuide();
+      profile.avatarCfg = {
+        ...getDefaultHeroCfg(pl.member_preset || profile.preset),
+        ...pl.avatar_cfg,
+        ...(localGuideDone ? { _guideDone: true, _guideSeen: 'done' } : {})
+      };
     }
     if (pl.first_login_done) profile.firstLoginDone = true;
     saveProfile();
+    const cloudGuideDone = Boolean(
+      (profile.avatarCfg && (profile.avatarCfg._guideDone || profile.avatarCfg._guideSeen)) ||
+      (data.enrollments || []).some(en => en && en.state_json && en.state_json.guideCompleted)
+    );
+    if (cloudGuideDone) {
+      try {
+        localStorage.setItem('tz_guide_done_' + profile.handle, '1');
+        localStorage.setItem('tz_guide_seen_' + profile.handle, 'done');
+      } catch {}
+    }
     saveAccountMeta(profile.handle, {
       displayName: profile.displayName,
       avatarCfg: profile.avatarCfg,
-      firstLoginDone: profile.firstLoginDone
+      firstLoginDone: profile.firstLoginDone,
+      ...(cloudGuideDone ? { guideDone: true } : {})
     });
     hydrateCloudEnrollments(profile.handle, data.enrollments || []);
     save = readCourseSave(profile.handle, profile.courseSlug) || defaultCourseSave();
+    if (cloudGuideDone && save) save.guideCompleted = true;
+    if (cloudGuideDone && _coachActive && _coachAutoFirst) {
+      window.stopPixelCoachTour(false);
+    }
     if (data.economy) window.applyAuthoritativeEconomy(data.economy);
     moveAnim.active = false; cam.snap = true;
     updateHUD();
@@ -12565,6 +12585,7 @@ async function commitSkinSelection() {
     ...skinDraft,
     ...(prevAvatar._seenVer ? { _seenVer: prevAvatar._seenVer } : {}),
     ...(prevAvatar._sguUnlocked ? { _sguUnlocked: true } : {}),
+    ...(prevAvatar._guideDone ? { _guideDone: true } : {}),
     ...(prevAvatar._guideSeen ? { _guideSeen: prevAvatar._guideSeen } : {})
   };
   profile.firstLoginDone = true;
@@ -12706,6 +12727,7 @@ function _mergeSharedCosmeticsIntoSave(prevSave, nextSave) {
   nextSave.activeMount = prevSave.activeMount || nextSave.activeMount || null;
   nextSave.ownedTitles = uniq(prevSave.ownedTitles, nextSave.ownedTitles);
   nextSave.activeTitle = prevSave.activeTitle || nextSave.activeTitle || null;
+  if (prevSave.guideCompleted) nextSave.guideCompleted = true;
   if (prevSave.parkRecords && !nextSave.parkRecords) nextSave.parkRecords = { ...prevSave.parkRecords };
   return nextSave;
 }
@@ -12862,33 +12884,52 @@ async function commitBranchSelection() {
       saveProfile();
       saveAccountMeta(profile.handle, { avatarCfg: profile.avatarCfg });
     }
-    setTimeout(() => window.startPixelCoachTour(true, true), 280);
+    if (!hasSeenNewbieGuide()) {
+      setTimeout(() => window.startPixelCoachTour(true, true), 280);
+    }
   }
 }
 
 // =========================================================================
 // FIRST-TIME & ANYTIME INTERACTIVE NEWBIE GAME GUIDE (5 TABS + PIXEL SPOTLIGHT TOUR)
 // =========================================================================
-const NEWBIE_GUIDE_VERSION = 'v3';
 let _ngTabIdx = 0;
 let _ngIsAutoFirst = false;
 let _ngSkipChangelogAfter = false;
 
 function hasSeenNewbieGuide() {
   if (!profile || !profile.handle) return false;
+  const h = profile.handle;
   try {
-    if (localStorage.getItem('tz_guide_seen_' + profile.handle) === NEWBIE_GUIDE_VERSION) return true;
+    if (localStorage.getItem('tz_guide_done_' + h) === '1') return true;
+    if (localStorage.getItem('tz_guide_seen_' + h)) return true;
   } catch {}
-  return Boolean(profile.avatarCfg && profile.avatarCfg._guideSeen === NEWBIE_GUIDE_VERSION);
+  const meta = readAccountMeta(h);
+  if (meta && meta.guideDone) return true;
+  if (profile.avatarCfg && (profile.avatarCfg._guideDone || profile.avatarCfg._guideSeen)) return true;
+  if (typeof save !== 'undefined' && save && save.guideCompleted) return true;
+  return false;
 }
 
 function markNewbieGuideSeen() {
   if (!profile || !profile.handle) return;
-  try { localStorage.setItem('tz_guide_seen_' + profile.handle, NEWBIE_GUIDE_VERSION); } catch {}
-  profile.avatarCfg = { ...(profile.avatarCfg || getDefaultHeroCfg(profile.preset)), _guideSeen: NEWBIE_GUIDE_VERSION };
+  const h = profile.handle;
+  try {
+    localStorage.setItem('tz_guide_done_' + h, '1');
+    localStorage.setItem('tz_guide_seen_' + h, 'done');
+  } catch {}
+  profile.avatarCfg = {
+    ...(profile.avatarCfg || getDefaultHeroCfg(profile.preset)),
+    _guideDone: true,
+    _guideSeen: 'done'
+  };
+  if (typeof save !== 'undefined' && save) save.guideCompleted = true;
   saveProfile();
-  saveAccountMeta(profile.handle, { avatarCfg: profile.avatarCfg });
-  if (isLoggedIn) queueCloudSync();
+  saveAccountMeta(h, { avatarCfg: profile.avatarCfg, guideDone: true });
+  if (isLoggedIn) {
+    persistSave(false);
+    pushCloudSaveNow();
+  }
 }
 
 function maybeOpenNewbieGuideOrChangelog(isBrandNew = false) {
