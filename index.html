@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.16.5-mxd70za9" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.16.5-mxd70za9" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.16.5-mxd70za9" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.16.5-mxd70za9" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.16.5-mxd70za9" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.16.5-mxd70za9" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.16.5-mxd70za9" />
+  <link rel="manifest" href="./manifest.json?v=0.16.6-mxd7brux" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.16.6-mxd7brux" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.16.6-mxd7brux" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.16.6-mxd7brux" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.16.6-mxd7brux" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.16.6-mxd7brux" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.16.6-mxd7brux" />
   <script>
-    window.APP_BUILD_ID = "0.16.5-mxd70za9";
+    window.APP_BUILD_ID = "0.16.6-mxd7brux";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1825,6 +1825,10 @@
     #px-coach-layer.modal-peek #px-coach-ring,
     #px-coach-layer.modal-peek #px-coach-card,
     #px-coach-layer.modal-peek #px-coach-arrow { display: none !important; }
+    #px-coach-layer.allow-free-touch .px-coach-mask {
+      pointer-events: none !important;
+      background: rgba(7, 11, 24, 0.36);
+    }
     #px-coach-ring {
       position: fixed; pointer-events: none; z-index: 96;
       border: 4px solid #fde047;
@@ -1869,6 +1873,16 @@
     @keyframes pxArrowBobUp {
       0%, 100% { transform: translate(0, 0); }
       50% { transform: translate(0, 5px); }
+    }
+    #px-coach-arrow.dir-left { animation-name: pxArrowBobLeft; }
+    @keyframes pxArrowBobLeft {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(5px, 0); }
+    }
+    #px-coach-arrow.dir-right { animation-name: pxArrowBobRight; }
+    @keyframes pxArrowBobRight {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-5px, 0); }
     }
     #px-coach-card {
       position: fixed; z-index: 97; pointer-events: auto;
@@ -1941,12 +1955,17 @@
       align-items: center; gap: 8px; max-width: calc(100vw - 16px);
     }
     #px-coach-resume-ribbon.show { display: flex; }
-    @media (max-width: 560px) {
-      #px-coach-card { width: calc(100vw - 14px); }
-      .px-coach-avatar { width: 38px; height: 38px; flex: 0 0 38px; }
-      .px-coach-text { font-size: 0.76rem; }
-      .px-coach-title { font-size: 0.78rem; }
-      .px-coach-btn { font-size: 0.71rem; padding: 4px 7px; }
+    @media (max-width: 860px), (max-height: 540px) {
+      #px-coach-card { width: min(336px, calc(100vw - 14px)); border-width: 3px; }
+      .px-coach-hd { padding: 5px 8px; }
+      .px-coach-body { padding: 7px 8px 6px; gap: 7px; }
+      .px-coach-avatar { width: 32px; height: 32px; flex: 0 0 32px; }
+      .px-coach-avatar svg { width: 26px; height: 26px; }
+      .px-coach-text { font-size: 0.72rem; line-height: 1.38; }
+      .px-coach-task { margin-top: 5px; padding: 4px 6px; font-size: 0.7rem; }
+      .px-coach-title { font-size: 0.74rem; }
+      .px-coach-ft { padding: 5px 8px 6px; gap: 4px; }
+      .px-coach-btn { font-size: 0.69rem; padding: 4px 7px; }
     }
     .skin-layout {
       display: grid; grid-template-columns: 210px 1fr; gap: 14px; align-items: start;
@@ -3730,17 +3749,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.16.5-mxd70za9 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.16.6-mxd7brux so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.16.5-mxd70za9"></script>
-<script src="./courses_data.js?v=0.16.5-mxd70za9"></script>
-<script src="./exam_bank.js?v=0.16.5-mxd70za9"></script>
-<script src="./member_db_guides.js?v=0.16.5-mxd70za9"></script>
-<script src="./code_previews.js?v=0.16.5-mxd70za9"></script>
-<script src="./changelog_data.js?v=0.16.5-mxd70za9"></script>
-<script src="./world_map_ui.js?v=0.16.5-mxd70za9"></script>
-<script src="./locate_files.js?v=0.16.5-mxd70za9"></script>
-<script src="./cloze_bank.js?v=0.16.5-mxd70za9"></script>
+<script src="./config.js?v=0.16.6-mxd7brux"></script>
+<script src="./courses_data.js?v=0.16.6-mxd7brux"></script>
+<script src="./exam_bank.js?v=0.16.6-mxd7brux"></script>
+<script src="./member_db_guides.js?v=0.16.6-mxd7brux"></script>
+<script src="./code_previews.js?v=0.16.6-mxd7brux"></script>
+<script src="./changelog_data.js?v=0.16.6-mxd7brux"></script>
+<script src="./world_map_ui.js?v=0.16.6-mxd7brux"></script>
+<script src="./locate_files.js?v=0.16.6-mxd7brux"></script>
+<script src="./cloze_bank.js?v=0.16.6-mxd7brux"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -12805,6 +12824,28 @@ function _pxArrowSvg(dir) {
       <rect x="7" y="7" width="2" height="7" fill="#facc15"/>
     </svg>`;
   }
+  if (dir === 'left') {
+    return `<svg viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges">
+      <rect x="1" y="7" width="2" height="2" fill="#17152e"/>
+      <rect x="3" y="5" width="2" height="6" fill="#17152e"/>
+      <rect x="5" y="3" width="3" height="10" fill="#17152e"/>
+      <rect x="8" y="6" width="7" height="4" fill="#17152e"/>
+      <rect x="2" y="7" width="2" height="2" fill="#fde047"/>
+      <rect x="4" y="5" width="3" height="6" fill="#fde047"/>
+      <rect x="7" y="7" width="7" height="2" fill="#facc15"/>
+    </svg>`;
+  }
+  if (dir === 'right') {
+    return `<svg viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges">
+      <rect x="1" y="6" width="7" height="4" fill="#17152e"/>
+      <rect x="8" y="3" width="3" height="10" fill="#17152e"/>
+      <rect x="11" y="5" width="2" height="6" fill="#17152e"/>
+      <rect x="13" y="7" width="2" height="2" fill="#17152e"/>
+      <rect x="2" y="7" width="7" height="2" fill="#facc15"/>
+      <rect x="9" y="5" width="3" height="6" fill="#fde047"/>
+      <rect x="12" y="7" width="2" height="2" fill="#fde047"/>
+    </svg>`;
+  }
   return `<svg viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges">
     <rect x="6" y="1" width="4" height="7" fill="#17152e"/>
     <rect x="3" y="8" width="10" height="3" fill="#17152e"/>
@@ -12964,8 +13005,9 @@ function _positionCoachOverlay(step) {
   if (!_coachActive || _coachPeekMode) return;
   const vw = window.innerWidth;
   const vh = window.innerHeight;
+  const mob = _isMobileCoachUi();
   const resolved = _resolveCoachTarget(step);
-  const pad = step.circle ? 8 : 6;
+  const pad = step.waitFor === 'move' && mob ? 14 : (step.circle ? 8 : 6);
   const left = Math.max(4, Math.round(resolved.rect.left - pad));
   const top = Math.max(4, Math.round(resolved.rect.top - pad));
   const right = Math.min(vw - 4, Math.round(resolved.rect.right + pad));
@@ -12973,7 +13015,9 @@ function _positionCoachOverlay(step) {
   const w = Math.max(24, right - left);
   const h = Math.max(24, bottom - top);
   const cx = left + w / 2;
+  const cy = top + h / 2;
 
+  const layer = document.getElementById('px-coach-layer');
   const mTop = document.getElementById('px-coach-m-top');
   const mBot = document.getElementById('px-coach-m-bot');
   const mLeft = document.getElementById('px-coach-m-left');
@@ -12982,6 +13026,9 @@ function _positionCoachOverlay(step) {
   const arrow = document.getElementById('px-coach-arrow');
   const card = document.getElementById('px-coach-card');
   if (!mTop || !ring || !arrow || !card) return;
+
+  // On move step, NEVER block touches anywhere so Joystick + Canvas Click-to-Walk work 100% smoothly!
+  if (layer) layer.classList.toggle('allow-free-touch', step.waitFor === 'move');
 
   mTop.style.cssText = `top:0;left:0;width:${vw}px;height:${top}px;`;
   mBot.style.cssText = `top:${bottom}px;left:0;width:${vw}px;height:${Math.max(0, vh - bottom)}px;`;
@@ -12994,31 +13041,76 @@ function _positionCoachOverlay(step) {
   ring.style.width = w + 'px';
   ring.style.height = h + 'px';
 
-  const cardW = card.offsetWidth || Math.min(372, vw - 16);
-  const cardH = card.offsetHeight || 195;
-  const spaceAbove = top - 10;
-  const spaceBelow = vh - bottom - 10;
+  // Reset custom width before measuring so portrait/landscape transitions stay crisp
+  card.style.width = '';
+  const defaultCardW = card.offsetWidth || Math.min(340, vw - 16);
+  const cardH = card.offsetHeight || 155;
 
-  let cardTop = 10;
+  const spaceAbove = top - 8;
+  const spaceBelow = vh - bottom - 8;
+  const spaceRight = vw - right - 8;
+  const spaceLeft = left - 8;
+
+  arrow.classList.remove('dir-up', 'dir-left', 'dir-right');
+
+  let cardLeft = 8;
+  let cardTop = 8;
   let arrowDir = 'down';
-  if (spaceAbove >= cardH + 38 || (spaceAbove >= spaceBelow && spaceAbove >= cardH + 14)) {
-    cardTop = Math.max(8, top - cardH - 38);
+
+  // Priority: on landscape phone (or whenever target is near left/right edge with huge horizontal room and tight vertical room),
+  // place card to the RIGHT or LEFT so it NEVER covers the Joystick or bottom deck!
+  const fitsRight = spaceRight >= 230 && (spaceAbove < cardH + 40 || (mob && vh < vw && step.waitFor === 'move'));
+  const fitsLeft = spaceLeft >= 230 && spaceAbove < cardH + 40 && spaceBelow < cardH + 40;
+
+  if (fitsRight) {
+    const rw = Math.min(defaultCardW, Math.max(210, spaceRight - 42));
+    card.style.width = rw + 'px';
+    const rh = card.offsetHeight || cardH;
+    cardLeft = Math.min(vw - rw - 8, right + 38);
+    cardTop = Math.max(8, Math.min(vh - rh - 8, Math.round(cy - rh / 2)));
+    arrowDir = 'left';
+    arrow.innerHTML = _pxArrowSvg('left');
+    arrow.classList.add('dir-left');
+    arrow.style.left = Math.min(vw - 38, right + 2) + 'px';
+    arrow.style.top = Math.max(8, Math.min(vh - 42, Math.round(cy - 17))) + 'px';
+  } else if (fitsLeft) {
+    const lw = Math.min(defaultCardW, Math.max(210, spaceLeft - 42));
+    card.style.width = lw + 'px';
+    const lh = card.offsetHeight || cardH;
+    cardLeft = Math.max(8, left - lw - 38);
+    cardTop = Math.max(8, Math.min(vh - lh - 8, Math.round(cy - lh / 2)));
+    arrowDir = 'right';
+    arrow.innerHTML = _pxArrowSvg('right');
+    arrow.classList.add('dir-right');
+    arrow.style.left = Math.max(4, left - 36) + 'px';
+    arrow.style.top = Math.max(8, Math.min(vh - 42, Math.round(cy - 17))) + 'px';
+  } else if (spaceAbove >= cardH + 38 || spaceAbove >= spaceBelow) {
+    // Above target! On mobile portrait Step 1 (Joystick at bottom), pin card near TOP so middle game canvas stays wide open to watch hero walk!
+    if (mob && step.waitFor === 'move' && spaceAbove >= cardH + 90) {
+      cardTop = 8;
+    } else {
+      cardTop = Math.max(8, top - cardH - 38);
+    }
+    // Guarantee ZERO overlap with target top!
+    if (cardTop + cardH > top - 6) cardTop = Math.max(4, top - cardH - 6);
+    cardLeft = Math.max(8, Math.min(vw - defaultCardW - 8, Math.round(cx - defaultCardW / 2)));
     arrowDir = 'down';
     arrow.innerHTML = _pxArrowSvg('down');
-    arrow.classList.remove('dir-up');
     arrow.style.left = Math.max(8, Math.min(vw - 42, Math.round(cx - 17))) + 'px';
     arrow.style.top = Math.max(4, top - 36) + 'px';
   } else {
     cardTop = Math.min(vh - cardH - 8, bottom + 38);
+    if (cardTop < bottom + 6) cardTop = Math.min(vh - cardH - 4, bottom + 6);
+    cardLeft = Math.max(8, Math.min(vw - defaultCardW - 8, Math.round(cx - defaultCardW / 2)));
     arrowDir = 'up';
     arrow.innerHTML = _pxArrowSvg('up');
     arrow.classList.add('dir-up');
     arrow.style.left = Math.max(8, Math.min(vw - 42, Math.round(cx - 17))) + 'px';
     arrow.style.top = Math.min(vh - 38, bottom + 2) + 'px';
   }
-  const cardLeft = Math.max(8, Math.min(vw - cardW - 8, Math.round(cx - cardW / 2)));
-  card.style.left = cardLeft + 'px';
-  card.style.top = Math.max(8, Math.min(vh - cardH - 8, Math.round(cardTop))) + 'px';
+
+  card.style.left = Math.round(cardLeft) + 'px';
+  card.style.top = Math.round(Math.max(4, Math.min(vh - (card.offsetHeight || cardH) - 4, cardTop))) + 'px';
 }
 
 function _renderPixelCoachStep() {
@@ -13147,18 +13239,18 @@ window.startPixelCoachTour = function (isAutoFirst = false, skipChangelogAfter =
     }
 
     if (step.waitFor === 'move' && !_coachStepDone && save && _coachStartPos) {
-      if (save.px !== _coachStartPos.px || save.py !== _coachStartPos.py) {
+      if (save.px !== _coachStartPos.px || save.py !== _coachStartPos.py || (typeof moveAnim !== 'undefined' && moveAnim.active)) {
         _coachStepDone = true;
         if (typeof SFX !== 'undefined') SFX.coin();
         const tEl = document.getElementById('px-coach-task');
         if (tEl) { tEl.classList.add('done'); tEl.textContent = '✅ Chuẩn rồi! Bạn đã di chuyển thành công!'; }
         _coachAdvanceTimer = setTimeout(() => {
           if (_coachActive) window.stepPixelCoachTour(1);
-        }, 620);
+        }, 680);
       }
     }
     _positionCoachOverlay(step);
-  }, 160);
+  }, 110);
 
   _renderPixelCoachStep();
 };

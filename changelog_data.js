@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.16.5';
+  const APP_VERSION = '0.16.6';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.16.6',
+      date: '07/12/2026',
+      title: '📱 Sửa Lỗi Che Joystick & Không Di Chuyển Được Khi Mở Tour Hướng Dẫn Trên Điện Thoại!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MOBILE FIX', text: '🕹️ Bước 1 (Di Chuyển) nay tắt chặn cảm ứng trên lớp nền tối (`allow-free-touch`), tự thu gọn hộp thoại pixel và tự đặt ở **đỉnh màn hình** (dọc) hoặc **bên phải Joystick** (ngang) — tuyệt đối không che Joystick và kéo di chuyển mượt 100% ngay lập tức!' },
+        { tag: '4 HƯỚNG', text: '🎯 Nâng cấp thuật toán định vị hộp thoại hướng dẫn 4 hướng (Trên / Dưới / Phải / Trái) kèm mũi tên pixel 4 chiều để không bao giờ đè lên nút đang khoanh tròn trên mọi cỡ màn hình điện thoại.' }
+      ]
+    },
     {
       version: '0.16.5',
       date: '07/12/2026',
       title: '🎯 Tour Hướng Dẫn Khoanh Tròn Tương Tác 16-Bit Pixel (Hỗ Trợ Cả Máy Tính & Điện Thoại)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'PIXEL TOUR', text: '⭕ Thay bảng chữ tĩnh bằng **Tour Hướng Dẫn Khoanh Tròn Tương Tác phong cách Pixel 16-bit** có mũi tên nhún nhảy chỉ thẳng vào từng nút thật: **Di chuyển (WASD / Joystick)** → **Đổi Skin** → **🗺️ Bản Đồ Pixel** → **🏡 Thanh Công Cụ Nhà Của Tôi (Cuốc/Trồng Lúa/Decor)** → **😊 Biểu Cảm & Chơi Trò Chơi** → **🤝 Bạn Bè & Thăm Nhà** → **⚙️ Cài Đặt**!' },
         { tag: 'TƯƠNG TÁC', text: '🕹️ Người chơi tương tác **trực tiếp vào nút đang khoanh tròn** (tự đi 1 bước, bấm mở Map/Skin/Bạn bè, bấm thử công cụ Nhà Của Tôi...) để tự động hoàn thành từng bước; hỗ trợ cả **Joystick & thanh nút điện thoại**!' },
