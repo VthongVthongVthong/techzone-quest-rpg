@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.17.7-mxdecncl" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.7-mxdecncl" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.7-mxdecncl" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.7-mxdecncl" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.7-mxdecncl" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.7-mxdecncl" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.7-mxdecncl" />
+  <link rel="manifest" href="./manifest.json?v=0.17.8-mxdeofdz" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.8-mxdeofdz" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.8-mxdeofdz" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.8-mxdeofdz" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.8-mxdeofdz" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.8-mxdeofdz" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.8-mxdeofdz" />
   <script>
-    window.APP_BUILD_ID = "0.17.7-mxdecncl";
+    window.APP_BUILD_ID = "0.17.8-mxdeofdz";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2198,6 +2198,43 @@
       background: #1e1b4b !important; border-color: #facc15 !important;
       color: #fef08a !important;
     }
+    /* Global 16-Bit Pixel Art Emoji Sprites (Replaces Windows/Apple OS Emojis!) */
+    img.px-em {
+      display: inline-block;
+      width: 1.16em;
+      height: 1.16em;
+      vertical-align: -0.18em;
+      margin: 0 1px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    /* Floating Dynamic Joystick Placeholder Slot (Pins A & B buttons 100% fixed on the right!) */
+    .mjoy-slot {
+      width: 118px;
+      height: 118px;
+      flex: none;
+      position: relative;
+      pointer-events: none;
+    }
+    .mjoy-slot .mjoy-zone {
+      pointer-events: auto;
+      margin: 0 !important;
+    }
+    body.is-mobile-ui.mobile-portrait.home-zone-active .mjoy-slot {
+      width: 106px !important;
+      height: 106px !important;
+    }
+    body.is-mobile-ui.mobile-landscape .mjoy-slot {
+      width: 104px !important;
+      height: 104px !important;
+      margin-bottom: 18px !important;
+    }
+    body.is-mobile-ui.mobile-landscape .mh-ab-cluster {
+      margin-left: auto !important;
+    }
     /* Floating Dynamic Joystick (Left 1/4 Touch Zone on Mobile Landscape & Portrait!) */
     .mjoy-zone.floating-active {
       position: fixed !important;
@@ -3554,13 +3591,15 @@
     </div>
     <div id="home-dock-mobile-host" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()"></div>
     <div class="mh-pad-row">
-      <!-- 16-Bit Pixel Analog Joystick -->
-      <div class="mjoy-zone" id="mobile-joystick" aria-label="Joystick di chuyển">
-        <span class="mjoy-arr up">▲</span>
-        <span class="mjoy-arr down">▼</span>
-        <span class="mjoy-arr left">◀</span>
-        <span class="mjoy-arr right">▶</span>
-        <div class="mjoy-nub" id="mjoy-nub"></div>
+      <!-- 16-Bit Pixel Analog Joystick (Inside fixed slot so A & B never shift when floating!) -->
+      <div class="mjoy-slot">
+        <div class="mjoy-zone" id="mobile-joystick" aria-label="Joystick di chuyển">
+          <span class="mjoy-arr up no-px-emoji">▲</span>
+          <span class="mjoy-arr down no-px-emoji">▼</span>
+          <span class="mjoy-arr left no-px-emoji">◀</span>
+          <span class="mjoy-arr right no-px-emoji">▶</span>
+          <div class="mjoy-nub" id="mjoy-nub"></div>
+        </div>
       </div>
 
       <!-- Center Retro Handheld Pills (16-Bit Pixel Emote / Pose / Ping) -->
@@ -4603,18 +4642,2245 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.17.7-mxdecncl so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.17.8-mxdeofdz so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.17.7-mxdecncl"></script>
-<script src="./courses_data.js?v=0.17.7-mxdecncl"></script>
-<script src="./exam_bank.js?v=0.17.7-mxdecncl"></script>
-<script src="./member_db_guides.js?v=0.17.7-mxdecncl"></script>
-<script src="./code_previews.js?v=0.17.7-mxdecncl"></script>
-<script src="./changelog_data.js?v=0.17.7-mxdecncl"></script>
-<script src="./world_map_ui.js?v=0.17.7-mxdecncl"></script>
-<script src="./locate_files.js?v=0.17.7-mxdecncl"></script>
-<script src="./cloze_bank.js?v=0.17.7-mxdecncl"></script>
+<script src="./config.js?v=0.17.8-mxdeofdz"></script>
+<script src="./courses_data.js?v=0.17.8-mxdeofdz"></script>
+<script src="./exam_bank.js?v=0.17.8-mxdeofdz"></script>
+<script src="./member_db_guides.js?v=0.17.8-mxdeofdz"></script>
+<script src="./code_previews.js?v=0.17.8-mxdeofdz"></script>
+<script src="./changelog_data.js?v=0.17.8-mxdeofdz"></script>
+<script src="./world_map_ui.js?v=0.17.8-mxdeofdz"></script>
+<script src="./locate_files.js?v=0.17.8-mxdeofdz"></script>
+<script src="./cloze_bank.js?v=0.17.8-mxdeofdz"></script>
 <script>
+// =========================================================================
+// TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
+// Replaces ALL Windows / Apple / OS system emojis across the entire game
+// with crisp hand-crafted 12x12 16-bit Pixel Art sprites (zero blurry fonts!)
+// =========================================================================
+(function () {
+  'use strict';
+
+  // Rich 16-bit SNES/GBA Pixel Palette
+  const PAL = {
+    k: '#17152e', // dark pixel outline
+    w: '#f8fafc', // crisp white
+    s: '#cbd5e1', // light silver
+    d: '#475569', // dark slate
+    D: '#1e293b', // deep navy
+    y: '#facc15', // gold yellow
+    Y: '#fef08a', // bright highlight yellow
+    o: '#f97316', // vivid orange
+    O: '#fdba74', // soft peach-orange
+    r: '#ef4444', // vivid red
+    R: '#b91c1c', // deep crimson
+    g: '#22c55e', // vivid green
+    G: '#4ade80', // bright lime
+    e: '#15803d', // forest green
+    b: '#38bdf8', // sky blue
+    B: '#2563eb', // royal blue
+    u: '#1e3a8a', // deep blue
+    p: '#a855f7', // vivid purple
+    P: '#f472b6', // neon pink
+    m: '#db2777', // magenta
+    n: '#92400e', // wood brown
+    N: '#d97706', // amber brown
+    a: '#78350f', // dark bark
+    c: '#fde0c4', // warm skin / cream
+    C: '#e7b992', // shaded skin
+    t: '#14b8a6', // teal
+    T: '#5eead4', // bright aqua
+    l: '#e0f2fe', // ice blue
+    v: '#c084fc', // lavender
+    h: '#fef3c7'  // parchment cream
+  };
+
+  // 12x12 Hand-Crafted 16-Bit Pixel Art Icon Library
+  const SPRITES = {
+    sparkle: [
+      '.....Y......',
+      '.....y......',
+      '....Yyw.....',
+      '..y..y...Y..',
+      '.YywYyw.Yyw.',
+      '..y..y...Y..',
+      '....Yyw.....',
+      '.....y..y...',
+      '.....Y.Yyw..',
+      '........y...',
+      '..y.........',
+      '.Yyw........'
+    ],
+    house: [
+      '.....kk.....',
+      '....krrk....',
+      '...krRrrk...',
+      '..krRrrRrk..',
+      '.krRrrrrRrk.',
+      'krrrrrrrrrrk',
+      '.khwhhhhwhk.',
+      '.khbkhhkbhk.',
+      '.khhhnnnhhk.',
+      '.khhhnNnhhk.',
+      '.khhhnNnhhk.',
+      '.kkkkkkkkkk.'
+    ],
+    ferris: [
+      '....kkkk....',
+      '..kkPyyPkk..',
+      '.kPy.kk.yPk.',
+      '.ky.bkkb.yk.',
+      'kP.b.kk.b.Pk',
+      'ky.k.yy.k.yk',
+      'kP.b.kk.b.Pk',
+      '.ky.bkkb.yk.',
+      '.kPy.kk.yPk.',
+      '..kky..ykk..',
+      '..kk....kk..',
+      '.kkkk..kkkk.'
+    ],
+    target: [
+      '...kkkkkk...',
+      '..krrrrrrk..',
+      '.krwwwwwwrk.',
+      '.krwrrrrwrk.',
+      'krwrwwwwrwrk',
+      'krwrwrrwrwrk',
+      'krwrwrrwrwrk',
+      'krwrwwwwrwrk',
+      '.krwrrrrwrk.',
+      '.krwwwwwwrk.',
+      '..krrrrrrk..',
+      '...kkkkkk...'
+    ],
+    bolt: [
+      '......kkkk..',
+      '.....kYYyk..',
+      '....kYYyk...',
+      '...kYYyk....',
+      '..kYYYkkkk..',
+      '.kYYYYYyyk..',
+      '..kkkkYYk...',
+      '.....kYyk...',
+      '....kYyk....',
+      '...kYyk.....',
+      '..kYyk......',
+      '..kkk.......'
+    ],
+    check: [
+      '.kkkkkkkkkk.',
+      'kGGGGGGGGGGk',
+      'kGggggggggGk',
+      'kGggggggwGGk',
+      'kGgggggwwGGk',
+      'kGggwggwwGGk',
+      'kGgwwgwwgGGk',
+      'kGggwwwwgGGk',
+      'kGgggwwggGGk',
+      'kGggggggggGk',
+      'keeeeeeeeeek',
+      '.kkkkkkkkkk.'
+    ],
+    play: [
+      '..kk........',
+      '..kGk.......',
+      '..kGGk......',
+      '..kGGgk.....',
+      '..kGGggk....',
+      '..kGGgggk...',
+      '..kGGgggk...',
+      '..kGGggk....',
+      '..kGGgk.....',
+      '..kGGk......',
+      '..kGk.......',
+      '..kk........'
+    ],
+    back: [
+      '........kk..',
+      '.......kGk..',
+      '......kGGk..',
+      '.....kgGGk..',
+      '....kggGGk..',
+      '...kgggGGk..',
+      '...kgggGGk..',
+      '....kggGGk..',
+      '.....kgGGk..',
+      '......kGGk..',
+      '.......kGk..',
+      '........kk..'
+    ],
+    paw: [
+      '..kk....kk..',
+      '.kPPk..kPPk.',
+      '.kPPk..kPPk.',
+      'k.kk....kk.k',
+      'kPk.kkkk.kPk',
+      'kPkknNNnk.Pk',
+      '.k.kNNNNk.k.',
+      '..kNPPPNNk..',
+      '..kNPPPPNk..',
+      '..kNNNNNNk..',
+      '...kNNNNk...',
+      '....kkkk....'
+    ],
+    warn: [
+      '.....kk.....',
+      '....kYYk....',
+      '...kYyyYk...',
+      '...kYkkYk...',
+      '..kYykkYyk..',
+      '..kYykkYyk..',
+      '.kYyykkYyYk.',
+      '.kYyyyyyyYk.',
+      'kYyyykkYyyYk',
+      'kYyyykkYyyYk',
+      'kYYYYYYYYYYk',
+      'kkkkkkkkkkkk'
+    ],
+    cinema: [
+      '.kkkkkkkkkk.',
+      'kyykkwkyykk.',
+      'kkyykkwkyyk.',
+      'kkkkkkkkkkkk',
+      'kDDDDDDDDDDk',
+      'kDDwwwwwwDDk',
+      'kDDwrrrrwDDk',
+      'kDDwrrwwrDDk',
+      'kDDwrrrrwDDk',
+      'kDDwwwwwwDDk',
+      'kDDDDDDDDDDk',
+      '.kkkkkkkkkk.'
+    ],
+    sword: [
+      '.kk......kk.',
+      '.kwk....kwk.',
+      '..kwk..kwk..',
+      '...kwkkwk...',
+      '....kssk....',
+      '...kssssk...',
+      '..ksk..ksk..',
+      '.kyyk..kyyk.',
+      '.kyk....kyk.',
+      'knk......knk',
+      'kk........kk',
+      '............'
+    ],
+    trophy: [
+      '..kkkkkkkk..',
+      'kkYYYYYYYYkk',
+      'kykYyyYYykYk',
+      'kykYyyyyykYk',
+      '.kkYyyyyykk.',
+      '...kYyyyk...',
+      '....kYYk....',
+      '....kYYk....',
+      '...kYYYYk...',
+      '..knnNNnnk..',
+      '..kNNNNNNk..',
+      '..kkkkkkkk..'
+    ],
+    fire: [
+      '......kk....',
+      '.....koOk...',
+      '....koorok..',
+      '...korryork.',
+      '..krryYyrrk.',
+      '..kryYYYyrk.',
+      '.kryYYYYyrk.',
+      '.kryYwwYyrk.',
+      '.krryYYyrrk.',
+      '..krrryrrk..',
+      '...kRRRRk...',
+      '....kkkk....'
+    ],
+    city: [
+      '.....kkkk...',
+      '....kbbbbk..',
+      '.kkkkbYbbk..',
+      '.kddkbYbbkkk',
+      '.kdYkbbbbkdk',
+      '.kddkbYbbkYk',
+      '.kdYkbbbbkdk',
+      '.kddkbYbbkYk',
+      '.kdYkbbbbkdk',
+      '.kddkbbbBkdk',
+      '.kddkbbBBkdk',
+      'kkkkkkkkkkkk'
+    ],
+    lock: [
+      '...kkkkkk...',
+      '..ksskkssk..',
+      '..ksk..ksk..',
+      '..ksk..ksk..',
+      '.kkkkkkkkkk.',
+      '.kYYYYYYYYk.',
+      '.kYyyyyyyYk.',
+      '.kYyykkyyYk.',
+      '.kYyykkyyYk.',
+      '.kYyykkyyYk.',
+      '.kNNNNNNNNk.',
+      '.kkkkkkkkkk.'
+    ],
+    unlock: [
+      '.....kkkkk..',
+      '....ksskksk.',
+      '....ksk..kk.',
+      '....ksk.....',
+      '.kkkkkkkkkk.',
+      '.kGGGGGGGGk.',
+      '.kGggggggGk.',
+      '.kGggkkggGk.',
+      '.kGggkkggGk.',
+      '.kGggggggGk.',
+      '.keeeeeeeek.',
+      '.kkkkkkkkkk.'
+    ],
+    leaf: [
+      '......kkkkk.',
+      '....kkGGGGk.',
+      '...kGGgggGk.',
+      '..kGGgGggGk.',
+      '.kGGgGggGek.',
+      '.kGgGggGeek.',
+      '.kGGggGeeek.',
+      '..kggGeeek..',
+      '..keeeeek...',
+      '.knk..kk....',
+      'knk.........',
+      'kk..........'
+    ],
+    friends: [
+      '..kkk..kkk..',
+      '.kcck..kcck.',
+      '.kcck..kcck.',
+      '..kk.rr.kk..',
+      '.kkkrrrrkkk.',
+      'kGGk.rr.kbbk',
+      'kGGgk..kbbbk',
+      'kGGgk..kbbbk',
+      'kGGgk..kbbbk',
+      '.kddk..kddk.',
+      '.kddk..kddk.',
+      '.kkkk..kkkk.'
+    ],
+    coin: [
+      '...kkkkkk...',
+      '..kYYYYYYk..',
+      '.kYYyyyyYYk.',
+      '.kYyYwwYyYk.',
+      'kYyYwyywYyYk',
+      'kYyYwyywYyYk',
+      'kYyYwyywYyYk',
+      'kYyYwyywYyYk',
+      '.kYyYwwYyYk.',
+      '.kYYyyyyYYk.',
+      '..kNNNNNNk..',
+      '...kkkkkk...'
+    ],
+    chair: [
+      '..kk........',
+      '..kNk.......',
+      '..kNk.......',
+      '..kNk.......',
+      '..kNkkkkkk..',
+      '..kNNNNNNk..',
+      '..kNkkkkNk..',
+      '..kNk..kNk..',
+      '..kNk..kNk..',
+      '..kNk..kNk..',
+      '..kkk..kkk..',
+      '............'
+    ],
+    joystick: [
+      '....kkkk....',
+      '...krrrrk...',
+      '...krwrrk...',
+      '...krrrrk...',
+      '....kssk....',
+      '....kssk....',
+      '.kkkkkkkkkk.',
+      'kDDDDDDDDDDk',
+      'kDDddyyddDDk',
+      'kDDDDDDDDDDk',
+      '.kkkkkkkkkk.',
+      '............'
+    ],
+    door: [
+      '..kkkkkkkk..',
+      '..kNNNNNNk..',
+      '..kNnnnnNk..',
+      '..kNnNNnNk..',
+      '..kNnNNnNk..',
+      '..kNnnnnNk..',
+      '..kNnnnyNk..',
+      '..kNnnnnNk..',
+      '..kNnNNnNk..',
+      '..kNnNNnNk..',
+      '..kNnnnnNk..',
+      '..kkkkkkkk..'
+    ],
+    shield: [
+      '.kkkkkkkkkk.',
+      'kbbbbbbbbbbk',
+      'kbBBBBBBBBbk',
+      'kbBbbYYbbBbk',
+      'kbBbbYYbbBbk',
+      'kbBYYYYYYBbk',
+      '.kbBbYYbBbk.',
+      '.kbBbYYbBbk.',
+      '..kbBBBBbk..',
+      '...kbBBbk...',
+      '....kbbk....',
+      '.....kk.....'
+    ],
+    timer: [
+      '....kkkk....',
+      '....kssk....',
+      '..kkkkkkkk..',
+      '.ksswwwwssk.',
+      'kswwkwwwwwsk',
+      'kswwkwwwwwsk',
+      'kswwkkrrrsk.',
+      'kswwwwwwwwsk',
+      '.ksswwwwssk.',
+      '..kkkkkkkk..',
+      '............',
+      '............'
+    ],
+    popcorn: [
+      '...kk..kk...',
+      '..kYYkkYYk..',
+      '.kYwwYYwwYk.',
+      '.kYYYYYYYYk.',
+      '.kkkkkkkkkk.',
+      '.krwrrwrrwk.',
+      '..krwrrwrk..',
+      '..krwrrwrk..',
+      '..krwrrwrk..',
+      '...krwrrk...',
+      '...kkkkkk...',
+      '............'
+    ],
+    wheat: [
+      '.......kk...',
+      '......kYYk..',
+      '.....kYYyk..',
+      '....kYykYYk.',
+      '...kYykYyk..',
+      '..kYykYyk...',
+      '..kYkYyk....',
+      '...kYyk.....',
+      '...kNk......',
+      '..kNk.......',
+      '.kNk........',
+      '.kk.........'
+    ],
+    map: [
+      '....kkkk....',
+      '.kkkhhhkkkk.',
+      'khGGkhbkhGGk',
+      'khGGkbbkhGgk',
+      'khhGkbRkhGgk',
+      'khhGkbbkhggk',
+      'khGGkhbkhggk',
+      'khGGkhhkhGgk',
+      'khhhkhbkhGGk',
+      'kkkk.kk.kkkk',
+      '............',
+      '............'
+    ],
+    sprout: [
+      '............',
+      '..kkk..kkk..',
+      '.kGGGkkGGGk.',
+      '.kGggGGggGk.',
+      '..kggGGggk..',
+      '....kGGk....',
+      '.....kGk....',
+      '.....kGk....',
+      '..kkkkkkkk..',
+      '.knNNNNNNnk.',
+      '.knnnnnnnnk.',
+      '.kkkkkkkkkk.'
+    ],
+    eye: [
+      '............',
+      '............',
+      '...kkkkkk...',
+      '.kkwwwwwwkk.',
+      'kwwbbkkbbwwk',
+      'kwbbkwkkbbwk',
+      'kwbbkkkkbbwk',
+      'kwwbbbbbbwwk',
+      '.kkwwwwwwkk.',
+      '...kkkkkk...',
+      '............',
+      '............'
+    ],
+    heart: [
+      '............',
+      '.kkk....kkk.',
+      'krrrk..krrrk',
+      'krwrrkkrrrrk',
+      'krwrrrrrrrrk',
+      'krrrrrrrrrrk',
+      '.krrrrrrrrk.',
+      '..krrrrrrk..',
+      '...krrrrk...',
+      '....krrk....',
+      '.....kk.....',
+      '............'
+    ],
+    heart_green: [
+      '............',
+      '.kkk....kkk.',
+      'kGGGk..kGGGk',
+      'kGwGGkkGGGGk',
+      'kGwGGGGGGGGk',
+      'kGGGGGGGGGGk',
+      '.kGGGGGGGGk.',
+      '..kggggggk..',
+      '...kggggk...',
+      '....kggk....',
+      '.....kk.....',
+      '............'
+    ],
+    pin: [
+      '...kkkkkk...',
+      '..krrrrrrk..',
+      '.krrYYYYrrk.',
+      '.krrYwwYrrk.',
+      '.krrYYYYrrk.',
+      '..krrrrrrk..',
+      '...krrrrk...',
+      '....krrk....',
+      '.....kk.....',
+      '..kkkkkkkk..',
+      '.kbbbbbbbbk.',
+      '..kkkkkkkk..'
+    ],
+    crown: [
+      '............',
+      '............',
+      'k....kk....k',
+      'ky..kYYk..yk',
+      'kyykYYYYkyyk',
+      'kYYYYYYYYYYk',
+      'kYrYYbbYYrYk',
+      'kYYYYYYYYYYk',
+      'kNNNNNNNNNNk',
+      'kkkkkkkkkkkk',
+      '............',
+      '............'
+    ],
+    rocket: [
+      '.......kkkk.',
+      '......krrrk.',
+      '.....krrwwk.',
+      '....kwwbbwk.',
+      '...kwwbwbwk.',
+      '..krrwwwwk..',
+      '.krrkwwwk...',
+      '.kkk.krk....',
+      '..koykrrk...',
+      '.koYk.kkk...',
+      '.kYk........',
+      '.kk.........'
+    ],
+    coaster: [
+      '............',
+      '....kkkk....',
+      '..kkrrrrkk..',
+      '.krrwwwwrrk.',
+      '.krrrrrrrrk.',
+      'kkkkkkkkkkkk',
+      '..k..kk..k..',
+      '.k..k..k..k.',
+      'k..k....k..k',
+      'k.k......k.k',
+      'kk........kk',
+      '............'
+    ],
+    car: [
+      '............',
+      '............',
+      '...kkkkkk...',
+      '..krrbbbrk..',
+      '.krrbbbbbrk.',
+      'krrrrrrrrrrk',
+      'kYrrrrrrrrYk',
+      'krrrrrrrrrrk',
+      'kkDDkkkkDDkk',
+      '.kDsk..kDsk.',
+      '..kk....kk..',
+      '............'
+    ],
+    hourglass: [
+      '.kkkkkkkkkk.',
+      '.kNNNNNNNNk.',
+      '..klYYYYlk..',
+      '...klYYlk...',
+      '....kllk....',
+      '.....ky.....',
+      '....klYk....',
+      '...klYYlk...',
+      '..klYYYYlk..',
+      '.kNNNNNNNNk.',
+      '.kkkkkkkkkk.',
+      '............'
+    ],
+    duck: [
+      '......kkkk..',
+      '.....kwwwwk.',
+      '....kwwkwwoo',
+      '.....kwwwwk.',
+      '......kwwk..',
+      '..kkkkkwwk..',
+      '.kwwwwwwwwk.',
+      'kwwwwswwwwwk',
+      '.kbbbbbbbbk.',
+      '..kbbbbbbk..',
+      '............',
+      '............'
+    ],
+    boba: [
+      '......kk....',
+      '......kPk...',
+      '..kkkkkkkk..',
+      '..kddddddk..',
+      '..khhhhhhk..',
+      '..khNNNNhk..',
+      '..kNNNNNNk..',
+      '..kNkNNkNk..',
+      '..kNNkNNNk..',
+      '..kNkNNkNk..',
+      '...kkkkkk...',
+      '............'
+    ],
+    party: [
+      '......y..P..',
+      '....b..k..G.',
+      '.....kYYk...',
+      '....kYrrYk..',
+      '...kYyyrrYk.',
+      '..kYbbYyyk..',
+      '..kYyybbk...',
+      '.kYrrYyk....',
+      '.kYyyYk.....',
+      '.kYYk.......',
+      '.kkk........',
+      '............'
+    ],
+    gear: [
+      '....kkkk....',
+      '.kk.kssk.kk.',
+      'kssksssskssk',
+      '.kssssssssk.',
+      'kssskbbksssk',
+      'kssskbbksssk',
+      'kssskbbksssk',
+      'kssskbbksssk',
+      '.kssssssssk.',
+      'kssksssskssk',
+      '.kk.kssk.kk.',
+      '....kkkk....'
+    ],
+    book: [
+      '..kkkkkkkk..',
+      '.kBBBBBBBBk.',
+      '.kBbbbbbbBk.',
+      '.kBbbYYbbBk.',
+      '.kBbbbbbbBk.',
+      '.kBbbwwbbBk.',
+      '.kBbbbbbbBk.',
+      '.kBbbwwbbBk.',
+      '.kBbbbbbbBk.',
+      '.kBBBBBBBBk.',
+      '.kkkkkkkkkk.',
+      '.......krrk.'
+    ],
+    book_open: [
+      '............',
+      '.kkkk..kkkk.',
+      'khhhhkkhhhhk',
+      'khddhkkhddhk',
+      'khhhhkkhhhhk',
+      'khddhkkhddhk',
+      'khhhhkkhhhhk',
+      'khddhkkhddhk',
+      'khhhhkkhhhhk',
+      'kBBBBkkBBBBk',
+      '.kkkkkkkkkk.',
+      '............'
+    ],
+    sofa: [
+      '............',
+      '............',
+      '..kkkkkkkk..',
+      '.kppppppppk.',
+      'kkpvvvvvvpkk',
+      'kpkvvvvvvkpk',
+      'kpkppppppkpk',
+      'kppppppppppk',
+      'kkkkkkkkkkkk',
+      '.knk....knk.',
+      '.kkk....kkk.',
+      '............'
+    ],
+    laptop: [
+      '............',
+      '..kkkkkkkk..',
+      '..kDDDDDDk..',
+      '..kDbbbbDk..',
+      '..kDbYYbDk..',
+      '..kDbGGbDk..',
+      '..kDbbbbDk..',
+      '..kDDDDDDk..',
+      '.kkkkkkkkkk.',
+      'kssssssssssk',
+      'kssddddddssk',
+      'kkkkkkkkkkkk'
+    ],
+    search: [
+      '...kkkkk....',
+      '..kbbbbbk...',
+      '.kbwllbbbk..',
+      '.kbllbbbbk..',
+      '.kbbbbbbbk..',
+      '..kbbbbbk...',
+      '...kkkkkkk..',
+      '.......knnk.',
+      '........knnk',
+      '.........knk',
+      '..........kk',
+      '............'
+    ],
+    skate: [
+      '............',
+      '............',
+      '............',
+      '.kkkkkkkkkk.',
+      'kbbbbYYbbbbk',
+      'kbbYYYYYYbbk',
+      '.kkkkkkkkkk.',
+      '..krrk.krrk.',
+      '..krrk.krrk.',
+      '...kk...kk..',
+      '............',
+      '............'
+    ],
+    puzzle: [
+      '....kkkk....',
+      '....kGGk....',
+      '.kkkkkkkkkk.',
+      '.kGGGGGGGGk.',
+      '.kGGggggGGkk',
+      '.kGGggggGGgk',
+      '.kGGggggGGgk',
+      '.kGGggggGGkk',
+      '.kGGGGGGGGk.',
+      '.kkkkkkkkkk.',
+      '............',
+      '............'
+    ],
+    dragon: [
+      '..kk....kk..',
+      '.krrk..krrk.',
+      '.krrrrrrrrk.',
+      'krrYrrrrYrrk',
+      'krrrrrrrrrrk',
+      '.krkrrrrkrk.',
+      '..krrrrrrk..',
+      '.krrrrrrrrk.',
+      'krryyyyyyrrk',
+      '.krrrrrrrrk.',
+      '..kk....kk..',
+      '............'
+    ],
+    hoe: [
+      '....kkkkkk..',
+      '...kssssssk.',
+      '..ksskksssk.',
+      '..kkk..knk..',
+      '.......knk..',
+      '......knk...',
+      '.....knk....',
+      '....knk.....',
+      '...knk......',
+      '..knk.......',
+      '.knk........',
+      '.kk.........'
+    ],
+    cross: [
+      '.kkkkkkkkkk.',
+      'krrrrrrrrrrk',
+      'krwrrrrrrwrk',
+      'krrwrrrrwrrk',
+      'krrrwrrwrrrk',
+      'krrrrwwrrrrk',
+      'krrrrwwrrrrk',
+      'krrrwrrwrrrk',
+      'krrwrrrrwrrk',
+      'krwrrrrrrwrk',
+      'kRRRRRRRRRRk',
+      '.kkkkkkkkkk.'
+    ],
+    refresh: [
+      '....kkkk....',
+      '..kkbbbbkk..',
+      '.kbbk..kbbk.',
+      '.kbk....kbkk',
+      'kbbk....kbbk',
+      'kbbk.....kk.',
+      '.kk.....kbbk',
+      'kbbk....kbbk',
+      'kkbk....kbk.',
+      '.kbbk..kbbk.',
+      '..kkbbbbkk..',
+      '....kkkk....'
+    ],
+    gift: [
+      '..kkk..kkk..',
+      '.kYYykkyYYk.',
+      '..kkkYYkkk..',
+      '.kkkkkkkkkk.',
+      '.krrrYYrrrk.',
+      '.krrrYYrrrk.',
+      '.kYYYYYYYYk.',
+      '.krrrYYrrrk.',
+      '.krrrYYrrrk.',
+      '.krrrYYrrrk.',
+      '.kkkkkkkkkk.',
+      '............'
+    ],
+    bell: [
+      '.....kk.....',
+      '....kYYk....',
+      '...kYYYYk...',
+      '..kYYyyYYk..',
+      '..kYyyyyYk..',
+      '..kYyyyyYk..',
+      '.kYyyyyyyYk.',
+      '.kYYYYYYYYk.',
+      'kNNNNNNNNNNk',
+      'kkkkkkkkkkkk',
+      '....kYYk....',
+      '.....kk.....'
+    ],
+    banhmi: [
+      '............',
+      '............',
+      '...kkkkkk...',
+      '..kNNNNNNk..',
+      '.kNNyNNyNNk.',
+      'kNNNyNNyNNNk',
+      'kNNNNyNNNNNk',
+      'kNnNNNNNNnNk',
+      '.knnnnnnnnk.',
+      '..kkkkkkkk..',
+      '............',
+      '............'
+    ],
+    palette: [
+      '...kkkkkk...',
+      '..khhhhhhk..',
+      '.khrrhhbbhk.',
+      'khhrrhhbbhhk',
+      'khhhhhhGGhhk',
+      'khYYhhhGGhhk',
+      'khYYhhhhhhhk',
+      '.khhhhkkhhk.',
+      '.khhPPk.khk.',
+      '..khhhkkk...',
+      '...kkkk.....',
+      '............'
+    ],
+    boom: [
+      '..k..k..k...',
+      '.kykkykkyk..',
+      '..kYYYYYk...',
+      'kkYorrrYkk..',
+      '.kYoYYYork..',
+      'kYoYwwwYoYk.',
+      '.kYoYYYork..',
+      'kkYorrrYkk..',
+      '..kYYYYYk...',
+      '.kykkykkyk..',
+      '..k..k..k...',
+      '............'
+    ],
+    ghost: [
+      '...kkkkkk...',
+      '..kwwwwwwk..',
+      '.kwwwwwwwwk.',
+      '.kwwkwwkwwk.',
+      '.kwwkwwkwwk.',
+      '.kwwwwwwwwk.',
+      '.kwwwwwwwwk.',
+      '.kwwwwwwwwk.',
+      '.kwwswwswwk.',
+      '.kwwkwwkwwk.',
+      '.ksk.kk.ksk.',
+      '..k......k..'
+    ],
+    fist: [
+      '............',
+      '..kkkkkkkk..',
+      '.kcckcckcck.',
+      '.kcckcckcck.',
+      '.kcccccccck.',
+      'kcckcccccck.',
+      'kcckcccccck.',
+      '.kcccccccck.',
+      '..kCCCCCCk..',
+      '...kkkkkk...',
+      '............',
+      '............'
+    ],
+    hand: [
+      '...kk.kk....',
+      '..kcckcck...',
+      '.kkcckcckk..',
+      'kcckcckccck.',
+      'kcckcckccck.',
+      '.kcccccccck.',
+      '.kcccccccck.',
+      '..kCCCCCCk..',
+      '..kCCCCCCk...',
+      '...kkkkkk...',
+      '............',
+      '............'
+    ],
+    poop: [
+      '.....kk.....',
+      '....knnk....',
+      '...knNNnk...',
+      '..knnnnnnk..',
+      '.knNnNNnNnk.',
+      '.knkwkkwknk.',
+      'knnkwwwwknnk',
+      'knnnnnnnnnnk',
+      'kaaaaaaaaaak',
+      '.kkkkkkkkkk.',
+      '............',
+      '............'
+    ],
+    bag: [
+      '....kkkk....',
+      '...kaaaak...',
+      '..kkkkkkkk..',
+      '.kNNNNNNNNk.',
+      '.kNyyyyyyNk.',
+      'kNkNNNNNNkNk',
+      'kNkNnYYnNkNk',
+      'kNkNnnnnNkNk',
+      'kNkNnnnnNkNk',
+      '.kNNNNNNNNk.',
+      '..kkkkkkkk..',
+      '............'
+    ],
+    gamepad: [
+      '............',
+      '............',
+      '..kkkkkkkk..',
+      '.kddddddddk.',
+      'kddwddddrdk.',
+      'kdwwwddbdgdk',
+      'kddwddddydk.',
+      'kddddddddddk',
+      'kdddkkkddddk',
+      '.kkk....kkk.',
+      '............',
+      '............'
+    ],
+    compass: [
+      '...kkkkkk...',
+      '..kYYYYYYk..',
+      '.kYwwwwwwYk.',
+      '.kYwwwrrwYk.',
+      'kYwwwrrrwwYk',
+      'kYwwrrbbwwYk',
+      'kYwwbbbwwwYk',
+      'kYwwbbwwwwYk',
+      '.kYwwwwwwYk.',
+      '.kYwwwwwwYk.',
+      '..kYYYYYYk..',
+      '...kkkkkk...'
+    ],
+    ball: [
+      '...kkkkkk...',
+      '..kooooook..',
+      '.koookooook.',
+      '.kookoookok.',
+      'kookooookook',
+      'kkkkkkkkkkkk',
+      'kookooookook',
+      '.kookoookok.',
+      '.koookooook.',
+      '..kooooook..',
+      '...kkkkkk...',
+      '............'
+    ],
+    flag: [
+      '..kk........',
+      '..kskkkkkkk.',
+      '..kswwkkwwk.',
+      '..kskkwwkkk.',
+      '..kswwkkwwk.',
+      '..kskkwwkkk.',
+      '..kskkkkkkk.',
+      '..ksk.......',
+      '..ksk.......',
+      '..ksk.......',
+      '.kkkkk......',
+      '............'
+    ],
+    chat: [
+      '............',
+      '.kkkkkkkkkk.',
+      'kGGGGGGGGGGk',
+      'kGwwwwwwwwGk',
+      'kGwwkwwkwwGk',
+      'kGwwwwwwwwGk',
+      'kGwwwwwwwwGk',
+      'kGGGGGGGGGGk',
+      '.kkkGGGkkkk.',
+      '...kGGk.....',
+      '...kGk......',
+      '...kk.......'
+    ],
+    globe: [
+      '...kkkkkk...',
+      '..kbbGGbbk..',
+      '.kbGGGbbbbk.',
+      '.kbGGbbbGGk.',
+      'kbbbGbbbbGGk',
+      'kbbbbbbbGGGk',
+      'kbbGGbbbbGGk',
+      'kbbGGGbbbbbk',
+      '.kbGGbbbbbk.',
+      '.kbbbbGGbbk.',
+      '..kbbbbbbk..',
+      '...kkkkkk...'
+    ],
+    steps: [
+      '..kkk.......',
+      '.kccck......',
+      '.kccck......',
+      '..kck...kkk.',
+      '..kkk..kccck',
+      '.......kccck',
+      '..kkk...kck.',
+      '.kccck..kkk.',
+      '.kccck......',
+      '..kck.......',
+      '..kkk.......',
+      '............'
+    ],
+    dance: [
+      '....kkkk....',
+      '....kcck....',
+      '.kk.kcck.kk.',
+      'kcckppppkcck',
+      '.kk.pppp.kk.',
+      '....kppk....',
+      '...kppppk...',
+      '..kppkkppk..',
+      '..kdk..kdk..',
+      '.kdk....kdk.',
+      '.kk......kk.',
+      '............'
+    ],
+    chess: [
+      '....kkkk....',
+      '...kYYYYk...',
+      '....kYYk....',
+      '...kwwwwk...',
+      '..kwwwwwwk..',
+      '...kwwwwk...',
+      '...kwwwwk...',
+      '..kwwwwwwk..',
+      '..kssssssk..',
+      '.kssssssssk.',
+      '.kkkkkkkkkk.',
+      '............'
+    ],
+    camera: [
+      '............',
+      '....kkkk....',
+      '.kkksssskkk.',
+      'kDDDDDDDDDDk',
+      'kDDdkkkkDDYk',
+      'kDDkbbbbkDDk',
+      'kDDkbwbbkDDk',
+      'kDDkbbbbkDDk',
+      'kDDdkkkkDDDk',
+      'kDDDDDDDDDDk',
+      '.kkkkkkkkkk.',
+      '............'
+    ],
+    robot: [
+      '.....kk.....',
+      '.....ky.....',
+      '..kkkkkkkk..',
+      '.kssssssssk.',
+      '.ksbksbksbk.',
+      '.kssssssssk.',
+      '.ksddddddsk.',
+      '..kkkkkkkk..',
+      '.kssbbbbssk.',
+      '.kssbbbbssk.',
+      '..kkk..kkk..',
+      '............'
+    ],
+    hammer: [
+      '..kkkkkkkk..',
+      '.kssssssssk.',
+      '.kssddddssk.',
+      '..kkkknkkk..',
+      '.....knk....',
+      '.....knk....',
+      '.....knk....',
+      '.....knk....',
+      '.....knk....',
+      '.....knk....',
+      '.....kkk....',
+      '............'
+    ],
+    drop: [
+      '.....kk.....',
+      '....kbbk....',
+      '...kbbbbk...',
+      '..kbwbbbbk..',
+      '..kbwbbbbk..',
+      '.kbbwbbbbbk.',
+      '.kbbbbbbbbk.',
+      '.kbbbbbbbbk.',
+      '..kBBBBBBk..',
+      '...kBBBBk...',
+      '....kkkk....',
+      '............'
+    ],
+    phone: [
+      '...kkkkkk...',
+      '..kDDDDDDk..',
+      '..kDbbbbDk..',
+      '..kDbwwbDk..',
+      '..kDbbbbDk..',
+      '..kDbbbbDk..',
+      '..kDbbbbDk..',
+      '..kDbbbbDk..',
+      '..kDDDDDDk..',
+      '..kDDwwDDk..',
+      '..kkkkkkkk..',
+      '............'
+    ],
+    tag: [
+      '.....kkkkkk.',
+      '....kYYYYYk.',
+      '...kYYyykYk.',
+      '..kYYyyyyYk.',
+      '.kYYyyyyYk..',
+      'kYYyyyyYk...',
+      'kYyyyyYk....',
+      '.kYyyYk.....',
+      '..kYYk......',
+      '...kk.......',
+      '............',
+      '............'
+    ],
+    calendar: [
+      '..kk....kk..',
+      '.kkkkkkkkkk.',
+      '.krrrrrrrrk.',
+      '.kkkkkkkkkk.',
+      '.kwwwwwwwwk.',
+      '.kwdkwdwdkw.',
+      '.kwwwwwwwwk.',
+      '.kwdkwrwdkw.',
+      '.kwwwwwwwwk.',
+      '.kssssssssk.',
+      '.kkkkkkkkkk.',
+      '............'
+    ],
+    clipboard: [
+      '...kkkkkk...',
+      '..kkNNNNkk..',
+      '.kNNkkkkNNk.',
+      '.kNwwwwwwNk.',
+      '.kNwddddwNk.',
+      '.kNwwwwwwNk.',
+      '.kNwddddwNk.',
+      '.kNwwwwwwNk.',
+      '.kNwddddwNk.',
+      '.kNNNNNNNNk.',
+      '.kkkkkkkkkk.',
+      '............'
+    ],
+    medal: [
+      '..kk....kk..',
+      '.krrk..kBBk.',
+      '..krrkkBBk..',
+      '...kkkkkk...',
+      '..kYYYYYYk..',
+      '.kYYywwyYYk.',
+      '.kYyYwwYyYk.',
+      '.kYYyyyyYYk.',
+      '..kYYYYYYk..',
+      '...kkkkkk...',
+      '............',
+      '............'
+    ],
+    money: [
+      '...kkkkkk...',
+      '....kYYk....',
+      '...kNNNNk...',
+      '..kNNyyNNk..',
+      '.kNNyYYyNNk.',
+      '.kNNyYYyNNk.',
+      '.kNNyyyyNNk.',
+      '.kNNNNNNNNk.',
+      '..kNNNNNNk..',
+      '...kkkkkk...',
+      '............',
+      '............'
+    ],
+    cloud: [
+      '............',
+      '............',
+      '....kkkk....',
+      '...kwwwwk...',
+      '.kkwwwwwwkk.',
+      'kwwwwwwwwwwk',
+      'kwwwwwwwwwwk',
+      'ksswwwwwwssk',
+      '.kkkkkkkkkk.',
+      '............',
+      '............',
+      '............'
+    ],
+    bulb: [
+      '...kkkkkk...',
+      '..kYYYYYYk..',
+      '.kYYwwwwYYk.',
+      '.kYwwYYwwYk.',
+      '.kYYYYYYYYk.',
+      '..kYYYYYYk..',
+      '...kYYYYk...',
+      '...kssssk...',
+      '...kddddk...',
+      '....kkkk....',
+      '............',
+      '............'
+    ],
+    sun: [
+      '.....y......',
+      '.y..kkk..y..',
+      '..kkYYYkk...',
+      '..kYYYYYk...',
+      'ykYYYwYYYky.',
+      '..kYYYYYk...',
+      '..kYYYYYk...',
+      '..kkYYYkk...',
+      '.y..kkk..y..',
+      '.....y......',
+      '............',
+      '............'
+    ],
+    moon: [
+      '....kkkk....',
+      '..kkYYYYk...',
+      '.kYYYkkk....',
+      '.kYYk.......',
+      'kYYYk.......',
+      'kYYYk.......',
+      'kYYYk.......',
+      '.kYYk.......',
+      '.kYYYkkk....',
+      '..kkYYYYk...',
+      '....kkkk....',
+      '............'
+    ],
+    speaker: [
+      '.....kk.....',
+      '....kssk.b..',
+      '..kksssk..b.',
+      '.ksssssk.b.b',
+      '.ksssssk.b.b',
+      '.ksssssk.b.b',
+      '.ksssssk.b.b',
+      '..kksssk..b.',
+      '....kssk.b..',
+      '.....kk.....',
+      '............',
+      '............'
+    ],
+    mute: [
+      '.....kk.....',
+      '....kssk.r.r',
+      '..kksssk..r.',
+      '.ksssssk.r.r',
+      '.ksssssk....',
+      '.ksssssk....',
+      '..kksssk....',
+      '....kssk....',
+      '.....kk.....',
+      '............',
+      '............',
+      '............'
+    ],
+    scroll: [
+      '..kkkkkkkk..',
+      '.khhhhhhhhk.',
+      '.khhddddhhk.',
+      '..khhhhhhk..',
+      '..khddddhk..',
+      '..khhhhhhk..',
+      '..khddddhk..',
+      '..khhhhhhk..',
+      '.khhhhhhhhk.',
+      '.kNNNNNNNNk.',
+      '..kkkkkkkk..',
+      '............'
+    ],
+    smile: [
+      '...kkkkkk...',
+      '..kYYYYYYk..',
+      '.kYYYYYYYYk.',
+      '.kYYkYYkYYk.',
+      'kYYYkYYkYYYk',
+      'kYYYYYYYYYYk',
+      'kYYkYYYYkYYk',
+      'kYYYkkkkYYYk',
+      '.kYYYYYYYYk.',
+      '.kYYyyyyYYk.',
+      '..kYYYYYYk..',
+      '...kkkkkk...'
+    ],
+    laugh: [
+      '...kkkkkk...',
+      '..kYYYYYYk..',
+      '.kYYYYYYYYk.',
+      '.kYkYYYYkYk.',
+      'kbbYYYYYYbbk',
+      'kYYkkkkkkYYk',
+      'kYYkwwwwkYYk',
+      'kYYYkrrkYYYk',
+      '.kYYYYYYYYk.',
+      '.kYYyyyyYYk.',
+      '..kYYYYYYk..',
+      '...kkkkkk...'
+    ],
+    loveface: [
+      '...kkkkkk...',
+      '..kYYYYYYk..',
+      '.kYYYYYYYYk.',
+      '.krrkYYkrrk.',
+      'krrrYYYYrrrk',
+      'kYrYYYYYYrYk',
+      'kYYkYYYYkYYk',
+      'kYYYkkkkYYYk',
+      '.kYYYYYYYYk.',
+      '..kYYYYYYk..',
+      '...kkkkkk...',
+      '............'
+    ],
+    sleep: [
+      '............',
+      '.kkkk.......',
+      '...k........',
+      '..k.........',
+      '.kkkk..kkk..',
+      '........k...',
+      '.......k....',
+      '......kkk...',
+      '...kkk......',
+      '....k.......',
+      '...kkk......',
+      '............'
+    ],
+    disco: [
+      '.....kk.....',
+      '...kkkkkk...',
+      '..kpwbbpwk..',
+      '.kwbPwwbPwk.',
+      '.kbbwPPwbbk.',
+      '.kpwbbbbpwk.',
+      '.kwPwwbbPwk.',
+      '..kbbpwbbk..',
+      '...kkkkkk...',
+      '............',
+      '............',
+      '............'
+    ],
+    box: [
+      '............',
+      '.kkkkkkkkkk.',
+      'kNNNNNNNNNNk',
+      'kNnnnnnnnnNk',
+      'kNNNNyyNNNNk',
+      'kNnnnyynnnNk',
+      'kNnnnnnnnnNk',
+      'kNnnnnnnnnNk',
+      'kNNNNNNNNNNk',
+      '.kkkkkkkkkk.',
+      '............',
+      '............'
+    ],
+    music: [
+      '....kkkkkkk.',
+      '....kpppppk.',
+      '....kpk..pk.',
+      '....kpk..pk.',
+      '....kpk..pk.',
+      '....kpk.kpk.',
+      '..kkkpk.kPk.',
+      '.kPPPpk.kPk.',
+      '.kPPPpk..kk.',
+      '..kkkk......',
+      '............',
+      '............'
+    ],
+    orb_green: [
+      '...kkkkkk...',
+      '..kGGGGGGk..',
+      '.kGGwGGGGGG.',
+      '.kGwGGGGGGk.',
+      'kGGGGggggGGk',
+      'kGGGGggggGGk',
+      '.kGGggggGGk.',
+      '.kGggggggGk.',
+      '..keeeeeek..',
+      '...kkkkkk...',
+      '............',
+      '............'
+    ],
+    orb_red: [
+      '...kkkkkk...',
+      '..krrrrrrk..',
+      '.krrwrrrrrk.',
+      '.krwrrrrrrk.',
+      'krrrrrrrrrrk',
+      'krrrrrrrrrrk',
+      '.krrRRRRrrk.',
+      '.krRRRRRRrk.',
+      '..kRRRRRRk..',
+      '...kkkkkk...',
+      '............',
+      '............'
+    ],
+    orb_blue: [
+      '...kkkkkk...',
+      '..kbbbbbbk..',
+      '.kbbwbbbbbk.',
+      '.kbwbbbbbbk.',
+      'kbbbbBBBBbbk',
+      'kbbbbBBBBbbk',
+      '.kbbBBBBbbk.',
+      '.kbBBBBBBbk.',
+      '..kBBBBBBk..',
+      '...kkkkkk...',
+      '............',
+      '............'
+    ],
+    star: [
+      '.....kk.....',
+      '....kYYk....',
+      '....kYYk....',
+      'kkkkYYYYkkkk',
+      'kYYYYYYYYYYk',
+      '.kYYYYYYYYk.',
+      '..kYYYYYYk..',
+      '..kYYYYYYk..',
+      '.kYYYkkYYYk.',
+      '.kYYk..kYYk.',
+      '.kkk....kkk.',
+      '............'
+    ],
+    user: [
+      '....kkkk....',
+      '...kcccck...',
+      '...kcccck...',
+      '...kcccck...',
+      '....kkkk....',
+      '..kkkkkkkk..',
+      '.kbbbbbbbbk.',
+      '.kbbbbbbbbk.',
+      '.kbbbbbbbbk.',
+      '.kbbbbbbbbk.',
+      '..kkkkkkkk..',
+      '............'
+    ],
+    key: [
+      '..kkkk......',
+      '.kYYYYk.....',
+      '.kYkkYk.....',
+      '.kYYYYkkkkk.',
+      '..kkkkYYYYYk',
+      '.......kYkYk',
+      '.......kkk.k',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............'
+    ],
+    flower: [
+      '....kkkk....',
+      '...kPPPPk...',
+      '.kkPPYYPPkk.',
+      'kPPPYYYYPPPk',
+      'kPPPYYYYPPPk',
+      '.kkPPYYPPkk.',
+      '...kPPPPk...',
+      '....kGGk....',
+      '.....kGk....',
+      '....kGGk....',
+      '.....kk.....',
+      '............'
+    ],
+    fish: [
+      '............',
+      '............',
+      '....kkkk....',
+      '..kkbbbbkk..',
+      'kkbbbbbbbbk.',
+      'kbbbbbkbwbbk',
+      'kbbbbbbbbbbk',
+      'kkbbbbbbbbk.',
+      '..kkbbbbkk..',
+      '....kkkk....',
+      '............',
+      '............'
+    ],
+    tree: [
+      '....kkkk....',
+      '...kGGGGk...',
+      '..kGGggGGk..',
+      '.kGGggggGGk.',
+      '.kGggggggGk.',
+      '.kgggeegggk.',
+      '..kkeeeekk..',
+      '....knnk....',
+      '....knnk....',
+      '....knnk....',
+      '...kkkkkk...',
+      '............'
+    ],
+    cat: [
+      '.kk......kk.',
+      '.kOk....kOk.',
+      '.kOOk..kOOk.',
+      '.kOOOOOOOOk.',
+      '.kOOkOOkOOk.',
+      '.kOOOPPOOOk.',
+      '.kOOOOOOOOOk',
+      '..kOOOOOOk..',
+      '..kOwwwwOk..',
+      '...kkkkkk...',
+      '............',
+      '............'
+    ],
+    dog: [
+      '.kk......kk.',
+      'kNNk....kNNk',
+      'kNNkkkkkkNNk',
+      'kNkcNNNNckNk',
+      'kNNkNNNNkNNk',
+      '.kkNNkkNNkk.',
+      '..kNNPPNNk..',
+      '..kNNNNNNk..',
+      '...kkkkkk...',
+      '............',
+      '............',
+      '............'
+    ],
+    bird: [
+      '....kkkk....',
+      '...kbbbbk...',
+      '..kbbkbwbyy.',
+      '..kbbbbbbk..',
+      '.kbbbbbbbbk.',
+      'kbbGGGGbbbbk',
+      '.kbbbbbbbbk.',
+      '..kkbbbbkk..',
+      '....kyky....',
+      '............',
+      '............',
+      '............'
+    ],
+    bomb: [
+      '.......kYk..',
+      '......kyk...',
+      '....kkkk....',
+      '...kDDDDk...',
+      '..kDDwwDDk..',
+      '.kDDwDDDDDk.',
+      '.kDDDDDDDDk.',
+      '.kDDDDDDDDk.',
+      '..kDDDDDDk..',
+      '...kkkkkk...',
+      '............',
+      '............'
+    ],
+    question: [
+      '...kkkkkk...',
+      '..kbbbbbbk..',
+      '.kbbk..kbbk.',
+      '.kkk...kbbk.',
+      '......kbbk..',
+      '.....kbbk...',
+      '.....kbbk...',
+      '.....kkkk...',
+      '............',
+      '.....kYYk...',
+      '.....kYYk...',
+      '......kk....'
+    ],
+    forbid: [
+      '...kkkkkk...',
+      '..krrrrrrk..',
+      '.krrk..krrk.',
+      '.krkrr..krk.',
+      'krk..rr..krk',
+      'krk...rr.krk',
+      '.krk...rrrk.',
+      '.krrk..krrk.',
+      '..krrrrrrk..',
+      '...kkkkkk...',
+      '............',
+      '............'
+    ],
+    plus: [
+      '....kkkk....',
+      '....kGGk....',
+      '....kGGk....',
+      '.kkkkGGkkkk.',
+      '.kGGGGGGGGk.',
+      '.kGGGGGGGGk.',
+      '.kkkkGGkkkk.',
+      '....kGGk....',
+      '....kGGk....',
+      '....kkkk....',
+      '............',
+      '............'
+    ],
+    save: [
+      '.kkkkkkkkkk.',
+      'kBBBBBBBBBBk',
+      'kBkkwwwwkkBk',
+      'kBkkwwwwkkBk',
+      'kBBBBBBBBBBk',
+      'kBBssssssBBk',
+      'kBBsddddsBBk',
+      'kBBsddddsBBk',
+      'kBBssssssBBk',
+      'kBBBBBBBBBBk',
+      '.kkkkkkkkkk.',
+      '............'
+    ],
+    trash: [
+      '....kkkk....',
+      '.kkkkkkkkkk.',
+      '.kssssssssk.',
+      '..kkkkkkkk..',
+      '..kssddssk..',
+      '..kssddssk..',
+      '..kssddssk..',
+      '..kssddssk..',
+      '..kssssssk..',
+      '...kkkkkk...',
+      '............',
+      '............'
+    ],
+    rain: [
+      '...kkkkkk...',
+      '..kssssssk..',
+      '.kssssssssk.',
+      '.kddddddddk.',
+      '..kkkkkkkk..',
+      '..b..b..b...',
+      '.b..b..b....',
+      '...b..b..b..',
+      '..b..b..b...',
+      '............',
+      '............',
+      '............'
+    ],
+    snow: [
+      '.....kk.....',
+      '..k..ll..k..',
+      '...kllllk...',
+      '.kllllllllk.',
+      '...kllllk...',
+      '..k..ll..k..',
+      '.....kk.....',
+      '............',
+      '............',
+      '............',
+      '............',
+      '............'
+    ],
+    chart: [
+      '.k..........',
+      '.k......kk..',
+      '.k..kk..kGk.',
+      '.k..kbk.kGk.',
+      '.k..kbk.kGk.',
+      '.k.k.bk.kGk.',
+      '.kkrkbk.kGk.',
+      '.kkrkbk.kGk.',
+      '.kkrkbk.kGk.',
+      '.kkkkkkkkkk.',
+      '............',
+      '............'
+    ],
+    bed: [
+      '............',
+      '............',
+      '.kk.........',
+      '.knk..kkkk..',
+      '.knkwwrrrrk.',
+      '.knrrrrrrrrk',
+      '.knrrrrrrrrk',
+      '.knnnnnnnnnk',
+      '.knk.....knk',
+      '.kkk.....kkk',
+      '............',
+      '............'
+    ],
+    tv: [
+      '..k......k..',
+      '...k....k...',
+      '.kkkkkkkkkk.',
+      'kDDDDDDDDDDk',
+      'kDbbbbbbDrDk',
+      'kDbwbbbbDGDk',
+      'kDbbbbbbDYDk',
+      'kDDDDDDDDDDk',
+      '.kkkkkkkkkk.',
+      '...kk..kk...',
+      '............',
+      '............'
+    ],
+    piano: [
+      '.kkkkkkkkkk.',
+      'kDDDDDDDDDDk',
+      'kwwwwwwwwwwk',
+      'kwkwkwkwkwkw',
+      'kwkwkwkwkwkw',
+      'kwwwwwwwwwwk',
+      'kwwwwwwwwwwk',
+      'kkkkkkkkkkkk',
+      '.knk....knk.',
+      '.kkk....kkk.',
+      '............',
+      '............'
+    ],
+    coffee: [
+      '...s..s.....',
+      '....s..s....',
+      '.kkkkkkkk...',
+      '.kwwwwwwkk..',
+      '.kwNNNNwkwk.',
+      '.kwNNNNwkwk.',
+      '.kwNNNNwkk..',
+      '.kwwwwwwk...',
+      '..kkkkkk....',
+      '.kssssssk...',
+      '..kkkkkk....',
+      '............'
+    ],
+    mic: [
+      '....kkkk....',
+      '...kssssk...',
+      '...ksddsk...',
+      '...kssssk...',
+      '...ksddsk...',
+      '..k.kkkk.k..',
+      '..kk....kk..',
+      '....kssk....',
+      '....kssk....',
+      '..kkkkkkkk..',
+      '............',
+      '............'
+    ],
+    headphone: [
+      '...kkkkkk...',
+      '..kddddddk..',
+      '.kdk....kdk.',
+      '.kdk....kdk.',
+      'kbbk....kbbk',
+      'kbbk....kbbk',
+      'kbbk....kbbk',
+      'kbbk....kbbk',
+      '.kk......kk.',
+      '............',
+      '............',
+      '............'
+    ],
+    vortex: [
+      '...kkkkkk...',
+      '..kppppppk..',
+      '.kppbbbbppk.',
+      '.kpbbTTbbpk.',
+      'kppbTwwTbppk',
+      'kppbTwwTbppk',
+      '.kpbbTTbbpk.',
+      '.kppbbbbppk.',
+      '..kppppppk..',
+      '...kkkkkk...',
+      '............',
+      '............'
+    ],
+    cart: [
+      'k...........',
+      '.kk.........',
+      '..kkkkkkkkk.',
+      '..ksssssssk.',
+      '..ksbbbbssk.',
+      '...ksssssk..',
+      '...kkkkkkk..',
+      '...kdk.kdk..',
+      '....k...k...',
+      '............',
+      '............',
+      '............'
+    ],
+    dice: [
+      '.kkkkkkkkkk.',
+      'kwwwwwwwwwwk',
+      'kwwkwwwwkwwk',
+      'kwwwwwwwwwwk',
+      'kwwwwkkwwwwk',
+      'kwwwwkkwwwwk',
+      'kwwwwwwwwwwk',
+      'kwwkwwwwkwwk',
+      'kwwwwwwwwwwk',
+      '.kkkkkkkkkk.',
+      '............',
+      '............'
+    ],
+    ticket: [
+      '............',
+      '............',
+      '.kkkkkkkkkk.',
+      'kYYYYYYYYYYk',
+      'kYrrYwwYrrYk',
+      'kYrrYwwYrrYk',
+      'kYYYYYYYYYYk',
+      '.kkkkkkkkkk.',
+      '............',
+      '............',
+      '............',
+      '............'
+    ],
+    pause: [
+      '..kkk..kkk..',
+      '..kYk..kYk..',
+      '..kYk..kYk..',
+      '..kYk..kYk..',
+      '..kYk..kYk..',
+      '..kYk..kYk..',
+      '..kYk..kYk..',
+      '..kYk..kYk..',
+      '..kYk..kYk..',
+      '..kkk..kkk..',
+      '............',
+      '............'
+    ],
+    stop: [
+      '..kkkkkkkk..',
+      '..krrrrrrk..',
+      '..krrrrrrk..',
+      '..krrrrrrk..',
+      '..krrrrrrk..',
+      '..krrrrrrk..',
+      '..krrrrrrk..',
+      '..krrrrrrk..',
+      '..kkkkkkkk..',
+      '............',
+      '............',
+      '............'
+    ],
+    arrow_down: [
+      '....kkkk....',
+      '....kbbk....',
+      '....kbbk....',
+      '....kbbk....',
+      '.kkkkbbkkkk.',
+      '..kbbbbbbk..',
+      '...kbbbbk...',
+      '....kbbk....',
+      '.....kk.....',
+      '............',
+      '............',
+      '............'
+    ],
+    arrow_up: [
+      '.....kk.....',
+      '....kbbk....',
+      '...kbbbbk...',
+      '..kbbbbbbk..',
+      '.kkkkbbkkkk.',
+      '....kbbk....',
+      '....kbbk....',
+      '....kbbk....',
+      '....kkkk....',
+      '............',
+      '............',
+      '............'
+    ],
+    balloon: [
+      '...kkkkkk...',
+      '..krrrrrrk..',
+      '.krwrrrrrrk.',
+      '.krrrrrrrrk.',
+      '.krrrrrrrrk.',
+      '..krrrrrrk..',
+      '...krrrrk...',
+      '....krrk....',
+      '.....k......',
+      '....k.......',
+      '.....k......',
+      '............'
+    ],
+    ufo: [
+      '....kkkk....',
+      '...kTTTTk...',
+      '..kTTwwTTk..',
+      '.kkkkkkkkkk.',
+      'kssssssssssk',
+      'ksysGsysGssk',
+      '.kkkkkkkkkk.',
+      '...b....b...',
+      '..b......b..',
+      '............',
+      '............',
+      '............'
+    ],
+    boat: [
+      '.....kk.....',
+      '....kwwk....',
+      '...kwwwk....',
+      '..kwwwwk....',
+      '.....kk.....',
+      '.kkkkkkkkkk.',
+      '..kNNNNNNk..',
+      '...kNNNNk...',
+      'kbbkbbbbkbbk',
+      '.bbbbbbbbbb.',
+      '............',
+      '............'
+    ]
+  };
+
+  // Complete emoji -> pixel sprite map (strips FE0F variation selector)
+  const MAP = {
+    '✨': 'sparkle', '💫': 'sparkle', '🌟': 'star', '⭐': 'star', '🎆': 'party', '🎉': 'party', '🎈': 'balloon', '🎪': 'ferris',
+    '🏡': 'house', '🏠': 'house', '🏫': 'house', '🏦': 'city', '🏙': 'city', '🌆': 'city', '🏜': 'sun', '🏔': 'tree', '🛣': 'map',
+    '🎡': 'ferris', '🎢': 'coaster', '🎠': 'coaster', '🗼': 'city', '⛲': 'drop', '🎯': 'target', '⚡': 'bolt',
+    '✅': 'check', '✔': 'check', '☑': 'check', '❌': 'cross', '🚫': 'forbid', '⚠': 'warn', '🚨': 'warn', '🚧': 'warn',
+    '▶': 'play', '⏩': 'play', '⏭': 'play', '◀': 'back', '⏪': 'back', '⏸': 'pause', '⏹': 'stop', '⬇': 'arrow_down', '⬆': 'arrow_up', '↔': 'refresh', '↕': 'refresh', '↗': 'arrow_up', '🔄': 'refresh', '🔁': 'refresh', '➕': 'plus',
+    '🐾': 'paw', '🐱': 'cat', '🐈‍⬛': 'cat', '🐶': 'dog', '🐕': 'dog', '🐦': 'bird', '🐥': 'duck', '🦢': 'duck', '🐴': 'dog', '🦄': 'dog', '🐻': 'dog', '🐉': 'dragon', '🐛': 'sprout', '🐟': 'fish', '🎣': 'fish',
+    '🎬': 'cinema', '🎥': 'cinema', '📽': 'cinema', '🎞': 'cinema', '🎟': 'ticket', '🍿': 'popcorn', '📺': 'tv',
+    '⚔': 'sword', '🛡': 'shield', '🥊': 'fist', '💥': 'boom', '💣': 'bomb', '🏴‍☠': 'flag', '🏁': 'flag', '🏳': 'flag',
+    '🏆': 'trophy', '🥇': 'medal', '🥈': 'medal', '🥉': 'medal', '🏅': 'medal', '👑': 'crown', '🔥': 'fire',
+    '🔒': 'lock', '🔐': 'lock', '🔓': 'unlock', '🔑': 'key', '🌿': 'leaf', '🍃': 'leaf', '🍀': 'leaf', '🍁': 'leaf', '🌱': 'sprout', '🌰': 'sprout', '🪴': 'sprout', '🌾': 'wheat', '🌳': 'tree', '🌲': 'tree', '🌸': 'flower', '🌷': 'flower',
+    '🤝': 'friends', '👥': 'friends', '👤': 'user', '👩': 'user', '🧑': 'user', '👩‍🏫': 'user', '🧑‍🏫': 'user', '👨‍🏫': 'user', '🧙': 'user', '🦸': 'user', '🧜‍♀': 'user', '🤖': 'robot', '👻': 'ghost', '👹': 'dragon',
+    '🪙': 'coin', '💰': 'money', '🎁': 'gift', '💝': 'heart', '❤': 'heart', '♥': 'heart', '💚': 'heart_green', '🖤': 'heart',
+    '🪑': 'chair', '🛋': 'sofa', '🛏': 'bed', '💺': 'chair', '🚪': 'door', '🎹': 'piano', '🏮': 'bulb', '📮': 'box', '🧸': 'dog',
+    '🕹': 'joystick', '🎮': 'gamepad', '🎰': 'dice', '🎲': 'dice', '♟': 'chess', '🧩': 'puzzle', '🏀': 'ball', '🎳': 'ball',
+    '⏱': 'timer', '⏳': 'hourglass', '🕒': 'timer', '📅': 'calendar', '🗺': 'map', '🧭': 'compass', '🌍': 'globe', '🌐': 'globe', '📍': 'pin', '📌': 'pin',
+    '👁': 'eye', '👀': 'eye', '🚀': 'rocket', '🛸': 'ufo', '🚗': 'car', '🏎': 'car', '🚃': 'car', '🚑': 'car', '⛵': 'boat', '⚓': 'boat', '🚲': 'skate', '🛹': 'skate',
+    '🧃': 'boba', '🧋': 'boba', '🥤': 'boba', '☕': 'coffee', '🍵': 'coffee', '🍸': 'boba', '🍹': 'boba', '🥖': 'banhmi', '🍭': 'flower', '🍎': 'orb_red', '🧀': 'coin', '🍫': 'box', '🍡': 'flower', '🍖': 'banhmi',
+    '⚙': 'gear', '🔧': 'hammer', '🛠': 'hammer', '🔨': 'hammer', '⚒': 'hammer', '⛏': 'hoe', '🧰': 'box', '🧹': 'hoe', '✂': 'sword',
+    '📘': 'book', '📗': 'book', '📙': 'book', '📕': 'book', '📚': 'book', '📖': 'book_open', '📜': 'scroll', '📋': 'clipboard', '📝': 'clipboard', '📄': 'scroll', '📂': 'box', '🗄': 'box', '📦': 'box', '📥': 'box', '💾': 'save', '🗑': 'trash',
+    '💻': 'laptop', '🖥': 'tv', '⌨': 'laptop', '🖱': 'laptop', '📱': 'phone', '📴': 'phone', '📸': 'camera', '🖼': 'tv',
+    '🔎': 'search', '🔍': 'search', '💡': 'bulb', '🔦': 'bulb', '🔔': 'bell', '🔕': 'bell', '🎨': 'palette', '🎭': 'smile',
+    '✊': 'fist', '✌': 'hand', '✋': 'hand', '👋': 'hand', '👏': 'hand', '🙌': 'hand', '👆': 'hand', '💪': 'fist', '🙋': 'hand', '🙅': 'forbid',
+    '💩': 'poop', '🎒': 'bag', '🛍': 'bag', '🛒': 'cart', '💬': 'chat', '👣': 'steps', '🚶': 'dance', '🏃': 'dance', '💃': 'dance', '🧘': 'dance',
+    '💧': 'drop', '🌊': 'drop', '🧊': 'snow', '❄': 'snow', '🌧': 'rain', '⛈': 'rain', '🌦': 'rain', '☁': 'cloud', '☀': 'sun', '🌤': 'sun', '🌅': 'sun', '🌇': 'sun', '🌙': 'moon', '🌌': 'moon', '💨': 'cloud',
+    '🏷': 'tag', '🪪': 'tag', '🆕': 'sparkle', '🅱': 'gamepad', '🎓': 'crown', '📊': 'chart', '📏': 'clipboard', '📐': 'clipboard', '🧠': 'bulb',
+    '🎧': 'headphone', '🎙': 'mic', '🎤': 'mic', '🎵': 'music', '🔊': 'speaker', '🔇': 'mute', '🪩': 'disco', '🌀': 'vortex',
+    '😂': 'laugh', '😆': 'laugh', '😅': 'laugh', '😍': 'loveface', '😊': 'smile', '😎': 'smile', '🤓': 'smile', '😱': 'warn', '😮': 'smile', '😵': 'warn', '😴': 'sleep', '🙈': 'smile',
+    '🟢': 'orb_green', '🔴': 'orb_red', '⭕': 'orb_red', '🔵': 'orb_blue', '🟠': 'coin', '⚪': 'cloud', '🟥': 'orb_red', '❓': 'question',
+    '🧢': 'crown', '👓': 'search', '🕶': 'search', '🧥': 'bag', '👔': 'bag', '👕': 'bag', '🥼': 'bag', '🦺': 'bag', '👖': 'bag', '🥾': 'steps', '🧣': 'flag', '🥋': 'bag', '🧶': 'ball', '🪽': 'bird', '💇': 'user',
+    '🕳': 'vortex', '🧱': 'box', '🪵': 'box', '🪨': 'box', '©': 'star'
+  };
+
+  const _canvasCache = new Map();
+  const _urlCache = new Map();
+
+  function getSpriteKeyForEmoji(rawEmoji) {
+    const clean = String(rawEmoji || '').replace(/\uFE0F/g, '');
+    if (MAP[clean]) return MAP[clean];
+    // Deterministic fallback pixel icon if an unknown emoji appears in user chat!
+    const keys = ['star', 'sparkle', 'smile', 'heart', 'orb_blue', 'orb_green', 'coin', 'fire'];
+    let h = 0;
+    for (let i = 0; i < clean.length; i++) h = (h * 31 + clean.charCodeAt(i)) >>> 0;
+    return keys[h % keys.length];
+  }
+
+  function renderGridToCanvas(key) {
+    if (_canvasCache.has(key)) return _canvasCache.get(key);
+    const grid = SPRITES[key] || SPRITES.star;
+    const cv = document.createElement('canvas');
+    cv.width = 12;
+    cv.height = 12;
+    const g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    for (let y = 0; y < grid.length; y++) {
+      const row = grid[y];
+      for (let x = 0; x < row.length; x++) {
+        const ch = row[x];
+        if (ch === '.' || ch === ' ') continue;
+        const col = PAL[ch];
+        if (col) {
+          g.fillStyle = col;
+          g.fillRect(x, y, 1, 1);
+        }
+      }
+    }
+    _canvasCache.set(key, cv);
+    return cv;
+  }
+
+  function getPixelEmojiCanvas(rawEmoji) {
+    const key = getSpriteKeyForEmoji(rawEmoji);
+    return renderGridToCanvas(key);
+  }
+
+  function getPixelEmojiDataUrl(rawEmoji) {
+    const key = getSpriteKeyForEmoji(rawEmoji);
+    if (_urlCache.has(key)) return _urlCache.get(key);
+    const cv = renderGridToCanvas(key);
+    const url = cv.toDataURL('image/png');
+    _urlCache.set(key, url);
+    return url;
+  }
+
+  // Matches all pictographic emojis (including ZWJ sequences & variation selectors)
+  // Excludes plain ASCII, numbers, Vietnamese text, and UI box arrows like ▲▼
+  let PX_EMOJI_RE;
+  let PX_EMOJI_TEST_RE;
+  try {
+    PX_EMOJI_RE = /(?:\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)/gu;
+    PX_EMOJI_TEST_RE = /\p{Extended_Pictographic}/u;
+  } catch {
+    PX_EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?/gu;
+    PX_EMOJI_TEST_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+  }
+
+  // -------------------------------------------------------------------------
+  // 1. DOM AUTO-PIXELIZER (MutationObserver — 0 Windows/Apple Emojis in UI!)
+  // -------------------------------------------------------------------------
+  const SKIP_TAGS = new Set([
+    'SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION',
+    'CODE', 'PRE', 'SVG', 'TITLE', 'NOSCRIPT', 'CANVAS'
+  ]);
+
+  function shouldSkipElement(el) {
+    let cur = el;
+    while (cur && cur.nodeType === 1) {
+      if (SKIP_TAGS.has(cur.tagName)) return true;
+      if (cur.isContentEditable) return true;
+      if (cur.classList && cur.classList.contains('no-px-emoji')) return true;
+      cur = cur.parentElement;
+    }
+    return false;
+  }
+
+  function pixelizeTextNode(tn) {
+    if (!tn || tn.nodeType !== 3) return;
+    const val = tn.nodeValue;
+    if (!val || !PX_EMOJI_TEST_RE.test(val)) return;
+    const parent = tn.parentElement;
+    if (!parent || shouldSkipElement(parent)) return;
+
+    PX_EMOJI_RE.lastIndex = 0;
+    let last = 0;
+    let m;
+    const frag = document.createDocumentFragment();
+    let changed = false;
+
+    while ((m = PX_EMOJI_RE.exec(val)) !== null) {
+      const em = m[0];
+      // Preserve pure monochrome UI geometric glyphs (e.g. joystick arrows ▲▼◀▶, GỬI ▶, ✕)
+      if (em === '✕' || em === '✖' || em === '▪' || em === '▫' || em === '■' || em === '□' || em === '◀' || em === '▶' || em === '▲' || em === '▼') continue;
+      if (m.index > last) {
+        frag.appendChild(document.createTextNode(val.slice(last, m.index)));
+      }
+      const img = document.createElement('img');
+      img.className = 'px-em';
+      img.src = getPixelEmojiDataUrl(em);
+      img.alt = em;
+      img.draggable = false;
+      img.setAttribute('aria-hidden', 'true');
+      frag.appendChild(img);
+      last = m.index + em.length;
+      changed = true;
+    }
+    if (!changed) return;
+    if (last < val.length) {
+      frag.appendChild(document.createTextNode(val.slice(last)));
+    }
+    try { parent.replaceChild(frag, tn); } catch {}
+  }
+
+  function pixelizeSubtree(root) {
+    if (!root) return;
+    if (root.nodeType === 3) {
+      pixelizeTextNode(root);
+      return;
+    }
+    if (root.nodeType !== 1) return;
+    if (shouldSkipElement(root)) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    const nodes = [];
+    let n;
+    while ((n = walker.nextNode())) {
+      if (n.nodeValue && PX_EMOJI_TEST_RE.test(n.nodeValue)) nodes.push(n);
+    }
+    for (let i = 0; i < nodes.length; i++) pixelizeTextNode(nodes[i]);
+  }
+
+  const _pendingRoots = new Set();
+  let _flushScheduled = false;
+
+  function schedulePixelize(node) {
+    if (!node) return;
+    _pendingRoots.add(node);
+    if (!_flushScheduled) {
+      _flushScheduled = true;
+      const run = () => {
+        _flushScheduled = false;
+        const batch = Array.from(_pendingRoots);
+        _pendingRoots.clear();
+        for (let i = 0; i < batch.length; i++) {
+          const item = batch[i];
+          if (item && item.isConnected) pixelizeSubtree(item);
+        }
+      };
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run);
+      else setTimeout(run, 16);
+    }
+  }
+
+  function startDomPixelObserver() {
+    if (typeof document === 'undefined' || !document.body) return;
+    pixelizeSubtree(document.body);
+    if (typeof MutationObserver === 'function') {
+      const obs = new MutationObserver(muts => {
+        for (let i = 0; i < muts.length; i++) {
+          const m = muts[i];
+          if (m.type === 'characterData') {
+            schedulePixelize(m.target);
+          } else if (m.addedNodes && m.addedNodes.length) {
+            for (let j = 0; j < m.addedNodes.length; j++) {
+              const nd = m.addedNodes[j];
+              if (nd.nodeType === 1 && nd.tagName === 'IMG' && nd.classList.contains('px-em')) continue;
+              schedulePixelize(nd);
+            }
+          }
+        }
+      });
+      obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 2. HTML5 CANVAS AUTO-PIXELIZER (Crisp 16-bit icons on Map, Minimap & Game!)
+  // -------------------------------------------------------------------------
+  if (typeof CanvasRenderingContext2D !== 'undefined' && CanvasRenderingContext2D.prototype.fillText) {
+    const _origFillText = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (text, x, y, maxWidth) {
+      const str = String(text);
+      if (!PX_EMOJI_TEST_RE.test(str)) {
+        return maxWidth !== undefined
+          ? _origFillText.call(this, str, x, y, maxWidth)
+          : _origFillText.call(this, str, x, y);
+      }
+
+      const fm = String(this.font || '12px sans-serif').match(/(\d+(?:\.\d+)?)px/i);
+      const fontSize = fm ? parseFloat(fm[1]) : 12;
+      const iconSz = Math.max(10, Math.round(fontSize * 1.12));
+      const pad = Math.max(1, Math.round(fontSize * 0.1));
+
+      PX_EMOJI_RE.lastIndex = 0;
+      const runs = [];
+      let last = 0;
+      let m;
+      while ((m = PX_EMOJI_RE.exec(str)) !== null) {
+        if (m[0] === '◀' || m[0] === '▶' || m[0] === '▲' || m[0] === '▼' || m[0] === '✕') continue;
+        if (m.index > last) runs.push({ t: 'txt', v: str.slice(last, m.index) });
+        runs.push({ t: 'em', v: m[0] });
+        last = m.index + m[0].length;
+      }
+      if (runs.length === 0) {
+        return maxWidth !== undefined
+          ? _origFillText.call(this, str, x, y, maxWidth)
+          : _origFillText.call(this, str, x, y);
+      }
+      if (last < str.length) runs.push({ t: 'txt', v: str.slice(last) });
+
+      let totalW = 0;
+      for (let i = 0; i < runs.length; i++) {
+        const r = runs[i];
+        if (r.t === 'em') {
+          r.w = iconSz + pad;
+        } else {
+          r.w = this.measureText(r.v).width;
+        }
+        totalW += r.w;
+      }
+
+      const prevAlign = this.textAlign;
+      const prevSmooth = this.imageSmoothingEnabled;
+      const base = this.textBaseline || 'alphabetic';
+      let curX = x;
+      if (prevAlign === 'center') curX = x - totalW / 2;
+      else if (prevAlign === 'right' || prevAlign === 'end') curX = x - totalW;
+
+      let iconY = y - iconSz * 0.82;
+      if (base === 'top' || base === 'hanging') iconY = y;
+      else if (base === 'middle') iconY = y - iconSz * 0.5;
+      else if (base === 'bottom' || base === 'ideographic') iconY = y - iconSz;
+
+      try {
+        this.textAlign = 'left';
+        this.imageSmoothingEnabled = false;
+        for (let i = 0; i < runs.length; i++) {
+          const r = runs[i];
+          if (r.t === 'em') {
+            const spr = getPixelEmojiCanvas(r.v);
+            this.drawImage(spr, Math.round(curX), Math.round(iconY), iconSz, iconSz);
+          } else if (r.v) {
+            _origFillText.call(this, r.v, curX, y);
+          }
+          curX += r.w;
+        }
+      } finally {
+        this.textAlign = prevAlign;
+        this.imageSmoothingEnabled = prevSmooth;
+      }
+    };
+  }
+
+  window.getPixelEmojiCanvas = getPixelEmojiCanvas;
+  window.getPixelEmojiDataUrl = getPixelEmojiDataUrl;
+  window.pixelizeDomIcons = pixelizeSubtree;
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startDomPixelObserver);
+    } else {
+      setTimeout(startDomPixelObserver, 0);
+    }
+  }
+})();
+
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
 // =========================================================================

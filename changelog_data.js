@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.17.7';
+  const APP_VERSION = '0.17.8';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.17.8',
+      date: '07/12/2026',
+      title: '🎨 Toàn Bộ Icon Trong Game Vẽ Pixel 16-Bit (Không Mượn Emoji Windows/Apple) • 📌 Khóa Cứng Nút A/B Khi Kéo Joystick!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'PIXEL ICON', text: '🎨 Tích hợp **16-Bit Pixel Art Icon Engine** (tự vẽ sprite pixel 12×12 cho cả giao diện DOM lẫn Canvas): toàn bộ icon trên menu, cài đặt, túi đồ, nhiệm vụ ngày, điểm danh 7 ngày, chat, bản đồ thế giới, minimap & bong bóng biểu cảm đều hiển thị **Pixel Art sắc nét** đồng bộ, không còn dùng emoji mặc định của Windows hay Apple!' },
+        { tag: 'JOYSTICK', text: '📌 Sửa lỗi nút **A** và **B** bị dịch chuyển sang trái khi kích hoạt **Floating Joystick** — bọc Joystick trong khung giữ chỗ cố định (`.mjoy-slot`) và khóa `margin-left: auto` để cụm A/B luôn đứng yên tuyệt đối bên phải!' }
+      ]
+    },
     {
       version: '0.17.7',
       date: '07/12/2026',
       title: '🎒 Túi Đồ & Bản Đồ 16-Bit Pixel • 🕹️ Floating Joystick Động 1/4 Trái • 🗺️ Fix Che Minimap & Tour SGU Land!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'PIXEL UI', text: '🎒🗺️ Thiết kế lại hoàn toàn giao diện **Túi Đồ (`#modal-bag`)** (Thú Cưng, Hào Quang, Phương Tiện, Vật Phẩm) và **Bản Đồ Thế Giới (`#modal-questmap`)** cùng khung Nhiệm Vụ / Huy Hiệu bên dưới sang phong cách **16-Bit Pixel RPG** viền vàng-đen đồng bộ!' },
         { tag: 'JOYSTICK ĐỘNG', text: '🕹️ Thêm **Floating Dynamic Joystick** trên điện thoại (cả **màn ngang & màn dọc**): chỉ cần chạm & kéo ở bất kỳ điểm nào vùng **1/4 bên trái màn hình**, Joystick 16-bit sẽ tự xuất hiện ngay dưới ngón tay cái để di chuyển cực mượt!' },
