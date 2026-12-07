@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.18.2-mxdfmwqk" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.18.2-mxdfmwqk" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.18.2-mxdfmwqk" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.18.2-mxdfmwqk" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.18.2-mxdfmwqk" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.18.2-mxdfmwqk" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.18.2-mxdfmwqk" />
+  <link rel="manifest" href="./manifest.json?v=0.18.3-mxdfrb9m" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.18.3-mxdfrb9m" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.18.3-mxdfrb9m" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.18.3-mxdfrb9m" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.18.3-mxdfrb9m" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.18.3-mxdfrb9m" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.18.3-mxdfrb9m" />
   <script>
-    window.APP_BUILD_ID = "0.18.2-mxdfmwqk";
+    window.APP_BUILD_ID = "0.18.3-mxdfrb9m";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2081,7 +2081,8 @@
     #modal-pvp-invite .px-set-shell,
     #modal-bag .px-set-shell,
     #modal-questmap .px-set-shell,
-    #modal-skin .px-set-shell {
+    #modal-skin .px-set-shell,
+    #modal-home-tv .px-set-shell {
       max-width: 680px;
       max-height: 91vh;
       overflow-y: auto;
@@ -2099,6 +2100,16 @@
     #modal-bag .px-set-shell { max-width: 600px; }
     #modal-questmap .px-set-shell { max-width: 760px; }
     #modal-skin .px-set-shell { max-width: 790px; }
+    #modal-home-tv .px-set-shell { max-width: 680px; }
+    .px-tv-bezel {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: #020617; border: 4px solid #475569;
+      box-shadow: inset 0 0 0 3px #020617, 0 0 0 3px #facc15, 0 6px 0 #020617;
+      overflow: hidden; margin-bottom: 10px;
+    }
+    .px-tv-ch-row {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;
+    }
     .px-bag-title-grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
     }
@@ -2113,7 +2124,8 @@
     #modal-questmap .px-set-btn,
     #modal-questmap .c-btn,
     #modal-skin .px-set-btn,
-    #modal-skin .c-btn {
+    #modal-skin .c-btn,
+    #modal-home-tv .px-set-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       width: 100%; min-height: 36px; padding: 6px 10px;
       font-family: inherit; font-size: 0.77rem; font-weight: 900; text-decoration: none;
@@ -2123,10 +2135,14 @@
       text-align: center; line-height: 1.2;
     }
     #modal-bag .c-btn, #modal-questmap .c-btn, #modal-skin .c-btn { width: auto; min-height: 30px; padding: 5px 10px; font-size: 0.74rem; }
-    #modal-bag .px-set-btn.px-close, #modal-questmap .px-set-btn.px-close, #modal-skin .px-set-btn.px-close {
+    #modal-bag .px-set-btn.px-close, #modal-questmap .px-set-btn.px-close, #modal-skin .px-set-btn.px-close, #modal-home-tv .px-set-btn.px-close {
       width: auto; min-width: 34px; min-height: 32px; padding: 4px 10px;
       background: #ef4444; color: #fff; text-shadow: 1px 1px 0 #020617;
     }
+    #modal-home-tv .px-set-btn.px-gold { background: #fde047; color: #17152e; }
+    #modal-home-tv .px-set-btn.px-mint { background: #4ade80; color: #052e16; }
+    #modal-home-tv .px-set-btn.px-purple { background: #a855f7; color: #ffffff; text-shadow: 1px 1px 0 #020617; }
+    #modal-home-tv .px-set-btn.px-slate { background: #cbd5e1; color: #0f172a; }
     #modal-bag .c-btn.mint, #modal-questmap .c-btn.mint, #modal-skin .c-btn.mint { background: #4ade80; color: #052e16; }
     #modal-bag .c-btn.blue, #modal-questmap .c-btn.blue, #modal-skin .c-btn.blue { background: #38bdf8; color: #082f49; }
     #modal-bag .c-btn.purple, #modal-questmap .c-btn.purple, #modal-skin .c-btn.purple { background: #a855f7; color: #ffffff; text-shadow: 1px 1px 0 #020617; }
@@ -4682,6 +4698,46 @@
   </div>
 </div>
 
+<!-- ==================== HOME RETRO 16-BIT TV MODAL ==================== -->
+<div class="modal-bg" id="modal-home-tv" style="z-index:59;">
+  <div class="battle-modal px-set-shell">
+    <div class="px-set-banner">
+      <div class="px-set-banner-l">
+        <div class="px-set-banner-ic" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges">
+            <rect x="4" y="1" width="2" height="2" fill="#cbd5e1"/>
+            <rect x="10" y="1" width="2" height="2" fill="#cbd5e1"/>
+            <rect x="2" y="3" width="12" height="10" fill="#334155"/>
+            <rect x="3" y="4" width="8" height="8" fill="#38bdf8"/>
+            <rect x="4" y="5" width="3" height="2" fill="#e0f2fe"/>
+            <rect x="12" y="5" width="1" height="2" fill="#ef4444"/>
+            <rect x="12" y="8" width="1" height="2" fill="#4ade80"/>
+            <rect x="4" y="13" width="2" height="2" fill="#64748b"/>
+            <rect x="10" y="13" width="2" height="2" fill="#64748b"/>
+          </svg>
+        </div>
+        <div>
+          <h2>TIVI RETRO 16-BIT TẠI NHÀ</h2>
+          <div class="px-set-banner-sub" id="home-tv-ch-lbl">CH 01 • ĐANG BẬT TIVI...</div>
+        </div>
+      </div>
+      <button type="button" class="px-set-btn px-close" onclick="closeHomeTvModal()">✕</button>
+    </div>
+
+    <div class="px-tv-bezel" id="home-tv-screen"></div>
+
+    <div class="px-set-sec">
+      <div class="px-set-sec-hd">Chuyển Kênh TV &amp; Dán Link YouTube</div>
+      <div class="px-tv-ch-row" id="home-tv-channels"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <input class="lb-inp" id="home-tv-url-inp" placeholder="Dán link YouTube bất kỳ (youtu.be / watch?v= / shorts)..." onkeydown="if(event.key==='Enter'){event.preventDefault();tuneHomeTvCustomUrl();}" style="flex:1;min-width:180px;background:#0b1220;color:#fff;border:2px solid #38bdf8;border-radius:2px;font-size:0.78rem;padding:6px 8px;" />
+        <button type="button" class="px-set-btn px-mint" style="width:auto;padding:5px 12px;" onclick="tuneHomeTvCustomUrl()">▶ Bật Kênh</button>
+        <button type="button" class="px-set-btn px-purple" style="width:auto;padding:5px 11px;" onclick="closeHomeTvModal();if(typeof openCinemaWatchPartyModal==='function')openCinemaWatchPartyModal();">🎬 Watch Party</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== SGU CITY SHOP MODAL (FURNITURE / MARKET / TOOLS) ==================== -->
 <div class="modal-bg" id="modal-city-shop" style="z-index:57;">
   <div class="battle-modal" style="max-width:760px;width:95vw;max-height:90vh;overflow-y:auto;background:#070514;border:4px solid #facc15;border-radius:0;color:#f8fafc;font-family:Consolas,'Courier New',monospace;padding:12px;">
@@ -4715,17 +4771,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.18.2-mxdfmwqk so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.18.3-mxdfrb9m so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.18.2-mxdfmwqk"></script>
-<script src="./courses_data.js?v=0.18.2-mxdfmwqk"></script>
-<script src="./exam_bank.js?v=0.18.2-mxdfmwqk"></script>
-<script src="./member_db_guides.js?v=0.18.2-mxdfmwqk"></script>
-<script src="./code_previews.js?v=0.18.2-mxdfmwqk"></script>
-<script src="./changelog_data.js?v=0.18.2-mxdfmwqk"></script>
-<script src="./world_map_ui.js?v=0.18.2-mxdfmwqk"></script>
-<script src="./locate_files.js?v=0.18.2-mxdfmwqk"></script>
-<script src="./cloze_bank.js?v=0.18.2-mxdfmwqk"></script>
+<script src="./config.js?v=0.18.3-mxdfrb9m"></script>
+<script src="./courses_data.js?v=0.18.3-mxdfrb9m"></script>
+<script src="./exam_bank.js?v=0.18.3-mxdfrb9m"></script>
+<script src="./member_db_guides.js?v=0.18.3-mxdfrb9m"></script>
+<script src="./code_previews.js?v=0.18.3-mxdfrb9m"></script>
+<script src="./changelog_data.js?v=0.18.3-mxdfrb9m"></script>
+<script src="./world_map_ui.js?v=0.18.3-mxdfrb9m"></script>
+<script src="./locate_files.js?v=0.18.3-mxdfrb9m"></script>
+<script src="./cloze_bank.js?v=0.18.3-mxdfrb9m"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -12947,6 +13003,14 @@ function interactFront() {
   if ((z.isHomeGarden || z.isHomeInterior) && typeof _homeMode !== 'undefined' && _homeMode !== 'walk' && typeof handleHomeTileAction === 'function') {
     if (handleHomeTileAction(save.px + dx, save.py + dy)) return;
   }
+  // Standing on or facing interactive Home furniture in Walk mode (Bed -> sleep, TV -> watch, Sofa/Bench/Chair -> sit!)
+  if ((z.isHomeGarden || z.isHomeInterior) && typeof findHomeFurnitureAt === 'function' && typeof interactHomeFurnitureItem === 'function') {
+    const checkCoords = [[save.px, save.py], [save.px + dx, save.py + dy], [save.px + 1, save.py], [save.px - 1, save.py], [save.px, save.py + 1], [save.px, save.py - 1]];
+    for (const [fx, fy] of checkCoords) {
+      const fItem = findHomeFurnitureAt(z, fx, fy);
+      if (fItem && interactHomeFurnitureItem(fItem)) return;
+    }
+  }
   const list = [[save.px + dx, save.py + dy], [save.px + 1, save.py], [save.px - 1, save.py], [save.px, save.py + 1], [save.px, save.py - 1]];
   for (const [cx, cy] of list) {
     const npc = z.npcs.find(n => n.x === cx && n.y === cy);
@@ -13147,6 +13211,26 @@ cv.addEventListener('click', e => {
   // Detect clicking on Home Farm/Decor tiles when a Home Tool/Decor mode is active!
   if ((z.isHomeGarden || z.isHomeInterior) && typeof _homeMode !== 'undefined' && _homeMode !== 'walk' && typeof handleHomeTileAction === 'function') {
     if (handleHomeTileAction(gx, gy)) return;
+  }
+  // Detect clicking on interactive Home Furniture in Walk mode (Bed, TV, Sofa, Chair, Garden Bench, Picnic, Piano, PC, BBQ...)
+  if ((z.isHomeGarden || z.isHomeInterior) && typeof findHomeFurnitureAt === 'function' && typeof interactHomeFurnitureItem === 'function') {
+    const clickedFurn = findHomeFurnitureAt(z, gx, gy);
+    if (clickedFurn && typeof INTERACTIVE_HOME_FURN_IDS !== 'undefined' && INTERACTIVE_HOME_FURN_IDS.has(clickedFurn.itemId)) {
+      addClickRipple(gx, gy, '#fde047');
+      const dist = Math.abs(save.px - gx) + Math.abs(save.py - gy);
+      if (dist <= 1) {
+        clearAutoPath();
+        interactHomeFurnitureItem(clickedFurn);
+        return;
+      }
+      const fPath = findBfsPath(save.px, save.py, gx, gy, true);
+      if (fPath !== null) {
+        if (fPath.length === 0) { clearAutoPath(); interactHomeFurnitureItem(clickedFurn); return; }
+        SFX.step();
+        autoPath = { steps: fPath, goal: { x: gx, y: gy }, color: '#fde047', onArrive: () => interactHomeFurnitureItem(clickedFurn) };
+        return;
+      }
+    }
   }
 
   // Detect clicking on SGU City Shops, City Gates, or Personal Cottage!
@@ -14121,7 +14205,10 @@ function drawWorld(dt60 = 1) {
       if (heroSwim && typeof drawSwimmingCharacter === 'function') {
         drawSwimmingCharacter(ctx, getMyHeroFrames(), save.dir, frame, sx, sy, tick, moveAnim.active);
       } else if (typeof drawCharacterWithPose === 'function') {
-        const heroPoseNow = (ridePos || (heroOnCinemaSeat && !moveAnim.active)) ? 'sit' : ((moveAnim.active || heroInBattle || heroMount) ? 'idle' : (heroOnDisco ? 'dance' : (typeof myPose !== 'undefined' ? myPose : 'idle')));
+        const heroOnHomeSeat = ((z.isHomeGarden || z.isHomeInterior) && !moveAnim.active && typeof isHeroOnHomeWalkableSeat === 'function')
+          ? isHeroOnHomeWalkableSeat(z, save.px, save.py)
+          : false;
+        const heroPoseNow = (ridePos || (heroOnCinemaSeat && !moveAnim.active) || heroOnHomeSeat) ? 'sit' : ((moveAnim.active || heroInBattle || heroMount) ? 'idle' : (heroOnDisco ? 'dance' : (typeof myPose !== 'undefined' ? myPose : 'idle')));
         drawCharacterWithPose(ctx, getMyHeroFrames(), save.dir, frame, heroPoseNow, sx, sy + battleBob, tick);
       } else {
         ctx.drawImage(myFrame, sx - 4, sy - 18 + battleBob, 40, 48);
@@ -33212,12 +33299,12 @@ const CITY_TOOLS = [
 
 const HOME_FURNITURE_CATALOG = [
   // 🛋️ INDOOR FURNITURE (Zone 91)
-  { id: 'in_bed',       cat: 'indoor',  icon: '🛏️', name: 'Giường Gỗ Ấm',       price: 60,  walkable: false, desc: 'Giường gỗ sồi đệm đỏ ấm cúng cho phòng ngủ.' },
-  { id: 'in_sofa',      cat: 'indoor',  icon: '🛋️', name: 'Sofa Nhung Xanh',    price: 55,  walkable: false, desc: 'Sofa êm ái tiếp bạn bè đến thăm nhà.' },
+  { id: 'in_bed',       cat: 'indoor',  icon: '🛏️', name: 'Giường Gỗ Ấm',       price: 60,  walkable: false, desc: 'Giường gỗ sồi đệm đỏ — bấm vào để nằm ngủ Zzz!' },
+  { id: 'in_sofa',      cat: 'indoor',  icon: '🛋️', name: 'Sofa Nhung Xanh',    price: 55,  walkable: false, desc: 'Sofa êm ái — bấm vào để ngồi tiếp bạn bè!' },
   { id: 'in_table',     cat: 'indoor',  icon: '🪵', name: 'Bàn Gỗ Sồi',         price: 35,  walkable: false, desc: 'Bàn uống trà gỗ tự nhiên, xoay 4 hướng.' },
-  { id: 'in_chair',     cat: 'indoor',  icon: '🪑', name: 'Ghế Đẩu Gỗ',         price: 20,  walkable: true,  desc: 'Ghế gỗ nhỏ gọn, có thể ngồi lên được!' },
-  { id: 'in_pc',        cat: 'indoor',  icon: '🖥️', name: 'Bàn PC Gaming RGB',  price: 120, walkable: false, desc: 'Góc code HRM & chơi game đèn LED RGB lung linh!' },
-  { id: 'in_tv',        cat: 'indoor',  icon: '📺', name: 'Tivi Retro 16-Bit',  price: 85,  walkable: false, desc: 'Tivi màn hình phát sáng đặt phòng khách.' },
+  { id: 'in_chair',     cat: 'indoor',  icon: '🪑', name: 'Ghế Đẩu Gỗ',         price: 20,  walkable: true,  desc: 'Ghế gỗ nhỏ gọn — đi lên hoặc bấm để ngồi!' },
+  { id: 'in_pc',        cat: 'indoor',  icon: '🖥️', name: 'Bàn PC Gaming RGB',  price: 120, walkable: false, desc: 'Góc code & chơi game LED RGB — bấm vào để ngồi code!' },
+  { id: 'in_tv',        cat: 'indoor',  icon: '📺', name: 'Tivi Retro 16-Bit',  price: 85,  walkable: false, desc: 'Tivi phòng khách — bấm vào để bật xem kênh TV & YouTube!' },
   { id: 'in_bookshelf', cat: 'indoor',  icon: '📚', name: 'Kệ Sách Tri Thức',   price: 50,  walkable: false, desc: 'Tủ sách đầy tài liệu lập trình & truyện tranh.' },
   { id: 'in_rug',       cat: 'indoor',  icon: '🟥', name: 'Thảm Ba Tư Đỏ',      price: 30,  walkable: true,  desc: 'Thảm trải sàn viền vàng sang trọng (đi qua được).' },
   { id: 'in_plant',     cat: 'indoor',  icon: '🪴', name: 'Chậu Cây Monstera',  price: 25,  walkable: false, desc: 'Chậu cây xanh làm mát góc phòng.' },
@@ -34181,6 +34268,207 @@ function handleHomeTileAction(gx, gy) {
       }
       return true;
     }
+  }
+  return false;
+}
+
+// -------------------------------------------------------------------------
+// 5B. INTERACTIVE HOME FURNITURE (SLEEP ON BED, WATCH TV, SIT ON SOFA/BENCH!)
+// -------------------------------------------------------------------------
+const HOME_TV_CHANNELS = [
+  { ch: 'CH 01', icon: '🎵', name: 'Lofi Girl — Nhạc Chill 24/7',    url: 'https://www.youtube.com/watch?v=jfKfPfyJRdk' },
+  { ch: 'CH 02', icon: '🎮', name: 'Nhạc 16-Bit Retro Chill Mix',     url: 'https://www.youtube.com/watch?v=4xDzrJKXOOY' },
+  { ch: 'CH 03', icon: '☕', name: 'Nhạc Quán Cà Phê / Học Bài',      url: 'https://www.youtube.com/watch?v=lTRiuFIWV54' },
+  { ch: 'CH 04', icon: '🌌', name: 'Synthwave Radio — Chill Đêm',     url: 'https://www.youtube.com/watch?v=4xDzrJKXOOY' },
+  { ch: 'CH 05', icon: '🌊', name: 'Tiếng Mưa & Sóng Biển Thư Giãn',  url: 'https://www.youtube.com/watch?v=mPZkdNFkNps' }
+];
+let _homeTvCurCh = 0;
+
+function _extractHomeTvYtId(rawUrl) {
+  const s = String(rawUrl || '').trim();
+  if (!s) return '';
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+  try {
+    const u = new URL(s.startsWith('http') ? s : 'https://' + s);
+    const host = u.hostname.replace(/^www\./, '').toLowerCase();
+    if (host === 'youtu.be') {
+      const seg = u.pathname.replace(/^\/+/, '').split('/')[0];
+      if (/^[A-Za-z0-9_-]{11}$/.test(seg)) return seg;
+    }
+    if (host.includes('youtube.com')) {
+      const v = u.searchParams.get('v');
+      if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+      const m = u.pathname.match(/\/(?:embed|shorts|live|v)\/([A-Za-z0-9_-]{11})/);
+      if (m) return m[1];
+    }
+  } catch {}
+  const rx = s.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([A-Za-z0-9_-]{11})/);
+  return rx ? rx[1] : '';
+}
+
+window.openHomeTvModal = function () {
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  if (typeof openModal === 'function') openModal('modal-home-tv');
+  window.tuneHomeTvChannel(_homeTvCurCh);
+};
+
+window.closeHomeTvModal = function () {
+  const slot = document.getElementById('home-tv-screen');
+  if (slot) slot.innerHTML = '';
+  if (typeof closeModal === 'function') closeModal('modal-home-tv');
+};
+
+window.tuneHomeTvChannel = function (idx) {
+  _homeTvCurCh = Math.max(0, Math.min(HOME_TV_CHANNELS.length - 1, Number(idx) || 0));
+  const ch = HOME_TV_CHANNELS[_homeTvCurCh];
+  const ytId = _extractHomeTvYtId(ch.url);
+  const slot = document.getElementById('home-tv-screen');
+  const lbl = document.getElementById('home-tv-ch-lbl');
+  const bar = document.getElementById('home-tv-channels');
+  if (lbl) lbl.textContent = `${ch.ch} • ${ch.name}`;
+  if (slot && ytId) {
+    slot.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&playsinline=1" style="width:100%;height:100%;border:0;display:block;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  }
+  if (bar) {
+    bar.innerHTML = HOME_TV_CHANNELS.map((c, i) => `
+      <button type="button" class="px-set-btn ${i === _homeTvCurCh ? 'px-gold' : 'px-slate'}" style="width:auto;min-height:30px;padding:4px 9px;font-size:0.72rem;" onclick="tuneHomeTvChannel(${i})">${c.icon} ${c.ch}</button>
+    `).join('');
+  }
+  if (typeof SFX !== 'undefined' && SFX.blip) SFX.blip(640 + _homeTvCurCh * 55);
+};
+
+window.tuneHomeTvCustomUrl = function () {
+  const inp = document.getElementById('home-tv-url-inp');
+  if (!inp) return;
+  const raw = (inp.value || '').trim();
+  const ytId = _extractHomeTvYtId(raw);
+  if (!ytId) {
+    if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+    if (typeof showZoneToast === 'function') showZoneToast('⚠️ Link YouTube chưa hợp lệ! Hỗ trợ youtu.be/..., watch?v=..., shorts/...');
+    return;
+  }
+  inp.value = '';
+  const slot = document.getElementById('home-tv-screen');
+  const lbl = document.getElementById('home-tv-ch-lbl');
+  if (lbl) lbl.textContent = '📺 KÊNH TÙY CHỌN • ĐANG PHÁT YOUTUBE';
+  if (slot) {
+    slot.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&playsinline=1" style="width:100%;height:100%;border:0;display:block;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  }
+  if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+};
+
+const INTERACTIVE_HOME_FURN_IDS = new Set([
+  'in_bed', 'in_sofa', 'in_chair', 'in_tv', 'in_pc', 'in_piano', 'in_fridge', 'in_bookshelf',
+  'out_bench', 'out_picnic', 'out_bbq', 'out_pond', 'out_fountain', 'out_mailbox'
+]);
+
+function findHomeFurnitureAt(z, gx, gy) {
+  if (!z || (!z.isHomeGarden && !z.isHomeInterior)) return null;
+  const hd = getActiveHomeData();
+  const list = z.isHomeInterior ? (hd.indoorItems || []) : (hd.outdoorItems || []);
+  return list.find(it => it.x === gx && it.y === gy) || null;
+}
+
+function isHeroOnHomeWalkableSeat(z, px, py) {
+  const it = findHomeFurnitureAt(z, px, py);
+  return Boolean(it && (it.itemId === 'in_chair' || it.itemId === 'out_bench'));
+}
+
+function _rotToFacingDir(rot) {
+  const dirs = ['down', 'left', 'up', 'right'];
+  return dirs[((Number(rot) || 0) % 4 + 4) % 4];
+}
+
+function interactHomeFurnitureItem(item) {
+  if (!item || !INTERACTIVE_HOME_FURN_IDS.has(item.itemId)) return false;
+  const id = item.itemId;
+  const hopOnto = (poseId, dir, toastMsg) => {
+    if (typeof clearAutoPath === 'function') clearAutoPath();
+    if (typeof save !== 'undefined' && save) {
+      save.px = item.x;
+      save.py = item.y;
+      save.dir = dir || _rotToFacingDir(item.rot);
+    }
+    if (typeof moveAnim !== 'undefined') {
+      moveAnim = { active: false, fromX: item.x, fromY: item.y, toX: item.x, toY: item.y, t: 0, dur: 140, stepIdx: 0 };
+    }
+    if (typeof setMyPose === 'function') setMyPose(poseId, true);
+    if (typeof broadcastMyState === 'function') broadcastMyState();
+    if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+    if (toastMsg && typeof showZoneToast === 'function') showZoneToast(toastMsg);
+    if (typeof recordMapPropInteraction === 'function') recordMapPropInteraction();
+  };
+
+  if (id === 'in_bed') {
+    hopOnto('sleep', 'down', '🛏️ Đã lên Giường Gỗ Ấm nằm ngủ Zzz... (Di chuyển để thức dậy!)');
+    return true;
+  }
+  if (id === 'in_sofa') {
+    hopOnto('sit', _rotToFacingDir(item.rot), '🛋️ Ngồi Sofa Nhung Xanh cực êm! (Di chuyển để đứng dậy)');
+    return true;
+  }
+  if (id === 'in_chair') {
+    hopOnto('sit', _rotToFacingDir(item.rot), '🪑 Đã ngồi lên Ghế Đẩu Gỗ!');
+    return true;
+  }
+  if (id === 'out_bench') {
+    hopOnto('sit', _rotToFacingDir(item.rot), '🪑 Ngồi Ghế Gỗ Sân Vườn hóng gió ngắm ruộng lúa thật chill!');
+    return true;
+  }
+  if (id === 'out_picnic') {
+    hopOnto('sit', 'down', '🧺 Ngồi Bàn Picnic Gỗ ngoài trời cực chill cùng bạn bè!');
+    return true;
+  }
+  if (id === 'in_tv') {
+    if (typeof recordMapPropInteraction === 'function') recordMapPropInteraction();
+    window.openHomeTvModal();
+    return true;
+  }
+  if (id === 'in_pc') {
+    if (typeof setMyPose === 'function') setMyPose('coding', true);
+    if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+    if (typeof showZoneToast === 'function') showZoneToast('🖥️ Đang ngồi Bàn PC Gaming RGB cày game & code thật chill!');
+    if (typeof recordMapPropInteraction === 'function') recordMapPropInteraction();
+    return true;
+  }
+  if (id === 'in_piano') {
+    if (typeof tone === 'function') {
+      [523, 659, 784, 1046, 784, 659].forEach((f, i) => tone(f, 0.16, 'triangle', 0.14, i * 0.11, 2400));
+    } else if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+    if (typeof showZoneToast === 'function') showZoneToast('🎹 Đang dạo một bản nhạc Piano cổ điển cực êm tai!');
+    if (typeof recordMapPropInteraction === 'function') recordMapPropInteraction();
+    return true;
+  }
+  if (id === 'in_fridge') {
+    if (typeof setMyPose === 'function') setMyPose('sip', true);
+    if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+    if (typeof showZoneToast === 'function') showZoneToast('🧋 Mở Tủ Lạnh Mini lấy ngay ly trà sữa mát lạnh!');
+    if (typeof recordMapPropInteraction === 'function') recordMapPropInteraction();
+    return true;
+  }
+  if (id === 'in_bookshelf') {
+    if (typeof SFX !== 'undefined' && SFX.talk) SFX.talk();
+    if (typeof showZoneToast === 'function') showZoneToast('📚 Đọc vài trang sách hay trên Kệ Sách Tri Thức!');
+    if (typeof recordMapPropInteraction === 'function') recordMapPropInteraction();
+    return true;
+  }
+  if (id === 'out_bbq') {
+    if (typeof SFX !== 'undefined' && SFX.fire) SFX.fire();
+    else if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+    if (typeof showZoneToast === 'function') showZoneToast('🍖 Xèo xèo... Nướng thịt BBQ thơm phức cả sân vườn!');
+    if (typeof recordMapPropInteraction === 'function') recordMapPropInteraction();
+    return true;
+  }
+  if (id === 'out_pond' || id === 'out_fountain') {
+    if (typeof SFX !== 'undefined' && SFX.splash) SFX.splash();
+    else if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+    if (typeof showZoneToast === 'function') showZoneToast(id === 'out_pond' ? '🐟 Cho đàn cá Koi trong hồ ăn thật thư giãn!' : '⛲ Nghe tiếng Đài Phun Nước róc rách giữa vườn!');
+    if (typeof recordMapPropInteraction === 'function') recordMapPropInteraction();
+    return true;
+  }
+  if (id === 'out_mailbox') {
+    if (typeof openFriendsModal === 'function') openFriendsModal();
+    return true;
   }
   return false;
 }

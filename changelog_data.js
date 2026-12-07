@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.18.2';
+  const APP_VERSION = '0.18.3';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.18.3',
+      date: '07/12/2026',
+      title: '🛏️ Ngủ Trên Giường • 📺 Bật Xem Tivi Retro Tại Nhà • 🪑 Ngồi Ghế Sân Vườn, Sofa & Bàn Picnic!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'NHÀ CỦA TÔI', text: '🛏️🪑 **Tương tác thật với Nội Thất & Ngoại Thất** (chạm trực tiếp hoặc đứng cạnh bấm `Space`/`A`, hoạt động cả ở nhà mình lẫn khi thăm nhà bạn bè): **Giường Gỗ Ấm** nhảy lên nằm ngủ `Zzz`, **Sofa Nhung / Ghế Đẩu / Ghế Gỗ Sân Vườn / Bàn Picnic** ngồi thư giãn, **PC Gaming** ngồi code, **Đàn Piano** dạo nhạc, **Tủ Lạnh Mini** lấy trà sữa, **Bếp BBQ / Hồ Cá Koi / Đài Phun Nước** có hiệu ứng riêng!' },
+        { tag: 'TIVI 16-BIT', text: '📺 **Tivi Retro 16-Bit** nay mở được màn hình TV thật tại nhà với **5 kênh chill sẵn có** + ô dán link **YouTube bất kỳ** (`youtu.be` / `watch?v=` / `shorts`) và nút chuyển nhanh **🎬 Watch Party** xem cùng bạn bè!' }
+      ]
+    },
     {
       version: '0.18.2',
       date: '07/12/2026',
       title: '🏙️ Mở Thẳng Quầy Hàng / Tiệm Công Cụ Khi Nói Chuyện Lại Với Các NPC Ở Thành Phố SGU!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'TIỆN ÍCH', text: '⚒️ Với các NPC cửa hàng ở **Thành Phố SGU** (**Thợ Rèn Minh — Tiệm Công Cụ**, **Cô Ba Chợ Lúa — Sạp Bán Lúa**, **Kiến Trúc Sư An — Siêu Thị Nội Thất**): lần đầu nhấn `Enter`/`Space` đọc xong thoại giới thiệu sẽ tự mở ngay quầy hàng, và **từ lần thứ 2 trở đi bỏ qua thoại, mở thẳng cửa hàng lập tức**!' }
       ]
