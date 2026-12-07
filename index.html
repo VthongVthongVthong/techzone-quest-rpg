@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.25.0-mxdkh7lj" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.25.0-mxdkh7lj" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.25.0-mxdkh7lj" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.25.0-mxdkh7lj" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.25.0-mxdkh7lj" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.25.0-mxdkh7lj" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.25.0-mxdkh7lj" />
+  <link rel="manifest" href="./manifest.json?v=0.26.0-mxdkq8ke" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.26.0-mxdkq8ke" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.26.0-mxdkq8ke" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.26.0-mxdkq8ke" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.26.0-mxdkq8ke" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.26.0-mxdkq8ke" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.26.0-mxdkq8ke" />
   <script>
-    window.APP_BUILD_ID = "0.25.0-mxdkh7lj";
+    window.APP_BUILD_ID = "0.26.0-mxdkq8ke";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4772,17 +4772,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.25.0-mxdkh7lj so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.26.0-mxdkq8ke so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.25.0-mxdkh7lj"></script>
-<script src="./courses_data.js?v=0.25.0-mxdkh7lj"></script>
-<script src="./exam_bank.js?v=0.25.0-mxdkh7lj"></script>
-<script src="./member_db_guides.js?v=0.25.0-mxdkh7lj"></script>
-<script src="./code_previews.js?v=0.25.0-mxdkh7lj"></script>
-<script src="./changelog_data.js?v=0.25.0-mxdkh7lj"></script>
-<script src="./world_map_ui.js?v=0.25.0-mxdkh7lj"></script>
-<script src="./locate_files.js?v=0.25.0-mxdkh7lj"></script>
-<script src="./cloze_bank.js?v=0.25.0-mxdkh7lj"></script>
+<script src="./config.js?v=0.26.0-mxdkq8ke"></script>
+<script src="./courses_data.js?v=0.26.0-mxdkq8ke"></script>
+<script src="./exam_bank.js?v=0.26.0-mxdkq8ke"></script>
+<script src="./member_db_guides.js?v=0.26.0-mxdkq8ke"></script>
+<script src="./code_previews.js?v=0.26.0-mxdkq8ke"></script>
+<script src="./changelog_data.js?v=0.26.0-mxdkq8ke"></script>
+<script src="./world_map_ui.js?v=0.26.0-mxdkq8ke"></script>
+<script src="./locate_files.js?v=0.26.0-mxdkq8ke"></script>
+<script src="./cloze_bank.js?v=0.26.0-mxdkq8ke"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -12032,6 +12032,7 @@ function renderOnlineRosterModal() {
       avatarCfg: profile.avatarCfg,
       preset: profile.preset,
       activePet: save.activePet || null,
+    petProfile: (typeof getMyActivePetSyncPayload === 'function') ? getMyActivePetSyncPayload() : null,
       activeAura: save.activeAura || null,
       breadUntil: typeof myBreadUntil !== 'undefined' ? myBreadUntil : 0,
       poopUntil: typeof myPoopUntil !== 'undefined' ? myPoopUntil : 0
@@ -12145,6 +12146,7 @@ function broadcastMyState(extra = {}) {
     status: myActivity,
     badges: Object.values(save.badges).filter(Boolean).length,
     activePet: save.activePet || null,
+    petProfile: (typeof getMyActivePetSyncPayload === 'function') ? getMyActivePetSyncPayload() : null,
     activeAura: save.activeAura || null,
     activeMount: save.activeMount || null,
     activeTitle: save.activeTitle || null,
@@ -12273,6 +12275,7 @@ async function connectMultiplayer() {
             status: myActivity,
             badges: Object.values(save.badges).filter(Boolean).length,
             activePet: save.activePet || null,
+    petProfile: (typeof getMyActivePetSyncPayload === 'function') ? getMyActivePetSyncPayload() : null,
             activeAura: save.activeAura || null,
             activeMount: save.activeMount || null,
             activeTitle: save.activeTitle || null,
@@ -12567,7 +12570,7 @@ async function _rpcWithSessionFallback(cli, fnName, args) {
 // =========================================================================
 window._serverClockOffsetMs = 0;
 window._econPendingOps = 0;
-const _LOCAL_ONLY_FURN_IDS = new Set(['in_king_bed', 'in_spa_tub', 'in_vanity_sink', 'in_kitchen_stove', 'in_arcade_rig', 'in_elevator', 'in_escalator', 'out_slide', 'out_swing', 'out_umbrella']);
+const _LOCAL_ONLY_FURN_IDS = new Set(['in_king_bed', 'in_spa_tub', 'in_vanity_sink', 'in_kitchen_stove', 'in_arcade_rig', 'in_elevator', 'in_escalator', 'in_cat_tree', 'in_pet_bed', 'in_pet_bowl', 'out_slide', 'out_swing', 'out_umbrella']);
 
 window.applyLocalCoinDelta = function (coinDelta, xpDelta = 0) {
   if (typeof save === 'undefined' || !save) return;
@@ -13871,6 +13874,19 @@ cv.addEventListener('click', e => {
     return;
   }
 
+  // Detect clicking directly on your own active Pet (following or perched) -> open Interactive Pet Playground!
+  if (save.activePet && typeof petStates === 'object' && petStates['hero'] && typeof openPetInteractModal === 'function') {
+    const hPet = petStates['hero'];
+    const clickWx = vx + cam.x, clickWy = vy + cam.y;
+    const petWx = hPet.x * TILE + 16, petWy = hPet.y * TILE + 14;
+    if (Math.hypot(clickWx - petWx, clickWy - petWy) <= 26) {
+      addClickRipple(Math.round(hPet.x), Math.round(hPet.y), '#ec4899');
+      SFX.coin();
+      openPetInteractModal(save.activePet);
+      return;
+    }
+  }
+
   // Detect clicking directly on 🐾 Pet Shop (shop_pet) -> walk into door & enter Zone 98!
   const hitPetShop = z.structures && z.structures.find(st => st.kind === 'shop_pet' && gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
   if (hitPetShop) {
@@ -14904,7 +14920,7 @@ function drawWorld(dt60 = 1) {
     const hidePeerGroundPet = (peerOnParkRide || peerPlayingBooth) && rp.activePet && rp.activePet !== 'bird';
     if (!hidePeerGroundPet && typeof updatePetCompanion === 'function') {
       const isPeerMov = Math.abs(rp.px - rp.rx) + Math.abs(rp.py - rp.ry) > 0.08;
-      const pPet = updatePetCompanion('peer_' + rp.handle, rp.activePet, rp.rx, rp.ry, rp.dir || 'down', isPeerMov, dt60, rp.activeMount || null);
+      const pPet = updatePetCompanion('peer_' + rp.handle, rp.activePet, rp.rx, rp.ry, rp.dir || 'down', isPeerMov, dt60, rp.activeMount || null, rp.petProfile || null);
       if (pPet && !pPet.perched) entities.push({ type: 'pet', y: pPet.y, obj: pPet });
     }
   });
@@ -14914,7 +14930,7 @@ function drawWorld(dt60 = 1) {
   const heroPlayingBooth = Boolean(window.myBoothAnim && Date.now() < window.myBoothAnim.until);
   const hideHeroGroundPet = (Boolean(hideHeroEntity) || heroPlayingBooth) && save.activePet && save.activePet !== 'bird';
   if (!hideHeroGroundPet && typeof updatePetCompanion === 'function') {
-    const heroPet = updatePetCompanion('hero', save.activePet, rx, ry, save.dir, moveAnim.active, dt60, save.activeMount || null);
+    const heroPet = updatePetCompanion('hero', save.activePet, rx, ry, save.dir, moveAnim.active, dt60, save.activeMount || null, (typeof getMyActivePetSyncPayload === 'function') ? getMyActivePetSyncPayload() : null);
     if (heroPet && !heroPet.perched) entities.push({ type: 'pet', y: heroPet.y, obj: heroPet });
   }
   entities.sort((a, b) => a.y - b.y);
@@ -21808,7 +21824,7 @@ function getPetDef(petId) {
   return PET_CATALOG.find(x => x.id === petId) || null;
 }
 
-function updatePetCompanion(key, petId, ownerRx, ownerRy, ownerDir, ownerMoving, dt60, ownerMount = null) {
+function updatePetCompanion(key, petId, ownerRx, ownerRy, ownerDir, ownerMoving, dt60, ownerMount = null, petProfile = null) {
   if (!petId || !getPetDef(petId)) {
     delete petStates[key];
     return null;
@@ -21824,11 +21840,15 @@ function updatePetCompanion(key, petId, ownerRx, ownerRy, ownerDir, ownerMoving,
       idleMs: 0,
       perched: false,
       moving: false,
-      ownerMount: ownerMount || null
+      ownerMount: ownerMount || null,
+      isHeroPet: key === 'hero',
+      petProfile: petProfile || null
     };
     petStates[key] = st;
   }
   st.ownerMount = ownerMount || null;
+  st.isHeroPet = (key === 'hero');
+  st.petProfile = petProfile || (st.isHeroPet && typeof getPetProfile === 'function' ? getPetProfile(petId) : null);
   const distToOwner = Math.hypot(ownerRx - st.x, ownerRy - st.y);
   if (distToOwner > 7) {
     st.x = ownerRx - 0.85;
@@ -21913,6 +21933,7 @@ function drawPetSpriteFlipped(ctx, img, cx, cy, size, facing) {
 }
 
 // Draws ground pets and flying (non-perched) birds in Y-sorted entity pass
+// Supports Growth Stages (Bé Con -> Hơi Lớn -> Trưởng Thành), Outfits, Custom Names & Bouncing Toys!
 function drawWorldPet(ctx, st, z, ox, oy, tickNow) {
   if (!st || st.perched) return;
   const sprites = ensurePetSprites();
@@ -21921,13 +21942,36 @@ function drawWorldPet(ctx, st, z, ox, oy, tickNow) {
   const sx = Math.round(st.x * 32 - ox);
   const sy = Math.round(st.y * 32 - oy);
 
+  // Resolve Pet Profile (hero's own saved profile OR peer's synced petProfile!)
+  const pf = st.petProfile || (st.isHeroPet && typeof getPetProfile === 'function' ? getPetProfile(st.petId) : null) || { stage: 0, outfit: null, toy: null, name: '' };
+  const stage = Math.max(0, Math.min(2, Number(pf.stage || 0)));
+  const scaleMult = stage === 0 ? 0.74 : (stage === 1 ? 0.92 : 1.12);
+
+  // If Hero threw a live toy ball on the world map, animate the pet hopping playfully near the bouncing ball!
+  let toyHop = 0;
+  if (st.isHeroPet && window._petWorldToyAnim && Date.now() < window._petWorldToyAnim.until) {
+    const tProg = 1 - (window._petWorldToyAnim.until - Date.now()) / 4200;
+    const bounce = Math.abs(Math.sin(tProg * Math.PI * 6));
+    toyHop = -Math.round(bounce * 5);
+    const bx = sx + 16 + st.facing * (18 + Math.sin(tProg * Math.PI * 3) * 8);
+    const by = sy + 20 - Math.round(bounce * 14);
+    if (typeof drawPetToyPixel === 'function') drawPetToyPixel(ctx, window._petWorldToyAnim.toyId || 'yarn_ball', bx, by, tickNow);
+  }
+
   if (st.petId === 'bird') {
-    const hover = Math.round(Math.sin(tickNow * 0.22) * 4);
+    const hover = Math.round(Math.sin(tickNow * 0.22) * 4) + toyHop;
     const wingFrame = Math.floor(tickNow / 7) % 2 === 0 ? sp.fly0 : sp.fly1;
-    // Soft ground shadow beneath flying bird
+    const bSize = Math.round(26 * scaleMult);
     ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
-    ctx.beginPath(); ctx.ellipse(sx + 16, sy + 24, 7, 3, 0, 0, Math.PI * 2); ctx.fill();
-    drawPetSpriteFlipped(ctx, wingFrame, sx + 16, sy + 2 + hover, 26, st.facing);
+    ctx.beginPath(); ctx.ellipse(sx + 16, sy + 24, Math.round(7 * scaleMult), 3, 0, 0, Math.PI * 2); ctx.fill();
+    drawPetSpriteFlipped(ctx, wingFrame, sx + 16, sy + 2 + hover, bSize, st.facing);
+    if (pf.outfit && typeof drawPetOutfitPixel === 'function') {
+      drawPetOutfitPixel(ctx, pf.outfit, sx + 16, sy + 2 + hover, bSize, st.facing, tickNow);
+    }
+    if (pf.name && typeof drawNameplate === 'function') {
+      const stIcon = stage === 0 ? '🐣' : (stage === 1 ? '🐤' : '🦜');
+      drawNameplate(sx + 16, sy - 14 + hover, `${stIcon} ${pf.name}`, 'rgba(15,23,42,0.82)', '#fef08a');
+    }
     return;
   }
 
@@ -21936,23 +21980,27 @@ function drawWorldPet(ctx, st, z, ox, oy, tickNow) {
   const img = st.moving
     ? (Math.floor(tickNow / 8) % 2 === 0 ? sp.walk0 : sp.walk1)
     : sp.sit;
-  const hop = st.moving ? -Math.round(Math.abs(Math.sin(tickNow * 0.35)) * 2.5) : 0;
+  const hop = (st.moving ? -Math.round(Math.abs(Math.sin(tickNow * 0.35)) * 2.5) : 0) + toyHop;
+  const pSize = Math.round(28 * scaleMult);
+  const footLift = Math.round((28 - pSize) * 0.38);
 
   if (inWater) {
     const bob = Math.round(Math.sin(tickNow * 0.2) * 1.5);
     ctx.fillStyle = 'rgba(125, 211, 252, 0.55)';
-    ctx.beginPath(); ctx.ellipse(sx + 16, sy + 22, 11, 4, 0, 0, Math.PI * 2); ctx.fill();
-    // Draw upper part of pet swimming cheerfully!
+    ctx.beginPath(); ctx.ellipse(sx + 16, sy + 22, Math.round(11 * scaleMult), 4, 0, 0, Math.PI * 2); ctx.fill();
     ctx.save();
-    ctx.beginPath(); ctx.rect(sx, sy - 4, 32, 26); ctx.clip();
-    drawPetSpriteFlipped(ctx, img, sx + 16, sy + 14 + bob, 28, st.facing);
+    ctx.beginPath(); ctx.rect(sx - 4, sy - 8, 40, 30); ctx.clip();
+    drawPetSpriteFlipped(ctx, img, sx + 16, sy + 14 + bob + footLift, pSize, st.facing);
+    if (pf.outfit && typeof drawPetOutfitPixel === 'function') {
+      drawPetOutfitPixel(ctx, pf.outfit, sx + 16, sy + 14 + bob + footLift, pSize, st.facing, tickNow);
+    }
     ctx.restore();
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(sx + 8, sy + 21, 5, 2); ctx.fillRect(sx + 18, sy + 22, 6, 2);
   } else {
     const mId = st.ownerMount;
+    let drawY = sy + 14 + hop + footLift;
     if (mId) {
-      // Cute 16-bit Mini Mount right beneath the Pet's paws matching owner's equipped vehicle!
       const bobM = (mId === 'cloud' || mId === 'hoverboard') ? Math.round(Math.sin(tickNow * 0.2) * 2) : 0;
       ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
       ctx.beginPath(); ctx.ellipse(sx + 16, sy + 27, 11, 4, 0, 0, Math.PI * 2); ctx.fill();
@@ -21966,23 +22014,34 @@ function drawWorldPet(ctx, st, z, ox, oy, tickNow) {
         ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 7, sy + 20 + bobM, 18, 4);
         ctx.fillStyle = '#f472b6'; ctx.fillRect(sx + 10, sy + 21 + bobM, 12, 2);
       } else {
-        // Mini Skateboard / Scooter / Mini Kart matching skateboard/scooter/bike!
         const bCol = mId === 'scooter' ? '#22c55e' : (mId === 'bike' ? '#3b82f6' : '#f97316');
         ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 5, sy + 20, 22, 5);
         ctx.fillStyle = bCol; ctx.fillRect(sx + 7, sy + 21, 18, 3);
         ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 8, sy + 25, 4, 3); ctx.fillRect(sx + 20, sy + 25, 4, 3);
       }
-      drawPetSpriteFlipped(ctx, sp.sit, sx + 16, sy + 11 + bobM, 26, st.facing);
+      drawY = sy + 11 + bobM + footLift;
+      drawPetSpriteFlipped(ctx, sp.sit, sx + 16, drawY, Math.round(26 * scaleMult), st.facing);
+      if (pf.outfit && typeof drawPetOutfitPixel === 'function') {
+        drawPetOutfitPixel(ctx, pf.outfit, sx + 16, drawY, Math.round(26 * scaleMult), st.facing, tickNow);
+      }
     } else {
       ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
-      ctx.beginPath(); ctx.ellipse(sx + 16, sy + 26, 10, 4, 0, 0, Math.PI * 2); ctx.fill();
-      drawPetSpriteFlipped(ctx, img, sx + 16, sy + 14 + hop, 28, st.facing);
+      ctx.beginPath(); ctx.ellipse(sx + 16, sy + 26, Math.round(10 * scaleMult), 4, 0, 0, Math.PI * 2); ctx.fill();
+      drawPetSpriteFlipped(ctx, img, sx + 16, drawY, pSize, st.facing);
+      if (pf.outfit && typeof drawPetOutfitPixel === 'function') {
+        drawPetOutfitPixel(ctx, pf.outfit, sx + 16, drawY, pSize, st.facing, tickNow);
+      }
+    }
+    // Custom Pet Nameplate + Stage Badge above pet!
+    if (pf.name && typeof drawNameplate === 'function') {
+      const stTag = stage === 0 ? '🍼' : (stage === 1 ? '⭐' : '👑');
+      drawNameplate(sx + 16, drawY - Math.round(pSize * 0.56) - 2, `${stTag} ${pf.name}`, 'rgba(15,23,42,0.82)', stage === 2 ? '#fef08a' : '#bae6fd');
     }
     // Occasional tiny heart when sitting happily next to owner!
     if (!st.moving && st.idleMs > 2500 && Math.floor(tickNow / 90) % 4 === 0) {
       const hY = (tickNow % 90) * 0.14;
       ctx.fillStyle = '#fb7185'; ctx.font = 'bold 9px Segoe UI'; ctx.textAlign = 'center';
-      ctx.fillText('♥', sx + 16, sy - 2 - hY);
+      ctx.fillText('♥', sx + 16, drawY - Math.round(pSize * 0.65) - hY);
     }
   }
 }
@@ -21993,13 +22052,19 @@ function drawPerchedBirdOnOwner(ctx, key, sx, sy, dir, tickNow, isSwimming) {
   if (!st || st.petId !== 'bird' || !st.perched) return;
   const sprites = ensurePetSprites();
   if (!sprites || !sprites.bird) return;
+  const pf = st.petProfile || (key === 'hero' && typeof getPetProfile === 'function' ? getPetProfile('bird') : null) || { stage: 0, outfit: null };
+  const stage = Math.max(0, Math.min(2, Number(pf.stage || 0)));
+  const bSize = Math.round(22 * (stage === 0 ? 0.78 : (stage === 1 ? 0.94 : 1.12)));
   const swimOff = isSwimming ? 10 : 0;
   const bob = Math.round(Math.sin(tickNow * 0.1) * 1);
   // Sit neatly on the character's right/left shoulder!
   const shX = dir === 'left' ? sx + 23 : sx + 9;
   const shY = sy - 1 + swimOff + bob;
   const face = dir === 'left' ? -1 : 1;
-  drawPetSpriteFlipped(ctx, sprites.bird.perch, shX, shY, 22, face);
+  drawPetSpriteFlipped(ctx, sprites.bird.perch, shX, shY, bSize, face);
+  if (pf.outfit && typeof drawPetOutfitPixel === 'function') {
+    drawPetOutfitPixel(ctx, pf.outfit, shX, shY, bSize, face, tickNow);
+  }
   // Occasional cute musical chirp ♪ while perched on shoulder!
   if (Math.floor(tickNow / 70) % 3 === 0) {
     const nOff = (tickNow % 70) * 0.16;
@@ -22011,13 +22076,225 @@ function drawPerchedBirdOnOwner(ctx, key, sx, sy, dir, tickNow, isSwimming) {
 }
 
 // =========================================================================
-// PET SHOP MODAL UI (ZONE 2 — BUY & EQUIP PETS FOR 500 XU EACH)
+// PET GROWTH STAGES (BÉ CON -> HƠI LỚN -> TRƯỞNG THÀNH), OUTFITS & TOYS (v0.26.0)
 // =========================================================================
+const PET_OUTFITS = [
+  { id: 'scarf_red',    icon: '🧣', name: 'Khăn Quàng Đỏ Ấm',    price: 40, desc: 'Khăn len đỏ thắt cổ siêu cưng cho bé Pet!' },
+  { id: 'bow_pink',     icon: '🎀', name: 'Nơ Hồng Xinh Xắn',    price: 45, desc: 'Chiếc nơ hồng buộc tai cực kỳ đáng yêu!' },
+  { id: 'glasses_cool', icon: '🕶️', name: 'Kính Râm Ngầu Đét',   price: 55, desc: 'Kính mát 16-bit biến bé Pet thành dân chơi SGU!' },
+  { id: 'hoodie_blue',  icon: '🧥', name: 'Áo Hoodie Xanh SGU',  price: 65, desc: 'Áo hoodie đồng phục xanh năng động giữ ấm mùa tuyết!' },
+  { id: 'crown_gold',   icon: '👑', name: 'Vương Miện Boss Nhỏ', price: 90, desc: 'Vương miện vàng lấp lánh dành cho Boss lớn!' }
+];
+
+const PET_TOYS = [
+  { id: 'yarn_ball',    icon: '🧶', name: 'Banh Len Mèo Đỏ',     price: 35, xpBonus: 15, desc: 'Cuộn len đỏ lăn tròn — ném cho Mèo/Cún vồ cực vui!' },
+  { id: 'tennis_ball',  icon: '🎾', name: 'Banh Tennis Nảy Cao', price: 40, xpBonus: 16, desc: 'Quả bóng tennis nảy tưng tưng bắt bóng siêu nhanh!' },
+  { id: 'feather_wand', icon: '🪶', name: 'Cần Câu Lông Vũ',     price: 50, xpBonus: 18, desc: 'Cần câu lông vũ sặc sỡ dụ Pet nhảy vồ trên không!' },
+  { id: 'squeaky_bone', icon: '🦴', name: 'Cá / Xương Chút Chít',price: 45, xpBonus: 16, desc: 'Đồ chơi bóp kêu chút chít tăng độ thân thiết cực nhanh!' }
+];
+
+window.getPetStageInfo = function (petId, xpOrStage = 0, isStageVal = false) {
+  const stage = isStageVal
+    ? Math.max(0, Math.min(2, Number(xpOrStage || 0)))
+    : (xpOrStage >= 100 ? 2 : (xpOrStage >= 40 ? 1 : 0));
+  const isCat = petId === 'cat_white' || petId === 'cat_black';
+  const isDog = petId === 'dog_white' || petId === 'dog_black';
+  const labels = isCat
+    ? ['Mèo Con', 'Mèo Nhỡ (Hơi Lớn)', 'Mèo Trưởng Thành']
+    : (isDog
+      ? ['Cún Con', 'Cún Nhỡ (Hơi Lớn)', 'Cún Trưởng Thành']
+      : ['Chim Non', 'Chim Chuyền (Hơi Lớn)', 'Chim Trưởng Thành']);
+  const icons = isCat ? ['🍼🐱', '⭐🐈', '👑🦁'] : (isDog ? ['🍼🐶', '⭐🐕', '👑🐺'] : ['🍼🐣', '⭐🐤', '👑🦜']);
+  const nextXp = stage === 0 ? 40 : (stage === 1 ? 100 : 100);
+  const prevXp = stage === 0 ? 0 : (stage === 1 ? 40 : 100);
+  return { stage, label: labels[stage], icon: icons[stage], nextXp, prevXp, scale: stage === 0 ? 0.74 : (stage === 1 ? 0.92 : 1.12) };
+};
+
+window.drawPetOutfitPixel = function (ctx, outfitId, cx, cy, size, facing, tickNow) {
+  if (!outfitId) return;
+  const s = size / 28;
+  ctx.save();
+  ctx.translate(Math.round(cx), Math.round(cy));
+  if (facing < 0) ctx.scale(-1, 1);
+  if (outfitId === 'scarf_red') {
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(Math.round(-7 * s), Math.round(1 * s), Math.round(14 * s), Math.round(5 * s));
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(Math.round(-6 * s), Math.round(2 * s), Math.round(12 * s), Math.round(3 * s));
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(Math.round(3 * s), Math.round(4 * s), Math.round(3 * s), Math.round(5 * s));
+  } else if (outfitId === 'bow_pink') {
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(Math.round(-5 * s), Math.round(-11 * s), Math.round(10 * s), Math.round(5 * s));
+    ctx.fillStyle = '#ec4899'; ctx.fillRect(Math.round(-4 * s), Math.round(-10 * s), Math.round(3 * s), Math.round(3 * s));
+    ctx.fillRect(Math.round(1 * s), Math.round(-10 * s), Math.round(3 * s), Math.round(3 * s));
+    ctx.fillStyle = '#fbcfe8'; ctx.fillRect(Math.round(-1 * s), Math.round(-9 * s), Math.round(2 * s), Math.round(2 * s));
+  } else if (outfitId === 'glasses_cool') {
+    ctx.fillStyle = '#020617';
+    ctx.fillRect(Math.round(-6 * s), Math.round(-5 * s), Math.round(13 * s), Math.round(4 * s));
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(Math.round(-5 * s), Math.round(-4 * s), Math.round(4 * s), Math.round(2 * s));
+    ctx.fillRect(Math.round(2 * s), Math.round(-4 * s), Math.round(4 * s), Math.round(2 * s));
+  } else if (outfitId === 'hoodie_blue') {
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(Math.round(-8 * s), Math.round(2 * s), Math.round(16 * s), Math.round(9 * s));
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(Math.round(-7 * s), Math.round(3 * s), Math.round(14 * s), Math.round(7 * s));
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(Math.round(-4 * s), Math.round(4 * s), Math.round(8 * s), Math.round(3 * s));
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(Math.round(-1 * s), Math.round(3 * s), Math.round(2 * s), Math.round(7 * s));
+  } else if (outfitId === 'crown_gold') {
+    const sh = (Math.floor((tickNow || 0) / 14) % 2 === 0) ? '#fef08a' : '#facc15';
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(Math.round(-6 * s), Math.round(-14 * s), Math.round(12 * s), Math.round(6 * s));
+    ctx.fillStyle = sh;
+    ctx.fillRect(Math.round(-5 * s), Math.round(-11 * s), Math.round(10 * s), Math.round(3 * s));
+    ctx.fillRect(Math.round(-5 * s), Math.round(-13 * s), Math.round(2 * s), Math.round(2 * s));
+    ctx.fillRect(Math.round(-1 * s), Math.round(-14 * s), Math.round(2 * s), Math.round(3 * s));
+    ctx.fillRect(Math.round(3 * s), Math.round(-13 * s), Math.round(2 * s), Math.round(2 * s));
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(Math.round(-1 * s), Math.round(-10 * s), Math.round(2 * s), Math.round(2 * s));
+  }
+  ctx.restore();
+};
+
+window.drawPetToyPixel = function (ctx, toyId, cx, cy, tickNow) {
+  ctx.save();
+  ctx.translate(Math.round(cx), Math.round(cy));
+  ctx.fillStyle = '#020617';
+  if (toyId === 'tennis_ball') {
+    ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#a3e635'; ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(-3, -1, 6, 2);
+  } else if (toyId === 'feather_wand') {
+    const sw = Math.sin((tickNow || 0) * 0.25) * 3;
+    ctx.fillStyle = '#facc15'; ctx.fillRect(-2, -8, 3, 14);
+    ctx.fillStyle = '#ec4899'; ctx.fillRect(Math.round(sw - 4), -10, 8, 5);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(Math.round(sw - 2), -13, 5, 4);
+  } else if (toyId === 'squeaky_bone') {
+    ctx.fillRect(-7, -3, 14, 6);
+    ctx.fillStyle = '#fef3c7'; ctx.fillRect(-6, -2, 12, 4);
+    ctx.fillRect(-7, -4, 4, 8); ctx.fillRect(3, -4, 4, 8);
+  } else {
+    // Yarn Ball (Banh Len Mèo Đỏ!)
+    ctx.beginPath(); ctx.arc(0, 0, 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fecaca'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(-4, -2); ctx.lineTo(4, 2); ctx.moveTo(-3, 3); ctx.lineTo(3, -3); ctx.stroke();
+    ctx.strokeStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(4, 3); ctx.quadraticCurveTo(9, 6, 11, 2); ctx.stroke();
+  }
+  ctx.restore();
+};
+
 function ensureSavePetFields() {
   if (typeof save === 'undefined' || !save) return;
   if (!Array.isArray(save.ownedPets)) save.ownedPets = [];
   if (typeof save.activePet === 'undefined') save.activePet = null;
+  if (!save.petProfiles || typeof save.petProfiles !== 'object') save.petProfiles = {};
+  if (!Array.isArray(save.ownedPetOutfits)) save.ownedPetOutfits = [];
+  if (!Array.isArray(save.ownedPetToys)) save.ownedPetToys = ['yarn_ball']; // Starter Yarn Ball so player can interact right away or buy better toys!
 }
+
+window.getPetProfile = function (petId) {
+  ensureSavePetFields();
+  if (!petId) return null;
+  const def = getPetDef(petId);
+  if (!save.petProfiles[petId]) {
+    save.petProfiles[petId] = {
+      name: def ? def.name.split(' ').slice(-1)[0] : 'Mochi',
+      xp: 0,
+      stage: 0,
+      outfit: null,
+      toy: 'yarn_ball',
+      lastFeedAt: 0
+    };
+  }
+  const pf = save.petProfiles[petId];
+  pf.xp = Number(pf.xp || 0);
+  pf.stage = pf.xp >= 100 ? 2 : (pf.xp >= 40 ? 1 : 0);
+  if (!pf.toy) pf.toy = 'yarn_ball';
+  return pf;
+};
+
+window.getMyActivePetSyncPayload = function () {
+  ensureSavePetFields();
+  if (!save || !save.activePet) return null;
+  const pf = window.getPetProfile(save.activePet);
+  return pf ? { name: pf.name, stage: pf.stage, outfit: pf.outfit || null, toy: pf.toy || null } : null;
+};
+
+window.addPetGrowthXp = function (petId, deltaXp, reasonText = '') {
+  const pf = window.getPetProfile(petId);
+  if (!pf) return null;
+  const prevStage = pf.stage;
+  pf.xp = Math.min(200, (pf.xp || 0) + deltaXp);
+  pf.stage = pf.xp >= 100 ? 2 : (pf.xp >= 40 ? 1 : 0);
+  const stInfo = window.getPetStageInfo(petId, pf.xp);
+  if (typeof persistSave === 'function') persistSave();
+  if (typeof broadcastMyState === 'function') broadcastMyState();
+  if (pf.stage > prevStage) {
+    if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+    if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 40);
+    if (typeof showZoneToast === 'function') {
+      showZoneToast(`🎉✨ CHÚC MỪNG! Bé ${pf.name} đã lớn lên thành ${stInfo.icon} ${stInfo.label}!`);
+    }
+  } else if (reasonText && typeof showZoneToast === 'function') {
+    showZoneToast(`${reasonText} (+${deltaXp} XP Pet • ${stInfo.label})`);
+  }
+  return { pf, evolved: pf.stage > prevStage, stInfo };
+};
+
+let _petShopTab = 'pets'; // 'pets' | 'acc'
+window.setPetShopTab = function (tab) {
+  _petShopTab = tab || 'pets';
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  renderPetShopModal();
+};
+
+window.buyPetOutfit = function (outfitId) {
+  ensureSavePetFields();
+  const def = PET_OUTFITS.find(o => o.id === outfitId);
+  if (!def) return;
+  if (!save.ownedPetOutfits.includes(outfitId)) {
+    if ((save.coins || 0) < def.price) {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      if (typeof showZoneToast === 'function') showZoneToast(`🪙 Cần ${def.price} Xu để mua ${def.icon} ${def.name}!`);
+      return;
+    }
+    if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(-def.price);
+    else save.coins = Math.max(0, (save.coins || 0) - def.price);
+    save.ownedPetOutfits.push(outfitId);
+    if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+    if (typeof showZoneToast === 'function') showZoneToast(`🎀 Đã mua ${def.icon} ${def.name} cho Pet!`);
+  }
+  const targetPet = save.activePet || save.ownedPets[0];
+  if (targetPet) {
+    const pf = window.getPetProfile(targetPet);
+    pf.outfit = (pf.outfit === outfitId) ? null : outfitId;
+  }
+  if (typeof persistSave === 'function') persistSave();
+  if (typeof broadcastMyState === 'function') broadcastMyState();
+  renderPetShopModal();
+  if (window._activePetInteractId) window.openPetInteractModal(window._activePetInteractId);
+};
+
+window.buyPetToy = function (toyId) {
+  ensureSavePetFields();
+  const def = PET_TOYS.find(t => t.id === toyId);
+  if (!def) return;
+  if (!save.ownedPetToys.includes(toyId)) {
+    if ((save.coins || 0) < def.price) {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      if (typeof showZoneToast === 'function') showZoneToast(`🪙 Cần ${def.price} Xu để mua ${def.icon} ${def.name}!`);
+      return;
+    }
+    if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(-def.price);
+    else save.coins = Math.max(0, (save.coins || 0) - def.price);
+    save.ownedPetToys.push(toyId);
+    if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+    if (typeof showZoneToast === 'function') showZoneToast(`🧶 Đã mua ${def.icon} ${def.name} cho Pet!`);
+  }
+  const targetPet = save.activePet || save.ownedPets[0];
+  if (targetPet) {
+    const pf = window.getPetProfile(targetPet);
+    pf.toy = toyId;
+  }
+  if (typeof persistSave === 'function') persistSave();
+  if (typeof broadcastMyState === 'function') broadcastMyState();
+  renderPetShopModal();
+  if (window._activePetInteractId) window.openPetInteractModal(window._activePetInteractId);
+};
 
 function renderPetShopModal() {
   ensureSavePetFields();
@@ -22028,21 +22305,85 @@ function renderPetShopModal() {
 
   if (coinsEl) coinsEl.textContent = `${save.coins || 0} Xu`;
   const curDef = getPetDef(save.activePet);
+  const curPf = save.activePet ? window.getPetProfile(save.activePet) : null;
+  const curSt = curPf ? window.getPetStageInfo(save.activePet, curPf.xp) : null;
   if (activeEl) {
     activeEl.innerHTML = curDef
-      ? `<span>🐾 Đang đi cùng: <strong style="color:#fef08a;">${curDef.icon} ${curDef.name}</strong></span> <button type="button" class="arc-px-btn coral sm" style="min-height:36px;" onclick="unequipPet()">🏡 Cất Về Nhà Pet</button>`
-      : `<span style="color:#a7f3d0;">🐾 Bạn chưa mang theo thú cưng nào. Chọn nhận nuôi hoặc gọi bé đi cùng bên dưới!</span>`;
+      ? `<span>🐾 Đang đi cùng: <strong style="color:#fef08a;">${curDef.icon} ${curPf ? curPf.name : curDef.name}</strong> <span style="color:#7dd3fc;">(${curSt ? curSt.label : 'Bé Con'})</span></span>
+         <div style="display:flex;gap:6px;flex-wrap:wrap;">
+           <button type="button" class="arc-px-btn mint sm" style="min-height:36px;" onclick="closeModal('modal-petshop');openPetInteractModal('${save.activePet}')">🧶 Chơi Với Pet</button>
+           <button type="button" class="arc-px-btn coral sm" style="min-height:36px;" onclick="unequipPet()">🏡 Cất Về Nhà</button>
+         </div>`
+      : `<span style="color:#a7f3d0;">🐾 Bạn chưa mang theo thú cưng nào. Nhận nuôi Pet mới (được đặt tên ngay!) hoặc mua phụ kiện bên dưới!</span>`;
+  }
+
+  const tabsHtml = `
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+      <button type="button" class="arc-px-btn ${_petShopTab === 'pets' ? 'start' : 'lb'} sm" style="min-height:38px;" onclick="setPetShopTab('pets')">🐾 Nhận Nuôi Pet (500 Xu)</button>
+      <button type="button" class="arc-px-btn ${_petShopTab === 'acc' ? 'start' : 'purple'} sm" style="min-height:38px;" onclick="setPetShopTab('acc')">🎀 Quần Áo &amp; Đồ Chơi Pet</button>
+    </div>
+  `;
+
+  if (_petShopTab === 'acc') {
+    const targetPet = save.activePet || save.ownedPets[0];
+    const tPf = targetPet ? window.getPetProfile(targetPet) : null;
+    const outfitHtml = PET_OUTFITS.map(o => {
+      const owned = save.ownedPetOutfits.includes(o.id);
+      const equipped = Boolean(tPf && tPf.outfit === o.id);
+      const canBuy = (save.coins || 0) >= o.price;
+      const btn = equipped
+        ? `<button type="button" class="arc-px-btn coral sm" style="min-height:38px;" onclick="buyPetOutfit('${o.id}')">✅ Đang Mặc (Tháo)</button>`
+        : owned
+          ? `<button type="button" class="arc-px-btn mint sm" style="min-height:38px;" onclick="buyPetOutfit('${o.id}')">👕 Cho Pet Mặc</button>`
+          : `<button type="button" class="arc-px-btn ${canBuy ? 'start' : 'back'} sm" style="min-height:38px;" onclick="buyPetOutfit('${o.id}')">🪙 Mua ${o.price} Xu</button>`;
+      return `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px;background:${equipped ? '#3b0764' : '#1e293b'};border:3px solid ${equipped ? '#e879f9' : '#334155'};box-shadow:0 3px 0 #020617;">
+          <div>
+            <div style="font-weight:900;color:#fef08a;font-size:0.86rem;">${o.icon} ${o.name} ${owned ? '<span style="color:#4ade80;font-size:0.68rem;">✔ ĐÃ MUA</span>' : ''}</div>
+            <div style="font-size:0.74rem;color:#cbd5e1;margin-top:2px;">${o.desc}</div>
+          </div>
+          <div style="flex-shrink:0;">${btn}</div>
+        </div>
+      `;
+    }).join('');
+    const toyHtml = PET_TOYS.map(t => {
+      const owned = save.ownedPetToys.includes(t.id);
+      const equipped = Boolean(tPf && tPf.toy === t.id);
+      const canBuy = (save.coins || 0) >= t.price;
+      const btn = equipped
+        ? `<button type="button" class="arc-px-btn mint sm" style="min-height:38px;" onclick="if('${targetPet || ''}'){closeModal('modal-petshop');openPetInteractModal('${targetPet || ''}');}">✅ Đang Dùng • Chơi</button>`
+        : owned
+          ? `<button type="button" class="arc-px-btn lb sm" style="min-height:38px;" onclick="buyPetToy('${t.id}')">🧶 Chọn Chơi</button>`
+          : `<button type="button" class="arc-px-btn ${canBuy ? 'start' : 'back'} sm" style="min-height:38px;" onclick="buyPetToy('${t.id}')">🪙 Mua ${t.price} Xu</button>`;
+      return `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px;background:${equipped ? '#064e3b' : '#1e293b'};border:3px solid ${equipped ? '#4ade80' : '#334155'};box-shadow:0 3px 0 #020617;">
+          <div>
+            <div style="font-weight:900;color:#fef08a;font-size:0.86rem;">${t.icon} ${t.name} <span style="font-size:0.68rem;color:#7dd3fc;">(+${t.xpBonus} XP Pet/lượt)</span></div>
+            <div style="font-size:0.74rem;color:#cbd5e1;margin-top:2px;">${t.desc}</div>
+          </div>
+          <div style="flex-shrink:0;">${btn}</div>
+        </div>
+      `;
+    }).join('');
+    listEl.innerHTML = tabsHtml +
+      `<div style="font-weight:900;font-size:0.8rem;color:#f9a8d4;margin:4px 0 2px;">👕 QUẦN ÁO &amp; PHỤ KIỆN ĐEO CHO PET (HIỆN TRỰC TIẾP TRÊN BẢN ĐỒ):</div>` +
+      outfitHtml +
+      `<div style="font-weight:900;font-size:0.8rem;color:#7dd3fc;margin:8px 0 2px;">🧶 ĐỒ CHƠI TƯƠNG TÁC (CLICK VÀO PET ĐỂ NÉM BANH &amp; CHƠI!):</div>` +
+      toyHtml;
+    return;
   }
 
   const sprites = ensurePetSprites();
-  listEl.innerHTML = PET_CATALOG.map(pet => {
+  listEl.innerHTML = tabsHtml + PET_CATALOG.map(pet => {
     const owned = save.ownedPets.includes(pet.id);
     const active = save.activePet === pet.id;
     const canBuy = (save.coins || 0) >= pet.price;
+    const pf = owned ? window.getPetProfile(pet.id) : null;
+    const stInfo = pf ? window.getPetStageInfo(pet.id, pf.xp) : null;
     const btnHtml = active
-      ? `<button type="button" class="arc-px-btn coral sm" style="min-height:40px;" onclick="unequipPet()">🏡 Đang Đi (Cất)</button>`
+      ? `<div style="display:flex;gap:5px;flex-wrap:wrap;"><button type="button" class="arc-px-btn mint sm" style="min-height:38px;" onclick="closeModal('modal-petshop');openPetInteractModal('${pet.id}')">🧶 Chơi</button><button type="button" class="arc-px-btn coral sm" style="min-height:38px;" onclick="unequipPet()">🏡 Cất</button></div>`
       : owned
-        ? `<button type="button" class="arc-px-btn mint sm" style="min-height:40px;" onclick="equipPet('${pet.id}')">🐾 Mang Theo</button>`
+        ? `<div style="display:flex;gap:5px;flex-wrap:wrap;"><button type="button" class="arc-px-btn mint sm" style="min-height:38px;" onclick="equipPet('${pet.id}')">🐾 Theo Chủ</button><button type="button" class="arc-px-btn lb sm" style="min-height:38px;" onclick="openPetNamingModal('${pet.id}',false)">✏️ Tên</button></div>`
         : `<button type="button" class="arc-px-btn ${canBuy ? 'start' : 'back'} sm" style="min-height:40px;" onclick="buyPet('${pet.id}')">🪙 Mua ${pet.price} Xu</button>`;
 
     return `
@@ -22051,9 +22392,8 @@ function renderPetShopModal() {
           <canvas id="pet-prev-${pet.id}" width="48" height="48" style="width:54px;height:54px;image-rendering:pixelated;background:#0f172a;border:3px solid ${active ? '#4ade80' : '#facc15'};border-radius:0;box-shadow:0 3px 0 #020617;flex-shrink:0;"></canvas>
           <div style="min-width:0;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <strong style="color:#fef08a;font-size:0.9rem;">${pet.icon} ${pet.name}</strong>
-              <span style="font-size:0.68rem;font-weight:900;padding:2px 6px;border-radius:0;background:#0f172a;color:#7dd3fc;border:2px solid #38bdf8;">${pet.badge}</span>
-              ${owned ? '<span style="font-size:0.68rem;font-weight:900;color:#4ade80;">✔ ĐÃ SỞ HỮU</span>' : ''}
+              <strong style="color:#fef08a;font-size:0.9rem;">${pet.icon} ${pf ? pf.name + ' (' + pet.name + ')' : pet.name}</strong>
+              <span style="font-size:0.68rem;font-weight:900;padding:2px 6px;border-radius:0;background:#0f172a;color:#7dd3fc;border:2px solid #38bdf8;">${stInfo ? (stInfo.icon + ' ' + stInfo.label) : pet.badge}</span>
             </div>
             <div style="font-size:0.75rem;color:#cbd5e1;margin-top:4px;line-height:1.4;">${pet.desc}</div>
           </div>
@@ -22063,7 +22403,7 @@ function renderPetShopModal() {
     `;
   }).join('');
 
-  // Paint crisp 16-bit preview sprites onto each preview canvas
+  // Paint crisp 16-bit preview sprites (including equipped outfits!) onto each preview canvas
   if (sprites) {
     PET_CATALOG.forEach(pet => {
       const cv = document.getElementById('pet-prev-' + pet.id);
@@ -22073,6 +22413,10 @@ function renderPetShopModal() {
       g.clearRect(0, 0, 48, 48);
       const src = pet.id === 'bird' ? sprites.bird.perch : sprites[pet.id].sit;
       if (src) g.drawImage(src, 4, 4, 40, 40);
+      const pf = save.ownedPets.includes(pet.id) ? window.getPetProfile(pet.id) : null;
+      if (pf && pf.outfit && typeof drawPetOutfitPixel === 'function') {
+        drawPetOutfitPixel(g, pf.outfit, 24, 24, 40, 1, 0);
+      }
     });
   }
 }
@@ -22112,13 +22456,16 @@ async function buyPet(petId) {
     save.ownedPets.push(petId);
   }
   save.activePet = petId;
+  window.getPetProfile(petId); // Initialize baby stage (0) profile!
   if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
   if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 36);
   if (typeof persistSave === 'function') persistSave();
   if (typeof broadcastMyState === 'function') broadcastMyState();
-  if (typeof showZoneToast === 'function') showZoneToast(`🐾 Đã nhận nuôi ${pet.name}! Bé đang đi cùng bạn rồi!`);
+  if (typeof showZoneToast === 'function') showZoneToast(`🐾 Đã nhận nuôi ${pet.name}! Hãy đặt tên cho bé Pet mới nhé!`);
   renderPetShopModal();
   if (typeof updateBagDockBadge === 'function') updateBagDockBadge();
+  // Ask player to name their brand-new baby pet immediately after purchase!
+  setTimeout(() => { if (typeof openPetNamingModal === 'function') openPetNamingModal(petId, true); }, 180);
 }
 
 function equipPet(petId) {
@@ -22308,12 +22655,18 @@ function renderBagModal() {
     const owned = save.ownedPets.includes(pet.id);
     const active = save.activePet === pet.id;
     const resting = owned && !active && restingIds.includes(pet.id);
+    const pf = owned ? window.getPetProfile(pet.id) : null;
+    const stInfo = pf ? window.getPetStageInfo(pet.id, pf.xp) : null;
     const actionBtn = active
-      ? `<button class="c-btn sm coral" onclick="togglePetFromBag('${pet.id}')">🏡 Nghỉ Ở Nhà</button>`
+      ? `<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
+          <button type="button" class="arc-px-btn start sm" onclick="closeModal('modal-bag');openPetInteractModal('${pet.id}')">🧶 Chơi</button>
+          <button type="button" class="arc-px-btn coral sm" onclick="togglePetFromBag('${pet.id}')">🏡 Nghỉ Nhà</button>
+        </div>`
       : owned
         ? `<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
-            <button class="c-btn sm mint" onclick="togglePetFromBag('${pet.id}')">🚶 Theo Chủ</button>
-            ${!resting ? `<button class="c-btn sm blue" onclick="if(typeof sendPetToRestAtHome==='function')sendPetToRestAtHome('${pet.id}')">🏡 Ở Nhà</button>` : ''}
+            <button type="button" class="arc-px-btn mint sm" onclick="togglePetFromBag('${pet.id}')">🚶 Theo Chủ</button>
+            <button type="button" class="arc-px-btn lb sm" onclick="closeModal('modal-bag');openPetInteractModal('${pet.id}')">🧶 Chơi</button>
+            ${!resting ? `<button type="button" class="arc-px-btn purple sm" onclick="if(typeof sendPetToRestAtHome==='function')sendPetToRestAtHome('${pet.id}')">🏡 Ở Nhà</button>` : ''}
           </div>`
         : `<span class="px-bag-lock">🔒 500 Xu${isFreeBag ? '' : ' (Z2)'}</span>`;
 
@@ -22321,8 +22674,8 @@ function renderBagModal() {
       <div class="px-bag-row${active ? ' active' : (!owned ? ' locked' : '')}">
         <canvas id="bag-pet-prev-${pet.id}" width="40" height="40" style="width:40px;height:40px;image-rendering:pixelated;background:${owned ? '#1e293b' : '#0f172a'};border:2px solid ${active ? '#4ade80' : (resting ? '#f472b6' : '#475569')};flex-shrink:0;"></canvas>
         <div style="flex:1;min-width:0;">
-          <div style="font-weight:900;font-size:0.82rem;color:#fef08a;">${pet.icon} ${pet.name} ${active ? '<span style="color:#4ade80;font-size:0.7rem;">• 🚶 THEO CHỦ</span>' : (resting ? '<span style="color:#f9a8d4;font-size:0.7rem;">• 🏡 NGHỈ Ở NHÀ</span>' : '')}</div>
-          <div style="font-size:0.73rem;color:#cbd5e1;">${pet.id === 'bird' ? 'Bay theo & tự đậu lên vai khi đứng yên!' : 'Chạy theo sát chủ & biết bơi qua hồ!'}</div>
+          <div style="font-weight:900;font-size:0.82rem;color:#fef08a;">${pet.icon} ${pf ? (pf.name + ' • ' + stInfo.icon + ' ' + stInfo.label) : pet.name} ${active ? '<span style="color:#4ade80;font-size:0.7rem;">• 🚶 THEO CHỦ</span>' : (resting ? '<span style="color:#f9a8d4;font-size:0.7rem;">• 🏡 NGHỈ Ở NHÀ</span>' : '')}</div>
+          <div style="font-size:0.73rem;color:#cbd5e1;">${pf ? `XP trưởng thành: ${pf.xp}/100 • Nhấn thẳng vào Pet trên map để chơi banh &amp; thay đồ!` : (pet.id === 'bird' ? 'Bay theo & tự đậu lên vai khi đứng yên!' : 'Chạy theo sát chủ & biết bơi qua hồ!')}</div>
         </div>
         <div style="flex-shrink:0;">${actionBtn}</div>
       </div>
@@ -22338,6 +22691,10 @@ function renderBagModal() {
       g.clearRect(0, 0, 40, 40);
       const src = pet.id === 'bird' ? sprites.bird.perch : sprites[pet.id].sit;
       if (src) g.drawImage(src, 4, 4, 32, 32);
+      const pf = save.ownedPets.includes(pet.id) ? window.getPetProfile(pet.id) : null;
+      if (pf && pf.outfit && typeof drawPetOutfitPixel === 'function') {
+        drawPetOutfitPixel(g, pf.outfit, 20, 20, 32, 1, 0);
+      }
     });
   }
 
@@ -22452,6 +22809,257 @@ function drawPetShopInteriorRoom(ctx, z, cols, rows, ox, oy, tickNow) {
     drawNameplate(7 * TILE - ox, 9 * TILE - oy - 4, '🚪 Ra Zone 2', 'rgba(29,78,216,0.9)', '#fff');
   }
 }
+
+// =========================================================================
+// 🏷️ PET NAMING MODAL (AUTO-OPENS RIGHT AFTER BUYING A PET!)
+// =========================================================================
+window.openPetNamingModal = function (petId, isFirstTime = false) {
+  const def = getPetDef(petId);
+  const pf = window.getPetProfile(petId);
+  if (!def || !pf) return;
+  let m = document.getElementById('modal-pet-naming');
+  if (!m) {
+    m = document.createElement('div');
+    m.id = 'modal-pet-naming';
+    m.className = 'modal-bg';
+    m.style.zIndex = '9650';
+    document.body.appendChild(m);
+  }
+  const stInfo = window.getPetStageInfo(petId, pf.xp);
+  const suggestions = ['Mochi', 'Bơ', 'Nấm', 'Kem', 'Cà Phê', 'Mít'];
+  m.innerHTML = `
+    <div class="battle-modal" style="max-width:440px;background:#0f172a;border:4px solid #4ade80;border-radius:0;box-shadow:0 8px 0 #020617;color:#f8fafc;padding:14px;">
+      <div style="font-weight:900;font-size:1rem;color:#fef08a;margin-bottom:8px;border-bottom:2px solid #1e293b;padding-bottom:6px;">
+        🏷️ ${isFirstTime ? 'CHÀO ĐÓN BÉ PET MỚI! HÃY ĐẶT TÊN CHO BÉ:' : 'ĐỔI TÊN CHO THÚ CƯNG'}
+      </div>
+      <div style="font-size:0.8rem;color:#cbd5e1;margin-bottom:10px;line-height:1.45;">
+        ${def.icon} <strong>${def.name}</strong> • Trạng thái: <strong style="color:#7dd3fc;">${stInfo.icon} ${stInfo.label}</strong><br/>
+        Tên này sẽ hiện ngay trên đầu bé Pet cho bạn và mọi người cùng thấy!
+      </div>
+      <input id="pet-name-input" type="text" maxlength="16" value="${String(pf.name || '').replace(/"/g, '&quot;')}" placeholder="Nhập tên bé Pet (vd: Mochi)..."
+        style="width:100%;box-sizing:border-box;padding:10px;background:#1e293b;color:#fef08a;border:3px solid #38bdf8;border-radius:0;font-weight:900;font-size:0.95rem;outline:none;margin-bottom:8px;"/>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;">
+        ${suggestions.map(s => `<button type="button" class="arc-px-btn back sm" style="min-height:32px;padding:3px 8px;" onclick="document.getElementById('pet-name-input').value='${s}'">${s}</button>`).join('')}
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="arc-px-btn back sm" style="min-height:40px;" onclick="closeModal('modal-pet-naming')">Để Sau</button>
+        <button type="button" class="arc-px-btn start sm" style="min-height:40px;" onclick="confirmPetNaming('${petId}')">✅ Lưu Tên Bé</button>
+      </div>
+    </div>
+  `;
+  if (typeof openModal === 'function') openModal('modal-pet-naming');
+  else m.classList.add('open');
+  setTimeout(() => { const inp = document.getElementById('pet-name-input'); if (inp) { inp.focus(); inp.select(); } }, 60);
+};
+
+window.confirmPetNaming = function (petId) {
+  const inp = document.getElementById('pet-name-input');
+  const pf = window.getPetProfile(petId);
+  if (!pf) return;
+  const clean = (inp ? inp.value : '').trim().slice(0, 16);
+  if (clean) pf.name = clean;
+  if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+  if (typeof persistSave === 'function') persistSave();
+  if (typeof broadcastMyState === 'function') broadcastMyState();
+  if (typeof closeModal === 'function') closeModal('modal-pet-naming');
+  if (typeof showZoneToast === 'function') showZoneToast(`🏷️ Đã đặt tên bé Pet là "${pf.name}"! Click thẳng vào bé trên map để chơi banh & mặc đồ nhé!`);
+  renderPetShopModal();
+  if (typeof renderBagModal === 'function') renderBagModal();
+  if (window._activePetInteractId === petId) window.openPetInteractModal(petId);
+};
+
+// =========================================================================
+// 🧶 INTERACTIVE 16-BIT PET PLAYGROUND MODAL (CLICK DIRECTLY ON PET ON MAP!)
+// =========================================================================
+window._activePetInteractId = null;
+let _petPlayRaf = 0;
+let _petPlayAnim = { mode: 'idle', t: 0, toyId: 'yarn_ball', msg: '' };
+
+function _startPetPlaygroundCanvas(petId) {
+  cancelAnimationFrame(_petPlayRaf);
+  const sprites = ensurePetSprites();
+  const loop = () => {
+    const cv = document.getElementById('pet-play-canvas');
+    const m = document.getElementById('modal-pet-interact');
+    if (!cv || !m || !m.classList.contains('open')) return;
+    const pf = window.getPetProfile(petId);
+    const stInfo = window.getPetStageInfo(petId, pf ? pf.xp : 0);
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    ctx.imageSmoothingEnabled = false;
+    _petPlayAnim.t += 1;
+
+    // Cozy sunlit garden playground backdrop
+    ctx.fillStyle = '#0c4a6e'; ctx.fillRect(0, 0, W, H - 34);
+    ctx.fillStyle = '#15803d'; ctx.fillRect(0, H - 34, W, 34);
+    ctx.fillStyle = '#22c55e'; ctx.fillRect(0, H - 34, W, 6);
+
+    const sp = sprites && sprites[petId];
+    let petX = W * 0.38, petY = H - 46, face = 1;
+    let img = sp ? (petId === 'bird' ? sp.perch : sp.sit) : null;
+    const pSize = Math.round(52 * stInfo.scale);
+
+    if (_petPlayAnim.mode === 'ball') {
+      const p = Math.min(1, _petPlayAnim.t / 70);
+      const bx = W * 0.25 + p * (W * 0.56);
+      const bounce = Math.abs(Math.sin(p * Math.PI * 3.5));
+      const by = H - 36 - bounce * 38;
+      petX = W * 0.22 + Math.max(0, p - 0.08) * (W * 0.52);
+      petY = H - 46 - Math.abs(Math.sin(_petPlayAnim.t * 0.35)) * 14;
+      img = sp ? (petId === 'bird' ? ((Math.floor(_petPlayAnim.t / 6) % 2) ? sp.fly0 : sp.fly1) : ((Math.floor(_petPlayAnim.t / 6) % 2) ? sp.walk0 : sp.walk1)) : null;
+      if (typeof drawPetToyPixel === 'function') drawPetToyPixel(ctx, _petPlayAnim.toyId, bx, by, _petPlayAnim.t);
+      if (p >= 1) _petPlayAnim.mode = 'idle';
+    } else if (_petPlayAnim.mode === 'pet' || _petPlayAnim.mode === 'feed') {
+      const p = Math.min(1, _petPlayAnim.t / 55);
+      petX = W * 0.5;
+      petY = H - 46 - Math.abs(Math.sin(p * Math.PI * 4)) * 10;
+      ctx.fillStyle = _petPlayAnim.mode === 'pet' ? '#fb7185' : '#fef08a';
+      ctx.font = 'bold 16px Consolas'; ctx.textAlign = 'center';
+      ctx.fillText(_petPlayAnim.mode === 'pet' ? '♥ ♥ ♥' : '🍖 ✨ 😋', petX, petY - pSize * 0.55 - p * 18);
+      if (p >= 1) _petPlayAnim.mode = 'idle';
+    } else {
+      petX = W * 0.5 + Math.sin(_petPlayAnim.t * 0.03) * 18;
+      face = Math.cos(_petPlayAnim.t * 0.03) >= 0 ? 1 : -1;
+      petY = H - 46 - (petId === 'bird' ? Math.sin(_petPlayAnim.t * 0.14) * 5 + 8 : 0);
+    }
+
+    // Shadow + Pet Sprite + Equipped Outfit!
+    ctx.fillStyle = 'rgba(15,23,42,0.34)';
+    ctx.beginPath(); ctx.ellipse(petX, H - 24, Math.round(pSize * 0.34), 6, 0, 0, Math.PI * 2); ctx.fill();
+    if (img) drawPetSpriteFlipped(ctx, img, petX, petY, pSize, face);
+    if (pf && pf.outfit && typeof drawPetOutfitPixel === 'function') {
+      drawPetOutfitPixel(ctx, pf.outfit, petX, petY, pSize, face, _petPlayAnim.t);
+    }
+    // Stage & Name HUD overlay inside playground canvas
+    ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.fillRect(8, 8, W - 16, 20);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 11px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText(`${stInfo.icon} ${pf ? pf.name : 'Pet'} • ${stInfo.label} (XP: ${pf ? pf.xp : 0}/100)`, W / 2, 22);
+
+    _petPlayRaf = requestAnimationFrame(loop);
+  };
+  _petPlayRaf = requestAnimationFrame(loop);
+}
+
+window.closePetInteractModal = function () {
+  cancelAnimationFrame(_petPlayRaf);
+  window._activePetInteractId = null;
+  const m = document.getElementById('modal-pet-interact');
+  if (m) m.classList.remove('open');
+  if (typeof closeModal === 'function') closeModal('modal-pet-interact');
+};
+
+window.petInteractAction = function (petId, act) {
+  const pf = window.getPetProfile(petId);
+  if (!pf) return;
+  if (act === 'pet') {
+    _petPlayAnim = { mode: 'pet', t: 0, toyId: pf.toy || 'yarn_ball' };
+    if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+    window.addPetGrowthXp(petId, 8, `🤚 Bé ${pf.name} thích mê khi được bạn vuốt ve!`);
+  } else if (act === 'feed') {
+    _petPlayAnim = { mode: 'feed', t: 0, toyId: pf.toy || 'yarn_ball' };
+    if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+    window.addPetGrowthXp(petId, 12, `🍖 Đã cho bé ${pf.name} ăn Pate thơm ngon!`);
+  } else if (act === 'ball') {
+    const toyDef = PET_TOYS.find(t => t.id === (pf.toy || 'yarn_ball')) || PET_TOYS[0];
+    _petPlayAnim = { mode: 'ball', t: 0, toyId: toyDef.id };
+    window._petWorldToyAnim = { petId, toyId: toyDef.id, until: Date.now() + 4200 };
+    if (typeof SFX !== 'undefined' && SFX.jump) SFX.jump();
+    window.addPetGrowthXp(petId, toyDef.xpBonus || 15, `${toyDef.icon} Ném ${toyDef.name} cho bé ${pf.name} vồ siêu vui!`);
+  }
+  window.openPetInteractModal(petId, true);
+};
+
+window.equipPetOutfitDirect = function (petId, outfitId) {
+  const pf = window.getPetProfile(petId);
+  if (!pf) return;
+  pf.outfit = (pf.outfit === outfitId) ? null : outfitId;
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  if (typeof persistSave === 'function') persistSave();
+  if (typeof broadcastMyState === 'function') broadcastMyState();
+  window.openPetInteractModal(petId, true);
+};
+
+window.equipPetToyDirect = function (petId, toyId) {
+  const pf = window.getPetProfile(petId);
+  if (!pf) return;
+  pf.toy = toyId;
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  if (typeof persistSave === 'function') persistSave();
+  window.openPetInteractModal(petId, true);
+};
+
+window.openPetInteractModal = function (petId, keepAnim = false) {
+  ensureSavePetFields();
+  const pid = petId || save.activePet || save.ownedPets[0];
+  const def = getPetDef(pid);
+  if (!def || !save.ownedPets.includes(pid)) {
+    if (typeof showZoneToast === 'function') showZoneToast('🐾 Bạn chưa sở hữu bé Pet này — ghé Pet Shop để nhận nuôi nhé!');
+    return;
+  }
+  window._activePetInteractId = pid;
+  if (!keepAnim) _petPlayAnim = { mode: 'idle', t: 0, toyId: window.getPetProfile(pid).toy || 'yarn_ball' };
+  const pf = window.getPetProfile(pid);
+  const stInfo = window.getPetStageInfo(pid, pf.xp);
+  const toyDef = PET_TOYS.find(t => t.id === (pf.toy || 'yarn_ball')) || PET_TOYS[0];
+  const pct = pf.stage >= 2 ? 100 : Math.min(100, Math.round(((pf.xp - stInfo.prevXp) / Math.max(1, stInfo.nextXp - stInfo.prevXp)) * 100));
+
+  let m = document.getElementById('modal-pet-interact');
+  if (!m) {
+    m = document.createElement('div');
+    m.id = 'modal-pet-interact';
+    m.className = 'modal-bg';
+    m.style.zIndex = '9580';
+    document.body.appendChild(m);
+  }
+  const ownedOutfits = PET_OUTFITS.filter(o => save.ownedPetOutfits.includes(o.id));
+  const ownedToys = PET_TOYS.filter(t => save.ownedPetToys.includes(t.id));
+
+  m.innerHTML = `
+    <div class="battle-modal" style="max-width:520px;background:#0f172a;border:4px solid #ec4899;border-radius:0;box-shadow:0 8px 0 #020617;color:#f8fafc;padding:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;border-bottom:2px solid #1e293b;padding-bottom:6px;">
+        <div style="font-weight:900;font-size:0.98rem;color:#fef08a;">${def.icon} ${pf.name.toUpperCase()} • ${stInfo.icon} ${stInfo.label}</div>
+        <button type="button" class="arc-px-btn coral sm" style="min-height:36px;" onclick="closePetInteractModal()">✕</button>
+      </div>
+      <canvas id="pet-play-canvas" width="360" height="140" style="width:100%;height:140px;image-rendering:pixelated;border:3px solid #38bdf8;background:#0c4a6e;display:block;margin-bottom:8px;"></canvas>
+      <div style="background:#1e293b;border:2px solid #334155;padding:7px 10px;margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.74rem;font-weight:900;color:#bae6fd;margin-bottom:4px;">
+          <span>📈 Trưởng thành: <strong style="color:#fef08a;">${stInfo.label}</strong></span>
+          <span>${pf.stage >= 2 ? 'MAX (Trưởng Thành 👑)' : `${pf.xp}/${stInfo.nextXp} XP`}</span>
+        </div>
+        <div style="height:10px;background:#020617;border:2px solid #475569;">
+          <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#38bdf8,#ec4899,#facc15);"></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;">
+        <button type="button" class="arc-px-btn mint sm" style="min-height:44px;" onclick="petInteractAction('${pid}','pet')">🤚 Vuốt Ve (+8)</button>
+        <button type="button" class="arc-px-btn start sm" style="min-height:44px;" onclick="petInteractAction('${pid}','ball')">${toyDef.icon} Ném Banh (+${toyDef.xpBonus})</button>
+        <button type="button" class="arc-px-btn lb sm" style="min-height:44px;" onclick="petInteractAction('${pid}','feed')">🍖 Cho Ăn (+12)</button>
+      </div>
+      <div style="background:#1e293b;border:2px solid #334155;padding:8px;margin-bottom:8px;">
+        <div style="font-size:0.74rem;font-weight:900;color:#f9a8d4;margin-bottom:5px;">👕 QUẦN ÁO ĐÃ MUA (${ownedOutfits.length}/${PET_OUTFITS.length}):</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          ${ownedOutfits.length
+            ? ownedOutfits.map(o => `<button type="button" class="arc-px-btn ${pf.outfit === o.id ? 'start' : 'back'} sm" style="min-height:34px;" onclick="equipPetOutfitDirect('${pid}','${o.id}')">${o.icon} ${o.name.split(' ').slice(0, 2).join(' ')}</button>`).join('')
+            : `<span style="font-size:0.73rem;color:#94a3b8;">Chưa mua quần áo — bấm nút Mua Phụ Kiện bên dưới!</span>`}
+        </div>
+        <div style="font-size:0.74rem;font-weight:900;color:#7dd3fc;margin:7px 0 5px;">🧶 ĐỒ CHƠI ĐANG CÓ (${ownedToys.length}/${PET_TOYS.length}):</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          ${ownedToys.map(t => `<button type="button" class="arc-px-btn ${pf.toy === t.id ? 'mint' : 'back'} sm" style="min-height:34px;" onclick="equipPetToyDirect('${pid}','${t.id}')">${t.icon} ${t.name.split(' ').slice(0, 2).join(' ')}</button>`).join('')}
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="arc-px-btn lb sm" style="min-height:38px;" onclick="openPetNamingModal('${pid}',false)">✏️ Đổi Tên</button>
+          <button type="button" class="arc-px-btn purple sm" style="min-height:38px;" onclick="closePetInteractModal();setPetShopTab('acc');openPetShopModal()">🎀 Shop Phụ Kiện</button>
+        </div>
+        <button type="button" class="arc-px-btn ${save.activePet === pid ? 'coral' : 'mint'} sm" style="min-height:38px;" onclick="if(save.activePet==='${pid}')unequipPet();else equipPet('${pid}');openPetInteractModal('${pid}',true)">${save.activePet === pid ? '🏡 Nghỉ Ở Nhà' : '🚶 Đi Theo Chủ'}</button>
+      </div>
+    </div>
+  `;
+  if (typeof openModal === 'function') openModal('modal-pet-interact');
+  else m.classList.add('open');
+  _startPetPlaygroundCanvas(pid);
+};
 
 // =========================================================================
 // TECHZONE QUEST — 16-BIT PIXEL AURA SHOP (ZONE 3 • ZONE 97 INTERIOR)
@@ -34812,6 +35420,9 @@ const HOME_FURNITURE_CATALOG = [
   { id: 'in_arcade_rig',   cat: 'indoor', icon: '🕹️', name: 'Góc Gaming RGB Đôi',    price: 150, walkable: false, desc: 'Dàn PC 2 màn hình LED RGB — bấm để ngồi chơi game & đổi màu LED!' },
   { id: 'in_elevator',     cat: 'indoor', icon: '🛗', name: 'Thang Máy Kính SGU',    price: 180, walkable: false, desc: 'Thang máy tự động chọn số tầng — đóng cửa, chạy lên/xuống tầng & mở cửa có hiệu ứng!' },
   { id: 'in_escalator',    cat: 'indoor', icon: '🎢', name: 'Thang Cuốn Tự Động',    price: 150, walkable: false, desc: 'Thang cuốn bậc kim loại chạy liên tục — bấm để lướt lên/xuống tầng siêu êm!' },
+  { id: 'in_cat_tree',     cat: 'indoor', icon: '🪵', name: 'Cây Leo Mèo (Cat Tree)',price: 115, walkable: false, desc: 'Tháp Cat Tree 3 tầng có trụ cào móng, nhà hộp & bóng treo — bấm cho Pet leo trèo (+18 XP Pet)!' },
+  { id: 'in_pet_bed',      cat: 'indoor', icon: '🧺', name: 'Ổ Nệm Tròn Cho Pet',    price: 65,  walkable: true,  desc: 'Ổ đệm lông tròn êm ái đặt trong nhà — bấm để ru bé Pet ngủ ngoan (+10 XP Pet)!' },
+  { id: 'in_pet_bowl',     cat: 'indoor', icon: '🥣', name: 'Khay Ăn & Sữa Cho Pet', price: 50,  walkable: false, desc: 'Bộ khay đôi hạt dinh dưỡng & sữa ấm — bấm để đổ đầy thức ăn cho Pet mau lớn (+12 XP Pet)!' },
 
   // 🌳 OUTDOOR GARDEN DECOR (Zone 90)
   { id: 'out_bench',      cat: 'outdoor', icon: '🪑', name: 'Ghế Gỗ Sân Vườn',   price: 35,  walkable: true,  desc: 'Ghế công viên ngồi hóng gió ngắm ruộng lúa.' },
@@ -35343,6 +35954,41 @@ function drawHomeFurniturePixel(ctx, itemId, sx, sy, rot = 0, tickNow = 0, itemO
           ctx.fillStyle = '#facc15'; ctx.fillRect(8, sy2, 16, 1);
         }
       }
+      break;
+    case 'in_cat_tree': {
+      // 3-Tier Plush Cat Tree with sisal scratching post, cozy condo & swinging pom-pom ball!
+      const bob = Math.round(Math.sin(tickNow * 0.14) * 2);
+      ctx.fillStyle = O; ctx.fillRect(4, 24, 24, 6);
+      ctx.fillStyle = '#d97706'; ctx.fillRect(5, 25, 22, 4); // base platform
+      // Sisal scratching posts
+      ctx.fillStyle = '#fde68a'; ctx.fillRect(9, 14, 4, 11); ctx.fillRect(19, 8, 4, 17);
+      ctx.fillStyle = '#b45309'; ctx.fillRect(9, 17, 4, 1); ctx.fillRect(9, 21, 4, 1); ctx.fillRect(19, 12, 4, 1); ctx.fillRect(19, 16, 4, 1);
+      // Mid cozy cat condo box with round peephole
+      ctx.fillStyle = O; ctx.fillRect(4, 12, 13, 10);
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(5, 13, 11, 8);
+      ctx.fillStyle = '#451a03'; ctx.fillRect(8, 15, 5, 5);
+      // Top plush perch bed & dangling red pom-pom toy!
+      ctx.fillStyle = O; ctx.fillRect(13, 2, 15, 7);
+      ctx.fillStyle = '#fef3c7'; ctx.fillRect(14, 3, 13, 5);
+      ctx.fillStyle = '#f472b6'; ctx.fillRect(15, 4, 11, 3);
+      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(25, 9, 1, 5);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(24 + bob, 13, 4, 4);
+      break;
+    }
+    case 'in_pet_bed':
+      // Plush Round Paw-Print Pet Bed Cushion!
+      ctx.fillStyle = O; ctx.beginPath(); ctx.ellipse(16, 17, 13, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ec4899'; ctx.beginPath(); ctx.ellipse(16, 17, 11, 8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fce7f3'; ctx.beginPath(); ctx.ellipse(16, 17, 8, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f472b6'; ctx.fillRect(14, 16, 4, 3); ctx.fillRect(13, 14, 2, 2); ctx.fillRect(17, 14, 2, 2);
+      break;
+    case 'in_pet_bowl':
+      // Twin Stainless Steel Kibble & Fresh Water Bowls on Mat!
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(3, 10, 26, 15);
+      ctx.fillStyle = O; ctx.fillRect(5, 12, 10, 11); ctx.fillRect(17, 12, 10, 11);
+      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(6, 13, 8, 9); ctx.fillRect(18, 13, 8, 9);
+      ctx.fillStyle = '#92400e'; ctx.fillRect(7, 14, 6, 5); // kibble food
+      ctx.fillStyle = '#7dd3fc'; ctx.fillRect(19, 14, 6, 5); // fresh water
       break;
     case 'in_bed':
       ctx.fillStyle = O; ctx.fillRect(2, 2, 28, 28);
@@ -39756,9 +40402,13 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
     const isRestingSit = (Math.floor((tickNow + idx * 55) / 90) % 2 === 0);
     const facingRight = Math.cos(angle) >= 0;
 
+    const pf = (typeof isViewingOwnHome === 'function' && isViewingOwnHome() && typeof getPetProfile === 'function') ? getPetProfile(petId) : null;
+    const stInfo = (typeof getPetStageInfo === 'function') ? getPetStageInfo(petId, pf ? pf.xp : 0) : { scale: 1 };
+    const pSize = Math.round(26 * (stInfo.scale || 1));
+
     // Ground shadow
     ctx.fillStyle = 'rgba(15,23,42,0.28)';
-    ctx.beginPath(); ctx.ellipse(sx, sy + 7, 10, 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(sx, sy + 7, Math.round(10 * (stInfo.scale || 1)), 4, 0, 0, Math.PI * 2); ctx.fill();
 
     let img = null;
     if (petId === 'bird') {
@@ -39769,10 +40419,16 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
     if (img) {
       const bob = (petId === 'bird' && !isRestingSit) ? Math.round(Math.sin(tickNow * 0.25) * 4) - 6 : 0;
       if (typeof drawPetSpriteFlipped === 'function') {
-        drawPetSpriteFlipped(ctx, img, sx, sy - 6 + bob, 26, facingRight ? 1 : -1);
+        drawPetSpriteFlipped(ctx, img, sx, sy - 6 + bob, pSize, facingRight ? 1 : -1);
       } else {
-        ctx.drawImage(img, Math.round(sx - 13), Math.round(sy - 19 + bob), 26, 26);
+        ctx.drawImage(img, Math.round(sx - pSize / 2), Math.round(sy - 6 - pSize / 2 + bob), pSize, pSize);
       }
+      if (pf && pf.outfit && typeof drawPetOutfitPixel === 'function') {
+        drawPetOutfitPixel(ctx, pf.outfit, sx, sy - 6 + bob, pSize, facingRight ? 1 : -1, tickNow);
+      }
+    }
+    if (pf && pf.name && typeof drawNameplate === 'function') {
+      drawNameplate(sx, sy - 18, `${stInfo.icon || '🐾'} ${pf.name}`, 'rgba(15,23,42,0.82)', '#fef08a');
     }
     // Cute floating Zzz / Heart above resting pet!
     if (Math.floor((tickNow + idx * 17) / 30) % 2 === 0) {
@@ -40931,6 +41587,27 @@ window.drawGardenBalconyPlayers = function (ctx, z, ox, oy, tickNow, TILE = 32) 
           <button type="button" class="arc-px-btn lb sm" style="${btnStyle}" onclick="if(typeof setMyPose==='function')setMyPose('sip',true);_furnGrantProxy(3,'☕ Ngồi nhâm nhi ly trà ấm cực thư thái!','☕','Uống Trà')">☕ Ngồi Uống Trà</button>
           <button type="button" class="arc-px-btn purple sm" style="${btnStyle}" onclick="if(typeof setMyPose==='function')setMyPose('wave',true);closeHomeFurnitureModal()">👋 Vẫy Tay Chào</button>
           <button type="button" class="arc-px-btn start sm" style="${btnStyle}" onclick="furnUiStandUp()">🧍 Đứng Dậy</button>
+        </div>
+      `;
+    } else if (id === 'in_cat_tree' || id === 'in_pet_bed' || id === 'in_pet_bowl') {
+      const targetPet = (typeof save !== 'undefined' && (save.activePet || (Array.isArray(save.ownedPets) && save.ownedPets[0]))) || null;
+      const pf = (targetPet && typeof getPetProfile === 'function') ? getPetProfile(targetPet) : null;
+      const petName = pf ? pf.name : 'bé Pet';
+      const xpGain = id === 'in_cat_tree' ? 18 : (id === 'in_pet_bowl' ? 12 : 10);
+      const descTxt = id === 'in_cat_tree'
+        ? `🪵 <strong>Cây Leo Mèo (Cat Tree 3 Tầng)</strong> có trụ cào móng, nhà hộp và bóng treo lắc lư! Cho <strong>${petName}</strong> leo trèo vận động nào:`
+        : (id === 'in_pet_bed'
+          ? `🧺 <strong>Ổ Nệm Tròn Cho Pet</strong> cực êm ái! Cho <strong>${petName}</strong> cuộn tròn ngủ trưa ngon giấc:`
+          : `🥣 <strong>Khay Ăn &amp; Sữa Cho Pet</strong> — đổ đầy hạt dinh dưỡng &amp; sữa ấm giúp <strong>${petName}</strong> mau trưởng thành!`);
+      bodyHtml = `
+        <div style="background:#1e1b4b;border:2.5px solid #f472b6;padding:10px;font-size:0.79rem;color:#fce7f3;line-height:1.45;">
+          ${descTxt}
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          ${targetPet
+            ? `<button type="button" class="arc-px-btn start sm" style="${btnStyle}" onclick="if(typeof addPetGrowthXp==='function')addPetGrowthXp('${targetPet}',${xpGain},'${id === 'in_cat_tree' ? '🪵 Bé ' + petName + ' nhảy tót lên đỉnh Cat Tree vờn bóng cực sung!' : (id === 'in_pet_bed' ? '🧺 Bé ' + petName + ' cuộn tròn ngủ Zzz ngon lành trong ổ nệm!' : '🥣 Bé ' + petName + ' ăn sạch bát hạt & sữa thơm ngon!')}');if(typeof SFX!=='undefined'&&SFX.win)SFX.win();closeHomeFurnitureModal()">${id === 'in_cat_tree' ? '🪵 Cho Pet Leo Cây' : (id === 'in_pet_bed' ? '💤 Ru Pet Ngủ Ngoan' : '🥣 Đổ Đầy Thức Ăn')} (+${xpGain} XP Pet)</button>
+               <button type="button" class="arc-px-btn purple sm" style="${btnStyle}" onclick="closeHomeFurnitureModal();if(typeof openPetInteractModal==='function')openPetInteractModal('${targetPet}')">🧶 Mở Khu Chơi Pet</button>`
+            : `<button type="button" class="arc-px-btn mint sm" style="${btnStyle};grid-column:span 2;" onclick="closeHomeFurnitureModal();if(typeof openPetShopModal==='function')openPetShopModal()">🐾 Chưa Có Pet — Ghé Pet Shop Nhận Nuôi!</button>`}
         </div>
       `;
     } else if (id === 'out_slide') {

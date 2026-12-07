@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.25.0';
+  const APP_VERSION = '0.26.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.26.0',
+      date: '08/12/2026',
+      title: '🐱 Pet Trưởng Thành 3 Giai Đoạn (Con → Hơi Lớn → Trưởng Thành) • 🏷️ Đặt Tên Pet Ngay Sau Khi Mua • 🎀 Mua Quần Áo & Banh Đồ Chơi Tương Tác Khi Click Vào Pet • 🪵 Nội Thất Cat Tree, Ổ Nệm & Khay Ăn Cho Pet!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: '3 GIAI ĐOẠN PET', text: '🐱🐶🐦 Mỗi thú cưng đều lớn dần qua **3 giai đoạn thật** (*Mèo Con → Mèo Nhỡ Hơi Lớn → Mèo Trưởng Thành*; *Cún Con → Cún Nhỡ → Cún Trưởng Thành*; *Chim Non → Chim Chuyền → Chim Trưởng Thành*) với **kích thước lớn dần thật sự trên bản đồ** (`0.74× → 0.92× → 1.12×`) và đồng bộ Realtime!' },
+        { tag: 'ĐẶT TÊN PET', text: '🏷️ Ngay sau khi nhận nuôi Pet mới, game tự mở hộp thoại **Đặt Tên Cho Bé Pet** (kèm tên gợi ý đáng yêu *Mochi, Bơ, Nấm, Kem...*), hiện bảng tên ngay trên đầu bé trên bản đồ & Nhà Pet (đổi tên lại bất kỳ lúc nào)!' },
+        { tag: 'PHỤ KIỆN & BANH PET', text: '🎀🧶 Mở tab **🎀 Quần Áo & Đồ Chơi Pet** trong Pet Shop: mua **5 phụ kiện đeo trực tiếp lên Pet** (*🧣 Khăn Đỏ, 🎀 Nơ Hồng, 🕶️ Kính Râm, 🧥 Áo Hoodie, 👑 Vương Miện*) & **4 đồ chơi** (*🧶 Banh Len Mèo, 🎾 Banh Tennis, 🪶 Cần Câu Lông Vũ, 🦴 Xương Chút Chít*)! **Click trực tiếp vào Pet trên map** mở **Khu Chơi Pet 16-Bit** để ném banh (bóng nảy ngay trên map!), vuốt ve & cho ăn tăng XP trưởng thành!' },
+        { tag: 'CAT TREE & NỘI THẤT PET', text: '🪵🧺🥣 Siêu Thị Nội Thất mở bán thêm **🪵 Cây Leo Mèo Cat Tree 3 Tầng (`115 Xu`)**, **🧺 Ổ Nệm Tròn Cho Pet (`65 Xu`)** và **🥣 Khay Ăn & Sữa Cho Pet (`50 Xu`)** — đặt trong nhà & tương tác trực tiếp giúp Pet tăng XP trưởng thành siêu nhanh!' }
+      ]
+    },
     {
       version: '0.25.0',
       date: '08/12/2026',
       title: '🎨 Đồng Bộ UI 16-Bit Pixel Cho Showroom Xe, Tiệm Hào Quang & Pet Shop • 🚘 Đi Vào Bên Trong Gara Xe (`Zone 80`) • 🚜 Di Chuyển Ruộng Lúa 7×7 • 🎮 Phòng Game Thuần Giải Trí • 🛝🎡⛱️ Ngoại Thất Cầu Trượt, Đu Quay & Dù Che Nắng!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'UI PIXEL 16-BIT', text: '🎨 Nâng cấp toàn bộ menu **🏎️ Showroom Xe SGU**, **✨ Tiệm Hào Quang** và **🐾 Pet Shop** sang phong cách **16-bit Pixel RPG Cabinet đồng bộ** (nền tối sắc nét, viền pixel vuông, thẻ nổi đổ bóng cứng & nút `arc-px-btn`).' },
         { tag: 'VÀO TRONG GARA', text: '🚘 Mở không gian bên trong **Xưởng Gara Xe (`Zone 80` — `18×12` Gia Đình / `22×14` Siêu Gara VIP)**: đi thẳng cửa gara bước vào bên trong xem xe đậu trên các bục phát sáng, chạm xe nổ máy lái ngay, dùng **🧰 Tủ Đồ Nghề**, **🔧 Cầu Nâng Bảo Dưỡng (+6 XP)** & **🚿 Khu Rửa Xe (+10 XP)**!' },
