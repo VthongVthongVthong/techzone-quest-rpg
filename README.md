@@ -2,7 +2,7 @@
 
 > **Chơi Online ngay:** https://vthongvthongvthong.github.io/techzone-quest-rpg/  
 > **App Windows Portable (8 KB, tự cập nhật):** Tải `TechZoneQuest.exe` ngay trong mục `⚙️ Cài Đặt` của game!  
-> **Phiên bản hiện tại:** `v0.20.0`
+> **Phiên bản hiện tại:** `v0.21.0`
 
 **TechZone Quest** là tựa game **16-bit Pixel RPG & Social Life-Sim** (lấy cảm hứng từ Pokémon Black 2 / White 2 & Stardew Valley) được xây dựng cho nhóm **4 thành viên đồ án SGU TechZone HRM** vừa ôn luyện thực chiến trước buổi **Bảo vệ Tuần 15** (ngồi hàng ngang 1 laptop/người, DB Local, chuẩn 3NF, Main–Subform, tìm kiếm AND/OR, thống kê Quý/Tháng/Năm & gõ code tay), vừa mở rộng thành một thế giới giải trí trực tuyến nhiều người chơi với **Thành Phố SGU, Công Viên SGU Land, Nhà Của Tôi (Biệt Thự & Nông Trại) và Đỉnh Tuyết SGU**.
 
@@ -20,7 +20,7 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
 
 ---
 
-## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.20.0`)
+## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.21.0`)
 
 ### 🗺️ 1. Thế Giới Pixel 16-Bit Liên Kết & Bản Đồ Lục Địa
 - **Hệ thống bản đồ mở rộng đa vùng:** Phòng KTX (`Zone 0`), 6 Zone học tập (`Zone 1–6`), Phòng Thi Thử (`Zone 99`), **Thành Phố SGU 64×40 (`Zone 89`)**, **5 Không Gian Nội Thất Cửa Hàng TP SGU (`Zone 81–85`)**, **Khu Vườn & Trong Nhà Riêng (`Zone 90–91`)**, **Công Viên SGU Land (`Zone 95` + Rạp Phim `92`, Bar Club `93`, Nhà Ma `94`)**, **SGU Cà Phê Phố (`Zone 88`)**, **Phòng Tập Gym SGU (`Zone 87`)**, **Đỉnh Tuyết SGU (`Zone 86`)**, và 3 shop nội thất (**Pet Shop `98`, Tiệm Hào Quang `97`, Tiệm Phương Tiện `96`**).
@@ -45,13 +45,14 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
   4. **⛓️ Cable Lat Pulldown (Kéo Xô Cáp Đứng)** — Giữ kéo thanh xô đúng vùng đích, thả đúng nhịp.
   5. **🏃 Motorized Treadmill (Máy Chạy Bộ Điện)** — Băng tải chạy bộ nhảy tránh chướng ngại tăng tốc dần.
 
-### 🏰 3. Nhà Của Tôi (`Zone 90–91`): Nâng Cấp Biệt Thự, Phòng Chức Năng, Nhà Pet & Mở Rộng Vườn 4 Hướng
+### 🏰 3. Nhà Của Tôi (`Zone 90–91`): Biệt Thự Nhiều Tầng, Cửa Sổ 1P, Di Chuyển Nội Thất Mọi Phòng & UI Cho Mọi Vật Dụng
 - **4 Cấp Nâng Cấp Nhà & Biệt Thự** (*Nhà Gỗ `16×12` → Nhà Phố 2 Tầng `20×14` → Biệt Thự Sân Vườn `8×4 / 24×16` → Dinh Thự Hoàng Gia `8×5 / 28×18`*): nâng cấp làm **cả ngoại thất lẫn không gian bên trong to rộng hơn thật sự**.
+- **🏢 Xây Thêm Tầng (Lầu 2, Tầng 3 & Tầng 4 Sky Penthouse):** Mua xây thêm tối đa **4 tầng** cho Nhà Phố / Biệt Thự / Dinh Thự tại **Sàn Bất Động Sản** (*Thầu Xây Dựng Phát*) — đi **Cầu Thang Lên/Xuống thật** (hoặc chuyển nhanh trên thanh dock), ngoại thất nhà mọc thêm tầng kính rực rỡ & mỗi tầng có không gian đặt nội thất riêng!
+- **🪟 Cửa Sổ Góc Nhìn Thứ Nhất (First-Person POV Full-Screen):** Nhấn trực tiếp vào bất kỳ cửa sổ nào trong nhà để ngắm khu vườn thật (ruộng lúa, ngoại thất đã đặt, nhà Pet), **Thành Phố SGU**, **Vòng Quay SGU Land đang quay** & **Đỉnh Tuyết SGU** với khung cửa sổ theo cấp nhà & độ cao thay đổi theo từng tầng (`Tầng 1 → Tầng 4`), hỗ trợ kéo chuột/vuốt xoay nhìn tự do, đổi khung giờ (*Sáng / Hoàng Hôn / Đêm Sao / Hoa Đào*), đóng/mở rèm & zoom ống nhòm!
 - **🎨 Đổi Màu Mái (8 màu) & Màu Tường (6 màu)** — mua 1 lần đổi miễn phí mãi mãi.
-- **🚪 Mua Thêm 4 Phòng Chức Năng** nối thẳng vào nhà (tổng không gian lên đến **`42×18` ô**): **🛏️ Phòng Ngủ Riêng** (*Giường King Size*), **🛁 Phòng Tắm Spa** (*Bồn Tắm Bong Bóng tương tác*), **🍳 Phòng Bếp** (*Bếp nấu ăn*) & **🎮 Phòng Giải Trí RGB**.
-- **🐾 Nhà Cho Pet Ngoài Vườn (2 cấp):** **🐶 Nhà Gỗ Pet** & **🐾 Biệt Thự Pet Mini** có thú cưng ra vui chơi & vuốt ve nhận XP.
-- **🌿 Mở Rộng Sân Vườn Chọn Hướng (`⬆️ Bắc / ⬇️ Nam / ⬅️ Tây / ➡️ Đông`):** Mở rộng từ `24×18` lên tối đa **`40×34` ô** mà vẫn bảo toàn 100% ruộng lúa & ngoại thất đã đặt.
-- **🛏️📺 Tương Tác Nội & Ngoại Thất Thật:** Ngủ trên giường (`Zzz`), **bật Tivi Retro xem 5 kênh chill & dán link YouTube bất kỳ**, ngồi sofa/ghế gỗ/bàn picnic, chơi Piano, PC Gaming, bếp BBQ, thăm nhà bạn bè (Online & Offline Cloud).
+- **🚪 Mua Thêm 4 Phòng Chức Năng + Tự Do Di Chuyển Nội Thất (`✋ Di Chuyển`):** **🛏️ Phòng Ngủ Riêng** (*Giường King Size ngủ thật `Zzz`*), **🛁 Phòng Tắm Spa** (*Bồn Tắm Bong Bóng & Gương Soi*), **🍳 Phòng Bếp** (*Bếp Gas & Tủ Lạnh*) & **🎮 Phòng Giải Trí RGB** (*Góc Gaming 2 Màn Hình & Sofa*) — toàn bộ đồ đi kèm trong các phòng đều là **vật dụng thật có thể nhấc lên di chuyển, xoay 4 hướng, đổi phòng hoặc mang lên tầng trên tự do**!
+- **🎛️ Giao Diện UI Tương Tác Riêng Cho MỌI Vật Dụng:** Bấm vào bất kỳ món nội/ngoại thất nào đều mở UI riêng tương tác thật (*Ngủ trên Giường `Zzz`, Tắm Spa Oải Hương, Soi Gương → Đổi Skin, Bếp Nấu 4 Món / BBQ, Đàn Piano 8 Phím chơi WebAudio thật, Tivi Retro 5 kênh + YouTube, PC Gaming đổi màu LED RGB, Tủ Lạnh lấy đồ uống, Kệ Sách lật trang, Đèn đổi 4 màu ánh sáng, Hồ Cá Koi câu cá, Chăm sóc Cây Cảnh...*), kèm nút `✋ Di Chuyển Món Này` ngay trong UI!
+- **🐾 Nhà Cho Pet Ngoài Vườn (2 cấp)** & **🌿 Mở Rộng Sân Vườn Chọn Hướng (`⬆️ Bắc / ⬇️ Nam / ⬅️ Tây / ➡️ Đông`)** từ `24×18` lên tối đa **`40×34` ô** bảo toàn 100% ruộng lúa & ngoại thất.
 
 ### ❄️ 4. Map Mới: Đỉnh Tuyết SGU (`Zone 86`) — Sườn Núi 3 Tầng, Cáp Treo & 2 Game Full-Screen
 - Mở sẵn cho cả chế độ **Không Nhánh**, đi thẳng từ **❄️ Cổng Đỉnh Tuyết** cuối Đại Lộ Nam Thành Phố SGU hoặc bấm thẳng trên Bản Đồ Thế Giới.
@@ -86,13 +87,17 @@ Các nguyên tắc cốt lõi áp dụng bắt buộc cho mọi bản cập nh�
    - Vật lý và tốc độ khung hình luôn chuẩn hóa theo `dt60` để nhịp độ nhất quán trên cả màn hình `60Hz`, `120Hz` lẫn `144Hz`.
 4. **Tương Tác Chuẩn Mobile Song Hành PC:**
    - Mọi trò chơi và tính năng tương tác mới đều hỗ trợ **100% cảm ứng trên điện thoại** ngay khi ra mắt: nút điều khiển cảm ứng lớn (`min-height ≥ 46px`, `touch-action: none`), phản hồi tức thì qua `pointerdown`/`touchstart` (không trễ click `300ms`), và hỗ trợ chạm/giữ/kéo trực tiếp ngay trên canvas game.
+5. **Mọi Vật Dụng Đều Có Giao Diện UI Riêng, Tương Tác Thật & Tự Do Di Chuyển:**
+   - Bất kỳ vật dụng, nội thất, ngoại thất, cửa sổ, cầu thang hay trang bị đi kèm trong các phòng chức năng (sau khi mua) đều **bắt buộc có giao diện UI tương tác riêng** (không để đồ trang trí chết) và hoạt động thật theo đúng công năng (ngủ thật trên giường `Zzz`, nhấn cửa sổ ngắm cảnh góc nhìn thứ nhất 1P theo cấp nhà & độ cao tầng, chơi piano 8 phím, nấu ăn, tắm spa, mở tủ lạnh, bật/tắt đổi màu đèn, câu cá hồ Koi...).
+   - Người chơi luôn có quyền **tự do di chuyển (`✋ Di Chuyển`), xoay 4 hướng hoặc cất vào kho** mọi món nội thất giữa các phòng (*Phòng Khách, Phòng Ngủ, Phòng Tắm, Phòng Bếp, Phòng Game*) và giữa các tầng trong nhà.
 
 ---
 
-## 📜 Nhật Ký Cập Nhật Gần Đây (`v0.17.2` → `v0.20.0`)
+## 📜 Nhật Ký Cập Nhật Gần Đây (`v0.17.2` → `v0.21.0`)
 
 | Phiên bản | Nội dung cập nhật chính |
 | :--- | :--- |
+| **`v0.21.0`** | **🪟 Cửa Sổ Góc Nhìn Thứ Nhất (1P Panorama Full-Screen)** ngắm khu vườn thật, TP SGU, Vòng Quay SGU Land & Đỉnh Tuyết theo cấp nhà & độ cao tầng (xoay tự do, đổi Sáng/Chiều/Đêm/Hoa Đào, rèm cửa, zoom); **🏢 Mua Xây Thêm Tầng (Lầu 2, Tầng 3, Tầng 4 Sky Penthouse)** cho Nhà Phố/Biệt Thự/Dinh Thự kèm **Cầu Thang Lên/Xuống thật**; **🛏️ Phòng Ngủ ngủ thật trên Giường King Size (`Zzz`)** + **✋ Chế Độ Di Chuyển Nội Thất Mọi Phòng & Các Tầng**; **🎛️ Giao Diện UI Tương Tác Riêng cho TẤT CẢ vật dụng** (Piano 8 phím, Bếp nấu 4 món, Tắm Spa, Gương → Skin, PC RGB, Tủ Lạnh, Kệ Sách, Đèn đổi màu, Hồ Koi câu cá...); bổ sung **Quy tắc #5** vào `README.md`. |
 | **`v0.20.0`** | **🏋️ Phòng Gym SGU (`20×13`) nâng cấp 5 máy tập thực tế** (*Olympic Bench Press, 45° Leg Press Sled, Spin Bike, Cable Lat Pulldown, Motorized Treadmill*) theo lộ trình **Dễ → Khó / Chậm → Nhanh** + **nút cảm ứng Mobile lớn & chạm trực tiếp canvas**; **7 kiến trúc ngoại thất 16-bit riêng biệt** cho các tiệm tại TP SGU (không còn khối vuông giống nhau); **mở đi vào bên trong 5 tiệm mới (`Zone 81–85`) với không gian riêng theo đúng quy mô** (*Siêu Thị Nội Thất `24×16`, Sàn BĐS `20×14`, Sở Địa Chính `18×12`, Tiệm Câu Cá `18×12`, Lò Rèn `16×12`*, giữ *Sạp Lúa* ngoài trời); bổ sung mục **📐 Quy Tắc Thiết Kế Game** vào `README.md`. |
 | **`v0.19.1`** | **🎣 Câu cá tại bất kỳ hồ nước nào** (tự hiện nút thả cần + minigame kéo cá Stardew 16-bit + 12 loài cá theo vùng + Sổ Cá `cm`), mở **🐟 Tiệm Dụng Cụ Câu & Chợ Cá SGU** (*Lão Ngư Ông Hải* — 4 cấp Cần Câu, 3 loại Mồi, bán cá lấy Xu) & **mở rộng Thành Phố SGU siêu thoáng `64×40`** có thêm 2 hồ câu công viên. |
 | **`v0.19.0`** | **Đỉnh Tuyết SGU địa hình dốc 3 tầng theo phương Y**, rào chắn sườn dốc phải, **🚡 Trạm Cáp Treo Bay Tuyết** nối xuống sườn núi; nâng cấp cả **🎿 Trượt Tuyết (góc nhìn ngang Lên/Xuống + Fog + Mốc thời gian)** và **🪽 Flappy Hero** lên **Menu Bắt Đầu → Full Screen → Đếm ngược `3-2-1`**; cập nhật `README.md`. |

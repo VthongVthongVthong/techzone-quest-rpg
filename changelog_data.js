@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.20.0';
+  const APP_VERSION = '0.21.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.21.0',
+      date: '07/12/2026',
+      title: '🪟 Nhấn Cửa Sổ Ngắm Cảnh Góc Nhìn Thứ Nhất (1P) • 🏢 Xây Thêm Tầng Biệt Thự (Lầu 2–4) • 🛏️ Ngủ Giường Phòng Ngủ • ✋ Di Chuyển Nội Thất Mọi Phòng & UI Cho MỌI Vật Dụng!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CỬA SỔ 1P', text: '🪟 Đứng trong nhà nhấn trực tiếp vào **BẤT KỲ CỬA SỔ NÀO** sẽ chuyển sang **Góc Nhìn Thứ Nhất Full-Screen (1P)** ngắm khu vườn thật (*ruộng lúa, ngoại thất, nhà Pet*), **TP SGU**, **Vòng Quay SGU Land** & **Đỉnh Tuyết SGU** với khung cửa sổ theo cấp nhà & độ cao thay đổi theo từng tầng — kéo/vuốt xoay góc nhìn, đổi *Sáng/Hoàng Hôn/Đêm Sao/Hoa Đào*, khép rèm & zoom ống nhòm!' },
+        { tag: 'XÂY THÊM TẦNG', text: '🏢 Mở tab **🏢 Xây Tầng** tại **Sàn Bất Động Sản** (*Thầu Xây Dựng Phát*): mua xây thêm **Tầng 2, Tầng 3 & Tầng 4 (Sky Penthouse)** cho Nhà Phố / Biệt Thự / Dinh Thự — đi **Cầu Thang Lên/Xuống thật** trong nhà, mỗi tầng đặt nội thất riêng & ngoại thất nhà ngoài vườn cũng mọc thêm tầng kính!' },
+        { tag: 'DI CHUYỂN & NGỦ THẬT', text: '🛏️✋ Toàn bộ vật dụng đi kèm **Phòng Ngủ (Giường King Size ngủ thật Zzz!), Phòng Tắm Spa, Phòng Bếp, Phòng Game** nay đều là **nội thất thật có thể nhấc lên di chuyển (`✋ Di Chuyển`), xoay 4 hướng hoặc mang lên tầng trên** tự do!' },
+        { tag: 'UI MỌI VẬT DỤNG', text: '🎛️ **BẤT KỲ vật dụng nào** trong nhà & sân vườn đều có **Giao Diện UI Tương Tác Riêng**: **🎹 Piano 8 phím đánh nhạc thật**, **🍳 Bếp nấu 4 món/BBQ**, **🛁 Tắm Spa Oải Hương**, **🪞 Gương mở Phòng Skin**, **💻 PC đổi màu LED RGB**, **🧊 Tủ Lạnh chọn đồ uống**, **💡 Đèn đổi 4 màu ánh sáng**, **🐟 Hồ Koi thả cần câu cá** + nút `✋ Di Chuyển Món Này` ngay trong UI!' }
+      ]
+    },
     {
       version: '0.20.0',
       date: '07/12/2026',
       title: '🏋️ Phòng Gym 5 Máy Tập Thực Tế + Chuẩn Mobile • 🏛️ 7 Kiến Trúc Riêng TP SGU • 🚪 Đi Vào Bên Trong Tất Cả Các Tiệm (Không Gian Riêng Theo Quy Mô)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'GYM 5 MÁY THỰC TẾ', text: '🏋️ Mở rộng **Phòng Tập Gym SGU (`20×13` ô)** với **5 máy tập đồ họa thực tế chơi được thật**: **🏋️ Olympic Bench Press**, **🦵 45° Leg Press Sled**, **🚴 Spin Bike**, **⛓️ Cable Lat Pulldown** & **🏃 Motorized Treadmill** — mọi game khởi đầu **Dễ & Chậm → tăng dần Khó & Nhanh**, bổ sung **nút cảm ứng Mobile lớn (`≥46px`) + chạm/giữ trực tiếp trên màn hình game**!' },
         { tag: '7 KIẾN TRÚC RIÊNG', text: '🏛️ Vẽ mới hoàn toàn **7 kiến trúc 16-bit riêng biệt** cho TP SGU thay thế khối hộp vuông: **Showroom Kính Siêu Thị Nội Thất**, **Sạp Tre Mái Bạt Chợ Lúa**, **Lò Rèn Ống Khói**, **Nhà Thi Đấu Gym Tạ Khổng Lồ**, **Biệt Điện Cột La Mã BĐS**, **Sở Địa Chính Mái Vòm La Bàn** & **Nhà Gỗ Cảng Cá**!' },
