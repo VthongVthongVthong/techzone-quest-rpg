@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.16.4';
+  const APP_VERSION = '0.16.5';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.16.5',
+      date: '07/12/2026',
+      title: '🎯 Tour Hướng Dẫn Khoanh Tròn Tương Tác 16-Bit Pixel (Hỗ Trợ Cả Máy Tính & Điện Thoại)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'PIXEL TOUR', text: '⭕ Thay bảng chữ tĩnh bằng **Tour Hướng Dẫn Khoanh Tròn Tương Tác phong cách Pixel 16-bit** có mũi tên nhún nhảy chỉ thẳng vào từng nút thật: **Di chuyển (WASD / Joystick)** → **Đổi Skin** → **🗺️ Bản Đồ Pixel** → **🏡 Thanh Công Cụ Nhà Của Tôi (Cuốc/Trồng Lúa/Decor)** → **😊 Biểu Cảm & Chơi Trò Chơi** → **🤝 Bạn Bè & Thăm Nhà** → **⚙️ Cài Đặt**!' },
+        { tag: 'TƯƠNG TÁC', text: '🕹️ Người chơi tương tác **trực tiếp vào nút đang khoanh tròn** (tự đi 1 bước, bấm mở Map/Skin/Bạn bè, bấm thử công cụ Nhà Của Tôi...) để tự động hoàn thành từng bước; hỗ trợ cả **Joystick & thanh nút điện thoại**!' },
+        { tag: 'CẨM NANG', text: '📖 Giữ nguyên **Cẩm Nang 5 Mục** chi tiết ngay trong nút **📖 Cẩm Nang** trên khung tour & trong **⚙️ Cài Đặt** để tra cứu bất cứ lúc nào.' }
+      ]
+    },
     {
       version: '0.16.4',
       date: '07/12/2026',
       title: '🔐 Khóa Nhánh Học Tập Mặc Định Khi Tạo Acc (Mã "SGU") & 📖 Cẩm Nang Tân Thủ Tương Tác Ngay Lúc Mới Vào Game!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'ĐĂNG KÝ', text: '🌿 Tài khoản đăng ký mới nay mặc định chỉ hiển thị chế độ **Không Nhánh (Tự Do & Giải Trí)**; khi nhập đúng mã mở khóa **`SGU`** (ở form Đăng ký, Bước 2 Chọn Chế Độ, hoặc **Cài Đặt → Đổi Nhánh**) mới mở khóa 4 nhánh ôn tập SGU HRM!' },
         { tag: 'TÂN THỦ', text: '📖 Tự động mở **Cẩm Nang Tân Thủ 5 phần** ngay lần đầu vào thế giới — hướng dẫn chi tiết cách di chuyển/tương tác, **🏡 Nhà Của Tôi** (trồng trọt nông trại, trang trí nội thất, thăm nhà bạn bè), **🎡 Công Viên SGU Land**, **🎬 Rạp Chiếu Phim**, **🎣 Câu Cá**, **🐾 Pet / Hào Quang / Xe**, kèm nút dịch chuyển thử 1-click!' },

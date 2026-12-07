@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.16.4-mxd6tx2x" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.16.4-mxd6tx2x" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.16.4-mxd6tx2x" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.16.4-mxd6tx2x" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.16.4-mxd6tx2x" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.16.4-mxd6tx2x" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.16.4-mxd6tx2x" />
+  <link rel="manifest" href="./manifest.json?v=0.16.5-mxd70za9" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.16.5-mxd70za9" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.16.5-mxd70za9" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.16.5-mxd70za9" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.16.5-mxd70za9" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.16.5-mxd70za9" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.16.5-mxd70za9" />
   <script>
-    window.APP_BUILD_ID = "0.16.4-mxd6tx2x";
+    window.APP_BUILD_ID = "0.16.5-mxd70za9";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1810,6 +1810,144 @@
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 2px dashed #cbd5e1;
     }
+
+    /* ==================== 16-BIT PIXEL SPOTLIGHT COACHMARK WALKTHROUGH ==================== */
+    #px-coach-layer {
+      position: fixed; inset: 0; z-index: 95; display: none; pointer-events: none;
+      font-family: inherit;
+    }
+    #px-coach-layer.active { display: block; }
+    .px-coach-mask {
+      position: fixed; background: rgba(7, 11, 24, 0.72); pointer-events: auto;
+      transition: top 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease;
+    }
+    #px-coach-layer.modal-peek .px-coach-mask,
+    #px-coach-layer.modal-peek #px-coach-ring,
+    #px-coach-layer.modal-peek #px-coach-card,
+    #px-coach-layer.modal-peek #px-coach-arrow { display: none !important; }
+    #px-coach-ring {
+      position: fixed; pointer-events: none; z-index: 96;
+      border: 4px solid #fde047;
+      box-shadow:
+        0 0 0 3px #17152e,
+        inset 0 0 0 2px #17152e,
+        0 0 0 7px rgba(250, 204, 21, 0.34);
+      border-radius: 6px;
+      transition: top 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease, border-radius 0.2s ease;
+      animation: pxCoachPulse 1.05s steps(2, end) infinite;
+    }
+    #px-coach-ring.is-circle {
+      border-radius: 999px;
+      border: 4px dashed #fde047;
+      box-shadow:
+        0 0 0 3px #17152e,
+        0 0 0 9px rgba(250, 204, 21, 0.35),
+        inset 0 0 10px rgba(253, 224, 71, 0.4);
+    }
+    #px-coach-ring::before, #px-coach-ring::after {
+      content: ''; position: absolute; width: 10px; height: 10px;
+      background: #fde047; border: 2px solid #17152e; pointer-events: none;
+    }
+    #px-coach-ring::before { top: -7px; left: -7px; }
+    #px-coach-ring::after { bottom: -7px; right: -7px; }
+    #px-coach-ring.is-circle::before, #px-coach-ring.is-circle::after { display: none; }
+    @keyframes pxCoachPulse {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.85)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 14px rgba(250, 204, 21, 1)); transform: scale(1.03); }
+    }
+    #px-coach-arrow {
+      position: fixed; z-index: 97; pointer-events: none; width: 34px; height: 34px;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 3px 0 #17152e);
+      animation: pxArrowBob 0.7s steps(2, end) infinite;
+    }
+    @keyframes pxArrowBob {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(0, -5px); }
+    }
+    #px-coach-arrow.dir-up { animation-name: pxArrowBobUp; }
+    @keyframes pxArrowBobUp {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(0, 5px); }
+    }
+    #px-coach-card {
+      position: fixed; z-index: 97; pointer-events: auto;
+      width: min(372px, calc(100vw - 16px));
+      background: #fffbeb;
+      border: 4px solid #17152e;
+      border-radius: 6px;
+      box-shadow: 0 6px 0 #17152e, inset 0 0 0 3px #fef08a;
+      color: #17152e;
+      overflow: hidden;
+      transition: top 0.2s ease, left 0.2s ease;
+    }
+    .px-coach-hd {
+      background: #1e293b; color: #fde047; padding: 7px 10px;
+      border-bottom: 3px solid #17152e;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .px-coach-title {
+      font-size: 0.84rem; font-weight: 900; letter-spacing: 0.2px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .px-coach-dots { display: flex; gap: 4px; align-items: center; }
+    .px-coach-dot {
+      width: 8px; height: 8px; background: #475569; border: 1.5px solid #0f172a;
+      display: inline-block;
+    }
+    .px-coach-dot.done { background: #4ade80; }
+    .px-coach-dot.cur { background: #fde047; transform: scale(1.2); }
+    .px-coach-body {
+      padding: 10px 11px 9px; display: flex; gap: 9px; align-items: flex-start;
+    }
+    .px-coach-avatar {
+      width: 44px; height: 44px; flex: 0 0 44px;
+      background: linear-gradient(180deg, #bae6fd 0%, #dbeafe 65%, #86efac 65%);
+      border: 3px solid #17152e; border-radius: 4px;
+      box-shadow: 0 3px 0 #17152e; display: flex; align-items: center; justify-content: center;
+      image-rendering: pixelated;
+    }
+    .px-coach-text { font-size: 0.8rem; line-height: 1.48; font-weight: 700; color: #1e293b; flex: 1; }
+    .px-coach-task {
+      margin-top: 7px; padding: 5px 8px;
+      background: #dcfce7; border: 2px solid #15803d; border-radius: 4px;
+      font-size: 0.76rem; font-weight: 900; color: #14532d;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .px-coach-task.done {
+      background: #fef08a; border-color: #ca8a04; color: #713f12;
+    }
+    .px-coach-ft {
+      padding: 7px 10px 9px; background: #fef3c7; border-top: 2px solid #eab308;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .px-coach-btn {
+      font-family: inherit; font-size: 0.74rem; font-weight: 900;
+      padding: 5px 9px; border-radius: 4px; border: 2.5px solid #17152e;
+      box-shadow: 0 2px 0 #17152e; cursor: pointer; background: #fff; color: #17152e;
+      transition: transform 0.06s;
+    }
+    .px-coach-btn:active { transform: translateY(2px); box-shadow: none; }
+    .px-coach-btn.primary { background: #4ade80; color: #052e16; }
+    .px-coach-btn.blue { background: #38bdf8; color: #082f49; }
+    .px-coach-btn.gold { background: #fde047; color: #17152e; }
+    .px-coach-btn.ghost { background: #f1f5f9; color: #475569; }
+    #px-coach-resume-ribbon {
+      position: fixed; top: 8px; left: 50%; transform: translateX(-50%);
+      z-index: 98; display: none; pointer-events: auto;
+      background: #1e293b; color: #fde047; border: 3px solid #fde047;
+      box-shadow: 0 4px 0 #17152e; border-radius: 6px;
+      padding: 6px 11px; font-size: 0.77rem; font-weight: 900;
+      align-items: center; gap: 8px; max-width: calc(100vw - 16px);
+    }
+    #px-coach-resume-ribbon.show { display: flex; }
+    @media (max-width: 560px) {
+      #px-coach-card { width: calc(100vw - 14px); }
+      .px-coach-avatar { width: 38px; height: 38px; flex: 0 0 38px; }
+      .px-coach-text { font-size: 0.76rem; }
+      .px-coach-title { font-size: 0.78rem; }
+      .px-coach-btn { font-size: 0.71rem; padding: 4px 7px; }
+    }
     .skin-layout {
       display: grid; grid-template-columns: 210px 1fr; gap: 14px; align-items: start;
     }
@@ -2648,8 +2786,8 @@
         <span class="px-icon-lbl">Chat Nhóm</span>
       </button>
 
-      <!-- Pixel Guide Book: Hướng Dẫn Tân Thủ -->
-      <button type="button" class="px-icon-btn" id="btn-newbie-guide" onclick="openNewbieGuideModal(false)" title="Hướng Dẫn Chơi, Nhà Của Tôi, Nông Trại &amp; Các Trò Chơi">
+      <!-- Pixel Guide Book: Hướng Dẫn Tương Tác -->
+      <button type="button" class="px-icon-btn" id="btn-newbie-guide" onclick="startPixelCoachTour(false)" title="Hướng Dẫn Tương Tác Khoanh Tròn &amp; Cẩm Nang Tân Thủ">
         <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="2" y="2" width="12" height="12" fill="#f59e0b"/>
           <rect x="3" y="3" width="10" height="10" fill="#fef3c7"/>
@@ -2684,15 +2822,15 @@
   <!-- ==================== DEDICATED 16-BIT MOBILE HANDHELD CONTROLLER DECK ==================== -->
   <div id="mobile-handheld-deck" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
     <div class="mh-quickbar">
-      <button type="button" class="mh-qbtn" onclick="if(typeof openBagModal==='function')openBagModal()" title="Túi Đồ &amp; Pet"><span class="ic">🎒</span><span>Túi</span></button>
+      <button type="button" class="mh-qbtn" id="mh-btn-bag" onclick="if(typeof openBagModal==='function')openBagModal()" title="Túi Đồ &amp; Pet"><span class="ic">🎒</span><span>Túi</span></button>
       <button type="button" class="mh-qbtn study-only-ui" onclick="document.getElementById('btn-pokedex').click()" title="Sổ Tay &amp; DB"><span class="ic">📘</span><span>Sổ</span></button>
       <button type="button" class="mh-qbtn study-only-ui" onclick="document.getElementById('btn-inspector').click()" title="Kho Code"><span class="ic">💻</span><span>Code</span></button>
-      <button type="button" class="mh-qbtn accent" onclick="openPixelWorldMap()" title="Bản Đồ &amp; Dịch Chuyển"><span class="ic">🗺️</span><span>Map</span></button>
-      <button type="button" class="mh-qbtn" onclick="if(typeof openFriendsModal==='function')openFriendsModal()" title="Bạn Bè &amp; Thăm Nhà"><span class="ic">🤝</span><span>Bạn</span></button>
+      <button type="button" class="mh-qbtn accent" id="mh-btn-map" onclick="openPixelWorldMap()" title="Bản Đồ &amp; Dịch Chuyển"><span class="ic">🗺️</span><span>Map</span></button>
+      <button type="button" class="mh-qbtn" id="mh-btn-friends" onclick="if(typeof openFriendsModal==='function')openFriendsModal()" title="Bạn Bè &amp; Thăm Nhà"><span class="ic">🤝</span><span>Bạn</span></button>
       <button type="button" class="mh-qbtn" onclick="document.getElementById('btn-leaderboard').click()" title="Bảng Xếp Hạng"><span class="ic">🏆</span><span>Top</span></button>
-      <button type="button" class="mh-qbtn" onclick="document.getElementById('btn-chat-toggle').click()" title="Chat Nhóm Online"><span class="ic">💬</span><span>Chat</span></button>
-      <button type="button" class="mh-qbtn" onclick="openNewbieGuideModal(false)" title="Hướng Dẫn Chơi &amp; Tương Tác"><span class="ic">📖</span><span>HD</span></button>
-      <button type="button" class="mh-qbtn" onclick="openModal('modal-settings')" title="Cài Đặt"><span class="ic">⚙️</span><span>Cài</span></button>
+      <button type="button" class="mh-qbtn" id="mh-btn-chat" onclick="document.getElementById('btn-chat-toggle').click()" title="Chat Nhóm Online"><span class="ic">💬</span><span>Chat</span></button>
+      <button type="button" class="mh-qbtn" id="mh-btn-guide" onclick="startPixelCoachTour(false)" title="Hướng Dẫn Tương Tác &amp; Cẩm Nang"><span class="ic">📖</span><span>HD</span></button>
+      <button type="button" class="mh-qbtn" id="mh-btn-settings" onclick="openModal('modal-settings')" title="Cài Đặt"><span class="ic">⚙️</span><span>Cài</span></button>
     </div>
     <div id="home-dock-mobile-host" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()"></div>
     <div class="mh-pad-row">
@@ -2800,7 +2938,8 @@
         <button class="c-btn sm white" id="btn-weather-toggle" onclick="if(typeof cycleWeatherMode==='function')cycleWeatherMode()">🌦️ Thời Tiết: Tự Động</button>
         <button class="c-btn sm white" id="btn-dpad-toggle" onclick="if(typeof cycleMobileControlsMode==='function')cycleMobileControlsMode();">🕹️ Tay Cầm: Tự Động</button>
         <button class="c-btn sm white" id="btn-fullscreen">⛶ Toàn Màn Hình</button>
-        <button class="c-btn sm" style="background:#f59e0b;color:#17152e;" onclick="closeModal('modal-settings');openNewbieGuideModal(false);">📖 Hướng Dẫn Chơi</button>
+        <button class="c-btn sm" style="background:#f59e0b;color:#17152e;" onclick="closeModal('modal-settings');startPixelCoachTour(false);">🎯 Tour Hướng Dẫn</button>
+        <button class="c-btn sm white" onclick="closeModal('modal-settings');openNewbieGuideModal(false);">📖 Cẩm Nang 5 Mục</button>
         <button class="c-btn sm white" id="btn-changelog" onclick="closeModal('modal-settings');openChangelogModal(false);">📜 Nhật Ký</button>
       </div>
     </div>
@@ -2816,6 +2955,57 @@
         <code>WASD</code> / Click bản đồ để đi • <strong>Chuột phải</strong>: Ping gọi bạn bè / Menu nhanh đồng đội • <code>Shift</code> chạy • <code>B</code> Túi đồ • <code>G</code> Biểu cảm • <code>V</code> Tư thế • <code>P</code> Ping tại chỗ • <code>Q</code> NV Ngày • <code>K</code> Chụp ảnh • <code>Space/E</code> Tương tác • <code>F</code> Toàn màn hình.
       </div>
     </details>
+  </div>
+</div>
+
+<!-- ==================== 16-BIT PIXEL SPOTLIGHT INTERACTIVE COACHMARK LAYER ==================== -->
+<div id="px-coach-layer" aria-live="polite">
+  <div class="px-coach-mask" id="px-coach-m-top"></div>
+  <div class="px-coach-mask" id="px-coach-m-left"></div>
+  <div class="px-coach-mask" id="px-coach-m-right"></div>
+  <div class="px-coach-mask" id="px-coach-m-bot"></div>
+  <div id="px-coach-ring"></div>
+  <div id="px-coach-arrow"></div>
+  <div id="px-coach-card" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+    <div class="px-coach-hd">
+      <div class="px-coach-title" id="px-coach-title">🎯 HƯỚNG DẪN TÂN THỦ</div>
+      <div class="px-coach-dots" id="px-coach-dots"></div>
+    </div>
+    <div class="px-coach-body">
+      <div class="px-coach-avatar" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges">
+          <rect x="4" y="1" width="8" height="3" fill="#1e3a8a"/>
+          <rect x="3" y="3" width="10" height="2" fill="#2563eb"/>
+          <rect x="5" y="2" width="6" height="1" fill="#fde047"/>
+          <rect x="4" y="5" width="8" height="5" fill="#fde0c4"/>
+          <rect x="5" y="6" width="2" height="2" fill="#17152e"/>
+          <rect x="9" y="6" width="2" height="2" fill="#17152e"/>
+          <rect x="6" y="8" width="4" height="1" fill="#be123c"/>
+          <rect x="3" y="10" width="10" height="5" fill="#16a34a"/>
+          <rect x="6" y="10" width="4" height="5" fill="#fef08a"/>
+          <rect x="2" y="11" width="2" height="3" fill="#15803d"/>
+          <rect x="12" y="11" width="2" height="3" fill="#15803d"/>
+        </svg>
+      </div>
+      <div class="px-coach-text">
+        <div id="px-coach-desc"></div>
+        <div class="px-coach-task" id="px-coach-task"></div>
+      </div>
+    </div>
+    <div class="px-coach-ft">
+      <div style="display:flex;gap:5px;align-items:center;">
+        <button type="button" class="px-coach-btn ghost" onclick="stopPixelCoachTour(true)">✕ Bỏ qua</button>
+        <button type="button" class="px-coach-btn gold" onclick="openGuideBookFromTour()" title="Xem cẩm nang 5 mục đầy đủ">📖 Cẩm Nang</button>
+      </div>
+      <div style="display:flex;gap:5px;align-items:center;">
+        <button type="button" class="px-coach-btn" id="px-coach-prev" onclick="stepPixelCoachTour(-1)">◀</button>
+        <button type="button" class="px-coach-btn primary" id="px-coach-next" onclick="stepPixelCoachTour(1)">Tiếp ▶</button>
+      </div>
+    </div>
+  </div>
+  <div id="px-coach-resume-ribbon" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+    <span id="px-coach-resume-text">✨ Đang xem thử! Đóng khung này hoặc bấm tiếp để học bước sau:</span>
+    <button type="button" class="px-coach-btn primary" onclick="resumePixelCoachNextStep()">Tiếp Tục Tour ▶</button>
   </div>
 </div>
 
@@ -3540,17 +3730,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.16.4-mxd6tx2x so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.16.5-mxd70za9 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.16.4-mxd6tx2x"></script>
-<script src="./courses_data.js?v=0.16.4-mxd6tx2x"></script>
-<script src="./exam_bank.js?v=0.16.4-mxd6tx2x"></script>
-<script src="./member_db_guides.js?v=0.16.4-mxd6tx2x"></script>
-<script src="./code_previews.js?v=0.16.4-mxd6tx2x"></script>
-<script src="./changelog_data.js?v=0.16.4-mxd6tx2x"></script>
-<script src="./world_map_ui.js?v=0.16.4-mxd6tx2x"></script>
-<script src="./locate_files.js?v=0.16.4-mxd6tx2x"></script>
-<script src="./cloze_bank.js?v=0.16.4-mxd6tx2x"></script>
+<script src="./config.js?v=0.16.5-mxd70za9"></script>
+<script src="./courses_data.js?v=0.16.5-mxd70za9"></script>
+<script src="./exam_bank.js?v=0.16.5-mxd70za9"></script>
+<script src="./member_db_guides.js?v=0.16.5-mxd70za9"></script>
+<script src="./code_previews.js?v=0.16.5-mxd70za9"></script>
+<script src="./changelog_data.js?v=0.16.5-mxd70za9"></script>
+<script src="./world_map_ui.js?v=0.16.5-mxd70za9"></script>
+<script src="./locate_files.js?v=0.16.5-mxd70za9"></script>
+<script src="./cloze_bank.js?v=0.16.5-mxd70za9"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -8338,6 +8528,7 @@ function forceKickLogout(reasonMsg) {
   ['modal-battle', 'modal-exam', 'modal-skin', 'modal-branch-picker', 'modal-lobby', 'modal-inspector', 'modal-pokedex', 'modal-shop', 'modal-petshop', 'modal-bag', 'modal-save', 'modal-leaderboard', 'modal-newbie-guide'].forEach(id => {
     try { closeModal(id); } catch {}
   });
+  if (typeof window.stopPixelCoachTour === 'function') window.stopPixelCoachTour(false);
   battleOpen = false;
   skinModalOpen = false;
   branchModalOpen = false;
@@ -11884,6 +12075,7 @@ async function logoutAccount() {
   closeModal('modal-skin');
   closeModal('modal-branch-picker');
   closeModal('modal-newbie-guide');
+  if (typeof window.stopPixelCoachTour === 'function') window.stopPixelCoachTour(false);
   branchModalOpen = false;
   openAuthModal();
 }
@@ -12530,14 +12722,14 @@ async function commitBranchSelection() {
       saveProfile();
       saveAccountMeta(profile.handle, { avatarCfg: profile.avatarCfg });
     }
-    setTimeout(() => window.openNewbieGuideModal(true, true), 240);
+    setTimeout(() => window.startPixelCoachTour(true, true), 280);
   }
 }
 
 // =========================================================================
-// FIRST-TIME & ANYTIME INTERACTIVE NEWBIE GAME GUIDE (5 TABS + QUICK WARPS)
+// FIRST-TIME & ANYTIME INTERACTIVE NEWBIE GAME GUIDE (5 TABS + PIXEL SPOTLIGHT TOUR)
 // =========================================================================
-const NEWBIE_GUIDE_VERSION = 'v1';
+const NEWBIE_GUIDE_VERSION = 'v2';
 let _ngTabIdx = 0;
 let _ngIsAutoFirst = false;
 let _ngSkipChangelogAfter = false;
@@ -12560,16 +12752,484 @@ function markNewbieGuideSeen() {
 }
 
 function maybeOpenNewbieGuideOrChangelog(isBrandNew = false) {
+  if (_coachActive) return;
   if (!hasSeenNewbieGuide()) {
     setTimeout(() => {
       if (isLoggedIn && !skinModalOpen && !branchModalOpen && !battleOpen && !examModalOpen) {
-        window.openNewbieGuideModal(true, isBrandNew);
+        window.startPixelCoachTour(true, isBrandNew);
       }
-    }, 320);
+    }, 340);
   } else if (!isBrandNew) {
     checkAndShowChangelogModal();
   }
 }
+
+// -------------------------------------------------------------------------
+// 16-BIT PIXEL SPOTLIGHT / COACHMARK WALKTHROUGH (DESKTOP + MOBILE HANDHELD)
+// -------------------------------------------------------------------------
+let _coachActive = false;
+let _coachIdx = 0;
+let _coachAutoFirst = false;
+let _coachSkipCl = false;
+let _coachPeekMode = false;
+let _coachModalWasOpen = false;
+let _coachStepDone = false;
+let _coachStartPos = null;
+let _coachPollTimer = null;
+let _coachAdvanceTimer = null;
+let _coachBoundEl = null;
+let _coachBoundFn = null;
+
+function _isVisibleEl(el) {
+  if (!el) return false;
+  const st = window.getComputedStyle(el);
+  if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) === 0) return false;
+  const r = el.getBoundingClientRect();
+  return r.width > 4 && r.height > 4;
+}
+
+function _isMobileCoachUi() {
+  const deck = document.getElementById('mobile-handheld-deck');
+  return Boolean(document.body.classList.contains('is-mobile-ui') && _isVisibleEl(deck));
+}
+
+function _pxArrowSvg(dir) {
+  if (dir === 'up') {
+    return `<svg viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges">
+      <rect x="7" y="1" width="2" height="2" fill="#17152e"/>
+      <rect x="5" y="3" width="6" height="2" fill="#17152e"/>
+      <rect x="3" y="5" width="10" height="3" fill="#17152e"/>
+      <rect x="6" y="8" width="4" height="7" fill="#17152e"/>
+      <rect x="7" y="2" width="2" height="2" fill="#fde047"/>
+      <rect x="5" y="4" width="6" height="3" fill="#fde047"/>
+      <rect x="7" y="7" width="2" height="7" fill="#facc15"/>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 16 16" width="34" height="34" shape-rendering="crispEdges">
+    <rect x="6" y="1" width="4" height="7" fill="#17152e"/>
+    <rect x="3" y="8" width="10" height="3" fill="#17152e"/>
+    <rect x="5" y="11" width="6" height="2" fill="#17152e"/>
+    <rect x="7" y="13" width="2" height="2" fill="#17152e"/>
+    <rect x="7" y="2" width="2" height="7" fill="#facc15"/>
+    <rect x="5" y="9" width="6" height="3" fill="#fde047"/>
+    <rect x="7" y="12" width="2" height="2" fill="#fde047"/>
+  </svg>`;
+}
+
+function _getPixelCoachSteps() {
+  const mob = _isMobileCoachUi();
+  return [
+    {
+      id: 'move',
+      title: 'BƯỚC 1/7 • DI CHUYỂN',
+      circle: true,
+      waitFor: 'move',
+      mobileSel: '#mobile-joystick',
+      desktopTarget: 'hero_canvas',
+      desc: mob
+        ? 'Kéo vòng <strong>Joystick 16-bit</strong> đang khoanh tròn góc dưới trái để điều khiển nhân vật! Bấm nút đỏ <strong>A (SPACE)</strong> bên phải để tương tác NPC, trò chơi &amp; câu cá.'
+        : 'Dùng phím <span class="ng-kbd">W</span><span class="ng-kbd">A</span><span class="ng-kbd">S</span><span class="ng-kbd">D</span> (hoặc <strong>Click thẳng lên mặt đất</strong>) để đi lại! Đứng cạnh NPC, máy trò chơi hoặc bờ hồ bấm <span class="ng-kbd">Space</span> để tương tác.',
+      task: mob ? '🎯 THỬ NGAY: Kéo Joystick di chuyển 1 bước!' : '🎯 THỬ NGAY: Bấm WASD hoặc Click quanh nhân vật để đi 1 bước!'
+    },
+    {
+      id: 'avatar',
+      title: 'BƯỚC 2/7 • ĐỔI SKIN 16-BIT',
+      circle: true,
+      waitFor: 'click',
+      opensModal: true,
+      mobileSel: '.ig-avatar-btn',
+      desktopSel: '.ig-avatar-btn',
+      desc: 'Khung <strong>Ảnh Nhân Vật</strong> góc trên trái giúp bạn mở <strong>Tủ Đồ Skin 16-bit</strong> miễn phí (đổi tóc, mũ, kính, áo giáp, cánh...) bất cứ lúc nào!',
+      task: '🎯 THỬ NGAY: Bấm vào ảnh nhân vật đang khoanh tròn (hoặc bấm Tiếp ▶)!'
+    },
+    {
+      id: 'map',
+      title: 'BƯỚC 3/7 • BẢN ĐỒ & DỊCH CHUYỂN',
+      circle: false,
+      waitFor: 'click',
+      opensModal: true,
+      mobileSel: '#mh-btn-map',
+      desktopSel: '#btn-questmap',
+      desc: 'Bấm <strong>🗺️ Bản Đồ Pixel</strong> để bay 1-click tới mọi nơi: <strong>🏡 Nhà Của Tôi</strong>, <strong>🎡 Công Viên SGU Land</strong> (14 trò chơi 1P &amp; Arcade), <strong>🎬 Rạp Phim</strong>, <strong>🐾 Shop Pet / Xe</strong>!',
+      task: '🎯 THỬ NGAY: Bấm vào nút 🗺️ Map đang khoanh tròn để xem bản đồ!'
+    },
+    {
+      id: 'home_dock',
+      title: 'BƯỚC 4/7 • NHÀ CỦA TÔI & NÔNG TRẠI',
+      circle: false,
+      ensureHome: true,
+      waitFor: 'click',
+      opensModal: false,
+      mobileSel: '#home-dock-mobile-host',
+      desktopSel: '#home-dock-bar',
+      desc: 'Chào mừng tới <strong>🏡 Nhà Của Tôi</strong>! Trên thanh khoanh tròn: chọn <strong>⛏️ Cuốc</strong> đào đất → <strong>🌱 Lúa</strong> gieo hạt → <strong>💧 Tưới</strong> kiếm Xu. Đi qua cửa vào trong nhà chọn <strong>🪑 Decor</strong> để đặt Giường, Sofa, PC Gaming, Piano!',
+      task: '🎯 THỬ NGAY: Bấm chọn thử 1 công cụ trên thanh Nhà Của Tôi đang khoanh tròn!'
+    },
+    {
+      id: 'emote_play',
+      title: 'BƯỚC 5/7 • BIỂU CẢM & CHƠI TRÒ CHƠI',
+      circle: mob ? false : true,
+      waitFor: 'click',
+      opensModal: false,
+      delayAfterClick: 1050,
+      mobileSel: '.mh-pill-row',
+      desktopSel: '#btn-emote-toggle',
+      desc: mob
+        ? 'Thả <strong>😊 Biểu Cảm</strong>, đổi <strong>🧘 Tư Thế</strong>, hoặc <strong>📍 Ping gọi bạn bè</strong> ngay ở cụm nút khoanh tròn! Khi ở <strong>🎡 SGU Land</strong>, <strong>🎬 Rạp Phim</strong> hay <strong>🎣 bờ hồ câu cá</strong>, đứng gần rồi bấm nút đỏ <strong>A</strong> để chơi!'
+        : 'Bấm <strong>😊 Biểu Cảm</strong> (phím <span class="ng-kbd">G</span>) hoặc <span class="ng-kbd">V</span> đổi tư thế! Khi ở <strong>🎡 SGU Land</strong> (Tàu lượn 1P, 7 máy Arcade), <strong>🎬 Rạp Phim Watch Party</strong> hay <strong>🎣 bờ hồ câu cá</strong>, đứng gần rồi bấm <span class="ng-kbd">Space</span> là chơi!',
+      task: '🎯 THỬ NGAY: Bấm thử nút 😊 Biểu Cảm đang khoanh tròn!'
+    },
+    {
+      id: 'friends',
+      title: 'BƯỚC 6/7 • BẠN BÈ & THĂM NHÀ',
+      circle: false,
+      waitFor: 'click',
+      opensModal: true,
+      mobileSel: '#mh-btn-friends',
+      desktopSel: '#btn-friends',
+      desc: 'Mở <strong>🤝 Bạn Bè</strong> để kết bạn với người đang Online và bấm <strong>🏡 Thăm Nhà</strong> sang sân vườn / phòng riêng của nhau chơi! Ngoài ra dùng <strong>💬 Chat</strong> để nhắn tin hiện bong bóng trên đầu nhân vật.',
+      task: '🎯 THỬ NGAY: Bấm vào nút 🤝 Bạn Bè đang khoanh tròn!'
+    },
+    {
+      id: 'settings_done',
+      title: 'BƯỚC 7/7 • CÀI ĐẶT & KHÁM PHÁ',
+      circle: false,
+      waitFor: 'click',
+      opensModal: true,
+      mobileSel: '#mh-btn-settings',
+      desktopSel: '#btn-settings',
+      desc: 'Mọi tiện ích khác (<strong>🎡 SGU Land</strong>, <strong>🏙️ Thành Phố</strong>, <strong>🌐 Đổi Nhánh / Nhập mã</strong>, <strong>🎵 Nhạc &amp; Thời Tiết</strong>, <strong>📸 Chụp Ảnh</strong>) đều nằm ở đây! Cần xem lại hướng dẫn cứ bấm nút <strong>📖 Hướng Dẫn</strong> góc dưới nhé!',
+      task: '🎉 Đã nắm hết cách chơi! Bấm ⚙️ Cài Đặt hoặc "🎉 Hoàn Thành" để tự do khám phá!'
+    }
+  ];
+}
+
+function _unbindCoachTarget() {
+  if (_coachBoundEl && _coachBoundFn) {
+    try { _coachBoundEl.removeEventListener('click', _coachBoundFn, true); } catch {}
+  }
+  _coachBoundEl = null;
+  _coachBoundFn = null;
+}
+
+function _resolveCoachTarget(step) {
+  const mob = _isMobileCoachUi();
+  if (!mob && step.desktopTarget === 'hero_canvas') {
+    const cv = document.getElementById('gameCanvas');
+    if (cv) {
+      const r = cv.getBoundingClientRect();
+      const size = Math.min(180, Math.round(Math.min(r.width, r.height) * 0.42));
+      let cx = r.left + r.width / 2;
+      let cy = r.top + r.height / 2;
+      try {
+        if (typeof cam !== 'undefined' && typeof save !== 'undefined' && cv.width > 0 && cv.height > 0) {
+          const sx = r.width / cv.width;
+          const sy = r.height / cv.height;
+          const worldX = (save.px + 0.5) * 32 - cam.x;
+          const worldY = (save.py + 0.5) * 32 - cam.y;
+          const pxScreen = r.left + worldX * sx;
+          const pyScreen = r.top + worldY * sy;
+          if (pxScreen > r.left + 40 && pxScreen < r.right - 40 && pyScreen > r.top + 40 && pyScreen < r.bottom - 40) {
+            cx = pxScreen;
+            cy = pyScreen;
+          }
+        }
+      } catch {}
+      return {
+        el: cv,
+        rect: { left: cx - size / 2, top: cy - size / 2, right: cx + size / 2, bottom: cy + size / 2, width: size, height: size }
+      };
+    }
+  }
+
+  const sels = mob
+    ? [step.mobileSel, step.desktopSel]
+    : [step.desktopSel, step.mobileSel];
+  for (const s of sels) {
+    if (!s) continue;
+    const el = document.querySelector(s);
+    if (_isVisibleEl(el)) {
+      return { el, rect: el.getBoundingClientRect() };
+    }
+  }
+  // Safe fallback to viewport center
+  const vw = window.innerWidth, vh = window.innerHeight;
+  return {
+    el: null,
+    rect: { left: vw / 2 - 48, top: vh / 2 - 48, right: vw / 2 + 48, bottom: vh / 2 + 48, width: 96, height: 96 }
+  };
+}
+
+function _positionCoachOverlay(step) {
+  if (!_coachActive || _coachPeekMode) return;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const resolved = _resolveCoachTarget(step);
+  const pad = step.circle ? 8 : 6;
+  const left = Math.max(4, Math.round(resolved.rect.left - pad));
+  const top = Math.max(4, Math.round(resolved.rect.top - pad));
+  const right = Math.min(vw - 4, Math.round(resolved.rect.right + pad));
+  const bottom = Math.min(vh - 4, Math.round(resolved.rect.bottom + pad));
+  const w = Math.max(24, right - left);
+  const h = Math.max(24, bottom - top);
+  const cx = left + w / 2;
+
+  const mTop = document.getElementById('px-coach-m-top');
+  const mBot = document.getElementById('px-coach-m-bot');
+  const mLeft = document.getElementById('px-coach-m-left');
+  const mRight = document.getElementById('px-coach-m-right');
+  const ring = document.getElementById('px-coach-ring');
+  const arrow = document.getElementById('px-coach-arrow');
+  const card = document.getElementById('px-coach-card');
+  if (!mTop || !ring || !arrow || !card) return;
+
+  mTop.style.cssText = `top:0;left:0;width:${vw}px;height:${top}px;`;
+  mBot.style.cssText = `top:${bottom}px;left:0;width:${vw}px;height:${Math.max(0, vh - bottom)}px;`;
+  mLeft.style.cssText = `top:${top}px;left:0;width:${left}px;height:${h}px;`;
+  mRight.style.cssText = `top:${top}px;left:${right}px;width:${Math.max(0, vw - right)}px;height:${h}px;`;
+
+  ring.classList.toggle('is-circle', Boolean(step.circle));
+  ring.style.left = left + 'px';
+  ring.style.top = top + 'px';
+  ring.style.width = w + 'px';
+  ring.style.height = h + 'px';
+
+  const cardW = card.offsetWidth || Math.min(372, vw - 16);
+  const cardH = card.offsetHeight || 195;
+  const spaceAbove = top - 10;
+  const spaceBelow = vh - bottom - 10;
+
+  let cardTop = 10;
+  let arrowDir = 'down';
+  if (spaceAbove >= cardH + 38 || (spaceAbove >= spaceBelow && spaceAbove >= cardH + 14)) {
+    cardTop = Math.max(8, top - cardH - 38);
+    arrowDir = 'down';
+    arrow.innerHTML = _pxArrowSvg('down');
+    arrow.classList.remove('dir-up');
+    arrow.style.left = Math.max(8, Math.min(vw - 42, Math.round(cx - 17))) + 'px';
+    arrow.style.top = Math.max(4, top - 36) + 'px';
+  } else {
+    cardTop = Math.min(vh - cardH - 8, bottom + 38);
+    arrowDir = 'up';
+    arrow.innerHTML = _pxArrowSvg('up');
+    arrow.classList.add('dir-up');
+    arrow.style.left = Math.max(8, Math.min(vw - 42, Math.round(cx - 17))) + 'px';
+    arrow.style.top = Math.min(vh - 38, bottom + 2) + 'px';
+  }
+  const cardLeft = Math.max(8, Math.min(vw - cardW - 8, Math.round(cx - cardW / 2)));
+  card.style.left = cardLeft + 'px';
+  card.style.top = Math.max(8, Math.min(vh - cardH - 8, Math.round(cardTop))) + 'px';
+}
+
+function _renderPixelCoachStep() {
+  if (!_coachActive) return;
+  const steps = _getPixelCoachSteps();
+  if (_coachIdx < 0) _coachIdx = 0;
+  if (_coachIdx >= steps.length) {
+    window.stopPixelCoachTour(true);
+    return;
+  }
+  const step = steps[_coachIdx];
+  _coachStepDone = false;
+  _coachPeekMode = false;
+  _coachModalWasOpen = false;
+  if (_coachAdvanceTimer) { clearTimeout(_coachAdvanceTimer); _coachAdvanceTimer = null; }
+  _unbindCoachTarget();
+
+  // Auto-warp into My Home Garden (Zone 90) & expand Home Dock when demonstrating Home tools!
+  if (step.ensureHome) {
+    const curZ = typeof getZone === 'function' ? getZone() : null;
+    if (!curZ || (curZ.id !== 90 && curZ.id !== 91)) {
+      if (typeof returnToMyOwnHome === 'function') returnToMyOwnHome();
+    }
+    try {
+      if (typeof _homeDockCollapsed !== 'undefined' && _homeDockCollapsed && typeof toggleHomeDockCollapsed === 'function') {
+        toggleHomeDockCollapsed();
+      }
+      if (typeof renderHomeDockBar === 'function') renderHomeDockBar(true);
+    } catch {}
+  }
+
+  const layer = document.getElementById('px-coach-layer');
+  const ribbon = document.getElementById('px-coach-resume-ribbon');
+  if (layer) { layer.classList.add('active'); layer.classList.remove('modal-peek'); }
+  if (ribbon) ribbon.classList.remove('show');
+
+  const titleEl = document.getElementById('px-coach-title');
+  const dotsEl = document.getElementById('px-coach-dots');
+  const descEl = document.getElementById('px-coach-desc');
+  const taskEl = document.getElementById('px-coach-task');
+  const prevBtn = document.getElementById('px-coach-prev');
+  const nextBtn = document.getElementById('px-coach-next');
+
+  if (titleEl) titleEl.textContent = step.title;
+  if (dotsEl) {
+    dotsEl.innerHTML = steps.map((_, i) =>
+      `<span class="px-coach-dot ${i < _coachIdx ? 'done' : (i === _coachIdx ? 'cur' : '')}"></span>`
+    ).join('');
+  }
+  if (descEl) descEl.innerHTML = step.desc;
+  if (taskEl) {
+    taskEl.classList.remove('done');
+    taskEl.textContent = step.task;
+  }
+  if (prevBtn) prevBtn.style.display = _coachIdx === 0 ? 'none' : 'inline-block';
+  if (nextBtn) {
+    nextBtn.textContent = _coachIdx === steps.length - 1 ? '🎉 Hoàn Thành!' : 'Tiếp ▶';
+  }
+
+  _coachStartPos = save ? { px: save.px, py: save.py } : null;
+
+  // Bind real interactive click trigger after layout settles (especially right after Home warp)
+  const attachAndPlace = () => {
+    if (!_coachActive) return;
+    _positionCoachOverlay(step);
+    const resolved = _resolveCoachTarget(step);
+    if (step.waitFor === 'click' && resolved.el) {
+      _unbindCoachTarget();
+      _coachBoundEl = resolved.el;
+      _coachBoundFn = () => {
+        if (!_coachActive || _coachStepDone) return;
+        _coachStepDone = true;
+        if (typeof SFX !== 'undefined') SFX.coin();
+        const tEl = document.getElementById('px-coach-task');
+        if (tEl) { tEl.classList.add('done'); tEl.textContent = '✅ Tuyệt vời! Đã tương tác thành công!'; }
+        if (step.opensModal) {
+          _coachPeekMode = true;
+          _coachModalWasOpen = false;
+          const ly = document.getElementById('px-coach-layer');
+          const rb = document.getElementById('px-coach-resume-ribbon');
+          const rt = document.getElementById('px-coach-resume-text');
+          if (ly) ly.classList.add('modal-peek');
+          if (rt) rt.textContent = _coachIdx === steps.length - 1
+            ? '🎉 Bạn đã mở xong mục cuối! Đóng bảng này để hoàn tất Tour!'
+            : `✨ Đang xem thử! Đóng bảng này hoặc bấm tiếp để sang Bước ${_coachIdx + 2}/${steps.length}:`;
+          if (rb) rb.classList.add('show');
+        } else {
+          _coachAdvanceTimer = setTimeout(() => {
+            if (_coachActive) window.stepPixelCoachTour(1);
+          }, step.delayAfterClick || 650);
+        }
+      };
+      resolved.el.addEventListener('click', _coachBoundFn, true);
+    }
+  };
+
+  requestAnimationFrame(attachAndPlace);
+  setTimeout(attachAndPlace, 160);
+}
+
+window.startPixelCoachTour = function (isAutoFirst = false, skipChangelogAfter = false) {
+  if (!isLoggedIn) return;
+  closeModal('modal-newbie-guide');
+  closeModal('modal-settings');
+  _coachActive = true;
+  _coachIdx = 0;
+  _coachAutoFirst = Boolean(isAutoFirst);
+  _coachSkipCl = Boolean(skipChangelogAfter);
+  _coachPeekMode = false;
+  clearAutoPath();
+
+  if (_coachPollTimer) clearInterval(_coachPollTimer);
+  _coachPollTimer = setInterval(() => {
+    if (!_coachActive) return;
+    const steps = _getPixelCoachSteps();
+    const step = steps[_coachIdx];
+    if (!step) return;
+
+    if (_coachPeekMode) {
+      const anyOpen = Boolean(document.querySelector('.modal-bg.open'));
+      if (anyOpen) _coachModalWasOpen = true;
+      else if (_coachModalWasOpen) {
+        window.resumePixelCoachNextStep();
+      }
+      return;
+    }
+
+    if (step.waitFor === 'move' && !_coachStepDone && save && _coachStartPos) {
+      if (save.px !== _coachStartPos.px || save.py !== _coachStartPos.py) {
+        _coachStepDone = true;
+        if (typeof SFX !== 'undefined') SFX.coin();
+        const tEl = document.getElementById('px-coach-task');
+        if (tEl) { tEl.classList.add('done'); tEl.textContent = '✅ Chuẩn rồi! Bạn đã di chuyển thành công!'; }
+        _coachAdvanceTimer = setTimeout(() => {
+          if (_coachActive) window.stepPixelCoachTour(1);
+        }, 620);
+      }
+    }
+    _positionCoachOverlay(step);
+  }, 160);
+
+  _renderPixelCoachStep();
+};
+
+window.stepPixelCoachTour = function (delta) {
+  if (!_coachActive) return;
+  const steps = _getPixelCoachSteps();
+  const next = _coachIdx + delta;
+  if (next >= steps.length) {
+    window.stopPixelCoachTour(true);
+    return;
+  }
+  _coachIdx = Math.max(0, next);
+  if (typeof SFX !== 'undefined') SFX.step();
+  _renderPixelCoachStep();
+};
+
+window.resumePixelCoachNextStep = function () {
+  if (!_coachActive) return;
+  document.querySelectorAll('.modal-bg.open').forEach(m => m.classList.remove('open'));
+  skinModalOpen = false;
+  branchModalOpen = false;
+  _coachPeekMode = false;
+  _coachModalWasOpen = false;
+  const rb = document.getElementById('px-coach-resume-ribbon');
+  if (rb) rb.classList.remove('show');
+  window.stepPixelCoachTour(1);
+};
+
+window.openGuideBookFromTour = function () {
+  const wasAuto = _coachAutoFirst;
+  const skipCl = _coachSkipCl;
+  window.stopPixelCoachTour(false);
+  window.openNewbieGuideModal(wasAuto, skipCl, 0);
+};
+
+window.stopPixelCoachTour = function (markSeen = true) {
+  const wasActive = _coachActive;
+  const wasAuto = _coachAutoFirst;
+  const skipCl = _coachSkipCl;
+  _coachActive = false;
+  _coachPeekMode = false;
+  _coachModalWasOpen = false;
+  _coachAutoFirst = false;
+  _coachSkipCl = false;
+  if (_coachPollTimer) { clearInterval(_coachPollTimer); _coachPollTimer = null; }
+  if (_coachAdvanceTimer) { clearTimeout(_coachAdvanceTimer); _coachAdvanceTimer = null; }
+  _unbindCoachTarget();
+
+  const layer = document.getElementById('px-coach-layer');
+  const ribbon = document.getElementById('px-coach-resume-ribbon');
+  if (layer) { layer.classList.remove('active'); layer.classList.remove('modal-peek'); }
+  if (ribbon) ribbon.classList.remove('show');
+
+  if (markSeen) {
+    markNewbieGuideSeen();
+    if (wasActive) {
+      if (typeof SFX !== 'undefined') SFX.win();
+      showZoneToast('🎉 Hoàn thành Hướng Dẫn Tân Thủ! Chúc bạn khám phá vui vẻ!');
+    }
+    if (wasAuto && !skipCl) {
+      setTimeout(() => checkAndShowChangelogModal(), 280);
+    }
+  }
+};
+
+window.addEventListener('resize', () => {
+  if (!_coachActive || _coachPeekMode) return;
+  const steps = _getPixelCoachSteps();
+  if (steps[_coachIdx]) _positionCoachOverlay(steps[_coachIdx]);
+});
 
 function getNewbieGuidePages() {
   const isFree = isNoBranchMode();
