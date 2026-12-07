@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.28.3-mxdmd5nf" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.28.3-mxdmd5nf" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.28.3-mxdmd5nf" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.28.3-mxdmd5nf" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.28.3-mxdmd5nf" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.28.3-mxdmd5nf" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.28.3-mxdmd5nf" />
+  <link rel="manifest" href="./manifest.json?v=0.29.0-mxdmjmuh" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.29.0-mxdmjmuh" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.29.0-mxdmjmuh" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.29.0-mxdmjmuh" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.29.0-mxdmjmuh" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.29.0-mxdmjmuh" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.29.0-mxdmjmuh" />
   <script>
-    window.APP_BUILD_ID = "0.28.3-mxdmd5nf";
+    window.APP_BUILD_ID = "0.29.0-mxdmjmuh";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4772,17 +4772,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.28.3-mxdmd5nf so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.29.0-mxdmjmuh so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.28.3-mxdmd5nf"></script>
-<script src="./courses_data.js?v=0.28.3-mxdmd5nf"></script>
-<script src="./exam_bank.js?v=0.28.3-mxdmd5nf"></script>
-<script src="./member_db_guides.js?v=0.28.3-mxdmd5nf"></script>
-<script src="./code_previews.js?v=0.28.3-mxdmd5nf"></script>
-<script src="./changelog_data.js?v=0.28.3-mxdmd5nf"></script>
-<script src="./world_map_ui.js?v=0.28.3-mxdmd5nf"></script>
-<script src="./locate_files.js?v=0.28.3-mxdmd5nf"></script>
-<script src="./cloze_bank.js?v=0.28.3-mxdmd5nf"></script>
+<script src="./config.js?v=0.29.0-mxdmjmuh"></script>
+<script src="./courses_data.js?v=0.29.0-mxdmjmuh"></script>
+<script src="./exam_bank.js?v=0.29.0-mxdmjmuh"></script>
+<script src="./member_db_guides.js?v=0.29.0-mxdmjmuh"></script>
+<script src="./code_previews.js?v=0.29.0-mxdmjmuh"></script>
+<script src="./changelog_data.js?v=0.29.0-mxdmjmuh"></script>
+<script src="./world_map_ui.js?v=0.29.0-mxdmjmuh"></script>
+<script src="./locate_files.js?v=0.29.0-mxdmjmuh"></script>
+<script src="./cloze_bank.js?v=0.29.0-mxdmjmuh"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -27007,16 +27007,57 @@ function pruneAndTickParkRideSessions(nowMs = Date.now()) {
   });
 }
 
-window.awardParkXp = function (amount, label = '', suppressToast = false, coinGain = null) {
-  const gain = Math.max(0, Math.round(Number(amount) || 0));
-  if (!gain || typeof save === 'undefined' || !save) return 0;
-  // Default coin reward synced with server economy `park_win` tiers (15 / 30 / 45 / 60 Xu)
-  let coins = 0;
-  if (coinGain === null || coinGain === undefined) {
-    coins = gain >= 30 ? 30 : 15;
-  } else {
-    coins = Math.max(0, Math.round(Number(coinGain) || 0));
+// =========================================================================
+// ⚖️ BALANCED NON-STUDY ECONOMY THROTTLE (ANTI-INFLATION SOFT-CAP & COOLDOWNS)
+// Does NOT affect coding/study rewards (wild battles, bosses, exams, PvP, raids)!
+// =========================================================================
+window._nonStudyRewardLog = window._nonStudyRewardLog || []; // [{ ts, coins }]
+window._nonStudySourceCd = window._nonStudySourceCd || {};   // sourceKey -> lastAwardTs
+
+window.getNonStudyRewardRate = function (nowMs = Date.now()) {
+  const cutoff = nowMs - 10 * 60 * 1000; // Rolling 10-minute window
+  window._nonStudyRewardLog = (window._nonStudyRewardLog || []).filter(e => e && e.ts >= cutoff);
+  const recentCoins = window._nonStudyRewardLog.reduce((s, e) => s + (e.coins || 0), 0);
+  if (recentCoins < 150) return { mult: 1.0, recentCoins, tier: 'full' };
+  if (recentCoins < 260) return { mult: 0.5, recentCoins, tier: 'half' };
+  return { mult: 0.25, recentCoins, tier: 'low' };
+};
+
+window.awardParkXp = function (amount, label = '', suppressToast = false, coinGain = null, opts = {}) {
+  const baseGain = Math.max(0, Math.round(Number(amount) || 0));
+  if (!baseGain && (!coinGain || coinGain <= 0)) return 0;
+  if (typeof save === 'undefined' || !save) return 0;
+  const now = Date.now();
+
+  // Optional per-activity cooldown (prevents 4-second passive ride/free-roam spam!)
+  if (opts && opts.sourceKey && opts.cooldownMs > 0) {
+    const lastTs = window._nonStudySourceCd[opts.sourceKey] || 0;
+    if (now - lastTs < opts.cooldownMs) {
+      const remSec = Math.ceil((opts.cooldownMs - (now - lastTs)) / 1000);
+      if (!suppressToast && typeof showZoneToast === 'function') {
+        showZoneToast(`🎡 Hoàn thành ${label || 'hoạt động'}! (Chờ ${remSec}s để nhận thêm Xu/XP từ hoạt động này)`);
+      }
+      return 0;
+    }
+    window._nonStudySourceCd[opts.sourceKey] = now;
   }
+
+  let baseCoins = 0;
+  if (coinGain === null || coinGain === undefined) {
+    baseCoins = baseGain >= 15 ? 10 : 6;
+  } else {
+    baseCoins = Math.max(0, Math.round(Number(coinGain) || 0));
+  }
+
+  // Apply gentle rolling 10-minute diminishing returns for repeatable minigames/rides (bypassed for time-gated farming/fishing sales!)
+  const bypassCap = Boolean(opts && opts.bypassCap);
+  const rate = bypassCap ? { mult: 1.0, tier: 'full' } : window.getNonStudyRewardRate(now);
+  const gain = baseGain > 0 ? Math.max(baseGain >= 2 ? 2 : 1, Math.round(baseGain * rate.mult)) : 0;
+  const coins = baseCoins > 0 ? Math.max(baseCoins >= 2 ? 2 : 1, Math.round(baseCoins * rate.mult)) : 0;
+  if (!bypassCap && coins > 0) {
+    window._nonStudyRewardLog.push({ ts: now, coins });
+  }
+
   const oldXp = Number(save.xp || 0);
   const oldLv = Math.min(7, Math.floor(oldXp / 160) + 1);
   // Immediately credit XP & Coins on HUD so player sees reward instantaneously!
@@ -27059,12 +27100,13 @@ window.awardParkXp = function (amount, label = '', suppressToast = false, coinGa
     if (typeof persistSave === 'function') persistSave(true);
   }
   const coinStr = coins > 0 ? ` • +${coins} Xu` : '';
+  const rateNote = rate.mult < 1 ? ` (⚖️ ${Math.round(rate.mult * 100)}%)` : '';
   if (newLv > oldLv) {
     if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
     if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 30);
-    if (typeof showZoneToast === 'function') showZoneToast(`🎉 LÊN CẤP Lv.${newLv}!! (+${gain} XP${coinStr}${label ? ' • ' + label : ''})`);
+    if (typeof showZoneToast === 'function') showZoneToast(`🎉 LÊN CẤP Lv.${newLv}!! (+${gain} XP${coinStr}${rateNote}${label ? ' • ' + label : ''})`);
   } else if (!suppressToast && typeof showZoneToast === 'function') {
-    showZoneToast(`🪙 +${gain} XP${coinStr}${label ? ' • ' + label : ''}`);
+    showZoneToast(`🪙 +${gain} XP${coinStr}${rateNote}${label ? ' • ' + label : ''}`);
   }
   return gain;
 };
@@ -27072,19 +27114,20 @@ window.awardParkXp = function (amount, label = '', suppressToast = false, coinGa
 function finishMyParkRideWithReward(k) {
   // Suppress broadcasting idle/empty wipe on natural completion so other riders finish smoothly on their own timer!
   stopParkRide(true, true);
-  const xpGain = k === 'coaster_station' ? 30 : 25;
-  const coinGain = k === 'coaster_station' ? 30 : 15;
-  window.awardParkXp(xpGain, '', true, coinGain);
+  const xpGain = k === 'coaster_station' ? 12 : 10;
+  const coinGain = k === 'coaster_station' ? 10 : 8;
+  const got = window.awardParkXp(xpGain, 'Trò chơi SGU Land', true, coinGain, { sourceKey: 'ride_' + k, cooldownMs: 60000 });
   if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+  const rwTag = got > 0 ? ` (+${got} XP • +${coinGain} Xu)` : ' (Đã nhận thưởng gần đây — chơi vui thả ga!)';
   const finishMsgs = {
-    coaster_station: `🎢 WOOOHOOO!! Vừa hoàn thành trọn 1 vòng Tàu Lượn quanh SGU Land! (+${xpGain} XP • +${coinGain} Xu)`,
-    ferris_wheel: `🎡 Kết thúc vòng Đu Quay ngắm toàn cảnh SGU Land! (+${xpGain} XP • +${coinGain} Xu)`,
-    carousel: `🎠 Kết thúc điệu nhạc Ngựa Gỗ Hoàng Gia! (+${xpGain} XP • +${coinGain} Xu)`,
-    pirate_ship: `🏴‍☠️ Quá đã!! Vừa lắc lư cực phê trên Tàu Cướp Biển! (+${xpGain} XP • +${coinGain} Xu)`,
-    drop_tower: `🗼 TIM ĐẬP THÌNH THỊCH!! Đã chinh phục Tháp Rơi Tự Do 65m! (+${xpGain} XP • +${coinGain} Xu)`,
-    swan_dock: `🦢 Chuyến dạo hồ Đạp Vịt Thiên Nga thật chill! (+${xpGain} XP • +${coinGain} Xu)`
+    coaster_station: `🎢 WOOOHOOO!! Vừa hoàn thành trọn 1 vòng Tàu Lượn quanh SGU Land!${rwTag}`,
+    ferris_wheel: `🎡 Kết thúc vòng Đu Quay ngắm toàn cảnh SGU Land!${rwTag}`,
+    carousel: `🎠 Kết thúc điệu nhạc Ngựa Gỗ Hoàng Gia!${rwTag}`,
+    pirate_ship: `🏴‍☠️ Quá đã!! Vừa lắc lư cực phê trên Tàu Cướp Biển!${rwTag}`,
+    drop_tower: `🗼 TIM ĐẬP THÌNH THỊCH!! Đã chinh phục Tháp Rơi Tự Do 65m!${rwTag}`,
+    swan_dock: `🦢 Chuyến dạo hồ Đạp Vịt Thiên Nga thật chill!${rwTag}`
   };
-  if (typeof showZoneToast === 'function') showZoneToast(finishMsgs[k] || `🎡 Kết thúc trò chơi! (+${xpGain} XP • +${coinGain} Xu)`);
+  if (typeof showZoneToast === 'function') showZoneToast(finishMsgs[k] || `🎡 Kết thúc trò chơi!${rwTag}`);
 }
 
 function getRidersOnParkRide(kind) {
@@ -28274,8 +28317,8 @@ function startWhackABugGame() {
       const isNewRec = score > (save.parkRecords.mole || 0);
       if (isNewRec) save.parkRecords.mole = score;
       if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('mole', score);
-      const moleXp = 15 + Math.min(20, Math.floor(score / 15));
-      const moleCoins = score >= 150 ? 45 : (score >= 60 ? 30 : 15);
+      const moleXp = score < 20 ? 4 : Math.min(18, 6 + Math.floor(score / 18));
+      const moleCoins = score >= 160 ? 20 : (score >= 90 ? 13 : (score >= 30 ? 7 : 2));
       window.awardParkXp(moleXp, 'Đập Bug 16-Bit', false, moleCoins);
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
       if (isNewRec && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
@@ -28407,15 +28450,15 @@ function startClawMachineGame() {
           if (isNew) save.plushies.push(caught.id);
           if (caught.item && save.items) save.items[caught.item] = (save.items[caught.item] || 0) + 1;
           if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('claw', save.plushies.length);
-          window.awardParkXp(25, `Gắp trúng ${caught.name}`, false, 15);
+          window.awardParkXp(12, `Gắp trúng ${caught.name}`, false, 14);
           renderShelf();
           if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
           if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 22);
-          if (msg) msg.innerHTML = `<span style="color:#4ade80;">🎉 GẮP TRÚNG ${caught.icon} <strong>${caught.name}</strong>! ${isNew ? '✨ MỚI VÀO TỦ!' : ''} (+25 XP • 🪙 +15 Xu)</span>`;
+          if (msg) msg.innerHTML = `<span style="color:#4ade80;">🎉 GẮP TRÚNG ${caught.icon} <strong>${caught.name}</strong>! ${isNew ? '✨ MỚI VÀO TỦ!' : ''} (+12 XP • 🪙 +14 Xu)</span>`;
         } else {
-          window.awardParkXp(8, 'Thử Gắp Thú Bông', true, 0);
+          window.awardParkXp(3, 'Thử Gắp Thú Bông', true, 0);
           if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
-          if (msg) msg.innerHTML = `<span style="color:#fb7185;">😅 TUỘT TAY RỒI! (+8 XP cố gắng) CANH LẠI THỬ XEM!</span>`;
+          if (msg) msg.innerHTML = `<span style="color:#fb7185;">😅 TUỘT TAY RỒI! (+3 XP cố gắng) CANH LẠI THỬ XEM!</span>`;
         }
         caught = null;
       }
@@ -28465,12 +28508,12 @@ function startLuckyWheelGame() {
 
   const wedges = [
     { label: '🧋 Trà Sữa',   col: '#ec4899', item: 'heal' },
-    { label: '✨ +30 XP',    col: '#7c3aed', xp: 30 },
+    { label: '✨ +12 XP',    col: '#7c3aed', xp: 12 },
     { label: '🔎 Kính Lúp',  col: '#0284c7', item: 'hint' },
-    { label: '🎆 Pháo Hoa!', col: '#e11d48', firework: true, xp: 20 },
+    { label: '🎆 Pháo Hoa!', col: '#e11d48', firework: true, xp: 8 },
     { label: '🛡️ Khiên',     col: '#ea580c', item: 'shield' },
     { label: '🎟️ Hoàn 15Xu', col: '#16a34a', coins: 15 },
-    { label: '🍿 +45 XP',    col: '#eab308', xp: 45 },
+    { label: '🍿 +18 XP',    col: '#eab308', xp: 18 },
     { label: '🧋 x2 Trà Sữa',col: '#2563eb', item: 'heal', qty: 2 }
   ];
 
@@ -28536,7 +28579,7 @@ function startLuckyWheelGame() {
           if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(win.coins); else save.coins = (save.coins || 0) + win.coins;
           if (typeof serverEconClaimReward === 'function') serverEconClaimReward('park_win', null, Math.max(1, Math.min(4, Math.round(win.coins / 15))));
         }
-        const wheelXp = 15 + Number(win.xp || 0);
+        const wheelXp = 5 + Number(win.xp || 0);
         if (win.item && save.items) save.items[win.item] = (save.items[win.item] || 0) + (win.qty || 1);
         if (win.firework && typeof launchMapFireworkShow === 'function') {
           launchMapFireworkShow(save.px * 32 + 16, save.py * 32, save.zoneId, true);
@@ -28671,8 +28714,8 @@ function startBalloonPopGame() {
       const isNewRec = score > (save.parkRecords.shoot || 0);
       if (isNewRec) save.parkRecords.shoot = score;
       if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('shoot', score);
-      const shootXp = 15 + Math.min(20, Math.floor(score / 15));
-      const shootCoins = score >= 140 ? 45 : (score >= 60 ? 30 : 15);
+      const shootXp = score < 20 ? 4 : Math.min(18, 6 + Math.floor(score / 18));
+      const shootCoins = score >= 150 ? 20 : (score >= 80 ? 12 : (score >= 25 ? 6 : 2));
       window.awardParkXp(shootXp, 'Bắn Bóng Bay', false, shootCoins);
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
       if (isNewRec && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
@@ -29089,8 +29132,8 @@ function startDiscoDanceGame() {
       const isRec = score > (save.parkRecords.dance || 0);
       if (isRec) save.parkRecords.dance = score;
       if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('dance', score);
-      const danceXp = 20 + Math.min(20, Math.floor(score / 40));
-      const danceCoins = score >= 450 ? 60 : (score >= 240 ? 45 : (score >= 100 ? 30 : 15));
+      const danceXp = score < 40 ? 4 : Math.min(20, 6 + Math.floor(score / 36));
+      const danceCoins = score >= 450 ? 22 : (score >= 240 ? 15 : (score >= 100 ? 9 : (score >= 30 ? 4 : 2)));
       if (typeof window.awardParkXp === 'function') window.awardParkXp(danceXp, 'Audition 16-Bit', false, danceCoins);
       else { save.xp = (save.xp || 0) + danceXp; save.coins = (save.coins || 0) + danceCoins; if (typeof persistSave === 'function') persistSave(); }
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
@@ -29205,8 +29248,8 @@ function startBasketballGame() {
       const isRec = score > (save.parkRecords.hoops || 0);
       if (isRec) save.parkRecords.hoops = score;
       if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('hoops', score);
-      const hoopsXp = 15 + Math.min(20, Math.floor(score / 4));
-      const hoopsCoins = score >= 16 ? 45 : (score >= 8 ? 30 : 15);
+      const hoopsXp = score < 3 ? 4 : Math.min(18, 6 + Math.floor(score / 2));
+      const hoopsCoins = score >= 16 ? 20 : (score >= 9 ? 13 : (score >= 4 ? 7 : 2));
       if (typeof window.awardParkXp === 'function') window.awardParkXp(hoopsXp, 'Ném Bóng Rổ', false, hoopsCoins);
       else { save.xp = (save.xp || 0) + hoopsXp; save.coins = (save.coins || 0) + hoopsCoins; if (typeof persistSave === 'function') persistSave(); }
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
@@ -29351,9 +29394,9 @@ function startPunchMachineGame() {
             const isRec = powerKg > (save.parkRecords.punch || 0);
             if (isRec) save.parkRecords.punch = powerKg;
             if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('punch', powerKg);
-            const punchXp = 15 + Math.floor(powerKg / 100);
-            const punchCoins = powerKg >= 750 ? 45 : (powerKg >= 450 ? 30 : 15);
-            if (typeof window.awardParkXp === 'function') window.awardParkXp(punchXp, `Đấm Đo Lực ${powerKg} KG`, false, punchCoins);
+            const punchXp = Math.min(12, 4 + Math.floor(powerKg / 140));
+            const punchCoins = powerKg >= 780 ? 10 : (powerKg >= 480 ? 6 : 3);
+            if (typeof window.awardParkXp === 'function') window.awardParkXp(punchXp, `Đấm Đo Lực ${powerKg} KG`, false, punchCoins, { sourceKey: 'punch', cooldownMs: 25000 });
             else { save.xp = (save.xp || 0) + punchXp; save.coins = (save.coins || 0) + punchCoins; if (typeof persistSave === 'function') persistSave(); }
             if (typeof tone === 'function') tone(1320, 0.18, 'triangle', 0.22, 0, 3200);
             if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
@@ -29865,14 +29908,14 @@ function executeChessMove(from, to, isRemote = false) {
       arcadeState.chessWinnerName = winCol === arcadeState.chessMyColor ? profile.displayName : arcadeState.oppName;
       arcadeState.chessStatus = `🏆 CHIẾU BÍ!! ${winCol === 'w' ? 'QUÂN TRẮNG' : 'QUÂN ĐEN'} CHIẾN THẮNG!`;
       const wonChess = winCol === arcadeState.chessMyColor;
-      if (typeof window.awardParkXp === 'function') window.awardParkXp(wonChess ? 30 : 15, wonChess ? 'Thắng Cờ Vua 2P' : 'Hoàn thành Cờ Vua', false, wonChess ? 45 : 15);
+      if (typeof window.awardParkXp === 'function') window.awardParkXp(wonChess ? 16 : 6, wonChess ? 'Thắng Cờ Vua 2P' : 'Hoàn thành Cờ Vua', false, wonChess ? 18 : 4);
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
       if (wonChess && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
     } else {
       arcadeState.chessWinner = 'DRAW';
       arcadeState.chessWinnerName = 'Hòa Pat (Hết nước đi)';
       arcadeState.chessStatus = '🤝 HÒA CỜ (PAT)!';
-      if (typeof window.awardParkXp === 'function') window.awardParkXp(15, 'Hòa Cờ Vua', false, 15);
+      if (typeof window.awardParkXp === 'function') window.awardParkXp(8, 'Hòa Cờ Vua', false, 6);
       if (typeof SFX !== 'undefined' && SFX.blip) SFX.blip(520);
     }
   } else if (inCheck) {
@@ -30051,7 +30094,7 @@ function clickCaroCell(idx) {
     arcadeState.winCells = res.cells;
     arcadeState.winnerName = res.winner === 'DRAW' ? 'Hòa Cờ' : (res.winner === arcadeState.myMark ? profile.displayName : arcadeState.oppName);
     const wonCaro = res.winner === arcadeState.myMark;
-    if (typeof window.awardParkXp === 'function') window.awardParkXp(wonCaro ? 30 : 15, wonCaro ? 'Thắng Cờ Caro' : 'Hoàn thành Cờ Caro', false, wonCaro ? 45 : 15);
+    if (typeof window.awardParkXp === 'function') window.awardParkXp(wonCaro ? 15 : 6, wonCaro ? 'Thắng Cờ Caro' : 'Hoàn thành Cờ Caro', false, wonCaro ? 16 : 4);
     if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
     if (wonCaro && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
   } else {
@@ -30091,7 +30134,7 @@ function clickCaroCell(idx) {
           arcadeState.winner = r2.winner;
           arcadeState.winCells = r2.cells;
           arcadeState.winnerName = r2.winner === 'DRAW' ? 'Hòa Cờ' : 'Bot SGU';
-          if (typeof window.awardParkXp === 'function') window.awardParkXp(15, 'Hoàn thành Cờ Caro', false, 15);
+          if (typeof window.awardParkXp === 'function') window.awardParkXp(6, 'Hoàn thành Cờ Caro', false, 5);
         } else arcadeState.turn = 'X';
         renderArcade2PModal();
       }
@@ -30185,7 +30228,7 @@ function resolveRpsRound() {
     arcadeState.rpsFinished = true;
     const wonRps = arcadeState.rpsMe >= arcadeState.rpsTarget;
     arcadeState.rpsWinnerName = wonRps ? profile.displayName : arcadeState.oppName;
-    if (typeof window.awardParkXp === 'function') window.awardParkXp(wonRps ? 25 : 12, wonRps ? 'Thắng Oẳn Tù Tì BO5' : 'Hoàn thành Oẳn Tù Tì', false, wonRps ? 45 : 15);
+    if (typeof window.awardParkXp === 'function') window.awardParkXp(wonRps ? 12 : 5, wonRps ? 'Thắng Oẳn Tù Tì BO5' : 'Hoàn thành Oẳn Tù Tì', false, wonRps ? 12 : 3, { sourceKey: 'rps', cooldownMs: 25000 });
     if (wonRps && typeof burstConfetti === 'function') {
       burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
     }
@@ -30677,8 +30720,8 @@ function startFruitSliceGame() {
     const isRec = score > (save.parkRecords.fruit || 0);
     if (isRec) save.parkRecords.fruit = score;
     if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('fruit', score);
-    const fruitXp = 15 + Math.min(25, Math.floor(score / 18));
-    const fruitCoins = score >= 280 ? 60 : (score >= 160 ? 45 : (score >= 70 ? 30 : 15));
+    const fruitXp = score < 25 ? 4 : Math.min(20, 6 + Math.floor(score / 24));
+    const fruitCoins = score >= 300 ? 24 : (score >= 180 ? 16 : (score >= 80 ? 10 : (score >= 25 ? 5 : 2)));
     if (typeof window.awardParkXp === 'function') window.awardParkXp(fruitXp, 'Chém Trái Cây 16-Bit', false, fruitCoins);
     if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
     if (isRec && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
@@ -31388,7 +31431,7 @@ function exitFreeSwanToShore(instant = false) {
     if (typeof save !== 'undefined' && save) { save.px = 11; save.py = 20; save.dir = 'up'; }
     if (typeof broadcastMyState === 'function') broadcastMyState();
     updateFreeVehicleControlsUi();
-    if (elapsedMs >= 4000 && typeof window.awardParkXp === 'function') window.awardParkXp(20, 'Đạp Vịt Thiên Nga');
+    if (elapsedMs >= 15000 && typeof window.awardParkXp === 'function') window.awardParkXp(10, 'Đạp Vịt Thiên Nga', false, 8, { sourceKey: 'free_swan', cooldownMs: 60000 });
     return;
   }
   window.myFreeSwan.returning = true;
@@ -31443,7 +31486,7 @@ function tickFreeSwanMovement(dt60, tickNow) {
       if (typeof moveAnim !== 'undefined') moveAnim = { active: false, fromX: 11, fromY: 20, toX: 11, toY: 20, t: 0, dur: 140, stepIdx: 0 };
       if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
       if (typeof broadcastMyState === 'function') broadcastMyState();
-      if (elapsedMs >= 4000 && typeof window.awardParkXp === 'function') window.awardParkXp(20, 'Đạp Vịt Thiên Nga');
+      if (elapsedMs >= 15000 && typeof window.awardParkXp === 'function') window.awardParkXp(10, 'Đạp Vịt Thiên Nga', false, 8, { sourceKey: 'free_swan', cooldownMs: 60000 });
       else if (typeof showZoneToast === 'function') showZoneToast('🦢 Đã cập bến lên bờ an toàn!');
       updateFreeVehicleControlsUi();
       return null;
@@ -31676,8 +31719,8 @@ function exitFreeBumperMode(silent = false) {
   if (typeof moveAnim !== 'undefined') moveAnim = { active: false, fromX: best.x, fromY: best.y, toX: best.x, toY: best.y, t: 0, dur: 140, stepIdx: 0 };
   if (typeof broadcastMyState === 'function') broadcastMyState();
   updateFreeVehicleControlsUi();
-  if (!silent && elapsedMs >= 4000 && typeof window.awardParkXp === 'function') {
-    window.awardParkXp(20, 'Lái Xe Điện Đụng');
+  if (!silent && elapsedMs >= 15000 && typeof window.awardParkXp === 'function') {
+    window.awardParkXp(10, 'Lái Xe Điện Đụng', false, 8, { sourceKey: 'free_bumper', cooldownMs: 60000 });
   } else if (!silent && typeof showZoneToast === 'function') {
     showZoneToast('🚗 Đã đỗ xe trả lại bãi và bước ra ngoài!');
   }
@@ -35918,7 +35961,7 @@ const HOME_FURNITURE_CATALOG = [
 ];
 
 const RICE_GROW_MS = 2 * 60 * 60 * 1000; // 2 hours normal growth (1 hour if watered!)
-const RICE_SELL_PRICE = 25;              // 25 Xu per harvested rice bundle
+const RICE_SELL_PRICE = 18;              // 18 Xu per harvested rice bundle (balanced anti-inflation!)
 const RICE_SEED_BUY_PRICE = 10;          // 10 Xu per extra seed if player wants more
 
 function formatRiceRemainText(plot, nowMs) {
@@ -37521,8 +37564,8 @@ window.openGymWorkoutGame = function (kind) {
       if (hiEl) hiEl.textContent = String(save.parkRecords[gameKey] || score);
     }
     const perfRatio = kind === 'bench' ? (score / 18) : (kind === 'cycle' ? (score / 55) : (kind === 'treadmill' ? (score / 220) : (score / 14)));
-    const xpGain = Math.max(12, Math.min(48, Math.round(12 + perfRatio * 34)));
-    const coinGain = Math.max(6, Math.min(30, Math.round(6 + perfRatio * 22)));
+    const xpGain = perfRatio < 0.15 ? 4 : Math.max(6, Math.min(20, Math.round(6 + perfRatio * 14)));
+    const coinGain = perfRatio < 0.15 ? 2 : Math.max(4, Math.min(16, Math.round(4 + perfRatio * 12)));
     const rewardLabel = kind === 'bench' ? `Đẩy Tạ (${score} reps • ${weightKg}kg)`
       : (kind === 'legpress' ? `Đạp Đùi 45° (${score} reps • ${lpWeight}kg)`
       : (kind === 'pulldown' ? `Kéo Xô Cáp (${score} reps • ${pdWeight}kg)`
@@ -38111,7 +38154,7 @@ function handleHomeTileAction(gx, gy) {
                 tilled++;
               } else if (plot.state === 'planted' && getFarmPlotProgress(plot, now) >= 1) {
                 hd.crops.rice = (hd.crops.rice || 0) + 1;
-                hd.seeds.rice = (hd.seeds.rice || 0) + 2;
+                hd.seeds.rice = (hd.seeds.rice || 0) + 1;
                 hd.totalHarvested = (hd.totalHarvested || 0) + 1;
                 if (hoe.id === 'hoe_gold' && Math.random() < 0.25) { hd.crops.rice += 1; bonusRice++; }
                 hd.farmPlots[key] = { state: 'tilled', crop: null, plantedAt: 0, watered: false };
@@ -38123,7 +38166,7 @@ function handleHomeTileAction(gx, gy) {
           if ((res.harvested || 0) > 0) {
             if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
             const extra = (res.bonusRice || 0) > 0 ? ` (+${res.bonusRice} Lúa Vàng thưởng!)` : '';
-            if (typeof showZoneToast === 'function') showZoneToast(`🌾 Gặt được +${res.harvested} Bó Lúa & +${res.harvested * 2} 🌱 Hạt Giống${extra}! Ra 🏙️ Thành Phố SGU bán lấy Xu nhé!`);
+            if (typeof showZoneToast === 'function') showZoneToast(`🌾 Gặt được +${res.harvested} Bó Lúa & +${res.harvested} 🌱 Hạt Giống${extra}! Ra 🏙️ Thành Phố SGU bán lấy Xu nhé!`);
             if (typeof trackDailyProgress === 'function') trackDailyProgress('farm', 1);
             if (typeof checkTitleUnlocks === 'function') checkTitleUnlocks();
             if (typeof window.notifyCoachAction === 'function') window.notifyCoachAction('hoe_tile', { gx, gy });
@@ -41085,9 +41128,9 @@ window.petHomeRestingCompanions = function () {
   }
   const lv = hd.petHouse || 1;
   const now = Date.now();
-  if ((now - _lastPetHouseInteractAt) > 15000) {
+  if ((now - _lastPetHouseInteractAt) > 60000) {
     _lastPetHouseInteractAt = now;
-    const gain = lv >= 2 ? 10 : 5;
+    const gain = lv >= 2 ? 6 : 4;
     if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(0, gain);
     else if (typeof save !== 'undefined' && save) save.xp = (save.xp || 0) + gain;
     if (typeof persistSave === 'function') persistSave();
@@ -42961,12 +43004,13 @@ window.drawGardenBalconyPlayers = function (ctx, z, ox, oy, tickNow, TILE = 32) 
 
   function _grantSmallHomeXp(xpAmt, toastText, emoteIcon, emoteTxt) {
     const now = Date.now();
-    if (now - _furnActionCd > 12000 && xpAmt > 0 && typeof save !== 'undefined' && save) {
+    const cappedXp = Math.min(3, Math.max(0, Math.round(Number(xpAmt) || 0)));
+    if (now - _furnActionCd > 45000 && cappedXp > 0 && typeof save !== 'undefined' && save) {
       _furnActionCd = now;
-      if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(0, xpAmt);
-      else save.xp = (save.xp || 0) + xpAmt;
+      if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(0, cappedXp);
+      else save.xp = (save.xp || 0) + cappedXp;
       if (typeof persistSave === 'function') persistSave();
-      toastText += ` (+${xpAmt} XP)`;
+      toastText += ` (+${cappedXp} XP)`;
     }
     if (emoteIcon && typeof myEmote !== 'undefined') myEmote = { icon: emoteIcon, text: emoteTxt || '', until: Date.now() + 5000 };
     if (typeof broadcastMyState === 'function') broadcastMyState();
@@ -43558,19 +43602,19 @@ window.drawGardenBalconyPlayers = function (ctx, z, ox, oy, tickNow, TILE = 32) 
 // ============================================================================
 
 const FARM_CROP_CATALOG = [
-  { id: 'rice',       icon: '🌾', name: 'Lúa Vàng SGU',      seedPrice: 10, sellPrice: 25,  growMs: 120 * 60 * 1000, col1: '#ca8a04', col2: '#facc15', desc: 'Cây lúa truyền thống — gặt xong rơi 2 hạt giống!' },
-  { id: 'corn',       icon: '🌽', name: 'Bắp Ngọt Vàng',     seedPrice: 15, sellPrice: 42,  growMs: 45  * 60 * 1000, col1: '#eab308', col2: '#fef08a', desc: 'Lớn siêu nhanh (45p • tưới còn 22p), lời cao!' },
-  { id: 'sunflower',  icon: '🌻', name: 'Hoa Hướng Dương',   seedPrice: 25, sellPrice: 78,  growMs: 50  * 60 * 1000, col1: '#f59e0b', col2: '#fde047', desc: 'Nở hoa rực nắng (50p • tưới còn 25p), bán rất được giá!' },
-  { id: 'strawberry', icon: '🍓', name: 'Dâu Tây Đà Lạt',    seedPrice: 22, sellPrice: 65,  growMs: 60  * 60 * 1000, col1: '#e11d48', col2: '#fb7185', desc: 'Quả dâu đỏ mọng thơm ngọt (60p • tưới còn 30p)!' },
-  { id: 'watermelon', icon: '🍉', name: 'Dưa Hấu Khổng Lồ',  seedPrice: 30, sellPrice: 95,  growMs: 90  * 60 * 1000, col1: '#15803d', col2: '#4ade80', desc: 'Trái dưa to tròn mát lạnh (90p • tưới còn 45p)!' },
-  { id: 'pumpkin',    icon: '🎃', name: 'Bí Ngô Hoàng Kim',  seedPrice: 40, sellPrice: 130, growMs: 110 * 60 * 1000, col1: '#ea580c', col2: '#fb923c', desc: 'Nông sản giá trị cực cao (110p • tưới còn 55p)!' }
+  { id: 'rice',       icon: '🌾', name: 'Lúa Vàng SGU',      seedPrice: 10, sellPrice: 18,  growMs: 120 * 60 * 1000, col1: '#ca8a04', col2: '#facc15', desc: 'Cây lúa truyền thống — gặt xong thu +1 hạt để gieo tiếp!' },
+  { id: 'corn',       icon: '🌽', name: 'Bắp Ngọt Vàng',     seedPrice: 15, sellPrice: 24,  growMs: 45  * 60 * 1000, col1: '#eab308', col2: '#fef08a', desc: 'Lớn nhanh (45p • tưới còn 22p), thu hoạch ổn định!' },
+  { id: 'sunflower',  icon: '🌻', name: 'Hoa Hướng Dương',   seedPrice: 25, sellPrice: 40,  growMs: 50  * 60 * 1000, col1: '#f59e0b', col2: '#fde047', desc: 'Nở hoa rực nắng (50p • tưới còn 25p), bán rất được giá!' },
+  { id: 'strawberry', icon: '🍓', name: 'Dâu Tây Đà Lạt',    seedPrice: 22, sellPrice: 34,  growMs: 60  * 60 * 1000, col1: '#e11d48', col2: '#fb7185', desc: 'Quả dâu đỏ mọng thơm ngọt (60p • tưới còn 30p)!' },
+  { id: 'watermelon', icon: '🍉', name: 'Dưa Hấu Khổng Lồ',  seedPrice: 30, sellPrice: 52,  growMs: 90  * 60 * 1000, col1: '#15803d', col2: '#4ade80', desc: 'Trái dưa to tròn mát lạnh (90p • tưới còn 45p)!' },
+  { id: 'pumpkin',    icon: '🎃', name: 'Bí Ngô Hoàng Kim',  seedPrice: 40, sellPrice: 68,  growMs: 110 * 60 * 1000, col1: '#ea580c', col2: '#fb923c', desc: 'Nông sản giá trị cao (110p • tưới còn 55p)!' }
 ];
 
 const GARDEN_TREE_CATALOG = [
-  { id: 'tree_apple',      icon: '🍎', name: 'Cây Táo Đỏ Lớn',       seedPrice: 45,  fruitSell: 35,  growMs: 25 * 60 * 1000, canopy: '#16a34a', canopyHi: '#4ade80', fruitCol: '#ef4444', desc: 'Trồng ở BẤT KỲ Ô CỎ NÀO trong vườn! Lớn thành cây tán rộng tự ra trái Táo Đỏ thu hoạch mãi mãi!' },
-  { id: 'tree_mango',      icon: '🥭', name: 'Cây Xoài Cát Lớn',     seedPrice: 60,  fruitSell: 50,  growMs: 35 * 60 * 1000, canopy: '#15803d', canopyHi: '#86efac', fruitCol: '#facc15', desc: 'Cây xoài tán rậm rạp tỏa bóng mát sân vườn, ra trái Xoài Cát vàng thơm thu hoạch lặp lại!' },
-  { id: 'tree_sakura_big', icon: '🌸', name: 'Cây Anh Đào Cổ Thụ',   seedPrice: 85,  fruitSell: 65,  growMs: 40 * 60 * 1000, canopy: '#ec4899', canopyHi: '#fbcfe8', fruitCol: '#fff1f2', desc: 'Cổ thụ hoa anh đào rụng cánh hồng bay khắp khu vườn — thu hoạch Hoa Anh Đào Quý bán 65 Xu!' },
-  { id: 'tree_golden',     icon: '✨', name: 'Cây Hoàng Kim Cổ Thụ', seedPrice: 140, fruitSell: 120, growMs: 55 * 60 * 1000, canopy: '#d97706', canopyHi: '#fef08a', fruitCol: '#ffffff', desc: 'Thần mộc lá vàng phát sáng siêu hiếm — kết Quả Hoàng Kim giá 120 Xu mỗi vụ thu hoạch!' }
+  { id: 'tree_apple',      icon: '🍎', name: 'Cây Táo Đỏ Lớn',       seedPrice: 45,  fruitSell: 16,  growMs: 25 * 60 * 1000, canopy: '#16a34a', canopyHi: '#4ade80', fruitCol: '#ef4444', desc: 'Trồng ở BẤT KỲ Ô CỎ NÀO trong vườn! Tự ra trái Táo Đỏ thu hoạch lặp lại (16 Xu/vụ)!' },
+  { id: 'tree_mango',      icon: '🥭', name: 'Cây Xoài Cát Lớn',     seedPrice: 60,  fruitSell: 22,  growMs: 35 * 60 * 1000, canopy: '#15803d', canopyHi: '#86efac', fruitCol: '#facc15', desc: 'Cây xoài tán rậm rạp tỏa bóng mát sân vườn, ra trái Xoài Cát (22 Xu/vụ)!' },
+  { id: 'tree_sakura_big', icon: '🌸', name: 'Cây Anh Đào Cổ Thụ',   seedPrice: 85,  fruitSell: 30,  growMs: 40 * 60 * 1000, canopy: '#ec4899', canopyHi: '#fbcfe8', fruitCol: '#fff1f2', desc: 'Cổ thụ hoa anh đào rụng cánh hồng bay khắp khu vườn — thu hoạch 30 Xu/vụ!' },
+  { id: 'tree_golden',     icon: '✨', name: 'Cây Hoàng Kim Cổ Thụ', seedPrice: 140, fruitSell: 48,  growMs: 55 * 60 * 1000, canopy: '#d97706', canopyHi: '#fef08a', fruitCol: '#ffffff', desc: 'Thần mộc lá vàng phát sáng siêu hiếm — kết Quả Hoàng Kim giá 48 Xu mỗi vụ thu hoạch!' }
 ];
 
 const HOME_GARAGE_TIERS = [
@@ -43727,12 +43771,12 @@ window.handleExtendedFarmAndTreeAction = function (z, gx, gy, mode) {
       const cDef = getCropDef(ep.crop);
       if (prog >= 1) {
         hd.crops[cDef.id] = (hd.crops[cDef.id] || 0) + 1;
-        hd.seeds[cDef.id] = (hd.seeds[cDef.id] || 0) + 2;
+        hd.seeds[cDef.id] = (hd.seeds[cDef.id] || 0) + 1;
         hd.totalHarvested = (hd.totalHarvested || 0) + 1;
         delete hd.extraFarmPlots[key];
         if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
-        if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(0, 8);
-        if (typeof showZoneToast === 'function') showZoneToast(`${cDef.icon} Thu hoạch +1 ${cDef.name} & +2 hạt giống! Ra Sạp TP SGU bán lấy ${cDef.sellPrice} Xu nhé!`);
+        if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(0, 3);
+        if (typeof showZoneToast === 'function') showZoneToast(`${cDef.icon} Thu hoạch +1 ${cDef.name} & +1 hạt giống (+3 XP)! Ra Sạp TP SGU bán lấy ${cDef.sellPrice} Xu nhé!`);
         if (typeof broadcastMyHomeLiveUpdate === 'function') broadcastMyHomeLiveUpdate();
         if (typeof updateHomeDockBar === 'function') updateHomeDockBar(true);
         return true;
@@ -43917,9 +43961,9 @@ window.harvestGardenTreeActive = function () {
   tr.lastHarvestAt = now;
   tr.watered = false;
   if (typeof window.awardParkXp === 'function') {
-    window.awardParkXp(12, `Hái trái ${tDef.name}`, false, tDef.fruitSell);
+    window.awardParkXp(6, `Hái trái ${tDef.name}`, false, tDef.fruitSell, { bypassCap: true });
   } else if (typeof applyLocalCoinDelta === 'function') {
-    applyLocalCoinDelta(tDef.fruitSell, 12);
+    applyLocalCoinDelta(tDef.fruitSell, 6);
   }
   if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
   if (typeof broadcastMyHomeLiveUpdate === 'function') broadcastMyHomeLiveUpdate();
@@ -44084,7 +44128,7 @@ window.sellFarmCropById = async function (cropId) {
   const def = getCropDef(cropId);
   const earned = qty * def.sellPrice;
   hd.crops[cropId] = 0;
-  if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(earned, Math.min(25, qty * 4));
+  if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(earned, Math.min(12, qty * 2));
   else save.coins = (save.coins || 0) + earned;
   if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
   if (typeof showZoneToast === 'function') showZoneToast(`💰 Đã bán ${qty} ${def.icon} ${def.name} thu về +${earned} Xu!`);
@@ -44108,7 +44152,7 @@ window.sellAllFarmCrops = async function () {
     }
   });
   if (totalQty > 0) {
-    if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(totalCoins, Math.min(35, totalQty * 4));
+    if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(totalCoins, Math.min(16, totalQty * 2));
     else save.coins = (save.coins || 0) + totalCoins;
     if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
     if (typeof showZoneToast === 'function') showZoneToast(`✨ Đã bán toàn bộ nông sản thu về +${totalCoins} Xu!`);
@@ -44732,13 +44776,13 @@ window.interactHomeGarageTile = function (ch) {
     }
     if (!_spendAutoCoins(25)) return;
     st.dirt = 0;
-    if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(0, 10);
+    if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(0, 6);
     if (typeof SFX !== 'undefined' && SFX.splash) SFX.splash();
     if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 20);
     if (typeof persistSave === 'function') persistSave();
     if (typeof updateHUD === 'function') updateHUD();
     if (typeof updateVehicleHudGauge === 'function') updateVehicleHudGauge(true);
-    if (typeof showZoneToast === 'function') showZoneToast('🧼✨ Đã rửa sạch 100% bùn đất, đánh bóng sơn & bảo dưỡng máy xe như mới! (-25 Xu • +10 XP)');
+    if (typeof showZoneToast === 'function') showZoneToast('🧼✨ Đã rửa sạch 100% bùn đất, đánh bóng sơn & bảo dưỡng máy xe như mới! (-25 Xu • +6 XP)');
     window.openAutoTuneShopModal('wash');
   };
 
@@ -45063,21 +45107,21 @@ const FISHING_BAITS = [
 ];
 
 const FISHING_SPECIES = [
-  // Common / City / Standard Lakes
-  { id: 'ro_dong',     name: 'Cá Rô Đồng',         rarity: 'common',    price: 12,  xp: 8,  minCm: 12, maxCm: 28, diff: 0.85, col: '#94a3b8', fin: '#64748b', biomes: ['all'] },
-  { id: 'chep_vang',   name: 'Cá Chép Vàng',       rarity: 'common',    price: 24,  xp: 12, minCm: 22, maxCm: 48, diff: 1.00, col: '#f59e0b', fin: '#fde047', biomes: ['all'] },
-  { id: 'loc_bong',    name: 'Cá Lóc Bông',        rarity: 'rare',      price: 42,  xp: 18, minCm: 35, maxCm: 72, diff: 1.25, col: '#15803d', fin: '#86efac', biomes: ['all'] },
-  { id: 'tre_khonglo', name: 'Cá Trê Khổng Lồ',    rarity: 'epic',      price: 75,  xp: 26, minCm: 60, maxCm: 125,diff: 1.50, col: '#334155', fin: '#38bdf8', biomes: ['all'] },
-  { id: 'rong_vang',   name: 'Cá Rồng Hoàng Kim',  rarity: 'legendary', price: 180, xp: 45, minCm: 90, maxCm: 168,diff: 1.80, col: '#facc15', fin: '#ef4444', biomes: ['all'] },
+  // Common / City / Standard Lakes (balanced anti-inflation prices & XP!)
+  { id: 'ro_dong',     name: 'Cá Rô Đồng',         rarity: 'common',    price: 8,   xp: 4,  minCm: 12, maxCm: 28, diff: 0.85, col: '#94a3b8', fin: '#64748b', biomes: ['all'] },
+  { id: 'chep_vang',   name: 'Cá Chép Vàng',       rarity: 'common',    price: 14,  xp: 6,  minCm: 22, maxCm: 48, diff: 1.00, col: '#f59e0b', fin: '#fde047', biomes: ['all'] },
+  { id: 'loc_bong',    name: 'Cá Lóc Bông',        rarity: 'rare',      price: 24,  xp: 10, minCm: 35, maxCm: 72, diff: 1.25, col: '#15803d', fin: '#86efac', biomes: ['all'] },
+  { id: 'tre_khonglo', name: 'Cá Trê Khổng Lồ',    rarity: 'epic',      price: 42,  xp: 16, minCm: 60, maxCm: 125,diff: 1.50, col: '#334155', fin: '#38bdf8', biomes: ['all'] },
+  { id: 'rong_vang',   name: 'Cá Rồng Hoàng Kim',  rarity: 'legendary', price: 85,  xp: 26, minCm: 90, maxCm: 168,diff: 1.80, col: '#facc15', fin: '#ef4444', biomes: ['all'] },
   // Snow Peak Frozen Ponds (Zone 86 / Zone 5)
-  { id: 'hoi_bang',    name: 'Cá Hồi Băng',        rarity: 'rare',      price: 38,  xp: 18, minCm: 32, maxCm: 66, diff: 1.20, col: '#fb7185', fin: '#e0f2fe', biomes: ['snow'] },
-  { id: 'tuyet_phale', name: 'Cá Tuyết Pha Lê',    rarity: 'epic',      price: 68,  xp: 28, minCm: 48, maxCm: 98, diff: 1.48, col: '#7dd3fc', fin: '#ffffff', biomes: ['snow'] },
-  { id: 'voi_bang',    name: 'Cá Voi Băng Mini',   rarity: 'legendary', price: 220, xp: 52, minCm: 110,maxCm: 195,diff: 1.85, col: '#0284c7', fin: '#bae6fd', biomes: ['snow'] },
+  { id: 'hoi_bang',    name: 'Cá Hồi Băng',        rarity: 'rare',      price: 22,  xp: 10, minCm: 32, maxCm: 66, diff: 1.20, col: '#fb7185', fin: '#e0f2fe', biomes: ['snow'] },
+  { id: 'tuyet_phale', name: 'Cá Tuyết Pha Lê',    rarity: 'epic',      price: 38,  xp: 16, minCm: 48, maxCm: 98, diff: 1.48, col: '#7dd3fc', fin: '#ffffff', biomes: ['snow'] },
+  { id: 'voi_bang',    name: 'Cá Voi Băng Mini',   rarity: 'legendary', price: 95,  xp: 28, minCm: 110,maxCm: 195,diff: 1.85, col: '#0284c7', fin: '#bae6fd', biomes: ['snow'] },
   // SGU Land Park / Special Lakes
-  { id: 'koi_cauvong', name: 'Cá Koi Cầu Vồng',    rarity: 'rare',      price: 55,  xp: 22, minCm: 30, maxCm: 64, diff: 1.28, col: '#ec4899', fin: '#fef08a', biomes: ['park', 'city', 'meadow'] },
-  { id: 'bachtuoc',    name: 'Bạch Tuộc Neon',     rarity: 'epic',      price: 88,  xp: 30, minCm: 42, maxCm: 88, diff: 1.55, col: '#a855f7', fin: '#38bdf8', biomes: ['park', 'cyber'] },
-  { id: 'cua_hoangde', name: 'Cua Hoàng Đế SGU',   rarity: 'epic',      price: 115, xp: 34, minCm: 45, maxCm: 95, diff: 1.62, col: '#dc2626', fin: '#fb923c', biomes: ['all'] },
-  { id: 'tinh_tu',     name: 'Cá Tinh Tú Huyền Ảo',rarity: 'legendary', price: 250, xp: 60, minCm: 120,maxCm: 210,diff: 1.95, col: '#6366f1', fin: '#facc15', biomes: ['all'] }
+  { id: 'koi_cauvong', name: 'Cá Koi Cầu Vồng',    rarity: 'rare',      price: 28,  xp: 12, minCm: 30, maxCm: 64, diff: 1.28, col: '#ec4899', fin: '#fef08a', biomes: ['park', 'city', 'meadow'] },
+  { id: 'bachtuoc',    name: 'Bạch Tuộc Neon',     rarity: 'epic',      price: 48,  xp: 18, minCm: 42, maxCm: 88, diff: 1.55, col: '#a855f7', fin: '#38bdf8', biomes: ['park', 'cyber'] },
+  { id: 'cua_hoangde', name: 'Cua Hoàng Đế SGU',   rarity: 'epic',      price: 56,  xp: 20, minCm: 45, maxCm: 95, diff: 1.62, col: '#dc2626', fin: '#fb923c', biomes: ['all'] },
+  { id: 'tinh_tu',     name: 'Cá Tinh Tú Huyền Ảo',rarity: 'legendary', price: 115, xp: 32, minCm: 120,maxCm: 210,diff: 1.95, col: '#6366f1', fin: '#facc15', biomes: ['all'] }
 ];
 
 const FISH_RARITY_META = {
@@ -45640,7 +45684,7 @@ window.sellCaughtFish = function (fishId = null) {
     return;
   }
   if (typeof window.awardParkXp === 'function') {
-    window.awardParkXp(Math.min(30, totalCount * 4), `Bán ${totalCount} con cá`, true, totalCoins);
+    window.awardParkXp(Math.min(18, totalCount * 2), `Bán ${totalCount} con cá`, true, totalCoins, { bypassCap: true });
   } else {
     save.coins = (save.coins || 0) + totalCoins;
   }
@@ -46672,10 +46716,10 @@ window.exitSnowIceSkateMode = function (instant = false) {
     if (typeof moveAnim !== 'undefined') moveAnim = { active: false, fromX: save.px, fromY: save.py, toX: save.px, toY: save.py, t: 0, dur: 140, stepIdx: 0 };
     if (typeof broadcastMyState === 'function') broadcastMyState();
     updateSnowActivityControlsUi(true);
-    if ((elapsedMs >= 4000 || spins >= 1) && typeof window.awardParkXp === 'function') {
-      const xp = Math.min(40, 15 + spins * 4);
-      const coins = Math.min(35, 12 + spins * 3);
-      window.awardParkXp(xp, `Trượt Băng Nghệ Thuật (${spins} xoay)`, false, coins);
+    if ((elapsedMs >= 15000 || spins >= 3) && typeof window.awardParkXp === 'function') {
+      const xp = Math.min(18, 8 + spins * 2);
+      const coins = Math.min(14, 6 + spins * 2);
+      window.awardParkXp(xp, `Trượt Băng Nghệ Thuật (${spins} xoay)`, false, coins, { sourceKey: 'snow_skate', cooldownMs: 60000 });
     }
     return;
   }
@@ -46943,8 +46987,8 @@ window.exitSnowCableCarRide = function (completed = false) {
   if (typeof moveAnim !== 'undefined') moveAnim = { active: false, fromX: 26, fromY: 8, toX: 26, toY: 8, t: 0, dur: 140, stepIdx: 0 };
   if (typeof broadcastMyState === 'function') broadcastMyState();
   updateSnowActivityControlsUi(true);
-  if ((completed || elapsed >= 8000) && typeof window.awardParkXp === 'function') {
-    window.awardParkXp(25, 'Ngắm Cảnh Cáp Treo Đỉnh Tuyết', false, 20);
+  if ((completed || elapsed >= 12000) && typeof window.awardParkXp === 'function') {
+    window.awardParkXp(12, 'Ngắm Cảnh Cáp Treo Đỉnh Tuyết', false, 10, { sourceKey: 'snow_cable', cooldownMs: 60000 });
   } else if (typeof showZoneToast === 'function') {
     showZoneToast('🚡 Đã quay về Ga Cáp Treo Đỉnh Tuyết an toàn!');
   }
@@ -47556,8 +47600,8 @@ window.launchSnowSkiFullscreen = function () {
       }
       if (hiEl) hiEl.textContent = String(save.parkRecords.snow_ski || finalScore);
     }
-    const xpGain = Math.max(12, Math.min(60, Math.round(12 + finalScore / 35)));
-    const coinGain = Math.max(8, Math.min(45, Math.round(8 + finalScore / 45)));
+    const xpGain = finalScore < 40 ? 4 : Math.max(6, Math.min(24, Math.round(6 + finalScore / 65)));
+    const coinGain = finalScore < 40 ? 2 : Math.max(4, Math.min(22, Math.round(4 + finalScore / 75)));
     if (typeof window.awardParkXp === 'function') {
       window.awardParkXp(xpGain, `Trượt Tuyết (${finalScore}đ • ${elapsed.toFixed(1)}s)`, false, coinGain);
     }
@@ -48042,8 +48086,8 @@ window.launchSnowFlappyFullscreen = function () {
       }
       if (hiEl) hiEl.textContent = String(save.parkRecords.snow_flappy || score);
     }
-    const xpGain = Math.max(10, Math.min(55, Math.round(10 + score * 2.5)));
-    const coinGain = Math.max(6, Math.min(40, Math.round(6 + score * 1.8)));
+    const xpGain = score <= 0 ? 3 : Math.max(5, Math.min(22, Math.round(5 + score * 1.1)));
+    const coinGain = score <= 0 ? 1 : Math.max(3, Math.min(20, Math.round(3 + score * 0.9)));
     if (typeof window.awardParkXp === 'function') {
       window.awardParkXp(xpGain, `Flappy Hero Tuyết (${score}đ)`, false, coinGain);
     }
