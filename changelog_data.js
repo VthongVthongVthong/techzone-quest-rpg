@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.24.0';
+  const APP_VERSION = '0.24.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.24.1',
+      date: '08/12/2026',
+      title: '🐾 Fix Lớp Vẽ Pet Đứng Trên Nhà Pet • ⛸️ Fix Hiện Nhân Vật Đang Trượt Băng + Giày Trượt 16-Bit • 🏔️ Mở Rộng Thung Lũng Tuyết Phải (`58×32`) & Cabin Cáp Treo Kính Lớn Thấy Nhân Vật Bên Trong!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'NHÀ CHO PET', text: '🐾 Sửa thứ tự lớp vẽ **Nhà Cho Pet** (cùng Ban Công & Gara xe) để **Pet luôn hiển thị nổi phía trên/trước Nhà Pet** — không còn bị mái hay tường nhà đè lên Pet!' },
+        { tag: 'TRƯỢT BĂNG', text: '⛸️ Sửa lỗi ẩn nhân vật khi **Trượt Băng Tự Do** tại Đỉnh Tuyết SGU: giờ **hiển thị đầy đủ nhân vật (skin, hào quang, tên, biểu cảm) đi giày trượt băng 16-bit** lướt mượt & nhảy xoay 360° ngay trên hồ băng!' },
+        { tag: 'THUNG LŨNG & CÁP TREO', text: '🏔️🚡 **Mở rộng khu vực thung lũng sườn núi tuyết mé bên phải lên `58×32` ô** (rộng gấp 2.4 lần, thêm suối băng, rừng thông, 2 trụ tháp thép & **Ga Thung Lũng Tuyết 480m**) + **nâng cấp Cabin Cáp Treo kính lớn `68×50` px chứa và hiển thị rõ avatar của bạn & bạn bè ngồi bên trong cabin**!' }
+      ]
+    },
     {
       version: '0.24.0',
       date: '08/12/2026',
       title: '🏢 Tầng Trệt → Tầng 1/2/3 & Mua Phòng Ở Mọi Tầng • 🌿 Ban Công Đi Ra Ngoài (Nhìn Thấy Nhau 2 Chiều) • 🛗 Thang Máy Đóng/Mở Cửa & 🎢 Thang Cuốn • 🪟 1P Mode-7 Pixel Thật Đồng Bộ Thời Tiết/Giờ!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'TẦNG & PHÒNG', text: '🏢 Chuẩn hóa tên tầng theo chuẩn Việt Nam (**Tầng Trệt → Tầng 1 → Tầng 2 → Tầng 3**), đi **Cầu Thang Lên/Xuống thật** giữa mọi tầng và mở khóa **mua thêm Phòng Ngủ / Phòng Tắm / Phòng Bếp / Phòng Game riêng lẻ ở TỪNG TẦNG** tại Sàn Bất Động Sản!' },
         { tag: 'BAN CÔNG 2 CHIỀU', text: '🌿 Mua xây thêm **Ban Công Ngoài Trời (`140 Xu/tầng`)** tại tab **Tầng & Ban Công**! Bước thẳng qua cửa kính trượt ra sàn đá Ban Công: **đứng ngoài Ban Công nhìn thấy bạn bè đi dạo dưới sân vườn**, và **người dưới sân vườn cũng nhìn thấy bạn đứng vẫy tay trên Ban Công** theo thời gian thực!' },

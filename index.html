@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.24.0-mxdjz95u" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.24.0-mxdjz95u" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.24.0-mxdjz95u" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.24.0-mxdjz95u" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.24.0-mxdjz95u" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.24.0-mxdjz95u" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.24.0-mxdjz95u" />
+  <link rel="manifest" href="./manifest.json?v=0.24.1-mxdk54po" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.24.1-mxdk54po" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.24.1-mxdk54po" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.24.1-mxdk54po" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.24.1-mxdk54po" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.24.1-mxdk54po" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.24.1-mxdk54po" />
   <script>
-    window.APP_BUILD_ID = "0.24.0-mxdjz95u";
+    window.APP_BUILD_ID = "0.24.1-mxdk54po";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4772,17 +4772,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.24.0-mxdjz95u so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.24.1-mxdk54po so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.24.0-mxdjz95u"></script>
-<script src="./courses_data.js?v=0.24.0-mxdjz95u"></script>
-<script src="./exam_bank.js?v=0.24.0-mxdjz95u"></script>
-<script src="./member_db_guides.js?v=0.24.0-mxdjz95u"></script>
-<script src="./code_previews.js?v=0.24.0-mxdjz95u"></script>
-<script src="./changelog_data.js?v=0.24.0-mxdjz95u"></script>
-<script src="./world_map_ui.js?v=0.24.0-mxdjz95u"></script>
-<script src="./locate_files.js?v=0.24.0-mxdjz95u"></script>
-<script src="./cloze_bank.js?v=0.24.0-mxdjz95u"></script>
+<script src="./config.js?v=0.24.1-mxdk54po"></script>
+<script src="./courses_data.js?v=0.24.1-mxdk54po"></script>
+<script src="./exam_bank.js?v=0.24.1-mxdk54po"></script>
+<script src="./member_db_guides.js?v=0.24.1-mxdk54po"></script>
+<script src="./code_previews.js?v=0.24.1-mxdk54po"></script>
+<script src="./changelog_data.js?v=0.24.1-mxdk54po"></script>
+<script src="./world_map_ui.js?v=0.24.1-mxdk54po"></script>
+<script src="./locate_files.js?v=0.24.1-mxdk54po"></script>
+<script src="./cloze_bank.js?v=0.24.1-mxdk54po"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -14584,8 +14584,10 @@ function drawWorld(dt60 = 1) {
   if (z.isParkZone && typeof updateFreeVehicleControlsUi === 'function') updateFreeVehicleControlsUi();
   if (typeof updateSnowActivityControlsUi === 'function') updateSnowActivityControlsUi();
   const activeRideOrVeh = ridePos || freeSwanPos || freeBumperPos || freeIcePos || cableCarPos;
+  const hideHeroEntity = Boolean(ridePos || freeSwanPos || freeBumperPos || cableCarPos);
   if (activeRideOrVeh) {
-    rx = activeRideOrVeh.rx; ry = activeRideOrVeh.ry; frame = 0;
+    rx = activeRideOrVeh.rx; ry = activeRideOrVeh.ry;
+    frame = freeIcePos ? ((Math.hypot(window.myFreeIceSkate?.vx || 0, window.myFreeIceSkate?.vy || 0) > 0.025 || (window.myFreeIceSkate?.spinT || 0) > 0) ? (Math.floor(tick / 6) % 4) : 0) : 0;
     if (activeRideOrVeh.dir) save.dir = activeRideOrVeh.dir;
   }
   updateCamera(rx, ry, z, dt60);
@@ -14888,11 +14890,11 @@ function drawWorld(dt60 = 1) {
       if (pPet && !pPet.perched) entities.push({ type: 'pet', y: pPet.y, obj: pPet });
     }
   });
-  if (!pvpPairedHandles.has(profile.handle) && !activeRideOrVeh) {
+  if (!pvpPairedHandles.has(profile.handle) && !hideHeroEntity) {
     entities.push({ type: 'hero', y: ry });
   }
   const heroPlayingBooth = Boolean(window.myBoothAnim && Date.now() < window.myBoothAnim.until);
-  const hideHeroGroundPet = (Boolean(activeRideOrVeh) || heroPlayingBooth) && save.activePet && save.activePet !== 'bird';
+  const hideHeroGroundPet = (Boolean(hideHeroEntity) || heroPlayingBooth) && save.activePet && save.activePet !== 'bird';
   if (!hideHeroGroundPet && typeof updatePetCompanion === 'function') {
     const heroPet = updatePetCompanion('hero', save.activePet, rx, ry, save.dir, moveAnim.active, dt60, save.activeMount || null);
     if (heroPet && !heroPet.perched) entities.push({ type: 'pet', y: heroPet.y, obj: heroPet });
@@ -14917,6 +14919,16 @@ function drawWorld(dt60 = 1) {
       st._alpha += (targetA - st._alpha) * Math.min(1, 0.22 * dt60);
       if (Math.abs(st._alpha - targetA) < 0.01) st._alpha = targetA;
       drawStructureWithAlpha(ctx, st, st.x * TILE - ox, st.y * TILE - oy, tick, m.ready, st._alpha);
+      // Render resting pets, balcony friends & garage vehicles RIGHT AFTER their structure so they ALWAYS draw ON TOP!
+      if (z.isHomeGarden) {
+        if (st.kind === 'pet_house' && typeof drawHomePetHouseCompanion === 'function') {
+          drawHomePetHouseCompanion(ctx, z, ox, oy, tick, TILE);
+        } else if (st.kind === 'my_home_house' && typeof drawGardenBalconyPlayers === 'function') {
+          drawGardenBalconyPlayers(ctx, z, ox, oy, tick, TILE);
+        } else if (st.kind === 'home_garage' && typeof drawHomeGarageParkedMounts === 'function') {
+          drawHomeGarageParkedMounts(ctx, z, ox, oy, tick, TILE);
+        }
+      }
     } else if (ent.type === 'npc') {
       const n = ent.obj, sx = n.x * TILE - ox, sy = n.y * TILE - oy;
       ctx.drawImage(getNpcSprite(n.id), sx - 4, sy - 18, 40, 48);
@@ -15000,20 +15012,36 @@ function drawWorld(dt60 = 1) {
         drawPvpSoloDesk(ctx, myHeroPeerObj, sx, sy, tick);
         return;
       }
-      const heroSwim = !ridePos && typeof isWaterTileAt === 'function' && isWaterTileAt(z, rx, ry);
-      const heroMount = (!z.isIndoor && !heroSwim && !ridePos && save.activeMount) ? save.activeMount : null;
+      const heroSwim = !ridePos && !freeIcePos && typeof isWaterTileAt === 'function' && isWaterTileAt(z, rx, ry);
+      const heroMount = (!z.isIndoor && !heroSwim && !ridePos && !freeIcePos && save.activeMount) ? save.activeMount : null;
       const heroLift = (heroMount && typeof getMountRiderLiftY === 'function') ? getMountRiderLiftY(heroMount, tick) : 0;
       const heroInBattle = myActivity === 'boss' || myActivity === 'wild';
-      const battleBob = (heroInBattle ? -Math.round(Math.abs(Math.sin(tick * 0.25)) * 3) : 0) + heroLift;
+      const skateSpinLift = (freeIcePos && window.myFreeIceSkate && window.myFreeIceSkate.spinT > 0)
+        ? -Math.round(Math.sin(window.myFreeIceSkate.spinT * Math.PI) * 10)
+        : 0;
+      const battleBob = (heroInBattle ? -Math.round(Math.abs(Math.sin(tick * 0.25)) * 3) : 0) + heroLift + skateSpinLift;
       const yOff = heroSwim ? 10 : 0;
       const myFrame = getMyHeroFrames()[save.dir][frame];
       if (save.activeAura && typeof recordAuraMotionGhost === 'function') {
-        recordAuraMotionGhost('hero', save.activeAura, rx, ry, save.dir, frame, moveAnim.active, myFrame);
+        recordAuraMotionGhost('hero', save.activeAura, rx, ry, save.dir, frame, moveAnim.active || Boolean(freeIcePos), myFrame);
         drawAuraAfterimages(ctx, 'hero', save.activeAura, ox, oy, TILE, yOff + battleBob);
         drawAuraUnder(ctx, save.activeAura, sx, sy + yOff + battleBob, tick);
       }
       const heroOnDisco = !ridePos && typeof isPointOnDiscoFloor === 'function' && isPointOnDiscoFloor(z, rx, ry);
       const heroOnCinemaSeat = !ridePos && typeof isPointOnCinemaSeat === 'function' && isPointOnCinemaSeat(z, rx, ry);
+      if (freeIcePos) {
+        // Gleaming 16-bit Ice Skates + icy frost ring directly under the skating hero!
+        ctx.save();
+        ctx.fillStyle = 'rgba(14,165,233,0.28)';
+        ctx.beginPath(); ctx.ellipse(sx + 16, sy + 28, 13, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(sx + 8, sy + 27 + skateSpinLift, 7, 3);
+        ctx.fillRect(sx + 17, sy + 27 + skateSpinLift, 7, 3);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(sx + 7, sy + 29 + skateSpinLift, 9, 2);
+        ctx.fillRect(sx + 16, sy + 29 + skateSpinLift, 9, 2);
+        ctx.restore();
+      }
       if (heroMount && typeof drawMountUnder === 'function') drawMountUnder(ctx, heroMount, sx, sy, save.dir, tick, moveAnim.active);
       if (heroInBattle && typeof drawInBattleAuraUnder === 'function') drawInBattleAuraUnder(ctx, sx, sy, myActivity, tick);
       if (heroSwim && typeof drawSwimmingCharacter === 'function') {
@@ -35572,7 +35600,6 @@ function drawHomeGardenExtras(ctx, z, ox, oy, tickNow, TILE = 32) {
     if (sx < -TILE || sx > 800 || sy < -TILE || sy > 520) return;
     drawHomeFurniturePixel(ctx, it.itemId, sx, sy, it.rot || 0, tickNow, it);
   });
-  if (typeof drawHomeGarageParkedMounts === 'function') drawHomeGarageParkedMounts(ctx, z, ox, oy, tickNow, TILE);
   if (window._homeMovingItem && window._homeMovingItem.zoneId === 90 && window._homeMovingItem.item) {
     const mv = window._homeMovingItem.item;
     const msx = mv.x * TILE - ox, msy = mv.y * TILE - oy;
@@ -35580,8 +35607,8 @@ function drawHomeGardenExtras(ctx, z, ox, oy, tickNow, TILE = 32) {
     ctx.save(); ctx.strokeStyle = `rgba(250,204,21,${pulse})`; ctx.lineWidth = 3; ctx.setLineDash([5, 3]);
     ctx.strokeRect(msx + 1, msy + 1, TILE - 2, TILE - 2); ctx.restore();
   }
-  if (typeof drawHomePetHouseCompanion === 'function') drawHomePetHouseCompanion(ctx, z, ox, oy, tickNow, TILE);
-  if (typeof drawGardenBalconyPlayers === 'function') drawGardenBalconyPlayers(ctx, z, ox, oy, tickNow, TILE);
+  // Note: Pet House resting pets, Balcony players & Garage vehicles are drawn AFTER their parent structure
+  // in online_engine.js so they always render cleanly ON TOP of the buildings!
 
   // 3. Live Ghost Preview when in Decor / Farm Mode (own home only!)
   drawHomeActionPreview(ctx, z, ox, oy, tickNow, TILE);
@@ -39544,12 +39571,12 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
   resting.forEach((petId, idx) => {
     const sp = sprites[petId];
     if (!sp) return;
-    // Gentle lounging / wandering offsets around the Pet House yard!
+    // Lounging / playing right ON TOP of the Pet House porch & yard so the house NEVER covers the pet!
     const angle = tickNow * 0.018 + idx * 2.1;
-    const wanderX = Math.sin(angle) * (14 + (idx % 2) * 8);
-    const wanderY = Math.cos(angle * 0.7) * 5;
-    const sx = (ph.x + 1) * TILE - ox + (idx - (resting.length - 1) / 2) * 26 + Math.round(wanderX);
-    const sy = (ph.y + 2) * TILE - oy + 6 + Math.round(wanderY);
+    const wanderX = Math.sin(angle) * (12 + (idx % 2) * 6);
+    const wanderY = Math.cos(angle * 0.7) * 4;
+    const sx = (ph.x + 1) * TILE - ox + (idx - (resting.length - 1) / 2) * 24 + Math.round(wanderX);
+    const sy = (ph.y + 1.85) * TILE - oy + Math.round(wanderY);
     const isRestingSit = (Math.floor((tickNow + idx * 55) / 90) % 2 === 0);
     const facingRight = Math.cos(angle) >= 0;
 
@@ -39904,7 +39931,7 @@ window.drawGardenBalconyPlayers = function (ctx, z, ox, oy, tickNow, TILE = 32) 
       if (opts.skipOwnHouse && st.kind === 'my_home_house') return;
       const cx = st.x + (st.w || 2) * 0.5, cy = st.y + (st.h || 2) * 0.85;
       const pr = _proj3D(cx, cy, 0, cam, W, horizonY);
-      if (!pr || pr.fwd > 38) return;
+      if (!pr || pr.fwd > (targetZone.isSnowZone ? 54 : 38)) return;
       const cap = _captureStructPixelCanvas(st, tickNow);
       if (!cap) return;
       const pxPerTile = pr.scale;
@@ -42801,7 +42828,7 @@ window.interactCityShopInteriorTile = function (z, ch) {
 const SNOW_ICE_RINK_BOUNDS = { x1: 3, y1: 13, x2: 12, y2: 22, dockX: 13, dockY: 19 };
 
 function buildSguSnowMap() {
-  const W = 42, H = 32;
+  const W = 58, H = 32;
   const g = Array.from({ length: H }, () => Array(W).fill('.'));
   const put = (x, y, ch) => { if (x >= 0 && x < W && y >= 0 && y < H) g[y][x] = ch; };
   const fill = (x1, y1, x2, y2, ch) => { for (let y = y1; y <= y2; y++) for (let x = x1; x <= x2; x++) put(x, y, ch); };
@@ -42810,9 +42837,17 @@ function buildSguSnowMap() {
   for (let x = 0; x < W; x++) { put(x, 0, '#'); put(x, 1, '#'); put(x, H - 1, '#'); }
   for (let y = 0; y < H; y++) { put(0, y, '#'); put(1, y, '#'); put(W - 1, y, '#'); }
 
-  // BLOCKED-OFF EAST DOWNHILL SLOPE BARRIER (x=31 solid safety fence; x=32..41 scenic cliff!)
+  // BLOCKED-OFF EXPANSIVE EAST DOWNHILL SNOW VALLEY (x=31 solid safety fence; x=32..57 huge panoramic valley!)
   for (let y = 1; y < H - 1; y++) put(31, y, '#');
-  [[34, 4], [37, 3], [39, 7], [33, 15], [38, 13], [36, 22], [39, 24], [34, 27]].forEach(([x, y]) => put(x, y, '#'));
+  // Winding frozen glacial creek down the lower alpine valley
+  [[38, 25], [39, 25], [40, 26], [41, 26], [42, 27], [43, 27], [44, 28], [45, 28], [46, 28], [47, 29], [48, 29]].forEach(([x, y]) => put(x, y, '~'));
+  // Alpine pine clusters across the wide eastern valley floor & ridges
+  [
+    [34, 4], [37, 3], [40, 5], [44, 4], [49, 3], [53, 5], [55, 8],
+    [33, 14], [39, 9], [43, 11], [48, 9], [52, 12], [55, 15],
+    [35, 20], [39, 19], [46, 17], [51, 18], [55, 21],
+    [34, 27], [37, 29], [43, 24], [49, 24], [55, 28]
+  ].forEach(([x, y]) => put(x, y, '#'));
 
   // ORGANIC CURVED ROCK BLUFF EDGES (NOT flat horizontal bars — individual hills with stairs!)
   // 1) NW Ski Hill southern rim (x=3..11, y=10) with natural stone steps at x=6..8
@@ -43030,29 +43065,57 @@ window.drawSnowPeakTerrainOverlay = function (ctx, z, ox, oy, tickNow, TILE = 32
     }
   }
 
-  // D. BLOCKED-OFF EAST DOWNHILL SNOW SLOPE (x=31..41) WITH SAFETY BARRIER!
+  // D. EXPANSIVE BLOCKED-OFF EAST DOWNHILL SNOW VALLEY (x=31..57) WITH SAFETY BARRIER & LOWER TERMINAL!
   const slopeX0 = 31 * TILE - ox;
   const slopeW = (cols - 31) * TILE;
   const slopeY0 = 1 * TILE - oy;
   const slopeH = (rows - 2) * TILE;
   if (slopeX0 < 820 && slopeX0 + slopeW > -40) {
-    const grad = ctx.createLinearGradient(slopeX0, slopeY0, slopeX0 + slopeW, slopeY0 + slopeH * 0.4);
-    grad.addColorStop(0, '#e0f2fe');
-    grad.addColorStop(0.35, '#bae6fd');
-    grad.addColorStop(0.75, '#7dd3fc');
+    const grad = ctx.createLinearGradient(slopeX0, slopeY0, slopeX0 + slopeW, slopeY0 + slopeH * 0.55);
+    grad.addColorStop(0, '#f0f9ff');
+    grad.addColorStop(0.28, '#e0f2fe');
+    grad.addColorStop(0.62, '#bae6fd');
+    grad.addColorStop(0.88, '#7dd3fc');
     grad.addColorStop(1, '#38bdf8');
     ctx.fillStyle = grad;
     ctx.fillRect(slopeX0 + 16, slopeY0, slopeW - 16, slopeH);
 
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)'; ctx.lineWidth = 3;
-    for (let sy = slopeY0 - 60; sy < slopeY0 + slopeH; sy += 46) {
-      ctx.beginPath(); ctx.moveTo(slopeX0 + 22, sy); ctx.lineTo(slopeX0 + slopeW - 8, sy + 92); ctx.stroke();
+    // Sweeping alpine snow contour ridges & deep valley glow across the huge right valley
+    drawOvalContour(42.0, 8.5, 6.5, 3.6, 'rgba(255,255,255,0.34)', 'rgba(148,163,184,0.28)');
+    drawOvalContour(49.5, 16.0, 5.8, 4.4, 'rgba(255,255,255,0.26)', 'rgba(125,211,252,0.35)');
+    drawOvalContour(41.5, 23.5, 6.8, 4.2, 'rgba(14,116,144,0.12)', 'rgba(56,189,248,0.28)');
+
+    // Sloping downhill snow wind-streaks
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.52)'; ctx.lineWidth = 3;
+    for (let sy = slopeY0 - 120; sy < slopeY0 + slopeH; sy += 54) {
+      ctx.beginPath(); ctx.moveTo(slopeX0 + 22, sy); ctx.lineTo(slopeX0 + slopeW - 8, sy + 185); ctx.stroke();
     }
-    [[34, 9], [37, 15], [35, 21], [38, 25]].forEach(([fx, fy], i) => {
+    // Slalom flags along the scenic alpine slope
+    [[34, 9], [37, 15], [41, 13], [45, 20], [49, 14], [38, 23], [46, 25], [53, 21]].forEach(([fx, fy], i) => {
       const px = fx * TILE - ox, py = fy * TILE - oy;
+      if (px < -32 || px > 820 || py < -32 || py > 540) return;
       ctx.fillStyle = '#0f172a'; ctx.fillRect(px + 12, py + 4, 3, 24);
       ctx.fillStyle = i % 2 === 0 ? '#ef4444' : '#2563eb'; ctx.fillRect(px + 15, py + 4, 12, 8);
     });
+    // Lower Valley Cable Car Terminal Lodge at (x=51..55, y=25..28)
+    const lx = 50.8 * TILE - ox, ly = 25.0 * TILE - oy;
+    if (lx < 840 && lx + 140 > -40 && ly < 560 && ly + 110 > -40) {
+      ctx.fillStyle = 'rgba(15,23,42,0.28)'; ctx.fillRect(lx + 8, ly + 82, 118, 12);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(lx, ly + 20, 124, 66);
+      ctx.fillStyle = '#78350f'; ctx.fillRect(lx + 4, ly + 24, 116, 58);
+      ctx.fillStyle = '#991b1b';
+      ctx.beginPath(); ctx.moveTo(lx - 8, ly + 26); ctx.lineTo(lx + 62, ly - 10); ctx.lineTo(lx + 132, ly + 26); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath(); ctx.moveTo(lx - 4, ly + 22); ctx.lineTo(lx + 62, ly - 10); ctx.lineTo(lx + 128, ly + 22); ctx.lineTo(lx + 120, ly + 28); ctx.lineTo(lx + 62, ly); ctx.lineTo(lx + 4, ly + 28); ctx.closePath(); ctx.fill();
+      // Warm glowing terminal windows & gondola arch
+      ctx.fillStyle = '#fef08a'; ctx.fillRect(lx + 14, ly + 42, 22, 18); ctx.fillRect(lx + 88, ly + 42, 22, 18);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(lx + 44, ly + 36, 36, 46);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(lx + 48, ly + 40, 28, 38);
+      if (typeof drawNameplate === 'function') {
+        drawNameplate(lx + 62, ly - 16, '🏔️ GA THUNG LŨNG TUYẾT (480m)', 'rgba(12,74,110,0.92)', '#fef08a');
+      }
+    }
+    // Red-white safety fence along x=31
     for (let r = 2; r < rows - 1; r++) {
       const bx = 31 * TILE - ox, by = r * TILE - oy;
       ctx.fillStyle = '#020617'; ctx.fillRect(bx + 10, by, 12, TILE);
@@ -43346,8 +43409,8 @@ function _startActualCableCarRide(riders, startInFpv) {
   _snowCableLobby.departAt = 0;
   window.mySnowCableCar = {
     phase: 'riding',
-    t: 0, // 0 -> 0.5 going down, 0.5 -> 1.0 returning up to summit!
-    durSec: 26,
+    t: 0, // 0 -> 0.5 going down across huge valley, 0.5 -> 1.0 returning up to summit!
+    durSec: 32,
     startedAt: Date.now(),
     riders: Array.isArray(riders) && riders.length ? riders : [{ handle: 'me', displayName: (typeof profile !== 'undefined' ? profile.displayName : 'Bạn') }],
     fpv: Boolean(startInFpv),
@@ -43403,8 +43466,8 @@ window.tickSnowCableCarRide = function (dt60, tickNow) {
   u = u * u * (3 - 2 * u); // smoothstep
   cc._cableU = u;
 
-  const rx = 28.4 + (39.8 - 28.4) * u;
-  const ry = 5.6 + (23.8 - 5.6) * u;
+  const rx = 28.4 + (52.5 - 28.4) * u;
+  const ry = 5.2 + (26.5 - 5.2) * u;
   if (typeof save !== 'undefined' && save) { save.px = Math.round(rx); save.py = Math.round(ry); save.dir = 'down'; }
   if (cc.fpv) _renderSnowCableFpvFrame(cc, u, tickNow);
   return { rx, ry, dir: 'down' };
@@ -43493,10 +43556,10 @@ function _renderSnowCableFpvFrame(cc, u, tickNow) {
   if (z86 && typeof window.renderZoneMode7PixelPanorama === 'function') {
     // TRUE PIXEL-ORIGINAL SNES MODE-7 OF REAL SNOW PEAK (ZONE 86) + LIVE DAY/NIGHT & WEATHER SYNC!
     const cam = {
-      x: 28.4 + (39.8 - 28.4) * u,
-      y: 5.6 + (23.8 - 5.6) * u,
-      z: 5.2 - u * 2.8,
-      yaw: Math.PI * 0.82 + cc.yaw,
+      x: 28.4 + (52.5 - 28.4) * u,
+      y: 5.2 + (26.5 - 5.2) * u,
+      z: 5.4 - u * 3.0,
+      yaw: Math.PI * 0.80 + cc.yaw,
       zoom: 1.0
     };
     atm = window.renderZoneMode7PixelPanorama(ctx, W, H, z86, cam, horizonY, tickNow, { ambianceOverride: 'live' });
@@ -43600,51 +43663,125 @@ window.drawSnowCableCarOverlay = function (ctx, z, ox, oy, tickNow, TILE = 32) {
     }
   }
 
-  // 2. Cable anchor at NE Cable Car Station (x=28.4, y=5.2) -> Lower Mountain Pylon down blocked East slope (x=39.8, y=23.8)
+  // 2. Cable anchor at NE Cable Car Station (x=28.4, y=5.2) -> Lower Valley Terminal Lodge (x=52.5, y=26.5)
   const x1 = 28.4 * TILE - ox, y1 = 5.2 * TILE - oy;
-  const x2 = 39.8 * TILE - ox, y2 = 23.8 * TILE - oy;
+  const x2 = 52.5 * TILE - ox, y2 = 26.5 * TILE - oy;
 
-  // Mid-slope steel support tower pylon on the blocked slope
-  const tx = 34.4 * TILE - ox, ty = 14.8 * TILE - oy;
-  ctx.fillStyle = '#0f172a'; ctx.fillRect(tx - 5, ty, 10, 68);
-  ctx.fillStyle = '#64748b'; ctx.fillRect(tx - 3, ty + 2, 6, 64);
-  ctx.fillStyle = '#facc15'; ctx.fillRect(tx - 16, ty - 2, 32, 6);
+  // Two tall alpine steel support tower pylons spanning the huge snowy valley
+  [[36.6, 12.4], [44.8, 19.6]].forEach(([pxT, pyT]) => {
+    const tx = pxT * TILE - ox, ty = pyT * TILE - oy;
+    if (tx < -60 || tx > 840 || ty < -80 || ty > 580) return;
+    ctx.fillStyle = 'rgba(15,23,42,0.24)'; ctx.fillRect(tx - 14, ty + 78, 28, 8);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(tx - 7, ty, 14, 82);
+    ctx.fillStyle = '#64748b'; ctx.fillRect(tx - 4, ty + 2, 8, 78);
+    ctx.fillStyle = '#334155'; ctx.fillRect(tx - 24, ty - 4, 48, 8);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(tx - 22, ty - 2, 44, 4);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(tx - 22, ty - 8, 6, 6); ctx.fillRect(tx + 16, ty - 8, 6, 6);
+  });
 
-  // Twin tensioned steel cables sloping diagonally downward
-  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(x1, y1 - 3); ctx.lineTo(x2, y2 - 3); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(x1, y1 + 5); ctx.lineTo(x2, y2 + 5); ctx.stroke();
-  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(x1, y1 - 3); ctx.lineTo(x2, y2 - 3); ctx.stroke();
+  // Twin tensioned steel cables sloping diagonally across the expansive valley
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(x1, y1 - 4); ctx.lineTo(x2, y2 - 4); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x1, y1 + 6); ctx.lineTo(x2, y2 + 6); ctx.stroke();
+  ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(x1, y1 - 4); ctx.lineTo(x2, y2 - 4); ctx.stroke();
 
-  // Animated Gondola Cabins (if Player is riding, Cabin 0 tracks player's real ride progress!)
+  // LARGE Panoramic Glass Gondola Cabins (68x50 px — spacious enough to clearly SEE characters riding inside!)
   const cc = window.mySnowCableCar && window.mySnowCableCar.phase === 'riding' ? window.mySnowCableCar : null;
   [0, 0.5].forEach((phase, idx) => {
     let t;
     if (idx === 0 && cc) {
       t = cc._cableU || 0;
     } else {
-      const raw = ((tickNow * 0.0022) + phase) % 1;
+      const raw = ((tickNow * 0.0017) + phase) % 1;
       t = idx === 0 ? raw : (1 - raw);
     }
     const gx = x1 + (x2 - x1) * t;
-    const gy = y1 + (y2 - y1) * t + (idx === 0 ? -2 : 6);
-    const sway = Math.sin(tickNow * 0.08 + idx * 2) * 2.5;
+    const gy = y1 + (y2 - y1) * t + (idx === 0 ? -3 : 7);
+    const sway = Math.sin(tickNow * 0.075 + idx * 2) * 3.0;
+    const isPlayerCab = Boolean(idx === 0 && cc);
+    const cabW = 68, cabH = 50, halfW = 34;
 
     ctx.save();
     ctx.translate(Math.round(gx), Math.round(gy));
-    ctx.fillStyle = '#334155'; ctx.fillRect(-2, 0, 4, 12);
-    ctx.translate(Math.round(sway), 12);
-    const isPlayerCab = Boolean(idx === 0 && cc);
-    ctx.fillStyle = '#020617'; ctx.fillRect(-15, 0, 30, 22);
-    ctx.fillStyle = idx === 0 ? '#ef4444' : '#0284c7'; ctx.fillRect(-13, 2, 26, 18);
-    ctx.fillStyle = '#facc15'; ctx.fillRect(-13, 2, 26, 3);
-    ctx.fillStyle = '#bae6fd'; ctx.fillRect(-10, 6, 9, 8); ctx.fillRect(1, 6, 9, 8);
+
+    // Twin overhead cable trolley wheels & strong steel hanger bar
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(-14, -5, 28, 7);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(-11, -3, 6, 4); ctx.fillRect(5, -3, 6, 4);
+    ctx.fillStyle = '#334155'; ctx.fillRect(-3, 2, 6, 15);
+    ctx.fillStyle = '#94a3b8'; ctx.fillRect(-1, 2, 2, 15);
+
+    ctx.translate(Math.round(sway), 16);
+
+    // Distant shadow projected down onto snowy valley floor
+    ctx.fillStyle = 'rgba(15,23,42,0.20)';
+    ctx.beginPath(); ctx.ellipse(4, cabH + 34, 30, 9, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Outer metallic cabin frame & alpine roof
+    ctx.fillStyle = '#020617';
+    ctx.fillRect(-halfW - 2, -2, cabW + 4, cabH + 4);
+    ctx.fillStyle = idx === 0 ? '#dc2626' : '#0284c7';
+    ctx.fillRect(-halfW, 0, cabW, cabH);
+    // Roof gold trim & glowing beacon
+    ctx.fillStyle = '#facc15'; ctx.fillRect(-halfW, 0, cabW, 5);
+    ctx.fillStyle = '#fef08a'; ctx.fillRect(-4, -5, 8, 4);
+
+    // Warm cozy cabin interior backdrop behind the large panoramic glass window (58x26 px!)
+    const winX = -halfW + 5, winY = 7, winW = cabW - 10, winH = 26;
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(winX, winY, winW, winH);
+    ctx.fillStyle = '#334155'; ctx.fillRect(winX + 2, winY + 2, winW - 4, winH - 6);
+    // Warm wooden interior bench inside cabin
+    ctx.fillStyle = '#b45309'; ctx.fillRect(winX + 2, winY + winH - 6, winW - 4, 5);
+
+    // RENDER REAL PASSENGER CHARACTER SPRITES INSIDE THE CABIN!
     if (isPlayerCab) {
-      // Glowing gold highlight & passenger badge on active cabin!
-      ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2; ctx.strokeRect(-16, -1, 32, 24);
-      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8px Consolas'; ctx.textAlign = 'center';
-      ctx.fillText(`🚡 ${(cc.riders || []).length} NGƯỜI`, 0, -4);
+      const riderSprites = [];
+      const myFrames = (typeof getMyHeroFrames === 'function') ? getMyHeroFrames() : null;
+      const mySpr = myFrames && myFrames.down ? myFrames.down[0] : null;
+      const myH = (typeof profile !== 'undefined' && profile.handle) ? profile.handle : 'me';
+      if (mySpr) riderSprites.push({ spr: mySpr, name: (typeof profile !== 'undefined' ? profile.displayName : 'Bạn') });
+      (cc.riders || []).forEach(r => {
+        if (!r || r.handle === myH) return;
+        const rp = (typeof remotePlayers === 'object' && remotePlayers) ? remotePlayers[r.handle] : null;
+        const f = (rp && typeof getFramesForAvatar === 'function') ? getFramesForAvatar(rp.avatarCfg, rp.preset) : null;
+        const sp = f && f.down ? f.down[0] : mySpr;
+        if (sp) riderSprites.push({ spr: sp, name: r.displayName || r.handle });
+      });
+      const shown = riderSprites.slice(0, 3);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(winX + 1, winY + 1, winW - 2, winH - 1);
+      ctx.clip();
+      const spacing = shown.length === 1 ? 0 : (shown.length === 2 ? 22 : 18);
+      shown.forEach((p, pi) => {
+        const px = (pi - (shown.length - 1) / 2) * spacing;
+        const bob = Math.sin(tickNow * 0.12 + pi) * 1.2;
+        ctx.drawImage(p.spr, Math.round(px - 15), Math.round(winY + 1 + bob), 30, 34);
+      });
+      ctx.restore();
+    }
+
+    // Translucent panoramic glass reflection sheen OVER the riders so they look truly INSIDE glass!
+    ctx.fillStyle = isPlayerCab ? 'rgba(186,230,253,0.22)' : 'rgba(186,230,253,0.42)';
+    ctx.fillRect(winX, winY, winW, winH);
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.beginPath();
+    ctx.moveTo(winX + 4, winY + winH); ctx.lineTo(winX + 12, winY); ctx.lineTo(winX + 18, winY); ctx.lineTo(winX + 10, winY + winH);
+    ctx.closePath(); ctx.fill();
+    // Vertical glass mullion bar & bottom metal door panel
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(-1, winY, 2, winH);
+    ctx.fillStyle = idx === 0 ? '#991b1b' : '#0369a1'; ctx.fillRect(-halfW + 3, winY + winH + 2, cabW - 6, 12);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(-12, winY + winH + 6, 24, 3);
+
+    if (isPlayerCab) {
+      // Glowing gold highlight & clear passenger nameplate above the large VIP cabin!
+      ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2.5; ctx.strokeRect(-halfW - 3, -3, cabW + 6, cabH + 6);
+      const riderCount = Math.max(1, (cc.riders || []).length);
+      const label = `🚡 CABIN VIP • ${riderCount} NGƯỜI`;
+      ctx.fillStyle = 'rgba(15,23,42,0.9)'; ctx.fillRect(-52, -23, 104, 15);
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(-52, -23, 104, 15);
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Consolas'; ctx.textAlign = 'center';
+      ctx.fillText(label, 0, -12);
     }
     ctx.restore();
   });
