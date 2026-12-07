@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.16.7';
+  const APP_VERSION = '0.16.8';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.16.8',
+      date: '07/12/2026',
+      title: '⚙️ Giao Diện Cài Đặt & Tiện Ích Phong Cách Pixel 16-Bit Đồng Bộ Với Game!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'PIXEL UI', text: '🕹️ Thiết kế lại hoàn toàn khung **⚙️ Cài Đặt & Tiện Ích** theo đúng phong cách Pixel RPG 16-bit: khung viền vàng-đen nổi khối, nền lưới scanline retro, biểu tượng bánh răng pixel, từng nhóm nút bấm nổi 3D 16-bit và bảng phím tắt kiểu terminal (tự co giãn 2 cột cực gọn trên điện thoại)!' }
+      ]
+    },
     {
       version: '0.16.7',
       date: '07/12/2026',
       title: '🏡 Hướng Dẫn Trồng Cây Tại Nhà + Khoanh Tròn Khu Vui Chơi Trên Bản Đồ • ⭐ +XP Mọi Trò Công Viên • 🎬 Fix Link YouTube youtu.be/?si=!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'TOUR 8 BƯỚC', text: '🏡 Nâng cấp Tour Hướng Dẫn Pixel 16-bit: đưa bạn về **Sân Vườn Nhà Của Tôi** khoanh tròn từng nút **⛏️ Cuốc → 🌱 Lúa** để hướng dẫn trồng cây & trang trí nhà, sau đó mở **🗺️ Bản Đồ Pixel** và **khoanh tròn thẳng vào 🎡 SGU LAND** trên bản đồ để bạn bấm bay ngay sang Khu Vui Chơi!' },
         { tag: 'SGU LAND XP', text: '⭐ Bổ sung & hiển thị rõ **+XP + tự cập nhật thanh kinh nghiệm & chúc mừng lên cấp** cho **toàn bộ trò chơi ở Công Viên SGU Land**: 6 trò cảm giác mạnh (+25–30 XP), 7 máy Arcade (Đập Bug, Bắn Bóng, Bóng Rổ, Đấm Đo Lực 999, Audition, Gắp Thú Bông, Vòng Quay), Đạp Vịt & Xe Điện Đụng (+20 XP), và đấu 2P Caro / Cờ Vua / Oẳn Tù Tì (+12–30 XP)!' },
