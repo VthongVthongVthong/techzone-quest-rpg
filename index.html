@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.18.4-mxdfwmio" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.18.4-mxdfwmio" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.18.4-mxdfwmio" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.18.4-mxdfwmio" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.18.4-mxdfwmio" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.18.4-mxdfwmio" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.18.4-mxdfwmio" />
+  <link rel="manifest" href="./manifest.json?v=0.18.5-mxdg9dt0" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.18.5-mxdg9dt0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.18.5-mxdg9dt0" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.18.5-mxdg9dt0" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.18.5-mxdg9dt0" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.18.5-mxdg9dt0" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.18.5-mxdg9dt0" />
   <script>
-    window.APP_BUILD_ID = "0.18.4-mxdfwmio";
+    window.APP_BUILD_ID = "0.18.5-mxdg9dt0";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4771,17 +4771,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.18.4-mxdfwmio so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.18.5-mxdg9dt0 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.18.4-mxdfwmio"></script>
-<script src="./courses_data.js?v=0.18.4-mxdfwmio"></script>
-<script src="./exam_bank.js?v=0.18.4-mxdfwmio"></script>
-<script src="./member_db_guides.js?v=0.18.4-mxdfwmio"></script>
-<script src="./code_previews.js?v=0.18.4-mxdfwmio"></script>
-<script src="./changelog_data.js?v=0.18.4-mxdfwmio"></script>
-<script src="./world_map_ui.js?v=0.18.4-mxdfwmio"></script>
-<script src="./locate_files.js?v=0.18.4-mxdfwmio"></script>
-<script src="./cloze_bank.js?v=0.18.4-mxdfwmio"></script>
+<script src="./config.js?v=0.18.5-mxdg9dt0"></script>
+<script src="./courses_data.js?v=0.18.5-mxdg9dt0"></script>
+<script src="./exam_bank.js?v=0.18.5-mxdg9dt0"></script>
+<script src="./member_db_guides.js?v=0.18.5-mxdg9dt0"></script>
+<script src="./code_previews.js?v=0.18.5-mxdg9dt0"></script>
+<script src="./changelog_data.js?v=0.18.5-mxdg9dt0"></script>
+<script src="./world_map_ui.js?v=0.18.5-mxdg9dt0"></script>
+<script src="./locate_files.js?v=0.18.5-mxdg9dt0"></script>
+<script src="./cloze_bank.js?v=0.18.5-mxdg9dt0"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -9399,13 +9399,59 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     ctx.fillText(doorTxt, sx + w / 2, sy + 114);
   } else if (st.kind === 'city_cafe') {
     const w = 5 * S, h = 3 * S;
+    ctx.fillStyle = 'rgba(15,23,42,0.34)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 10);
     ctx.fillStyle = O; ctx.fillRect(sx + 2, sy + 6, w - 4, h - 8);
     ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 6, sy + 10, w - 12, 26);
-    ctx.fillStyle = '#fef3c7'; ctx.fillRect(sx + 6, sy + 36, w - 12, h - 44);
+    // Warm striped café awning
+    for (let i = 0; i < 5; i++) {
+      ctx.fillStyle = (i % 2 === 0) ? '#b45309' : '#fef3c7';
+      ctx.fillRect(sx + 6 + i * 30, sy + 34, 28, 7);
+    }
+    ctx.fillStyle = '#fef3c7'; ctx.fillRect(sx + 6, sy + 41, w - 12, h - 49);
     ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Consolas'; ctx.textAlign = 'center';
     ctx.fillText('☕ SGU CAFE PHỐ', sx + w / 2, sy + 27);
-    ctx.fillStyle = '#bae6fd'; ctx.fillRect(sx + 16, sy + 46, 36, 24); ctx.fillRect(sx + w - 52, sy + 46, 36, 24);
-    ctx.fillStyle = '#451a03'; ctx.fillRect(sx + w / 2 - 14, sy + 52, 28, 38);
+    ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 14, sy + 46, 40, 26); ctx.fillRect(sx + w - 54, sy + 46, 40, 26);
+    ctx.fillStyle = '#bae6fd'; ctx.fillRect(sx + 17, sy + 49, 34, 20); ctx.fillRect(sx + w - 51, sy + 49, 34, 20);
+    ctx.fillStyle = O; ctx.fillRect(sx + w / 2 - 16, sy + 49, 32, 43);
+    ctx.fillStyle = '#451a03'; ctx.fillRect(sx + w / 2 - 13, sy + 52, 26, 38);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 7.5px Consolas';
+    ctx.fillText('VÀO', sx + w / 2, sy + 85);
+  } else if (st.kind === 'city_gym') {
+    // 6x4 tiles = 192x128 px Modern 16-bit SGU Fitness Gym!
+    const w = 6 * S, h = 4 * S;
+    ctx.fillStyle = 'rgba(15,23,42,0.42)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 12);
+    ctx.fillStyle = O; ctx.fillRect(sx, sy + 6, w, h - 8);
+    // Athletic dark-slate roof with energetic orange/cyan neon trim
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 4, sy + 10, w - 8, 34);
+    ctx.fillStyle = '#f97316'; ctx.fillRect(sx + 4, sy + 10, w - 8, 5);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 4, sy + 41, w - 8, 4);
+    // Glowing sign banner
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 12, sy + 18, w - 24, 19);
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold 9.5px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText('🏋️ PHÒNG GYM SGU', sx + w / 2, sy + 31);
+    // Main gym glass & concrete facade
+    ctx.fillStyle = '#334155'; ctx.fillRect(sx + 6, sy + 46, w - 12, h - 50);
+    // Left & Right showcase gym glass windows showing silhouettes of dumbbell + bike
+    [sx + 16, sx + w - 62].forEach((wx, idx) => {
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(wx, sy + 56, 46, 40);
+      ctx.fillStyle = '#0c4a6e'; ctx.fillRect(wx + 3, sy + 59, 40, 34);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(wx + 5, sy + 61, 14, 12);
+      if (idx === 0) {
+        // Dumbbell silhouette inside left window
+        ctx.fillStyle = '#f97316'; ctx.fillRect(wx + 9, sy + 72, 6, 14); ctx.fillRect(wx + 31, sy + 72, 6, 14);
+        ctx.fillStyle = '#e2e8f0'; ctx.fillRect(wx + 15, sy + 77, 16, 4);
+      } else {
+        // Treadmill / energy bolt inside right window
+        ctx.fillStyle = '#4ade80'; ctx.fillRect(wx + 11, sy + 79, 24, 7);
+        ctx.fillStyle = '#facc15'; ctx.fillRect(wx + 27, sy + 66, 7, 15);
+      }
+    });
+    // Center glass sliding gym entrance door
+    ctx.fillStyle = O; ctx.fillRect(sx + 74, sy + 68, 44, 56);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 78, sy + 72, 36, 50);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 80, sy + 74, 15, 44); ctx.fillRect(sx + 97, sy + 74, 15, 44);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8px Consolas';
+    ctx.fillText('🏋️ TẬP GYM', sx + w / 2, sy + 115);
   } else if (st.kind === 'my_home_house') {
     const w = 6 * S, h = 4 * S;
     ctx.fillStyle = 'rgba(15,23,42,0.38)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 12);
@@ -10046,8 +10092,8 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
           lights.push({ x: sx + 96, y: sy + 108, rad: 120, col: '244,63,94', str: 0.85 });
         } else if (st.kind === 'city_gate' || st.kind === 'city_home_gate') {
           lights.push({ x: sx + 64, y: sy + 42, rad: 130, col: st.kind === 'city_gate' ? '56,189,248' : '74,222,128', str: 0.88 });
-        } else if (st.kind === 'city_furniture_shop' || st.kind === 'city_market_stall' || st.kind === 'city_tool_shop' || st.kind === 'my_home_house') {
-          lights.push({ x: sx + 96, y: sy + 72, rad: 155, col: '254,240,138', str: 0.86 });
+        } else if (st.kind === 'city_furniture_shop' || st.kind === 'city_market_stall' || st.kind === 'city_tool_shop' || st.kind === 'city_gym' || st.kind === 'city_cafe' || st.kind === 'my_home_house') {
+          lights.push({ x: sx + (st.w || 6) * 16, y: sy + (st.h || 4) * 18, rad: 155, col: st.kind === 'city_gym' ? '56,189,248' : '254,240,138', str: 0.88 });
         } else if (st.kind === 'haunted_house') {
           lights.push({ x: sx + 80, y: sy + 72, rad: 115, col: '168,85,247', str: 0.85 });
         } else if (st.kind === 'swan_dock') {
@@ -12399,6 +12445,8 @@ function updateHUD() {
   else if (z.isCityZone) { epIcon = 'city'; epTxt = 'Thành Phố SGU'; }
   else if (z.isHomeGarden) { epIcon = 'home'; epTxt = (typeof isViewingOwnHome === 'function' && !isViewingOwnHome()) ? `Thăm: ${getActiveHomeOwnerName()}` : 'Vườn Nhà Tôi'; }
   else if (z.isHomeInterior) { epIcon = 'home'; epTxt = (typeof isViewingOwnHome === 'function' && !isViewingOwnHome()) ? `Nhà: ${getActiveHomeOwnerName()}` : 'Trong Nhà Tôi'; }
+  else if (z.isCafeRoom) { epIcon = 'shop'; epTxt = 'SGU Cà Phê'; }
+  else if (z.isGymRoom) { epIcon = 'bolt'; epTxt = 'Phòng Gym SGU'; }
   else if (z.isHauntedRoom) { epIcon = 'ghost'; epTxt = 'Nhà Ma 16-Bit'; }
   else if (z.isDiscoClubRoom) { epIcon = 'music'; epTxt = 'Bar Club'; }
   else if (z.isCinemaRoom) { epIcon = 'cinema'; epTxt = 'SGU Cinema'; }
@@ -12483,6 +12531,20 @@ function updateHUD() {
       <div>🪑 Chọn <strong>[🪑 Trang Trí]</strong> để đặt Nội/Ngoại thất, bấm <strong>🔄 Xoay (phím R)</strong> hoặc click lại món đã đặt để xoay 4 hướng!</div>
       <div>🚪 Đi vào cửa ngôi nhà phía Bắc để trang trí phòng riêng, hoặc đi cổng Nam ra <strong>🏙️ Thành Phố SGU</strong> bán lúa!</div>
     `;
+  } else if (z.isCafeRoom) {
+    ql.innerHTML = `
+      ${storyBox}
+      <div>☕ Nói chuyện với <strong>Barista Linh</strong> (hoặc chạm quầy pha chế) để gọi <strong>Cà Phê Sữa Đá / Trà Sữa / Matcha / Cold Brew</strong> miễn phí!</div>
+      <div>🪑 Bước lên các <strong>ghế gỗ cạnh bàn</strong> để tự động ngồi chill trò chuyện, hoặc chạm <strong>🎵 Máy hát Jukebox</strong> góc phải!</div>
+      <div>🚪 Bước xuống <strong>Thảm PHỐ</strong> phía dưới để quay lại <strong>🏙️ Thành Phố SGU</strong>.</div>
+    `;
+  } else if (z.isGymRoom) {
+    ql.innerHTML = `
+      ${storyBox}
+      <div>🏋️ Chạm trực tiếp (hoặc đứng cạnh bấm <strong>Space / A</strong>) các máy tập để chơi minigame nhận <strong>+XP &amp; +Xu</strong>:</div>
+      <div>• <strong>🏋️ Máy Đẩy Tạ (trái)</strong> • <strong>🚴 Máy Đạp Chân (giữa)</strong> • <strong>🏃 Máy Chạy Bộ (phải)</strong>!</div>
+      <div>🚪 Bước xuống <strong>Thảm PHỐ</strong> phía dưới để quay lại <strong>🏙️ Thành Phố SGU</strong>.</div>
+    `;
   } else if (z.isCinemaRoom) {
     ql.innerHTML = `
       ${storyBox}
@@ -12536,15 +12598,15 @@ function updateHUD() {
 
   const zjl = document.getElementById('zone-jump-list');
   zjl.innerHTML = '';
-  const freeRoamJumpIds = new Set([89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
+  const freeRoamJumpIds = new Set([87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
   const jumpZones = isNoBranchMode() ? getZones().filter(zn => freeRoamJumpIds.has(zn.id)) : getZones();
   jumpZones.forEach(zn => {
     const b = document.createElement('button');
     b.className = 'zj-btn' + (zn.id === save.zoneId ? ' active' : '');
     const locked = isNoBranchMode() ? false : (zn.isPetShopRoom ? (save.unlockedZone < 2) : (zn.isAuraShopRoom ? (save.unlockedZone < 3) : (zn.isMountShopRoom ? (save.unlockedZone < 4) : (!zn.isIndoor && !zn.isParkZone && !zn.isCityZone && !zn.isHomeGarden && zn.id > save.unlockedZone))));
     b.disabled = locked;
-    b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isPetShopRoom ? (locked ? '🔒 🐾 Pet Shop (Z2)' : '🐾 Pet Shop (Z2)') : (zn.isAuraShopRoom ? (locked ? '🔒 ✨ Hào Quang (Z3)' : '✨ Hào Quang (Z3)') : (zn.isMountShopRoom ? (locked ? '🔒 🛹 Tiệm Xe (Z4)' : '🛹 Tiệm Xe (Z4)') : (zn.isParkZone ? '🎡 Công Viên SGU Land' : (zn.isCityZone ? '🏙️ Thành Phố SGU' : (zn.isHomeGarden ? '🏡 Vườn Nhà Tôi' : (zn.isHomeInterior ? '🛋️ Trong Nhà Tôi' : (zn.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (zn.isDiscoClubRoom ? '🪩 SGU Bar Club' : (zn.isCinemaRoom ? '🎬 SGU Cinema' : (zn.isIndoor ? '🏠 Phòng KTX' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' '))))))))))));
-    b.addEventListener('click', () => { if (zn.id === 90 || zn.id === 91) window.visitingHome = null; closeModal('modal-questmap'); warpToZone(zn.id, zn.spawn.x, zn.spawn.y, (zn.isClassroom || zn.isPetShopRoom || zn.isAuraShopRoom || zn.isMountShopRoom || zn.isParkZone || zn.isCityZone || zn.isHomeGarden || zn.isHomeInterior || zn.isHauntedRoom || zn.isDiscoClubRoom || zn.isCinemaRoom) ? 'up' : (zn.isIndoor ? 'down' : 'right')); });
+    b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isPetShopRoom ? (locked ? '🔒 🐾 Pet Shop (Z2)' : '🐾 Pet Shop (Z2)') : (zn.isAuraShopRoom ? (locked ? '🔒 ✨ Hào Quang (Z3)' : '✨ Hào Quang (Z3)') : (zn.isMountShopRoom ? (locked ? '🔒 🛹 Tiệm Xe (Z4)' : '🛹 Tiệm Xe (Z4)') : (zn.isParkZone ? '🎡 Công Viên SGU Land' : (zn.isCityZone ? '🏙️ Thành Phố SGU' : (zn.isHomeGarden ? '🏡 Vườn Nhà Tôi' : (zn.isHomeInterior ? '🛋️ Trong Nhà Tôi' : (zn.isCafeRoom ? '☕ SGU Cà Phê' : (zn.isGymRoom ? '🏋️ Phòng Gym SGU' : (zn.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (zn.isDiscoClubRoom ? '🪩 SGU Bar Club' : (zn.isCinemaRoom ? '🎬 SGU Cinema' : (zn.isIndoor ? '🏠 Phòng KTX' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' '))))))))))))));
+    b.addEventListener('click', () => { if (zn.id === 90 || zn.id === 91) window.visitingHome = null; closeModal('modal-questmap'); warpToZone(zn.id, zn.spawn.x, zn.spawn.y, (zn.isClassroom || zn.isPetShopRoom || zn.isAuraShopRoom || zn.isMountShopRoom || zn.isParkZone || zn.isCityZone || zn.isHomeGarden || zn.isHomeInterior || zn.isCafeRoom || zn.isGymRoom || zn.isHauntedRoom || zn.isDiscoClubRoom || zn.isCinemaRoom) ? 'up' : (zn.isIndoor ? 'down' : 'right')); });
     zjl.appendChild(b);
   });
 
@@ -12855,6 +12917,8 @@ function isSolid(x, y) {
   else if (z.isDiscoClubRoom) { if (['W', 'S', 'J', 'B', 'C'].includes(ch)) return true; }
   else if (z.isCinemaRoom) { if (['W', 'S', 'K', 'P'].includes(ch)) return true; }
   else if (z.isHomeInterior) { if (['W', 'V'].includes(ch)) return true; if (typeof isHomeFurnitureSolidAt === 'function' && isHomeFurnitureSolidAt(z, x, y)) return true; }
+  else if (z.isCafeRoom) { if (['W', 'V', 'M', 'B', 'T', 'P', 'J'].includes(ch)) return true; }
+  else if (z.isGymRoom) { if (['W', 'M', 'D', 'G', 'K', 'T'].includes(ch)) return true; if (ch === 'R' && !(y === 10 && (x === 8 || x === 9))) return true; }
   else if (z.isIndoor) { if (['W', 'I', 'B', 'K', 'S', 'V', 'P'].includes(ch)) return true; }
   else {
     if (['#', '-', 'L', 'T'].includes(ch)) return true;
@@ -13000,6 +13064,41 @@ function interactIndoorTile(ch) {
     }
     return false;
   }
+  if (z.isCafeRoom) {
+    if (ch === 'B' || ch === 'M') {
+      if (typeof openCafeBaristaOrder === 'function') openCafeBaristaOrder();
+      return true;
+    }
+    if (ch === 'J') {
+      if (typeof playCafeJukebox === 'function') playCafeJukebox();
+      return true;
+    }
+    if (ch === 'T') {
+      if (typeof myEmote !== 'undefined') myEmote = { icon: '☕', text: 'Chill Cafe!', until: Date.now() + 4500 };
+      if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+      if (typeof showZoneToast === 'function') showZoneToast('☕ Hương cà phê rang xay thơm phức! Bước lên ghế gỗ bên cạnh để ngồi thưởng thức nhé!');
+      if (typeof broadcastMyState === 'function') broadcastMyState();
+      return true;
+    }
+    return false;
+  }
+  if (z.isGymRoom) {
+    if (ch === 'G') { if (typeof openGymWorkoutGame === 'function') openGymWorkoutGame('bench'); return true; }
+    if (ch === 'K') { if (typeof openGymWorkoutGame === 'function') openGymWorkoutGame('cycle'); return true; }
+    if (ch === 'T') { if (typeof openGymWorkoutGame === 'function') openGymWorkoutGame('treadmill'); return true; }
+    if (ch === 'D') {
+      if (typeof myEmote !== 'undefined') myEmote = { icon: '💧', text: 'Tiếp nước!', until: Date.now() + 4000 };
+      if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+      if (typeof showZoneToast === 'function') showZoneToast('💧 Uống ngụm nước mát lạnh nạp lại năng lượng tập tiếp nào!');
+      if (typeof broadcastMyState === 'function') broadcastMyState();
+      return true;
+    }
+    if (ch === 'R') {
+      if (typeof showZoneToast === 'function') showZoneToast('🏋️ Giá tạ tay 5kg–40kg! Qua máy Đẩy Tạ, Đạp Chân hoặc Chạy Bộ ở giữa phòng để bắt đầu tập nhé!');
+      return true;
+    }
+    return false;
+  }
   if (z.isClassroom) {
     if (ch === 'S') { showExamRulesBoard(); return true; }
     if (ch === 'D') { SFX.coin(); openInspector(); return true; }
@@ -13071,12 +13170,13 @@ function interactFront() {
       if (cityHomeGateSt) { window.visitingHome = null; warpToZone(90, 21, 7, 'left'); return; }
       const myHouseSt = z.structures.find(st => st.kind === 'my_home_house' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (myHouseSt) { warpToZone(91, 7, 10, 'up'); return; }
-      const cityShopSt = z.structures.find(st => ['city_furniture_shop', 'city_market_stall', 'city_tool_shop', 'city_cafe'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
+      const cityShopSt = z.structures.find(st => ['city_furniture_shop', 'city_market_stall', 'city_tool_shop', 'city_cafe', 'city_gym'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (cityShopSt) {
         if (cityShopSt.kind === 'city_furniture_shop' && typeof openCityFurnitureShop === 'function') openCityFurnitureShop('indoor');
         else if (cityShopSt.kind === 'city_market_stall' && typeof openCityMarketStall === 'function') openCityMarketStall();
         else if (cityShopSt.kind === 'city_tool_shop' && typeof openCityToolShop === 'function') openCityToolShop();
-        else if (cityShopSt.kind === 'city_cafe') showZoneToast('☕ Nhâm nhi ly cà phê phố SGU thơm phức!');
+        else if (cityShopSt.kind === 'city_cafe') warpToZone(88, 7, 9, 'up');
+        else if (cityShopSt.kind === 'city_gym') warpToZone(87, 8, 9, 'up');
         return;
       }
       const raidSt = z.structures.find(st => st.kind === 'raid_altar' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
@@ -13267,8 +13367,8 @@ cv.addEventListener('click', e => {
     }
   }
 
-  // Detect clicking on SGU City Shops, City Gates, or Personal Cottage!
-  const CITY_CLICK_KINDS = ['city_gate', 'city_home_gate', 'city_furniture_shop', 'city_market_stall', 'city_tool_shop', 'city_cafe', 'my_home_house'];
+  // Detect clicking on SGU City Shops, City Gates, Cafe, Gym, or Personal Cottage!
+  const CITY_CLICK_KINDS = ['city_gate', 'city_home_gate', 'city_furniture_shop', 'city_market_stall', 'city_tool_shop', 'city_cafe', 'city_gym', 'my_home_house'];
   const hitCitySt = z.structures && z.structures.find(st => CITY_CLICK_KINDS.includes(st.kind) && gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
   if (hitCitySt) {
     const tx = hitCitySt.doorX ?? (hitCitySt.x + Math.floor(hitCitySt.w / 2));
@@ -13280,7 +13380,8 @@ cv.addEventListener('click', e => {
       else if (hitCitySt.kind === 'city_furniture_shop' && typeof openCityFurnitureShop === 'function') openCityFurnitureShop('indoor');
       else if (hitCitySt.kind === 'city_market_stall' && typeof openCityMarketStall === 'function') openCityMarketStall();
       else if (hitCitySt.kind === 'city_tool_shop' && typeof openCityToolShop === 'function') openCityToolShop();
-      else if (hitCitySt.kind === 'city_cafe') showZoneToast('☕ Nhâm nhi ly cà phê phố SGU thơm phức!');
+      else if (hitCitySt.kind === 'city_cafe') warpToZone(88, 7, 9, 'up');
+      else if (hitCitySt.kind === 'city_gym') warpToZone(87, 8, 9, 'up');
     };
     addClickRipple(tx, ty, '#38bdf8');
     const cPath = findBfsPath(save.px, save.py, tx, ty, hitCitySt.kind === 'city_cafe');
@@ -13391,7 +13492,15 @@ cv.addEventListener('click', e => {
     }
     acceptAdj = true; col = '#facc15';
     onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
-  } else if (z.isIndoor && !z.isClassroom && !z.isPetShopRoom && !z.isAuraShopRoom && !z.isMountShopRoom && !z.isDiscoClubRoom && !z.isCinemaRoom && !z.isHauntedRoom && ['K', 'S', 'B', 'V'].includes(z.map[gy][gx])) {
+  } else if (z.isCafeRoom && ['B', 'M', 'J', 'T'].includes(z.map[gy][gx])) {
+    acceptAdj = true; col = '#f59e0b';
+    const ch = z.map[gy][gx];
+    onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
+  } else if (z.isGymRoom && ['G', 'K', 'T', 'D', 'R'].includes(z.map[gy][gx]) && !(z.map[gy][gx] === 'R' && gy === 10 && (gx === 8 || gx === 9))) {
+    acceptAdj = true; col = '#f97316';
+    const ch = z.map[gy][gx];
+    onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
+  } else if (z.isIndoor && !z.isClassroom && !z.isPetShopRoom && !z.isAuraShopRoom && !z.isMountShopRoom && !z.isDiscoClubRoom && !z.isCinemaRoom && !z.isHauntedRoom && !z.isCafeRoom && !z.isGymRoom && ['K', 'S', 'B', 'V'].includes(z.map[gy][gx])) {
     acceptAdj = true; col = '#facc15';
     const ch = z.map[gy][gx];
     onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
@@ -13600,6 +13709,7 @@ function talkToNpc(npc) {
   if (npc.isAuraShop) { if (typeof openAuraShopModal === 'function') openAuraShopModal(); return; }
   if (npc.isMountShop) { if (typeof openMountShopModal === 'function') openMountShopModal(); return; }
   if (npc.isClubDj) { if (typeof openParkMiniGame === 'function') openParkMiniGame('dance'); return; }
+  if (npc.isCafeBarista) { if (typeof openCafeBaristaOrder === 'function') openCafeBaristaOrder(); return; }
   if (npc.isClubBartender) {
     if (typeof myEmote !== 'undefined') myEmote = { icon: '🍹', text: 'Chill Bar!', until: Date.now() + 4500 };
     if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
@@ -13756,7 +13866,7 @@ function getMiniMapStaticCanvas(z, cols, rows, ms) {
   const cv = document.createElement('canvas');
   cv.width = cols * ms; cv.height = rows * ms;
   const g = cv.getContext('2d');
-  const indoorFloor = z.isHauntedRoom ? '#1e1b4b' : (z.isCinemaRoom ? '#312e81' : (z.isDiscoClubRoom ? '#3b0764' : '#334155'));
+  const indoorFloor = z.isHauntedRoom ? '#1e1b4b' : (z.isCinemaRoom ? '#312e81' : (z.isDiscoClubRoom ? '#3b0764' : (z.isCafeRoom ? '#92400e' : (z.isGymRoom ? '#1e293b' : '#334155'))));
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const ch = z.map[r][c];
     if (z.isIndoor) {
@@ -13851,6 +13961,10 @@ function drawWorld(dt60 = 1) {
     if (typeof drawCinemaInteriorRoom === 'function') drawCinemaInteriorRoom(ctx, z, cols, rows, ox, oy, tick);
   } else if (z.isHomeInterior) {
     if (typeof drawHomeInteriorRoom === 'function') drawHomeInteriorRoom(ctx, z, cols, rows, ox, oy, tick);
+  } else if (z.isCafeRoom) {
+    if (typeof drawCafeInteriorRoom === 'function') drawCafeInteriorRoom(ctx, z, cols, rows, ox, oy, tick);
+  } else if (z.isGymRoom) {
+    if (typeof drawGymInteriorRoom === 'function') drawGymInteriorRoom(ctx, z, cols, rows, ox, oy, tick);
   } else if (z.isClassroom) {
     const rx0 = -ox, ry0 = -oy, rw = cols * TILE, rh = rows * TILE;
     ctx.fillStyle = '#0f172a'; ctx.fillRect(rx0 - 8, ry0 - 8, rw + 16, rh + 16);
@@ -14242,7 +14356,8 @@ function drawWorld(dt60 = 1) {
         const heroOnHomeSeat = ((z.isHomeGarden || z.isHomeInterior) && !moveAnim.active && typeof isHeroOnHomeWalkableSeat === 'function')
           ? isHeroOnHomeWalkableSeat(z, save.px, save.py)
           : false;
-        const heroPoseNow = (ridePos || (heroOnCinemaSeat && !moveAnim.active) || heroOnHomeSeat) ? 'sit' : ((moveAnim.active || heroInBattle || heroMount) ? 'idle' : (heroOnDisco ? 'dance' : (typeof myPose !== 'undefined' ? myPose : 'idle')));
+        const heroOnCafeChair = (z.isCafeRoom && !moveAnim.active && z.map[save.py] && z.map[save.py][save.px] === 'H');
+        const heroPoseNow = (ridePos || (heroOnCinemaSeat && !moveAnim.active) || heroOnHomeSeat || heroOnCafeChair) ? 'sit' : ((moveAnim.active || heroInBattle || heroMount) ? 'idle' : (heroOnDisco ? 'dance' : (typeof myPose !== 'undefined' ? myPose : 'idle')));
         drawCharacterWithPose(ctx, getMyHeroFrames(), save.dir, frame, heroPoseNow, sx, sy + battleBob, tick);
       } else {
         ctx.drawImage(myFrame, sx - 4, sy - 18 + battleBob, 40, 48);
@@ -18400,7 +18515,7 @@ function followTargetToZone(rp, instantSilent = false) {
   const tz = getZones().find(z => z.id === rp.zoneId);
   if (!tz) return;
   const isFree = typeof isNoBranchMode === 'function' && isNoBranchMode();
-  const freeRoamLocked = isFree && ![89, 90, 91, 92, 93, 94, 95, 96, 97, 98].includes(tz.id);
+  const freeRoamLocked = isFree && ![87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98].includes(tz.id);
   const locked = freeRoamLocked || (!isFree && (tz.isPetShopRoom ? (save.unlockedZone < 2) : (tz.isAuraShopRoom ? (save.unlockedZone < 3) : (tz.isMountShopRoom ? (save.unlockedZone < 4) : (!tz.isIndoor && !tz.isParkZone && !tz.isCityZone && !tz.isHomeGarden && tz.id > save.unlockedZone)))));
   if (locked) {
     if (_lastFollowLockedWarnZone !== tz.id) {
@@ -18658,7 +18773,7 @@ function openPeerActionModal(rp) {
   const cObj = COURSES.find(x => x.slug === rp.courseSlug);
   const cTitle = peerIsFree ? '🌿 Không Nhánh (Tự Do)' : (cObj ? `📘 ${cObj.shortTitle}` : `📘 ${rp.courseSlug || 'SGU HRM'}`);
   const statusTxt = rp.status === 'boss' ? '⚔️ Đang đấu Boss' : (rp.status === 'wild' ? '🌿 Đang săn bụi cỏ' : (rp.status === 'code' ? '📚 Đang soi Code' : '🚶 Đang khám phá'));
-  const zLbl = rp.zoneId === 0 ? 'Phòng KTX' : (rp.zoneId === 89 ? '🏙️ TP SGU' : (rp.zoneId === 90 ? '🏡 Vườn Nhà' : (rp.zoneId === 91 ? '🛋️ Trong Nhà' : (rp.zoneId === 92 ? '🎬 Rạp Phim' : (rp.zoneId === 95 ? '🎡 SGU Land' : (rp.zoneId === 98 ? '🐾 Pet Shop' : (rp.zoneId === 97 ? '✨ Tiệm Hào Quang' : (rp.zoneId === 96 ? '🚗 Tiệm Xe' : `Zone ${rp.zoneId}`))))))));
+  const zLbl = rp.zoneId === 0 ? 'Phòng KTX' : (rp.zoneId === 87 ? '🏋️ Phòng Gym SGU' : (rp.zoneId === 88 ? '☕ SGU Cà Phê' : (rp.zoneId === 89 ? '🏙️ TP SGU' : (rp.zoneId === 90 ? '🏡 Vườn Nhà' : (rp.zoneId === 91 ? '🛋️ Trong Nhà' : (rp.zoneId === 92 ? '🎬 Rạp Phim' : (rp.zoneId === 95 ? '🎡 SGU Land' : (rp.zoneId === 98 ? '🐾 Pet Shop' : (rp.zoneId === 97 ? '✨ Tiệm Hào Quang' : (rp.zoneId === 96 ? '🚗 Tiệm Xe' : `Zone ${rp.zoneId}`))))))))));
   const titleDef = (typeof getTitleDef === 'function' && rp.activeTitle) ? getTitleDef(rp.activeTitle) : null;
   let avUrl = '';
   try { avUrl = getFramesForAvatar(rp.avatarCfg, rp.preset).down[0].toDataURL(); } catch {}
@@ -19621,6 +19736,11 @@ function getZoneShortLabelForPing(zoneId) {
   if (zoneId === 97) return 'Tiệm Hào Quang (Z3)';
   if (zoneId === 96) return 'Tiệm Phương Tiện (Z4)';
   if (zoneId === 95) return '🎡 Công Viên SGU Land';
+  if (zoneId === 89) return '🏙️ Thành Phố SGU';
+  if (zoneId === 88) return '☕ SGU Cà Phê';
+  if (zoneId === 87) return '🏋️ Phòng Gym SGU';
+  if (zoneId === 90) return '🏡 Vườn Nhà Tôi';
+  if (zoneId === 91) return '🛋️ Trong Nhà Tôi';
   return `Zone ${zoneId}`;
 }
 
@@ -33897,7 +34017,7 @@ function buildSguCityMap() {
   // Central City Plaza around fountain (x=16..27, y=11..21)
   fill(16, 11, 27, 21, '=');
   // Shopping promenade North (y=8..9) & South (y=23..24)
-  fill(3, 8, 37, 9, '=');
+  fill(3, 8, 39, 9, '=');
   fill(4, 23, 38, 24, '=');
 
   // Decorative flowers & street lamps along boulevards
@@ -33955,6 +34075,7 @@ const SGU_CITY_ZONE_TEMPLATE = {
     { kind: 'city_furniture_shop', x: 4,  y: 3,  w: 6, h: 4, doorX: 7,  doorY: 6 },
     { kind: 'city_market_stall',   x: 12, y: 3,  w: 6, h: 4, doorX: 15, doorY: 6 },
     { kind: 'city_tool_shop',      x: 26, y: 3,  w: 6, h: 4, doorX: 29, doorY: 6 },
+    { kind: 'city_gym',            x: 34, y: 3,  w: 6, h: 4, doorX: 37, doorY: 6 },
     { kind: 'fountain',            x: 21, y: 15, w: 2, h: 2 },
     { kind: 'bench',               x: 17, y: 13, w: 2, h: 1, walkable: true },
     { kind: 'bench',               x: 25, y: 13, w: 2, h: 1, walkable: true },
@@ -33965,7 +34086,7 @@ const SGU_CITY_ZONE_TEMPLATE = {
     { kind: 'shop_pet',            x: 5,  y: 19, w: 4, h: 4, doorX: 7,  doorY: 22 },
     { kind: 'shop_aura',           x: 10, y: 20, w: 4, h: 3, doorX: 12, doorY: 22 },
     { kind: 'shop_mount',          x: 30, y: 20, w: 4, h: 3, doorX: 32, doorY: 22 },
-    { kind: 'city_cafe',           x: 9,  y: 25, w: 5, h: 3 },
+    { kind: 'city_cafe',           x: 9,  y: 25, w: 5, h: 3, doorX: 11, doorY: 27 },
     { kind: 'vending',             x: 30, y: 25, w: 1, h: 2 }
   ],
   warps: [
@@ -33979,7 +34100,9 @@ const SGU_CITY_ZONE_TEMPLATE = {
     { x: 5,  y: 14, toZone: 90, toX: 21, toY: 7,  toDir: 'left',  label: 'Về Khu Vườn Nhà Tôi' },
     { x: 7,  y: 22, toZone: 98, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Pet Shop SGU' },
     { x: 12, y: 22, toZone: 97, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Tiệm Hào Quang' },
-    { x: 32, y: 22, toZone: 96, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Tiệm Phương Tiện' }
+    { x: 32, y: 22, toZone: 96, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Tiệm Phương Tiện' },
+    { x: 11, y: 27, toZone: 88, toX: 7,  toY: 9,  toDir: 'up',    label: 'Vào Tiệm SGU Cà Phê' },
+    { x: 37, y: 6,  toZone: 87, toX: 8,  toY: 9,  toDir: 'up',    label: 'Vào Phòng Gym SGU' }
   ],
   npcs: [
     {
@@ -34082,6 +34205,94 @@ const SGU_HOME_INTERIOR_TEMPLATE = {
   story: {
     chapter: '🛋️ Phòng Riêng Của Tôi',
     crisis: 'Bấm nút [🪑 Trang Trí] để đặt và xoay 4 hướng các món nội thất mua từ Thành Phố SGU!',
+    whyWild: '', whyBoss: ''
+  }
+};
+
+// ZONE 88: ☕ SGU CÀ PHÊ PHỐ (COZY INTERACTIVE 16-BIT COFFEE SHOP!)
+const SGU_CAFE_ROOM_TEMPLATE = {
+  id: 88,
+  code: 'SGU CAFE',
+  name: '☕ Tiệm SGU Cà Phê • Chill & Gặp Gỡ',
+  badgeName: '☕ SGU Cà Phê',
+  isIndoor: true,
+  isCafeRoom: true,
+  biome: 'indoor',
+  particle: 'none',
+  spawn: { x: 7, y: 9 },
+  map: [
+    'WWWWWWWWWWWWWWWW',
+    'WW.VV.MMMM.VV.WW',
+    'WP.BBBBBBBBBB.JW',
+    'W..............W',
+    'W..HTH....HTH..W',
+    'W..............W',
+    'W..HTH....HTH..W',
+    'W..............W',
+    'W..HTH....HTH..W',
+    'W..............W',
+    'WP.....RR.....PW',
+    'WWWWWWWEEWWWWWWW'
+  ],
+  warps: [
+    { x: 7, y: 11, toZone: 89, toX: 11, toY: 24, toDir: 'up', label: 'Ra Thành Phố SGU' },
+    { x: 8, y: 11, toZone: 89, toX: 11, toY: 24, toDir: 'up', label: 'Ra Thành Phố SGU' }
+  ],
+  npcs: [
+    {
+      id: 'npc_cafe_barista', name: 'Barista Linh', x: 7, y: 3, isCafeBarista: true,
+      spriteCfg: { hair: '#78350f', skin: '#fde0c4', coat: '#15803d', trim: '#fef08a', pants: '#1e293b', hat: 'cap', glasses: 'none' },
+      intro: 'Chào mừng tới SGU Cà Phê Phố! Ngồi vào bàn gỗ thưởng thức ly cà phê sữa đá, trà sữa hay bấm máy hát Jukebox góc phải để chill cùng bạn bè nhé!'
+    }
+  ],
+  structures: [],
+  story: {
+    chapter: '☕ Tiệm SGU Cà Phê Phố',
+    crisis: 'Gọi đồ uống với Barista Linh, ngồi ghế gỗ trò chuyện cùng bạn bè hoặc bật máy hát Lo-Fi!',
+    whyWild: '', whyBoss: ''
+  }
+};
+
+// ZONE 87: 🏋️ PHÒNG TẬP GYM SGU (INTERACTIVE WORKOUT MACHINES: BENCH PRESS, LEG CYCLE, TREADMILL!)
+const SGU_GYM_ROOM_TEMPLATE = {
+  id: 87,
+  code: 'SGU GYM',
+  name: '🏋️ Phòng Tập Gym SGU • Fitness 16-Bit',
+  badgeName: '🏋️ Phòng Gym SGU',
+  isIndoor: true,
+  isGymRoom: true,
+  biome: 'indoor',
+  particle: 'none',
+  spawn: { x: 8, y: 9 },
+  map: [
+    'WWWWWWWWWWWWWWWWWW',
+    'WW.MMMMMMMMMMMM.WW',
+    'WR..............DW',
+    'W..G..G..K..K..T.W',
+    'W................W',
+    'W................W',
+    'W..G..G..K..K..T.W',
+    'W................W',
+    'W................W',
+    'W................W',
+    'WR......RR......DW',
+    'WWWWWWWWEEWWWWWWWW'
+  ],
+  warps: [
+    { x: 8, y: 11, toZone: 89, toX: 37, toY: 7, toDir: 'down', label: 'Ra Thành Phố SGU' },
+    { x: 9, y: 11, toZone: 89, toX: 37, toY: 7, toDir: 'down', label: 'Ra Thành Phố SGU' }
+  ],
+  npcs: [
+    {
+      id: 'npc_gym_coach', name: 'HLV Thể Hình Hùng', x: 14, y: 9, isGymCoach: true,
+      spriteCfg: { hair: '#0f172a', skin: '#fdba74', coat: '#ef4444', trim: '#facc15', pants: '#1e293b', hat: 'none', glasses: 'none' },
+      intro: 'HÊ LÔ ĐỒNG MÔN!! Muốn vai rộng, chân khỏe, chạy bền? Lại gần các máy tập bấm [Space / A] hoặc chạm trực tiếp vào: 🏋️ Máy Đẩy Tạ (bên trái), 🚴 Máy Đạp Chân (ở giữa), 🏃 Máy Chạy Bộ (bên phải) — tập xong đều nhận +XP & +Xu thưởng!'
+    }
+  ],
+  structures: [],
+  story: {
+    chapter: '🏋️ Phòng Tập Gym SGU',
+    crisis: 'Thử sức với 3 dàn máy tập 16-bit: Đẩy Tạ (Bench Press), Đạp Chân (Leg Cycle) và Máy Chạy Bộ (Treadmill) để rèn thể lực nhận Xu & XP!',
     whyWild: '', whyBoss: ''
   }
 };
@@ -34427,6 +34638,735 @@ function drawHomeInteriorRoom(ctx, z, cols, rows, ox, oy, tickNow) {
   }
   drawHomeActionPreview(ctx, z, ox, oy, tickNow, TILE);
 }
+
+// =========================================================================
+// 4B. ☕ TIỆM SGU CÀ PHÊ PHỐ (ZONE 88) & 🏋️ PHÒNG TẬP GYM SGU (ZONE 87)
+// =========================================================================
+function drawCafeInteriorRoom(ctx, z, cols, rows, ox, oy, tickNow) {
+  const TILE = 32;
+  const O = '#020617';
+  ctx.fillStyle = '#1c120d';
+  ctx.fillRect(0, 0, 768, 480);
+
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
+    // Warm roasted-oak café floor planks
+    ctx.fillStyle = ((r + c) % 2 === 0) ? '#b68052' : '#a87144';
+    ctx.fillRect(sx, sy, TILE, TILE);
+    ctx.fillStyle = 'rgba(69, 26, 3, 0.22)';
+    ctx.fillRect(sx, sy + TILE - 1, TILE, 1);
+    ctx.fillRect(sx + ((r % 2) * 16), sy, 1, TILE);
+
+    if (ch === 'W') {
+      ctx.fillStyle = '#3b1d0c'; ctx.fillRect(sx, sy, TILE, TILE);
+      ctx.fillStyle = '#7c2d12'; ctx.fillRect(sx + 1, sy + 2, TILE - 2, 16);
+      ctx.fillStyle = '#9a3412'; ctx.fillRect(sx + 3, sy + 4, 11, 5); ctx.fillRect(sx + 17, sy + 11, 11, 5);
+      ctx.fillStyle = '#fef3c7'; ctx.fillRect(sx + 1, sy + 18, TILE - 2, 9);
+      ctx.fillStyle = '#451a03'; ctx.fillRect(sx, sy + 27, TILE, 5);
+    } else if (ch === 'V') {
+      // Cozy sunlit café window
+      ctx.fillStyle = '#451a03'; ctx.fillRect(sx, sy, TILE, TILE);
+      ctx.fillStyle = '#fde68a'; ctx.fillRect(sx + 3, sy + 3, TILE - 6, TILE - 8);
+      ctx.fillStyle = '#7dd3fc'; ctx.fillRect(sx + 5, sy + 5, TILE - 10, TILE - 12);
+      ctx.fillStyle = '#bae6fd'; ctx.fillRect(sx + 7, sy + 7, 7, 7);
+      ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 15, sy + 5, 2, TILE - 12); ctx.fillRect(sx + 5, sy + 14, TILE - 10, 2);
+    } else if (ch === 'M') {
+      // Chalkboard coffee menu on north wall
+      ctx.fillStyle = '#451a03'; ctx.fillRect(sx, sy, TILE, TILE);
+      ctx.fillStyle = '#14532d'; ctx.fillRect(sx + 1, sy + 4, TILE - 2, 22);
+      ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 4, sy + 9, TILE - 8, 2);
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(sx + 4, sy + 14, TILE - 12, 2);
+      ctx.fillStyle = '#86efac'; ctx.fillRect(sx + 4, sy + 19, TILE - 10, 2);
+    } else if (ch === 'B') {
+      // Espresso Bar Counter
+      ctx.fillStyle = O; ctx.fillRect(sx, sy + 2, TILE, TILE - 4);
+      ctx.fillStyle = '#78350f'; ctx.fillRect(sx, sy + 10, TILE, TILE - 12);
+      ctx.fillStyle = '#fde68a'; ctx.fillRect(sx, sy + 4, TILE, 7);
+      ctx.fillStyle = '#d97706'; ctx.fillRect(sx + 2, sy + 14, TILE - 4, 12);
+      // Espresso machine & pastry dome accents
+      if (c === 5 || c === 6) {
+        ctx.fillStyle = '#334155'; ctx.fillRect(sx + 6, sy - 2, 20, 11);
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(sx + 8, sy, 16, 4);
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(sx + 20, sy + 5, 3, 2);
+      } else if (c === 9 || c === 10) {
+        ctx.fillStyle = '#e0f2fe'; ctx.fillRect(sx + 7, sy + 1, 18, 8);
+        ctx.fillStyle = '#f59e0b'; ctx.fillRect(sx + 10, sy + 5, 5, 3);
+        ctx.fillStyle = '#ec4899'; ctx.fillRect(sx + 17, sy + 5, 5, 3);
+      } else if (c === 4 || c === 11) {
+        ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 11, sy + 3, 8, 6);
+        ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 12, sy + 4, 6, 2);
+      }
+    } else if (ch === 'H') {
+      // Walkable cozy wooden cafe chair (hero auto-sits here!)
+      ctx.fillStyle = O; ctx.fillRect(sx + 6, sy + 7, 20, 20);
+      ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 8, sy + 9, 16, 16);
+      ctx.fillStyle = '#b45309'; ctx.fillRect(sx + 9, sy + 11, 14, 11);
+      ctx.fillStyle = '#fef3c7'; ctx.fillRect(sx + 10, sy + 13, 12, 8);
+    } else if (ch === 'T') {
+      // Café table with steaming coffee cup!
+      ctx.fillStyle = O; ctx.fillRect(sx + 2, sy + 4, 28, 24);
+      ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 4, sy + 6, 24, 20);
+      ctx.fillStyle = '#d97706'; ctx.fillRect(sx + 5, sy + 7, 22, 14);
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 12, sy + 10, 7, 6);
+      ctx.fillStyle = '#451a03'; ctx.fillRect(sx + 13, sy + 11, 5, 2);
+      const stm = Math.round(Math.sin(tickNow * 0.14 + c + r) * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.fillRect(sx + 14 + stm, sy + 5, 2, 3);
+    } else if (ch === 'P') {
+      // Potted cafe plant
+      ctx.fillStyle = O; ctx.fillRect(sx + 8, sy + 16, 16, 14);
+      ctx.fillStyle = '#b45309'; ctx.fillRect(sx + 10, sy + 18, 12, 10);
+      ctx.fillStyle = '#15803d'; ctx.fillRect(sx + 5, sy + 5, 22, 14);
+      ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 8, sy + 7, 7, 7); ctx.fillRect(sx + 18, sy + 9, 6, 5);
+    } else if (ch === 'J') {
+      // Retro glowing Lo-Fi Jukebox!
+      const glow = (Math.floor(tickNow / 14) % 2 === 0) ? '#38bdf8' : '#f472b6';
+      ctx.fillStyle = O; ctx.fillRect(sx + 3, sy + 1, 26, 30);
+      ctx.fillStyle = '#7c2d12'; ctx.fillRect(sx + 5, sy + 3, 22, 26);
+      ctx.fillStyle = glow; ctx.fillRect(sx + 7, sy + 5, 18, 10);
+      ctx.fillStyle = '#fef08a'; ctx.fillRect(sx + 9, sy + 17, 14, 9);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 11, sy + 19, 10, 2); ctx.fillRect(sx + 11, sy + 23, 10, 2);
+      const ny = Math.round(Math.sin(tickNow * 0.16) * 3);
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px Consolas'; ctx.textAlign = 'center';
+      ctx.fillText('♪', sx + 16, sy - 2 + ny);
+    } else if (ch === 'R') {
+      ctx.fillStyle = '#991b1b'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 8);
+      ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(sx + 4, sy + 6, TILE - 8, TILE - 12);
+    } else if (ch === 'E') {
+      ctx.fillStyle = '#15803d'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 6);
+      ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 4, sy + 6, TILE - 8, TILE - 10);
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9.5px Consolas'; ctx.textAlign = 'center';
+      ctx.fillText('PHỐ', sx + 16, sy + 20);
+    }
+  }
+
+  // Hanging warm café lights along north ceiling
+  for (let i = 0; i < 5; i++) {
+    const lx = (2.5 + i * 2.8) * TILE - ox, ly = 1.15 * TILE - oy;
+    ctx.fillStyle = '#fef08a';
+    ctx.fillRect(Math.round(lx) - 3, Math.round(ly), 6, 5);
+  }
+  if (typeof drawNameplate === 'function') {
+    drawNameplate(8 * TILE - ox, 1 * TILE - oy + 11, '☕ SGU CÀ PHÊ PHỐ • CHILL & LO-FI', 'rgba(120,53,15,0.94)', '#fef08a');
+    drawNameplate(14.5 * TILE - ox, 2 * TILE - oy - 4, '🎵 Lo-Fi', 'rgba(30,41,59,0.9)', '#38bdf8');
+    drawNameplate(8 * TILE - ox, 11 * TILE - oy - 4, '🚪 Ra TP SGU', 'rgba(21,128,61,0.92)', '#fef08a');
+  }
+}
+
+function drawGymInteriorRoom(ctx, z, cols, rows, ox, oy, tickNow) {
+  const TILE = 32;
+  const O = '#020617';
+  ctx.fillStyle = '#090d16';
+  ctx.fillRect(0, 0, 768, 480);
+
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
+    // Athletic rubber gym floor tiles
+    ctx.fillStyle = ((r + c) % 2 === 0) ? '#1e293b' : '#263348';
+    ctx.fillRect(sx, sy, TILE, TILE);
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.08)';
+    if ((r * 3 + c * 5) % 4 === 0) ctx.fillRect(sx + 6, sy + 6, 3, 3);
+    if ((r * 7 + c * 2) % 5 === 0) ctx.fillRect(sx + 20, sy + 18, 2, 2);
+    // Subtle zone divider stripe between Bench / Cycle / Treadmill lanes
+    if ((c === 8 || c === 14) && r >= 2 && r <= 9) {
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.28)';
+      ctx.fillRect(sx, sy, 2, TILE);
+    }
+
+    if (ch === 'W') {
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx, sy, TILE, TILE);
+      ctx.fillStyle = '#334155'; ctx.fillRect(sx + 1, sy + 2, TILE - 2, TILE - 8);
+      ctx.fillStyle = '#f97316'; ctx.fillRect(sx, sy + TILE - 6, TILE, 3);
+      ctx.fillStyle = '#020617'; ctx.fillRect(sx, sy + TILE - 3, TILE, 3);
+    } else if (ch === 'M') {
+      // Full-wall gym mirror
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx, sy, TILE, TILE);
+      ctx.fillStyle = '#64748b'; ctx.fillRect(sx, sy + 2, TILE, TILE - 6);
+      ctx.fillStyle = '#bae6fd'; ctx.fillRect(sx + 1, sy + 4, TILE - 2, TILE - 10);
+      ctx.fillStyle = '#e0f2fe'; ctx.fillRect(sx + 4, sy + 6, 8, TILE - 16);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx, sy + TILE - 4, TILE, 3);
+    } else if (ch === 'R') {
+      if (r === 10 && (c === 8 || c === 9)) {
+        // Entrance red rug
+        ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 8);
+        ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(sx + 4, sy + 6, TILE - 8, TILE - 12);
+      } else {
+        // Dumbbell rack on left wall
+        ctx.fillStyle = O; ctx.fillRect(sx + 3, sy + 3, 26, 26);
+        ctx.fillStyle = '#334155'; ctx.fillRect(sx + 5, sy + 5, 22, 22);
+        [9, 17, 23].forEach(dy => {
+          ctx.fillStyle = '#94a3b8'; ctx.fillRect(sx + 7, sy + dy, 18, 3);
+          ctx.fillStyle = '#ef4444'; ctx.fillRect(sx + 6, sy + dy - 1, 4, 5); ctx.fillRect(sx + 22, sy + dy - 1, 4, 5);
+        });
+      }
+    } else if (ch === 'D') {
+      // Cold water cooler dispenser
+      ctx.fillStyle = O; ctx.fillRect(sx + 6, sy + 2, 20, 28);
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 8, sy + 12, 16, 16);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 9, sy + 4, 14, 9);
+      ctx.fillStyle = '#bae6fd'; ctx.fillRect(sx + 11, sy + 5, 4, 5);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(sx + 11, sy + 16, 4, 3);
+      ctx.fillStyle = '#2563eb'; ctx.fillRect(sx + 17, sy + 16, 4, 3);
+    } else if (ch === 'G') {
+      // 🏋️ BENCH PRESS MACHINE (Đẩy Tạ)
+      ctx.fillStyle = 'rgba(239,68,68,0.18)'; ctx.fillRect(sx - 2, sy - 2, TILE + 4, TILE + 4);
+      ctx.fillStyle = O; ctx.fillRect(sx + 8, sy + 3, 16, 27);
+      ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 10, sy + 5, 12, 23); // red padded bench
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(sx + 11, sy + 6, 10, 8);
+      // Chrome upright stands & barbell across top!
+      const liftY = Math.round(Math.sin(tickNow * 0.1 + c) * 1.5);
+      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(sx + 2, sy + 8 + liftY, 28, 3); // steel bar
+      ctx.fillStyle = O; ctx.fillRect(sx, sy + 4 + liftY, 6, 11); ctx.fillRect(sx + 26, sy + 4 + liftY, 6, 11);
+      ctx.fillStyle = '#f97316'; ctx.fillRect(sx + 1, sy + 5 + liftY, 4, 9); ctx.fillRect(sx + 27, sy + 5 + liftY, 4, 9);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 5, sy + 6 + liftY, 2, 7); ctx.fillRect(sx + 25, sy + 6 + liftY, 2, 7);
+    } else if (ch === 'K') {
+      // 🚴 LEG CYCLE / STATIONARY BIKE (Đạp Chân)
+      ctx.fillStyle = 'rgba(56,189,248,0.18)'; ctx.fillRect(sx - 2, sy - 2, TILE + 4, TILE + 4);
+      ctx.fillStyle = O; ctx.fillRect(sx + 5, sy + 4, 22, 25);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 7, sy + 23, 18, 4); // base bar
+      ctx.fillStyle = '#0284c7'; ctx.fillRect(sx + 16, sy + 8, 9, 14); // flywheel casing
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 18, sy + 10, 5, 10);
+      // Spinning pedal gleam
+      const sp = (Math.floor(tickNow / 8) % 2 === 0);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 19, sp ? sy + 11 : sy + 16, 3, 3);
+      // Saddle + handlebar + LED screen
+      ctx.fillStyle = '#f43f5e'; ctx.fillRect(sx + 7, sy + 13, 8, 4);
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(sx + 10, sy + 17, 3, 6);
+      ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 17, sy + 4, 7, 4);
+    } else if (ch === 'T') {
+      // 🏃 TREADMILL (Máy Chạy Bộ)
+      ctx.fillStyle = 'rgba(74,222,128,0.18)'; ctx.fillRect(sx - 2, sy - 2, TILE + 4, TILE + 4);
+      ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 2, 24, 28);
+      ctx.fillStyle = '#475569'; ctx.fillRect(sx + 6, sy + 4, 20, 7); // front LED console
+      ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 9, sy + 5, 14, 4); // live screen
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 8, sy + 11, 16, 17); // moving belt
+      const beltOff = Math.floor(tickNow / 4) % 6;
+      ctx.fillStyle = '#334155';
+      for (let by = 12 + beltOff; by < 27; by += 6) ctx.fillRect(sx + 9, sy + by, 14, 2);
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(sx + 6, sy + 11, 2, 12); ctx.fillRect(sx + 24, sy + 11, 2, 12);
+    } else if (ch === 'E') {
+      ctx.fillStyle = '#15803d'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 6);
+      ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 4, sy + 6, TILE - 8, TILE - 10);
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9.5px Consolas'; ctx.textAlign = 'center';
+      ctx.fillText('PHỐ', sx + 16, sy + 20);
+    }
+  }
+
+  if (typeof drawNameplate === 'function') {
+    drawNameplate(9 * TILE - ox, 1 * TILE - oy + 11, '🏋️ PHÒNG TẬP GYM SGU • FITNESS 16-BIT', 'rgba(15,23,42,0.95)', '#facc15');
+    drawNameplate(5 * TILE - ox, 3 * TILE - oy - 5, '🏋️ ĐẨY TẠ', 'rgba(185,28,28,0.92)', '#fef08a');
+    drawNameplate(11 * TILE - ox, 3 * TILE - oy - 5, '🚴 ĐẠP CHÂN', 'rgba(2,132,199,0.92)', '#fef08a');
+    drawNameplate(15.5 * TILE - ox, 3 * TILE - oy - 5, '🏃 CHẠY BỘ', 'rgba(21,128,61,0.92)', '#fef08a');
+    drawNameplate(9 * TILE - ox, 11 * TILE - oy - 4, '🚪 Ra TP SGU', 'rgba(21,128,61,0.92)', '#fef08a');
+  }
+}
+
+// =========================================================================
+// 4C. ☕ BARISTA MENU + LO-FI JUKEBOX (ZONE 88)
+// =========================================================================
+const SGU_CAFE_DRINKS = [
+  { id: 'bacxiu',   icon: '☕', name: 'Cà Phê Sữa Đá SGU',  emote: '☕ Phê quá!',     toast: '☕ Barista Linh pha tặng bạn ly Cà Phê Sữa Đá đậm vị Sài Gòn!' },
+  { id: 'trasua',   icon: '🧋', name: 'Trà Sữa Trân Châu',  emote: '🧋 Ngon đỉnh!',   toast: '🧋 Bạn nhận ly Trà Sữa Trân Châu Đường Đen full topping!' },
+  { id: 'matcha',   icon: '🍵', name: 'Matcha Latte Kem',   emote: '🍵 Chill xanh!',  toast: '🍵 Thưởng thức Matcha Latte mát lạnh thơm lừng!' },
+  { id: 'coldbrew', icon: '🧊', name: 'Cold Brew Cam Sả',   emote: '🧊 Tỉnh táo!',    toast: '🧊 Nhâm nhi Cold Brew Cam Sả cực sảng khoái!' }
+];
+
+window.orderCafeDrink = function (drinkId) {
+  const d = SGU_CAFE_DRINKS.find(x => x.id === drinkId) || SGU_CAFE_DRINKS[0];
+  if (typeof closeModal === 'function') closeModal('modal-city-shop');
+  if (typeof myEmote !== 'undefined') myEmote = { icon: d.icon, text: d.emote, until: Date.now() + 6000 };
+  if (typeof myPose !== 'undefined') myPose = 'sip';
+  if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+  if (typeof showZoneToast === 'function') showZoneToast(d.toast + ' (Ngồi xuống ghế gỗ chill thôi!)');
+  if (typeof trackDailyProgress === 'function') trackDailyProgress('social', 1);
+  if (typeof broadcastMyState === 'function') broadcastMyState();
+};
+
+window.openCafeBaristaOrder = function () {
+  const titleEl = document.getElementById('city-shop-title');
+  const bodyEl = document.getElementById('city-shop-body');
+  if (!bodyEl) return;
+  if (titleEl) titleEl.textContent = '☕ QUẦY BARISTA LINH • SGU CÀ PHÊ PHỐ';
+  bodyEl.innerHTML = `
+    <div style="font-size:0.8rem;color:#fde68a;margin-bottom:10px;line-height:1.45;">
+      Chào mừng tới <strong>SGU Cà Phê Phố</strong>! Đồ uống dành cho sinh viên SGU hôm nay đều <strong>MIỄN PHÍ 100%</strong> — chọn món yêu thích rồi ra bàn gỗ ngồi chill cùng bạn bè nhé!
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;">
+      ${SGU_CAFE_DRINKS.map(d => `
+        <div style="background:#1c1917;border:2.5px solid #d97706;padding:10px;display:flex;flex-direction:column;gap:6px;">
+          <div style="font-size:0.95rem;font-weight:900;color:#fef08a;">${d.icon} ${esc(d.name)}</div>
+          <div style="font-size:0.72rem;color:#fed7aa;">Tặng biểu cảm ${d.emote} + tư thế thưởng thức cà phê!</div>
+          <button type="button" class="arc-px-btn start sm" onclick="orderCafeDrink('${d.id}')">☕ Gọi Món (Miễn Phí)</button>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  if (typeof SFX !== 'undefined' && SFX.talk) SFX.talk();
+  if (typeof openModal === 'function') openModal('modal-city-shop');
+};
+
+window.playCafeJukebox = function () {
+  if (typeof myEmote !== 'undefined') myEmote = { icon: '🎵', text: 'Lo-Fi Chill!', until: Date.now() + 5500 };
+  if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      const ac = new AC();
+      [261.6, 329.6, 392.0, 493.9, 587.3].forEach((freq, idx) => {
+        const osc = ac.createOscillator(), g = ac.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        const t0 = ac.currentTime + idx * 0.14;
+        g.gain.setValueAtTime(0.001, t0);
+        g.gain.exponentialRampToValueAtTime(0.08, t0 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.35);
+        osc.connect(g); g.connect(ac.destination);
+        osc.start(t0); osc.stop(t0 + 0.38);
+      });
+      setTimeout(() => { try { ac.close(); } catch (_) {} }, 1400);
+    }
+  } catch (_) {}
+  if (typeof showZoneToast === 'function') showZoneToast('🎵 Máy hát Lo-Fi SGU vang lên giai điệu Acoustic cực chill!');
+  if (typeof broadcastMyState === 'function') broadcastMyState();
+};
+
+// =========================================================================
+// 4D. 🏋️ 3 PLAYABLE 16-BIT GYM WORKOUT MINIGAMES (BENCH PRESS, LEG CYCLE, TREADMILL)
+// =========================================================================
+window.openGymWorkoutGame = function (kind) {
+  if (typeof closeParkMiniGame === 'function') closeParkMiniGame();
+  if (typeof ensureSaveParkRecords === 'function') ensureSaveParkRecords();
+  if (typeof save !== 'undefined' && save) {
+    if (!save.parkRecords) save.parkRecords = {};
+  }
+  const gameKey = 'gym_' + kind;
+  if (typeof _activeParkGame !== 'undefined') _activeParkGame = gameKey;
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  if (typeof openModal === 'function') openModal('modal-park-game');
+
+  const meta = {
+    bench: {
+      title: '🏋️ MÁY ĐẨY TẠ (BENCH PRESS) • GYM SGU',
+      badge: 'ĐẨY TẠ',
+      accent: '#ef4444',
+      unit: 'REPS',
+      hint: 'Nhấn liên tục [Space / Enter] hoặc nút [💪 ĐẨY TẠ] để đẩy thanh tạ lên đỉnh! Càng đẩy nhiều tạ càng nặng (40kg → 140kg)!'
+    },
+    cycle: {
+      title: '🚴 MÁY ĐẠP CHÂN (LEG CYCLE) • GYM SGU',
+      badge: 'ĐẠP CHÂN',
+      accent: '#38bdf8',
+      unit: 'VÒNG',
+      hint: 'Luân phiên nhấn [A / ←] (Chân Trái) và [D / →] (Chân Phải) hoặc chạm 2 nút bên dưới để bứt tốc vòng đạp!'
+    },
+    treadmill: {
+      title: '🏃 MÁY CHẠY BỘ (TREADMILL) • GYM SGU',
+      badge: 'CHẠY BỘ',
+      accent: '#4ade80',
+      unit: 'MÉT',
+      hint: 'Nhấn [Space / ↑] hoặc nút [🏃 NHẢY / BỨT TỐC] để nhảy qua tạ lăn & giữ nhịp chạy trên băng chuyền!'
+    }
+  }[kind] || null;
+  if (!meta) return;
+
+  const titleEl = document.getElementById('park-game-title');
+  const bodyEl = document.getElementById('park-game-body');
+  if (titleEl) titleEl.textContent = meta.title;
+  if (!bodyEl) return;
+
+  const hiScore = (save && save.parkRecords && save.parkRecords[gameKey]) ? save.parkRecords[gameKey] : 0;
+
+  bodyEl.innerHTML = `
+    <div class="arc-cabinet">
+      <div class="arc-hud-bar">
+        <div class="arc-hud-item"><span class="lbl">${meta.badge}</span><span class="val" id="gym-score">0 ${meta.unit}</span></div>
+        <div class="arc-hud-item"><span class="lbl" id="gym-sub-lbl">${kind === 'bench' ? 'MỨC TẠ' : (kind === 'cycle' ? 'TỐC ĐỘ' : 'TỐC ĐỘ')}</span><span class="val" id="gym-sub-val">${kind === 'bench' ? '40 kg' : (kind === 'cycle' ? '0 RPM' : '1.0x')}</span></div>
+        <div class="arc-hud-item"><span class="lbl">⏱️ GIỜ</span><span class="val" id="gym-time">20s</span></div>
+        <div class="arc-hud-item"><span class="lbl">🏆 KỶ LỤC</span><span class="val" id="gym-hi">${hiScore}</span></div>
+      </div>
+      <div class="arc-screen-wrap" style="position:relative;display:flex;justify-content:center;background:#090d16;border:3px solid ${meta.accent};padding:4px;">
+        <canvas id="gym-canvas" width="380" height="210" style="width:100%;max-width:440px;height:auto;image-rendering:pixelated;display:block;"></canvas>
+      </div>
+      <div id="gym-controls" style="display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap;"></div>
+      <div id="gym-hint" style="font-size:0.74rem;color:#cbd5e1;text-align:center;margin-top:6px;line-height:1.4;">${meta.hint}</div>
+    </div>
+  `;
+
+  const cv = document.getElementById('gym-canvas');
+  const g = cv ? cv.getContext('2d') : null;
+  if (!cv || !g) return;
+  g.imageSmoothingEnabled = false;
+
+  const scoreEl = document.getElementById('gym-score');
+  const subValEl = document.getElementById('gym-sub-val');
+  const timeEl = document.getElementById('gym-time');
+  const hiEl = document.getElementById('gym-hi');
+  const ctrlEl = document.getElementById('gym-controls');
+  const hintEl = document.getElementById('gym-hint');
+
+  let running = true;
+  let timeLeft = 20;
+  let score = 0;
+  let rafId = null;
+  let timerId = null;
+  let frameTick = 0;
+  const particles = [];
+
+  const spawnBurst = (x, y, col, n = 8) => {
+    for (let i = 0; i < n; i++) {
+      particles.push({
+        x, y,
+        vx: (Math.random() - 0.5) * 4.5,
+        vy: -1.5 - Math.random() * 3.5,
+        col, life: 24 + Math.random() * 14
+      });
+    }
+  };
+
+  // --- Per-machine game state ---
+  // 1. Bench Press
+  let liftProg = 0;       // 0..100 (100 completes 1 rep!)
+  let weightKg = 40;
+  let repCooldown = 0;
+  // 2. Leg Cycle
+  let nextFoot = 'L';     // alternates 'L' <-> 'R'
+  let wheelAngle = 0;
+  let rpm = 0;
+  let wrongFlash = 0;
+  // 3. Treadmill
+  let runnerY = 0;        // height off belt
+  let runnerVy = 0;
+  let beltScroll = 0;
+  let speedMult = 1.0;
+  let distAcc = 0;
+  let obstacles = [];
+  let obsTimer = 45;
+  let stumbleTick = 0;
+
+  const updateHudNums = () => {
+    if (scoreEl) scoreEl.textContent = `${score} ${meta.unit}`;
+    if (timeEl) timeEl.textContent = `${timeLeft}s`;
+    if (subValEl) {
+      if (kind === 'bench') subValEl.textContent = `${weightKg} kg`;
+      else if (kind === 'cycle') subValEl.textContent = `${Math.round(rpm)} RPM`;
+      else subValEl.textContent = `${speedMult.toFixed(1)}x`;
+    }
+  };
+
+  const triggerBenchPush = () => {
+    if (!running || repCooldown > 0) return;
+    const gain = Math.max(14, 30 - Math.floor((weightKg - 40) / 14));
+    liftProg = Math.min(100, liftProg + gain);
+    if (typeof SFX !== 'undefined' && SFX.step) SFX.step();
+    spawnBurst(190, 82 - liftProg * 0.3, '#facc15', 4);
+    if (liftProg >= 100) {
+      score++;
+      weightKg = Math.min(160, 40 + score * 5);
+      repCooldown = 10;
+      if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+      spawnBurst(190, 48, '#4ade80', 14);
+      updateHudNums();
+    }
+  };
+
+  const triggerCycleFoot = (foot) => {
+    if (!running) return;
+    if (foot === nextFoot) {
+      score++;
+      rpm = Math.min(180, rpm + 26);
+      nextFoot = (foot === 'L') ? 'R' : 'L';
+      if (typeof SFX !== 'undefined' && SFX.step) SFX.step();
+      if (score % 5 === 0 && typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+      spawnBurst(foot === 'L' ? 148 : 232, 146, '#38bdf8', 5);
+      refreshCycleBtns();
+      updateHudNums();
+    } else {
+      wrongFlash = 10;
+      rpm = Math.max(0, rpm - 18);
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+    }
+  };
+
+  const triggerTreadmillJump = () => {
+    if (!running) return;
+    if (runnerY <= 2) {
+      runnerVy = 8.4;
+      if (typeof SFX !== 'undefined' && SFX.step) SFX.step();
+      spawnBurst(108, 152, '#4ade80', 6);
+    }
+  };
+
+  let btnL = null, btnR = null;
+  const refreshCycleBtns = () => {
+    if (!btnL || !btnR) return;
+    btnL.style.outline = (nextFoot === 'L') ? '3px solid #fef08a' : 'none';
+    btnL.style.transform = (nextFoot === 'L') ? 'scale(1.04)' : 'scale(0.96)';
+    btnR.style.outline = (nextFoot === 'R') ? '3px solid #fef08a' : 'none';
+    btnR.style.transform = (nextFoot === 'R') ? 'scale(1.04)' : 'scale(0.96)';
+  };
+
+  const bindFastTap = (btn, fn) => {
+    btn.addEventListener('pointerdown', (e) => { e.preventDefault(); fn(); });
+  };
+
+  if (ctrlEl) {
+    if (kind === 'bench') {
+      ctrlEl.innerHTML = `<button type="button" id="gym-btn-push" class="arc-px-btn start" style="min-width:210px;font-size:0.92rem;">💪 ĐẨY TẠ LÊN! [SPACE]</button>`;
+      bindFastTap(document.getElementById('gym-btn-push'), triggerBenchPush);
+    } else if (kind === 'cycle') {
+      ctrlEl.innerHTML = `
+        <button type="button" id="gym-btn-l" class="arc-px-btn lb" style="min-width:140px;font-size:0.88rem;">⬅️ CHÂN TRÁI [A]</button>
+        <button type="button" id="gym-btn-r" class="arc-px-btn start" style="min-width:140px;font-size:0.88rem;">CHÂN PHẢI [D] ➡️</button>
+      `;
+      btnL = document.getElementById('gym-btn-l');
+      btnR = document.getElementById('gym-btn-r');
+      bindFastTap(btnL, () => triggerCycleFoot('L'));
+      bindFastTap(btnR, () => triggerCycleFoot('R'));
+      refreshCycleBtns();
+    } else {
+      ctrlEl.innerHTML = `<button type="button" id="gym-btn-jump" class="arc-px-btn mint" style="min-width:210px;font-size:0.92rem;">🏃 NHẢY QUA TẠ! [SPACE]</button>`;
+      bindFastTap(document.getElementById('gym-btn-jump'), triggerTreadmillJump);
+    }
+  }
+
+  const onGymKey = (e) => {
+    if (!running) return;
+    if (kind === 'bench' && (e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowUp' || e.code === 'KeyW')) {
+      e.preventDefault(); triggerBenchPush();
+    } else if (kind === 'cycle') {
+      if (e.code === 'KeyA' || e.code === 'ArrowLeft') { e.preventDefault(); triggerCycleFoot('L'); }
+      else if (e.code === 'KeyD' || e.code === 'ArrowRight') { e.preventDefault(); triggerCycleFoot('R'); }
+    } else if (kind === 'treadmill' && (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW')) {
+      e.preventDefault(); triggerTreadmillJump();
+    }
+  };
+  window.addEventListener('keydown', onGymKey);
+
+  const cleanupGym = () => {
+    running = false;
+    clearInterval(timerId); timerId = null;
+    cancelAnimationFrame(rafId); rafId = null;
+    window.removeEventListener('keydown', onGymKey);
+  };
+  window._discoKeyCleanup = cleanupGym;
+
+  const finishWorkout = () => {
+    if (!running) return;
+    cleanupGym();
+    let isNewHi = false;
+    if (save && save.parkRecords) {
+      if (score > (save.parkRecords[gameKey] || 0)) {
+        save.parkRecords[gameKey] = score;
+        isNewHi = true;
+      }
+      if (hiEl) hiEl.textContent = String(save.parkRecords[gameKey] || score);
+    }
+    const perfRatio = kind === 'bench' ? (score / 18) : (kind === 'cycle' ? (score / 55) : (score / 220));
+    const xpGain = Math.max(12, Math.min(48, Math.round(12 + perfRatio * 34)));
+    const coinGain = Math.max(6, Math.min(30, Math.round(6 + perfRatio * 22)));
+    const rewardLabel = kind === 'bench' ? `Đẩy Tạ (${score} reps • ${weightKg}kg)` : (kind === 'cycle' ? `Đạp Chân (${score} vòng)` : `Chạy Bộ (${score}m)`);
+    if (typeof window.awardParkXp === 'function') {
+      window.awardParkXp(xpGain, rewardLabel, false, coinGain);
+    }
+    if (typeof myEmote !== 'undefined') myEmote = { icon: '💪', text: `${score} ${meta.unit}!`, until: Date.now() + 5000 };
+    if (typeof broadcastMyState === 'function') broadcastMyState();
+    if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+
+    if (ctrlEl) {
+      ctrlEl.innerHTML = `
+        <button type="button" class="arc-px-btn start" onclick="openGymWorkoutGame('${kind}')">🔁 Tập Hiệp Nữa</button>
+        <button type="button" class="arc-px-btn back" onclick="closeParkMiniGame()">🚪 Về Phòng Gym</button>
+      `;
+    }
+    if (hintEl) {
+      hintEl.innerHTML = `<strong style="color:#4ade80;">🔥 HOÀN THÀNH HIỆP TẬP!</strong> Thành tích: <strong style="color:#fef08a;">${score} ${meta.unit}</strong> ${isNewHi ? '🏆 <strong style="color:#facc15;">KỶ LỤC MỚI!</strong>' : ''} • Nhận <strong style="color:#38bdf8;">+${xpGain} XP</strong> &amp; <strong style="color:#facc15;">+${coinGain} Xu</strong>!`;
+    }
+  };
+
+  timerId = setInterval(() => {
+    if (!running) return;
+    timeLeft--;
+    updateHudNums();
+    if (timeLeft <= 0) finishWorkout();
+  }, 1000);
+
+  const renderFrame = () => {
+    frameTick++;
+    // Background gym studio wall + floor
+    g.fillStyle = '#0f172a'; g.fillRect(0, 0, 380, 210);
+    g.fillStyle = '#1e293b'; g.fillRect(0, 0, 380, 140);
+    // Wall mirror stripes
+    g.fillStyle = '#334155'; g.fillRect(18, 14, 344, 96);
+    g.fillStyle = '#0f172a'; g.fillRect(22, 18, 336, 88);
+    g.fillStyle = 'rgba(56,189,248,0.08)';
+    g.fillRect(36, 18, 28, 88); g.fillRect(180, 18, 42, 88); g.fillRect(298, 18, 24, 88);
+    // Gym rubber floor
+    g.fillStyle = '#1e293b'; g.fillRect(0, 140, 380, 70);
+    g.fillStyle = '#f97316'; g.fillRect(0, 138, 380, 3);
+
+    if (kind === 'bench') {
+      // Gravity pulls bar down smoothly
+      if (repCooldown > 0) {
+        repCooldown--;
+        liftProg = Math.max(0, liftProg - 11);
+      } else if (running && liftProg > 0) {
+        const dropRate = 0.75 + (weightKg - 40) * 0.012;
+        liftProg = Math.max(0, liftProg - dropRate);
+      }
+      // Power bar on right
+      g.fillStyle = '#020617'; g.fillRect(334, 24, 24, 108);
+      g.fillStyle = '#1e293b'; g.fillRect(337, 27, 18, 102);
+      const fillH = Math.round((liftProg / 100) * 102);
+      g.fillStyle = liftProg > 80 ? '#4ade80' : (liftProg > 40 ? '#facc15' : '#ef4444');
+      g.fillRect(337, 129 - fillH, 18, fillH);
+      g.fillStyle = '#fef08a'; g.font = 'bold 9px Consolas'; g.textAlign = 'center';
+      g.fillText('MAX', 346, 20);
+
+      // Bench rack & athlete lying on bench
+      g.fillStyle = '#64748b'; g.fillRect(110, 118, 160, 12);
+      g.fillStyle = '#b91c1c'; g.fillRect(116, 112, 148, 10);
+      g.fillStyle = '#475569'; g.fillRect(130, 130, 12, 34); g.fillRect(238, 130, 12, 34);
+      // Athlete head & torso
+      g.fillStyle = '#fde0c4'; g.fillRect(122, 92, 22, 20);
+      g.fillStyle = '#1e293b'; g.fillRect(122, 90, 22, 6);
+      g.fillStyle = '#2563eb'; g.fillRect(146, 98, 66, 15);
+      g.fillStyle = '#0f172a'; g.fillRect(212, 102, 46, 11);
+      // Barbell height based on liftProg
+      const barY = Math.round(92 - (liftProg / 100) * 50);
+      // Arms holding barbell
+      g.fillStyle = '#fde0c4';
+      g.fillRect(160, barY + 4, 10, 98 - barY);
+      g.fillRect(202, barY + 4, 10, 98 - barY);
+      // Chrome bar + weight plates (number of plates scales with weightKg!)
+      g.fillStyle = '#e2e8f0'; g.fillRect(92, barY, 196, 5);
+      const plates = Math.min(4, 1 + Math.floor((weightKg - 40) / 25));
+      for (let p = 0; p < plates; p++) {
+        g.fillStyle = p % 2 === 0 ? '#ef4444' : '#f97316';
+        g.fillRect(96 + p * 8, barY - 14 + p, 6, 33 - p * 2);
+        g.fillRect(278 - p * 8, barY - 14 + p, 6, 33 - p * 2);
+      }
+      g.fillStyle = '#fef08a'; g.font = 'bold 12px Consolas'; g.textAlign = 'center';
+      g.fillText(`${weightKg} KG`, 190, 32);
+    } else if (kind === 'cycle') {
+      if (running) {
+        rpm = Math.max(0, rpm * 0.985 - 0.15);
+        wheelAngle += rpm * 0.004;
+      }
+      if (wrongFlash > 0) {
+        wrongFlash--;
+        g.fillStyle = 'rgba(239,68,68,0.22)'; g.fillRect(0, 0, 380, 210);
+      }
+      // Stationary bike frame
+      g.fillStyle = '#475569'; g.fillRect(126, 156, 128, 10);
+      g.fillStyle = '#0284c7'; g.fillRect(154, 118, 72, 10);
+      g.fillStyle = '#0f172a'; g.fillRect(222, 86, 8, 72);
+      g.fillStyle = '#38bdf8'; g.fillRect(216, 78, 28, 10); // handlebar console
+      // Spinning flywheel
+      g.save();
+      g.translate(232, 134);
+      g.fillStyle = '#020617'; g.beginPath(); g.arc(0, 0, 24, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#38bdf8'; g.beginPath(); g.arc(0, 0, 20, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#fef08a'; g.lineWidth = 3;
+      for (let s = 0; s < 4; s++) {
+        const a = wheelAngle + s * (Math.PI / 2);
+        g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * 18, Math.sin(a) * 18); g.stroke();
+      }
+      g.restore();
+      // Athlete pedaling
+      const pedY = Math.round(Math.sin(wheelAngle) * 10);
+      g.fillStyle = '#f43f5e'; g.fillRect(142, 110, 22, 7); // seat
+      g.fillStyle = '#2563eb'; g.fillRect(156, 68, 28, 42); // torso
+      g.fillStyle = '#fde0c4'; g.fillRect(160, 44, 22, 22); // head
+      g.fillStyle = '#1e293b'; g.fillRect(160, 42, 22, 6);  // hair
+      g.fillStyle = '#fde0c4'; g.fillRect(184, 76, 34, 8);  // arms to handlebar
+      // Left & Right legs alternating
+      g.fillStyle = '#0f172a';
+      g.fillRect(158, 110, 10, 26 + pedY);
+      g.fillRect(172, 110, 10, 26 - pedY);
+      // Next foot visual prompt!
+      g.fillStyle = nextFoot === 'L' ? '#38bdf8' : '#1e293b';
+      g.fillRect(34, 42, 82, 30);
+      g.fillStyle = nextFoot === 'R' ? '#4ade80' : '#1e293b';
+      g.fillRect(264, 42, 82, 30);
+      g.fillStyle = '#fff'; g.font = 'bold 11px Consolas'; g.textAlign = 'center';
+      g.fillText('⬅ TRÁI [A]', 75, 61);
+      g.fillText('PHẢI [D] ➡', 305, 61);
+    } else {
+      // Treadmill
+      if (running) {
+        speedMult = Math.min(2.4, 1.0 + (20 - timeLeft) * 0.065);
+        const stepSpd = stumbleTick > 0 ? 1.5 : (4.2 * speedMult);
+        beltScroll = (beltScroll + stepSpd) % 24;
+        distAcc += stepSpd * 0.14;
+        if (distAcc >= 1) {
+          const add = Math.floor(distAcc);
+          distAcc -= add;
+          score += add;
+          updateHudNums();
+        }
+        // Runner jump physics
+        runnerY += runnerVy;
+        runnerVy -= 0.56;
+        if (runnerY < 0) { runnerY = 0; runnerVy = 0; }
+        if (stumbleTick > 0) stumbleTick--;
+        // Spawn rolling gym dumbbells to jump over!
+        obsTimer--;
+        if (obsTimer <= 0) {
+          obstacles.push({ x: 342, w: 18, h: 16 });
+          obsTimer = Math.max(36, Math.round(78 - speedMult * 18 + Math.random() * 26));
+        }
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+          const ob = obstacles[i];
+          ob.x -= stepSpd;
+          if (ob.x < 42) { obstacles.splice(i, 1); continue; }
+          if (ob.x < 120 && ob.x + ob.w > 94 && runnerY < 16 && stumbleTick <= 0) {
+            stumbleTick = 22;
+            obstacles.splice(i, 1);
+            if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+            spawnBurst(108, 134, '#ef4444', 10);
+          }
+        }
+      }
+      // Treadmill deck & scrolling belt
+      g.fillStyle = '#334155'; g.fillRect(46, 146, 294, 24);
+      g.fillStyle = '#0f172a'; g.fillRect(54, 150, 278, 12);
+      g.fillStyle = '#4ade80';
+      for (let bx = 56 - Math.floor(beltScroll); bx < 330; bx += 24) {
+        if (bx >= 54 && bx < 326) g.fillRect(bx, 154, 10, 4);
+      }
+      // Front console
+      g.fillStyle = '#475569'; g.fillRect(316, 74, 16, 76);
+      g.fillStyle = '#1e293b'; g.fillRect(298, 66, 36, 18);
+      g.fillStyle = '#4ade80'; g.fillRect(302, 70, 26, 8);
+      // Obstacles (rolling mini dumbbells)
+      for (const ob of obstacles) {
+        g.fillStyle = '#ef4444'; g.fillRect(Math.round(ob.x), 134, 6, 16); g.fillRect(Math.round(ob.x) + 12, 134, 6, 16);
+        g.fillStyle = '#cbd5e1'; g.fillRect(Math.round(ob.x) + 4, 140, 10, 4);
+      }
+      // Running hero sprite
+      const ry = Math.round(100 - runnerY);
+      const legSwing = Math.round(Math.sin(frameTick * 0.45) * 6);
+      g.fillStyle = stumbleTick > 0 ? '#ef4444' : '#fde0c4'; g.fillRect(98, ry, 18, 18);
+      g.fillStyle = '#0f172a'; g.fillRect(98, ry - 2, 18, 5);
+      g.fillStyle = '#22c55e'; g.fillRect(96, ry + 18, 22, 20);
+      g.fillStyle = '#0f172a';
+      g.fillRect(98 + legSwing, ry + 38, 7, 12);
+      g.fillRect(109 - legSwing, ry + 38, 7, 12);
+    }
+
+    // Particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.life--;
+      g.fillStyle = p.col; g.fillRect(Math.round(p.x), Math.round(p.y), 4, 4);
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+
+    if (running) rafId = requestAnimationFrame(renderFrame);
+  };
+  updateHudNums();
+  rafId = requestAnimationFrame(renderFrame);
+};
 
 function drawHomeActionPreview(ctx, z, ox, oy, tickNow, TILE = 32) {
   if (!isViewingOwnHome() || _homeMode === 'walk') return;
@@ -35803,8 +36743,24 @@ function registerCityHomeChannelEvents(ch) {
         structures: []
       });
     }
+    if (!c.zones.some(z => z.id === 88)) {
+      c.zones.push({
+        ...SGU_CAFE_ROOM_TEMPLATE,
+        warps: SGU_CAFE_ROOM_TEMPLATE.warps.map(w => ({ ...w })),
+        npcs: SGU_CAFE_ROOM_TEMPLATE.npcs.map(n => ({ ...n })),
+        structures: []
+      });
+    }
+    if (!c.zones.some(z => z.id === 87)) {
+      c.zones.push({
+        ...SGU_GYM_ROOM_TEMPLATE,
+        warps: SGU_GYM_ROOM_TEMPLATE.warps.map(w => ({ ...w })),
+        npcs: SGU_GYM_ROOM_TEMPLATE.npcs.map(n => ({ ...n })),
+        structures: []
+      });
+    }
     if (typeof NPC_SPRITES !== 'undefined' && typeof buildChibiSprite === 'function') {
-      SGU_CITY_ZONE_TEMPLATE.npcs.forEach(n => {
+      [...SGU_CITY_ZONE_TEMPLATE.npcs, ...SGU_CAFE_ROOM_TEMPLATE.npcs, ...SGU_GYM_ROOM_TEMPLATE.npcs].forEach(n => {
         const cfg = {
           skin: '#fde0c4', skinSh: '#e7b992', hair: n.spriteCfg.hair || '#1e293b', hairHi: '#94a3b8',
           longHair: false, hatStyle: n.spriteCfg.hat === 'cap' ? 'cap' : 'none', hatColor: '#16a34a', cap: null,

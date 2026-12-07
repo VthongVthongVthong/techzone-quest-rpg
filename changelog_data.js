@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.18.4';
+  const APP_VERSION = '0.18.5';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.18.5',
+      date: '07/12/2026',
+      title: '☕ Vào Bên Trong Tiệm SGU Cà Phê Phố • 🏋️ Khai Trương Phòng Tập Gym SGU (Đẩy Tạ, Đạp Chân, Chạy Bộ)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SGU CÀ PHÊ', text: '☕ **Tiệm SGU Cà Phê Phố** (phía Nam Thành Phố SGU) nay **vào thẳng bên trong được**: không gian quán gỗ 16-bit ấm cúng với quầy pha chế **Barista Linh** (gọi miễn phí *Cà Phê Sữa Đá, Trà Sữa, Matcha Latte, Cold Brew*), bàn ghế gỗ tự động ngồi chill cùng bạn bè và **🎵 Máy hát Lo-Fi Jukebox**!' },
+        { tag: 'PHÒNG GYM SGU', text: '🏋️ Khai trương **Phòng Tập Gym SGU** (góc Đông Bắc Thành Phố SGU, cạnh Tiệm Công Cụ) với **3 dàn máy tập chơi được thật** nhận **+XP & +Xu thưởng** cùng Kỷ Lục cá nhân: **🏋️ Máy Đẩy Tạ (Bench Press)**, **🚴 Máy Đạp Chân (Leg Cycle)** và **🏃 Máy Chạy Bộ (Treadmill)** (hỗ trợ cả phím PC lẫn nút chạm điện thoại)!' }
+      ]
+    },
     {
       version: '0.18.4',
       date: '07/12/2026',
       title: '⚔️ Minigame Mới Tại SGU Land: CHÉM TRÁI CÂY 16-BIT (Vuốt Kiếm Combo • Thưởng Xu + XP • BXH)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'GAME MỚI', text: '⚔️🍉 Ra mắt quầy máy **CHÉM TRÁI CÂY 16-BIT** ngay hàng trò chơi tại **Công Viên SGU Land** (bên cạnh máy Arcade 2P): vuốt ngón tay trên điện thoại hoặc giữ chuột kéo trên PC để chém **Dưa Hấu, Cam, Táo, Kiwi, Dứa, Sao Vàng**, tạo **Combo x3/x4**, né **Bom Đen 💣**, lưu Bảng Xếp Hạng và nhận **+15 đến +60 Xu & +15 đến +40 XP**!' }
       ]
