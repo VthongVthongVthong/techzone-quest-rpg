@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.16.3-mxbwgjjb" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.16.3-mxbwgjjb" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.16.3-mxbwgjjb" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.16.3-mxbwgjjb" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.16.3-mxbwgjjb" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.16.3-mxbwgjjb" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.16.3-mxbwgjjb" />
+  <link rel="manifest" href="./manifest.json?v=0.16.4-mxd6tx2x" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.16.4-mxd6tx2x" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.16.4-mxd6tx2x" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.16.4-mxd6tx2x" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.16.4-mxd6tx2x" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.16.4-mxd6tx2x" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.16.4-mxd6tx2x" />
   <script>
-    window.APP_BUILD_ID = "0.16.3-mxbwgjjb";
+    window.APP_BUILD_ID = "0.16.4-mxd6tx2x";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1767,6 +1767,49 @@
     .branch-card.active { background: #dbeafe; border-color: #1d4ed8; box-shadow: 0 3px 0 #1d4ed8; }
     .branch-card.free-card { background: #f0fdf4; border-color: #15803d; }
     .branch-card.free-card.active { background: #bbf7d0; border-color: #15803d; box-shadow: 0 3px 0 #15803d; }
+    .sgu-unlock-box {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 2.5px dashed #3b82f6; border-radius: 12px; padding: 10px 12px; margin-top: 8px;
+    }
+    .sgu-unlock-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+    .sgu-unlock-row .lb-inp { flex: 1; text-transform: uppercase; letter-spacing: 1px; font-weight: 900; }
+    .sgu-unlock-msg { font-size: 0.75rem; font-weight: 800; margin-top: 5px; min-height: 16px; }
+    .sgu-unlock-msg.ok { color: #15803d; }
+    .sgu-unlock-msg.err { color: #dc2626; }
+    .ng-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .ng-tab {
+      flex: 1 1 115px; padding: 7px 8px; border-radius: 10px; border: 2.5px solid var(--ink);
+      background: #f1f5f9; color: #334155; font-family: inherit; font-size: 0.76rem; font-weight: 900;
+      cursor: pointer; box-shadow: 0 2px 0 var(--ink); transition: transform 0.08s, background 0.12s;
+      text-align: center;
+    }
+    .ng-tab:hover { transform: translateY(-1px); background: #e2e8f0; }
+    .ng-tab.active { background: #fef08a; color: #1e3a8a; border-color: #1d4ed8; box-shadow: 0 3px 0 #1d4ed8; }
+    .ng-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 12px 14px;
+      margin-bottom: 10px; box-shadow: 0 4px 0 var(--ink);
+    }
+    .ng-hero h3 { margin: 0 0 4px 0; font-size: 1rem; color: #fde047; }
+    .ng-hero p { margin: 0; font-size: 0.8rem; line-height: 1.48; color: #e2e8f0; font-weight: 700; }
+    .ng-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; margin-bottom: 10px; }
+    .ng-card {
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 12px; padding: 10px 11px;
+      box-shadow: 0 3px 0 var(--ink); font-size: 0.8rem; line-height: 1.5; color: #1e293b;
+    }
+    .ng-card-hd { font-weight: 900; font-size: 0.86rem; color: #1d4ed8; margin-bottom: 4px; display: flex; align-items: center; gap: 5px; }
+    .ng-kbd {
+      display: inline-block; padding: 1px 6px; border-radius: 6px; background: #1e293b; color: #fde047;
+      font-family: monospace; font-size: 0.74rem; font-weight: 900; border: 1.5px solid #0f172a;
+    }
+    .ng-actions {
+      display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+      background: #f0fdf4; border: 2px solid #86efac; border-radius: 11px; padding: 8px 10px;
+    }
+    .ng-footer {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 2px dashed #cbd5e1;
+    }
     .skin-layout {
       display: grid; grid-template-columns: 210px 1fr; gap: 14px; align-items: start;
     }
@@ -2605,6 +2648,19 @@
         <span class="px-icon-lbl">Chat Nhóm</span>
       </button>
 
+      <!-- Pixel Guide Book: Hướng Dẫn Tân Thủ -->
+      <button type="button" class="px-icon-btn" id="btn-newbie-guide" onclick="openNewbieGuideModal(false)" title="Hướng Dẫn Chơi, Nhà Của Tôi, Nông Trại &amp; Các Trò Chơi">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="2" y="2" width="12" height="12" fill="#f59e0b"/>
+          <rect x="3" y="3" width="10" height="10" fill="#fef3c7"/>
+          <rect x="6" y="4" width="4" height="2" fill="#1d4ed8"/>
+          <rect x="9" y="6" width="2" height="2" fill="#1d4ed8"/>
+          <rect x="7" y="8" width="2" height="2" fill="#1d4ed8"/>
+          <rect x="7" y="11" width="2" height="2" fill="#dc2626"/>
+        </svg>
+        <span class="px-icon-lbl">Hướng Dẫn</span>
+      </button>
+
       <!-- Pixel Gear: Cài Đặt & Tiện Ích -->
       <button type="button" class="px-icon-btn" id="btn-settings" onclick="openModal('modal-settings')" title="Cài Đặt, Âm Thanh, Skin, Shop, Khóa Học &amp; Save">
         <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
@@ -2635,6 +2691,7 @@
       <button type="button" class="mh-qbtn" onclick="if(typeof openFriendsModal==='function')openFriendsModal()" title="Bạn Bè &amp; Thăm Nhà"><span class="ic">🤝</span><span>Bạn</span></button>
       <button type="button" class="mh-qbtn" onclick="document.getElementById('btn-leaderboard').click()" title="Bảng Xếp Hạng"><span class="ic">🏆</span><span>Top</span></button>
       <button type="button" class="mh-qbtn" onclick="document.getElementById('btn-chat-toggle').click()" title="Chat Nhóm Online"><span class="ic">💬</span><span>Chat</span></button>
+      <button type="button" class="mh-qbtn" onclick="openNewbieGuideModal(false)" title="Hướng Dẫn Chơi &amp; Tương Tác"><span class="ic">📖</span><span>HD</span></button>
       <button type="button" class="mh-qbtn" onclick="openModal('modal-settings')" title="Cài Đặt"><span class="ic">⚙️</span><span>Cài</span></button>
     </div>
     <div id="home-dock-mobile-host" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()"></div>
@@ -2743,6 +2800,7 @@
         <button class="c-btn sm white" id="btn-weather-toggle" onclick="if(typeof cycleWeatherMode==='function')cycleWeatherMode()">🌦️ Thời Tiết: Tự Động</button>
         <button class="c-btn sm white" id="btn-dpad-toggle" onclick="if(typeof cycleMobileControlsMode==='function')cycleMobileControlsMode();">🕹️ Tay Cầm: Tự Động</button>
         <button class="c-btn sm white" id="btn-fullscreen">⛶ Toàn Màn Hình</button>
+        <button class="c-btn sm" style="background:#f59e0b;color:#17152e;" onclick="closeModal('modal-settings');openNewbieGuideModal(false);">📖 Hướng Dẫn Chơi</button>
         <button class="c-btn sm white" id="btn-changelog" onclick="closeModal('modal-settings');openChangelogModal(false);">📜 Nhật Ký</button>
       </div>
     </div>
@@ -2758,6 +2816,31 @@
         <code>WASD</code> / Click bản đồ để đi • <strong>Chuột phải</strong>: Ping gọi bạn bè / Menu nhanh đồng đội • <code>Shift</code> chạy • <code>B</code> Túi đồ • <code>G</code> Biểu cảm • <code>V</code> Tư thế • <code>P</code> Ping tại chỗ • <code>Q</code> NV Ngày • <code>K</code> Chụp ảnh • <code>Space/E</code> Tương tác • <code>F</code> Toàn màn hình.
       </div>
     </details>
+  </div>
+</div>
+
+<!-- ==================== FIRST-TIME & ANYTIME INTERACTIVE NEWBIE GUIDE MODAL ==================== -->
+<div class="modal-bg" id="modal-newbie-guide" style="z-index:59;">
+  <div class="battle-modal rpg-lb-modal" style="max-width:780px;max-height:92vh;overflow-y:auto;">
+    <div class="rpg-lb-banner" style="margin-bottom:10px;background:linear-gradient(135deg,#1d4ed8 0%,#7c3aed 100%);">
+      <div>
+        <h2>📖 CẨM NANG TÂN THỦ — HƯỚNG DẪN CHƠI &amp; TƯƠNG TÁC</h2>
+        <div style="font-size:0.75rem;font-weight:800;opacity:0.94;">Nhà Của Tôi • Nông Trại • Công Viên SGU Land • Rạp Phim • Câu Cá • Bạn Bè (Mở lại bất cứ lúc nào ở nút <strong>📖 Hướng Dẫn</strong>)</div>
+      </div>
+      <button type="button" class="c-btn sm coral" onclick="closeNewbieGuideModal()">✕</button>
+    </div>
+
+    <div class="ng-tabs" id="ng-tabs"></div>
+    <div id="ng-body"></div>
+
+    <div class="ng-footer">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="c-btn sm white" id="btn-ng-prev" onclick="stepNewbieGuide(-1)">◀ Trước</button>
+        <span id="ng-step-badge" style="font-size:0.8rem;font-weight:900;color:#1e3a8a;">1 / 5</span>
+        <button type="button" class="c-btn sm blue" id="btn-ng-next" onclick="stepNewbieGuide(1)">Tiếp ▶</button>
+      </div>
+      <button type="button" class="c-btn mint" id="btn-ng-done" onclick="closeNewbieGuideModal()" style="font-size:0.9rem;padding:8px 16px;">🚀 Đã Hiểu — Bắt Đầu Chơi!</button>
+    </div>
   </div>
 </div>
 
@@ -2832,12 +2915,17 @@
         </div>
       </div>
 
-      <div style="margin-bottom:12px;">
+      <div style="margin-bottom:10px;">
         <label style="font-size:0.78rem;font-weight:900;display:block;margin-bottom:4px;">🔒 Xác nhận mật khẩu:</label>
         <div style="display:flex;gap:5px;">
           <input class="lb-inp" id="reg-password-confirm" type="password" placeholder="Nhập lại mật khẩu..." autocomplete="new-password" required style="flex:1;" />
           <button type="button" class="c-btn sm white" id="btn-toggle-reg-pw2" title="Hiện/Ẩn mật khẩu">👁️</button>
         </div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label style="font-size:0.78rem;font-weight:900;display:block;margin-bottom:4px;">🔑 Mã mở khóa nhánh (tùy chọn — bỏ trống để chơi Tự Do):</label>
+        <input class="lb-inp" id="reg-branch-code" placeholder="Nhập mã lớp nếu có..." maxlength="24" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:1px;font-weight:800;" />
       </div>
 
       <label style="display:flex;align-items:center;gap:7px;font-size:0.82rem;font-weight:800;cursor:pointer;margin-bottom:13px;">
@@ -2847,7 +2935,7 @@
 
       <button type="submit" class="c-btn blue" id="btn-reg-submit" style="width:100%;font-size:0.95rem;padding:10px;">✨ Đăng Ký &amp; Chọn Skin!</button>
       <div style="font-size:0.74rem;color:#475569;font-weight:700;text-align:center;margin-top:8px;">
-        Sau khi đăng ký: <strong>Bước 1: Tạo Skin 16-bit</strong> → <strong>Bước 2: Chọn Nhánh Học Tập</strong> (hoặc <em>Không nhánh</em> để chơi giải trí)!
+        Sau khi đăng ký: <strong>Bước 1: Tạo Skin 16-bit</strong> → <strong>Bước 2: Chọn Chế Độ Chơi</strong> (mặc định <em>Không nhánh — Tự do &amp; Giải trí</em>)!
       </div>
     </form>
   </div>
@@ -2928,8 +3016,8 @@
       <div><label style="font-size:0.75rem;font-weight:800;">Mã Phòng Chơi Chung:</label><input class="lb-inp" id="lb-room" placeholder="SGU-TEAM15" /></div>
     </div>
 
-    <div style="font-weight:900;font-size:0.85rem;margin-bottom:6px;">📚 Chọn Khóa Học / Bộ Đề Muốn Luyện (Mỗi khóa có tiến độ riêng — đổi chéo thoải mái để cover Gói 100%!):</div>
-    <div id="lb-courses" style="max-height:210px;overflow-y:auto;padding-right:4px;margin-bottom:10px;"></div>
+    <div id="lb-courses-label" style="font-weight:900;font-size:0.85rem;margin-bottom:6px;">🧭 Chế Độ Chơi / Nhánh Học Tập:</div>
+    <div id="lb-courses" style="max-height:240px;overflow-y:auto;padding-right:4px;margin-bottom:10px;"></div>
 
     <details style="background:#fefce8;border:2px solid var(--ink);border-radius:11px;padding:8px 10px;margin-bottom:10px;">
       <summary style="font-weight:900;font-size:0.82rem;cursor:pointer;">🔐 Đổi Mật Khẩu Tài Khoản Hiện Tại</summary>
@@ -3452,17 +3540,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.16.3-mxbwgjjb so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.16.4-mxd6tx2x so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.16.3-mxbwgjjb"></script>
-<script src="./courses_data.js?v=0.16.3-mxbwgjjb"></script>
-<script src="./exam_bank.js?v=0.16.3-mxbwgjjb"></script>
-<script src="./member_db_guides.js?v=0.16.3-mxbwgjjb"></script>
-<script src="./code_previews.js?v=0.16.3-mxbwgjjb"></script>
-<script src="./changelog_data.js?v=0.16.3-mxbwgjjb"></script>
-<script src="./world_map_ui.js?v=0.16.3-mxbwgjjb"></script>
-<script src="./locate_files.js?v=0.16.3-mxbwgjjb"></script>
-<script src="./cloze_bank.js?v=0.16.3-mxbwgjjb"></script>
+<script src="./config.js?v=0.16.4-mxd6tx2x"></script>
+<script src="./courses_data.js?v=0.16.4-mxd6tx2x"></script>
+<script src="./exam_bank.js?v=0.16.4-mxd6tx2x"></script>
+<script src="./member_db_guides.js?v=0.16.4-mxd6tx2x"></script>
+<script src="./code_previews.js?v=0.16.4-mxd6tx2x"></script>
+<script src="./changelog_data.js?v=0.16.4-mxd6tx2x"></script>
+<script src="./world_map_ui.js?v=0.16.4-mxd6tx2x"></script>
+<script src="./locate_files.js?v=0.16.4-mxd6tx2x"></script>
+<script src="./cloze_bank.js?v=0.16.4-mxd6tx2x"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -8247,7 +8335,7 @@ function forceKickLogout(reasonMsg) {
   if (typeof stopExamSpeech === 'function') stopExamSpeech();
   if (typeof closeCinemaWatchPartyModal === 'function') closeCinemaWatchPartyModal();
   closeDialogue();
-  ['modal-battle', 'modal-exam', 'modal-skin', 'modal-branch-picker', 'modal-lobby', 'modal-inspector', 'modal-pokedex', 'modal-shop', 'modal-petshop', 'modal-bag', 'modal-save', 'modal-leaderboard'].forEach(id => {
+  ['modal-battle', 'modal-exam', 'modal-skin', 'modal-branch-picker', 'modal-lobby', 'modal-inspector', 'modal-pokedex', 'modal-shop', 'modal-petshop', 'modal-bag', 'modal-save', 'modal-leaderboard', 'modal-newbie-guide'].forEach(id => {
     try { closeModal(id); } catch {}
   });
   battleOpen = false;
@@ -11344,11 +11432,13 @@ function openAuthModal(defaultMode = 'login') {
   const ru = document.getElementById('reg-username');
   const rp1 = document.getElementById('reg-password');
   const rp2 = document.getElementById('reg-password-confirm');
+  const rbc = document.getElementById('reg-branch-code');
   if (u1) u1.value = '';
   if (p1) p1.value = '';
   if (ru) ru.value = '';
   if (rp1) rp1.value = '';
   if (rp2) rp2.value = '';
+  if (rbc) rbc.value = '';
   window.switchAuthMode(defaultMode);
   openModal('modal-auth');
 }
@@ -11547,11 +11637,11 @@ async function performLogin(usernameRaw, password, roomCode, remember) {
     openBranchPickerModal(true);
   } else {
     showZoneToast(`Chào mừng trở lại, ${profile.displayName}! (${getBranchShortTitle()})`);
-    checkAndShowChangelogModal();
+    maybeOpenNewbieGuideOrChangelog(false);
   }
 }
 
-async function performRegister(usernameRaw, password, confirmPassword, remember) {
+async function performRegister(usernameRaw, password, confirmPassword, remember, branchCodeRaw = '') {
   const raw = String(usernameRaw || '').trim();
   const ident = raw.toLowerCase();
   if (ident.length < 3 || ident.length > 32) {
@@ -11669,13 +11759,14 @@ async function performRegister(usernameRaw, password, confirmPassword, remember)
     ? { ...getDefaultHeroCfg('thong'), ...regPlayer.avatar_cfg }
     : getDefaultHeroCfg('thong');
 
+  const unlockedByRegCode = String(branchCodeRaw || '').trim().toUpperCase() === SGU_BRANCH_UNLOCK_CODE;
   profile.handle = regPlayer.handle;
   profile.username = regPlayer.username || regPlayer.handle;
   profile.mssv = regPlayer.mssv || '';
   profile.displayName = regPlayer.display_name || raw;
   profile.preset = regPlayer.member_preset || 'custom';
   profile.courseSlug = regPlayer.default_course_slug || FREE_ROAM_SLUG;
-  profile.avatarCfg = defSkin;
+  profile.avatarCfg = unlockedByRegCode ? { ...defSkin, _sguUnlocked: true } : defSkin;
   profile.firstLoginDone = false;
   profile.roomCode = (profile.roomCode || 'SGU-TEAM15').trim().toUpperCase();
   saveProfile();
@@ -11688,6 +11779,7 @@ async function performRegister(usernameRaw, password, confirmPassword, remember)
     avatarCfg: profile.avatarCfg,
     firstLoginDone: false,
     branchPickedDone: false,
+    sguBranchUnlocked: unlockedByRegCode,
     localPass: password
   });
 
@@ -11791,6 +11883,7 @@ async function logoutAccount() {
   closeModal('modal-lobby');
   closeModal('modal-skin');
   closeModal('modal-branch-picker');
+  closeModal('modal-newbie-guide');
   branchModalOpen = false;
   openAuthModal();
 }
@@ -11808,11 +11901,13 @@ const _regFormEl = document.getElementById('auth-register-form');
 if (_regFormEl) {
   _regFormEl.addEventListener('submit', e => {
     e.preventDefault();
+    const codeEl = document.getElementById('reg-branch-code');
     performRegister(
       document.getElementById('reg-username').value,
       document.getElementById('reg-password').value,
       document.getElementById('reg-password-confirm').value,
-      document.getElementById('reg-remember').checked
+      document.getElementById('reg-remember').checked,
+      codeEl ? codeEl.value : ''
     );
   });
 }
@@ -12111,12 +12206,12 @@ function openSkinModal(isFirstLogin = false, nextOpenBranch = false) {
     ? (skinNextOpenBranch ? `🎨 Bước 1/2: Tạo Skin 16-Bit Cho ${profile.displayName}!` : `🎉 Chào Mừng Lần Đầu Đăng Nhập, ${profile.displayName}!`)
     : '🎨 Phòng Tùy Chỉnh Skin Nhân Vật 16-Bit (Tủ Đồ Mở Rộng)';
   document.getElementById('skin-modal-sub').textContent = isFirstLogin
-    ? (skinNextOpenBranch ? 'Tạo diện mạo 16-bit & tên hiển thị của bạn — tiếp theo bạn sẽ chọn Nhánh Học Tập (hoặc Không Nhánh)!' : 'Thiết kế ngoại hình riêng của bạn (tóc, mũ, kính, trang phục, cánh/áo choàng...) trước khi vào bản đồ!')
+    ? (skinNextOpenBranch ? 'Tạo diện mạo 16-bit & tên hiển thị của bạn — tiếp theo bạn sẽ chọn Chế Độ Chơi!' : 'Thiết kế ngoại hình riêng của bạn (tóc, mũ, kính, trang phục, cánh/áo choàng...) trước khi vào bản đồ!')
     : 'Hàng chục nghìn cách phối Skin 16-bit — lưu lên DB và hiển thị trực tiếp cho bạn bè Online!';
   document.getElementById('btn-skin-close').style.display = isFirstLogin ? 'none' : 'inline-flex';
   document.getElementById('btn-skin-skip').style.display = isFirstLogin ? 'inline-flex' : 'none';
-  document.getElementById('btn-skin-skip').textContent = skinNextOpenBranch ? 'Giữ Mặc Định → Chọn Nhánh' : 'Giữ Mặc Định & Vào Game';
-  document.getElementById('btn-skin-save').textContent = skinNextOpenBranch ? '✅ Lưu Skin → Bước 2: Chọn Nhánh!' : '✅ Lưu Skin & Vào Bản Đồ!';
+  document.getElementById('btn-skin-skip').textContent = skinNextOpenBranch ? 'Giữ Mặc Định → Chế Độ Chơi' : 'Giữ Mặc Định & Vào Game';
+  document.getElementById('btn-skin-save').textContent = skinNextOpenBranch ? '✅ Lưu Skin → Bước 2: Chế Độ Chơi!' : '✅ Lưu Skin & Vào Bản Đồ!';
   renderSkinControls();
   renderSkinPreviewFrame();
   openModal('modal-skin');
@@ -12125,15 +12220,21 @@ function openSkinModal(isFirstLogin = false, nextOpenBranch = false) {
 function closeSkinModal(suppressChangelog = false) {
   skinModalOpen = false;
   closeModal('modal-skin');
-  if (isLoggedIn && !suppressChangelog && !branchModalOpen) checkAndShowChangelogModal();
+  if (isLoggedIn && !suppressChangelog && !branchModalOpen) maybeOpenNewbieGuideOrChangelog(skinIsFirstLogin);
 }
 
 async function commitSkinSelection() {
   const newName = (document.getElementById('skin-display-name').value || '').trim() || profile.displayName;
   const openBranchAfter = skinNextOpenBranch;
   skinNextOpenBranch = false;
+  const prevAvatar = profile.avatarCfg || {};
   profile.displayName = newName;
-  profile.avatarCfg = { ...skinDraft };
+  profile.avatarCfg = {
+    ...skinDraft,
+    ...(prevAvatar._seenVer ? { _seenVer: prevAvatar._seenVer } : {}),
+    ...(prevAvatar._sguUnlocked ? { _sguUnlocked: true } : {}),
+    ...(prevAvatar._guideSeen ? { _guideSeen: prevAvatar._guideSeen } : {})
+  };
   profile.firstLoginDone = true;
   saveProfile();
   saveAccountMeta(profile.handle, {
@@ -12184,10 +12285,82 @@ async function commitSkinSelection() {
 }
 
 // =========================================================================
-// STEP 2 ONBOARDING & ZONE 1 NPC: LEARNING BRANCH PICKER (INCLUDES "KHÔNG NHÁNH")
+// STEP 2 ONBOARDING & ZONE 1 NPC: LEARNING BRANCH PICKER (SGU CODE GATE!)
 // =========================================================================
+const SGU_BRANCH_UNLOCK_CODE = 'SGU';
 let _branchPickerDraft = FREE_ROAM_SLUG;
 let _branchPickerOnboarding = false;
+
+function hasUnlockedSguBranches() {
+  if (!profile || !profile.handle) return false;
+  if (BUILTIN_ACCOUNTS.some(b => b.handle === profile.handle)) return true;
+  if (profile.courseSlug && !isNoBranchMode(profile.courseSlug)) return true;
+  const meta = readAccountMeta(profile.handle);
+  if (meta && meta.sguBranchUnlocked) return true;
+  if (profile.avatarCfg && profile.avatarCfg._sguUnlocked) return true;
+  return false;
+}
+
+window.tryUnlockSguBranches = function (rawCode, msgElId = 'branch-unlock-msg', silentIfIncomplete = false) {
+  const code = String(rawCode || '').trim().toUpperCase();
+  const msgEl = msgElId ? document.getElementById(msgElId) : null;
+  if (code === SGU_BRANCH_UNLOCK_CODE) {
+    profile.avatarCfg = { ...(profile.avatarCfg || getDefaultHeroCfg(profile.preset)), _sguUnlocked: true };
+    saveProfile();
+    saveAccountMeta(profile.handle, { sguBranchUnlocked: true, avatarCfg: profile.avatarCfg });
+    if (typeof SFX !== 'undefined') SFX.win();
+    showZoneToast('🔓 Đã mở khóa 4 nhánh học tập SGU HRM!');
+    if (branchModalOpen) {
+      const subEl = document.getElementById('branch-modal-sub');
+      if (subEl) subEl.textContent = '🔓 Đã mở khóa! Chọn 1 trong 4 nhánh ôn tập hoặc chọn "Không nhánh" để dạo chơi tự do.';
+      renderBranchPickerList();
+    }
+    if (document.getElementById('modal-lobby')?.classList.contains('open')) {
+      renderLobbyCourses();
+    }
+    return true;
+  }
+  if (!silentIfIncomplete && msgEl) {
+    if (!code) {
+      msgEl.className = 'sgu-unlock-msg err';
+      msgEl.textContent = '⚠️ Vui lòng nhập mã mở khóa (hoặc để trống và bấm Xác Nhận để chơi Tự Do).';
+    } else {
+      if (typeof SFX !== 'undefined') SFX.wrong();
+      msgEl.className = 'sgu-unlock-msg err';
+      msgEl.textContent = '⚠️ Mã mở khóa không đúng! Bỏ trống nếu bạn chỉ chơi chế độ Không Nhánh (Tự Do).';
+    }
+  }
+  return false;
+};
+
+function _renderSguUnlockBox(inputId, msgId) {
+  return `
+    <div class="sgu-unlock-box">
+      <div style="font-size:0.8rem;font-weight:900;color:#1e3a8a;">🔑 Có mã mở khóa các nhánh học tập khác?</div>
+      <div style="font-size:0.74rem;color:#475569;font-weight:700;margin-top:2px;">Nhập đúng mã lớp để hiện thêm các nhánh ôn tập (nếu không có mã, cứ bấm Xác Nhận để vào chơi Tự Do ngay!).</div>
+      <div class="sgu-unlock-row">
+        <input class="lb-inp" id="${inputId}" placeholder="Nhập mã mở khóa nếu có..." maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+        <button type="button" class="c-btn sm blue" id="${inputId}-btn">🔓 Mở Khóa</button>
+      </div>
+      <div class="sgu-unlock-msg" id="${msgId}"></div>
+    </div>
+  `;
+}
+
+function _bindSguUnlockBox(inputId, msgId) {
+  const inp = document.getElementById(inputId);
+  const btn = document.getElementById(inputId + '-btn');
+  if (!inp || !btn) return;
+  btn.addEventListener('click', () => window.tryUnlockSguBranches(inp.value, msgId, false));
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); window.tryUnlockSguBranches(inp.value, msgId, false); }
+  });
+  inp.addEventListener('input', () => {
+    if (String(inp.value || '').trim().toUpperCase() === SGU_BRANCH_UNLOCK_CODE) {
+      window.tryUnlockSguBranches(inp.value, msgId, true);
+    }
+  });
+}
 
 function _mergeSharedCosmeticsIntoSave(prevSave, nextSave) {
   if (!prevSave || !nextSave) return nextSave;
@@ -12208,6 +12381,9 @@ function _mergeSharedCosmeticsIntoSave(prevSave, nextSave) {
 function renderBranchPickerList() {
   const box = document.getElementById('branch-picker-list');
   if (!box) return;
+  const unlocked = hasUnlockedSguBranches();
+  if (!unlocked) _branchPickerDraft = FREE_ROAM_SLUG;
+
   const freeCard = `
     <button type="button" class="branch-card free-card ${_branchPickerDraft === FREE_ROAM_SLUG ? 'active' : ''}" data-branch="${FREE_ROAM_SLUG}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
@@ -12215,12 +12391,25 @@ function renderBranchPickerList() {
         <span class="pill" style="font-size:0.72rem;background:#dcfce7;color:#166534;">🎡 Giải Trí</span>
       </div>
       <div style="font-size:0.77rem;color:#14532d;margin-top:4px;line-height:1.45;">
-        • Đi vào bụi cỏ <strong>KHÔNG hiện câu hỏi</strong> &amp; <strong>KHÔNG đánh Boss</strong>.<br>
-        • Thoải mái dạo chơi Công Viên SGU Land (14 trò chơi, góc nhìn 1P), nuôi Pet, mua Hào Quang/Xe, chat nhóm &amp; chơi Arcade 2P cùng bạn bè!<br>
-        • Có thể đổi sang bất kỳ nhánh học tập nào sau này tại <strong>NPC Cố Vấn Phân Nhánh (Zone 1)</strong>.
+        • Khám phá <strong>🏡 Nhà Của Tôi</strong> (trang trí nội thất, trồng trọt nông trại, thăm nhà bạn bè).<br>
+        • Dạo chơi <strong>🎡 Công Viên SGU Land</strong> (6 trò cảm giác mạnh 1P, 7 máy Arcade), <strong>🎬 Rạp Phim Watch Party</strong>, <strong>🎣 Câu Cá</strong>, nuôi Pet, mua Hào Quang/Xe &amp; chat nhóm!<br>
+        • Đi vào bụi cỏ <strong>KHÔNG hiện câu hỏi</strong> &amp; <strong>KHÔNG đánh Boss</strong>.
       </div>
     </button>
   `;
+
+  if (!unlocked) {
+    box.innerHTML = freeCard + _renderSguUnlockBox('branch-sgu-code', 'branch-unlock-msg');
+    box.querySelectorAll('.branch-card').forEach(btn => btn.addEventListener('click', () => {
+      _branchPickerDraft = btn.dataset.branch;
+      SFX.step();
+      renderBranchPickerList();
+    }));
+    _bindSguUnlockBox('branch-sgu-code', 'branch-unlock-msg');
+    return;
+  }
+
+  const unlockedBanner = `<div style="font-size:0.76rem;font-weight:900;color:#15803d;background:#dcfce7;border:2px solid #86efac;border-radius:9px;padding:5px 10px;margin-bottom:8px;">🔓 Đã mở khóa 4 nhánh học tập SGU HRM — bạn có thể chọn tự do!</div>`;
   const courseCards = COURSES.map(c => {
     const cs = readCourseSave(profile.handle, c.slug);
     const bCnt = cs ? Object.values(cs.badges || {}).filter(Boolean).length : 0;
@@ -12237,7 +12426,7 @@ function renderBranchPickerList() {
     `;
   }).join('');
 
-  box.innerHTML = freeCard + courseCards;
+  box.innerHTML = unlockedBanner + freeCard + courseCards;
   box.querySelectorAll('.branch-card').forEach(btn => btn.addEventListener('click', () => {
     _branchPickerDraft = btn.dataset.branch;
     SFX.step();
@@ -12247,7 +12436,8 @@ function renderBranchPickerList() {
 
 window.openBranchPickerModal = function (isOnboarding = false) {
   _branchPickerOnboarding = Boolean(isOnboarding);
-  _branchPickerDraft = profile.courseSlug || FREE_ROAM_SLUG;
+  const unlocked = hasUnlockedSguBranches();
+  _branchPickerDraft = unlocked ? (profile.courseSlug || FREE_ROAM_SLUG) : FREE_ROAM_SLUG;
   branchModalOpen = true;
   clearAutoPath();
   const titleEl = document.getElementById('branch-modal-title');
@@ -12256,14 +12446,16 @@ window.openBranchPickerModal = function (isOnboarding = false) {
   const cancelBtn = document.getElementById('btn-branch-cancel');
   const confirmBtn = document.getElementById('btn-branch-confirm');
   if (titleEl) titleEl.textContent = isOnboarding
-    ? '🧭 Bước 2/2: Chọn Nhánh Học Tập Hoặc "Không Nhánh"'
-    : '🧭 Cố Vấn Phân Nhánh — Chọn / Thay Đổi Nhánh Học Tập';
-  if (subEl) subEl.textContent = isOnboarding
-    ? 'Chọn 1 nhánh ôn tập nếu bạn muốn săn quái bụi cỏ & đánh Boss, hoặc chọn "Không nhánh" để vào chơi giải trí tự do!'
-    : `Nhánh hiện tại của bạn: ${getBranchShortTitle()} — Đổi nhánh bất cứ lúc nào mà vẫn giữ nguyên Skin, Xu, Pet & Phương Tiện!`;
+    ? '🧭 Bước 2/2: Chọn Chế Độ Chơi'
+    : '🧭 Cố Vấn Phân Nhánh — Chế Độ Chơi & Nhánh Học Tập';
+  if (subEl) subEl.textContent = unlocked
+    ? (isOnboarding
+      ? '🔓 Đã mở khóa! Chọn 1 trong 4 nhánh ôn tập hoặc chọn "Không nhánh" để vào chơi giải trí tự do!'
+      : `Nhánh hiện tại của bạn: ${getBranchShortTitle()} — Đổi nhánh bất cứ lúc nào mà vẫn giữ nguyên Skin, Xu, Pet & Phương Tiện!`)
+    : 'Mặc định tài khoản mới sẽ vào chế độ "Không nhánh" (Tự do & Giải trí). Nhập mã mở khóa bên dưới nếu bạn cần chọn nhánh học tập!';
   if (closeBtn) closeBtn.style.display = isOnboarding ? 'none' : 'inline-flex';
   if (cancelBtn) cancelBtn.style.display = isOnboarding ? 'none' : 'inline-flex';
-  if (confirmBtn) confirmBtn.textContent = isOnboarding ? '✅ Xác Nhận & Vào Thế Giới!' : '✅ Đổi Sang Nhánh Này!';
+  if (confirmBtn) confirmBtn.textContent = isOnboarding ? '✅ Xác Nhận & Vào Thế Giới!' : '✅ Đổi Sang Chế Độ Này!';
   renderBranchPickerList();
   openModal('modal-branch-picker');
 };
@@ -12328,8 +12520,299 @@ async function commitBranchSelection() {
   } else {
     showZoneToast(`📘 Đã chuyển sang nhánh: ${getBranchShortTitle()}!`);
   }
-  if (wasOnboarding) checkAndShowChangelogModal();
+  if (wasOnboarding) {
+    // For brand-new accounts, mark current changelog version quietly and open the interactive Newbie Guide immediately!
+    if (window.APP_VERSION) {
+      profile._dbSeenVer = window.APP_VERSION;
+      profile.avatarCfg = { ...(profile.avatarCfg || getDefaultHeroCfg(profile.preset)), _seenVer: window.APP_VERSION };
+      save.lastSeenVersion = window.APP_VERSION;
+      try { localStorage.setItem('tz_seen_ver_' + profile.handle, window.APP_VERSION); } catch {}
+      saveProfile();
+      saveAccountMeta(profile.handle, { avatarCfg: profile.avatarCfg });
+    }
+    setTimeout(() => window.openNewbieGuideModal(true, true), 240);
+  }
 }
+
+// =========================================================================
+// FIRST-TIME & ANYTIME INTERACTIVE NEWBIE GAME GUIDE (5 TABS + QUICK WARPS)
+// =========================================================================
+const NEWBIE_GUIDE_VERSION = 'v1';
+let _ngTabIdx = 0;
+let _ngIsAutoFirst = false;
+let _ngSkipChangelogAfter = false;
+
+function hasSeenNewbieGuide() {
+  if (!profile || !profile.handle) return false;
+  try {
+    if (localStorage.getItem('tz_guide_seen_' + profile.handle) === NEWBIE_GUIDE_VERSION) return true;
+  } catch {}
+  return Boolean(profile.avatarCfg && profile.avatarCfg._guideSeen === NEWBIE_GUIDE_VERSION);
+}
+
+function markNewbieGuideSeen() {
+  if (!profile || !profile.handle) return;
+  try { localStorage.setItem('tz_guide_seen_' + profile.handle, NEWBIE_GUIDE_VERSION); } catch {}
+  profile.avatarCfg = { ...(profile.avatarCfg || getDefaultHeroCfg(profile.preset)), _guideSeen: NEWBIE_GUIDE_VERSION };
+  saveProfile();
+  saveAccountMeta(profile.handle, { avatarCfg: profile.avatarCfg });
+  if (isLoggedIn) queueCloudSync();
+}
+
+function maybeOpenNewbieGuideOrChangelog(isBrandNew = false) {
+  if (!hasSeenNewbieGuide()) {
+    setTimeout(() => {
+      if (isLoggedIn && !skinModalOpen && !branchModalOpen && !battleOpen && !examModalOpen) {
+        window.openNewbieGuideModal(true, isBrandNew);
+      }
+    }, 320);
+  } else if (!isBrandNew) {
+    checkAndShowChangelogModal();
+  }
+}
+
+function getNewbieGuidePages() {
+  const isFree = isNoBranchMode();
+  return [
+    {
+      tab: '🕹️ Điều Khiển',
+      title: '1. Di Chuyển, Tương Tác & Giao Tiếp Online',
+      lead: 'Chào mừng bạn tới thế giới 16-bit TechZone! Dưới đây là các thao tác cơ bản để đi lại, nói chuyện và chơi cùng bạn bè.',
+      cards: [
+        {
+          hd: '🚶 Di chuyển trên Máy tính & Điện thoại',
+          html: '• Dùng phím <span class="ng-kbd">W</span> <span class="ng-kbd">A</span> <span class="ng-kbd">S</span> <span class="ng-kbd">D</span> hoặc phím mũi tên để đi, giữ <span class="ng-kbd">Shift</span> để chạy nhanh.<br>• <strong>Click chuột thẳng lên mặt đất</strong> nhân vật sẽ tự tìm đường chạy tới!<br>• Trên điện thoại: dùng <strong>Joystick 16-bit</strong> góc dưới trái và nút đỏ <strong>A (SPACE)</strong>.'
+        },
+        {
+          hd: '💬 Tương tác với NPC, Cửa & Vật thể',
+          html: '• Đứng cạnh NPC, biển báo, máy trò chơi, ghế ngồi hoặc bờ hồ rồi bấm <span class="ng-kbd">Space</span> / <span class="ng-kbd">E</span> (hoặc <strong>Click trực tiếp</strong> vào vật thể).<br>• Dùng nút <strong>🗺️ Nhiệm Vụ &amp; Map</strong> ở góc dưới phải để dịch chuyển tức thì tới mọi khu vực!'
+        },
+        {
+          hd: '🎭 Biểu cảm, Tư thế & Ping gọi bạn bè',
+          html: '• <span class="ng-kbd">G</span> mở vòng tròn <strong>Biểu cảm</strong> • <span class="ng-kbd">V</span> đổi <strong>Tư thế</strong> (Ngồi, Nằm, Nhảy...).<br>• <span class="ng-kbd">P</span> hoặc <strong>Chuột phải lên bản đồ</strong> để Ping gọi bạn bè chạy tới chỗ bạn!<br>• Bấm <strong>💬 Chat Nhóm</strong> để trò chuyện trực tiếp hiện bong bóng trên đầu nhân vật.'
+        },
+        {
+          hd: '🧰 Túi Đồ, Chụp Ảnh & Nhiệm Vụ Ngày',
+          html: '• <span class="ng-kbd">B</span> mở <strong>🎒 Túi Đồ</strong> (trang bị Pet, Hào Quang, Xe, Danh Hiệu).<br>• <span class="ng-kbd">Q</span> xem <strong>📅 Nhiệm Vụ Ngày</strong> nhận Xu thưởng dễ dàng.<br>• <span class="ng-kbd">K</span> mở chế độ <strong>📸 Chụp Ảnh</strong> lưu khoảnh khắc cùng nhóm!'
+        }
+      ],
+      actions: `
+        <span style="font-size:0.78rem;font-weight:900;color:#166534;">⚡ Thử ngay:</span>
+        <button type="button" class="c-btn sm blue" onclick="guideQuickAction('city')">🏙️ Quảng Trường SGU</button>
+        <button type="button" class="c-btn sm mint" onclick="guideQuickAction('map')">🗺️ Mở Bản Đồ Thế Giới</button>
+      `
+    },
+    {
+      tab: '🏡 Nhà Của Tôi',
+      title: '2. Nhà Của Tôi, Trang Trí Nội Thất & Nông Trại',
+      lead: 'Mỗi người chơi đều sở hữu một ngôi nhà 2 khu vực (Sân Vườn Nông Trại + Phòng Riêng) có thể trang trí tự do và mời bạn bè ghé thăm!',
+      cards: [
+        {
+          hd: '🌱 Sân Vườn & Nông Trại Kiếm Xu (Zone 90)',
+          html: '• Vào <strong>🏡 Nhà Của Tôi</strong> từ Bản đồ hoặc Cài Đặt.<br>• Thanh công cụ phía dưới sẽ tự hiện: chọn <strong>⛏️ Cuốc</strong> đào đất → <strong>🌰 Hạt Giống</strong> để gieo → <strong>💧 Bình Tưới</strong> tưới cây → chờ lớn rồi <strong>🌾 Thu Hoạch</strong> bán kiếm Xu!<br>• Nâng cấp Cuốc Sắt / Cuốc Hoàng Kim để trồng nhanh hơn.'
+        },
+        {
+          hd: '🛋️ Trang Trí Nội Thất Trong Nhà (Zone 91)',
+          html: '• Bước qua cửa chính ngôi nhà để vào <strong>Trong Nhà Của Tôi</strong>.<br>• Bấm nút <strong>🛋️ Trang Trí</strong> trên thanh nhà để mua &amp; đặt <strong>Giường Gỗ, Sofa Nhung, Bàn PC Gaming RGB, Tivi Retro, Đàn Piano, Chậu Monstera, Thảm Ba Tư...</strong><br>• Bạn có thể xoay, di chuyển hoặc cất đồ bất cứ lúc nào!'
+        },
+        {
+          hd: '🤝 Kết Bạn & Ghé Thăm Nhà Nhau',
+          html: '• Bấm biểu tượng <strong>🤝 Bạn Bè</strong> trên thanh dock để gửi lời mời kết bạn với người đang Online.<br>• Trong danh sách bạn bè, bấm <strong>🏡 Thăm Nhà</strong> để dịch chuyển thẳng sang sân vườn / phòng riêng của bạn ấy ngồi chơi cùng nhau!'
+        },
+        {
+          hd: '🌳 Trang Trí Cả Sân Vườn Ngoài Trời',
+          html: '• Ngoài trồng cây, bạn còn đặt được <strong>Ghế Gỗ Sân Vườn, Bồn Hoa, Cây Anh Đào Mini, Cây Bonsai, Hàng Rào Trắng, Bàn Picnic, Hộp Thư Đỏ</strong> ngay ngoài sân nhà mình!'
+        }
+      ],
+      actions: `
+        <span style="font-size:0.78rem;font-weight:900;color:#166534;">⚡ Trải nghiệm Nhà Của Tôi:</span>
+        <button type="button" class="c-btn sm mint" onclick="guideQuickAction('home')">🏡 Về Sân Vườn Nhà Tôi</button>
+        <button type="button" class="c-btn sm blue" onclick="guideQuickAction('house_in')">🛋️ Vào Trong Phòng Riêng</button>
+        <button type="button" class="c-btn sm white" onclick="guideQuickAction('friends')">🤝 Mở Danh Sách Bạn Bè</button>
+      `
+    },
+    {
+      tab: '🎡 SGU Land & Phim',
+      title: '3. Công Viên SGU Land, Rạp Chiếu Phim & Câu Cá',
+      lead: 'Khu vui chơi giải trí rộng lớn với góc nhìn thứ nhất 1P, 7 máy Arcade, Rạp phim xem YouTube chung và hồ câu cá kiếm Xu cực vui!',
+      cards: [
+        {
+          hd: '🎢 6 Trò Cảm Giác Mạnh Góc Nhìn 1P (Zone 95)',
+          html: '• Tới cổng <strong>🎡 SGU Land</strong> từ Thành Phố SGU hoặc Bản đồ.<br>• Đứng vào hàng đợi &amp; bấm <span class="ng-kbd">Space</span> để chơi chung với bạn bè: <strong>🎠 Ngựa Gỗ</strong>, <strong>🏴‍☠️ Tàu Cướp Biển</strong>, <strong>🎢 Tàu Lượn Siêu Tốc</strong>, <strong>🗼 Tháp Rơi Tự Do</strong>, <strong>🎡 Đu Quay Khổng Lồ</strong> &amp; <strong>🦢 Đạp Vịt</strong>!'
+        },
+        {
+          hd: '🕹️ 7 Máy Arcade, Club & Đua Xe',
+          html: '• Thử sức săn Xu &amp; thú bông ở khu máy trò chơi: <strong>🔨 Đập Bug 16-Bit</strong>, <strong>🧸 Máy Gắp Thú Bông</strong>, <strong>🎰 Vòng Quay May Mắn</strong>, <strong>🎈 Bắn Bóng Bay</strong>, <strong>🏀 Ném Bóng Rổ</strong>, <strong>🥊 Đấm Đo Lực 999</strong>, <strong>🎵 Audition 16-Bit Club</strong> &amp; đường đua Go-Kart!'
+        },
+        {
+          hd: '🎬 Rạp Chiếu Phim Watch Party (Zone 92)',
+          html: '• Cổng Rạp Phim nằm trong Công Viên SGU Land.<br>• Ngồi lên ghế nhung đỏ, bấm điều khiển màn hình để dán link <strong>YouTube / MP4</strong> — tất cả bạn bè trong rạp sẽ <strong>xem phim đồng bộ thời gian thực</strong> cùng nhau!'
+        },
+        {
+          hd: '🎣 Câu Cá Bờ Hồ Kiếm Xu & Rương Báu',
+          html: '• Đi tới sát mép nước bất kỳ hồ nào ngoài trời, bấm <span class="ng-kbd">Space</span> hoặc <strong>Click vào mặt nước</strong> để quăng cần.<br>• Đợi phao giật rồi canh thanh lực đúng vùng vàng để câu <strong>Cá Koi Hoàng Kim, Rương Xu, Cá Rồng 16-Bit</strong>!'
+        }
+      ],
+      actions: `
+        <span style="font-size:0.78rem;font-weight:900;color:#166534;">⚡ Đi chơi ngay:</span>
+        <button type="button" class="c-btn sm" style="background:#ec4899;color:#fff;" onclick="guideQuickAction('park')">🎡 Vào Công Viên SGU Land</button>
+        <button type="button" class="c-btn sm purple" onclick="guideQuickAction('cinema')">🎬 Vào Rạp Chiếu Phim</button>
+      `
+    },
+    {
+      tab: '🐾 Pet & Thời Trang',
+      title: '4. Đổi Skin, Nuôi Thú Cưng, Hào Quang & Phương Tiện',
+      lead: 'Tạo phong cách độc nhất 16-bit: thay đổi ngoại hình miễn phí và dùng Xu kiếm được để sưu tập Pet, Hào Quang & Xe cực chất!',
+      cards: [
+        {
+          hd: '🎨 Tủ Đồ Skin 16-Bit Miễn Phí',
+          html: '• Click vào <strong>ảnh nhân vật góc trên bên trái</strong> (hoặc <strong>⚙️ Cài Đặt → 🎨 Skin</strong>) bất cứ lúc nào.<br>• Phối tự do 8 kiểu tóc, 12 màu tóc, 8 loại mũ (Tai Mèo, Vương Miện, Tai Nghe...), kính, áo giáp/hoodie/vest, cánh/áo choàng!'
+        },
+        {
+          hd: '🐾 Cửa Hàng Thú Cưng (Zone 98)',
+          html: '• Ghé <strong>🐾 Shop Pet</strong> để nhận nuôi thú cưng 16-bit chạy lăng xăng theo sau nhân vật của bạn khắp bản đồ và hiển thị cho mọi người Online cùng thấy!'
+        },
+        {
+          hd: '✨ Shop Hào Quang (Zone 97) & 🚗 Gara Xe (Zone 96)',
+          html: '• <strong>✨ Hào Quang:</strong> hiệu ứng vòng sáng lung linh dưới chân nhân vật.<br>• <strong>🚗 Phương Tiện:</strong> mua xe/thú cưỡi để tăng tốc độ chạy khi dạo phố &amp; đi công viên.<br>• Mở <strong>🎒 Túi Đồ (<span class="ng-kbd">B</span>)</strong> để bật/tắt nhanh mọi trang bị!'
+        },
+        {
+          hd: '🏆 Nhiệm Vụ Ngày & Bảng Xếp Hạng',
+          html: '• Hoàn thành <strong>📅 Nhiệm Vụ Ngày (<span class="ng-kbd">Q</span>)</strong> mỗi ngày để nhận thưởng Xu nhanh.<br>• Xem <strong>🏆 Xếp Hạng</strong> để theo dõi thành tích &amp; danh hiệu của cộng đồng.'
+        }
+      ],
+      actions: `
+        <span style="font-size:0.78rem;font-weight:900;color:#166534;">⚡ Mua sắm &amp; làm đẹp:</span>
+        <button type="button" class="c-btn sm blue" onclick="guideQuickAction('skin')">🎨 Đổi Skin Ngay</button>
+        <button type="button" class="c-btn sm mint" onclick="guideQuickAction('petshop')">🐾 Ghé Shop Pet</button>
+        <button type="button" class="c-btn sm white" onclick="guideQuickAction('bag')">🎒 Mở Túi Đồ</button>
+      `
+    },
+    {
+      tab: '🧭 Bản Đồ & Chế Độ',
+      title: '5. Cách Dùng Bản Đồ Dịch Chuyển & Chế Độ Nhánh',
+      lead: 'Mọi địa điểm lớn đều cách bạn đúng 1 cú click trên Bản Đồ Thế Giới — và bạn có thể xem lại hướng dẫn này bất cứ lúc nào!',
+      cards: [
+        {
+          hd: '🗺️ Dịch Chuyển Tức Thì 1 Click',
+          html: '• Bấm <strong>🗺️ Nhiệm Vụ &amp; Map</strong> (góc dưới phải) để mở Bản Đồ Pixel toàn thế giới.<br>• Click thẳng vào <strong>Thành Phố SGU, Nhà Của Tôi, Công Viên SGU Land, Rạp Phim, Shop Pet/Hào Quang/Xe</strong> để bay tới ngay mà không cần đi bộ xa!'
+        },
+        {
+          hd: isFree ? '🌿 Chế Độ Hiện Tại: Không Nhánh (Tự Do)' : '📘 Chế Độ Hiện Tại: Nhánh Học Tập SGU',
+          html: isFree
+            ? '• Bạn đang chơi ở chế độ <strong>🌿 Tự Do &amp; Giải Trí</strong> — đi vào bụi cỏ <strong>không gặp câu hỏi</strong> và <strong>không bị chặn bởi Boss</strong>.<br>• Nếu sau này có <strong>mã mở khóa nhánh học tập</strong>, hãy vào <strong>⚙️ Cài Đặt → 🌐 Đổi Nhánh</strong> để nhập mã mở khóa!'
+            : '• Bạn đang mở khóa nhánh học tập <strong>' + esc(getBranchShortTitle()) + '</strong>!<br>• Khám phá Zones 1–6 (đấu bụi cỏ &amp; Boss), <strong>🏫 Phòng Thi Thử Vấn Đáp AI</strong>, <strong>🎯 Tô Đen Code</strong>, <strong>🧩 Điền Ô Trống</strong> &amp; <strong>🐉 Raid Boss 4P</strong> trong Cài Đặt!'
+        },
+        {
+          hd: '⚙️ Tiện Ích Trong Cài Đặt',
+          html: '• Bật/tắt <strong>🎵 Nhạc nền / 🔊 SFX</strong>, đổi <strong>🌦️ Thời Tiết</strong>, bật/tắt <strong>🕹️ Tay Cầm cảm ứng</strong>, phóng <strong>⛶ Toàn Màn Hình</strong>.<br>• Cần xem lại hướng dẫn? Luôn có nút <strong>📖 Hướng Dẫn</strong> ngay góc dưới phải màn hình!'
+        },
+        {
+          hd: '💾 Tự Động Lưu Cloud',
+          html: '• Skin, Xu, Nhà Của Tôi, Nông Trại, Pet, Hào Quang &amp; Phương Tiện của bạn đều tự động đồng bộ lên tài khoản để đăng nhập trên máy tính lẫn điện thoại!'
+        }
+      ],
+      actions: `
+        <span style="font-size:0.78rem;font-weight:900;color:#166534;">⚡ Bắt đầu hành trình:</span>
+        <button type="button" class="c-btn sm mint" onclick="guideQuickAction('home')">🏡 Tới Nhà Của Tôi</button>
+        <button type="button" class="c-btn sm" style="background:#ec4899;color:#fff;" onclick="guideQuickAction('park')">🎡 Tới SGU Land</button>
+        <button type="button" class="c-btn sm blue" onclick="guideQuickAction('map')">🗺️ Xem Bản Đồ</button>
+      `
+    }
+  ];
+}
+
+function renderNewbieGuide() {
+  const pages = getNewbieGuidePages();
+  if (_ngTabIdx < 0) _ngTabIdx = 0;
+  if (_ngTabIdx >= pages.length) _ngTabIdx = pages.length - 1;
+  const pg = pages[_ngTabIdx];
+
+  const tabsEl = document.getElementById('ng-tabs');
+  if (tabsEl) {
+    tabsEl.innerHTML = pages.map((p, i) =>
+      `<button type="button" class="ng-tab ${i === _ngTabIdx ? 'active' : ''}" onclick="setNewbieGuideTab(${i})">${p.tab}</button>`
+    ).join('');
+  }
+  const bodyEl = document.getElementById('ng-body');
+  if (bodyEl) {
+    bodyEl.innerHTML = `
+      <div class="ng-hero">
+        <h3>${pg.title}</h3>
+        <p>${pg.lead}</p>
+      </div>
+      <div class="ng-grid">
+        ${pg.cards.map(c => `<div class="ng-card"><div class="ng-card-hd">${c.hd}</div><div>${c.html}</div></div>`).join('')}
+      </div>
+      <div class="ng-actions">${pg.actions}</div>
+    `;
+  }
+  const stepEl = document.getElementById('ng-step-badge');
+  const prevBtn = document.getElementById('btn-ng-prev');
+  const nextBtn = document.getElementById('btn-ng-next');
+  if (stepEl) stepEl.textContent = `${_ngTabIdx + 1} / ${pages.length}`;
+  if (prevBtn) prevBtn.disabled = _ngTabIdx === 0;
+  if (nextBtn) {
+    nextBtn.style.display = _ngTabIdx === pages.length - 1 ? 'none' : 'inline-flex';
+  }
+}
+
+window.setNewbieGuideTab = function (idx) {
+  _ngTabIdx = idx;
+  if (typeof SFX !== 'undefined') SFX.step();
+  renderNewbieGuide();
+};
+
+window.stepNewbieGuide = function (delta) {
+  const pages = getNewbieGuidePages();
+  _ngTabIdx = Math.max(0, Math.min(pages.length - 1, _ngTabIdx + delta));
+  if (typeof SFX !== 'undefined') SFX.step();
+  renderNewbieGuide();
+};
+
+window.openNewbieGuideModal = function (isAutoFirst = false, skipChangelogAfter = false, startTab = 0) {
+  _ngIsAutoFirst = Boolean(isAutoFirst);
+  _ngSkipChangelogAfter = Boolean(skipChangelogAfter);
+  _ngTabIdx = startTab || 0;
+  clearAutoPath();
+  renderNewbieGuide();
+  openModal('modal-newbie-guide');
+};
+
+window.closeNewbieGuideModal = function () {
+  const wasAuto = _ngIsAutoFirst;
+  const skipCl = _ngSkipChangelogAfter;
+  _ngIsAutoFirst = false;
+  _ngSkipChangelogAfter = false;
+  closeModal('modal-newbie-guide');
+  markNewbieGuideSeen();
+  if (typeof SFX !== 'undefined') SFX.coin();
+  if (wasAuto && !skipCl) {
+    setTimeout(() => checkAndShowChangelogModal(), 250);
+  }
+};
+
+window.guideQuickAction = function (act) {
+  window.closeNewbieGuideModal();
+  if (act === 'home') { if (typeof returnToMyOwnHome === 'function') returnToMyOwnHome(); }
+  else if (act === 'house_in') { window.visitingHome = null; warpToZone(91, 7, 10, 'up'); }
+  else if (act === 'city') { warpToZone(89, 21, 20, 'up'); }
+  else if (act === 'park') { warpToZone(95, 32, 37, 'up'); }
+  else if (act === 'cinema') { warpToZone(92, 9, 12, 'up'); }
+  else if (act === 'petshop') { warpToZone(98, 6, 8, 'up'); }
+  else if (act === 'skin') { openSkinModal(false); }
+  else if (act === 'bag') { if (typeof openBagModal === 'function') openBagModal(); }
+  else if (act === 'friends') { if (typeof openFriendsModal === 'function') openFriendsModal(); }
+  else if (act === 'map') { if (typeof openPixelWorldMap === 'function') openPixelWorldMap(); }
+};
+
+document.addEventListener('keydown', e => {
+  const gModal = document.getElementById('modal-newbie-guide');
+  if (!gModal || !gModal.classList.contains('open')) return;
+  if (e.key === 'Escape') { e.preventDefault(); window.closeNewbieGuideModal(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); window.stepNewbieGuide(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); window.stepNewbieGuide(-1); }
+});
 
 const _branchConfirmBtn = document.getElementById('btn-branch-confirm');
 if (_branchConfirmBtn) _branchConfirmBtn.addEventListener('click', commitBranchSelection);
@@ -12419,15 +12902,32 @@ function openLobbyModal() {
 
 function renderLobbyCourses() {
   const cw = document.getElementById('lb-courses');
+  const unlocked = hasUnlockedSguBranches();
+  if (!unlocked) lobbyCourse = FREE_ROAM_SLUG;
+  const lbl = document.getElementById('lb-courses-label');
+  if (lbl) {
+    lbl.textContent = unlocked
+      ? '📚 Chọn Khóa Học / Chế Độ Chơi (Đã mở khóa 4 nhánh SGU — đổi chéo thoải mái!):'
+      : '🌿 Chế Độ Chơi Hiện Tại (Nhập mã mở khóa nếu bạn muốn chọn các nhánh học tập):';
+  }
   const freeCard = `
     <button type="button" class="course-card ${lobbyCourse === FREE_ROAM_SLUG ? 'active' : ''}" data-course="${FREE_ROAM_SLUG}" style="${lobbyCourse === FREE_ROAM_SLUG ? 'background:#bbf7d0;border-color:#15803d;' : 'background:#f0fdf4;'}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
         <strong style="color:#15803d;">🌿 Không Nhánh — Chế Độ Tự Do &amp; Giải Trí</strong>
         <span class="pill" style="font-size:0.72rem;background:#dcfce7;color:#166534;">🎡 Free Roam</span>
       </div>
-      <div style="font-size:0.75rem;color:#166534;margin-top:3px;">Đi vào bụi cỏ không hiện câu hỏi &amp; không đánh Boss — chỉ dạo chơi Công viên SGU Land, nuôi Pet, chơi Mini-Game &amp; chat nhóm!</div>
+      <div style="font-size:0.75rem;color:#166534;margin-top:3px;">Đi vào bụi cỏ không hiện câu hỏi &amp; không đánh Boss — chỉ dạo chơi Nhà Của Tôi, Công viên SGU Land, Rạp Phim, Câu Cá, nuôi Pet &amp; chat nhóm!</div>
     </button>
   `;
+  if (!unlocked) {
+    cw.innerHTML = freeCard + _renderSguUnlockBox('lobby-sgu-code', 'lobby-unlock-msg');
+    cw.querySelectorAll('.course-card').forEach(btn => btn.addEventListener('click', () => {
+      lobbyCourse = btn.dataset.course;
+      renderLobbyCourses();
+    }));
+    _bindSguUnlockBox('lobby-sgu-code', 'lobby-unlock-msg');
+    return;
+  }
   cw.innerHTML = freeCard + COURSES.map(c => {
     const cs = readCourseSave(profile.handle, c.slug);
     const bCnt = cs ? Object.values(cs.badges || {}).filter(Boolean).length : 0;
@@ -12786,7 +13286,10 @@ setTimeout(async () => {
         const needsBranch = !meta.branchPickedDone && !BUILTIN_ACCOUNTS.some(b => b.handle === profile.handle);
         if (!profile.firstLoginDone) openSkinModal(true, needsBranch);
         else if (needsBranch) openBranchPickerModal(true);
-        else showZoneToast(`Chào mừng trở lại, ${profile.displayName}! (${getBranchShortTitle()})`);
+        else {
+          showZoneToast(`Chào mừng trở lại, ${profile.displayName}! (${getBranchShortTitle()})`);
+          maybeOpenNewbieGuideOrChangelog(false);
+        }
         return;
       }
     }

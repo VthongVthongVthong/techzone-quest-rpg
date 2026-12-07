@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.16.3';
+  const APP_VERSION = '0.16.4';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.16.4',
+      date: '07/12/2026',
+      title: '🔐 Khóa Nhánh Học Tập Mặc Định Khi Tạo Acc (Mã "SGU") & 📖 Cẩm Nang Tân Thủ Tương Tác Ngay Lúc Mới Vào Game!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'ĐĂNG KÝ', text: '🌿 Tài khoản đăng ký mới nay mặc định chỉ hiển thị chế độ **Không Nhánh (Tự Do & Giải Trí)**; khi nhập đúng mã mở khóa **`SGU`** (ở form Đăng ký, Bước 2 Chọn Chế Độ, hoặc **Cài Đặt → Đổi Nhánh**) mới mở khóa 4 nhánh ôn tập SGU HRM!' },
+        { tag: 'TÂN THỦ', text: '📖 Tự động mở **Cẩm Nang Tân Thủ 5 phần** ngay lần đầu vào thế giới — hướng dẫn chi tiết cách di chuyển/tương tác, **🏡 Nhà Của Tôi** (trồng trọt nông trại, trang trí nội thất, thăm nhà bạn bè), **🎡 Công Viên SGU Land**, **🎬 Rạp Chiếu Phim**, **🎣 Câu Cá**, **🐾 Pet / Hào Quang / Xe**, kèm nút dịch chuyển thử 1-click!' },
+        { tag: 'TIỆN ÍCH', text: '✨ Gắn sẵn nút **📖 Hướng Dẫn** trên thanh Dock máy tính, thanh nhanh điện thoại và trong **⚙️ Cài Đặt** để người chơi mở lại bất cứ lúc nào.' }
+      ]
+    },
     {
       version: '0.16.3',
       date: '06/12/2026',
       title: '🎯 Tinh Chỉnh Câu Hỏi Thực Chiến Nghiệp Vụ & Công Nghệ — Đúng 100% Phần Làm Từng Thành Viên (Bỏ Hỏi Migration & Bỏ AI Ở Tuyến Thông)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CÔNG NGHỆ', text: '🛠️ Bổ sung bộ câu hỏi thực chiến đúng trọng tâm vấn đáp cho cả 4 nhánh: **Bcrypt + JWT HS256 + FastAPI RBAC** (phân quyền & mã hóa), **Recharts SVG** (render biểu đồ), **`openpyxl` + `BytesIO` + CSV UTF-8 BOM** (xuất/nhập Excel), **ReportLab PDF vs CSS `@media print` + `window.print()`** (in A4), **Pillow + Cloudinary SHA-1**, và **TrackAsia Map + Haversine + `ipaddress` CIDR**!' },
         { tag: 'CHÍNH XÁC', text: '✅ Rà soát lại 100% quyền sở hữu mã nguồn theo lịch sử git của từng bạn: **gỡ sạch mọi câu hỏi AI khỏi tuyến Huỳnh Viễn Thông** (chỉ Hải phụ trách AI Copilot), chuyển backend `overtime_requests.py` về đúng chủ sở hữu **Đoàn Trung Kiên**, và tặng **Võ Hoàng Bảo** thêm bài tô đen code `reapply_payroll_adjustments` & `flag_payroll_recalc`!' },
