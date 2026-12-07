@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.17.0-mxdcy9fo" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.0-mxdcy9fo" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.0-mxdcy9fo" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.0-mxdcy9fo" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.0-mxdcy9fo" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.0-mxdcy9fo" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.0-mxdcy9fo" />
+  <link rel="manifest" href="./manifest.json?v=0.17.1-mxdd79er" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.1-mxdd79er" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.1-mxdd79er" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.1-mxdd79er" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.1-mxdd79er" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.1-mxdd79er" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.1-mxdd79er" />
   <script>
-    window.APP_BUILD_ID = "0.17.0-mxdcy9fo";
+    window.APP_BUILD_ID = "0.17.1-mxdd79er";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4045,17 +4045,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.17.0-mxdcy9fo so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.17.1-mxdd79er so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.17.0-mxdcy9fo"></script>
-<script src="./courses_data.js?v=0.17.0-mxdcy9fo"></script>
-<script src="./exam_bank.js?v=0.17.0-mxdcy9fo"></script>
-<script src="./member_db_guides.js?v=0.17.0-mxdcy9fo"></script>
-<script src="./code_previews.js?v=0.17.0-mxdcy9fo"></script>
-<script src="./changelog_data.js?v=0.17.0-mxdcy9fo"></script>
-<script src="./world_map_ui.js?v=0.17.0-mxdcy9fo"></script>
-<script src="./locate_files.js?v=0.17.0-mxdcy9fo"></script>
-<script src="./cloze_bank.js?v=0.17.0-mxdcy9fo"></script>
+<script src="./config.js?v=0.17.1-mxdd79er"></script>
+<script src="./courses_data.js?v=0.17.1-mxdd79er"></script>
+<script src="./exam_bank.js?v=0.17.1-mxdd79er"></script>
+<script src="./member_db_guides.js?v=0.17.1-mxdd79er"></script>
+<script src="./code_previews.js?v=0.17.1-mxdd79er"></script>
+<script src="./changelog_data.js?v=0.17.1-mxdd79er"></script>
+<script src="./world_map_ui.js?v=0.17.1-mxdd79er"></script>
+<script src="./locate_files.js?v=0.17.1-mxdd79er"></script>
+<script src="./cloze_bank.js?v=0.17.1-mxdd79er"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -8458,6 +8458,19 @@ function isPeerAlive(rp) {
   return Boolean(rp.inPresence || (Date.now() - (rp.lastSeen || 0) < 180000));
 }
 
+window.isPeerVisibleInMyInstance = function (rp) {
+  if (!rp || typeof save === 'undefined' || !save) return false;
+  if (rp.zoneId !== save.zoneId || !isPeerAlive(rp)) return false;
+  if (save.zoneId === 90 || save.zoneId === 91) {
+    const myHost = (typeof getActiveHomeOwnerHandle === 'function'
+      ? String(getActiveHomeOwnerHandle() || '')
+      : String((typeof profile !== 'undefined' && profile && profile.handle) || '')).toLowerCase();
+    const rpHost = String(rp.homeOwner || rp.handle || '').toLowerCase();
+    if (myHost && rpHost && myHost !== rpHost) return false;
+  }
+  return true;
+};
+
 function setOnlineBadge(stateText, ok) {
   const el = document.getElementById('online-pill');
   if (!el) return;
@@ -8551,7 +8564,7 @@ function renderOnlineRosterModal() {
   }
 
   listEl.innerHTML = filtered.map((p, idx) => {
-    const sameZ = !p.isMe && p.zoneId === save.zoneId;
+    const sameZ = !p.isMe && (typeof isPeerVisibleInMyInstance === 'function' ? isPeerVisibleInMyInstance(p) : (p.zoneId === save.zoneId));
     const stText = p.status === 'pvp' ? '⚡ Đấu PvP 1v1' : (p.status === 'boss' ? '⚔️ Đánh Boss' : (p.status === 'wild' ? '🌿 Bụi cỏ' : (p.status === 'code' ? '📚 Soi code' : '🟢 Tự do')));
     const zLbl = p.zoneId === 0 ? 'Phòng KTX' : (p.zoneId === 89 ? '🏙️ TP SGU' : (p.zoneId === 90 ? '🏡 Vườn Nhà' : (p.zoneId === 91 ? '🛋️ Trong Nhà' : (p.zoneId === 92 ? '🎬 Rạp Phim' : (p.zoneId === 99 ? 'Phòng Thi' : (p.zoneId === 98 ? 'Pet Shop' : (p.zoneId === 97 ? 'Tiệm Hào Quang' : (p.zoneId === 96 ? 'Tiệm Xe' : (p.zoneId === 95 ? '🎡 SGU Land' : `Zone ${p.zoneId}`)))))))));
     const petDef = (typeof getPetDef === 'function' && p.activePet) ? getPetDef(p.activePet) : null;
@@ -8643,6 +8656,9 @@ function broadcastMyState(extra = {}) {
     activeMount: save.activeMount || null,
     activeTitle: save.activeTitle || null,
     homeOwner: ((save.zoneId === 90 || save.zoneId === 91) && typeof getActiveHomeOwnerHandle === 'function') ? getActiveHomeOwnerHandle() : null,
+    shopOriginZone: (save.zoneId === 98 || save.zoneId === 97 || save.zoneId === 96)
+      ? ((window._cityShopReturn && window._cityShopReturn.zoneId) || (isNoBranchMode() ? 89 : null))
+      : null,
     ...(typeof getSocialExtraState === 'function' ? getSocialExtraState() : {}),
     ...extra
   };
@@ -9658,9 +9674,11 @@ function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true, warpMeta =
     showZoneToast('🌿 Chế độ Tự Do chỉ đi giữa 🏙️ Thành Phố SGU, 🏡 Nhà Của Tôi & 🎡 SGU Land! (Gặp Cố Vấn Phân Nhánh ở quảng trường nếu muốn mở khu học tập)');
     return;
   }
-  // Remember if player entered Pet/Aura/Mount shop from SGU City so exiting returns to SGU City!
-  if (save.zoneId === 89 && (zoneId === 98 || zoneId === 97 || zoneId === 96)) {
-    window._cityShopReturn = { zoneId: 89, x: zoneId === 98 ? 7 : (zoneId === 97 ? 12 : 32), y: 23, dir: 'down' };
+  // Remember if player entered Pet/Aura/Mount shop from SGU City (89) or SGU Land (95) so map & exit stay accurate!
+  if ((save.zoneId === 89 || save.zoneId === 95) && (zoneId === 98 || zoneId === 97 || zoneId === 96)) {
+    window._cityShopReturn = save.zoneId === 89
+      ? { zoneId: 89, x: zoneId === 98 ? 7 : (zoneId === 97 ? 12 : 32), y: 23, dir: 'down' }
+      : { zoneId: 95, x: save.px, y: save.py, dir: 'down' };
   } else if (zoneId !== 98 && zoneId !== 97 && zoneId !== 96) {
     window._cityShopReturn = null;
   }
@@ -9985,7 +10003,7 @@ function interactFront() {
   for (const [cx, cy] of list) {
     const npc = z.npcs.find(n => n.x === cx && n.y === cy);
     if (npc) { talkToNpc(npc); return; }
-    const peerHit = Object.values(remotePlayers).find(rp => rp.zoneId === save.zoneId && isPeerAlive(rp) && Math.round(rp.rx) === cx && Math.round(rp.ry) === cy);
+    const peerHit = Object.values(remotePlayers).find(rp => isPeerVisibleInMyInstance(rp) && Math.round(rp.rx) === cx && Math.round(rp.ry) === cy);
     if (peerHit && typeof openPeerActionModal === 'function') { openPeerActionModal(peerHit); return; }
     if (z.boss && z.boss.x === cx && z.boss.y === cy) { triggerBossEncounter(z); return; }
     if (!z.isIndoor && typeof findZoneChestAt === 'function') {
@@ -10075,7 +10093,7 @@ cv.addEventListener('click', e => {
 
   // Detect clicking directly on an online teammate sprite (including head hitbox!)
   const clickedPeer = Object.values(remotePlayers).find(rp => {
-    if (rp.zoneId !== save.zoneId || !isPeerAlive(rp)) return false;
+    if (!isPeerVisibleInMyInstance(rp)) return false;
     const px = Math.round(rp.rx), py = Math.round(rp.ry);
     return (gx === px && (gy === py || gy === py - 1));
   });
@@ -11138,7 +11156,7 @@ function drawWorld(dt60 = 1) {
   if (typeof drawDynamicWeather === 'function') drawDynamicWeather(ctx, z, VIEW_W, VIEW_H, tick);
   const peerLights = [];
   Object.values(remotePlayers).forEach(rp => {
-    if (rp.zoneId === save.zoneId && isPeerAlive(rp)) {
+    if (isPeerVisibleInMyInstance(rp)) {
       peerLights.push({ x: rp.rx * TILE + 16, y: rp.ry * TILE + 12 });
     }
   });
@@ -11185,7 +11203,7 @@ function drawWorld(dt60 = 1) {
       }
     };
     Object.values(remotePlayers).forEach(rp => {
-      if (rp.zoneId === save.zoneId && isPeerAlive(rp)) {
+      if (isPeerVisibleInMyInstance(rp)) {
         const pFrames = getFramesForAvatar(rp.avatarCfg, rp.preset);
         drawMiniAvatar(pFrames && pFrames.down ? pFrames.down[0] : null, mx + rp.rx * ms + 1, my + rp.ry * ms + 1, '#4ade80', '#064e3b', 12);
       }
@@ -16438,6 +16456,10 @@ function drawMiniMapPings(ctx, mx, my, ms, tickNow) {
   const now = Date.now();
   for (const pg of activeMapPings) {
     if (pg.zoneId !== save.zoneId) continue;
+    if ((save.zoneId === 90 || save.zoneId === 91) && pg.fromHandle && typeof profile !== 'undefined' && profile && pg.fromHandle !== profile.handle) {
+      const rp = (typeof remotePlayers !== 'undefined') ? remotePlayers[pg.fromHandle] : null;
+      if (typeof isPeerVisibleInMyInstance === 'function' && (!rp || !isPeerVisibleInMyInstance(rp))) continue;
+    }
     const elapsed = now - pg.bornAt;
     if (elapsed >= pg.durationMs) continue;
     const def = MAP_PING_TYPES[pg.kind] || MAP_PING_TYPES.rally;
@@ -18165,11 +18187,16 @@ function getActiveAuraNightLights(heroRx, heroRy, TILE = 32, tickNow = 0) {
     }
   }
 
-  // 2. Online peers' active Auras in the same zone
+  // 2. Online peers' active Auras in the same zone (and same home instance!)
   if (typeof remotePlayers !== 'undefined' && typeof save !== 'undefined' && save) {
     Object.values(remotePlayers).forEach(rp => {
-      if (!rp || rp.zoneId !== save.zoneId || !rp.activeAura) return;
-      if (typeof isPeerAlive === 'function' && !isPeerAlive(rp)) return;
+      if (!rp || !rp.activeAura) return;
+      if (typeof isPeerVisibleInMyInstance === 'function') {
+        if (!isPeerVisibleInMyInstance(rp)) return;
+      } else {
+        if (rp.zoneId !== save.zoneId) return;
+        if (typeof isPeerAlive === 'function' && !isPeerAlive(rp)) return;
+      }
       const def = getAuraDef(rp.activeAura);
       if (def) {
         out.push({
@@ -18184,8 +18211,11 @@ function getActiveAuraNightLights(heroRx, heroRy, TILE = 32, tickNow = 0) {
   }
 
   // 3. Single soft trailing ground light along active Splash Afterimage Trail (zero stacking glare!)
-  Object.values(_auraTrails).forEach(st => {
+  Object.entries(_auraTrails).forEach(([tKey, st]) => {
     if (!st || !st.ghosts || !st.ghosts.length) return;
+    if (tKey !== 'me' && typeof isPeerVisibleInMyInstance === 'function' && typeof remotePlayers !== 'undefined') {
+      if (!isPeerVisibleInMyInstance(remotePlayers[tKey])) return;
+    }
     const gh = st.ghosts[Math.floor(st.ghosts.length / 2)];
     if (!gh) return;
     const age = now - gh.bornAt;
@@ -18246,8 +18276,13 @@ function drawLuminousAuraNightOverlay(ctx, ox, oy, heroRx, heroRy, tickNow, TILE
   }
   if (typeof remotePlayers !== 'undefined' && typeof save !== 'undefined' && save) {
     Object.values(remotePlayers).forEach(rp => {
-      if (!rp || rp.zoneId !== save.zoneId || !rp.activeAura) return;
-      if (typeof isPeerAlive === 'function' && !isPeerAlive(rp)) return;
+      if (!rp || !rp.activeAura) return;
+      if (typeof isPeerVisibleInMyInstance === 'function') {
+        if (!isPeerVisibleInMyInstance(rp)) return;
+      } else {
+        if (rp.zoneId !== save.zoneId) return;
+        if (typeof isPeerAlive === 'function' && !isPeerAlive(rp)) return;
+      }
       drawActorGlow(rp.activeAura, rp.rx, rp.ry, 0.92);
     });
   }
@@ -18255,8 +18290,11 @@ function drawLuminousAuraNightOverlay(ctx, ox, oy, heroRx, heroRy, tickNow, TILE
   // Gentle Colored Splash Afterimage Trail Echo ON TOP of Night Darkness (source-over -> NEVER blows out to white!)
   if (cv && g) {
     ctx.globalCompositeOperation = 'source-over';
-    Object.values(_auraTrails).forEach(st => {
+    Object.entries(_auraTrails).forEach(([tKey, st]) => {
       if (!st || !st.ghosts || !st.ghosts.length) return;
+      if (tKey !== 'me' && typeof isPeerVisibleInMyInstance === 'function' && typeof remotePlayers !== 'undefined') {
+        if (!isPeerVisibleInMyInstance(remotePlayers[tKey])) return;
+      }
       for (let i = 0; i < st.ghosts.length; i++) {
         const gh = st.ghosts[i];
         const age = now - gh.bornAt;

@@ -326,8 +326,20 @@
       }
     }
 
-    // Helper: Map Zone 98 (Pet Shop interior) onto Zone 2 node on the continent map
-    const mapZoneToNodeId = zid => (zid === 98 ? 2 : (zid === 97 ? 3 : (zid === 96 ? 4 : (zid === 94 || zid === 93 || zid === 92 ? 95 : (zid === 91 ? 90 : zid)))));
+    // Helper: Map indoor shop & park/home sub-zones accurately to their real parent hub!
+    const mapZoneToNodeId = (zid, isSelf = false, peerObj = null) => {
+      if (zid === 98 || zid === 97 || zid === 96) {
+        if (isSelf && typeof window !== 'undefined' && window._cityShopReturn && window._cityShopReturn.zoneId) {
+          return window._cityShopReturn.zoneId;
+        }
+        if (peerObj && peerObj.shopOriginZone) return peerObj.shopOriginZone;
+        if (isFreeRoamMapMode()) return 89;
+        return zid === 98 ? 2 : (zid === 97 ? 3 : 4);
+      }
+      if (zid === 94 || zid === 93 || zid === 92) return 95;
+      if (zid === 91) return 90;
+      return zid;
+    };
     const drawMiniFacePin = (spr, cx, cy, borderCol, bgCol, sz, nameShort) => {
       const x0 = Math.round(cx - sz / 2), y0 = Math.round(cy - sz / 2);
       g.fillStyle = '#020617'; g.fillRect(x0 - 2, y0 - 2, sz + 4, sz + 4);
@@ -348,7 +360,8 @@
     };
 
     // 3. Draw visible region nodes + live mini pixel avatars of YOU & ALL Online teammates!
-    const curNodeId = mapZoneToNodeId(curZoneId);
+    const curNodeId = mapZoneToNodeId(curZoneId, true, null);
+    const myActiveHomeHost = (typeof getActiveHomeOwnerHandle === 'function' ? String(getActiveHomeOwnerHandle() || '') : String((typeof profile !== 'undefined' && profile && profile.handle) || '')).toLowerCase();
     for (const node of activeNodes) {
       const unlocked = isZoneUnlockedOnMap(node.id);
       const beaten = Boolean(badges[node.id]);
@@ -358,7 +371,16 @@
 
       // Draw crisp mini pixel avatars of Online Teammates currently in this zone!
       if (typeof remotePlayers !== 'undefined' && remotePlayers) {
-        const friendsHere = Object.values(remotePlayers).filter(rp => mapZoneToNodeId(rp.zoneId) === node.id && (rp.inPresence || (Date.now() - rp.lastSeen < 180000)));
+        const friendsHere = Object.values(remotePlayers).filter(rp => {
+          if (!rp || !(rp.inPresence || (Date.now() - rp.lastSeen < 180000))) return false;
+          if (mapZoneToNodeId(rp.zoneId, false, rp) !== node.id) return false;
+          // On My Home node (90), only show peers who are in the SAME home instance (visiting my home or same host)!
+          if (node.id === 90) {
+            const rpHost = String(rp.homeOwner || rp.handle || '').toLowerCase();
+            if (myActiveHomeHost && rpHost && rpHost !== myActiveHomeHost) return false;
+          }
+          return true;
+        });
         if (friendsHere.length > 0) {
           const maxShow = Math.min(4, friendsHere.length);
           const bobF = Math.round(Math.sin(_wmTick * 0.14 + node.id) * 2);

@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.17.0';
+  const APP_VERSION = '0.17.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.17.1',
+      date: '07/12/2026',
+      title: '🗺️ Fix Vị Trí Shop Trên Bản Đồ & 🏡 Tách Biệt Hoàn Toàn Ánh Sáng / Icon Minimap Giữa Nhà Của Từng Người!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'BẢN ĐỒ', text: '🗺️ Sửa lỗi khi vào **Pet Shop / Tiệm Hào Quang / Tiệm Phương Tiện** từ Thành Phố SGU hoặc SGU Land bị hiển thị sai sang Zone 2/3/4 trên bản đồ — giờ ghim chính xác đúng khu vực bạn vừa bước vào!' },
+        { tag: 'NHÀ RIÊNG', text: '🏡 Tách biệt 100% không gian **Nhà Của Tôi (Zone 90/91)** theo từng chủ nhà: không còn thấy ánh sáng đèn đêm, hào quang, vệt sáng di chuyển hay icon minimap/bản đồ của người khác đang ở nhà riêng của họ!' }
+      ]
+    },
     {
       version: '0.17.0',
       date: '07/12/2026',
       title: '🎁 Điểm Danh 7 Ngày (Tự Pop-Up Sau 00:00) • 📅 Nhiệm Vụ Ngày & Danh Hiệu 16-Bit Pixel • ⚙️ Tối Giản Cài Đặt!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'ĐIỂM DANH 7N', text: '🎁 Bổ sung hệ thống **Điểm Danh 7 Ngày Trong Tuần** (7 khung quà Pixel: Xu, XP, Hạt Giống Lúa & Rương Đại Lễ Ngày 7 +150 Xu, +10 Hạt Lúa, +100 XP) — **tự động pop-up mỗi ngày mới sau 00:00** khi vào game và đồng bộ Cloud DB!' },
         { tag: 'NHIỆM VỤ & TITLE', text: '📅 Làm lại giao diện **Nhiệm Vụ Ngày & Danh Hiệu** theo phong cách **Pixel 16-bit**; chế độ **Không Nhánh** chỉ hiển thị nhiệm vụ giải trí (**Công Viên SGU Land, Nông Trại Nhà Tôi, Câu Cá, Tương tác bạn bè**) không liên quan tới code, và 100% **Danh Hiệu** đều theo chủ đề thế giới RPG (Nông Dân, Cần Thủ, Ngôi Sao SGU Land, Chăm Chỉ Điểm Danh, Chủ Trại Pet...)!' },
