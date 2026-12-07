@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.18.1-mxdfkhxy" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.18.1-mxdfkhxy" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.18.1-mxdfkhxy" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.18.1-mxdfkhxy" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.18.1-mxdfkhxy" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.18.1-mxdfkhxy" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.18.1-mxdfkhxy" />
+  <link rel="manifest" href="./manifest.json?v=0.18.2-mxdfmwqk" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.18.2-mxdfmwqk" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.18.2-mxdfmwqk" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.18.2-mxdfmwqk" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.18.2-mxdfmwqk" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.18.2-mxdfmwqk" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.18.2-mxdfmwqk" />
   <script>
-    window.APP_BUILD_ID = "0.18.1-mxdfkhxy";
+    window.APP_BUILD_ID = "0.18.2-mxdfmwqk";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4715,17 +4715,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.18.1-mxdfkhxy so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.18.2-mxdfmwqk so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.18.1-mxdfkhxy"></script>
-<script src="./courses_data.js?v=0.18.1-mxdfkhxy"></script>
-<script src="./exam_bank.js?v=0.18.1-mxdfkhxy"></script>
-<script src="./member_db_guides.js?v=0.18.1-mxdfkhxy"></script>
-<script src="./code_previews.js?v=0.18.1-mxdfkhxy"></script>
-<script src="./changelog_data.js?v=0.18.1-mxdfkhxy"></script>
-<script src="./world_map_ui.js?v=0.18.1-mxdfkhxy"></script>
-<script src="./locate_files.js?v=0.18.1-mxdfkhxy"></script>
-<script src="./cloze_bank.js?v=0.18.1-mxdfkhxy"></script>
+<script src="./config.js?v=0.18.2-mxdfmwqk"></script>
+<script src="./courses_data.js?v=0.18.2-mxdfmwqk"></script>
+<script src="./exam_bank.js?v=0.18.2-mxdfmwqk"></script>
+<script src="./member_db_guides.js?v=0.18.2-mxdfmwqk"></script>
+<script src="./code_previews.js?v=0.18.2-mxdfmwqk"></script>
+<script src="./changelog_data.js?v=0.18.2-mxdfmwqk"></script>
+<script src="./world_map_ui.js?v=0.18.2-mxdfmwqk"></script>
+<script src="./locate_files.js?v=0.18.2-mxdfmwqk"></script>
+<script src="./cloze_bank.js?v=0.18.2-mxdfmwqk"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -13462,6 +13462,15 @@ function openSimpleDialogue(speaker, htmlText, portraitSprite) {
   document.getElementById('pkmn-dialogue').classList.add('open');
 }
 
+let _pendingCityShopOnClose = null;
+
+function openCityShopByKind(kind) {
+  if (kind === 'furniture' && typeof openCityFurnitureShop === 'function') { openCityFurnitureShop('indoor'); return true; }
+  if (kind === 'market' && typeof openCityMarketStall === 'function') { openCityMarketStall(); return true; }
+  if (kind === 'tools' && typeof openCityToolShop === 'function') { openCityToolShop(); return true; }
+  return false;
+}
+
 function talkToNpc(npc) {
   if (npc.isBranchGuide) {
     SFX.talk();
@@ -13481,7 +13490,14 @@ function talkToNpc(npc) {
     return;
   }
   if (npc.isShop) { SFX.coin(); openModal('modal-shop'); return; }
-  cutsceneQueue = null; cutsceneOnDone = null; dialogueOpen = true;
+
+  // After first-time intro chat with SGU City shop NPCs (Nội Thất / Chợ Lúa / Tiệm Công Cụ),
+  // subsequent interactions skip the intro dialogue and open their shop directly!
+  if (npc.cityShopKind && save && save.talkedNpcs && save.talkedNpcs[npc.id]) {
+    if (openCityShopByKind(npc.cityShopKind)) return;
+  }
+
+  cutsceneQueue = null; cutsceneOnDone = null; _pendingCityShopOnClose = npc.cityShopKind || null; dialogueOpen = true;
   const first = !save.talkedNpcs[npc.id];
   if (first) {
     save.talkedNpcs[npc.id] = true; save.xp += 30; save.coins += 20;
@@ -13504,22 +13520,27 @@ function talkToNpc(npc) {
     kb.style.display = 'none';
   }
   document.getElementById('dlg-reward').textContent = npc.cityShopKind
-    ? '🏙️ Bấm nút bên phải để mở ngay quầy hàng!'
+    ? '🏙️ Nhấn Enter / Space để mở ngay quầy hàng (lần sau sẽ mở thẳng luôn)!'
     : (first ? (npc.giftHeal ? '🎁 Mẹ tặng +1 🧃 Trà Sữa (+30 XP, +20 Xu)!' : '✨ Đã lưu vào Pokédex! (+30 XP, +20 Xu)') : '✅ Đã lưu trong Pokédex');
   const cityBtn = npc.cityShopKind === 'furniture'
-    ? `<button class="c-btn sm blue" onclick="closeDialogue();openCityFurnitureShop('indoor')">🪑 Mở Siêu Thị Nội Thất</button>`
+    ? `<button class="c-btn sm blue" onclick="_pendingCityShopOnClose=null;closeDialogue();openCityFurnitureShop('indoor')">🪑 Mở Siêu Thị Nội Thất</button>`
     : (npc.cityShopKind === 'market'
-      ? `<button class="c-btn sm mint" onclick="closeDialogue();openCityMarketStall()">🌾 Mở Sạp Bán Lúa</button>`
+      ? `<button class="c-btn sm mint" onclick="_pendingCityShopOnClose=null;closeDialogue();openCityMarketStall()">🌾 Mở Sạp Bán Lúa</button>`
       : (npc.cityShopKind === 'tools'
-        ? `<button class="c-btn sm" style="background:#f59e0b;color:#17152e;" onclick="closeDialogue();openCityToolShop()">⚒️ Mở Tiệm Công Cụ</button>`
+        ? `<button class="c-btn sm" style="background:#f59e0b;color:#17152e;" onclick="_pendingCityShopOnClose=null;closeDialogue();openCityToolShop()">⚒️ Mở Tiệm Công Cụ</button>`
         : ''));
-  document.getElementById('dlg-buttons').innerHTML = `${cityBtn}<button class="c-btn sm ${cityBtn ? 'white' : 'mint'}" onclick="closeDialogue()">${cityBtn ? 'Đóng' : 'Đã Hiểu! (Space)'}</button>`;
+  document.getElementById('dlg-buttons').innerHTML = `${cityBtn}<button class="c-btn sm ${cityBtn ? 'white' : 'mint'}" onclick="_pendingCityShopOnClose=null;closeDialogue()">${cityBtn ? 'Đóng' : 'Đã Hiểu! (Space)'}</button>`;
   document.getElementById('pkmn-dialogue').classList.add('open');
 }
 
 function closeDialogue() {
   clearInterval(typewriterState?.timer); dialogueOpen = false;
   document.getElementById('pkmn-dialogue').classList.remove('open');
+  if (_pendingCityShopOnClose) {
+    const kind = _pendingCityShopOnClose;
+    _pendingCityShopOnClose = null;
+    openCityShopByKind(kind);
+  }
 }
 
 function triggerBossEncounter(zone) {

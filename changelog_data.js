@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.18.1';
+  const APP_VERSION = '0.18.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.18.2',
+      date: '07/12/2026',
+      title: '🏙️ Mở Thẳng Quầy Hàng / Tiệm Công Cụ Khi Nói Chuyện Lại Với Các NPC Ở Thành Phố SGU!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'TIỆN ÍCH', text: '⚒️ Với các NPC cửa hàng ở **Thành Phố SGU** (**Thợ Rèn Minh — Tiệm Công Cụ**, **Cô Ba Chợ Lúa — Sạp Bán Lúa**, **Kiến Trúc Sư An — Siêu Thị Nội Thất**): lần đầu nhấn `Enter`/`Space` đọc xong thoại giới thiệu sẽ tự mở ngay quầy hàng, và **từ lần thứ 2 trở đi bỏ qua thoại, mở thẳng cửa hàng lập tức**!' }
+      ]
+    },
     {
       version: '0.18.1',
       date: '07/12/2026',
       title: '🗺️ Hiện Minimap Trong Nhà Ma, Các Shop, Rạp Phim & Phòng Riêng • 🚗 Fix Bấm [Q] Rời Xe Điện Đụng Ngay Cạnh Xe!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MINIMAP', text: '🗺️ Bật hiển thị **Minimap** ở tất cả các khu vực trong nhà (**Nhà Ma 16-Bit, Pet Shop, Tiệm Hào Quang, Tiệm Phương Tiện, Rạp Chiếu Phim, Bar Club, Trong Nhà Riêng...**), có vẽ rõ lối ra màu xanh ngọc & bấm trực tiếp để mở Bản Đồ Thế Giới!' },
         { tag: 'XE ĐIỆN ĐỤNG', text: '🚗 Sửa lỗi bấm **`[Q]`** rời **Xe Điện Đụng** bị nhảy về góc dưới cố định `(8, 19)` — nay tự tìm ô đi được gần sát vị trí xe bạn vừa đỗ nhất quanh 4 mép bãi xe để bước ra ngay cạnh xe!' }
