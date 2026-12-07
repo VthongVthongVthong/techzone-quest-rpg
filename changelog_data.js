@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.24.1';
+  const APP_VERSION = '0.25.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.25.0',
+      date: '08/12/2026',
+      title: '🎨 Đồng Bộ UI 16-Bit Pixel Cho Showroom Xe, Tiệm Hào Quang & Pet Shop • 🚘 Đi Vào Bên Trong Gara Xe (`Zone 80`) • 🚜 Di Chuyển Ruộng Lúa 7×7 • 🎮 Phòng Game Thuần Giải Trí • 🛝🎡⛱️ Ngoại Thất Cầu Trượt, Đu Quay & Dù Che Nắng!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'UI PIXEL 16-BIT', text: '🎨 Nâng cấp toàn bộ menu **🏎️ Showroom Xe SGU**, **✨ Tiệm Hào Quang** và **🐾 Pet Shop** sang phong cách **16-bit Pixel RPG Cabinet đồng bộ** (nền tối sắc nét, viền pixel vuông, thẻ nổi đổ bóng cứng & nút `arc-px-btn`).' },
+        { tag: 'VÀO TRONG GARA', text: '🚘 Mở không gian bên trong **Xưởng Gara Xe (`Zone 80` — `18×12` Gia Đình / `22×14` Siêu Gara VIP)**: đi thẳng cửa gara bước vào bên trong xem xe đậu trên các bục phát sáng, chạm xe nổ máy lái ngay, dùng **🧰 Tủ Đồ Nghề**, **🔧 Cầu Nâng Bảo Dưỡng (+6 XP)** & **🚿 Khu Rửa Xe (+10 XP)**!' },
+        { tag: 'DỜI RUỘNG LÚA', text: '🚜 Thêm nút **🚜 Dời Ruộng** ngay trên thanh công cụ Khu Vườn: xem khung xem trước `7×7` và chạm bãi cỏ trống bất kỳ để **di chuyển toàn bộ Ruộng Lúa** — **bảo toàn 100% cây đang trồng & trạng thái tưới nước**!' },
+        { tag: 'PHÒNG GAME & NGOẠI THẤT', text: '🎮 Bỏ hoàn toàn mục xem code đồ án / ngồi code trong **Phòng Game & PC Gaming RGB**, thay bằng kho **game giải trí 16-bit** (*Chém Trái Cây, Flappy Hero, Bắn Bóng Bay, Ném Bóng Rổ, Audition*)! Mở bán thêm 3 ngoại thất chơi được thật: **🛝 Cầu Trượt Sân Vườn (`120 Xu`)**, **🎡 Đu Quay Xích Đu (`145 Xu`)** và **⛱️ Dù Che Nắng 4 Màu (`75 Xu`)**!' }
+      ]
+    },
     {
       version: '0.24.1',
       date: '08/12/2026',
       title: '🐾 Fix Lớp Vẽ Pet Đứng Trên Nhà Pet • ⛸️ Fix Hiện Nhân Vật Đang Trượt Băng + Giày Trượt 16-Bit • 🏔️ Mở Rộng Thung Lũng Tuyết Phải (`58×32`) & Cabin Cáp Treo Kính Lớn Thấy Nhân Vật Bên Trong!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'NHÀ CHO PET', text: '🐾 Sửa thứ tự lớp vẽ **Nhà Cho Pet** (cùng Ban Công & Gara xe) để **Pet luôn hiển thị nổi phía trên/trước Nhà Pet** — không còn bị mái hay tường nhà đè lên Pet!' },
         { tag: 'TRƯỢT BĂNG', text: '⛸️ Sửa lỗi ẩn nhân vật khi **Trượt Băng Tự Do** tại Đỉnh Tuyết SGU: giờ **hiển thị đầy đủ nhân vật (skin, hào quang, tên, biểu cảm) đi giày trượt băng 16-bit** lướt mượt & nhảy xoay 360° ngay trên hồ băng!' },
