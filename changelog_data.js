@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.29.2';
+  const APP_VERSION = '0.29.3';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.29.3',
+      date: '08/12/2026',
+      title: '✨ Hiệu Ứng Fade Mượt Khi Ra/Vào Ban Công & Chuyển Tầng (Không Tính Vùng Cầu Thang)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'FADE BAN CÔNG MƯỢT', text: '✨ Chỉ kích hoạt chế độ ngắm Ban Công khi nhân vật thực sự bước qua cửa kính ra sàn Ban Công (`B`/`O`, **loại trừ hoàn toàn khu vực cầu thang / thang cuốn / thang máy**) kèm **hiệu ứng cross-fade mờ dần mượt mà** khi ẩn/hiện Tầng Trệt và Ban Công tầng trên!' }
+      ]
+    },
     {
       version: '0.29.2',
       date: '08/12/2026',
       title: '🌿 Ẩn Hoàn Toàn Tầng Trệt Khi Bước Ra Ban Công — Mở Rộng Sân Vườn Xanh Mát Phía Dưới!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'BAN CÔNG THOÁNG ĐẸP', text: '🌿 Khi nhân vật bước ra **Ban Công ngoài trời**, toàn bộ **Tầng Trệt (và các tầng dưới)** được ẩn hoàn toàn — thay bằng **thảm cỏ sân vườn xanh mát + lối đi lát đá trải rộng xuống tận mép dưới màn hình**, ngắm bạn bè dưới sân cực tự nhiên!' }
       ]
