@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.17.1-mxdd79er" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.1-mxdd79er" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.1-mxdd79er" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.1-mxdd79er" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.1-mxdd79er" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.1-mxdd79er" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.1-mxdd79er" />
+  <link rel="manifest" href="./manifest.json?v=0.17.2-mxddbp2t" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.2-mxddbp2t" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.2-mxddbp2t" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.2-mxddbp2t" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.2-mxddbp2t" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.2-mxddbp2t" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.2-mxddbp2t" />
   <script>
-    window.APP_BUILD_ID = "0.17.1-mxdd79er";
+    window.APP_BUILD_ID = "0.17.2-mxddbp2t";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2069,9 +2069,11 @@
       .px-set-banner h2 { font-size: 0.88rem; }
     }
 
-    /* ==================== 16-BIT PIXEL DAILY QUESTS, TITLES & 7-DAY CHECK-IN ==================== */
+    /* ==================== 16-BIT PIXEL DAILY QUESTS, TITLES, CHECK-IN & PEER INTERACTION ==================== */
     #modal-daily-titles .px-set-shell,
-    #modal-checkin-7d .px-set-shell {
+    #modal-checkin-7d .px-set-shell,
+    #modal-peer-action .px-set-shell,
+    #modal-pvp-invite .px-set-shell {
       max-width: 680px;
       max-height: 91vh;
       overflow-y: auto;
@@ -2084,23 +2086,69 @@
       box-shadow: 0 8px 0 #020617, inset 0 0 0 3px #facc15, inset 0 0 0 5px #020617;
       color: #e2e8f0;
     }
+    #modal-peer-action .px-set-shell { max-width: 540px; }
+    #modal-pvp-invite .px-set-shell { max-width: 450px; }
     #modal-daily-titles .px-set-btn,
-    #modal-checkin-7d .px-set-btn {
+    #modal-checkin-7d .px-set-btn,
+    #modal-peer-action .px-set-btn,
+    #modal-peer-action .c-btn,
+    #modal-pvp-invite .px-set-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      width: 100%; min-height: 34px; padding: 6px 10px;
-      font-family: inherit; font-size: 0.76rem; font-weight: 900; text-decoration: none;
+      width: 100%; min-height: 36px; padding: 6px 10px;
+      font-family: inherit; font-size: 0.77rem; font-weight: 900; text-decoration: none;
       border: 2.5px solid #020617; border-radius: 3px; cursor: pointer;
       box-shadow: 0 3px 0 #020617, inset 0 2px 0 rgba(255,255,255,0.34), inset 0 -2px 0 rgba(0,0,0,0.22);
       transition: transform 0.06s, filter 0.1s; color: #0f172a; background: #e2e8f0;
+      text-align: center; line-height: 1.2;
     }
+    #modal-peer-action .px-set-btn:hover,
+    #modal-peer-action .c-btn:hover,
+    #modal-pvp-invite .px-set-btn:hover { filter: brightness(1.06); }
     #modal-daily-titles .px-set-btn:active,
-    #modal-checkin-7d .px-set-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #020617; }
-    #modal-daily-titles .px-set-btn.px-mint, #modal-checkin-7d .px-set-btn.px-mint { background: #4ade80; color: #052e16; }
-    #modal-daily-titles .px-set-btn.px-coral, #modal-checkin-7d .px-set-btn.px-coral { background: #fb7185; color: #17152e; }
-    #modal-daily-titles .px-set-btn.px-close, #modal-checkin-7d .px-set-btn.px-close {
+    #modal-checkin-7d .px-set-btn:active,
+    #modal-peer-action .px-set-btn:active,
+    #modal-peer-action .c-btn:active,
+    #modal-pvp-invite .px-set-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #020617; }
+    #modal-daily-titles .px-set-btn.px-mint, #modal-checkin-7d .px-set-btn.px-mint, #modal-peer-action .px-set-btn.px-mint, #modal-peer-action .c-btn.mint, #modal-pvp-invite .px-set-btn.px-mint { background: #4ade80; color: #052e16; }
+    #modal-peer-action .px-set-btn.px-blue, #modal-peer-action .c-btn.blue, #modal-pvp-invite .px-set-btn.px-blue { background: #38bdf8; color: #082f49; }
+    #modal-peer-action .px-set-btn.px-gold, #modal-peer-action .c-btn.start, #modal-pvp-invite .px-set-btn.px-gold { background: #fde047; color: #17152e; }
+    #modal-peer-action .px-set-btn.px-amber { background: #f59e0b; color: #17152e; }
+    #modal-peer-action .px-set-btn.px-brown { background: #92400e; color: #fef08a; text-shadow: 1px 1px 0 #020617; }
+    #modal-peer-action .px-set-btn.px-purple { background: #a855f7; color: #ffffff; text-shadow: 1px 1px 0 #020617; }
+    #modal-peer-action .px-set-btn.px-slate, #modal-peer-action .c-btn.back, #modal-pvp-invite .px-set-btn.px-slate { background: #cbd5e1; color: #0f172a; }
+    #modal-daily-titles .px-set-btn.px-coral, #modal-checkin-7d .px-set-btn.px-coral, #modal-peer-action .px-set-btn.px-coral, #modal-pvp-invite .px-set-btn.px-coral { background: #fb7185; color: #17152e; }
+    #modal-daily-titles .px-set-btn.px-close, #modal-checkin-7d .px-set-btn.px-close, #modal-peer-action .px-set-btn.px-close, #modal-pvp-invite .px-set-btn.px-close {
       width: auto; min-width: 34px; min-height: 32px; padding: 4px 10px;
       background: #ef4444; color: #fff; text-shadow: 1px 1px 0 #020617;
     }
+    .px-peer-card {
+      display: flex; align-items: center; gap: 12px;
+      background: #0b1220; border: 3px solid #facc15; border-radius: 4px;
+      box-shadow: 0 4px 0 #020617, inset 0 2px 0 rgba(255,255,255,0.08);
+      padding: 10px 11px; margin-bottom: 10px;
+    }
+    .px-peer-av {
+      position: relative; flex: none;
+    }
+    .px-peer-av img {
+      width: 56px; height: 56px; display: block; image-rendering: pixelated;
+      border: 3px solid #fde047; border-radius: 4px;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 65%, #86efac 65%);
+      box-shadow: 0 3px 0 #020617; padding: 2px;
+    }
+    .px-peer-fx {
+      position: absolute; right: -7px;
+      border: 2px solid #020617; border-radius: 3px;
+      font-size: 0.65rem; font-weight: 900; padding: 1px 5px;
+    }
+    .px-peer-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+    .px-peer-tag {
+      display: inline-block; padding: 2px 7px; border-radius: 3px;
+      border: 1.5px solid #020617; font-size: 0.7rem; font-weight: 900;
+    }
+    .px-peer-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 7px; }
+    .px-peer-row-wrap { display: flex; gap: 7px; flex-wrap: wrap; }
+    .px-peer-row-wrap .px-set-btn { flex: 1 1 120px; width: auto; min-height: 33px; font-size: 0.74rem; }
     .px-dq-tabs { display: flex; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; }
     .px-dq-tab {
       flex: 1 1 130px; padding: 7px 8px;
@@ -3906,25 +3954,56 @@
   </div>
 </div>
 
-<!-- ==================== PEER INTERACTION MENU (BREAD THROW, PVP, GIFT, FOLLOW) ==================== -->
+<!-- ==================== PEER INTERACTION MENU (16-BIT PIXEL RPG UI) ==================== -->
 <div class="modal-bg" id="modal-peer-action">
-  <div class="battle-modal small-modal" style="max-width:540px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h2 style="margin:0;font-size:1.06rem;">🤝 Tương Tác Với Đồng Đội</h2>
-      <button class="c-btn sm coral" onclick="closeModal('modal-peer-action')">✕</button>
+  <div class="battle-modal small-modal px-set-shell">
+    <div class="px-set-banner" style="background:linear-gradient(90deg,#1e293b 0%,#0369a1 60%,#0284c7 100%);">
+      <div class="px-set-banner-l">
+        <div class="px-set-banner-ic" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges">
+            <rect x="3" y="3" width="4" height="4" fill="#fde0c4"/>
+            <rect x="9" y="3" width="4" height="4" fill="#fde0c4"/>
+            <rect x="2" y="8" width="6" height="5" fill="#4ade80"/>
+            <rect x="8" y="8" width="6" height="5" fill="#38bdf8"/>
+            <rect x="6" y="1" width="4" height="2" fill="#facc15"/>
+          </svg>
+        </div>
+        <div>
+          <h2>🤝 TƯƠNG TÁC VỚI ĐỒNG ĐỘI</h2>
+          <div class="px-set-banner-sub">KẾT BẠN • THĂM NHÀ • QUĂNG ĐỒ VUI • ĐI THEO • TẶNG QUÀ</div>
+        </div>
+      </div>
+      <button type="button" class="px-set-btn px-close" onclick="closeModal('modal-peer-action')">✕</button>
     </div>
     <div id="peer-action-body"></div>
   </div>
 </div>
 
-<!-- ==================== INCOMING PVP 1V1 INVITE MODAL ==================== -->
+<!-- ==================== INCOMING PVP 1V1 INVITE MODAL (16-BIT PIXEL RPG UI) ==================== -->
 <div class="modal-bg" id="modal-pvp-invite" style="z-index:55;">
-  <div class="battle-modal small-modal" style="max-width:440px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h2 style="margin:0;font-size:1.05rem;color:#b91c1c;">⚔️ Lời Mời Thách Đấu 1v1!</h2>
-      <button class="c-btn sm white" onclick="respondPvpInvite(false)">✕</button>
+  <div class="battle-modal small-modal px-set-shell">
+    <div class="px-set-banner" style="background:linear-gradient(90deg,#7f1d1d 0%,#b91c1c 60%,#dc2626 100%);">
+      <div class="px-set-banner-l">
+        <div class="px-set-banner-ic" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges">
+            <rect x="2" y="2" width="3" height="3" fill="#e2e8f0"/>
+            <rect x="5" y="5" width="3" height="3" fill="#cbd5e1"/>
+            <rect x="8" y="8" width="3" height="3" fill="#facc15"/>
+            <rect x="11" y="11" width="3" height="3" fill="#78350f"/>
+            <rect x="11" y="2" width="3" height="3" fill="#e2e8f0"/>
+            <rect x="8" y="5" width="3" height="3" fill="#cbd5e1"/>
+            <rect x="5" y="8" width="3" height="3" fill="#facc15"/>
+            <rect x="2" y="11" width="3" height="3" fill="#78350f"/>
+          </svg>
+        </div>
+        <div>
+          <h2>⚔️ LỜI MỜI THÁCH ĐẤU 1V1!</h2>
+          <div class="px-set-banner-sub">ĐẤU TRƯỜNG REAL-TIME 5 CÂU HỎI</div>
+        </div>
+      </div>
+      <button type="button" class="px-set-btn px-close" onclick="respondPvpInvite(false)">✕</button>
     </div>
-    <div id="pvp-invite-body"></div>
+    <div class="px-set-sec" id="pvp-invite-body"></div>
   </div>
 </div>
 
@@ -4045,17 +4124,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.17.1-mxdd79er so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.17.2-mxddbp2t so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.17.1-mxdd79er"></script>
-<script src="./courses_data.js?v=0.17.1-mxdd79er"></script>
-<script src="./exam_bank.js?v=0.17.1-mxdd79er"></script>
-<script src="./member_db_guides.js?v=0.17.1-mxdd79er"></script>
-<script src="./code_previews.js?v=0.17.1-mxdd79er"></script>
-<script src="./changelog_data.js?v=0.17.1-mxdd79er"></script>
-<script src="./world_map_ui.js?v=0.17.1-mxdd79er"></script>
-<script src="./locate_files.js?v=0.17.1-mxdd79er"></script>
-<script src="./cloze_bank.js?v=0.17.1-mxdd79er"></script>
+<script src="./config.js?v=0.17.2-mxddbp2t"></script>
+<script src="./courses_data.js?v=0.17.2-mxddbp2t"></script>
+<script src="./exam_bank.js?v=0.17.2-mxddbp2t"></script>
+<script src="./member_db_guides.js?v=0.17.2-mxddbp2t"></script>
+<script src="./code_previews.js?v=0.17.2-mxddbp2t"></script>
+<script src="./changelog_data.js?v=0.17.2-mxddbp2t"></script>
+<script src="./world_map_ui.js?v=0.17.2-mxddbp2t"></script>
+<script src="./locate_files.js?v=0.17.2-mxddbp2t"></script>
+<script src="./cloze_bank.js?v=0.17.2-mxddbp2t"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -15146,71 +15225,73 @@ function openPeerActionModal(rp) {
   SFX.talk();
   const box = document.getElementById('peer-action-body');
   if (!box) return;
-  const sameZone = rp.zoneId === save.zoneId;
+  const sameZone = typeof isPeerVisibleInMyInstance === 'function' ? isPeerVisibleInMyInstance(rp) : (rp.zoneId === save.zoneId);
   const isFollowing = followTargetHandle === rp.handle;
   const breadSec = rp.breadUntil && rp.breadUntil > Date.now() ? Math.ceil((rp.breadUntil - Date.now()) / 1000) : 0;
   const poopSec = rp.poopUntil && rp.poopUntil > Date.now() ? Math.ceil((rp.poopUntil - Date.now()) / 1000) : 0;
+  const peerIsFree = typeof isNoBranchMode === 'function' && isNoBranchMode(rp.courseSlug);
   const cObj = COURSES.find(x => x.slug === rp.courseSlug);
-  const cTitle = cObj ? cObj.shortTitle : (rp.courseSlug || 'SGU HRM');
-  const statusTxt = rp.status === 'boss' ? '⚔️ Đang đấu Boss' : (rp.status === 'wild' ? '🌿 Đang săn bụi cỏ' : (rp.status === 'code' ? '📚 Đang soi Code' : '🚶 Đang khám phá map'));
+  const cTitle = peerIsFree ? '🌿 Không Nhánh (Tự Do)' : (cObj ? `📘 ${cObj.shortTitle}` : `📘 ${rp.courseSlug || 'SGU HRM'}`);
+  const statusTxt = rp.status === 'boss' ? '⚔️ Đang đấu Boss' : (rp.status === 'wild' ? '🌿 Đang săn bụi cỏ' : (rp.status === 'code' ? '📚 Đang soi Code' : '🚶 Đang khám phá'));
+  const zLbl = rp.zoneId === 0 ? 'Phòng KTX' : (rp.zoneId === 89 ? '🏙️ TP SGU' : (rp.zoneId === 90 ? '🏡 Vườn Nhà' : (rp.zoneId === 91 ? '🛋️ Trong Nhà' : (rp.zoneId === 92 ? '🎬 Rạp Phim' : (rp.zoneId === 95 ? '🎡 SGU Land' : (rp.zoneId === 98 ? '🐾 Pet Shop' : (rp.zoneId === 97 ? '✨ Tiệm Hào Quang' : (rp.zoneId === 96 ? '🚗 Tiệm Xe' : `Zone ${rp.zoneId}`))))))));
+  const titleDef = (typeof getTitleDef === 'function' && rp.activeTitle) ? getTitleDef(rp.activeTitle) : null;
   let avUrl = '';
   try { avUrl = getFramesForAvatar(rp.avatarCfg, rp.preset).down[0].toDataURL(); } catch {}
 
   box.innerHTML = `
-    <div style="display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#1e293b,#0f172a);border:3px solid #facc15;border-radius:12px;padding:10px 12px;color:#fff;margin-bottom:10px;">
-      <div style="position:relative;flex:none;">
-        ${avUrl ? `<img src="${avUrl}" style="width:54px;height:54px;image-rendering:pixelated;border:2.5px solid #facc15;border-radius:10px;background:linear-gradient(180deg,#bae6fd,#e0f2fe);padding:2px;" />` : ''}
-        ${breadSec > 0 ? `<span style="position:absolute;bottom:-6px;right:-6px;background:#d97706;color:#fff;border:2px solid #0f172a;border-radius:999px;font-size:0.65rem;font-weight:900;padding:1px 5px;">🥖 ${breadSec}s</span>` : ''}
-        ${poopSec > 0 ? `<span style="position:absolute;top:-6px;right:-6px;background:#451a03;color:#bef264;border:2px solid #a3e635;border-radius:999px;font-size:0.65rem;font-weight:900;padding:1px 5px;">💩 ${poopSec}s</span>` : ''}
+    <div class="px-peer-card">
+      <div class="px-peer-av">
+        ${avUrl ? `<img src="${avUrl}" />` : ''}
+        ${breadSec > 0 ? `<span class="px-peer-fx" style="bottom:-6px;background:#d97706;color:#fff;">🥖 ${breadSec}s</span>` : ''}
+        ${poopSec > 0 ? `<span class="px-peer-fx" style="top:-6px;background:#451a03;color:#bef264;">💩 ${poopSec}s</span>` : ''}
       </div>
       <div style="min-width:0;flex:1;">
-        <div style="font-size:1rem;font-weight:900;color:#fef08a;">${esc(rp.displayName)}</div>
-        <div style="font-size:0.76rem;color:#93c5fd;font-weight:800;margin-top:2px;">📘 ${esc(cTitle)}</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:0.72rem;font-weight:800;">
-          <span style="background:#14532d;color:#86efac;padding:1px 7px;border-radius:999px;border:1.5px solid #4ade80;">🏅 ${rp.badges || 0}/6 Huy hiệu</span>
-          <span style="background:#312e81;color:#e0e7ff;padding:1px 7px;border-radius:999px;border:1.5px solid #818cf8;">${statusTxt}</span>
-          ${!sameZone ? `<span style="background:#7c2d12;color:#fed7aa;padding:1px 7px;border-radius:999px;">📍 Đang ở Zone ${rp.zoneId}</span>` : ''}
+        <div style="font-size:0.98rem;font-weight:900;color:#fde047;text-shadow:2px 2px 0 #020617;">${esc(rp.displayName)}</div>
+        <div style="font-size:0.74rem;color:#7dd3fc;font-weight:800;margin-top:2px;">${esc(cTitle)}</div>
+        <div class="px-peer-tags">
+          ${titleDef ? `<span class="px-peer-tag" style="background:${titleDef.bg};color:${titleDef.fg};">${titleDef.label}</span>` : ''}
+          ${!peerIsFree ? `<span class="px-peer-tag" style="background:#14532d;color:#86efac;">🏅 ${rp.badges || 0}/6 Huy hiệu</span>` : ''}
+          <span class="px-peer-tag" style="background:#312e81;color:#e0e7ff;">${statusTxt}</span>
+          <span class="px-peer-tag" style="background:${sameZone ? '#065f46' : '#7c2d12'};color:${sameZone ? '#6ee7b7' : '#fed7aa'};">📍 ${zLbl}</span>
         </div>
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-      ${typeof renderFriendActionBtnHtml === 'function' ? renderFriendActionBtnHtml(rp.handle, rp.displayName, false) : ''}
-      <button type="button" class="c-btn mint" style="justify-content:center;" onclick="visitPlayerHome('${esc(rp.handle)}','${esc(rp.displayName)}')">
-        🏡 Thăm Nhà
-      </button>
-    </div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-      <button type="button" class="c-btn" style="background:#f59e0b;color:#17152e;justify-content:center;" onclick="throwBreadAtPeer('${esc(rp.handle)}')">
-        🥖 Quăng Bánh Mì!
-      </button>
-      <button type="button" class="c-btn" style="background:#78350f;color:#fef08a;justify-content:center;" onclick="throwPoopAtPeer('${esc(rp.handle)}')">
-        💩 Quăng Poop! (POV)
-      </button>
-    </div>
-    <div style="margin-bottom:10px;">
-      <button type="button" class="c-btn ${isFollowing ? 'coral' : 'mint'}" style="width:100%;justify-content:center;" onclick="toggleFollowPeer('${esc(rp.handle)}')">
+    <div class="px-set-sec">
+      <div class="px-set-sec-hd">🤝 Giao Lưu &amp; Giải Trí</div>
+      <div class="px-peer-grid2">
+        ${typeof renderFriendActionBtnHtml === 'function' ? renderFriendActionBtnHtml(rp.handle, rp.displayName, false) : ''}
+        <button type="button" class="px-set-btn px-mint" onclick="visitPlayerHome('${esc(rp.handle)}','${esc(rp.displayName)}')">
+          🏡 Thăm Nhà
+        </button>
+        <button type="button" class="px-set-btn px-amber" onclick="throwBreadAtPeer('${esc(rp.handle)}')">
+          🥖 Quăng Bánh Mì!
+        </button>
+        <button type="button" class="px-set-btn px-brown" onclick="throwPoopAtPeer('${esc(rp.handle)}')">
+          💩 Quăng Poop! (POV)
+        </button>
+      </div>
+      <button type="button" class="px-set-btn ${isFollowing ? 'px-coral' : 'px-blue'}" onclick="toggleFollowPeer('${esc(rp.handle)}')">
         ${isFollowing ? '✋ Dừng Đi Theo' : '👣 Đi Theo Bạn Này'}
       </button>
     </div>
 
-    <div class="study-only-ui" style="background:#fff1f2;border:2.5px solid #e11d48;border-radius:11px;padding:9px 10px;margin-bottom:10px;">
-      <div style="font-size:0.8rem;font-weight:900;color:#be123c;margin-bottom:6px;">⚔️ Thách Đấu Vấn Đáp 1v1 (5 Câu Real-Time — Thắng +60 Xu, +80 XP)</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button type="button" class="c-btn sm coral" onclick="sendPvpInvite('${esc(rp.handle)}','mixed')">🔥 Đề Trộn 4 Tuyến (100%)</button>
-        <button type="button" class="c-btn sm blue" onclick="sendPvpInvite('${esc(rp.handle)}','mine')">📘 Đề Tuyến Mình</button>
-        <button type="button" class="c-btn sm purple" onclick="sendPvpInvite('${esc(rp.handle)}','theirs')">🎓 Đề Tuyến Bạn Này</button>
+    <div class="px-set-sec study-only-ui" style="border-color:#f43f5e;">
+      <div class="px-set-sec-hd" style="color:#fda4af;">⚔️ Thách Đấu Vấn Đáp 1v1 (Thắng +60 Xu, +80 XP)</div>
+      <div class="px-peer-row-wrap">
+        <button type="button" class="px-set-btn px-coral" onclick="sendPvpInvite('${esc(rp.handle)}','mixed')">🔥 Đề Trộn 4 Tuyến</button>
+        <button type="button" class="px-set-btn px-blue" onclick="sendPvpInvite('${esc(rp.handle)}','mine')">📘 Đề Tuyến Mình</button>
+        <button type="button" class="px-set-btn px-purple" onclick="sendPvpInvite('${esc(rp.handle)}','theirs')">🎓 Đề Tuyến Bạn</button>
       </div>
     </div>
 
-    <div style="background:#f0fdf4;border:2.5px solid #16a34a;border-radius:11px;padding:9px 10px;">
-      <div style="font-size:0.8rem;font-weight:900;color:#15803d;margin-bottom:6px;">💝 Tặng Quà Cho Bạn Bè</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button type="button" class="c-btn sm mint study-only-ui" onclick="sendGiftToPeer('${esc(rp.handle)}','heal')">🧃 Trà Sữa (${save.items.heal || 0})</button>
-        <button type="button" class="c-btn sm blue study-only-ui" onclick="sendGiftToPeer('${esc(rp.handle)}','hint')">🔎 Kính Lúp (${save.items.hint || 0})</button>
-        <button type="button" class="c-btn sm purple study-only-ui" onclick="sendGiftToPeer('${esc(rp.handle)}','shield')">🛡️ Khiên (${save.items.shield || 0})</button>
-        <button type="button" class="c-btn sm" onclick="sendGiftToPeer('${esc(rp.handle)}','coins')">🪙 Tặng 20 Xu</button>
+    <div class="px-set-sec" style="margin-bottom:0;border-color:#22c55e;">
+      <div class="px-set-sec-hd" style="color:#86efac;">💝 Tặng Quà Cho Bạn Bè</div>
+      <div class="px-peer-row-wrap">
+        <button type="button" class="px-set-btn px-mint study-only-ui" onclick="sendGiftToPeer('${esc(rp.handle)}','heal')">🧃 Trà Sữa (${save.items.heal || 0})</button>
+        <button type="button" class="px-set-btn px-blue study-only-ui" onclick="sendGiftToPeer('${esc(rp.handle)}','hint')">🔎 Kính Lúp (${save.items.hint || 0})</button>
+        <button type="button" class="px-set-btn px-purple study-only-ui" onclick="sendGiftToPeer('${esc(rp.handle)}','shield')">🛡️ Khiên (${save.items.shield || 0})</button>
+        <button type="button" class="px-set-btn px-gold" onclick="sendGiftToPeer('${esc(rp.handle)}','coins')">🪙 Tặng 20 Xu</button>
       </div>
     </div>
   `;
@@ -15300,14 +15381,14 @@ function showIncomingPvpInvite(payload) {
   const body = document.getElementById('pvp-invite-body');
   if (!body) return;
   body.innerHTML = `
-    <div style="font-size:0.92rem;font-weight:800;line-height:1.5;margin-bottom:12px;">
-      ⚔️ <strong style="color:#b91c1c;">${esc(payload.fromName)}</strong> thách đấu bạn <strong>5 câu Vấn Đáp 1v1</strong>!<br>
-      📘 Bộ đề: <strong style="color:#1d4ed8;">${esc(payload.modeLabel)}</strong><br>
-      🏆 Thưởng người thắng: <strong>+60 Xu • +80 XP</strong>
+    <div style="font-size:0.85rem;font-weight:800;line-height:1.6;margin-bottom:12px;color:#e2e8f0;">
+      ⚔️ <strong style="color:#fde047;">${esc(payload.fromName)}</strong> thách đấu bạn <strong>5 câu Vấn Đáp 1v1</strong>!<br>
+      📘 Bộ đề: <strong style="color:#7dd3fc;">${esc(payload.modeLabel)}</strong><br>
+      🏆 Thưởng người thắng: <strong style="color:#4ade80;">+60 Xu • +80 XP</strong>
     </div>
-    <div style="display:flex;gap:8px;justify-content:flex-end;">
-      <button type="button" class="c-btn sm white" onclick="respondPvpInvite(false)">🙅 Từ Chối</button>
-      <button type="button" class="c-btn sm coral" onclick="respondPvpInvite(true)">⚔️ Nhận Kèo Solo!</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button type="button" class="px-set-btn px-slate" onclick="respondPvpInvite(false)">🙅 Từ Chối</button>
+      <button type="button" class="px-set-btn px-coral" onclick="respondPvpInvite(true)">⚔️ Nhận Kèo Solo!</button>
     </div>`;
   openModal('modal-pvp-invite');
 }

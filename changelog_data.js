@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.17.1';
+  const APP_VERSION = '0.17.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.17.2',
+      date: '07/12/2026',
+      title: '🤝 Giao Diện Tương Tác Đồng Đội & Lời Mời Thách Đấu 1v1 Phong Cách Pixel 16-Bit!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'PIXEL UI', text: '🤝 Thiết kế lại hoàn toàn khung **Tương Tác Với Đồng Đội (`#modal-peer-action`)** và **Lời Mời Solo 1v1 (`#modal-pvp-invite`)** theo đúng chuẩn Pixel RPG 16-bit: viền vàng-đen nổi khối, thẻ nhân vật kèm danh hiệu & vị trí tiếng Việt chuẩn (`🏙️ TP SGU`, `🎡 SGU Land`, `🏡 Vườn Nhà`...) và hệ thống nút bấm 3D pixel đồng bộ!' }
+      ]
+    },
     {
       version: '0.17.1',
       date: '07/12/2026',
       title: '🗺️ Fix Vị Trí Shop Trên Bản Đồ & 🏡 Tách Biệt Hoàn Toàn Ánh Sáng / Icon Minimap Giữa Nhà Của Từng Người!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'BẢN ĐỒ', text: '🗺️ Sửa lỗi khi vào **Pet Shop / Tiệm Hào Quang / Tiệm Phương Tiện** từ Thành Phố SGU hoặc SGU Land bị hiển thị sai sang Zone 2/3/4 trên bản đồ — giờ ghim chính xác đúng khu vực bạn vừa bước vào!' },
         { tag: 'NHÀ RIÊNG', text: '🏡 Tách biệt 100% không gian **Nhà Của Tôi (Zone 90/91)** theo từng chủ nhà: không còn thấy ánh sáng đèn đêm, hào quang, vệt sáng di chuyển hay icon minimap/bản đồ của người khác đang ở nhà riêng của họ!' }
