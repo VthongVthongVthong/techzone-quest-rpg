@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.23.0';
+  const APP_VERSION = '0.24.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.24.0',
+      date: '08/12/2026',
+      title: '🏢 Tầng Trệt → Tầng 1/2/3 & Mua Phòng Ở Mọi Tầng • 🌿 Ban Công Đi Ra Ngoài (Nhìn Thấy Nhau 2 Chiều) • 🛗 Thang Máy Đóng/Mở Cửa & 🎢 Thang Cuốn • 🪟 1P Mode-7 Pixel Thật Đồng Bộ Thời Tiết/Giờ!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'TẦNG & PHÒNG', text: '🏢 Chuẩn hóa tên tầng theo chuẩn Việt Nam (**Tầng Trệt → Tầng 1 → Tầng 2 → Tầng 3**), đi **Cầu Thang Lên/Xuống thật** giữa mọi tầng và mở khóa **mua thêm Phòng Ngủ / Phòng Tắm / Phòng Bếp / Phòng Game riêng lẻ ở TỪNG TẦNG** tại Sàn Bất Động Sản!' },
+        { tag: 'BAN CÔNG 2 CHIỀU', text: '🌿 Mua xây thêm **Ban Công Ngoài Trời (`140 Xu/tầng`)** tại tab **Tầng & Ban Công**! Bước thẳng qua cửa kính trượt ra sàn đá Ban Công: **đứng ngoài Ban Công nhìn thấy bạn bè đi dạo dưới sân vườn**, và **người dưới sân vườn cũng nhìn thấy bạn đứng vẫy tay trên Ban Công** theo thời gian thực!' },
+        { tag: 'THANG MÁY & CUỐN', text: '🛗🎢 Siêu Thị Nội Thất mở bán **🛗 Thang Máy Kính (`180 Xu`)** và **🎢 Thang Cuốn Tự Động (`150 Xu`)**! Bước vào Thang Máy mở bảng chọn số tầng (`[G] Tầng Trệt → [3] Tầng 3`), xem **hiệu ứng cửa thang máy trượt đóng → buồng thang di chuyển đếm từng tầng kèm chuông → cửa trượt mở ra tầng mới**!' },
+        { tag: '1P PIXEL MODE-7', text: '🪟🚡 Nâng cấp **Cửa Sổ / Ban Công Nhà Tôi 1P** và **Cáp Treo Đỉnh Tuyết 1P** lên công nghệ **SNES Mode-7 Pixel Thật** (giống SGU Land): mô phỏng y nguyên từng ô vườn, luống cây, cây lớn, nội thất ngoài trời, Nhà Pet + Pet thật, Gara xe, Hồ băng & bạn bè đang đứng thật trên map — **đồng bộ 100% thời gian (Sáng/Hoàng Hôn/Đêm) & thời tiết (Mưa/Bão/Tuyết)**!' }
+      ]
+    },
     {
       version: '0.23.0',
       date: '07/12/2026',
       title: '🌱 6 Loại Hạt Giống Nông Sản • 🌳 Trồng Cây Lớn Khắp Vườn • 🚘 Mua Xưởng Gara Xe Cho Nhà • 🏎️ Showroom Xe Hơi, Mô Tô, Xe Máy & Xe Đạp SGU!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: '6 HẠT GIỐNG MỚI', text: '🌱 Nâng cấp **Sạp Nông Sản Cô Ba** với **6 loại hạt giống ruộng** (*🌾 Lúa Vàng, 🌽 Bắp Ngọt, 🌻 Hoa Hướng Dương, 🍓 Dâu Tây, 🍉 Dưa Hấu Khổng Lồ, 🎃 Bí Ngô Hoàng Kim*) — chọn hạt giống ngay trên thanh dock `[🌱 Gieo Hạt]` & bán toàn bộ nông sản 1 chạm!' },
         { tag: 'TRỒNG CÂY LỚN', text: '🌳 Mở bán **4 loại Hạt Giống Cây Lớn** (*🍎 Cây Táo Đỏ, 🥭 Cây Xoài Cát, 🌸 Cây Anh Đào Cổ Thụ, ✨ Cây Hoàng Kim*) **trồng được ở BẤT KỲ ô cỏ trống nào trong vườn**! Cây lớn thành tán rộng rực trái, bấm vào mở **UI Cây Lớn** để tưới nước x2 tốc độ & thu hoạch trái lặp lại mãi mãi!' },

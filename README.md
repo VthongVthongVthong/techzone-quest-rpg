@@ -2,7 +2,7 @@
 
 > **Chơi Online ngay:** https://vthongvthongvthong.github.io/techzone-quest-rpg/  
 > **App Windows Portable (8 KB, tự cập nhật):** Tải `TechZoneQuest.exe` ngay trong mục `⚙️ Cài Đặt` của game!  
-> **Phiên bản hiện tại:** `v0.23.0`
+> **Phiên bản hiện tại:** `v0.24.0`
 
 **TechZone Quest** là tựa game **16-bit Pixel RPG & Social Life-Sim** (lấy cảm hứng từ Pokémon Black 2 / White 2 & Stardew Valley) được xây dựng cho nhóm **4 thành viên đồ án SGU TechZone HRM** vừa ôn luyện thực chiến trước buổi **Bảo vệ Tuần 15** (ngồi hàng ngang 1 laptop/người, DB Local, chuẩn 3NF, Main–Subform, tìm kiếm AND/OR, thống kê Quý/Tháng/Năm & gõ code tay), vừa mở rộng thành một thế giới giải trí trực tuyến nhiều người chơi với **Thành Phố SGU, Công Viên SGU Land, Nhà Của Tôi (Biệt Thự & Nông Trại) và Đỉnh Tuyết SGU**.
 
@@ -20,7 +20,7 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
 
 ---
 
-## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.23.0`)
+## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.24.0`)
 
 ### 🗺️ 1. Thế Giới Pixel 16-Bit Liên Kết & Bản Đồ Lục Địa
 - **Hệ thống bản đồ mở rộng đa vùng:** Phòng KTX (`Zone 0`), 6 Zone học tập (`Zone 1–6`), Phòng Thi Thử (`Zone 99`), **Thành Phố SGU 64×40 (`Zone 89`)**, **5 Không Gian Nội Thất Cửa Hàng TP SGU (`Zone 81–85`)**, **Khu Vườn & Trong Nhà Riêng (`Zone 90–91`)**, **Công Viên SGU Land (`Zone 95` + Rạp Phim `92`, Bar Club `93`, Nhà Ma `94`)**, **SGU Cà Phê Phố (`Zone 88`)**, **Phòng Tập Gym SGU (`Zone 87`)**, **Đỉnh Tuyết SGU (`Zone 86`)**, và 3 shop nội thất (**Pet Shop `98`, Tiệm Hào Quang `97`, Tiệm Phương Tiện `96`**).
@@ -47,8 +47,10 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
 
 ### 🏰 3. Nhà Của Tôi (`Zone 90–91`): Biệt Thự Nhiều Tầng, Cửa Sổ 1P, Di Chuyển Nội Thất Mọi Phòng & UI Cho Mọi Vật Dụng
 - **4 Cấp Nâng Cấp Nhà & Biệt Thự** (*Nhà Gỗ `16×12` → Nhà Phố 2 Tầng `20×14` → Biệt Thự Sân Vườn `8×4 / 24×16` → Dinh Thự Hoàng Gia `8×5 / 28×18`*): nâng cấp làm **cả ngoại thất lẫn không gian bên trong to rộng hơn thật sự**.
-- **🏢 Xây Thêm Tầng (Lầu 2, Tầng 3 & Tầng 4 Sky Penthouse):** Mua xây thêm tối đa **4 tầng** cho Nhà Phố / Biệt Thự / Dinh Thự tại **Sàn Bất Động Sản** (*Thầu Xây Dựng Phát*) — đi **Cầu Thang Lên/Xuống thật** (hoặc chuyển nhanh trên thanh dock), ngoại thất nhà mọc thêm tầng kính rực rỡ & mỗi tầng có không gian đặt nội thất riêng!
-- **🪟 Cửa Sổ Góc Nhìn Thứ Nhất (First-Person POV Full-Screen):** Nhấn trực tiếp vào bất kỳ cửa sổ nào trong nhà để ngắm khu vườn thật (ruộng lúa, ngoại thất đã đặt, nhà Pet), **Thành Phố SGU**, **Vòng Quay SGU Land đang quay** & **Đỉnh Tuyết SGU** với khung cửa sổ theo cấp nhà & độ cao thay đổi theo từng tầng (`Tầng 1 → Tầng 4`), hỗ trợ kéo chuột/vuốt xoay nhìn tự do, đổi khung giờ (*Sáng / Hoàng Hôn / Đêm Sao / Hoa Đào*), đóng/mở rèm & zoom ống nhòm!
+- **🏢 Tầng Trệt → Tầng 1 → Tầng 2 → Tầng 3, Cầu Thang Lên/Xuống & Mua Phòng Ở Từng Tầng:** Chuẩn hóa tên tầng (**Tầng Trệt**, **Tầng 1**, **Tầng 2**, **Tầng 3 Sky Penthouse**), đi **Cầu Thang Lên/Xuống thật** giữa mọi tầng và **mua mở rộng Phòng Ngủ / Phòng Tắm / Phòng Bếp / Phòng Game độc lập cho từng tầng** ngay tại **Sàn Bất Động Sản** (*Thầu Xây Dựng Phát*)!
+- **🌿 Mua Xây Thêm Ban Công Ngoài Trời (`140 Xu/tầng`) & Nhìn Thấy Nhau 2 Chiều (Realtime):** Đi thẳng qua cửa kính trượt ra **Ban Công ngoài trời** ở các tầng lầu — đứng ngoài Ban Công nhìn thấy trực tiếp sân vườn & bạn bè đi dạo phía dưới, và **người khác ngoài sân vườn cũng nhìn thấy bạn đứng trên Ban Công tầng trên** theo thời gian thực!
+- **🛗 Thang Máy Kính (`180 Xu`) & 🎢 Thang Cuốn (`150 Xu`) tại Siêu Thị Nội Thất:** Đặt tự do trong nhà; bấm vào **Thang Máy Kính** mở bảng chọn số tầng (`[G] Tầng Trệt` → `[3] Tầng 3`) kèm **hiệu ứng cửa thang máy đóng → buồng chạy đếm số tầng + âm chuông → mở cửa ra tầng mới**; **Thang Cuốn** giúp di chuyển nhanh lên/xuống tầng!
+- **🪟 Cửa Sổ & Ban Công 1P Pixel Mode-7 Thật (Đồng Bộ Thời Gian & Thời Tiết):** Nhấn vào bất kỳ cửa sổ hoặc lan can Ban Công nào để ngắm **mô phỏng 1P Pixel SNES Mode-7 y chang 100% khu vườn thật của bạn** (từng luống cây, cây lớn, nội ngoại thất đã đặt, Nhà Pet + Pet đang nghỉ, Gara xe & bạn bè đang đứng ngoài sân), **tự động đồng bộ Thời Gian (*Bình Minh / Sáng / Hoàng Hôn / Đêm Sao*) & Thời Tiết (*Nắng / Mưa / Bão Sét / Tuyết Rơi*)**!
 - **🎨 Đổi Màu Mái (8 màu) & Màu Tường (6 màu)** — mua 1 lần đổi miễn phí mãi mãi.
 - **🚪 Mua Thêm 4 Phòng Chức Năng + Tự Do Di Chuyển Nội Thất (`✋ Di Chuyển`):** **🛏️ Phòng Ngủ Riêng** (*Giường King Size ngủ thật `Zzz`*), **🛁 Phòng Tắm Spa** (*Bồn Tắm Bong Bóng & Gương Soi*), **🍳 Phòng Bếp** (*Bếp Gas & Tủ Lạnh*) & **🎮 Phòng Giải Trí RGB** (*Góc Gaming 2 Màn Hình & Sofa*) — toàn bộ đồ đi kèm trong các phòng đều là **vật dụng thật có thể nhấc lên di chuyển, xoay 4 hướng, đổi phòng hoặc mang lên tầng trên tự do**!
 - **🎛️ Giao Diện UI Tương Tác Riêng Cho MỌI Vật Dụng:** Bấm vào bất kỳ món nội/ngoại thất nào đều mở UI riêng tương tác thật (*Ngủ trên Giường `Zzz`, Tắm Spa Oải Hương, Soi Gương → Đổi Skin, Bếp Nấu 4 Món / BBQ, Đàn Piano 8 Phím chơi WebAudio thật, Tivi Retro 5 kênh + YouTube, PC Gaming đổi màu LED RGB, Tủ Lạnh lấy đồ uống, Kệ Sách lật trang, Đèn đổi 4 màu ánh sáng, Hồ Cá Koi câu cá, Chăm sóc Cây Cảnh...*), kèm nút `✋ Di Chuyển Món Này` ngay trong UI!
@@ -60,7 +62,7 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
 ### ❄️ 4. Map Đỉnh Tuyết SGU (`Zone 86`, `42×32`) — Đồi Tuyết Lồi Lõm, Đi Cáp Treo 1P Chung Bạn Bè, Sân Trượt Băng & 2 Game Full-Screen
 - Mở sẵn cho cả chế độ **Không Nhánh**, đi thẳng từ **❄️ Cổng Đỉnh Tuyết** cuối Đại Lộ Nam TP SGU hoặc bấm thẳng trên Bản Đồ Thế Giới — và đi xuống vòm **Cổng Về TP SGU** sẽ **tự động dịch chuyển ngay** không cần bấm `Space`.
 - **Địa hình tuyết lồi lõm tự nhiên:** 3 đỉnh đồi tuyết cao nối bằng bậc đá riêng (*Đồi Trượt Tuyết Tây Bắc, Đỉnh Flappy Hero Giữa, Đỉnh Ga Cáp Treo Đông Bắc*), các ụ đồi tuyết lồi rải rác, thung lũng trũng lửa trại, **hồ băng lõm trượt băng tự do**, hồ câu băng & **sườn dốc hiểm mé phải bị rào chắn**.
-- **🚡 Trải Nghiệm Đi Cáp Treo Đỉnh Tuyết (Đợi Bạn Bè + Góc Nhìn Thứ Nhất 1P):** Tách riêng khỏi Flappy Hero! Vào **Phòng Chờ Cáp Treo** đợi bạn bè online lên chung cabin (hoặc bấm `🚀 Khởi Hành Ngay`), ngắm cabin lướt trên dây cáp ở chế độ 3P hoặc bấm `[C]` / nút `👁️ Góc Nhìn 1P` để **ngồi trong cabin kính đung đưa xoay nhìn 360°** ngắm núi tuyết, hồ băng & cực quang, thưởng **+25 XP & +20 Xu**!
+- **🚡 Trải Nghiệm Đi Cáp Treo Đỉnh Tuyết 1P Pixel Mode-7 Thật (Đợi Bạn Bè + Đồng Bộ Thời Tiết & Giờ):** Tách riêng khỏi Flappy Hero! Vào **Phòng Chờ Cáp Treo** đợi bạn bè online lên chung cabin (hoặc bấm `🚀 Khởi Hành Ngay`), ngắm cabin lướt trên dây cáp ở chế độ 3P hoặc bấm `[C]` / nút `👁️ Góc Nhìn 1P` để **ngồi trong cabin kính đung đưa ngắm mô phỏng 1P Pixel Mode-7 y chang bản đồ Đỉnh Tuyết thật** (các công trình, rừng thông, hồ trượt băng & bạn bè phía dưới) **đồng bộ trực tiếp Thời Gian & Thời Tiết**, thưởng **+25 XP & +20 Xu**!
 - **⛸️ Khu Vực Trượt Băng Tự Do (Cơ chế như Đạp Vịt):** Chạm sân băng hoặc ghé **Quầy Thuê Giày Trượt Băng** (*HLV Trượt Băng Nhi*) để xỏ giày lướt tự do có quán tính mượt mà, để lại vệt lưỡi trượt lấp lánh, bấm `Space` / nút cảm ứng **🌀 Xoay Nghệ Thuật 360°** lập combo & bấm `[Q]` tháo giày lên bờ nhận **+XP & +Xu**!
 - **2 Trò Chơi Độc Lập Full-Screen (`Menu Bắt Đầu → Full Screen → Đếm ngược 3-2-1`):**
   1. **🎿 Trượt Tuyết Đổ Dốc (Đồi Tây Bắc — Góc Nhìn Ngang):** Di chuyển **Lên / Xuống** (`W/S`, `↑/↓`, kéo tay) & nhảy (`Space`) né vật cản qua **4 Mốc Thời Gian + Sương Mù (Fog)** (*`0s` → `15s` → `30s` → `50s`*).
@@ -98,10 +100,11 @@ Các nguyên tắc cốt lõi áp dụng bắt buộc cho mọi bản cập nh�
 
 ---
 
-## 📜 Nhật Ký Cập Nhật Gần Đây (`v0.17.2` → `v0.23.0`)
+## 📜 Nhật Ký Cập Nhật Gần Đây (`v0.17.2` → `v0.24.0`)
 
 | Phiên bản | Nội dung cập nhật chính |
 | :--- | :--- |
+| **`v0.24.0`** | **🏢 Chuẩn hóa `Tầng Trệt → Tầng 1 → Tầng 2 → Tầng 3`** + cầu thang đi lên/xuống & **mua thêm Phòng Ngủ/Tắm/Bếp/Game ở từng tầng**; **🌿 Mua xây thêm Ban Công ngoài trời (`140 Xu/tầng`)**, đi thẳng ra ngoài Ban Công & **nhìn thấy nhau 2 chiều Realtime giữa Ban Công và Sân Vườn**; **🛗 Thang Máy Kính (`180 Xu`)** chọn số tầng kèm hiệu ứng đóng cửa → chạy tầng → mở cửa & **🎢 Thang Cuốn (`150 Xu`)** tại Siêu Thị Nội Thất; **🪟🚡 Nâng cấp Cửa Sổ/Ban Công Nhà Tôi 1P & Cáp Treo Đỉnh Tuyết 1P lên SNES Mode-7 Pixel thật** (mô phỏng y chang sân vườn/đỉnh tuyết, cây cối, công trình, nội thất & bạn bè) **đồng bộ 100% Thời Gian & Thời Tiết**! |
 | **`v0.23.0`** | **🌱 6 Loại Hạt Giống Nông Sản** (*Lúa, Bắp, Hướng Dương, Dâu Tây, Dưa Hấu, Bí Ngô*) & **🌳 4 Loại Hạt Giống Cây Lớn trồng ở BẤT KỲ ô cỏ nào trong vườn** (*Táo Đỏ, Xoài Cát, Anh Đào Cổ Thụ, Cây Hoàng Kim* — có UI tưới nước & hái trái lặp lại); **🚘 Xưởng Gara Xe 2 cấp** mua tại Sàn Bất Động Sản (*đậu trưng bày 3–6 xe, mở cửa cuốn & rửa xe +XP*); **🏎️ Nâng cấp Tiệm Phương Tiện (`Zone 96`) thành Showroom `22×14` bán 11 loại xe** (*🚗 Ô Tô Sedan, 🏎️ Siêu Xe GT, 🏍️ Mô Tô PKL & Cyber, 🛵 Xe Gắn Máy & Vespa, 🚴 Xe Đạp Thể Thao Carbon...*). |
 | **`v0.22.1`** | **🐾 Nhà Cho Pet Thật & Chế Độ Nghỉ Ở Nhà / Đi Theo Chủ:** Khi chưa mua Pet ở Pet Shop, Nhà Cho Pet ngoài vườn (và góc nhìn Cửa Sổ 1P) sẽ **trống hoàn toàn** (không hiện thú giả); khi đã sở hữu Pet, bấm **🏡 Cất Về Nhà Nghỉ** trong **🎒 Túi Đồ** hoặc quản lý trực tiếp qua **UI Nhà Cho Pet** sẽ cho chính bé Pet thật của bạn về vui chơi/ngủ `Zzz` quanh Nhà Pet hoặc gọi **🚶 Đi Theo Chủ** bất cứ lúc nào! |
 | **`v0.22.0`** | **🪙 Sửa triệt để lỗi đồng bộ Xu** (khắc phục race condition giữa `fn_sync_cloud_save` và ví Xu giúp mọi game Đỉnh Tuyết, SGU Land, Gym, Câu Cá đều cộng đúng `+Xu` & mọi lần mua nâng cấp nhà/tầng/đồ câu/đồ công viên đều trừ đúng `-Xu` bền vững); **🚡 Ra mắt Đi Cáp Treo Đỉnh Tuyết thật** (Phòng chờ đợi bạn bè lên chung cabin + **Góc Nhìn Thứ Nhất 1P** trong cabin kính); **🪽 Tách riêng Tháp Flappy Hero** lên đỉnh giữa; **🏔️ Tái thiết kế Đỉnh Tuyết `42×32` địa hình lồi lõm tự nhiên** (đồi tuyết, thung lũng trũng, bậc đá riêng); **⛸️ Mở Khu Vực Trượt Băng Tự Do** (lướt quán tính như Đạp Vịt + Xoay 360°); **🚪 Fix cổng về TP SGU ở Đỉnh Tuyết tự động dịch chuyển** khi đi bộ xuống. |

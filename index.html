@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.23.0-mxdjge00" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.23.0-mxdjge00" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.23.0-mxdjge00" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.23.0-mxdjge00" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.23.0-mxdjge00" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.23.0-mxdjge00" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.23.0-mxdjge00" />
+  <link rel="manifest" href="./manifest.json?v=0.24.0-mxdjz95u" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.24.0-mxdjz95u" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.24.0-mxdjz95u" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.24.0-mxdjz95u" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.24.0-mxdjz95u" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.24.0-mxdjz95u" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.24.0-mxdjz95u" />
   <script>
-    window.APP_BUILD_ID = "0.23.0-mxdjge00";
+    window.APP_BUILD_ID = "0.24.0-mxdjz95u";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4772,17 +4772,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.23.0-mxdjge00 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.24.0-mxdjz95u so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.23.0-mxdjge00"></script>
-<script src="./courses_data.js?v=0.23.0-mxdjge00"></script>
-<script src="./exam_bank.js?v=0.23.0-mxdjge00"></script>
-<script src="./member_db_guides.js?v=0.23.0-mxdjge00"></script>
-<script src="./code_previews.js?v=0.23.0-mxdjge00"></script>
-<script src="./changelog_data.js?v=0.23.0-mxdjge00"></script>
-<script src="./world_map_ui.js?v=0.23.0-mxdjge00"></script>
-<script src="./locate_files.js?v=0.23.0-mxdjge00"></script>
-<script src="./cloze_bank.js?v=0.23.0-mxdjge00"></script>
+<script src="./config.js?v=0.24.0-mxdjz95u"></script>
+<script src="./courses_data.js?v=0.24.0-mxdjz95u"></script>
+<script src="./exam_bank.js?v=0.24.0-mxdjz95u"></script>
+<script src="./member_db_guides.js?v=0.24.0-mxdjz95u"></script>
+<script src="./code_previews.js?v=0.24.0-mxdjz95u"></script>
+<script src="./changelog_data.js?v=0.24.0-mxdjz95u"></script>
+<script src="./world_map_ui.js?v=0.24.0-mxdjz95u"></script>
+<script src="./locate_files.js?v=0.24.0-mxdjz95u"></script>
+<script src="./cloze_bank.js?v=0.24.0-mxdjz95u"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -12149,6 +12149,8 @@ function broadcastMyState(extra = {}) {
     activeMount: save.activeMount || null,
     activeTitle: save.activeTitle || null,
     homeOwner: ((save.zoneId === 90 || save.zoneId === 91) && typeof getActiveHomeOwnerHandle === 'function') ? getActiveHomeOwnerHandle() : null,
+    visitingHomeOwner: ((save.zoneId === 90 || save.zoneId === 91) && typeof getActiveHomeOwnerHandle === 'function') ? getActiveHomeOwnerHandle() : null,
+    homeBalcony: (save.zoneId === 91 && typeof getMyHomeBalconyState === 'function') ? getMyHomeBalconyState() : null,
     shopOriginZone: (save.zoneId === 98 || save.zoneId === 97 || save.zoneId === 96)
       ? ((window._cityShopReturn && window._cityShopReturn.zoneId) || (isNoBranchMode() ? 89 : null))
       : null,
@@ -12273,7 +12275,10 @@ async function connectMultiplayer() {
             activePet: save.activePet || null,
             activeAura: save.activeAura || null,
             activeMount: save.activeMount || null,
-            activeTitle: save.activeTitle || null
+            activeTitle: save.activeTitle || null,
+            homeOwner: ((save.zoneId === 90 || save.zoneId === 91) && typeof getActiveHomeOwnerHandle === 'function') ? getActiveHomeOwnerHandle() : null,
+            visitingHomeOwner: ((save.zoneId === 90 || save.zoneId === 91) && typeof getActiveHomeOwnerHandle === 'function') ? getActiveHomeOwnerHandle() : null,
+            homeBalcony: (save.zoneId === 91 && typeof getMyHomeBalconyState === 'function') ? getMyHomeBalconyState() : null
           });
           broadcastMyState();
           // Request live multiplayer Park Rides & 2P Arcade match state for late-join sync!
@@ -12562,7 +12567,7 @@ async function _rpcWithSessionFallback(cli, fnName, args) {
 // =========================================================================
 window._serverClockOffsetMs = 0;
 window._econPendingOps = 0;
-const _LOCAL_ONLY_FURN_IDS = new Set(['in_king_bed', 'in_spa_tub', 'in_vanity_sink', 'in_kitchen_stove', 'in_arcade_rig']);
+const _LOCAL_ONLY_FURN_IDS = new Set(['in_king_bed', 'in_spa_tub', 'in_vanity_sink', 'in_kitchen_stove', 'in_arcade_rig', 'in_elevator', 'in_escalator']);
 
 window.applyLocalCoinDelta = function (coinDelta, xpDelta = 0) {
   if (typeof save === 'undefined' || !save) return;
@@ -13421,7 +13426,7 @@ function isSolid(x, y) {
   else if (z.isHauntedRoom) { if (['W', 'P'].includes(ch)) return true; }
   else if (z.isDiscoClubRoom) { if (['W', 'S', 'J', 'B', 'C'].includes(ch)) return true; }
   else if (z.isCinemaRoom) { if (['W', 'S', 'K', 'P'].includes(ch)) return true; }
-  else if (z.isHomeInterior) { if (['W', 'V', 'b', 'u', 's', 'k', 'g'].includes(ch)) return true; if (typeof isHomeFurnitureSolidAt === 'function' && isHomeFurnitureSolidAt(z, x, y)) return true; }
+  else if (z.isHomeInterior) { if (['W', 'V', 'N', ' ', 'b', 'u', 's', 'k', 'g'].includes(ch)) return true; if (typeof isHomeFurnitureSolidAt === 'function' && isHomeFurnitureSolidAt(z, x, y)) return true; }
   else if (z.isCafeRoom) { if (['W', 'V', 'M', 'B', 'T', 'P', 'J'].includes(ch)) return true; }
   else if (z.isGymRoom) { if (['W', 'M', 'D', 'G', 'L', 'K', 'P', 'T'].includes(ch)) return true; if (ch === 'R' && !(y === rows - 2 && (x === 9 || x === 10))) return true; }
   else if (z.isFurnShopRoom || z.isToolShopRoom || z.isEstateOfficeRoom || z.isLandOfficeRoom || z.isFishingShopRoom) { if (!['.', 'R', 'E'].includes(ch)) return true; }
@@ -13592,7 +13597,8 @@ function interactIndoorTile(ch) {
     return false;
   }
   if (z.isHomeInterior) {
-    if (ch === 'V' && typeof openHomeWindowPov === 'function') { openHomeWindowPov(); return true; }
+    if (ch === 'V' && typeof openHomeWindowPov === 'function') { openHomeWindowPov(false); return true; }
+    if (ch === 'N' && typeof openHomeWindowPov === 'function') { openHomeWindowPov(true); return true; }
     if (ch === 'U' && typeof stepHomeStairs === 'function') return stepHomeStairs('up');
     if (ch === 'D' && typeof stepHomeStairs === 'function') return stepHomeStairs('down');
     if (['b', 'u', 's', 'k', 'g'].includes(ch) && typeof interactHomeRoomTile === 'function') return interactHomeRoomTile(ch);
@@ -14105,7 +14111,10 @@ cv.addEventListener('click', e => {
     acceptAdj = true; col = '#facc15';
     onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
   } else if (z.isHomeInterior && z.map[gy][gx] === 'V') {
-    if (typeof openHomeWindowPov === 'function') openHomeWindowPov();
+    if (typeof openHomeWindowPov === 'function') openHomeWindowPov(false);
+    return;
+  } else if (z.isHomeInterior && z.map[gy][gx] === 'N') {
+    if (typeof openHomeWindowPov === 'function') openHomeWindowPov(true);
     return;
   } else if (z.isHomeInterior && (z.map[gy][gx] === 'U' || z.map[gy][gx] === 'D')) {
     acceptAdj = true; col = '#38bdf8';
@@ -34745,6 +34754,8 @@ const HOME_FURNITURE_CATALOG = [
   { id: 'in_vanity_sink',  cat: 'indoor', icon: '🪞', name: 'Gương & Chậu Rửa Spa',  price: 65,  walkable: false, desc: 'Gương sáng & bồn rửa mặt — bấm để rửa mặt & mở nhanh Phòng Skin!' },
   { id: 'in_kitchen_stove',cat: 'indoor', icon: '🍳', name: 'Bếp Nấu Ăn Gia Đình',   price: 95,  walkable: false, desc: 'Bếp gas đôi hiện đại — bấm để mở UI Nấu 4 Món Ăn Ngon!' },
   { id: 'in_arcade_rig',   cat: 'indoor', icon: '🕹️', name: 'Góc Gaming RGB Đôi',    price: 150, walkable: false, desc: 'Dàn PC 2 màn hình LED RGB — bấm để ngồi chơi game & đổi màu LED!' },
+  { id: 'in_elevator',     cat: 'indoor', icon: '🛗', name: 'Thang Máy Kính SGU',    price: 180, walkable: false, desc: 'Thang máy tự động chọn số tầng — đóng cửa, chạy lên/xuống tầng & mở cửa có hiệu ứng!' },
+  { id: 'in_escalator',    cat: 'indoor', icon: '🎢', name: 'Thang Cuốn Tự Động',    price: 150, walkable: false, desc: 'Thang cuốn bậc kim loại chạy liên tục — bấm để lướt lên/xuống tầng siêu êm!' },
 
   // 🌳 OUTDOOR GARDEN DECOR (Zone 90)
   { id: 'out_bench',      cat: 'outdoor', icon: '🪑', name: 'Ghế Gỗ Sân Vườn',   price: 35,  walkable: true,  desc: 'Ghế công viên ngồi hóng gió ngắm ruộng lúa.' },
@@ -35251,6 +35262,29 @@ function drawHomeFurniturePixel(ctx, itemId, sx, sy, rot = 0, tickNow = 0, itemO
         ctx.fillRect(7, 18, 18, 3); // RGB keyboard strip
       }
       break;
+    case 'in_elevator':
+      ctx.fillStyle = O; ctx.fillRect(2, 1, 28, 30);
+      ctx.fillStyle = '#475569'; ctx.fillRect(4, 3, 24, 26);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(9, 4, 14, 5);
+      ctx.fillStyle = '#4ade80'; ctx.fillRect(14, 5, 4, 3);
+      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(6, 10, 9, 17); ctx.fillRect(17, 10, 9, 17);
+      ctx.fillStyle = '#7dd3fc'; ctx.fillRect(8, 12, 5, 11); ctx.fillRect(19, 12, 5, 11);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(15, 10, 2, 17);
+      ctx.fillStyle = (Math.floor(tickNow / 14) % 2 === 0) ? '#facc15' : '#38bdf8';
+      ctx.fillRect(26, 16, 2, 4);
+      break;
+    case 'in_escalator':
+      ctx.fillStyle = O; ctx.fillRect(2, 2, 28, 28);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(4, 4, 24, 24);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(4, 4, 3, 24); ctx.fillRect(25, 4, 3, 24);
+      {
+        const shift = Math.floor(tickNow / 6) % 6;
+        for (let sy2 = 4 + shift; sy2 < 27; sy2 += 6) {
+          ctx.fillStyle = '#94a3b8'; ctx.fillRect(8, sy2, 16, 4);
+          ctx.fillStyle = '#facc15'; ctx.fillRect(8, sy2, 16, 1);
+        }
+      }
+      break;
     case 'in_bed':
       ctx.fillStyle = O; ctx.fillRect(2, 2, 28, 28);
       ctx.fillStyle = '#78350f'; ctx.fillRect(4, 3, 24, 5); // headboard
@@ -35547,6 +35581,7 @@ function drawHomeGardenExtras(ctx, z, ox, oy, tickNow, TILE = 32) {
     ctx.strokeRect(msx + 1, msy + 1, TILE - 2, TILE - 2); ctx.restore();
   }
   if (typeof drawHomePetHouseCompanion === 'function') drawHomePetHouseCompanion(ctx, z, ox, oy, tickNow, TILE);
+  if (typeof drawGardenBalconyPlayers === 'function') drawGardenBalconyPlayers(ctx, z, ox, oy, tickNow, TILE);
 
   // 3. Live Ghost Preview when in Decor / Farm Mode (own home only!)
   drawHomeActionPreview(ctx, z, ox, oy, tickNow, TILE);
@@ -36633,7 +36668,7 @@ function handleHomeTileAction(gx, gy) {
         return true;
       }
       const occupied = matchAt(gx, gy);
-      const allowedGround = z.isHomeInterior ? ['.', 'R', '1', '2', '3', '4'].includes(ch) : (ch === '.' || ch === '=' || ch === 'F');
+      const allowedGround = z.isHomeInterior ? ['.', 'R', '1', '2', '3', '4', 'B'].includes(ch) : (ch === '.' || ch === '=' || ch === 'F');
       const isWarp = (z.warps || []).some(w => w.x === gx && w.y === gy);
       const onStruct = z.isHomeGarden && Array.isArray(z.structures) && z.structures.some(st => gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
       if (occupied || !allowedGround || isWarp || onStruct || (gx === save.px && gy === save.py && def && !def.walkable)) {
@@ -37127,7 +37162,8 @@ function updateHomeDockBar(force = false) {
   const floorBtnsHtml = (z.isHomeInterior && maxF > 1)
     ? Array.from({ length: maxF }, (_, idx) => {
         const fn = idx + 1;
-        return `<button type="button" class="arc-px-btn ${curF === fn ? 'start' : 'lb'} sm" onclick="setActiveHomeFloor(${fn})">T${fn}</button>`;
+        const lbl = (typeof getHomeFloorLabel === 'function') ? getHomeFloorLabel(fn, true) : (fn === 1 ? 'Trệt' : ('T' + (fn - 1)));
+        return `<button type="button" class="arc-px-btn ${curF === fn ? 'start' : 'lb'} sm" onclick="setActiveHomeFloor(${fn})">${lbl}</button>`;
       }).join('')
     : '';
 
@@ -38076,10 +38112,18 @@ const HOME_ROOM_SLOTS = [
 ];
 
 const HOME_EXTRA_FLOORS = [
-  { lv: 1, floorNum: 2, reqTier: 2, icon: '🏢', name: 'Xây Thêm Tầng 2 (Lầu Ban Công)',     price: 180, desc: 'Mở cầu thang lên Tầng 2 rộng rãi với cửa sổ toàn cảnh nhìn xuống vườn & TP SGU! (Yêu cầu Nhà Cấp 2 trở lên)' },
-  { lv: 2, floorNum: 3, reqTier: 3, icon: '🌆', name: 'Xây Thêm Tầng 3 (Lầu Toàn Cảnh)',    price: 320, desc: 'Tầng 3 sang trọng cho Biệt Thự/Dinh Thự — tầm nhìn cao ngắm trọn Vòng Quay SGU Land & Đỉnh Tuyết!' },
-  { lv: 3, floorNum: 4, reqTier: 3, icon: '👑', name: 'Xây Tầng 4 (Sky Penthouse Thượng)',  price: 480, desc: 'Tầng thượng kính Panorama đỉnh cao trên mây — đặt nội thất riêng & ngắm cực quang từ cửa sổ!' }
+  { lv: 1, floorNum: 2, reqTier: 2, icon: '🏢', name: 'Xây Thêm Tầng 1 (Lầu 1)',         price: 180, desc: 'Mở cầu thang từ Tầng Trệt lên Tầng 1 rộng rãi — mua thêm phòng, đặt nội thất & xây Ban Công đón gió! (Yêu cầu Nhà Cấp 2+)' },
+  { lv: 2, floorNum: 3, reqTier: 3, icon: '🌆', name: 'Xây Thêm Tầng 2 (Lầu 2 Toàn Cảnh)', price: 320, desc: 'Tầng 2 sang trọng cho Biệt Thự/Dinh Thự — tầm nhìn cao ngắm trọn Khu Vườn, TP SGU & SGU Land!' },
+  { lv: 3, floorNum: 4, reqTier: 3, icon: '👑', name: 'Xây Thêm Tầng 3 (Sky Penthouse)',  price: 480, desc: 'Tầng 3 Penthouse kính trên cao — mở phòng riêng, xây Ban Công VIP & đi thang máy thẳng lên đỉnh!' }
 ];
+
+const HOME_BALCONY_PRICE = 140;
+
+window.getHomeFloorLabel = function (floorIdx, shortForm = false) {
+  const f = Math.max(1, Number(floorIdx || 1));
+  if (f === 1) return shortForm ? 'Trệt' : 'Tầng Trệt';
+  return shortForm ? `T${f - 1}` : `Tầng ${f - 1}`;
+};
 
 const HOME_PET_HOUSES = [
   { lv: 1, icon: '🐶', name: 'Nhà Gỗ Cho Pet',    price: 140, desc: 'Ngôi nhà gỗ xinh xắn đặt cạnh nhà — Pet của bạn ra chơi ngoài sân & bấm vào vuốt ve nhận +5 XP!' },
@@ -38115,6 +38159,14 @@ function ensureHomeEstateFields(hd) {
   if (!hd.ownedWalls.includes('cream')) hd.ownedWalls.unshift('cream');
   if (!hd.ownedWalls.includes(hd.wallColor)) hd.ownedWalls.push(hd.wallColor);
   if (!Array.isArray(hd.rooms)) hd.rooms = [];
+  if (!hd.floorRooms || typeof hd.floorRooms !== 'object') hd.floorRooms = {};
+  if (!Array.isArray(hd.floorRooms['1'])) hd.floorRooms['1'] = [...hd.rooms];
+  else {
+    hd.rooms.forEach(r => { if (!hd.floorRooms['1'].includes(r)) hd.floorRooms['1'].push(r); });
+    hd.rooms = [...hd.floorRooms['1']];
+  }
+  ['2', '3', '4'].forEach(fk => { if (!Array.isArray(hd.floorRooms[fk])) hd.floorRooms[fk] = []; });
+  if (!Array.isArray(hd.balconyFloors)) hd.balconyFloors = [];
   hd.extraFloors = Math.max(0, Math.min(3, Number(hd.extraFloors || 0)));
   if (!hd.seededRoomFurn || typeof hd.seededRoomFurn !== 'object') hd.seededRoomFurn = {};
   hd.petHouse = Math.max(0, Math.min(2, Number(hd.petHouse || 0)));
@@ -38160,9 +38212,9 @@ window.setActiveHomeFloor = function (targetFloor, opts = {}) {
   if (typeof SFX !== 'undefined' && SFX.door && nextF !== prevF) SFX.door();
   if (typeof updateHUD === 'function') updateHUD();
   if (typeof updateHomeDockBar === 'function') updateHomeDockBar(true);
+  if (typeof broadcastMyState === 'function') broadcastMyState();
   if (nextF !== prevF && typeof showZoneToast === 'function') {
-    const names = ['', 'Tầng 1 (Trệt)', 'Tầng 2 (Lầu Ban Công)', 'Tầng 3 (Lầu Toàn Cảnh)', 'Tầng 4 (Sky Penthouse)'];
-    showZoneToast(`🏢 Đã lên/xuống ${names[nextF] || ('Tầng ' + nextF)} — Nhấn vào cửa sổ 🪟 để ngắm cảnh góc nhìn thứ nhất!`);
+    showZoneToast(`🏢 Đã lên/xuống ${window.getHomeFloorLabel(nextF)} — Nhấn cửa sổ 🪟 hoặc bước ra Ban Công ngắm khu vườn thật góc nhìn 1P!`);
   }
   return nextF;
 };
@@ -38174,6 +38226,19 @@ window.stepHomeStairs = function (dir) {
   return false;
 };
 
+// Returns live Balcony state when Hero stands on outdoor Balcony ('B') on an upper floor (for 2-way Garden visibility!)
+window.getMyHomeBalconyState = function () {
+  if (typeof save === 'undefined' || !save || save.zoneId !== 91) return null;
+  const z = (typeof getZone === 'function') ? getZone() : null;
+  if (!z || !z.isHomeInterior || !z.map || !z.map[save.py]) return null;
+  if (z.map[save.py][save.px] !== 'B') return null;
+  const ownerHandle = (typeof getActiveHomeOwnerHandle === 'function') ? getActiveHomeOwnerHandle() : '';
+  const floor = window.getActiveHomeFloor();
+  const bx1 = z._balconyX1 || 3, bx2 = z._balconyX2 || (z.map[0].length - 4);
+  const relX = Math.max(0, Math.min(1, (save.px - bx1) / Math.max(1, bx2 - bx1)));
+  return { ownerHandle, floor, relX };
+};
+
 function getHomeFarmOffset(hd) {
   ensureHomeEstateFields(hd);
   return {
@@ -38182,29 +38247,32 @@ function getHomeFarmOffset(hd) {
   };
 }
 
-function seedUnlockedRoomFurniture(hd, inLay) {
+function seedUnlockedRoomFurniture(hd, inLay, floorNum = 1) {
   if (!hd || !inLay || !inLay._roomSeedCoords) return false;
   ensureHomeEstateFields(hd);
   if (!Array.isArray(hd.indoorItems)) hd.indoorItems = [];
+  const f = Math.max(1, Number(floorNum || 1));
+  const fRooms = hd.floorRooms[String(f)] || [];
   let changed = false;
-  for (const roomId of (hd.rooms || [])) {
-    if (hd.seededRoomFurn[roomId]) continue;
+  for (const roomId of fRooms) {
+    const seedKey = f === 1 ? roomId : (`f${f}_${roomId}`);
+    if (hd.seededRoomFurn[seedKey]) continue;
     const seeds = inLay._roomSeedCoords[roomId];
     if (!Array.isArray(seeds) || !seeds.length) continue;
     seeds.forEach((s, idx) => {
-      const occupied = hd.indoorItems.some(it => (it.floor || 1) === 1 && it.x === s.x && it.y === s.y);
+      const occupied = hd.indoorItems.some(it => (it.floor || 1) === f && it.x === s.x && it.y === s.y);
       if (!occupied) {
         hd.indoorItems.push({
-          id: 'rf_' + roomId + '_' + idx + '_' + Date.now(),
+          id: 'rf_' + seedKey + '_' + idx + '_' + Date.now(),
           itemId: s.itemId,
           x: s.x,
           y: s.y,
           rot: s.rot || 0,
-          floor: 1
+          floor: f
         });
       }
     });
-    hd.seededRoomFurn[roomId] = true;
+    hd.seededRoomFurn[seedKey] = true;
     changed = true;
   }
   return changed;
@@ -38218,26 +38286,26 @@ function buildDynamicHomeInteriorLayout(hd, floorNum = 1) {
   const tDef = getHouseTierDef(hd.houseTier);
   const maxFloors = 1 + (hd.extraFloors || 0);
   const floor = Math.max(1, Math.min(maxFloors, Number(floorNum || 1)));
+  const fRooms = hd.floorRooms[String(floor)] || [];
+  const hasBalcony = floor >= 2 && Array.isArray(hd.balconyFloors) && hd.balconyFloors.includes(floor);
 
-  const hasWest = floor === 1 && (hd.rooms.includes('bedroom') || hd.rooms.includes('kitchen'));
-  const hasEast = floor === 1 && (hd.rooms.includes('bathroom') || hd.rooms.includes('gameroom'));
+  const hasWest = fRooms.includes('bedroom') || fRooms.includes('kitchen');
+  const hasEast = fRooms.includes('bathroom') || fRooms.includes('gameroom');
   const westW = hasWest ? 7 : 0;
   const eastW = hasEast ? 7 : 0;
 
   const mainW = tDef.inW;
   const mainH = tDef.inH;
   const totalW = mainW + westW + eastW;
-  const totalH = mainH;
-  const mx0 = westW;            // main hall left wall col
-  const mx1 = westW + mainW - 1;// main hall right wall col
+  const totalH = mainH + (hasBalcony ? 3 : 0);
+  const mx0 = westW;
+  const mx1 = westW + mainW - 1;
 
   const g = Array.from({ length: totalH }, () => Array(totalW).fill('W'));
   const put = (x, y, ch) => { if (x >= 0 && x < totalW && y >= 0 && y < totalH) g[y][x] = ch; };
   const fill = (x1, y1, x2, y2, ch) => { for (let y = y1; y <= y2; y++) for (let x = x1; x <= x2; x++) put(x, y, ch); };
 
-  // Main living hall floor (upper floors use dedicated sky-lounge floor '.' with extra panoramic windows!)
-  fill(mx0 + 1, 2, mx1 - 1, totalH - 2, '.');
-  // Sunlit north windows along main hall (wider panoramic spacing on upper floors!)
+  fill(mx0 + 1, 2, mx1 - 1, mainH - 2, '.');
   const winStep = floor >= 2 ? 3 : 4;
   for (let wx = mx0 + 2; wx <= mx1 - 3; wx += winStep) {
     put(wx, 1, 'V'); put(wx + 1, 1, 'V');
@@ -38245,106 +38313,111 @@ function buildDynamicHomeInteriorLayout(hd, floorNum = 1) {
 
   const doorX = mx0 + Math.floor(mainW / 2) - 1;
   let stairsUp = null, stairsDown = null;
+  let balconyX1 = 0, balconyX2 = 0;
 
   if (floor === 1) {
-    // Center entrance rug & exit mat on South wall -> Zone 90 Garden
-    put(doorX, totalH - 2, 'R'); put(doorX + 1, totalH - 2, 'R');
-    put(doorX, totalH - 1, 'E'); put(doorX + 1, totalH - 1, 'E');
+    put(doorX, mainH - 2, 'R'); put(doorX + 1, mainH - 2, 'R');
+    put(doorX, mainH - 1, 'E'); put(doorX + 1, mainH - 1, 'E');
     if (maxFloors >= 2) {
-      // Grand Staircase UP to Floor 2 on North-East side of main hall
       const sx = mx1 - 2, sy = 2;
       put(sx, sy, 'U'); put(sx + 1, sy, 'U');
       stairsUp = { x: sx, y: sy };
     }
   } else {
-    // Upper Floors (Floor 2, 3, 4): Panoramic South Balcony Windows + Down/Up Staircases!
     for (let wx = mx0 + 2; wx <= mx1 - 3; wx += 3) {
-      put(wx, totalH - 1, 'V'); put(wx + 1, totalH - 1, 'V');
+      put(wx, mainH - 1, 'V'); put(wx + 1, mainH - 1, 'V');
     }
-    // Center luxury lounge rug
-    put(doorX, totalH - 3, 'R'); put(doorX + 1, totalH - 3, 'R');
-    // Staircase DOWN to previous floor (same NE spot for natural spatial flow!)
+    put(doorX, mainH - 3, 'R'); put(doorX + 1, mainH - 3, 'R');
     const dx = mx1 - 2, dy = 2;
     put(dx, dy, 'D'); put(dx + 1, dy, 'D');
     stairsDown = { x: dx, y: dy };
     if (floor < maxFloors) {
-      // Staircase UP to next floor on North-West side
       const ux = mx0 + 1, uy = 2;
       put(ux, uy, 'U'); put(ux + 1, uy, 'U');
       stairsUp = { x: ux, y: uy };
     }
+    if (hasBalcony) {
+      fill(0, mainH, totalW - 1, totalH - 1, ' ');
+      balconyX1 = mx0 + 2;
+      balconyX2 = mx1 - 2;
+      const bDoor1 = Math.max(balconyX1 + 1, doorX - 1);
+      const bDoor2 = Math.min(balconyX2 - 1, doorX + 2);
+      fill(bDoor1, mainH - 1, bDoor2, mainH - 1, 'O');
+      fill(balconyX1, mainH, balconyX2, mainH + 1, 'B');
+      fill(balconyX1, mainH + 2, balconyX2, mainH + 2, 'N');
+      put(balconyX1 - 1, mainH, 'N'); put(balconyX1 - 1, mainH + 1, 'N'); put(balconyX1 - 1, mainH + 2, 'N');
+      put(balconyX2 + 1, mainH, 'N'); put(balconyX2 + 1, mainH + 1, 'N'); put(balconyX2 + 1, mainH + 2, 'N');
+    }
   }
 
-  const midRow = Math.floor(totalH / 2);
+  const midRow = Math.floor(mainH / 2);
   const roomLabels = [];
   const _roomSeedCoords = {};
 
-  if (floor === 1) {
-    // Carve West Wing rooms: North = Bedroom ('1'), South = Kitchen ('3')
-    // NOTE: All room furniture is now spawned as REAL movable/interactive furniture items!
-    if (hd.rooms.includes('bedroom')) {
-      const rTop = 2, rBot = hd.rooms.includes('kitchen') ? (midRow - 1) : (totalH - 2);
-      fill(1, rTop, mx0 - 1, rBot, '1');
-      put(2, 1, 'V'); put(3, 1, 'V');
-      _roomSeedCoords.bedroom = [
-        { itemId: 'in_king_bed', x: 2, y: rTop, rot: 0 },
-        { itemId: 'in_lamp', x: 4, y: rTop, rot: 0 }
-      ];
-      const dy = Math.min(rBot - 1, rTop + 1);
-      put(mx0, dy, '1'); put(mx0, Math.min(rBot, dy + 1), '1');
-      roomLabels.push({ x: Math.floor(mx0 / 2) + 0.5, y: rTop, text: '🛏️ PHÒNG NGỦ', bg: 'rgba(109,40,217,0.92)' });
-    }
-    if (hd.rooms.includes('kitchen')) {
-      const rTop = hd.rooms.includes('bedroom') ? (midRow + 1) : 2;
-      const rBot = totalH - 2;
-      fill(1, rTop, mx0 - 1, rBot, '3');
-      _roomSeedCoords.kitchen = [
-        { itemId: 'in_kitchen_stove', x: 2, y: rTop, rot: 0 },
-        { itemId: 'in_fridge', x: 4, y: rTop, rot: 0 }
-      ];
-      const dy = Math.min(rBot - 1, rTop + 1);
-      put(mx0, dy, '3'); put(mx0, Math.min(rBot, dy + 1), '3');
-      roomLabels.push({ x: Math.floor(mx0 / 2) + 0.5, y: rTop, text: '🍳 PHÒNG BẾP', bg: 'rgba(180,83,9,0.92)' });
-    }
-
-    // Carve East Wing rooms: North = Bathroom ('2'), South = Game Room ('4')
-    if (hd.rooms.includes('bathroom')) {
-      const rTop = 2, rBot = hd.rooms.includes('gameroom') ? (midRow - 1) : (totalH - 2);
-      fill(mx1 + 1, rTop, totalW - 2, rBot, '2');
-      put(totalW - 4, 1, 'V'); put(totalW - 3, 1, 'V');
-      _roomSeedCoords.bathroom = [
-        { itemId: 'in_spa_tub', x: totalW - 3, y: rTop, rot: 0 },
-        { itemId: 'in_vanity_sink', x: mx1 + 2, y: rTop, rot: 0 }
-      ];
-      const dy = Math.min(rBot - 1, rTop + 1);
-      put(mx1, dy, '2'); put(mx1, Math.min(rBot, dy + 1), '2');
-      roomLabels.push({ x: mx1 + Math.floor(eastW / 2) + 0.5, y: rTop, text: '🛁 PHÒNG TẮM', bg: 'rgba(2,132,199,0.92)' });
-    }
-    if (hd.rooms.includes('gameroom')) {
-      const rTop = hd.rooms.includes('bathroom') ? (midRow + 1) : 2;
-      const rBot = totalH - 2;
-      fill(mx1 + 1, rTop, totalW - 2, rBot, '4');
-      _roomSeedCoords.gameroom = [
-        { itemId: 'in_arcade_rig', x: totalW - 3, y: rTop, rot: 0 },
-        { itemId: 'in_sofa', x: mx1 + 2, y: Math.min(rBot - 1, rTop + 2), rot: 0 }
-      ];
-      const dy = Math.min(rBot - 1, rTop + 1);
-      put(mx1, dy, '4'); put(mx1, Math.min(rBot, dy + 1), '4');
-      roomLabels.push({ x: mx1 + Math.floor(eastW / 2) + 0.5, y: rTop, text: '🎮 PHÒNG GAME', bg: 'rgba(126,34,206,0.92)' });
-    }
+  if (fRooms.includes('bedroom')) {
+    const rTop = 2, rBot = fRooms.includes('kitchen') ? (midRow - 1) : (mainH - 2);
+    fill(1, rTop, mx0 - 1, rBot, '1');
+    put(2, 1, 'V'); put(3, 1, 'V');
+    _roomSeedCoords.bedroom = [
+      { itemId: 'in_king_bed', x: 2, y: rTop, rot: 0 },
+      { itemId: 'in_lamp', x: 4, y: rTop, rot: 0 }
+    ];
+    const dy = Math.min(rBot - 1, rTop + 1);
+    put(mx0, dy, '1'); put(mx0, Math.min(rBot, dy + 1), '1');
+    roomLabels.push({ x: Math.floor(mx0 / 2) + 0.5, y: rTop, text: '🛏️ PHÒNG NGỦ', bg: 'rgba(109,40,217,0.92)' });
+  }
+  if (fRooms.includes('kitchen')) {
+    const rTop = fRooms.includes('bedroom') ? (midRow + 1) : 2;
+    const rBot = mainH - 2;
+    fill(1, rTop, mx0 - 1, rBot, '3');
+    _roomSeedCoords.kitchen = [
+      { itemId: 'in_kitchen_stove', x: 2, y: rTop, rot: 0 },
+      { itemId: 'in_fridge', x: 4, y: rTop, rot: 0 }
+    ];
+    const dy = Math.min(rBot - 1, rTop + 1);
+    put(mx0, dy, '3'); put(mx0, Math.min(rBot, dy + 1), '3');
+    roomLabels.push({ x: Math.floor(mx0 / 2) + 0.5, y: rTop, text: '🍳 PHÒNG BẾP', bg: 'rgba(180,83,9,0.92)' });
+  }
+  if (fRooms.includes('bathroom')) {
+    const rTop = 2, rBot = fRooms.includes('gameroom') ? (midRow - 1) : (mainH - 2);
+    fill(mx1 + 1, rTop, totalW - 2, rBot, '2');
+    put(totalW - 4, 1, 'V'); put(totalW - 3, 1, 'V');
+    _roomSeedCoords.bathroom = [
+      { itemId: 'in_spa_tub', x: totalW - 3, y: rTop, rot: 0 },
+      { itemId: 'in_vanity_sink', x: mx1 + 2, y: rTop, rot: 0 }
+    ];
+    const dy = Math.min(rBot - 1, rTop + 1);
+    put(mx1, dy, '2'); put(mx1, Math.min(rBot, dy + 1), '2');
+    roomLabels.push({ x: mx1 + Math.floor(eastW / 2) + 0.5, y: rTop, text: '🛁 PHÒNG TẮM', bg: 'rgba(2,132,199,0.92)' });
+  }
+  if (fRooms.includes('gameroom')) {
+    const rTop = fRooms.includes('bathroom') ? (midRow + 1) : 2;
+    const rBot = mainH - 2;
+    fill(mx1 + 1, rTop, totalW - 2, rBot, '4');
+    _roomSeedCoords.gameroom = [
+      { itemId: 'in_arcade_rig', x: totalW - 3, y: rTop, rot: 0 },
+      { itemId: 'in_sofa', x: mx1 + 2, y: Math.min(rBot - 1, rTop + 2), rot: 0 }
+    ];
+    const dy = Math.min(rBot - 1, rTop + 1);
+    put(mx1, dy, '4'); put(mx1, Math.min(rBot, dy + 1), '4');
+    roomLabels.push({ x: mx1 + Math.floor(eastW / 2) + 0.5, y: rTop, text: '🎮 PHÒNG GAME', bg: 'rgba(126,34,206,0.92)' });
   }
 
   return {
     map: g.map(r => r.join('')),
     doorX,
-    doorY: totalH - 1,
-    spawn: floor === 1 ? { x: doorX, y: totalH - 3 } : { x: Math.max(mx0 + 2, mx1 - 2), y: 4 },
+    doorY: mainH - 1,
+    spawn: floor === 1 ? { x: doorX, y: mainH - 3 } : { x: Math.max(mx0 + 2, mx1 - 2), y: 4 },
     mainCenterX: mx0 + mainW / 2,
     roomLabels,
     floor,
     maxFloors,
     stairsUp,
     stairsDown,
+    hasBalcony,
+    balconyX1,
+    balconyX2,
+    mainH,
     _roomSeedCoords
   };
 }
@@ -38438,13 +38511,13 @@ window.applyActiveHomeLayout = function (clampHero = true) {
   const z90 = zones.find(z => z.id === 90);
   const z91 = zones.find(z => z.id === 91);
   const gLay = buildDynamicHomeGardenLayout(hd);
-  // Auto-seed real movable furniture for any unlocked room (bedroom, bathroom, kitchen, gameroom) on own home!
-  if (typeof isViewingOwnHome === 'function' && isViewingOwnHome()) {
-    const seeded = seedUnlockedRoomFurniture(hd, gLay.inLayout);
-    if (seeded && typeof saveGame === 'function') { try { saveGame(); } catch {} }
-  }
   const activeFloor = window.getActiveHomeFloor();
   const inLay = activeFloor === 1 ? gLay.inLayout : buildDynamicHomeInteriorLayout(hd, activeFloor);
+  if (typeof isViewingOwnHome === 'function' && isViewingOwnHome()) {
+    const s1 = seedUnlockedRoomFurniture(hd, gLay.inLayout, 1);
+    const s2 = activeFloor > 1 ? seedUnlockedRoomFurniture(hd, inLay, activeFloor) : false;
+    if ((s1 || s2) && typeof saveGame === 'function') { try { saveGame(); } catch {} }
+  }
   const tDef = getHouseTierDef(hd.houseTier);
 
   if (z90) {
@@ -38465,7 +38538,11 @@ window.applyActiveHomeLayout = function (clampHero = true) {
     z91._maxFloors = inLay.maxFloors;
     z91._stairsUp = inLay.stairsUp;
     z91._stairsDown = inLay.stairsDown;
-    const floorTag = inLay.maxFloors > 1 ? ` • Tầng ${activeFloor}/${inLay.maxFloors}` : '';
+    z91._hasBalcony = Boolean(inLay.hasBalcony);
+    z91._balconyX1 = inLay.balconyX1 || 0;
+    z91._balconyX2 = inLay.balconyX2 || 0;
+    z91._mainH = inLay.mainH || inLay.map.length;
+    const floorTag = inLay.maxFloors > 1 ? ` • ${window.getHomeFloorLabel(activeFloor)}` : '';
     z91.name = `${tDef.icon} ${tDef.name}${floorTag}`;
     z91.warps = activeFloor === 1 ? [
       { x: inLay.doorX,     y: inLay.doorY, toZone: 90, toX: gLay.houseBox.doorX,     toY: gLay.houseBox.doorY + 1, toDir: 'down', label: 'Ra Khu Vườn' },
@@ -38577,6 +38654,26 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
       ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(sx + 5, sy + 5, 5, TILE - 10);
       ctx.fillStyle = frameCol; ctx.fillRect(sx + 15, sy + 3, 2, TILE - 6); ctx.fillRect(sx + 3, sy + 15, TILE - 6, 2);
       if (hd.houseTier >= 3) { ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 2, sy + 2, TILE - 4, 2); }
+    } else if (ch === ' ') {
+      // Outdoor lush Garden Lawn visible right below your upper-floor Balcony!
+      ctx.fillStyle = ((r + c) % 2 === 0) ? '#15803d' : '#166534';
+      ctx.fillRect(sx, sy, TILE, TILE);
+    } else if (ch === 'B') {
+      // Walkable Outdoor Stone Balcony Deck!
+      ctx.fillStyle = ((r + c) % 2 === 0) ? '#cbd5e1' : '#e2e8f0';
+      ctx.fillRect(sx, sy, TILE, TILE);
+      ctx.fillStyle = 'rgba(51,65,85,0.18)'; ctx.fillRect(sx, sy + TILE - 1, TILE, 1); ctx.fillRect(sx + TILE - 1, sy, 1, TILE);
+    } else if (ch === 'N') {
+      // Ornate Outdoor Balcony Railing overlooking the live Garden below!
+      ctx.fillStyle = '#15803d'; ctx.fillRect(sx, sy, TILE, TILE);
+      ctx.fillStyle = '#475569'; ctx.fillRect(sx, sy, TILE, 10);
+      ctx.fillStyle = hd.houseTier >= 3 ? '#facc15' : '#f8fafc';
+      ctx.fillRect(sx, sy + 2, TILE, 4);
+      for (let bx = 4; bx < TILE; bx += 8) ctx.fillRect(sx + bx, sy + 6, 3, 12);
+    } else if (ch === 'O') {
+      // Open Sliding Glass Balcony Doorway!
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(sx, sy, TILE, TILE);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx, sy + 2, TILE, 4); ctx.fillRect(sx, sy + TILE - 5, TILE, 3);
     } else if (ch === 'U' || ch === 'D') {
       // Grand 16-Bit Wooden/Marble Staircase Up ('U') or Down ('D')!
       ctx.fillStyle = O; ctx.fillRect(sx + 1, sy + 1, TILE - 2, TILE - 2);
@@ -38588,8 +38685,8 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
         ctx.fillStyle = stepHi;
         ctx.fillRect(sx + 3, sy + 3 + st * 5, TILE - 6, 1);
       }
-      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Consolas'; ctx.textAlign = 'center';
-      ctx.fillText(ch === 'U' ? '▲LẦU' : '▼XUỐNG', sx + 16, sy + 20);
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8.5px Consolas'; ctx.textAlign = 'center';
+      ctx.fillText(ch === 'U' ? '▲LÊN' : '▼XUỐNG', sx + 16, sy + 20);
     } else if (ch === 'R') {
       ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 8);
       ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(sx + 4, sy + 6, TILE - 8, TILE - 12);
@@ -38663,20 +38760,45 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
     ctx.restore();
   }
 
+  // LIVE 2-WAY GARDEN VIEW BELOW BALCONY: See friends currently walking outside in your Zone 90 Garden!
+  if (z._hasBalcony && typeof remotePlayers === 'object' && remotePlayers) {
+    const ownerH = (typeof getActiveHomeOwnerHandle === 'function') ? getActiveHomeOwnerHandle() : '';
+    const railY = (rows) * TILE - oy;
+    // Draw live garden yard apron right below the balcony edge
+    ctx.fillStyle = '#15803d'; ctx.fillRect(0, railY - 12, 768, 120);
+    ctx.fillStyle = '#d6d3d1'; ctx.fillRect((z._mainCenterX - 1.5) * TILE - ox, railY - 10, 3 * TILE, 120);
+    Object.values(remotePlayers).forEach(rp => {
+      if (!rp || rp.zoneId !== 90) return;
+      const rpOwner = String(rp.homeOwner || rp.visitingHomeOwner || rp.handle || '').toLowerCase();
+      if (ownerH && rpOwner && rpOwner !== String(ownerH).toLowerCase()) return;
+      const fx = ((z._balconyX1 || 4) + Math.max(0, Math.min(1, (rp.rx || 12) / 24)) * Math.max(4, (z._balconyX2 || 14) - (z._balconyX1 || 4))) * TILE - ox;
+      const fy = railY + 14 + Math.max(0, Math.min(48, ((rp.ry || 8) - 6) * 4));
+      const frames = (typeof getFramesForAvatar === 'function') ? getFramesForAvatar(rp.avatarCfg, rp.preset) : null;
+      const spr = frames && frames[rp.dir || 'down'] ? frames[rp.dir || 'down'][0] : null;
+      if (spr) ctx.drawImage(spr, Math.round(fx - 12), Math.round(fy - 18), 24, 30);
+      if (typeof drawNameplate === 'function') {
+        drawNameplate(fx, fy - 24, `🏡 ${rp.displayName || rp.handle} (Ngoài sân)`, 'rgba(21,128,61,0.9)', '#fef08a');
+      }
+    });
+  }
+
   if (typeof drawNameplate === 'function') {
     const tDef = getHouseTierDef(hd.houseTier);
     const maxF = z._maxFloors || 1;
-    const floorTitle = maxF > 1 ? ` • TẦNG ${activeFloor}/${maxF}` : '';
+    const floorTitle = maxF > 1 ? ` • ${window.getHomeFloorLabel(activeFloor).toUpperCase()}` : '';
     const cx = (z._mainCenterX || cols / 2) * TILE - ox;
     drawNameplate(cx, 1 * TILE - oy + 12, `${tDef.icon} ${tDef.name.toUpperCase()}${floorTitle} • ${getActiveHomeOwnerName().toUpperCase()}`, 'rgba(120,53,15,0.92)', '#fef08a');
     (z._roomLabels || []).forEach(rl => {
       drawNameplate(rl.x * TILE - ox, rl.y * TILE - oy - 4, rl.text, rl.bg, '#fef08a');
     });
     if (z._stairsUp) {
-      drawNameplate((z._stairsUp.x + 1) * TILE - ox, z._stairsUp.y * TILE - oy - 5, `▲ LÊN TẦNG ${activeFloor + 1}`, 'rgba(180,83,9,0.92)', '#fef08a');
+      drawNameplate((z._stairsUp.x + 1) * TILE - ox, z._stairsUp.y * TILE - oy - 5, `▲ LÊN ${window.getHomeFloorLabel(activeFloor + 1).toUpperCase()}`, 'rgba(180,83,9,0.92)', '#fef08a');
     }
     if (z._stairsDown) {
-      drawNameplate((z._stairsDown.x + 1) * TILE - ox, z._stairsDown.y * TILE - oy - 5, `▼ XUỐNG TẦNG ${activeFloor - 1}`, 'rgba(15,23,42,0.92)', '#7dd3fc');
+      drawNameplate((z._stairsDown.x + 1) * TILE - ox, z._stairsDown.y * TILE - oy - 5, `▼ XUỐNG ${window.getHomeFloorLabel(activeFloor - 1).toUpperCase()}`, 'rgba(15,23,42,0.92)', '#7dd3fc');
+    }
+    if (z._hasBalcony) {
+      drawNameplate(cx, (rows - 1) * TILE - oy - 4, '🌿 BAN CÔNG ĐÓN GIÓ (Bấm lan can ngắm 1P!)', 'rgba(2,132,199,0.92)', '#fef08a');
     }
   }
   if (typeof drawHomeActionPreview === 'function') drawHomeActionPreview(ctx, z, ox, oy, tickNow, TILE);
@@ -38980,27 +39102,53 @@ window.selectOrBuyWallColor = async function (colorId) {
   renderCityEstateOffice();
 };
 
-window.buyHomeRoomSlot = async function (roomId) {
+let _estateRoomFloor = 1;
+window.setEstateRoomFloor = function (f) {
+  _estateRoomFloor = Math.max(1, Math.min(4, Number(f || 1)));
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  renderCityEstateOffice();
+};
+
+window.buyHomeRoomSlot = async function (roomId, targetFloor = 1) {
   const hd = ensureHomeEstateFields(ensureHomeData());
+  const f = Math.max(1, Math.min(1 + (hd.extraFloors || 0), Number(targetFloor || _estateRoomFloor || 1)));
+  const fk = String(f);
+  const fRooms = hd.floorRooms[fk] || [];
   const rDef = HOME_ROOM_SLOTS.find(r => r.id === roomId);
-  if (!rDef || hd.rooms.includes(roomId)) return;
-  const paid = await _spendEstateCoins(rDef.price, 'room_' + roomId);
+  if (!rDef || fRooms.includes(roomId)) return;
+  const paid = await _spendEstateCoins(rDef.price, `room_f${f}_${roomId}`);
   if (!paid.ok) return;
-  const hadWest = hd.rooms.includes('bedroom') || hd.rooms.includes('kitchen');
-  hd.rooms.push(roomId);
-  const nowHasWest = hd.rooms.includes('bedroom') || hd.rooms.includes('kitchen');
-  // Coordinate-safe shift when West Wing (+7 cols) is carved for the first time!
+  const hadWest = fRooms.includes('bedroom') || fRooms.includes('kitchen');
+  fRooms.push(roomId);
+  hd.floorRooms[fk] = fRooms;
+  if (f === 1) hd.rooms = [...fRooms];
+  const nowHasWest = fRooms.includes('bedroom') || fRooms.includes('kitchen');
   if (!hadWest && nowHasWest) {
     (hd.indoorItems || []).forEach(it => {
-      if ((it.floor || 1) === 1) it.x += 7;
+      if ((it.floor || 1) === f) it.x += 7;
     });
-    if (typeof save !== 'undefined' && save && save.zoneId === 91 && window.getActiveHomeFloor() === 1) {
+    if (typeof save !== 'undefined' && save && save.zoneId === 91 && window.getActiveHomeFloor() === f) {
       save.px += 7;
     }
   }
-  const f1Lay = buildDynamicHomeInteriorLayout(hd, 1);
-  seedUnlockedRoomFurniture(hd, f1Lay);
-  _commitEstateUpgrade(`✨ Đã xây xong ${rDef.icon} ${rDef.name} (cánh ${rDef.wing}) kèm nội thất tương tác có thể di chuyển tự do!`);
+  const fLay = buildDynamicHomeInteriorLayout(hd, f);
+  seedUnlockedRoomFurniture(hd, fLay, f);
+  _commitEstateUpgrade(`✨ Đã xây xong ${rDef.icon} ${rDef.name} tại ${window.getHomeFloorLabel(f)} kèm nội thất di chuyển tự do!`);
+  renderCityEstateOffice();
+};
+
+window.buyHomeBalcony = async function (floorNum) {
+  const hd = ensureHomeEstateFields(ensureHomeData());
+  const f = Math.max(2, Math.min(4, Number(floorNum || 2)));
+  if (f > 1 + (hd.extraFloors || 0)) {
+    if (typeof showZoneToast === 'function') showZoneToast(`⚠️ Cần xây ${window.getHomeFloorLabel(f)} trước khi xây Ban Công!`);
+    return;
+  }
+  if (hd.balconyFloors.includes(f)) return;
+  const paid = await _spendEstateCoins(HOME_BALCONY_PRICE, 'balcony_f' + f);
+  if (!paid.ok) return;
+  hd.balconyFloors.push(f);
+  _commitEstateUpgrade(`🌿 CHÚC MỪNG! Đã xây xong Ban Công Đón Gió tại ${window.getHomeFloorLabel(f)} — đi ra ngoài ban công vẫy chào bạn bè dưới sân nào!`);
   renderCityEstateOffice();
 };
 
@@ -39011,17 +39159,17 @@ window.buyHomeExtraFloor = async function (lv) {
   if (hd.houseTier < fDef.reqTier) {
     const reqDef = getHouseTierDef(fDef.reqTier);
     if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
-    if (typeof showZoneToast === 'function') showZoneToast(`⚠️ Cần nâng cấp lên ${reqDef.icon} ${reqDef.name} (Cấp ${fDef.reqTier}) trước khi xây Tầng ${fDef.floorNum}!`);
+    if (typeof showZoneToast === 'function') showZoneToast(`⚠️ Cần nâng cấp lên ${reqDef.icon} ${reqDef.name} (Cấp ${fDef.reqTier}) trước khi xây ${window.getHomeFloorLabel(fDef.floorNum)}!`);
     return;
   }
   if (lv > hd.extraFloors + 1) {
-    if (typeof showZoneToast === 'function') showZoneToast(`⚠️ Hãy xây tuần tự Tầng ${hd.extraFloors + 2} trước nhé!`);
+    if (typeof showZoneToast === 'function') showZoneToast(`⚠️ Hãy xây tuần tự ${window.getHomeFloorLabel(hd.extraFloors + 2)} trước nhé!`);
     return;
   }
   const paid = await _spendEstateCoins(fDef.price, 'extra_floor_' + lv);
   if (!paid.ok) return;
   hd.extraFloors = lv;
-  _commitEstateUpgrade(`🏢 CHÚC MỪNG! Đã xây xong ${fDef.icon} Tầng ${fDef.floorNum} — về nhà đi cầu thang lên lầu & nhấn vào cửa sổ ngắm cảnh 1P cực đã!`);
+  _commitEstateUpgrade(`🏢 CHÚC MỪNG! Đã xây xong ${fDef.icon} ${window.getHomeFloorLabel(fDef.floorNum)} — về nhà đi cầu thang lên tầng, xây phòng & Ban Công cực đã!`);
   renderCityEstateOffice();
 };
 
@@ -39048,9 +39196,9 @@ function renderCityEstateOffice() {
     <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
       <div style="display:flex;gap:5px;flex-wrap:wrap;">
         <button type="button" class="arc-px-btn ${_estateTab === 'house' ? 'start' : 'back'} sm" onclick="openCityEstateOffice('house')">🏰 Nâng Cấp Nhà</button>
-        <button type="button" class="arc-px-btn ${_estateTab === 'floors' ? 'start' : 'back'} sm" onclick="openCityEstateOffice('floors')">🏢 Xây Tầng (${1 + (hd.extraFloors || 0)}/4)</button>
+        <button type="button" class="arc-px-btn ${_estateTab === 'floors' ? 'start' : 'back'} sm" onclick="openCityEstateOffice('floors')">🏢 Tầng &amp; Ban Công</button>
         <button type="button" class="arc-px-btn ${_estateTab === 'paint' ? 'start' : 'back'} sm" onclick="openCityEstateOffice('paint')">🎨 Màu Mái &amp; Tường</button>
-        <button type="button" class="arc-px-btn ${_estateTab === 'rooms' ? 'start' : 'back'} sm" onclick="openCityEstateOffice('rooms')">🚪 Mở Phòng (${hd.rooms.length}/4)</button>
+        <button type="button" class="arc-px-btn ${_estateTab === 'rooms' ? 'start' : 'back'} sm" onclick="openCityEstateOffice('rooms')">🚪 Mở Phòng Tầng</button>
         <button type="button" class="arc-px-btn ${_estateTab === 'pet' ? 'start' : 'back'} sm" onclick="openCityEstateOffice('pet')">🐾 Nhà Cho Pet</button>
         <button type="button" class="arc-px-btn ${_estateTab === 'garage' ? 'start' : 'back'} sm" onclick="openCityEstateOffice('garage')">🚘 Xưởng Gara (${hd.garageLv || 0}/2)</button>
       </div>
@@ -39092,15 +39240,16 @@ function renderCityEstateOffice() {
     const curFloors = 1 + (hd.extraFloors || 0);
     contentHtml = `
       <div style="background:#1e293b;border:2px solid #38bdf8;padding:8px 10px;margin-bottom:10px;font-size:0.77rem;color:#e0f2fe;">
-        Ngôi nhà hiện có <strong style="color:#fef08a;">${curFloors} Tầng</strong> — Xây thêm tầng sẽ mở <strong>Cầu Thang Lên/Xuống thật</strong>, không gian đặt nội thất riêng từng tầng &amp; <strong>góc nhìn Cửa Sổ 1P siêu cao</strong> ngắm toàn cảnh Khu Vườn, TP SGU &amp; Đỉnh Tuyết!
+        Ngôi nhà hiện có <strong style="color:#fef08a;">Tầng Trệt${curFloors > 1 ? ` + ${curFloors - 1} Tầng Lầu` : ''}</strong> — Xây thêm tầng mở <strong>Cầu Thang Lên/Xuống thật</strong>, cho mua phòng riêng ở từng tầng &amp; xây <strong>🌿 Ban Công Đón Gió</strong> nhìn thấy bạn bè ngoài sân 2 chiều!
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-bottom:12px;">
         ${HOME_EXTRA_FLOORS.map(f => {
           const owned = (hd.extraFloors || 0) >= f.lv;
           const isNext = f.lv === (hd.extraFloors || 0) + 1;
           const tierOk = hd.houseTier >= f.reqTier;
           const canBuy = isNext && tierOk && (save.coins || 0) >= f.price;
           const reqDef = getHouseTierDef(f.reqTier);
+          const fLbl = window.getHomeFloorLabel(f.floorNum);
           return `
             <div style="background:#0f172a;border:2.5px solid ${owned ? '#4ade80' : (isNext && tierOk ? '#facc15' : '#334155')};padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
               <div>
@@ -39110,13 +39259,33 @@ function renderCityEstateOffice() {
               </div>
               <div>
                 ${owned
-                  ? `<span style="display:inline-block;background:#14532d;color:#86efac;border:1.5px solid #4ade80;padding:3px 9px;font-size:0.72rem;font-weight:900;">✅ ĐÃ XÂY TẦNG ${f.floorNum}</span>`
+                  ? `<span style="display:inline-block;background:#14532d;color:#86efac;border:1.5px solid #4ade80;padding:3px 9px;font-size:0.72rem;font-weight:900;">✅ ĐÃ XÂY ${fLbl.toUpperCase()}</span>`
                   : (!tierOk
                     ? `<span style="font-size:0.71rem;color:#fca5a5;font-weight:800;">🔒 Cần nâng ${esc(reqDef.name)} trước</span>`
                     : (isNext
-                      ? `<button type="button" class="arc-px-btn ${canBuy ? 'start' : 'back'} sm" onclick="buyHomeExtraFloor(${f.lv})">🏗️ Xây Tầng ${f.floorNum} • 🪙 ${f.price} Xu</button>`
-                      : `<span style="font-size:0.71rem;color:#94a3b8;font-weight:800;">🔒 Cần xây Tầng ${f.floorNum - 1} trước</span>`))}
+                      ? `<button type="button" class="arc-px-btn ${canBuy ? 'start' : 'back'} sm" onclick="buyHomeExtraFloor(${f.lv})">🏗️ Xây ${fLbl} • 🪙 ${f.price} Xu</button>`
+                      : `<span style="font-size:0.71rem;color:#94a3b8;font-weight:800;">🔒 Cần xây ${window.getHomeFloorLabel(f.floorNum - 1)} trước</span>`))}
               </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+      <div style="font-size:0.82rem;font-weight:900;color:#86efac;margin-bottom:6px;">🌿 XÂY BAN CÔNG ĐÓN GIÓ (Bước ra ngoài Ban Công — Bạn bè dưới sân &amp; bạn trên Ban Công nhìn thấy nhau 2 chiều!)</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;">
+        ${[2, 3, 4].map(fn => {
+          const floorBuilt = curFloors >= fn;
+          const hasBalc = hd.balconyFloors.includes(fn);
+          const fLbl = window.getHomeFloorLabel(fn);
+          const canBuy = floorBuilt && !hasBalc && (save.coins || 0) >= HOME_BALCONY_PRICE;
+          return `
+            <div style="background:#0f172a;border:2.5px solid ${hasBalc ? '#4ade80' : (floorBuilt ? '#38bdf8' : '#334155')};padding:9px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
+              <div style="font-size:0.86rem;font-weight:900;color:#fef08a;">🌿 Ban Công ${fLbl}</div>
+              <div style="font-size:0.71rem;color:#cbd5e1;">Mở cửa kính trượt ra hẳn ban công ngoài trời ngắm sân vườn!</div>
+              ${hasBalc
+                ? `<span style="display:inline-block;background:#14532d;color:#86efac;border:1.5px solid #4ade80;padding:3px 9px;font-size:0.72rem;font-weight:900;">✅ ĐÃ CÓ BAN CÔNG</span>`
+                : (!floorBuilt
+                  ? `<span style="font-size:0.71rem;color:#94a3b8;font-weight:800;">🔒 Cần xây ${fLbl} trước</span>`
+                  : `<button type="button" class="arc-px-btn ${canBuy ? 'mint' : 'back'} sm" onclick="buyHomeBalcony(${fn})">🌿 Xây Ban Công • 🪙 ${HOME_BALCONY_PRICE} Xu</button>`)}
             </div>
           `;
         }).join('')}
@@ -39162,22 +39331,34 @@ function renderCityEstateOffice() {
       </div>
     `;
   } else if (_estateTab === 'rooms') {
+    const maxF = 1 + (hd.extraFloors || 0);
+    if (_estateRoomFloor > maxF) _estateRoomFloor = 1;
+    const fRooms = hd.floorRooms[String(_estateRoomFloor)] || [];
+    const fLbl = window.getHomeFloorLabel(_estateRoomFloor);
     contentHtml = `
-      <div style="font-size:0.77rem;color:#bae6fd;margin-bottom:8px;">Mỗi slot phòng sẽ <strong>mở thông 1 căn phòng mới thật sự</strong> nối thẳng với phòng khách bên trong nhà bạn — có đồ tương tác sẵn &amp; đặt thêm nội thất thoải mái!</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:9px;background:#1e293b;border:2px solid #8b5cf6;padding:8px 10px;">
+        <span style="font-size:0.77rem;color:#e9d5ff;font-weight:900;">Chọn tầng muốn xây phòng:</span>
+        ${Array.from({ length: maxF }, (_, i) => {
+          const fn = i + 1;
+          const cnt = (hd.floorRooms[String(fn)] || []).length;
+          return `<button type="button" class="arc-px-btn ${_estateRoomFloor === fn ? 'start' : 'lb'} sm" onclick="setEstateRoomFloor(${fn})">${window.getHomeFloorLabel(fn)} (${cnt}/4)</button>`;
+        }).join('')}
+      </div>
+      <div style="font-size:0.77rem;color:#bae6fd;margin-bottom:8px;">Mỗi phòng xây tại <strong style="color:#fef08a;">${fLbl}</strong> sẽ mở thông 1 cánh phòng thật kèm nội thất di chuyển tự do!</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
         ${HOME_ROOM_SLOTS.map(r => {
-          const owned = hd.rooms.includes(r.id);
+          const owned = fRooms.includes(r.id);
           const canBuy = !owned && (save.coins || 0) >= r.price;
           return `
             <div style="background:#0f172a;border:2.5px solid ${owned ? '#4ade80' : '#475569'};padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
               <div>
                 <div style="font-size:0.92rem;font-weight:900;color:#fef08a;">${r.icon} ${esc(r.name)}</div>
-                <div style="font-size:0.7rem;color:#38bdf8;font-weight:800;margin:2px 0;">📍 Vị trí: Cánh ${r.wing}</div>
+                <div style="font-size:0.7rem;color:#38bdf8;font-weight:800;margin:2px 0;">📍 ${fLbl} • Cánh ${r.wing}</div>
                 <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.35;">${esc(r.desc)}</div>
               </div>
               ${owned
-                ? `<span style="display:inline-block;background:#14532d;color:#86efac;border:1.5px solid #4ade80;padding:3px 9px;font-size:0.72rem;font-weight:900;">✅ ĐÃ XÂY PHÒNG</span>`
-                : `<button type="button" class="arc-px-btn ${canBuy ? 'start' : 'back'} sm" onclick="buyHomeRoomSlot('${r.id}')">🏗️ Xây Phòng • 🪙 ${r.price} Xu</button>`}
+                ? `<span style="display:inline-block;background:#14532d;color:#86efac;border:1.5px solid #4ade80;padding:3px 9px;font-size:0.72rem;font-weight:900;">✅ ĐÃ XÂY (${fLbl.toUpperCase()})</span>`
+                : `<button type="button" class="arc-px-btn ${canBuy ? 'start' : 'back'} sm" onclick="buyHomeRoomSlot('${r.id}', ${_estateRoomFloor})">🏗️ Xây Phòng • 🪙 ${r.price} Xu</button>`}
             </div>
           `;
         }).join('')}
@@ -39336,7 +39517,7 @@ function renderCityLandOffice() {
 function getHomeLayoutSignature(hd) {
   ensureHomeEstateFields(hd);
   const g = hd.gardenExp || {};
-  return `${hd.houseTier}|${hd.extraFloors || 0}|${window._activeHomeFloor || 1}|${(hd.rooms || []).slice().sort().join(',')}|${hd.petHouse}|${hd.garageLv || 0}|${g.north || 0},${g.south || 0},${g.west || 0},${g.east || 0}|${typeof getActiveHomeOwnerHandle === 'function' ? getActiveHomeOwnerHandle() : ''}`;
+  return `${hd.houseTier}|${hd.extraFloors || 0}|${window._activeHomeFloor || 1}|${JSON.stringify(hd.floorRooms || {})}|${(hd.balconyFloors || []).join(',')}|${hd.petHouse}|${hd.garageLv || 0}|${g.north || 0},${g.south || 0},${g.west || 0},${g.east || 0}|${typeof getActiveHomeOwnerHandle === 'function' ? getActiveHomeOwnerHandle() : ''}`;
 }
 
 window.ensureSyncedActiveHomeLayout = function () {
@@ -39399,78 +39580,493 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
   });
 };
 
+// LIVE 2-WAY BALCONY VISIBILITY: When standing outside in Zone 90 Garden, see friends standing on the upper Balcony!
+window.drawGardenBalconyPlayers = function (ctx, z, ox, oy, tickNow, TILE = 32) {
+  if (!z || !z.isHomeGarden || !z._houseBox || typeof remotePlayers !== 'object' || !remotePlayers) return;
+  const ownerH = (typeof getActiveHomeOwnerHandle === 'function') ? getActiveHomeOwnerHandle() : '';
+  const hb = z._houseBox;
+  const baseSx = hb.x * TILE - ox;
+  const baseSy = hb.y * TILE - oy;
+  const houseW = hb.w * TILE;
+
+  Object.values(remotePlayers).forEach(rp => {
+    if (!rp || !rp.homeBalcony) return;
+    if (ownerH && rp.homeBalcony.ownerHandle && String(rp.homeBalcony.ownerHandle).toLowerCase() !== String(ownerH).toLowerCase()) return;
+    const fl = Math.max(2, Number(rp.homeBalcony.floor || 2));
+    const relX = Math.max(0.08, Math.min(0.92, Number(rp.homeBalcony.relX ?? 0.5)));
+    const px = baseSx + 18 + relX * Math.max(36, houseW - 36);
+    const py = baseSy + 10 - (fl - 1) * 20;
+    const frames = (typeof getFramesForAvatar === 'function') ? getFramesForAvatar(rp.avatarCfg, rp.preset) : null;
+    const spr = frames && frames.down ? frames.down[0] : null;
+    if (spr) {
+      ctx.drawImage(spr, Math.round(px - 11), Math.round(py - 18), 22, 26);
+    }
+    // Balcony rail bar in front of player's waist so they look genuinely perched on the Balcony!
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(Math.round(px - 14), Math.round(py + 2), 28, 3);
+    if (typeof drawNameplate === 'function') {
+      drawNameplate(px, py - 24, `🌿 ${rp.displayName || rp.handle} (${window.getHomeFloorLabel(fl, true)})`, 'rgba(2,132,199,0.92)', '#fef08a');
+    }
+    if (rp.chatText && rp.chatUntil && Date.now() < rp.chatUntil) {
+      drawNameplate(px, py - 38, `💬 ${rp.chatText.slice(0, 26)}`, 'rgba(15,23,42,0.92)', '#ffffff');
+    }
+  });
+};
+
 // ============================================================================
-// 🪟 HOME FIRST-PERSON WINDOW POV & 🎛️ UNIVERSAL INTERACTIVE FURNITURE ENGINE (v0.21.0)
-//  1. Clicking/interacting with ANY Window ('V') inside Zone 91 launches a
-//     full-screen 16-Bit First-Person Perspective Panorama looking OUT over
-//     your real Garden, Crops, Outdoor Decor, Pet, SGU City, Ferris Wheel & Snow Peak!
-//     - Frame style adapts to House Tier (1..4) + Roof/Wall colors!
-//     - Altitude & Horizon dynamically rise with your current Floor (Tầng 1..4)!
-//     - Mouse/Touch drag free-look, Ambiance switcher, Curtains & Optical Zoom!
-//  2. Universal Interactive UI Modal for EVERY single indoor & outdoor item
-//     (Real Bed Sleep UI, Spa Tub, Vanity Mirror -> Skin Studio, Cooking Stove/BBQ,
-//      Playable 8-Key Piano, RGB PC, Fridge Drinks, Bookshelf, Lamp Light Colors,
-//      Koi Pond Fishing, Plant Care, Mailbox & Direct Move/Rotate/Store controls!)
+// 🪟 TRUE PIXEL-ORIGINAL MODE-7 1P VIEWER (WINDOW, BALCONY & CABLE CAR)
+//  + 🛗 ANIMATED ELEVATOR / 🎢 ESCALATOR + 🎛️ UNIVERSAL FURNITURE UI (v0.24.0)
+//  1. Reusable SNES Mode-7 3D Pixel Renderer (`renderZoneMode7PixelPanorama`):
+//     - Captures REAL tiles from ZONE_TILES[z.id], REAL crops, REAL big trees,
+//       REAL placed furniture (`drawHomeFurniturePixel`), REAL structures (`drawStructure`),
+//       REAL resting pets & LIVE online friends (`remotePlayers`)!
+//     - 100% synced with live Day/Night (`getDayNightState`) & Weather (`getEffectiveWeather`)!
+//  2. Home Window & Open-Air Balcony 1P POV (`openHomeWindowPov`)
+//  3. Interactive Elevator (`in_elevator` with door-close -> ride -> door-open animation!)
+//     & Escalator (`in_escalator`) + Universal Furniture UI for EVERY item!
 // ============================================================================
 
 (function () {
   'use strict';
 
   // ==========================================================================
-  // 1. 🪟 FIRST-PERSON WINDOW POV VIEWER (FULL SCREEN 16-BIT PANORAMA)
+  // 0. SHARED PIXEL-ORIGINAL SNES MODE-7 3D PANORAMA ENGINE (ZONE 90 & ZONE 86)
   // ==========================================================================
-  const _pov = {
-    open: false,
-    rafId: 0,
-    yaw: 0,
-    pitch: 0,
-    targetYaw: 0,
-    targetPitch: 0,
-    dragging: false,
-    dragX: 0,
-    dragY: 0,
-    curtainOpen: 1,
-    curtainTarget: 1,
-    zoom: 1,
-    zoomTarget: 1,
-    ambiance: 'day', // 'day' | 'sunset' | 'night' | 'sakura'
-    tick: 0,
-    keys: {},
-    petals: [],
-    birds: []
+  const _M7_S = 16;
+  const _M7_W = 240, _M7_H = 135;
+  let _m7Cv = null, _m7Ctx = null, _m7Img = null, _m7U32 = null;
+  const _m7FloorCache = {}; // zoneId -> { sig, w, h, data: Uint32Array }
+  const _m7FurnCache = {};  // key -> canvas(32x32)
+  const _m7StructCache = {}; // key -> { cv, w, h, tick }
+
+  function _getSyncedAtmosphere(z, overrideMode) {
+    const baseAtm = (typeof _fpvGetAtmosphere === 'function')
+      ? _fpvGetAtmosphere(z)
+      : {
+          dn: (typeof getDayNightState === 'function') ? getDayNightState() : { phase: 'Sáng', icon: '☀️', dark: 0 },
+          weather: (typeof getEffectiveWeather === 'function') ? getEffectiveWeather(z) : 'clear',
+          isNight: false, isDawn: false, isDusk: false, isRain: false, isStorm: false, isSnow: false,
+          top: '#0284c7', mid: '#38bdf8', low: '#bae6fd', sunCol: '#fef08a', cloud: 'rgba(255,255,255,0.85)'
+        };
+    if (!overrideMode || overrideMode === 'live') return baseAtm;
+    const out = { ...baseAtm, isNight: false, isDawn: false, isDusk: false, isRain: false, isStorm: false, isSnow: false };
+    if (overrideMode === 'day') {
+      out.top = '#0284c7'; out.mid = '#38bdf8'; out.low = '#bae6fd'; out.cloud = 'rgba(255,255,255,0.86)';
+      out.dn = { phase: 'Sáng', icon: '☀️' }; out.weather = 'clear';
+    } else if (overrideMode === 'sunset') {
+      out.isDusk = true; out.top = '#581c87'; out.mid = '#ec4899'; out.low = '#fb923c'; out.cloud = 'rgba(253,186,116,0.75)';
+      out.dn = { phase: 'Hoàng Hôn', icon: '🌇' }; out.weather = 'clear';
+    } else if (overrideMode === 'night') {
+      out.isNight = true; out.top = '#020617'; out.mid = '#0f172a'; out.low = '#1e1b4b'; out.cloud = 'rgba(148,163,184,0.18)';
+      out.dn = { phase: 'Đêm', icon: '🌙' }; out.weather = 'clear';
+    } else if (overrideMode === 'rain') {
+      out.isRain = true; out.top = '#1e293b'; out.mid = '#475569'; out.low = '#94a3b8'; out.cloud = 'rgba(51,65,85,0.82)';
+      out.dn = { phase: 'Mưa Rào', icon: '🌧️' }; out.weather = 'rain';
+    } else if (overrideMode === 'snow') {
+      out.isSnow = true; out.top = '#0284c7'; out.mid = '#7dd3fc'; out.low = '#f1f5f9'; out.cloud = 'rgba(255,255,255,0.92)';
+      out.dn = { phase: 'Tuyết Rơi', icon: '❄️' }; out.weather = 'snow';
+    }
+    return out;
+  }
+
+  function _ensureZoneMode7Floor(z, tickNow) {
+    if (!z || !Array.isArray(z.map) || !z.map.length) return null;
+    const rows = z.map.length, cols = z.map[0].length;
+    const hd = (z.id === 90 && typeof getActiveHomeData === 'function') ? getActiveHomeData() : null;
+    const fCnt = hd ? (Object.keys(hd.farmPlots || {}).length + Object.keys(hd.extraFarmPlots || {}).length) : 0;
+    const sig = `${z.id}|${cols}x${rows}|${fCnt}|${Math.floor(tickNow / 45)}`;
+    const prev = _m7FloorCache[z.id];
+    if (prev && prev.sig === sig) return prev;
+
+    const T = (typeof ZONE_TILES !== 'undefined' && ZONE_TILES[z.id]) ? ZONE_TILES[z.id] : null;
+    const S = _M7_S;
+    const w = cols * S, h = rows * S;
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    const g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const ch = z.map[r][c], sx = c * S, sy = r * S;
+      if (T && T.grass) {
+        g.drawImage(T.grass[(c * 7 + r * 13) & 3], sx, sy, S, S);
+      } else {
+        g.fillStyle = z.isSnowZone ? (((r + c) % 2) ? '#bae6fd' : '#e0f2fe') : (((r + c) % 2) ? '#16a34a' : '#22c55e');
+        g.fillRect(sx, sy, S, S);
+      }
+      if (ch === '=') {
+        if (T && T.path) g.drawImage(T.path, sx, sy, S, S);
+        else { g.fillStyle = '#cbd5e1'; g.fillRect(sx, sy, S, S); }
+      } else if (ch === '~' || ch === 'O') {
+        if (T && T.water) g.drawImage(T.water[(Math.floor(tickNow / 24)) & 1], sx, sy, S, S);
+        else { g.fillStyle = '#0284c7'; g.fillRect(sx, sy, S, S); }
+      } else if (ch === 'F') {
+        if (T && T.flower) g.drawImage(T.flower[0], sx, sy, S, S);
+      } else if (ch === 'D') {
+        g.fillStyle = '#78350f'; g.fillRect(sx, sy, S, S);
+        g.fillStyle = '#92400e'; g.fillRect(sx + 1, sy + 1, S - 2, S - 2);
+        if (hd) {
+          const fOff = (typeof getHomeFarmOffset === 'function') ? getHomeFarmOffset(hd) : { westPad: 0, northPad: 0 };
+          const pk = (c - fOff.westPad) + ',' + (r - fOff.northPad);
+          const p = (hd.farmPlots && hd.farmPlots[pk]) || (hd.extraFarmPlots && hd.extraFarmPlots[pk]);
+          if (p) {
+            g.fillStyle = p.watered ? '#3b1d0a' : '#57280a'; g.fillRect(sx + 1, sy + 1, S - 2, S - 2);
+            if (p.state === 'planted') {
+              g.fillStyle = p.crop === 'watermelon' ? '#22c55e' : (p.crop === 'pumpkin' ? '#f97316' : (p.crop === 'strawberry' ? '#e11d48' : '#facc15'));
+              g.fillRect(sx + 3, sy + 3, S - 6, S - 6);
+            }
+          }
+        }
+      } else if (z.isSnowZone && ch === '-') {
+        // Sunken Crystalline Ice Skating Rink directly on Mode-7 Snow Peak ground!
+        g.fillStyle = '#7dd3fc'; g.fillRect(sx, sy, S, S);
+        g.fillStyle = '#cffafe'; g.fillRect(sx + 2, sy + 2, S - 4, S - 4);
+      }
+    }
+
+    // Paint Snow Peak East Downhill Slope & Barrier directly onto Mode-7 ground
+    if (z.isSnowZone) {
+      g.fillStyle = '#7dd3fc'; g.fillRect(31 * S, 0, (cols - 31) * S, h);
+      g.fillStyle = '#ef4444'; g.fillRect(31 * S, 2 * S, 5, h - 3 * S);
+    }
+
+    const imgData = g.getImageData(0, 0, w, h);
+    const entry = { sig, w, h, data: new Uint32Array(imgData.data.buffer) };
+    _m7FloorCache[z.id] = entry;
+    return entry;
+  }
+
+  function _captureStructPixelCanvas(st, tickNow) {
+    if (typeof drawStructure !== 'function') return null;
+    const key = `${st.kind}_${st.x}_${st.y}_${st.lv || 0}`;
+    const prev = _m7StructCache[key];
+    if (prev && (tickNow - prev.tick) < 20) return prev;
+    const bw = (st.w || 2) * 32, bh = (st.h || 2) * 32;
+    const padL = 20, padT = 36;
+    const cv = prev ? prev.cv : document.createElement('canvas');
+    cv.width = bw + padL * 2; cv.height = bh + padT + 14;
+    const g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.clearRect(0, 0, cv.width, cv.height);
+    try { drawStructure(g, st, padL, padT, tickNow, false); } catch {}
+    const entry = { cv, w: cv.width, h: cv.height, baseW: bw, baseH: bh, padL, padT, tick: tickNow };
+    _m7StructCache[key] = entry;
+    return entry;
+  }
+
+  function _captureFurnPixelCanvas(it, tickNow) {
+    if (typeof drawHomeFurniturePixel !== 'function') return null;
+    const key = `${it.itemId}_${it.rot || 0}_${it.lightMode || ''}`;
+    if (_m7FurnCache[key]) return _m7FurnCache[key];
+    const cv = document.createElement('canvas');
+    cv.width = 32; cv.height = 32;
+    const g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    try { drawHomeFurniturePixel(g, it.itemId, 0, 0, it.rot || 0, tickNow, it); } catch {}
+    _m7FurnCache[key] = cv;
+    return cv;
+  }
+
+  function _proj3D(wx, wy, wz, cam, W, horizonY) {
+    const dx = wx - cam.x, dy = wy - cam.y;
+    const cosY = Math.cos(cam.yaw), sinY = Math.sin(cam.yaw);
+    const fwd = dx * cosY + dy * sinY;
+    if (fwd < 0.35) return null;
+    const right = -dx * sinY + dy * cosY;
+    const focal = 330 * (W / 640) * (cam.zoom || 1);
+    const sx = W * 0.5 + (right / fwd) * focal;
+    const sy = horizonY + ((cam.z - wz) / fwd) * focal;
+    const scale = focal / fwd;
+    return { sx, sy, fwd, scale };
+  }
+
+  // Shared True Pixel-Original Mode-7 Panorama Renderer (used by Home Window/Balcony 1P & Snow Cable Car 1P!)
+  window.renderZoneMode7PixelPanorama = function (ctx, W, H, targetZone, cam, horizonY, tickNow, opts = {}) {
+    const atm = _getSyncedAtmosphere(targetZone, opts.ambianceOverride || 'live');
+
+    // 1. LIVE SYNCED SKY (Bình Minh / Sáng / Hoàng Hôn / Đêm + Mưa / Tuyết / Bão Sét!)
+    const sg = ctx.createLinearGradient(0, 0, 0, Math.max(40, horizonY + 24));
+    sg.addColorStop(0, atm.top); sg.addColorStop(0.55, atm.mid); sg.addColorStop(1, atm.low);
+    ctx.fillStyle = sg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Stars & Aurora at Night (or Snow Peak!)
+    if (atm.isNight) {
+      for (let i = 0; i < 65; i++) {
+        const sx = (((i * 97 - cam.yaw * 180) % W) + W) % W;
+        const sy = (i * 43) % Math.max(28, horizonY - 12);
+        const tw = ((Math.floor(tickNow / 14) + i) % 3 === 0) ? 2 : 1;
+        ctx.fillStyle = (i % 5 === 0) ? '#fef08a' : '#f8fafc';
+        ctx.fillRect(sx, sy, tw, tw);
+      }
+      if (targetZone && targetZone.isSnowZone || cam.z >= 3.2) {
+        for (let ax = 0; ax < W; ax += 14) {
+          const wy = Math.sin(ax * 0.025 + tickNow * 0.03) * 14;
+          ctx.fillStyle = (ax % 28 === 0) ? 'rgba(52,211,153,0.18)' : 'rgba(56,189,248,0.16)';
+          ctx.fillRect(ax, 22 + wy, 14, 36);
+        }
+      }
+    } else if (!atm.isRain && !atm.isStorm) {
+      const sunX = W * 0.32 - (cam.yaw - Math.PI * 0.5) * 160;
+      const sunY = Math.max(24, horizonY - (atm.isDusk || atm.isDawn ? 38 : 96));
+      ctx.fillStyle = atm.isDusk ? 'rgba(251,146,60,0.3)' : 'rgba(254,240,138,0.26)';
+      ctx.beginPath(); ctx.arc(sunX, sunY, 30, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = atm.sunCol || '#fef08a';
+      ctx.beginPath(); ctx.arc(sunX, sunY, 16, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Layered Pixel Clouds
+    ctx.fillStyle = atm.cloud;
+    for (let ci = 0; ci < 7; ci++) {
+      const cx = (((ci * 130 + tickNow * 0.22 - cam.yaw * 140) % (W + 120)) + (W + 120)) % (W + 120) - 60;
+      const cy = 24 + (ci % 4) * 20;
+      ctx.fillRect(cx, cy, 44, 11); ctx.fillRect(cx + 8, cy - 7, 26, 9);
+    }
+
+    // Distant Horizon Mountains / SGU City Silhouette + Spinning SGU Land Ferris Wheel
+    const panShift = -(cam.yaw - Math.PI * 0.5) * 190;
+    const mtCol = atm.isNight ? '#0f172a' : (atm.isDusk ? '#4c1d95' : (targetZone?.isSnowZone ? '#475569' : '#334155'));
+    [[-160, 140, 56], [-40, 170, 74], [90, 130, 48], [260, 160, 62]].forEach(([ox, mw, mh]) => {
+      const mx = W * 0.5 + ox + panShift * 0.5;
+      ctx.fillStyle = mtCol;
+      ctx.beginPath(); ctx.moveTo(mx - mw / 2, horizonY + 4); ctx.lineTo(mx, horizonY - mh); ctx.lineTo(mx + mw / 2, horizonY + 4); ctx.closePath(); ctx.fill();
+      if (targetZone?.isSnowZone || ox < 0) {
+        ctx.fillStyle = atm.isNight ? '#bae6fd' : '#f8fafc';
+        ctx.beginPath(); ctx.moveTo(mx - mw * 0.22, horizonY - mh * 0.56); ctx.lineTo(mx, horizonY - mh); ctx.lineTo(mx + mw * 0.22, horizonY - mh * 0.56); ctx.closePath(); ctx.fill();
+      }
+    });
+    // Distant Spinning SGU Land Ferris Wheel
+    const fwX = W * 0.8 + panShift * 0.65, fwR = 26, fwY = horizonY - fwR - 8;
+    ctx.strokeStyle = atm.isNight ? '#38bdf8' : 'rgba(241,245,249,0.85)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(fwX, fwY, fwR, 0, Math.PI * 2); ctx.stroke();
+    for (let s = 0; s < 8; s++) {
+      const a = tickNow * 0.014 + s * Math.PI * 0.25;
+      ctx.fillStyle = ['#ef4444', '#facc15', '#38bdf8', '#4ade80'][s % 4];
+      ctx.fillRect(fwX + Math.cos(a) * fwR - 2, fwY + Math.sin(a) * fwR - 2, 4, 4);
+    }
+
+    // 2. TRUE PIXEL-ORIGINAL SNES MODE-7 FLOOR PROJECTION FROM REAL ZONE TILES!
+    const floorTex = _ensureZoneMode7Floor(targetZone, tickNow);
+    if (floorTex) {
+      if (!_m7Cv) {
+        _m7Cv = document.createElement('canvas'); _m7Cv.width = _M7_W; _m7Cv.height = _M7_H;
+        _m7Ctx = _m7Cv.getContext('2d');
+        _m7Img = _m7Ctx.createImageData(_M7_W, _M7_H);
+        _m7U32 = new Uint32Array(_m7Img.data.buffer);
+      }
+      const mW = _M7_W, mH = _M7_H, buf = _m7U32, src = floorTex.data;
+      const tW = floorTex.w, tH = floorTex.h, S = _M7_S;
+      const hyM = (horizonY / H) * mH;
+      const startRow = Math.max(0, Math.floor(hyM));
+      buf.fill(0, 0, Math.min(mH, startRow) * mW);
+      const zoom = cam.zoom || 1;
+      const focalM = (330 * (W / 640) * zoom / W) * mW;
+      const focalY = (330 * (W / 640) * zoom / H) * mH;
+      const dirX = Math.cos(cam.yaw), dirY = Math.sin(cam.yaw);
+      const rightX = -dirY, rightY = dirX;
+      const camPxX = cam.x * S, camPxY = cam.y * S;
+      const camZ = Math.max(0.35, cam.z);
+      const outerA = targetZone.isSnowZone ? 0xfffde6ba : 0xff22c55e; // ABGR
+      const outerB = targetZone.isSnowZone ? 0xfffef2e0 : 0xff16a34a;
+
+      for (let py = startRow; py < mH; py++) {
+        const dy = (py + 0.5) - hyM;
+        if (dy <= 0.12) { buf.fill(outerA, py * mW, (py + 1) * mW); continue; }
+        const distTiles = (camZ * focalY) / dy;
+        const invF = distTiles / focalM;
+        const stepX = rightX * invF * S, stepY = rightY * invF * S;
+        let wx = camPxX + (dirX * distTiles - rightX * (mW * 0.5) * invF) * S;
+        let wy = camPxY + (dirY * distTiles - rightY * (mW * 0.5) * invF) * S;
+        const rowOff = py * mW;
+        for (let px = 0; px < mW; px++) {
+          const tx = wx | 0, ty = wy | 0;
+          if (tx >= 0 && tx < tW && ty >= 0 && ty < tH) {
+            buf[rowOff + px] = src[ty * tW + tx];
+          } else {
+            const chk = ((tx >> 4) ^ (ty >> 4)) & 1;
+            buf[rowOff + px] = chk ? outerA : outerB;
+          }
+          wx += stepX; wy += stepY;
+        }
+      }
+      _m7Ctx.putImageData(_m7Img, 0, 0);
+      ctx.save(); ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(_m7Cv, 0, 0, W, H);
+      ctx.restore();
+    }
+
+    // 3. COLLECT & DEPTH-SORT ALL REAL 3D WORLD BILLBOARDS (STRUCTURES, TREES, FURNITURE, PETS & FRIENDS!)
+    const drawList = [];
+    const T = (typeof ZONE_TILES !== 'undefined' && ZONE_TILES[targetZone.id]) ? ZONE_TILES[targetZone.id] : null;
+
+    // 3a. Real Structures from targetZone.structures (skip player's own house when looking OUT of it!)
+    (targetZone.structures || []).forEach(st => {
+      if (opts.skipOwnHouse && st.kind === 'my_home_house') return;
+      const cx = st.x + (st.w || 2) * 0.5, cy = st.y + (st.h || 2) * 0.85;
+      const pr = _proj3D(cx, cy, 0, cam, W, horizonY);
+      if (!pr || pr.fwd > 38) return;
+      const cap = _captureStructPixelCanvas(st, tickNow);
+      if (!cap) return;
+      const pxPerTile = pr.scale;
+      const dw = (cap.w / 32) * pxPerTile, dh = (cap.h / 32) * pxPerTile;
+      drawList.push({
+        fwd: pr.fwd,
+        draw: () => { ctx.drawImage(cap.cv, Math.round(pr.sx - dw * 0.5), Math.round(pr.sy - dh * 0.88), Math.round(dw), Math.round(dh)); }
+      });
+    });
+
+    // 3b. Border / Map Trees ('#') in Snow Peak or Garden (sampled cleanly so 60fps stays silky!)
+    if (T && T.tree && Array.isArray(targetZone.map)) {
+      const rows = targetZone.map.length, cols = targetZone.map[0].length;
+      const step = targetZone.isSnowZone ? 2 : 3;
+      for (let r = 0; r < rows; r += step) for (let c = 0; c < cols; c += step) {
+        if (targetZone.map[r][c] !== '#') continue;
+        const pr = _proj3D(c + 0.5, r + 0.5, 0, cam, W, horizonY);
+        if (!pr || pr.fwd > 34) continue;
+        const sz = pr.scale * 1.45;
+        drawList.push({
+          fwd: pr.fwd,
+          draw: () => { ctx.drawImage(T.tree, Math.round(pr.sx - sz * 0.5), Math.round(pr.sy - sz * 0.92), Math.round(sz), Math.round(sz)); }
+        });
+      }
+    }
+
+    // 3c. Zone 90 Real Placed Outdoor Furniture, Planted Big Trees & Resting Pets!
+    if (targetZone.id === 90 && typeof getActiveHomeData === 'function') {
+      const hd = getActiveHomeData();
+      if (hd) {
+        (hd.outdoorItems || []).forEach(it => {
+          const pr = _proj3D(it.x + 0.5, it.y + 0.5, 0, cam, W, horizonY);
+          if (!pr || pr.fwd > 32) return;
+          const fcv = _captureFurnPixelCanvas(it, tickNow);
+          if (!fcv) return;
+          const sz = pr.scale * 1.15;
+          drawList.push({
+            fwd: pr.fwd,
+            draw: () => { ctx.drawImage(fcv, Math.round(pr.sx - sz * 0.5), Math.round(pr.sy - sz * 0.88), Math.round(sz), Math.round(sz)); }
+          });
+        });
+        // Real Planted Big Fruit Trees!
+        (hd.gardenTrees || []).forEach(tr => {
+          const tDef = (typeof getTreeDef === 'function') ? getTreeDef(tr.treeId) : null;
+          if (!tDef) return;
+          const pr = _proj3D(tr.x + 0.5, tr.y + 0.5, 0, cam, W, horizonY);
+          if (!pr || pr.fwd > 34) return;
+          const sc = pr.scale;
+          drawList.push({
+            fwd: pr.fwd,
+            draw: () => {
+              ctx.fillStyle = '#78350f'; ctx.fillRect(Math.round(pr.sx - sc * 0.22), Math.round(pr.sy - sc * 0.9), Math.round(sc * 0.44), Math.round(sc * 0.95));
+              ctx.fillStyle = tDef.canopy; ctx.beginPath(); ctx.arc(pr.sx, pr.sy - sc * 1.15, sc * 0.78, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = tDef.canopyHi; ctx.beginPath(); ctx.arc(pr.sx - sc * 0.2, pr.sy - sc * 1.32, sc * 0.4, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = tDef.fruitCol;
+              [[-0.35, -1.1], [0.28, -1.25], [0.1, -0.85]].forEach(([fx, fy]) => {
+                ctx.fillRect(Math.round(pr.sx + fx * sc), Math.round(pr.sy + fy * sc), Math.max(3, Math.round(sc * 0.16)), Math.max(3, Math.round(sc * 0.16)));
+              });
+            }
+          });
+        });
+        // Real Resting Pets outside Pet House!
+        const ph = (targetZone.structures || []).find(s => s.kind === 'pet_house');
+        const resting = (typeof getHomeRestingPets === 'function') ? getHomeRestingPets(hd) : [];
+        const pSprites = (typeof ensurePetSprites === 'function') ? ensurePetSprites() : null;
+        if (ph && resting.length && pSprites) {
+          resting.forEach((pid, idx) => {
+            const sp = pSprites[pid]; if (!sp) return;
+            const wx = ph.x + 1 + Math.sin(tickNow * 0.02 + idx * 2) * 0.65;
+            const wy = ph.y + 2.2 + Math.cos(tickNow * 0.015 + idx) * 0.25;
+            const pr = _proj3D(wx, wy, 0, cam, W, horizonY);
+            if (!pr) return;
+            const img = pid === 'bird' ? sp.perch : sp.sit;
+            const sz = pr.scale * 0.85;
+            drawList.push({
+              fwd: pr.fwd,
+              draw: () => { if (img) ctx.drawImage(img, Math.round(pr.sx - sz * 0.5), Math.round(pr.sy - sz * 0.9), Math.round(sz), Math.round(sz)); }
+            });
+          });
+        }
+      }
+    }
+
+    // 3d. LIVE Online Friends (`remotePlayers`) standing in this exact zone!
+    if (typeof remotePlayers === 'object' && remotePlayers) {
+      const ownerH = (targetZone.id === 90 && typeof getActiveHomeOwnerHandle === 'function') ? getActiveHomeOwnerHandle() : '';
+      Object.values(remotePlayers).forEach(rp => {
+        if (!rp || rp.zoneId !== targetZone.id) return;
+        const rpOwner = String(rp.homeOwner || rp.visitingHomeOwner || rp.handle || '').toLowerCase();
+        if (targetZone.id === 90 && ownerH && rpOwner && rpOwner !== String(ownerH).toLowerCase()) return;
+        const pr = _proj3D((rp.rx || 10) + 0.5, (rp.ry || 10) + 0.5, 0, cam, W, horizonY);
+        if (!pr || pr.fwd > 36) return;
+        const frames = (typeof getFramesForAvatar === 'function') ? getFramesForAvatar(rp.avatarCfg, rp.preset) : null;
+        const spr = frames && frames[rp.dir || 'down'] ? frames[rp.dir || 'down'][0] : null;
+        const dh = pr.scale * 1.25, dw = dh * 0.82;
+        drawList.push({
+          fwd: pr.fwd,
+          draw: () => {
+            if (spr) ctx.drawImage(spr, Math.round(pr.sx - dw * 0.5), Math.round(pr.sy - dh * 0.94), Math.round(dw), Math.round(dh));
+            ctx.fillStyle = 'rgba(15,23,42,0.85)';
+            ctx.fillRect(Math.round(pr.sx - 34), Math.round(pr.sy - dh - 14), 68, 12);
+            ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8px Consolas'; ctx.textAlign = 'center';
+            ctx.fillText((rp.displayName || rp.handle).slice(0, 11), pr.sx, pr.sy - dh - 5);
+          }
+        });
+      });
+    }
+
+    drawList.sort((a, b) => b.fwd - a.fwd);
+    for (let i = 0; i < drawList.length; i++) drawList[i].draw();
+
+    // 4. LIVE SYNCED ATMOSPHERE OVERLAY (Night Tint, 3D Rain Streaks, Falling Snow, Lightning Flash!)
+    if (atm.isNight) {
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.28)'; ctx.fillRect(0, 0, W, H);
+    } else if (atm.isDusk) {
+      ctx.fillStyle = 'rgba(234, 88, 12, 0.14)'; ctx.fillRect(0, 0, W, H);
+    }
+    if (atm.isRain || atm.isStorm) {
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.58)'; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let i = 0; i < 48; i++) {
+        const rx = ((i * 53 + tickNow * 4) % W);
+        const ry = ((i * 37 + tickNow * 9) % H);
+        ctx.moveTo(rx, ry); ctx.lineTo(rx - 4, ry + 14);
+      }
+      ctx.stroke();
+      if (atm.isStorm && (tickNow % 180) < 4) {
+        ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fillRect(0, 0, W, H);
+      }
+    } else if (atm.isSnow) {
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      for (let i = 0; i < 44; i++) {
+        const fx = ((i * 71 + tickNow * (1 + (i % 3) * 0.4)) % W);
+        const fy = ((i * 43 + tickNow * (1.4 + (i % 4) * 0.35)) % H);
+        ctx.fillRect(fx, fy, 2 + (i % 2), 2 + (i % 2));
+      }
+    }
+    return atm;
   };
 
-  function _initPovParticles() {
-    _pov.petals = Array.from({ length: 28 }, (_, i) => ({
-      x: (i * 41) % 640,
-      y: (i * 29) % 360,
-      vx: 0.45 + (i % 4) * 0.22,
-      vy: 0.35 + (i % 3) * 0.25,
-      sz: 3 + (i % 3)
-    }));
-    _pov.birds = Array.from({ length: 6 }, (_, i) => ({
-      x: (i * 120) % 720,
-      y: 36 + (i % 4) * 24,
-      spd: 0.5 + (i % 3) * 0.28,
-      phase: i * 1.1
-    }));
-  }
+  // ==========================================================================
+  // 1. 🪟 HOME WINDOW & BALCONY FIRST-PERSON MODE-7 VIEWER
+  // ==========================================================================
+  const _pov = {
+    open: false, fromBalcony: false, rafId: 0,
+    yaw: 0, pitch: 0, targetYaw: 0, targetPitch: 0,
+    dragging: false, dragX: 0, dragY: 0,
+    curtainOpen: 1, curtainTarget: 1, zoom: 1, zoomTarget: 1,
+    ambiance: 'live', tick: 0, keys: {}
+  };
 
   function _ensureWindowPovOverlay() {
     let el = document.getElementById('home-window-pov-overlay');
     if (el) return el;
     el = document.createElement('div');
     el.id = 'home-window-pov-overlay';
-    el.style.cssText = [
-      'position:fixed', 'inset:0', 'z-index:9650', 'display:none',
-      'flex-direction:column', 'background:#020617', 'color:#f8fafc',
-      'font-family:Consolas,monospace', 'user-select:none', '-webkit-user-select:none'
-    ].join(';');
+    el.style.cssText = 'position:fixed;inset:0;z-index:9650;display:none;flex-direction:column;background:#020617;color:#f8fafc;font-family:Consolas,monospace;user-select:none;-webkit-user-select:none;';
     el.innerHTML = `
       <div id="home-pov-topbar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:rgba(15,23,42,0.95);border-bottom:3px solid #facc15;flex-wrap:wrap;z-index:2;">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <span id="home-pov-title" style="font-weight:900;color:#fef08a;font-size:0.9rem;">🪟 GÓC NHÌN CỬA SỔ 1P</span>
-          <span id="home-pov-sub" style="font-size:0.74rem;color:#93c5fd;">Kéo chuột / vuốt màn hình để xoay ngắm quanh nhà</span>
+          <span id="home-pov-sub" style="font-size:0.74rem;color:#93c5fd;">Kéo chuột / vuốt màn hình xoay ngắm khu vườn pixel thật</span>
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <div id="home-pov-floor-bar" style="display:flex;gap:4px;"></div>
@@ -39480,48 +40076,41 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
       <div style="position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#020617;">
         <canvas id="home-window-pov-cv" width="640" height="360" style="width:100%;height:100%;object-fit:cover;image-rendering:pixelated;cursor:grab;touch-action:none;display:block;"></canvas>
       </div>
-      <div id="home-pov-ctrlbar" style="display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;background:rgba(15,23,42,0.96);border-top:3px solid #334155;flex-wrap:wrap;z-index:2;">
-        <button type="button" id="pov-amb-day" class="arc-px-btn start sm" style="min-height:46px;padding:6px 12px;touch-action:none;" onclick="setHomeWindowAmbiance('day')">☀️ Ban Ngày</button>
-        <button type="button" id="pov-amb-sunset" class="arc-px-btn back sm" style="min-height:46px;padding:6px 12px;touch-action:none;" onclick="setHomeWindowAmbiance('sunset')">🌅 Hoàng Hôn</button>
-        <button type="button" id="pov-amb-night" class="arc-px-btn back sm" style="min-height:46px;padding:6px 12px;touch-action:none;" onclick="setHomeWindowAmbiance('night')">🌙 Đêm Sao</button>
-        <button type="button" id="pov-amb-sakura" class="arc-px-btn back sm" style="min-height:46px;padding:6px 12px;touch-action:none;" onclick="setHomeWindowAmbiance('sakura')">🌸 Hoa Đào</button>
-        <button type="button" id="pov-btn-curtain" class="arc-px-btn purple sm" style="min-height:46px;padding:6px 12px;touch-action:none;" onclick="toggleHomeWindowCurtains()">🪟 Khép Rèm</button>
-        <button type="button" id="pov-btn-zoom" class="arc-px-btn lb sm" style="min-height:46px;padding:6px 12px;touch-action:none;" onclick="toggleHomeWindowZoom()">🔭 Zoom 1.0x</button>
-        <button type="button" class="arc-px-btn mint sm" style="min-height:46px;padding:6px 12px;touch-action:none;" onclick="recenterHomeWindowPov()">🎯 Nhìn Thẳng</button>
+      <div id="home-pov-ctrlbar" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;background:rgba(15,23,42,0.96);border-top:3px solid #334155;flex-wrap:wrap;z-index:2;">
+        <button type="button" id="pov-amb-live" class="arc-px-btn start sm" style="min-height:46px;padding:6px 11px;touch-action:none;" onclick="setHomeWindowAmbiance('live')">🌍 Giờ &amp; Thời Tiết Thật</button>
+        <button type="button" id="pov-amb-day" class="arc-px-btn back sm" style="min-height:46px;padding:6px 10px;touch-action:none;" onclick="setHomeWindowAmbiance('day')">☀️ Sáng</button>
+        <button type="button" id="pov-amb-sunset" class="arc-px-btn back sm" style="min-height:46px;padding:6px 10px;touch-action:none;" onclick="setHomeWindowAmbiance('sunset')">🌇 Chiều</button>
+        <button type="button" id="pov-amb-night" class="arc-px-btn back sm" style="min-height:46px;padding:6px 10px;touch-action:none;" onclick="setHomeWindowAmbiance('night')">🌙 Đêm</button>
+        <button type="button" id="pov-amb-rain" class="arc-px-btn back sm" style="min-height:46px;padding:6px 10px;touch-action:none;" onclick="setHomeWindowAmbiance('rain')">🌧️ Mưa</button>
+        <button type="button" id="pov-btn-curtain" class="arc-px-btn purple sm" style="min-height:46px;padding:6px 10px;touch-action:none;" onclick="toggleHomeWindowCurtains()">🪟 Khép Rèm</button>
+        <button type="button" id="pov-btn-zoom" class="arc-px-btn lb sm" style="min-height:46px;padding:6px 10px;touch-action:none;" onclick="toggleHomeWindowZoom()">🔭 Zoom 1.0x</button>
+        <button type="button" class="arc-px-btn mint sm" style="min-height:46px;padding:6px 10px;touch-action:none;" onclick="recenterHomeWindowPov()">🎯 Nhìn Thẳng</button>
       </div>
     `;
     document.body.appendChild(el);
 
     const cv = el.querySelector('#home-window-pov-cv');
     cv.addEventListener('pointerdown', (e) => {
-      _pov.dragging = true;
-      _pov.dragX = e.clientX;
-      _pov.dragY = e.clientY;
+      _pov.dragging = true; _pov.dragX = e.clientX; _pov.dragY = e.clientY;
       cv.style.cursor = 'grabbing';
       try { cv.setPointerCapture(e.pointerId); } catch {}
     });
     cv.addEventListener('pointermove', (e) => {
       if (!_pov.dragging) return;
-      const dx = e.clientX - _pov.dragX;
-      const dy = e.clientY - _pov.dragY;
-      _pov.dragX = e.clientX;
-      _pov.dragY = e.clientY;
-      _pov.targetYaw = Math.max(-0.85, Math.min(0.85, _pov.targetYaw - dx * 0.0042));
-      _pov.targetPitch = Math.max(-0.34, Math.min(0.32, _pov.targetPitch + dy * 0.0034));
+      const dx = e.clientX - _pov.dragX, dy = e.clientY - _pov.dragY;
+      _pov.dragX = e.clientX; _pov.dragY = e.clientY;
+      _pov.targetYaw = Math.max(-1.05, Math.min(1.05, _pov.targetYaw - dx * 0.0045));
+      _pov.targetPitch = Math.max(-0.34, Math.min(0.34, _pov.targetPitch + dy * 0.0035));
     });
     const endDrag = () => { _pov.dragging = false; cv.style.cursor = 'grab'; };
-    cv.addEventListener('pointerup', endDrag);
-    cv.addEventListener('pointercancel', endDrag);
+    cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
 
     window.addEventListener('keydown', (e) => {
       if (!_pov.open) return;
       if (e.key === 'Escape') { e.preventDefault(); window.closeHomeWindowPov(); return; }
       _pov.keys[e.code] = true;
     });
-    window.addEventListener('keyup', (e) => {
-      if (!_pov.open) return;
-      _pov.keys[e.code] = false;
-    });
+    window.addEventListener('keyup', (e) => { if (_pov.open) _pov.keys[e.code] = false; });
     return el;
   }
 
@@ -39529,57 +40118,37 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
     const hd = (typeof getActiveHomeData === 'function') ? getActiveHomeData() : null;
     if (!hd) return;
     if (typeof ensureHomeEstateFields === 'function') ensureHomeEstateFields(hd);
-    const tDef = (typeof getHouseTierDef === 'function') ? getHouseTierDef(hd.houseTier) : { icon: '🏠', name: 'Nhà Của Tôi', tier: 1 };
+    const tDef = (typeof getHouseTierDef === 'function') ? getHouseTierDef(hd.houseTier) : { icon: '🏠', name: 'Nhà Của Tôi' };
     const curF = (typeof getActiveHomeFloor === 'function') ? getActiveHomeFloor() : 1;
     const maxF = (typeof getActiveHomeMaxFloors === 'function') ? getActiveHomeMaxFloors(hd) : 1;
-    const altNames = ['', 'Tầng 1 • Ngắm Sân Vườn', 'Tầng 2 • Ban Công Toàn Cảnh', 'Tầng 3 • Đỉnh Biệt Thự', 'Tầng 4 • Sky Penthouse Trên Mây'];
+    const fLbl = (typeof getHomeFloorLabel === 'function') ? getHomeFloorLabel(curF) : ('Tầng ' + curF);
     const tEl = document.getElementById('home-pov-title');
-    if (tEl) tEl.textContent = `🪟 ${tDef.icon} ${tDef.name} — ${altNames[curF] || ('Tầng ' + curF)}`;
+    if (tEl) tEl.textContent = `${_pov.fromBalcony ? '🌿 BAN CÔNG 1P' : '🪟 CỬA SỔ 1P'} • ${tDef.icon} ${tDef.name} — ${fLbl}`;
     const fBar = document.getElementById('home-pov-floor-bar');
     if (fBar) {
-      if (maxF > 1) {
-        fBar.innerHTML = Array.from({ length: maxF }, (_, i) => {
-          const fn = i + 1;
-          return `<button type="button" class="arc-px-btn ${fn === curF ? 'start' : 'lb'} sm" style="min-height:42px;padding:4px 10px;touch-action:none;" onclick="switchHomeWindowPovFloor(${fn})">T${fn}</button>`;
-        }).join('');
-      } else {
-        fBar.innerHTML = '';
-      }
+      fBar.innerHTML = maxF > 1
+        ? Array.from({ length: maxF }, (_, i) => {
+            const fn = i + 1;
+            const sLbl = (typeof getHomeFloorLabel === 'function') ? getHomeFloorLabel(fn, true) : ('T' + fn);
+            return `<button type="button" class="arc-px-btn ${fn === curF ? 'start' : 'lb'} sm" style="min-height:42px;padding:4px 10px;touch-action:none;" onclick="switchHomeWindowPovFloor(${fn})">${sLbl}</button>`;
+          }).join('')
+        : '';
     }
-    ['day', 'sunset', 'night', 'sakura'].forEach(a => {
+    ['live', 'day', 'sunset', 'night', 'rain'].forEach(a => {
       const b = document.getElementById('pov-amb-' + a);
       if (b) b.className = `arc-px-btn ${_pov.ambiance === a ? 'start' : 'back'} sm`;
     });
     const cb = document.getElementById('pov-btn-curtain');
-    if (cb) cb.textContent = _pov.curtainTarget > 0.5 ? '🪟 Khép Rèm' : '🪟 Mở Rèm';
+    if (cb) { cb.style.display = _pov.fromBalcony ? 'none' : ''; cb.textContent = _pov.curtainTarget > 0.5 ? '🪟 Khép Rèm' : '🪟 Mở Rèm'; }
     const zb = document.getElementById('pov-btn-zoom');
     if (zb) zb.textContent = _pov.zoomTarget > 1.2 ? '🔭 Zoom 1.6x' : '🔭 Zoom 1.0x';
   }
 
-  window.switchHomeWindowPovFloor = function (fn) {
-    if (typeof setActiveHomeFloor === 'function') setActiveHomeFloor(fn);
-    _refreshPovHeader();
-  };
-  window.setHomeWindowAmbiance = function (amb) {
-    _pov.ambiance = amb || 'day';
-    if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
-    _refreshPovHeader();
-  };
-  window.toggleHomeWindowCurtains = function () {
-    _pov.curtainTarget = _pov.curtainTarget > 0.5 ? 0 : 1;
-    if (typeof SFX !== 'undefined' && SFX.door) SFX.door();
-    _refreshPovHeader();
-  };
-  window.toggleHomeWindowZoom = function () {
-    _pov.zoomTarget = _pov.zoomTarget > 1.2 ? 1.0 : 1.65;
-    if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
-    _refreshPovHeader();
-  };
-  window.recenterHomeWindowPov = function () {
-    _pov.targetYaw = 0;
-    _pov.targetPitch = 0;
-    if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
-  };
+  window.switchHomeWindowPovFloor = function (fn) { if (typeof setActiveHomeFloor === 'function') setActiveHomeFloor(fn); _refreshPovHeader(); };
+  window.setHomeWindowAmbiance = function (amb) { _pov.ambiance = amb || 'live'; if (typeof SFX !== 'undefined' && SFX.click) SFX.click(); _refreshPovHeader(); };
+  window.toggleHomeWindowCurtains = function () { _pov.curtainTarget = _pov.curtainTarget > 0.5 ? 0 : 1; if (typeof SFX !== 'undefined' && SFX.door) SFX.door(); _refreshPovHeader(); };
+  window.toggleHomeWindowZoom = function () { _pov.zoomTarget = _pov.zoomTarget > 1.2 ? 1.0 : 1.65; if (typeof SFX !== 'undefined' && SFX.click) SFX.click(); _refreshPovHeader(); };
+  window.recenterHomeWindowPov = function () { _pov.targetYaw = 0; _pov.targetPitch = 0; if (typeof SFX !== 'undefined' && SFX.click) SFX.click(); };
 
   function _drawHomeWindowPovFrame() {
     if (!_pov.open) return;
@@ -39590,11 +40159,10 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
     const W = cv.width, H = cv.height;
     ctx.imageSmoothingEnabled = false;
 
-    // Keyboard smooth panning
-    if (_pov.keys.ArrowLeft || _pov.keys.KeyA) _pov.targetYaw = Math.max(-0.85, _pov.targetYaw - 0.025);
-    if (_pov.keys.ArrowRight || _pov.keys.KeyD) _pov.targetYaw = Math.min(0.85, _pov.targetYaw + 0.025);
+    if (_pov.keys.ArrowLeft || _pov.keys.KeyA) _pov.targetYaw = Math.max(-1.05, _pov.targetYaw - 0.025);
+    if (_pov.keys.ArrowRight || _pov.keys.KeyD) _pov.targetYaw = Math.min(1.05, _pov.targetYaw + 0.025);
     if (_pov.keys.ArrowUp || _pov.keys.KeyW) _pov.targetPitch = Math.max(-0.34, _pov.targetPitch - 0.018);
-    if (_pov.keys.ArrowDown || _pov.keys.KeyS) _pov.targetPitch = Math.min(0.32, _pov.targetPitch + 0.018);
+    if (_pov.keys.ArrowDown || _pov.keys.KeyS) _pov.targetPitch = Math.min(0.34, _pov.targetPitch + 0.018);
 
     _pov.yaw += (_pov.targetYaw - _pov.yaw) * 0.14;
     _pov.pitch += (_pov.targetPitch - _pov.pitch) * 0.14;
@@ -39605,373 +40173,74 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
     if (typeof ensureHomeEstateFields === 'function') ensureHomeEstateFields(hd);
     const tier = Math.max(1, Math.min(4, Number(hd.houseTier || 1)));
     const floor = (typeof getActiveHomeFloor === 'function') ? getActiveHomeFloor() : 1;
-    const rCol = (typeof getRoofColorDef === 'function') ? getRoofColorDef(hd.roofColor) : { main: '#b91c1c', hi: '#dc2626', trim: '#facc15' };
     const wCol = (typeof getWallColorDef === 'function') ? getWallColorDef(hd.wallColor) : { main: '#fef3c7', sh: '#fde68a' };
+    const z90 = (typeof getZones === 'function') ? getZones().find(z => z.id === 90) : null;
+    const hb = (z90 && z90._houseBox) ? z90._houseBox : { x: 9, y: 2, w: 6, h: 4 };
 
-    // Altitude changes perspective dramatically per floor!
-    const altFactor = (floor - 1); // 0, 1, 2, 3
-    const horizonBase = Math.round(H * (0.46 - altFactor * 0.055) - _pov.pitch * 150);
-    const panX = Math.round(-_pov.yaw * 260);
-    const tick = _pov.tick;
-
-    ctx.save();
-    // Apply subtle optical zoom to the OUTSIDE world (keeping window frame crisp!)
-    if (_pov.zoom > 1.01) {
-      ctx.translate(W / 2, H / 2);
-      ctx.scale(_pov.zoom, _pov.zoom);
-      ctx.translate(-W / 2, -H / 2);
-    }
-
-    // 1. SKY GRADIENT BY AMBIANCE
-    const skyPalettes = {
-      day:    ['#1d4ed8', '#38bdf8', '#bae6fd'],
-      sunset: ['#312e81', '#db2777', '#fb923c'],
-      night:  ['#020617', '#0f172a', '#1e1b4b'],
-      sakura: ['#38bdf8', '#fbcfe8', '#fef3c7']
+    // Camera stands right at your house's real front window/balcony looking South (+Y = Math.PI/2) across YOUR REAL GARDEN!
+    const eyeZ = 1.45 + (floor - 1) * 2.15;
+    const cam = {
+      x: hb.x + hb.w * 0.5,
+      y: hb.y + hb.h - 0.35,
+      z: eyeZ,
+      yaw: Math.PI * 0.5 + _pov.yaw,
+      zoom: _pov.zoom
     };
-    const [skTop, skMid, skBot] = skyPalettes[_pov.ambiance] || skyPalettes.day;
-    const sg = ctx.createLinearGradient(0, 0, 0, Math.max(40, horizonBase + 30));
-    sg.addColorStop(0, skTop); sg.addColorStop(0.55, skMid); sg.addColorStop(1, skBot);
-    ctx.fillStyle = sg;
-    ctx.fillRect(0, 0, W, H);
+    const horizonY = Math.round(H * (0.43 - (floor - 1) * 0.045) - _pov.pitch * 155);
 
-    // Sun / Moon / Stars / Aurora
-    if (_pov.ambiance === 'night') {
-      for (let i = 0; i < 65; i++) {
-        const sx = ((i * 97 + panX * 0.25) % W + W) % W;
-        const sy = (i * 43) % Math.max(40, horizonBase - 14);
-        const tw = ((Math.floor(tick / 14) + i) % 3 === 0) ? 2 : 1;
-        ctx.fillStyle = i % 5 === 0 ? '#fef08a' : '#f8fafc';
-        ctx.fillRect(sx, sy, tw, tw);
-      }
-      // Crescent Moon
-      const mx = W * 0.72 + panX * 0.3, my = Math.max(28, horizonBase - 115);
-      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(mx, my, 18, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = skTop; ctx.beginPath(); ctx.arc(mx + 7, my - 4, 15, 0, Math.PI * 2); ctx.fill();
-      // High-floor Aurora Borealis ribbon (Floor 3+ or Snow Peak direction!)
-      if (floor >= 2) {
-        for (let ax = 0; ax < W; ax += 12) {
-          const wave = Math.sin(ax * 0.025 + tick * 0.03) * 14;
-          ctx.fillStyle = (ax % 24 === 0) ? 'rgba(52,211,153,0.16)' : 'rgba(56,189,248,0.14)';
-          ctx.fillRect(ax, 28 + wave, 12, 34 + altFactor * 8);
-        }
-      }
-    } else {
-      const sunX = W * 0.28 + panX * 0.3, sunY = Math.max(30, horizonBase - (_pov.ambiance === 'sunset' ? 42 : 108));
-      ctx.fillStyle = _pov.ambiance === 'sunset' ? 'rgba(251,146,60,0.28)' : 'rgba(254,240,138,0.25)';
-      ctx.beginPath(); ctx.arc(sunX, sunY, 34, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = _pov.ambiance === 'sunset' ? '#fb923c' : '#fef08a';
-      ctx.beginPath(); ctx.arc(sunX, sunY, 18, 0, Math.PI * 2); ctx.fill();
-    }
+    const atm = z90
+      ? window.renderZoneMode7PixelPanorama(ctx, W, H, z90, cam, horizonY, _pov.tick, { ambianceOverride: _pov.ambiance, skipOwnHouse: true })
+      : null;
 
-    // Layered Pixel Clouds (on Floor 4 Penthouse clouds drift right near eye level!)
-    for (let ci = 0; ci < 7; ci++) {
-      const cx = (((ci * 135 + tick * (0.22 + (ci % 3) * 0.08) + panX * 0.4) % (W + 120)) + (W + 120)) % (W + 120) - 60;
-      const cy = 26 + (ci % 4) * 24 + (floor >= 4 ? 18 : 0);
-      ctx.fillStyle = _pov.ambiance === 'night' ? 'rgba(148,163,184,0.2)' : (_pov.ambiance === 'sunset' ? 'rgba(253,186,116,0.75)' : 'rgba(255,255,255,0.85)');
-      ctx.fillRect(cx, cy, 46, 12);
-      ctx.fillRect(cx + 8, cy - 8, 28, 10);
-    }
-
-    // 2. DISTANT WORLD LANDMARKS ALONG HORIZON (SNOW PEAK + SGU CITY + FERRIS WHEEL!)
-    // Snow Peak Mountain Range (Left-Center Horizon)
-    const mtBaseX = W * 0.16 + panX * 0.55;
-    const drawMountain = (mx, mw, mh, col, snowCol) => {
-      ctx.fillStyle = col;
-      ctx.beginPath(); ctx.moveTo(mx - mw / 2, horizonBase + 4); ctx.lineTo(mx, horizonBase - mh); ctx.lineTo(mx + mw / 2, horizonBase + 4); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = snowCol;
-      ctx.beginPath(); ctx.moveTo(mx - mw * 0.22, horizonBase - mh * 0.56); ctx.lineTo(mx, horizonBase - mh); ctx.lineTo(mx + mw * 0.22, horizonBase - mh * 0.56); ctx.closePath(); ctx.fill();
-    };
-    const mtCol = _pov.ambiance === 'night' ? '#1e293b' : (_pov.ambiance === 'sunset' ? '#4c1d95' : '#475569');
-    const snCol = _pov.ambiance === 'night' ? '#bae6fd' : (_pov.ambiance === 'sunset' ? '#fed7aa' : '#f8fafc');
-    drawMountain(mtBaseX - 45, 140, 62 + altFactor * 8, mtCol, snCol);
-    drawMountain(mtBaseX + 35, 175, 86 + altFactor * 11, mtCol, snCol);
-    drawMountain(mtBaseX + 120, 130, 56 + altFactor * 6, mtCol, snCol);
-
-    // SGU City Skyline (Center-Right Horizon — more visible as you go up Floors 2, 3, 4!)
-    const cityStart = W * 0.44 + panX * 0.72;
-    const bldHeights = [26, 42, 32, 54, 38, 48, 30, 44, 36];
-    bldHeights.forEach((bh, bi) => {
-      const bx = cityStart + bi * 22;
-      const hScaled = Math.round(bh * (0.78 + altFactor * 0.12));
-      ctx.fillStyle = _pov.ambiance === 'night' ? '#0f172a' : (_pov.ambiance === 'sunset' ? '#312e81' : '#334155');
-      ctx.fillRect(bx, horizonBase - hScaled + 4, 18, hScaled);
-      // Glowing city windows
-      ctx.fillStyle = _pov.ambiance === 'night' ? '#facc15' : '#7dd3fc';
-      for (let wy = horizonBase - hScaled + 9; wy < horizonBase - 2; wy += 7) {
-        if ((bi + wy) % 3 !== 0) ctx.fillRect(bx + 3, wy, 4, 4);
-        if ((bi + wy) % 2 === 0) ctx.fillRect(bx + 11, wy, 4, 4);
-      }
-    });
-
-    // 🎡 Spinning SGU Land Giant Ferris Wheel on the Right Horizon!
-    const fwX = W * 0.84 + panX * 0.78;
-    const fwR = 32 + altFactor * 4;
-    const fwY = horizonBase - fwR - 12;
-    ctx.strokeStyle = _pov.ambiance === 'night' ? '#38bdf8' : '#e2e8f0';
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(fwX, fwY, fwR, 0, Math.PI * 2); ctx.stroke();
-    // Legs
-    ctx.beginPath(); ctx.moveTo(fwX - 16, horizonBase + 4); ctx.lineTo(fwX, fwY); ctx.lineTo(fwX + 16, horizonBase + 4); ctx.stroke();
-    // Spinning Spokes & Neon Gondolas
-    for (let s = 0; s < 8; s++) {
-      const ang = tick * 0.012 + (s * Math.PI) / 4;
-      const gx = fwX + Math.cos(ang) * fwR, gy = fwY + Math.sin(ang) * fwR;
-      ctx.strokeStyle = 'rgba(226,232,240,0.45)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(fwX, fwY); ctx.lineTo(gx, gy); ctx.stroke();
-      ctx.fillStyle = ['#ef4444', '#facc15', '#38bdf8', '#4ade80'][s % 4];
-      ctx.fillRect(gx - 3, gy - 2, 6, 6);
-    }
-
-    // 3. PERSPECTIVE GARDEN GROUND PLANE (MODE-7 STYLE HORIZON STRIPS!)
-    const gTop = Math.max(20, horizonBase);
-    const grassLight = _pov.ambiance === 'night' ? '#14532d' : (_pov.ambiance === 'sunset' ? '#3f6212' : '#22c55e');
-    const grassDark  = _pov.ambiance === 'night' ? '#052e16' : (_pov.ambiance === 'sunset' ? '#365314' : '#16a34a');
-    for (let y = gTop; y < H; y += 3) {
-      const depth = (y - gTop + 1) / Math.max(1, H - gTop);
-      const band = Math.floor(Math.pow(depth, 0.55) * (12 + altFactor * 4)) % 2;
-      ctx.fillStyle = band === 0 ? grassLight : grassDark;
-      ctx.fillRect(0, y, W, 3);
-    }
-
-    // Perspective Paved Stone Walkway leading from your front door out toward SGU City!
-    const roadTopX = W * 0.5 + panX * 0.85;
-    const roadBotX = W * 0.5 + panX * 1.45;
-    ctx.fillStyle = _pov.ambiance === 'night' ? '#475569' : '#d6d3d1';
-    ctx.beginPath();
-    ctx.moveTo(roadTopX - 10, gTop + 2);
-    ctx.lineTo(roadTopX + 10, gTop + 2);
-    ctx.lineTo(roadBotX + (56 - altFactor * 8), H);
-    ctx.lineTo(roadBotX - (56 - altFactor * 8), H);
-    ctx.closePath();
-    ctx.fill();
-
-    // Distant Wooden Garden Fence Line
-    const fenceY = gTop + 18 + altFactor * 5;
-    ctx.fillStyle = _pov.ambiance === 'night' ? '#451a03' : '#92400e';
-    ctx.fillRect(0, fenceY, W, 4);
-    for (let fx = (panX % 22); fx < W + 22; fx += 22) {
-      ctx.fillRect(fx, fenceY - 8, 4, 14);
-    }
-
-    // 4. PROJECT YOUR REAL RICE FARM PLOTS (LEFT SIDE OF GARDEN!)
-    const farmPlots = hd.farmPlots || {};
-    const plotKeys = Object.keys(farmPlots);
-    const nowMs = Date.now() + (window._serverClockOffsetMs || 0);
-    const farmLeftX = W * 0.16 + panX * 1.15;
-    const farmY0 = gTop + 34 + altFactor * 10;
-    // Always draw your fertile soil patch on the left!
-    ctx.fillStyle = _pov.ambiance === 'night' ? '#451a03' : '#78350f';
-    ctx.beginPath();
-    ctx.moveTo(farmLeftX - 18, farmY0);
-    ctx.lineTo(farmLeftX + 115, farmY0);
-    ctx.lineTo(farmLeftX + 135, H - 24);
-    ctx.lineTo(farmLeftX - 55, H - 24);
-    ctx.closePath();
-    ctx.fill();
-    // Draw live crops based on actual farmPlots state!
-    const sampleCount = Math.max(12, Math.min(28, plotKeys.length || 12));
-    for (let i = 0; i < sampleCount; i++) {
-      const row = Math.floor(i / 4), col = i % 4;
-      const t = (row + 0.5) / 5;
-      const py = farmY0 + 10 + t * (H - farmY0 - 44);
-      const px = farmLeftX - 10 + col * (26 + t * 14) + Math.sin(tick * 0.08 + i) * 2;
-      const pObj = plotKeys[i] ? farmPlots[plotKeys[i]] : null;
-      if (pObj && pObj.state === 'planted') {
-        const prog = (typeof getFarmPlotProgress === 'function') ? getFarmPlotProgress(pObj, nowMs) : 0.7;
-        ctx.fillStyle = prog >= 1 ? '#facc15' : '#4ade80';
-        const ch = Math.round((8 + prog * 14) * (0.7 + t * 0.6));
-        ctx.fillRect(px, py - ch, 4, ch);
-        ctx.fillRect(px + 6, py - ch + 2, 4, ch - 2);
-      } else {
-        ctx.fillStyle = '#92400e';
-        ctx.fillRect(px, py - 3, 14, 4);
-      }
-    }
-
-    // 5. PROJECT YOUR REAL PLACED OUTDOOR ITEMS & PET HOUSE!
-    const outdoor = Array.isArray(hd.outdoorItems) ? hd.outdoorItems : [];
-    const displayOutdoor = outdoor.slice(0, 14);
-    displayOutdoor.forEach((it, idx) => {
-      const zNorm = 0.25 + ((idx % 4) / 4) * 0.62;
-      const worldX = ((it.x || 12) - 12) * 26;
-      const px = W * 0.5 + worldX * (0.65 + zNorm * 0.65) + panX * (0.9 + zNorm * 0.5);
-      const py = gTop + 26 + zNorm * (H - gTop - 58);
-      const sc = (0.75 + zNorm * 0.9) * (1 - altFactor * 0.11);
-      ctx.save();
-      ctx.translate(px, py);
-      ctx.scale(sc, sc);
-      if (it.itemId === 'out_sakura') {
-        ctx.fillStyle = '#78350f'; ctx.fillRect(-5, -18, 10, 22);
-        ctx.fillStyle = '#f472b6'; ctx.beginPath(); ctx.arc(0, -28, 20, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fbcfe8'; ctx.beginPath(); ctx.arc(-6, -32, 11, 0, Math.PI * 2); ctx.fill();
-      } else if (it.itemId === 'out_bonsai') {
-        ctx.fillStyle = '#78350f'; ctx.fillRect(-4, -14, 8, 16);
-        ctx.fillStyle = '#15803d'; ctx.beginPath(); ctx.arc(0, -22, 14, 0, Math.PI * 2); ctx.fill();
-      } else if (it.itemId === 'out_pond') {
-        ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.ellipse(0, 0, 24, 10, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#f97316'; ctx.fillRect(Math.sin(tick * 0.08 + idx) * 10 - 3, -2, 6, 3);
-      } else if (it.itemId === 'out_fountain') {
-        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(-14, -4, 28, 10); ctx.fillRect(-5, -18, 10, 14);
-        ctx.fillStyle = '#38bdf8';
-        const jh = 8 + Math.round(Math.sin(tick * 0.2) * 3);
-        ctx.fillRect(-3, -18 - jh, 6, jh);
-      } else if (it.itemId === 'out_bbq') {
-        ctx.fillStyle = '#1e293b'; ctx.fillRect(-10, -14, 20, 14);
-        ctx.fillStyle = '#f97316'; ctx.fillRect(-7, -15, 14, 3);
-        ctx.fillStyle = 'rgba(248,250,252,0.55)'; ctx.fillRect(-3, -24 - (tick % 12), 7, 6);
-      } else if (it.itemId === 'out_lamp') {
-        ctx.fillStyle = '#334155'; ctx.fillRect(-2, -22, 4, 24);
-        ctx.fillStyle = it.lightMode === 'off' ? '#475569' : '#fef08a';
-        ctx.fillRect(-6, -28, 12, 8);
-      } else {
-        ctx.fillStyle = '#b45309'; ctx.fillRect(-12, -8, 24, 10);
-        ctx.fillStyle = '#fef08a'; ctx.fillRect(-10, -10, 20, 3);
-      }
-      ctx.restore();
-    });
-
-    // Pet House outside if unlocked — ONLY draw resting pet if owner actually has a pet resting at home!
-    if ((hd.petHouse || 0) >= 1) {
-      const phX = W * 0.72 + panX * 1.18, phY = gTop + 68 + altFactor * 12;
-      ctx.fillStyle = hd.petHouse >= 2 ? '#be185d' : '#b45309';
-      ctx.beginPath(); ctx.moveTo(phX - 24, phY - 14); ctx.lineTo(phX, phY - 30); ctx.lineTo(phX + 24, phY - 14); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#fef3c7'; ctx.fillRect(phX - 18, phY - 14, 36, 22);
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(phX - 6, phY - 4, 12, 12);
-      const restingPets = (typeof getHomeRestingPets === 'function') ? getHomeRestingPets(hd) : [];
-      if (restingPets.length > 0) {
-        const pColMap = { cat_white: '#f8fafc', cat_black: '#1e293b', dog_white: '#fef3c7', dog_black: '#334155', bird: '#facc15' };
-        const pCol = pColMap[restingPets[0]] || '#f59e0b';
-        const petX = phX + Math.sin(tick * 0.04) * 26, petY = phY + 12 + Math.abs(Math.sin(tick * 0.14)) * -4;
-        ctx.fillStyle = '#020617'; ctx.fillRect(petX - 8, petY - 7, 16, 10);
-        ctx.fillStyle = pCol; ctx.fillRect(petX - 7, petY - 6, 14, 8);
-      }
-    }
-
-    // Animated Birds in Sky
-    if (_pov.ambiance !== 'night') {
-      ctx.strokeStyle = _pov.ambiance === 'sunset' ? '#1e1b4b' : '#0f172a';
-      ctx.lineWidth = 2;
-      _pov.birds.forEach(b => {
-        b.x = (b.x + b.spd) % (W + 80);
-        const bx = b.x - 40 + panX * 0.35;
-        const by = b.y + Math.sin(tick * 0.07 + b.phase) * 5;
-        const flap = Math.sin(tick * 0.22 + b.phase) * 4;
-        ctx.beginPath(); ctx.moveTo(bx - 6, by + flap); ctx.lineTo(bx, by); ctx.lineTo(bx + 6, by + flap); ctx.stroke();
-      });
-    }
-
-    // Falling Sakura Petals (Sakura ambiance OR if user owns Sakura tree!)
-    if (_pov.ambiance === 'sakura' || outdoor.some(it => it.itemId === 'out_sakura')) {
-      ctx.fillStyle = '#fbcfe8';
-      _pov.petals.forEach(p => {
-        p.x = (p.x + p.vx) % W;
-        p.y = (p.y + p.vy) % H;
-        ctx.fillRect(p.x, p.y, p.sz, Math.max(2, p.sz - 1));
-      });
-    }
-
-    // On Upper Floors (2, 3, 4), show your own lower roof eaves & balcony railing at the bottom!
-    if (floor >= 2) {
-      // Lower roof eaves peeking below
-      ctx.fillStyle = rCol.main;
-      ctx.fillRect(0, H - 46, W, 16);
-      ctx.fillStyle = rCol.trim;
-      ctx.fillRect(0, H - 48, W, 4);
-      // Balcony Railing (Royal marble on Tier 4, Wrought Iron on Tier 3, Glass/Wood on Tier 2)
+    // Foreground Frame: Either Open-Air Balcony Railing OR Architectural Window Frame + Animated Curtains!
+    if (_pov.fromBalcony) {
       const railCol = tier >= 4 ? '#f8fafc' : (tier >= 3 ? '#1e293b' : '#cbd5e1');
-      ctx.fillStyle = railCol;
-      ctx.fillRect(0, H - 72, W, 6);
-      for (let rx = ((panX * 0.6) % 34 + 34) % 34; rx < W; rx += 34) {
-        ctx.fillRect(rx, H - 68, 5, 34);
+      ctx.fillStyle = railCol; ctx.fillRect(0, H - 56, W, 10);
+      ctx.fillStyle = tier >= 3 ? '#facc15' : '#94a3b8'; ctx.fillRect(0, H - 56, W, 3);
+      for (let rx = 18; rx < W; rx += 32) {
+        ctx.fillStyle = railCol; ctx.fillRect(rx, H - 46, 6, 46);
       }
-    }
-
-    ctx.restore(); // End zoom transform — Foreground Window Frame stays crisp!
-
-    // 6. FOREGROUND ARCHITECTURAL WINDOW FRAME & ANIMATED CURTAINS (MATCHES HOUSE TIER!)
-    const frameW = tier >= 3 ? 28 : 22;
-    const frameCol = tier >= 4 ? '#78350f' : (tier >= 3 ? '#1e293b' : (tier >= 2 ? '#e2e8f0' : '#78350f'));
-    const trimCol = tier >= 4 ? '#facc15' : (tier >= 3 ? '#f59e0b' : (tier >= 2 ? '#94a3b8' : '#b45309'));
-
-    // Interior wall border framing the window
-    ctx.fillStyle = wCol.sh;
-    ctx.fillRect(0, 0, frameW, H);
-    ctx.fillRect(W - frameW, 0, frameW, H);
-    ctx.fillRect(0, 0, W, frameW);
-    ctx.fillRect(0, H - 30, W, 30);
-
-    // Window wooden/marble sash + center divider mullions (Tier 1-2 have classic cross; Tier 3-4 have grand panoramic arch!)
-    ctx.strokeStyle = frameCol; ctx.lineWidth = 8;
-    ctx.strokeRect(frameW, frameW, W - frameW * 2, H - frameW - 30);
-    ctx.strokeStyle = trimCol; ctx.lineWidth = 2;
-    ctx.strokeRect(frameW + 4, frameW + 4, W - frameW * 2 - 8, H - frameW - 38);
-
-    if (tier <= 2) {
-      // Classic wooden center crossbars (subtle, thin so view stays wide!)
-      ctx.fillStyle = frameCol;
-      ctx.fillRect(W / 2 - 3, frameW, 6, H - frameW - 30);
     } else {
-      // Villa / Mansion ornate upper arch corners!
-      ctx.fillStyle = frameCol;
-      ctx.beginPath(); ctx.moveTo(frameW, frameW); ctx.lineTo(frameW + 68, frameW); ctx.quadraticCurveTo(frameW + 8, frameW + 8, frameW, frameW + 68); ctx.closePath(); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(W - frameW, frameW); ctx.lineTo(W - frameW - 68, frameW); ctx.quadraticCurveTo(W - frameW - 8, frameW + 8, W - frameW, frameW + 68); ctx.closePath(); ctx.fill();
+      const frameW = tier >= 3 ? 26 : 20;
+      const frameCol = tier >= 4 ? '#78350f' : (tier >= 3 ? '#1e293b' : (tier >= 2 ? '#e2e8f0' : '#78350f'));
+      const trimCol = tier >= 4 ? '#facc15' : (tier >= 3 ? '#f59e0b' : (tier >= 2 ? '#94a3b8' : '#b45309'));
+      ctx.fillStyle = wCol.sh;
+      ctx.fillRect(0, 0, frameW, H); ctx.fillRect(W - frameW, 0, frameW, H);
+      ctx.fillRect(0, 0, W, frameW); ctx.fillRect(0, H - 28, W, 28);
+      ctx.strokeStyle = frameCol; ctx.lineWidth = 7; ctx.strokeRect(frameW, frameW, W - frameW * 2, H - frameW - 28);
+      ctx.strokeStyle = trimCol; ctx.lineWidth = 2; ctx.strokeRect(frameW + 4, frameW + 4, W - frameW * 2 - 8, H - frameW - 36);
+      if (tier <= 2) { ctx.fillStyle = frameCol; ctx.fillRect(W / 2 - 3, frameW, 6, H - frameW - 28); }
+      const maxCurtainW = (W / 2) - frameW + 4;
+      const curW = Math.round(maxCurtainW * (1 - _pov.curtainOpen * 0.8));
+      const drapeCol = tier >= 4 ? '#991b1b' : (tier >= 3 ? '#581c87' : (tier >= 2 ? '#0369a1' : '#b45309'));
+      const drapeHi  = tier >= 4 ? '#dc2626' : (tier >= 3 ? '#7c3aed' : (tier >= 2 ? '#38bdf8' : '#f59e0b'));
+      ctx.fillStyle = drapeCol; ctx.fillRect(frameW, frameW, curW, H - frameW - 28);
+      ctx.fillStyle = drapeCol; ctx.fillRect(W - frameW - curW, frameW, curW, H - frameW - 28);
+      ctx.fillStyle = drapeHi;
+      for (let cx = frameW + 6; cx < frameW + curW - 4; cx += 14) ctx.fillRect(cx, frameW, 5, H - frameW - 28);
+      for (let cx = W - frameW - curW + 6; cx < W - frameW - 4; cx += 14) ctx.fillRect(cx, frameW, 5, H - frameW - 28);
+      ctx.fillStyle = frameCol; ctx.fillRect(frameW - 6, H - 30, W - frameW * 2 + 12, 12);
     }
 
-    // Animated Drapes / Curtains (Slide cleanly from sides to center!)
-    const maxCurtainW = (W / 2) - frameW + 4;
-    const curW = Math.round(maxCurtainW * (1 - _pov.curtainOpen * 0.78));
-    const drapeCol = tier >= 4 ? '#991b1b' : (tier >= 3 ? '#581c87' : (tier >= 2 ? '#0369a1' : '#b45309'));
-    const drapeHi  = tier >= 4 ? '#dc2626' : (tier >= 3 ? '#7c3aed' : (tier >= 2 ? '#38bdf8' : '#f59e0b'));
-    // Left Curtain
-    ctx.fillStyle = drapeCol; ctx.fillRect(frameW, frameW, curW, H - frameW - 30);
-    ctx.fillStyle = drapeHi;
-    for (let cx = frameW + 6; cx < frameW + curW - 4; cx += 14) ctx.fillRect(cx, frameW, 5, H - frameW - 30);
-    // Right Curtain
-    ctx.fillStyle = drapeCol; ctx.fillRect(W - frameW - curW, frameW, curW, H - frameW - 30);
-    ctx.fillStyle = drapeHi;
-    for (let cx = W - frameW - curW + 6; cx < W - frameW - 4; cx += 14) ctx.fillRect(cx, frameW, 5, H - frameW - 30);
-
-    // Cozy Windowsill ledge with tiny flower pot & steaming coffee cup!
-    ctx.fillStyle = frameCol; ctx.fillRect(frameW - 6, H - 32, W - frameW * 2 + 12, 12);
-    ctx.fillStyle = trimCol; ctx.fillRect(frameW - 6, H - 32, W - frameW * 2 + 12, 3);
-    // Tiny windowsill flower pot (left)
-    ctx.fillStyle = '#c2410c'; ctx.fillRect(frameW + 26, H - 46, 18, 14);
-    ctx.fillStyle = '#22c55e'; ctx.fillRect(frameW + 30, H - 56, 10, 10);
-    ctx.fillStyle = '#f43f5e'; ctx.fillRect(frameW + 32, H - 62, 6, 6);
-    // Warm tea/coffee mug (right)
-    ctx.fillStyle = '#f8fafc'; ctx.fillRect(W - frameW - 48, H - 44, 14, 12);
-    ctx.fillStyle = 'rgba(255,255,255,0.65)';
-    const stY = Math.round(Math.sin(tick * 0.12) * 2);
-    ctx.fillRect(W - frameW - 44, H - 52 + stY, 2, 6);
-    ctx.fillRect(W - frameW - 39, H - 54 - stY, 2, 6);
-
-    // Live Compass & Altitude HUD Pill inside Canvas!
-    const deg = Math.round((_pov.yaw / 0.85) * 65);
-    const dirTxt = deg < -18 ? '🏔️ HƯỚNG ĐỈNH TUYẾT' : (deg > 18 ? '🎡 HƯỚNG SGU LAND' : '🏡 HƯỚNG SÂN VƯỜN & TP SGU');
-    ctx.fillStyle = 'rgba(15,23,42,0.78)';
-    ctx.fillRect(W / 2 - 120, frameW + 8, 240, 20);
+    // Live Synced Time & Weather Pill
+    const fLbl = (typeof getHomeFloorLabel === 'function') ? getHomeFloorLabel(floor) : ('Tầng ' + floor);
+    const atmTxt = atm ? `${atm.dn.icon || '☀️'} ${atm.dn.phase || 'Sáng'}` : '☀️ Sáng';
+    ctx.fillStyle = 'rgba(15,23,42,0.82)'; ctx.fillRect(W / 2 - 140, 32, 280, 20);
     ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px Consolas'; ctx.textAlign = 'center';
-    ctx.fillText(`${dirTxt} • TẦNG ${floor} (${(1.6 + altFactor * 3.4).toFixed(1)}m)`, W / 2, frameW + 21);
+    ctx.fillText(`🏡 VƯỜN PIXEL THẬT • ${fLbl.toUpperCase()} • ${atmTxt}`, W / 2, 45);
 
     _pov.rafId = requestAnimationFrame(_drawHomeWindowPovFrame);
   }
 
-  window.openHomeWindowPov = function () {
+  window.openHomeWindowPov = function (fromBalcony = false) {
     const el = _ensureWindowPovOverlay();
-    _initPovParticles();
     _pov.open = true;
+    _pov.fromBalcony = Boolean(fromBalcony);
     _pov.yaw = 0; _pov.pitch = 0; _pov.targetYaw = 0; _pov.targetPitch = 0;
-    _pov.curtainOpen = 0.25; _pov.curtainTarget = 1;
+    _pov.curtainOpen = fromBalcony ? 1 : 0.25; _pov.curtainTarget = 1;
     _pov.zoom = 1; _pov.zoomTarget = 1;
+    _pov.ambiance = 'live';
     _pov.keys = {};
-    // Sync initial ambiance with world Day/Night if available
-    if (typeof window.getWorldDayPhase === 'function') {
-      const ph = window.getWorldDayPhase();
-      _pov.ambiance = ph === 'night' ? 'night' : (ph === 'sunset' ? 'sunset' : 'day');
-    } else {
-      _pov.ambiance = 'day';
-    }
     el.style.display = 'flex';
     _refreshPovHeader();
     if (typeof SFX !== 'undefined' && SFX.door) SFX.door();
@@ -39989,7 +40258,135 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
   };
 
   // ==========================================================================
-  // 2. 🎛️ UNIVERSAL INTERACTIVE FURNITURE MODAL (EVERY ITEM HAS ITS OWN UI!)
+  // 2. 🛗 ANIMATED ELEVATOR SEQUENCE (CLOSE DOORS -> RIDE FLOORS -> OPEN DOORS!)
+  // ==========================================================================
+  let _elevAnimRaf = 0;
+  let _elevBusy = false;
+
+  function _drawElevatorCabinCanvas(doorOpenRatio, floorNum, dirSign, movingPhase) {
+    const cv = document.getElementById('elev-cabin-cv');
+    if (!cv) return;
+    const g = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    g.imageSmoothingEnabled = false;
+    const shakeX = movingPhase ? Math.round((Math.random() - 0.5) * 2) : 0;
+    const shakeY = movingPhase ? Math.round(Math.sin(movingPhase * 0.45) * 2) : 0;
+
+    g.fillStyle = '#0f172a'; g.fillRect(0, 0, W, H);
+    // Interior cabin view behind doors
+    g.fillStyle = '#1e293b'; g.fillRect(16, 26, W - 32, H - 34);
+    g.fillStyle = '#334155'; g.fillRect(22, 32, W - 44, H - 46);
+    // Warm ceiling light + passing shaft streaks while moving!
+    g.fillStyle = '#fef08a'; g.fillRect(46, 34, W - 92, 6);
+    if (movingPhase) {
+      g.fillStyle = 'rgba(56,189,248,0.45)';
+      for (let i = 0; i < 4; i++) {
+        const sy = 36 + (((i * 28 + movingPhase * (dirSign > 0 ? 5 : -5)) % 88) + 88) % 88;
+        g.fillRect(26, sy, W - 52, 4);
+      }
+    }
+    // Hero silhouette standing inside cabin!
+    const frames = (typeof getMyHeroFrames === 'function') ? getMyHeroFrames() : null;
+    if (frames && frames.down && frames.down[0]) {
+      g.drawImage(frames.down[0], Math.round(W / 2 - 22 + shakeX), Math.round(H - 72 + shakeY), 44, 54);
+    }
+
+    // Sliding Stainless-Steel Twin Doors!
+    const halfW = Math.floor((W - 32) / 2);
+    const closedW = Math.round(halfW * (1 - doorOpenRatio));
+    g.fillStyle = '#94a3b8';
+    g.fillRect(16, 26, closedW, H - 34);
+    g.fillRect(W - 16 - closedW, 26, closedW, H - 34);
+    g.fillStyle = '#cbd5e1';
+    if (closedW > 6) {
+      g.fillRect(20, 30, Math.max(0, closedW - 6), H - 42);
+      g.fillRect(W - 16 - closedW + 2, 30, Math.max(0, closedW - 6), H - 42);
+    }
+    g.fillStyle = '#0f172a';
+    g.fillRect(16 + closedW - 2, 26, 2, H - 34);
+    g.fillRect(W - 16 - closedW, 26, 2, H - 34);
+
+    // Top Digital LED Floor Display ('G', '1', '2', '3')
+    g.fillStyle = '#020617'; g.fillRect(W / 2 - 44, 4, 88, 18);
+    g.strokeStyle = '#38bdf8'; g.lineWidth = 1.5; g.strokeRect(W / 2 - 44, 4, 88, 18);
+    const fTxt = floorNum === 1 ? 'TRỆT (G)' : `TẦNG ${floorNum - 1}`;
+    const arr = movingPhase ? (dirSign > 0 ? '▲ ' : '▼ ') : '● ';
+    g.fillStyle = movingPhase ? '#facc15' : '#4ade80';
+    g.font = 'bold 11px Consolas'; g.textAlign = 'center';
+    g.fillText(`${arr}${fTxt}`, W / 2, 17);
+  }
+
+  window.rideHomeElevatorToFloor = function (targetFloor) {
+    if (_elevBusy) return;
+    const curF = (typeof getActiveHomeFloor === 'function') ? getActiveHomeFloor() : 1;
+    const maxF = (typeof getActiveHomeMaxFloors === 'function') ? getActiveHomeMaxFloors() : 1;
+    const dstF = Math.max(1, Math.min(maxF, Number(targetFloor || 1)));
+    if (dstF === curF) {
+      if (typeof showZoneToast === 'function') showZoneToast(`🛗 Bạn đang ở sẵn ${getHomeFloorLabel(curF)} rồi!`);
+      return;
+    }
+    _elevBusy = true;
+    const stEl = document.getElementById('elev-status-txt');
+    const dirSign = dstF > curF ? 1 : -1;
+    const floorsCount = Math.abs(dstF - curF);
+    const t0 = performance.now();
+    const closeMs = 520, moveMs = floorsCount * 720, openMs = 560;
+    let lastBeepF = curF;
+    let dingPlayed = false;
+    if (typeof SFX !== 'undefined' && SFX.door) SFX.door();
+    if (stEl) stEl.textContent = '🚪 Đang đóng cửa thang máy...';
+
+    const step = (now) => {
+      const el = now - t0;
+      if (el < closeMs) {
+        const p = el / closeMs;
+        _drawElevatorCabinCanvas(1 - p, curF, dirSign, 0);
+      } else if (el < closeMs + moveMs) {
+        const mp = (el - closeMs) / moveMs;
+        const shownF = curF + dirSign * Math.min(floorsCount, Math.floor(mp * floorsCount + 0.5));
+        if (shownF !== lastBeepF) {
+          lastBeepF = shownF;
+          if (typeof tone === 'function') tone(dirSign > 0 ? (440 + shownF * 70) : (660 - shownF * 60), 0.12, 'sine', 0.12);
+        }
+        if (stEl) stEl.textContent = `🛗 Đang ${dirSign > 0 ? 'đi lên' : 'đi xuống'} ${getHomeFloorLabel(shownF)}...`;
+        _drawElevatorCabinCanvas(0, shownF, dirSign, Math.floor((el - closeMs) / 16));
+      } else if (el < closeMs + moveMs + openMs) {
+        if (!dingPlayed) {
+          dingPlayed = true;
+          if (typeof tone === 'function') { tone(880, 0.18, 'triangle', 0.16, 0); tone(1175, 0.28, 'triangle', 0.16, 0.14); }
+          else if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+          if (typeof setActiveHomeFloor === 'function') setActiveHomeFloor(dstF);
+          if (stEl) stEl.textContent = `✨ Đã tới ${getHomeFloorLabel(dstF)}! Đang mở cửa...`;
+        }
+        const op = (el - closeMs - moveMs) / openMs;
+        _drawElevatorCabinCanvas(op, dstF, dirSign, 0);
+      } else {
+        _elevBusy = false;
+        _drawElevatorCabinCanvas(1, dstF, dirSign, 0);
+        setTimeout(() => { window.closeHomeFurnitureModal(); }, 260);
+        return;
+      }
+      _elevAnimRaf = requestAnimationFrame(step);
+    };
+    cancelAnimationFrame(_elevAnimRaf);
+    _elevAnimRaf = requestAnimationFrame(step);
+  };
+
+  window.rideHomeEscalatorDir = function (dir) {
+    const curF = (typeof getActiveHomeFloor === 'function') ? getActiveHomeFloor() : 1;
+    const maxF = (typeof getActiveHomeMaxFloors === 'function') ? getActiveHomeMaxFloors() : 1;
+    const dst = dir === 'up' ? Math.min(maxF, curF + 1) : Math.max(1, curF - 1);
+    if (dst === curF) {
+      if (typeof showZoneToast === 'function') showZoneToast(dir === 'up' ? '🎢 Đã ở tầng cao nhất của ngôi nhà!' : '🎢 Đã ở Tầng Trệt rồi!');
+      return;
+    }
+    if (typeof tone === 'function') [420, 500, 580, 660].forEach((f, i) => tone(dir === 'up' ? f : (960 - f), 0.1, 'triangle', 0.12, i * 0.08));
+    if (typeof setActiveHomeFloor === 'function') setActiveHomeFloor(dst);
+    window.closeHomeFurnitureModal();
+  };
+
+  // ==========================================================================
+  // 3. 🎛️ UNIVERSAL INTERACTIVE FURNITURE MODAL (EVERY ITEM HAS ITS OWN UI!)
   // ==========================================================================
   let _activeFurnItem = null;
   let _furnActionCd = 0;
@@ -40019,7 +40416,7 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
       </div>
     `;
     document.body.appendChild(m);
-    m.addEventListener('click', (e) => { if (e.target === m) window.closeHomeFurnitureModal(); });
+    m.addEventListener('click', (e) => { if (e.target === m && !_elevBusy) window.closeHomeFurnitureModal(); });
     return m;
   }
 
@@ -40027,9 +40424,9 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
     const now = Date.now();
     if (now - _furnActionCd > 12000 && xpAmt > 0 && typeof save !== 'undefined' && save) {
       _furnActionCd = now;
-      save.xp = (save.xp || 0) + xpAmt;
+      if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(0, xpAmt);
+      else save.xp = (save.xp || 0) + xpAmt;
       if (typeof persistSave === 'function') persistSave();
-      if (typeof updateHUD === 'function') updateHUD();
       toastText += ` (+${xpAmt} XP)`;
     }
     if (emoteIcon && typeof myEmote !== 'undefined') myEmote = { icon: emoteIcon, text: emoteTxt || '', until: Date.now() + 5000 };
@@ -40038,6 +40435,8 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
   }
 
   window.closeHomeFurnitureModal = function () {
+    _elevBusy = false;
+    cancelAnimationFrame(_elevAnimRaf);
     const m = document.getElementById('modal-home-furn-ui');
     if (m) m.classList.remove('open');
     if (typeof closeModal === 'function') closeModal('modal-home-furn-ui');
@@ -40075,23 +40474,19 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
       const cand = [[0, 1], [1, 0], [-1, 0], [0, -1]];
       for (const [dx, dy] of cand) {
         const nx = _activeFurnItem.x + dx, ny = _activeFurnItem.y + dy;
-        if (z && typeof isSolid === 'function' && !isSolid(nx, ny)) {
-          save.px = nx; save.py = ny; save.dir = 'down'; break;
-        }
+        if (z && typeof isSolid === 'function' && !isSolid(nx, ny)) { save.px = nx; save.py = ny; save.dir = 'down'; break; }
       }
       if (typeof broadcastMyState === 'function') broadcastMyState();
     }
     window.closeHomeFurnitureModal();
   };
 
-  // Interactive Sub-Actions for Furniture Modal
   window.furnActionBed = function (kind) {
+    if (typeof setMyPose === 'function') setMyPose('sleep', true);
     if (kind === 'nap') {
-      if (typeof setMyPose === 'function') setMyPose('sleep', true);
       if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
       _grantSmallHomeXp(5, '🛏️ Đánh một giấc trưa siêu êm trên giường — hồi đầy năng lượng!', '💤', 'Ngủ ngon Zzz');
-    } else if (kind === 'dream') {
-      if (typeof setMyPose === 'function') setMyPose('sleep', true);
+    } else {
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
       _grantSmallHomeXp(5, '🌙 Đang mơ thấy điểm 10 tròn trĩnh buổi bảo vệ đồ án SGU TechZone!', '🌟', 'Mơ đẹp!');
     }
@@ -40100,7 +40495,6 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
   window.furnActionSpa = function (kind) {
     if (typeof setMyPose === 'function') setMyPose('sit', true);
     if (typeof SFX !== 'undefined' && SFX.splash) SFX.splash();
-    else if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
     if (kind === 'lavender') _grantSmallHomeXp(5, '🛁 Ngâm bồn tinh dầu Oải Hương & bong bóng ấm áp cực sảng khoái!', '🫧', 'Spa Oải Hương');
     else _grantSmallHomeXp(3, '♨️ Xả thêm nước ấm & tạo bọt bong bóng đầy bồn tắm!', '🛁', 'Ngâm bồn ấm');
   };
@@ -40109,7 +40503,6 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
     const bar = document.getElementById('furn-cook-status');
     if (bar) bar.innerHTML = `<div style="color:#fef08a;font-weight:900;">🔥 Đang chế biến ${icon} ${dishName}... xèo xèo!</div>`;
     if (typeof SFX !== 'undefined' && SFX.fire) SFX.fire();
-    else if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
     setTimeout(() => {
       if (bar) bar.innerHTML = `<div style="color:#86efac;font-weight:900;">✅ Đã nấu xong ${icon} ${dishName} nóng hổi thơm phức!</div>`;
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
@@ -40118,37 +40511,25 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
   };
 
   const _PIANO_NOTES = [
-    { lbl: 'Đồ', note: 'C4', f: 261.6 },
-    { lbl: 'Rê', note: 'D4', f: 293.7 },
-    { lbl: 'Mi', note: 'E4', f: 329.6 },
-    { lbl: 'Fa', note: 'F4', f: 349.2 },
-    { lbl: 'Sol', note: 'G4', f: 392.0 },
-    { lbl: 'La', note: 'A4', f: 440.0 },
-    { lbl: 'Si', note: 'B4', f: 493.9 },
-    { lbl: 'Đố', note: 'C5', f: 523.3 }
+    { lbl: 'Đồ', note: 'C4', f: 261.6 }, { lbl: 'Rê', note: 'D4', f: 293.7 },
+    { lbl: 'Mi', note: 'E4', f: 329.6 }, { lbl: 'Fa', note: 'F4', f: 349.2 },
+    { lbl: 'Sol', note: 'G4', f: 392.0 }, { lbl: 'La', note: 'A4', f: 440.0 },
+    { lbl: 'Si', note: 'B4', f: 493.9 }, { lbl: 'Đố', note: 'C5', f: 523.3 }
   ];
   window.furnPlayPianoKey = function (idx) {
-    const n = _PIANO_NOTES[idx];
-    if (!n) return;
+    const n = _PIANO_NOTES[idx]; if (!n) return;
     if (typeof tone === 'function') tone(n.f, 0.24, 'triangle', 0.18, 0, 2600);
-    else if (typeof SFX !== 'undefined' && SFX.blip) SFX.blip(n.f);
     const st = document.getElementById('furn-piano-note');
     if (st) st.textContent = `🎵 Đang đánh nốt: ${n.lbl} (${n.note})`;
   };
   window.furnPlayPianoSong = function (songId) {
-    const seqs = {
-      twinkle: [0, 0, 4, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 0],
-      lofi:    [0, 2, 4, 6, 7, 6, 4, 2, 0, 4, 5, 4],
-      autumn:  [4, 5, 4, 2, 0, 2, 4, 7, 5, 4]
-    };
-    const arr = seqs[songId] || seqs.lofi;
-    arr.forEach((ni, i) => {
+    const seqs = { twinkle: [0,0,4,4,5,5,4,3,3,2,2,1,1,0], lofi: [0,2,4,6,7,6,4,2,0,4,5,4], autumn: [4,5,4,2,0,2,4,7,5,4] };
+    (seqs[songId] || seqs.lofi).forEach((ni, i) => {
       const n = _PIANO_NOTES[ni];
       if (n && typeof tone === 'function') tone(n.f, 0.22, 'triangle', 0.14, i * 0.17, 2400);
     });
     _grantSmallHomeXp(4, '🎹 Đang dạo bản nhạc Piano 16-bit vang khắp ngôi nhà!', '🎵', 'Đánh Piano');
   };
-
   window.furnSetLampMode = function (mode) {
     if (!_activeFurnItem) return;
     _activeFurnItem.lightMode = mode;
@@ -40156,7 +40537,6 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
     if (typeof broadcastMyHomeLiveUpdate === 'function') broadcastMyHomeLiveUpdate();
     window.openHomeFurnitureModal(_activeFurnItem);
   };
-
   window.furnSetPcRgb = function (col) {
     if (!_activeFurnItem) return;
     _activeFurnItem.rgbCol = col || '';
@@ -40166,10 +40546,10 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
   };
 
   const _BOOK_PAGES = [
-    { t: '📘 Bí Kíp 1: Cửa Sổ 1P & Nhà Nhiều Tầng', c: 'Nhấn trực tiếp vào bất kỳ <strong>Cửa Sổ 🪟</strong> nào trong nhà để ngắm khu vườn, Vòng Quay SGU Land & Đỉnh Tuyết ở góc nhìn thứ nhất! Xây thêm <strong>Tầng 2, Tầng 3, Tầng 4</strong> tại Sàn BĐS để ngắm toàn cảnh trên mây!' },
-    { t: '🌾 Bí Kíp 2: Nông Trại & Câu Cá Kiếm Xu', c: 'Tưới nước lên ruộng lúa giúp lúa chín nhanh gấp đôi (1 giờ). Ngoài ra đứng trước bất kỳ <strong>hồ nước nào</strong> trên mọi bản đồ đều thả cần câu cá bán cho <em>Lão Ngư Ông Hải</em> kiếm Xu nhanh!' },
-    { t: '🎓 Bí Kíp 3: Ôn Thi Vấn Đáp SGU TechZone', c: 'Chuẩn hóa <strong>3NF</strong>, kiến trúc <strong>3 lớp (UI → Service → Repository)</strong>, <strong>Main–Subform</strong> và tìm kiếm kết hợp <strong>AND/OR</strong> là những câu hỏi trọng tâm buổi bảo vệ Tuần 15!' },
-    { t: '🏋️ Bí Kíp 4: Rèn Luyện & Giải Trí Đa Dạng', c: 'Ghé <strong>Phòng Gym SGU</strong> tập 5 máy thực tế, uống cà phê tại <strong>SGU Cà Phê</strong>, hoặc lên <strong>Đỉnh Tuyết SGU</strong> đua Trượt Tuyết & bay Flappy Hero cùng bạn bè!' }
+    { t: '📘 Bí Kíp 1: Cửa Sổ 1P & Ban Công Nhìn 2 Chiều', c: 'Nhấn vào <strong>Cửa Sổ 🪟</strong> hoặc bước ra <strong>🌿 Ban Công</strong> ở các tầng lầu để ngắm đúng khu vườn pixel thật theo giờ & thời tiết hiện tại — bạn bè ở ngoài sân cũng thấy bạn đứng trên Ban Công!' },
+    { t: '🌾 Bí Kíp 2: Nông Trại 6 Giống & Cây Lớn', c: 'Ghé Sạp Cô Ba mua 6 loại hạt giống ruộng và 4 loại <strong>Cây Lớn</strong> trồng bất kỳ đâu trong vườn để thu hoạch trái mãi mãi!' },
+    { t: '🚘 Bí Kíp 3: Gara & Showroom Xe Hơi / Mô Tô', c: 'Xây <strong>Xưởng Gara</strong> tại Sàn BĐS và tậu Siêu Xe / Mô Tô tại <strong>Showroom Xe SGU</strong> để chạy nhanh tới +55%!' },
+    { t: '🎓 Bí Kíp 4: Ôn Thi Vấn Đáp SGU TechZone', c: 'Chuẩn hóa <strong>3NF</strong>, kiến trúc <strong>3 lớp</strong>, <strong>Main–Subform</strong> và tìm kiếm <strong>AND/OR</strong> là trọng tâm buổi bảo vệ Tuần 15!' }
   ];
   window.furnTurnBookPage = function (delta) {
     _bookshelfPage = (_bookshelfPage + delta + _BOOK_PAGES.length) % _BOOK_PAGES.length;
@@ -40186,12 +40566,9 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
     const own = (typeof isViewingOwnHome === 'function') ? isViewingOwnHome() : false;
     const id = item.itemId;
 
-    // Draw crisp pixel preview
     const pcv = m.querySelector('#furn-ui-preview');
     if (pcv && typeof drawHomeFurniturePixel === 'function') {
-      const g = pcv.getContext('2d');
-      g.clearRect(0, 0, 32, 32);
-      g.imageSmoothingEnabled = false;
+      const g = pcv.getContext('2d'); g.clearRect(0, 0, 32, 32); g.imageSmoothingEnabled = false;
       drawHomeFurniturePixel(g, id, 0, 0, item.rot || 0, Date.now() / 16, item);
     }
 
@@ -40199,16 +40576,51 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
     const subEl = m.querySelector('#furn-ui-sub');
     const bodyEl = m.querySelector('#furn-ui-body');
     const footEl = m.querySelector('#furn-ui-footer');
+    const fLbl = (typeof getHomeFloorLabel === 'function' && item.floor) ? getHomeFloorLabel(item.floor) : '';
     if (titleEl) titleEl.textContent = `${def.icon} ${def.name}`;
-    if (subEl) subEl.textContent = `${def.cat === 'indoor' ? '🛋️ Nội Thất' : '🌳 Ngoại Thất'} • Góc xoay ${(item.rot || 0) * 90}°${item.floor ? (' • Tầng ' + item.floor) : ''}`;
+    if (subEl) subEl.textContent = `${def.cat === 'indoor' ? '🛋️ Nội Thất' : '🌳 Ngoại Thất'} • Xoay ${(item.rot || 0) * 90}°${fLbl ? (' • ' + fLbl) : ''}`;
 
     const btnStyle = 'min-height:46px;padding:7px 12px;touch-action:none;';
     let bodyHtml = '';
 
-    if (id === 'in_bed' || id === 'in_king_bed') {
+    if (id === 'in_elevator') {
+      const curF = (typeof getActiveHomeFloor === 'function') ? getActiveHomeFloor() : 1;
+      const maxF = (typeof getActiveHomeMaxFloors === 'function') ? getActiveHomeMaxFloors() : 1;
+      bodyHtml = `
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;">
+          <canvas id="elev-cabin-cv" width="180" height="132" style="width:180px;height:132px;image-rendering:pixelated;border:3px solid #38bdf8;background:#020617;flex-shrink:0;"></canvas>
+          <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:7px;">
+            <div id="elev-status-txt" style="font-size:0.78rem;color:#bae6fd;font-weight:900;">🛗 Chọn số tầng muốn đi (Đang ở ${getHomeFloorLabel(curF)}):</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+              ${[1, 2, 3, 4].map(fn => {
+                const built = fn <= maxF;
+                const isHere = fn === curF;
+                const lbl = fn === 1 ? '[G] Tầng Trệt' : `[${fn - 1}] Tầng ${fn - 1}`;
+                return built
+                  ? `<button type="button" class="arc-px-btn ${isHere ? 'mint' : 'start'} sm" style="${btnStyle}" onclick="rideHomeElevatorToFloor(${fn})">${isHere ? '● ' : ''}${lbl}</button>`
+                  : `<button type="button" class="arc-px-btn back sm" style="${btnStyle}opacity:0.55;" disabled>🔒 ${lbl}</button>`;
+              }).join('')}
+            </div>
+            ${maxF < 2 ? `<div style="font-size:0.7rem;color:#fde68a;">💡 Xây thêm Tầng 1–3 tại Sàn BĐS để đi thang máy lên lầu!</div>` : ''}
+          </div>
+        </div>
+      `;
+    } else if (id === 'in_escalator') {
+      const curF = (typeof getActiveHomeFloor === 'function') ? getActiveHomeFloor() : 1;
+      const maxF = (typeof getActiveHomeMaxFloors === 'function') ? getActiveHomeMaxFloors() : 1;
+      bodyHtml = `
+        <div style="background:#1e293b;border:2px solid #38bdf8;padding:10px;font-size:0.78rem;color:#e0f2fe;">
+          🎢 <strong>Thang Cuốn Tự Động SGU</strong> đang vận hành êm ái! Đang ở: <strong style="color:#fef08a;">${getHomeFloorLabel(curF)}</strong> (Tổng ${maxF} tầng).
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="arc-px-btn ${curF < maxF ? 'start' : 'back'} sm" style="${btnStyle}" onclick="rideHomeEscalatorDir('up')">▲ Đi Lên ${curF < maxF ? getHomeFloorLabel(curF + 1) : '(Đỉnh)'}</button>
+          <button type="button" class="arc-px-btn ${curF > 1 ? 'lb' : 'back'} sm" style="${btnStyle}" onclick="rideHomeEscalatorDir('down')">▼ Đi Xuống ${curF > 1 ? getHomeFloorLabel(curF - 1) : '(Trệt)'}</button>
+        </div>
+      `;
+    } else if (id === 'in_bed' || id === 'in_king_bed') {
       bodyHtml = `
         <div style="background:#1e1b4b;border:2px solid #8b5cf6;padding:10px;font-size:0.78rem;color:#e9d5ff;line-height:1.45;">
-          🛏️ Bạn đang nằm êm ái trên <strong>${def.name}</strong> (hiệu ứng ngủ <code>Zzz</code> đang bật)! Chọn hành động nghỉ ngơi hoặc đứng dậy bất cứ lúc nào:
+          🛏️ Bạn đang nằm êm ái trên <strong>${def.name}</strong> (hiệu ứng ngủ <code>Zzz</code> đang bật)!
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <button type="button" class="arc-px-btn purple sm" style="${btnStyle}" onclick="furnActionBed('nap')">💤 Ngủ Trưa (+5 XP)</button>
@@ -40258,9 +40670,7 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
           🎹 Chạm phím đàn bên dưới để chơi nhạc 16-bit trực tiếp!
         </div>
         <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px;">
-          ${_PIANO_NOTES.map((n, i) => `
-            <button type="button" style="min-height:66px;background:#f8fafc;color:#0f172a;border:2px solid #334155;border-radius:4px;font-weight:900;font-size:0.74rem;cursor:pointer;touch-action:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:6px;" onpointerdown="furnPlayPianoKey(${i})">${n.lbl}</button>
-          `).join('')}
+          ${_PIANO_NOTES.map((n, i) => `<button type="button" style="min-height:66px;background:#f8fafc;color:#0f172a;border:2px solid #334155;border-radius:4px;font-weight:900;font-size:0.74rem;cursor:pointer;touch-action:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:6px;" onpointerdown="furnPlayPianoKey(${i})">${n.lbl}</button>`).join('')}
         </div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
           <button type="button" class="arc-px-btn mint sm" style="${btnStyle}" onclick="furnPlayPianoSong('twinkle')">⭐ Twinkle</button>
@@ -40271,7 +40681,7 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
     } else if (id === 'in_pc' || id === 'in_arcade_rig') {
       bodyHtml = `
         <div style="background:#0f172a;border:2px solid #38bdf8;padding:10px;font-size:0.78rem;color:#bae6fd;">
-          💻 <strong>${def.name}</strong> đang sáng đèn RGB! Ngồi gõ code ôn bài, đổi màu LED hoặc chơi mini Arcade:
+          💻 <strong>${def.name}</strong> đang sáng đèn RGB! Ngồi gõ code ôn bài hoặc đổi màu LED:
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <button type="button" class="arc-px-btn start sm" style="${btnStyle}" onclick="if(typeof setMyPose==='function')setMyPose('coding',true);if(typeof SFX!=='undefined'&&SFX.learn)SFX.learn();_furnGrantProxy(5,'💻 Ngồi code dự án SGU TechZone HRM cực mượt!','💻','Đang Code!')">💻 Ngồi Code (+5 XP)</button>
@@ -40286,14 +40696,12 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
       `;
     } else if (id === 'in_fridge') {
       bodyHtml = `
-        <div style="background:#0f172a;border:2px solid #7dd3fc;padding:10px;font-size:0.78rem;color:#e0f2fe;">
-          🧊 Mở cánh cửa Tủ Lạnh Mini mát rượi! Chọn đồ uống / món ăn vặt miễn phí:
-        </div>
+        <div style="background:#0f172a;border:2px solid #7dd3fc;padding:10px;font-size:0.78rem;color:#e0f2fe;">🧊 Mở Tủ Lạnh Mini mát rượi! Chọn đồ uống / món ăn vặt:</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <button type="button" class="arc-px-btn start sm" style="${btnStyle}" onclick="if(typeof setMyPose==='function')setMyPose('sip',true);if(typeof SFX!=='undefined'&&SFX.coin)SFX.coin();_furnGrantProxy(3,'🧋 Uống Trà Sữa Trân Châu mát lạnh tại nhà!','🧋','Trà Sữa!')">🧋 Trà Sữa</button>
           <button type="button" class="arc-px-btn lb sm" style="${btnStyle}" onclick="if(typeof setMyPose==='function')setMyPose('sip',true);if(typeof SFX!=='undefined'&&SFX.coin)SFX.coin();_furnGrantProxy(3,'🍊 Uống Nước Cam Ép bổ sung Vitamin C!','🍊','Cam Ép!')">🍊 Nước Cam</button>
-          <button type="button" class="arc-px-btn coral sm" style="${btnStyle}" onclick="if(typeof SFX!=='undefined'&&SFX.coin)SFX.coin();_furnGrantProxy(3,'🍓 Ăn Kem Dâu mát lạnh tan chảy!','🍓','Kem Dâu!')">🍓 Kem Dâu</button>
-          <button type="button" class="arc-px-btn mint sm" style="${btnStyle}" onclick="if(typeof SFX!=='undefined'&&SFX.coin)SFX.coin();_furnGrantProxy(3,'🍮 Thưởng thức Bánh Flan béo ngậy!','🍮','Bánh Flan!')">🍮 Bánh Flan</button>
+          <button type="button" class="arc-px-btn coral sm" style="${btnStyle}" onclick="if(typeof setMyPose==='function')setMyPose('sip',true);if(typeof SFX!=='undefined'&&SFX.coin)SFX.coin();_furnGrantProxy(3,'🍓 Ăn Kem Dâu mát lạnh tan chảy!','🍓','Kem Dâu!')">🍓 Kem Dâu</button>
+          <button type="button" class="arc-px-btn mint sm" style="${btnStyle}" onclick="if(typeof setMyPose==='function')setMyPose('sip',true);if(typeof SFX!=='undefined'&&SFX.coin)SFX.coin();_furnGrantProxy(3,'🍮 Thưởng thức Bánh Flan béo ngậy!','🍮','Bánh Flan!')">🍮 Bánh Flan</button>
         </div>
       `;
     } else if (id === 'in_bookshelf') {
@@ -40310,9 +40718,7 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
       `;
     } else if (id === 'in_sofa' || id === 'in_chair' || id === 'out_bench' || id === 'out_picnic') {
       bodyHtml = `
-        <div style="background:#1e293b;border:2px solid #4ade80;padding:10px;font-size:0.78rem;color:#dcfce7;">
-          ${def.icon} Bạn đang ngồi thư giãn trên <strong>${def.name}</strong>! Chọn tư thế chill:
-        </div>
+        <div style="background:#1e293b;border:2px solid #4ade80;padding:10px;font-size:0.78rem;color:#dcfce7;">${def.icon} Bạn đang ngồi thư giãn trên <strong>${def.name}</strong>!</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <button type="button" class="arc-px-btn mint sm" style="${btnStyle}" onclick="if(typeof setMyPose==='function')setMyPose('sit',true);closeHomeFurnitureModal()">😌 Ngồi Chill</button>
           <button type="button" class="arc-px-btn lb sm" style="${btnStyle}" onclick="if(typeof setMyPose==='function')setMyPose('sip',true);_furnGrantProxy(3,'☕ Ngồi nhâm nhi ly trà ấm cực thư thái!','☕','Uống Trà')">☕ Ngồi Uống Trà</button>
@@ -40323,20 +40729,16 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
     } else if (id === 'out_pond' || id === 'out_fountain') {
       const isKoi = id === 'out_pond';
       bodyHtml = `
-        <div style="background:#0c4a6e;border:2px solid #38bdf8;padding:10px;font-size:0.78rem;color:#e0f2fe;">
-          ${isKoi ? '🐟 Đàn cá Koi cam vàng đang bơi lội tung tăng trong hồ nhà bạn!' : '⛲ Tiếng nước phun róc rách mang lại không khí mát lành cho khu vườn!'}
-        </div>
+        <div style="background:#0c4a6e;border:2px solid #38bdf8;padding:10px;font-size:0.78rem;color:#e0f2fe;">${isKoi ? '🐟 Đàn cá Koi cam vàng đang bơi tung tăng!' : '⛲ Đài phun nước róc rách mát lành!'}</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button type="button" class="arc-px-btn start sm" style="${btnStyle}" onclick="if(typeof SFX!=='undefined'&&SFX.splash)SFX.splash();_furnGrantProxy(5,'${isKoi ? '🐟 Đã rắc thức ăn cho đàn cá Koi bơi đến ăn!' : '🪙 Đã tung đồng xu xuống Đài Phun Nước ước nguyện!'}','${isKoi ? '🐟' : '✨'}','${isKoi ? 'Cho cá ăn' : 'Ước nguyện!'}')">${isKoi ? '🐟 Cho Cá Ăn (+5 XP)' : '🪙 Tung Xu Ước (+5 XP)'}</button>
-          ${isKoi ? `<button type="button" class="arc-px-btn lb sm" style="${btnStyle}" onclick="closeHomeFurnitureModal();if(typeof startUniversalFishing==='function')startUniversalFishing()">🎣 Thả Cần Câu Cá!</button>` : `<button type="button" class="arc-px-btn lb sm" style="${btnStyle}" onclick="if(typeof SFX!=='undefined'&&SFX.splash)SFX.splash();closeHomeFurnitureModal()">💦 Hứng Nước Mát</button>`}
+          <button type="button" class="arc-px-btn start sm" style="${btnStyle}" onclick="if(typeof SFX!=='undefined'&&SFX.splash)SFX.splash();_furnGrantProxy(5,'${isKoi ? '🐟 Đã rắc thức ăn cho đàn cá Koi!' : '🪙 Đã tung xu ước nguyện!'}','${isKoi ? '🐟' : '✨'}','${isKoi ? 'Cho cá ăn' : 'Ước nguyện!'}')">${isKoi ? '🐟 Cho Cá Ăn (+5 XP)' : '🪙 Tung Xu (+5 XP)'}</button>
+          ${isKoi ? `<button type="button" class="arc-px-btn lb sm" style="${btnStyle}" onclick="closeHomeFurnitureModal();if(typeof startUniversalFishing==='function')startUniversalFishing()">🎣 Thả Cần Câu Cá!</button>` : `<button type="button" class="arc-px-btn lb sm" style="${btnStyle}" onclick="if(typeof SFX!=='undefined'&&SFX.splash)SFX.splash();closeHomeFurnitureModal()">💦 Hứng Nước</button>`}
         </div>
       `;
     } else if (id === 'in_lamp' || id === 'out_lamp') {
       const lm = item.lightMode || 'warm';
       bodyHtml = `
-        <div style="background:#1e293b;border:2px solid #facc15;padding:10px;font-size:0.78rem;color:#fef3c7;">
-          💡 Điều khiển ánh sáng cho <strong>${def.name}</strong> (đổi màu trực tiếp trên bản đồ!):
-        </div>
+        <div style="background:#1e293b;border:2px solid #facc15;padding:10px;font-size:0.78rem;color:#fef3c7;">💡 Đổi màu ánh sáng cho <strong>${def.name}</strong>:</div>
         <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;">
           <button type="button" class="arc-px-btn ${lm === 'warm' ? 'start' : 'back'} sm" style="${btnStyle}" onclick="furnSetLampMode('warm')">🟡 Vàng</button>
           <button type="button" class="arc-px-btn ${lm === 'white' ? 'start' : 'back'} sm" style="${btnStyle}" onclick="furnSetLampMode('white')">⚪ Trắng</button>
@@ -40347,37 +40749,33 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
       `;
     } else if (id === 'in_plant' || id === 'out_sakura' || id === 'out_bonsai' || id === 'out_flower') {
       bodyHtml = `
-        <div style="background:#14532d;border:2px solid #4ade80;padding:10px;font-size:0.78rem;color:#dcfce7;">
-          ${def.icon} <strong>${def.name}</strong> đang xanh tốt tươi tắn! Chăm sóc cây mỗi ngày cho khu vườn rực rỡ:
-        </div>
+        <div style="background:#14532d;border:2px solid #4ade80;padding:10px;font-size:0.78rem;color:#dcfce7;">${def.icon} <strong>${def.name}</strong> đang xanh tốt tươi tắn!</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button type="button" class="arc-px-btn lb sm" style="${btnStyle}" onclick="if(typeof SFX!=='undefined'&&SFX.splash)SFX.splash();_furnGrantProxy(3,'💧 Đã tưới nước chăm sóc ${def.name} xanh mướt!','💧','Tưới cây!')">💧 Tưới Nước (+3 XP)</button>
-          <button type="button" class="arc-px-btn purple sm" style="${btnStyle}" onclick="if(typeof SFX!=='undefined'&&SFX.learn)SFX.learn();_furnGrantProxy(2,'🌸 Ngắm hoa lá tỏa hương thơm mát cực dễ chịu!','🌸','Ngắm hoa!')">🌸 Ngắm Hoa Lá</button>
+          <button type="button" class="arc-px-btn lb sm" style="${btnStyle}" onclick="if(typeof SFX!=='undefined'&&SFX.splash)SFX.splash();_furnGrantProxy(3,'💧 Đã tưới nước chăm sóc ${def.name}!','💧','Tưới cây!')">💧 Tưới Nước (+3 XP)</button>
+          <button type="button" class="arc-px-btn purple sm" style="${btnStyle}" onclick="if(typeof SFX!=='undefined'&&SFX.learn)SFX.learn();_furnGrantProxy(2,'🌸 Ngắm hoa lá tỏa hương!','🌸','Ngắm hoa!')">🌸 Ngắm Hoa Lá</button>
         </div>
       `;
     } else if (id === 'out_mailbox') {
       bodyHtml = `
-        <div style="background:#1e293b;border:2px solid #f43f5e;padding:10px;font-size:0.78rem;color:#ffe4e6;">
-          📮 <strong>Hộp Thư Trước Cổng</strong> — Xem danh sách bạn bè & mời mọi người đến thăm nhà của bạn!
-        </div>
+        <div style="background:#1e293b;border:2px solid #f43f5e;padding:10px;font-size:0.78rem;color:#ffe4e6;">📮 <strong>Hộp Thư Trước Cổng</strong> — Xem danh sách bạn bè &amp; mời đến thăm nhà!</div>
         <button type="button" class="arc-px-btn start sm" style="${btnStyle}" onclick="closeHomeFurnitureModal();if(typeof openFriendsModal==='function')openFriendsModal()">👥 Mở Danh Sách Bạn Bè &amp; Thăm Nhà</button>
       `;
     } else {
-      // Universal Interactive UI for Tables, Rugs, Fences, Stone Paths & ANY future item!
       bodyHtml = `
-        <div style="background:#1e293b;border:2px solid #64748b;padding:10px;font-size:0.78rem;color:#e2e8f0;line-height:1.45;">
-          ${def.icon} <strong>${def.name}</strong> — ${def.desc}
-        </div>
+        <div style="background:#1e293b;border:2px solid #64748b;padding:10px;font-size:0.78rem;color:#e2e8f0;line-height:1.45;">${def.icon} <strong>${def.name}</strong> — ${def.desc}</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button type="button" class="arc-px-btn mint sm" style="${btnStyle}" onclick="if(typeof SFX!=='undefined'&&SFX.coin)SFX.coin();_furnGrantProxy(2,'✨ Đã chỉnh sửa & lau dọn ${def.name} sạch bóng!','✨','Gọn gàng!')">✨ Lau Dọn &amp; Chăm Chút</button>
-          <button type="button" class="arc-px-btn lb sm" style="${btnStyle}" onclick="furnUiRotateActive()">🔄 Xoay Hướng 90°</button>
+          <button type="button" class="arc-px-btn mint sm" style="${btnStyle}" onclick="if(typeof SFX!=='undefined'&&SFX.coin)SFX.coin();_furnGrantProxy(2,'✨ Đã lau dọn ${def.name} sạch bóng!','✨','Gọn gàng!')">✨ Lau Dọn</button>
+          <button type="button" class="arc-px-btn lb sm" style="${btnStyle}" onclick="furnUiRotateActive()">🔄 Xoay 90°</button>
         </div>
       `;
     }
 
     bodyEl.innerHTML = bodyHtml;
+    if (id === 'in_elevator') {
+      const curF = (typeof getActiveHomeFloor === 'function') ? getActiveHomeFloor() : 1;
+      _drawElevatorCabinCanvas(1, curF, 1, 0);
+    }
 
-    // Universal Move / Rotate / Store bar for Home Owner!
     if (own) {
       footEl.innerHTML = `
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -43074,81 +43472,42 @@ function _renderSnowCableFpvFrame(cc, u, tickNow) {
   ctx.imageSmoothingEnabled = false;
 
   if (typeof keysHeld !== 'undefined') {
-    if (keysHeld.ArrowLeft || keysHeld.KeyA) cc.targetYaw = Math.max(-1.0, cc.targetYaw - 0.025);
-    if (keysHeld.ArrowRight || keysHeld.KeyD) cc.targetYaw = Math.min(1.0, cc.targetYaw + 0.025);
+    if (keysHeld.ArrowLeft || keysHeld.KeyA) cc.targetYaw = Math.max(-1.15, cc.targetYaw - 0.025);
+    if (keysHeld.ArrowRight || keysHeld.KeyD) cc.targetYaw = Math.min(1.15, cc.targetYaw + 0.025);
   }
   cc.yaw += (cc.targetYaw - cc.yaw) * 0.12;
   cc.pitch += (cc.targetPitch - cc.pitch) * 0.12;
 
-  const sway = Math.sin(tickNow * 0.065) * 0.028;
+  const sway = Math.sin(tickNow * 0.065) * 0.026;
   const altM = Math.round(1420 - u * 940);
-  const horizonY = Math.round(H * (0.34 + u * 0.18) - cc.pitch * 130);
-  const panX = Math.round(-cc.yaw * 280);
+  const horizonY = Math.round(H * (0.34 + u * 0.12) - cc.pitch * 130);
+  const panX = Math.round(-cc.yaw * 260);
+  const z86 = (typeof getZones === 'function') ? getZones().find(zn => zn && zn.id === 86) : null;
+  let atm = null;
 
   ctx.save();
   ctx.translate(W / 2, H / 2);
   ctx.rotate(sway);
   ctx.translate(-W / 2, -H / 2);
 
-  // Alpine Dusk / Aurora Sky
-  const sg = ctx.createLinearGradient(0, 0, 0, H);
-  sg.addColorStop(0, '#0f172a');
-  sg.addColorStop(0.35, '#1e3a8a');
-  sg.addColorStop(0.65, '#38bdf8');
-  sg.addColorStop(1, '#e0f2fe');
-  ctx.fillStyle = sg;
-  ctx.fillRect(-30, -30, W + 60, H + 60);
-
-  // Shimmering Aurora Borealis across northern snow sky!
-  for (let ax = -20; ax < W + 20; ax += 14) {
-    const wy = Math.sin(ax * 0.022 + tickNow * 0.035) * 16;
-    ctx.fillStyle = (ax % 28 === 0) ? 'rgba(52,211,153,0.22)' : 'rgba(56,189,248,0.18)';
-    ctx.fillRect(ax, 24 + wy, 14, 46);
-  }
-
-  // Distant Snow Mountain Peaks (scale & rise as you descend!)
-  const drawPeak = (mx, mw, mh, col, cap) => {
-    ctx.fillStyle = col;
-    ctx.beginPath(); ctx.moveTo(mx - mw / 2, horizonY + 12); ctx.lineTo(mx, horizonY - mh); ctx.lineTo(mx + mw / 2, horizonY + 12); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = cap;
-    ctx.beginPath(); ctx.moveTo(mx - mw * 0.24, horizonY - mh * 0.55); ctx.lineTo(mx, horizonY - mh); ctx.lineTo(mx + mw * 0.24, horizonY - mh * 0.55); ctx.closePath(); ctx.fill();
-  };
-  drawPeak(110 + panX * 0.45, 220, 92 + u * 22, '#334155', '#f8fafc');
-  drawPeak(290 + panX * 0.50, 260, 120 + u * 26, '#1e293b', '#e0f2fe');
-  drawPeak(520 + panX * 0.48, 230, 96 + u * 18, '#334155', '#f8fafc');
-
-  // Steep Perspective Snow Valley Below (scrolls smoothly with u!)
-  for (let y = Math.max(0, horizonY); y < H + 20; y += 4) {
-    const d = (y - horizonY + 1) / Math.max(1, H - horizonY);
-    const band = Math.floor(Math.pow(d, 0.6) * 14 + u * 16) % 2;
-    ctx.fillStyle = band === 0 ? '#e0f2fe' : '#bae6fd';
-    ctx.fillRect(-30, y, W + 60, 4);
-  }
-
-  // Passing Pine Trees & Shimmering Ice Skating Lake below in perspective!
-  for (let i = 0; i < 16; i++) {
-    const z = ((i * 0.17 + u * 2.2) % 1);
-    const py = horizonY + 18 + z * z * (H - horizonY + 10);
-    const side = (i % 2 === 0 ? -1 : 1) * (55 + (i % 4) * 48);
-    const px = W / 2 + side * (0.4 + z * 1.35) + panX * (0.6 + z * 0.6);
-    const sc = 0.45 + z * 1.4;
-    ctx.fillStyle = '#0f766e';
-    ctx.beginPath(); ctx.moveTo(px, py - 26 * sc); ctx.lineTo(px - 14 * sc, py); ctx.lineTo(px + 14 * sc, py); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#f8fafc';
-    ctx.beginPath(); ctx.moveTo(px, py - 26 * sc); ctx.lineTo(px - 6 * sc, py - 14 * sc); ctx.lineTo(px + 6 * sc, py - 14 * sc); ctx.closePath(); ctx.fill();
-  }
-  // Distant Ice Skating Lake glowing on the left valley!
-  const lkX = W * 0.25 + panX * 0.8, lkY = horizonY + 56 + u * 26;
-  ctx.fillStyle = '#7dd3fc';
-  ctx.beginPath(); ctx.ellipse(lkX, lkY, 58, 18, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
-
-  // Falling Snowflakes streaking past the glass!
-  ctx.fillStyle = 'rgba(255,255,255,0.85)';
-  for (let fi = 0; fi < 40; fi++) {
-    const fx = ((fi * 73 + tickNow * (1.2 + (fi % 3) * 0.5)) % W);
-    const fy = ((fi * 41 + tickNow * (1.8 + (fi % 4) * 0.4)) % H);
-    ctx.fillRect(fx, fy, 2 + (fi % 2), 2 + (fi % 2));
+  if (z86 && typeof window.renderZoneMode7PixelPanorama === 'function') {
+    // TRUE PIXEL-ORIGINAL SNES MODE-7 OF REAL SNOW PEAK (ZONE 86) + LIVE DAY/NIGHT & WEATHER SYNC!
+    const cam = {
+      x: 28.4 + (39.8 - 28.4) * u,
+      y: 5.6 + (23.8 - 5.6) * u,
+      z: 5.2 - u * 2.8,
+      yaw: Math.PI * 0.82 + cc.yaw,
+      zoom: 1.0
+    };
+    atm = window.renderZoneMode7PixelPanorama(ctx, W, H, z86, cam, horizonY, tickNow, { ambianceOverride: 'live' });
+  } else {
+    // Fallback Alpine Sky if Mode-7 helper unavailable
+    const sg = ctx.createLinearGradient(0, 0, 0, H);
+    sg.addColorStop(0, '#0f172a');
+    sg.addColorStop(0.45, '#1e3a8a');
+    sg.addColorStop(1, '#e0f2fe');
+    ctx.fillStyle = sg;
+    ctx.fillRect(-30, -30, W + 60, H + 60);
   }
 
   // Steel Cable & Hanger Rod Overhead
@@ -43173,11 +43532,14 @@ function _renderSnowCableFpvFrame(cc, u, tickNow) {
   ctx.fillRect(Math.round(W * 0.28), 22, 6, H - 66);
   ctx.fillRect(Math.round(W * 0.72), 22, 6, H - 66);
 
-  // Live Elevation & Progress Bar inside Cabin Dashboard!
-  const phaseTxt = cc.t < 0.46 ? '⬇️ ĐANG XUỐNG THUNG LŨNG' : (cc.t <= 0.54 ? '✨ ĐIỂM NGẮM CẢNH ĐÁY THUNG LŨNG' : '⬆️ ĐANG LÊN LẠI ĐỈNH TUYẾT');
-  ctx.fillStyle = '#0f172a'; ctx.fillRect(W / 2 - 175, H - 36, 350, 26);
-  ctx.fillStyle = '#fef08a'; ctx.font = 'bold 11px Consolas'; ctx.textAlign = 'center';
-  ctx.fillText(`🏔️ ${altM}m • ${phaseTxt} (${Math.round(cc.t * 100)}%)`, W / 2, H - 19);
+  // Live Elevation, Time & Weather Sync Dashboard inside Cabin!
+  const phaseTxt = cc.t < 0.46 ? '⬇️ XUỐNG THUNG LŨNG' : (cc.t <= 0.54 ? '✨ ĐÁY THUNG LŨNG' : '⬆️ LÊN LẠI ĐỈNH');
+  const wxLabel = atm
+    ? `${(atm.dn && atm.dn.icon) || '❄️'} ${(atm.dn && atm.dn.phase) || 'Tuyết'} • ${atm.isStorm ? '⛈️ Bão' : (atm.isRain ? '🌧️ Mưa' : (atm.isSnow ? '❄️ Tuyết' : '🌤️ Quang'))}`
+    : '❄️ Đỉnh Tuyết SGU';
+  ctx.fillStyle = '#0f172a'; ctx.fillRect(W / 2 - 225, H - 36, 450, 26);
+  ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px Consolas'; ctx.textAlign = 'center';
+  ctx.fillText(`🏔️ ${altM}m • ${phaseTxt} (${Math.round(cc.t * 100)}%) • ${wxLabel}`, W / 2, H - 19);
 }
 
 // Floating Activity Controls Bar for Ice Skating & Cable Car (PC + Mobile >= 46px!)
