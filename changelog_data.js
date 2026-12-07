@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.22.1';
+  const APP_VERSION = '0.23.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.23.0',
+      date: '07/12/2026',
+      title: '🌱 6 Loại Hạt Giống Nông Sản • 🌳 Trồng Cây Lớn Khắp Vườn • 🚘 Mua Xưởng Gara Xe Cho Nhà • 🏎️ Showroom Xe Hơi, Mô Tô, Xe Máy & Xe Đạp SGU!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: '6 HẠT GIỐNG MỚI', text: '🌱 Nâng cấp **Sạp Nông Sản Cô Ba** với **6 loại hạt giống ruộng** (*🌾 Lúa Vàng, 🌽 Bắp Ngọt, 🌻 Hoa Hướng Dương, 🍓 Dâu Tây, 🍉 Dưa Hấu Khổng Lồ, 🎃 Bí Ngô Hoàng Kim*) — chọn hạt giống ngay trên thanh dock `[🌱 Gieo Hạt]` & bán toàn bộ nông sản 1 chạm!' },
+        { tag: 'TRỒNG CÂY LỚN', text: '🌳 Mở bán **4 loại Hạt Giống Cây Lớn** (*🍎 Cây Táo Đỏ, 🥭 Cây Xoài Cát, 🌸 Cây Anh Đào Cổ Thụ, ✨ Cây Hoàng Kim*) **trồng được ở BẤT KỲ ô cỏ trống nào trong vườn**! Cây lớn thành tán rộng rực trái, bấm vào mở **UI Cây Lớn** để tưới nước x2 tốc độ & thu hoạch trái lặp lại mãi mãi!' },
+        { tag: 'XƯỞNG GARA XE', text: '🚘 Thêm tab **🚘 Xưởng Gara** tại **Sàn Bất Động Sản** (*Thầu Xây Dựng Phát*): xây **Xưởng Gara Gia Đình (3 xe — 280 Xu)** hoặc **Siêu Gara Showroom VIP (6 xe — 560 Xu)** ngay cạnh nhà ngoài Khu Vườn — có cửa cuốn đóng/mở, trưng bày xe đậu & UI Rửa Xe (+XP)!' },
+        { tag: 'SHOWROOM XE SGU', text: '🏎️ Nâng cấp **Tiệm Phương Tiện (`Zone 96`)** thành **Showroom Xe Kính `22×14` siêu rộng** trưng bày **11 phương tiện** phân theo danh mục: **🚗 Ô Tô Sedan**, **🏎️ Siêu Xe SGU GT (+55% tốc độ)**, **🏍️ Mô Tô PKL & Cyber Neon**, **🛵 Xe Tay Ga Vespa & Xe Gắn Máy**, **🚴 Xe Đạp Thể Thao Carbon**!' }
+      ]
+    },
     {
       version: '0.22.1',
       date: '07/12/2026',
       title: '🐾 Nhà Cho Pet Thực Tế: Trống Khi Chưa Mua Pet • Cho Pet Nghỉ Ở Nhà (Tự Về Nhà Khi Cất Trong Túi Đồ) Hoặc Đi Theo Chủ!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'NHÀ PET THẬT', text: '🐶 **Nhà Cho Pet ngoài vườn (và khi nhìn từ Cửa Sổ 1P)** nay sẽ **trống hoàn toàn** nếu bạn chưa nhận nuôi Pet ở Pet Shop — không còn hiện thú ảo mặc định!' },
         { tag: 'NGHỈ Ở NHÀ / THEO CHỦ', text: '🏡🚶 Khi đã mua Pet (*Mèo Trắng, Mèo Đen, Cún Sữa, Milo, Chim Vàng Anh*), bạn có thể bấm **🏡 Cất Về Nhà Nghỉ** ngay trong **🎒 Túi Đồ** (hoặc mở **UI Quản Lý Nhà Cho Pet** khi nhấn vào Nhà Pet) để **chính bé Pet thật của bạn tự về chơi & ngủ `Zzz` trước Nhà Pet**, hoặc gọi **🚶 Đi Theo Chủ** bất kỳ lúc nào!' }
