@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.21.0';
+  const APP_VERSION = '0.22.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.22.0',
+      date: '07/12/2026',
+      title: '🚡 Đi Cáp Treo 1P (Đợi Bạn Bè) • ⛸️ Khu Trượt Băng Tự Do • 🏔️ Đỉnh Tuyết Lồi Lõm • 🪽 Tách Riêng Tháp Flappy • 🪙 Fix Cộng/Trừ Xu Toàn Game & Tự Tele Cổng Tuyết!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'FIX VÍ XU', text: '🪙 **Sửa triệt để lỗi cộng/trừ Xu**: khắc phục triệt để việc đồng bộ Cloud ghi đè ví Xu cũ — giờ chơi **tất cả các game ở Đỉnh Tuyết, SGU Land, Gym, Câu Cá** đều **cộng Xu ngay & lưu vĩnh viễn**, và **mọi giao dịch mua đồ / nâng cấp nhà / xây tầng / mua cần câu / trò chơi công viên** đều **trừ đúng Xu**!' },
+        { tag: 'CÁP TREO 1P', text: '🚡 **Đi Cáp Treo Đỉnh Tuyết thật sự** (tách riêng khỏi Flappy Hero): vào **Phòng Chờ Cáp Treo** đợi bạn bè online lên chung cabin (hoặc bấm **🚀 Khởi Hành Ngay**), chuyển linh hoạt giữa **3P trên bản đồ** và **👁️ Góc Nhìn Thứ Nhất (1P)** trong cabin kính xoay 360° ngắm núi tuyết & cực quang (+25 XP • +20 Xu)!' },
+        { tag: 'TRƯỢT BĂNG', text: '⛸️ Khai trương **Khu Vực Trượt Băng Tự Do** (cơ chế lướt mượt như Đạp Vịt!) ngay tại hồ băng lõm phía Tây Đỉnh Tuyết: tự do lướt có quán tính, để lại vệt lưỡi trượt lấp lánh, bấm `Space` **🌀 Xoay Nghệ Thuật 360°** lập combo & bấm `[Q]` tháo giày nhận **+XP & +Xu**!' },
+        { tag: 'ĐỊA HÌNH & CỔNG', text: '🏔️ Thiết kế lại **Đỉnh Tuyết SGU (`42×32`) địa hình cao thấp lồi lõm tự nhiên** (3 đỉnh đồi riêng cho *Trượt Tuyết, Tháp Flappy Hero tách riêng, Ga Cáp Treo*, ụ tuyết lồi & thung lũng trũng) + **Fix cổng Nam về TP SGU tự động dịch chuyển ngay** khi đi bộ xuống không cần bấm `Space`!' }
+      ]
+    },
     {
       version: '0.21.0',
       date: '07/12/2026',
       title: '🪟 Nhấn Cửa Sổ Ngắm Cảnh Góc Nhìn Thứ Nhất (1P) • 🏢 Xây Thêm Tầng Biệt Thự (Lầu 2–4) • 🛏️ Ngủ Giường Phòng Ngủ • ✋ Di Chuyển Nội Thất Mọi Phòng & UI Cho MỌI Vật Dụng!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CỬA SỔ 1P', text: '🪟 Đứng trong nhà nhấn trực tiếp vào **BẤT KỲ CỬA SỔ NÀO** sẽ chuyển sang **Góc Nhìn Thứ Nhất Full-Screen (1P)** ngắm khu vườn thật (*ruộng lúa, ngoại thất, nhà Pet*), **TP SGU**, **Vòng Quay SGU Land** & **Đỉnh Tuyết SGU** với khung cửa sổ theo cấp nhà & độ cao thay đổi theo từng tầng — kéo/vuốt xoay góc nhìn, đổi *Sáng/Hoàng Hôn/Đêm Sao/Hoa Đào*, khép rèm & zoom ống nhòm!' },
         { tag: 'XÂY THÊM TẦNG', text: '🏢 Mở tab **🏢 Xây Tầng** tại **Sàn Bất Động Sản** (*Thầu Xây Dựng Phát*): mua xây thêm **Tầng 2, Tầng 3 & Tầng 4 (Sky Penthouse)** cho Nhà Phố / Biệt Thự / Dinh Thự — đi **Cầu Thang Lên/Xuống thật** trong nhà, mỗi tầng đặt nội thất riêng & ngoại thất nhà ngoài vườn cũng mọc thêm tầng kính!' },
