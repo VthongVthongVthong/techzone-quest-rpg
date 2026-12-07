@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.16.9-mxdck36q" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.16.9-mxdck36q" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.16.9-mxdck36q" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.16.9-mxdck36q" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.16.9-mxdck36q" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.16.9-mxdck36q" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.16.9-mxdck36q" />
+  <link rel="manifest" href="./manifest.json?v=0.17.0-mxdcy9fo" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.0-mxdcy9fo" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.0-mxdcy9fo" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.0-mxdcy9fo" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.0-mxdcy9fo" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.0-mxdcy9fo" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.0-mxdcy9fo" />
   <script>
-    window.APP_BUILD_ID = "0.16.9-mxdck36q";
+    window.APP_BUILD_ID = "0.17.0-mxdcy9fo";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2068,6 +2068,142 @@
       #modal-settings .px-set-btn { font-size: 0.72rem; min-height: 34px; padding: 5px 6px; }
       .px-set-banner h2 { font-size: 0.88rem; }
     }
+
+    /* ==================== 16-BIT PIXEL DAILY QUESTS, TITLES & 7-DAY CHECK-IN ==================== */
+    #modal-daily-titles .px-set-shell,
+    #modal-checkin-7d .px-set-shell {
+      max-width: 680px;
+      max-height: 91vh;
+      overflow-y: auto;
+      padding: 10px 12px 12px;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 4px),
+        linear-gradient(180deg, #0f172a 0%, #131c31 100%);
+      border: 4px solid #020617;
+      border-radius: 6px;
+      box-shadow: 0 8px 0 #020617, inset 0 0 0 3px #facc15, inset 0 0 0 5px #020617;
+      color: #e2e8f0;
+    }
+    #modal-daily-titles .px-set-btn,
+    #modal-checkin-7d .px-set-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      width: 100%; min-height: 34px; padding: 6px 10px;
+      font-family: inherit; font-size: 0.76rem; font-weight: 900; text-decoration: none;
+      border: 2.5px solid #020617; border-radius: 3px; cursor: pointer;
+      box-shadow: 0 3px 0 #020617, inset 0 2px 0 rgba(255,255,255,0.34), inset 0 -2px 0 rgba(0,0,0,0.22);
+      transition: transform 0.06s, filter 0.1s; color: #0f172a; background: #e2e8f0;
+    }
+    #modal-daily-titles .px-set-btn:active,
+    #modal-checkin-7d .px-set-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #020617; }
+    #modal-daily-titles .px-set-btn.px-mint, #modal-checkin-7d .px-set-btn.px-mint { background: #4ade80; color: #052e16; }
+    #modal-daily-titles .px-set-btn.px-coral, #modal-checkin-7d .px-set-btn.px-coral { background: #fb7185; color: #17152e; }
+    #modal-daily-titles .px-set-btn.px-close, #modal-checkin-7d .px-set-btn.px-close {
+      width: auto; min-width: 34px; min-height: 32px; padding: 4px 10px;
+      background: #ef4444; color: #fff; text-shadow: 1px 1px 0 #020617;
+    }
+    .px-dq-tabs { display: flex; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; }
+    .px-dq-tab {
+      flex: 1 1 130px; padding: 7px 8px;
+      background: #1e293b; color: #cbd5e1;
+      border: 2.5px solid #020617; border-radius: 4px;
+      box-shadow: 0 3px 0 #020617;
+      font-family: inherit; font-size: 0.76rem; font-weight: 900; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .px-dq-tab.active {
+      background: #fde047; color: #0f172a; border-color: #020617;
+      box-shadow: 0 3px 0 #020617, inset 0 2px 0 rgba(255,255,255,0.45);
+    }
+    .px-dq-dot {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 17px; height: 17px; padding: 0 4px;
+      background: #ef4444; color: #fff; border: 1.5px solid #020617;
+      border-radius: 3px; font-size: 0.66rem; font-weight: 900;
+    }
+    .px-ci-meta {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      background: #0b1220; border: 2px solid #334155; border-radius: 4px;
+      padding: 6px 10px; margin-bottom: 9px; font-size: 0.76rem; font-weight: 800; color: #cbd5e1;
+    }
+    .px-ci-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px;
+    }
+    .px-ci-day {
+      background: #0f172a; border: 2.5px solid #334155; border-radius: 4px;
+      box-shadow: 0 3px 0 #020617; padding: 8px 7px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .px-ci-day.is-grand {
+      grid-column: 1 / -1;
+      background: linear-gradient(90deg, #451a03 0%, #78350f 50%, #451a03 100%);
+      border-color: #facc15;
+    }
+    .px-ci-day.is-claimed { opacity: 0.72; border-color: #16a34a; background: #0b2419; }
+    .px-ci-day.is-today {
+      border: 3px solid #fde047;
+      background: linear-gradient(180deg, #1e3a8a 0%, #172554 100%);
+      box-shadow: 0 0 0 2px #020617, 0 0 14px rgba(250, 204, 21, 0.55), 0 4px 0 #020617;
+      animation: pxCoachPulse 1.15s steps(2, end) infinite;
+    }
+    .px-ci-day.is-today.is-grand {
+      background: linear-gradient(90deg, #713f12 0%, #b45309 50%, #713f12 100%);
+    }
+    .px-ci-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .px-ci-num { font-size: 0.72rem; font-weight: 900; color: #fde047; }
+    .px-ci-ic { font-size: 1.55rem; line-height: 1.1; filter: drop-shadow(0 2px 0 #020617); }
+    .px-ci-rw { font-size: 0.71rem; font-weight: 800; color: #e2e8f0; line-height: 1.3; }
+    .px-ci-st {
+      display: inline-block; padding: 1px 5px; border-radius: 3px;
+      font-size: 0.63rem; font-weight: 900; border: 1.5px solid #020617;
+    }
+    .px-ci-st.done { background: #22c55e; color: #052e16; }
+    .px-ci-st.now { background: #fde047; color: #17152e; }
+    .px-ci-st.lock { background: #334155; color: #94a3b8; }
+    .px-ci-done-bar {
+      background: #0b2419; border: 2px solid #22c55e; border-radius: 4px;
+      padding: 8px 10px; font-size: 0.76rem; font-weight: 800; color: #bbf7d0; text-align: center;
+    }
+    .px-dq-row {
+      display: flex; align-items: center; gap: 9px;
+      background: #0f172a; border: 2.5px solid #334155; border-radius: 4px;
+      box-shadow: 0 3px 0 #020617; padding: 8px 10px;
+    }
+    .px-dq-row.is-ready { border-color: #4ade80; background: #0c261c; }
+    .px-dq-row.is-done { opacity: 0.72; }
+    .px-dq-ic {
+      width: 34px; height: 34px; flex: 0 0 34px;
+      background: #1e293b; border: 2px solid #020617; border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+    }
+    .px-dq-title { font-size: 0.81rem; font-weight: 900; color: #f8fafc; }
+    .px-dq-reward { font-size: 0.72rem; font-weight: 800; color: #fde047; margin-top: 1px; }
+    .px-dq-bar {
+      height: 8px; background: #1e293b; border: 1.5px solid #020617; border-radius: 2px;
+      overflow: hidden; margin-top: 5px; max-width: 240px;
+    }
+    .px-dq-fill { height: 100%; background: #38bdf8; }
+    .px-dq-fill.done { background: #4ade80; }
+    .px-dq-prog-num {
+      display: inline-block; padding: 3px 8px; background: #1e293b; color: #94a3b8;
+      border: 2px solid #020617; border-radius: 3px; font-size: 0.73rem; font-weight: 900;
+    }
+    .px-title-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .px-title-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 7px;
+      background: #0f172a; border: 2.5px solid #334155; border-radius: 4px;
+      box-shadow: 0 3px 0 #020617; padding: 7px 8px;
+    }
+    .px-title-card.is-active { border-color: #fde047; background: #1e293b; }
+    .px-title-card.is-locked { opacity: 0.65; }
+    .px-title-pill {
+      display: inline-block; padding: 2px 7px; border-radius: 3px;
+      font-size: 0.74rem; font-weight: 900; border: 2px solid #020617;
+    }
+    .px-title-req { font-size: 0.69rem; color: #94a3b8; font-weight: 700; margin-top: 3px; }
+    @media (max-width: 560px) {
+      .px-ci-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .px-title-grid { grid-template-columns: 1fr; }
+    }
     .skin-layout {
       display: grid; grid-template-columns: 210px 1fr; gap: 14px; align-items: start;
     }
@@ -3046,22 +3182,20 @@
     </div>
 
     <div class="px-set-sec">
-      <div class="px-set-sec-hd">🎮 Tiện Ích &amp; Dịch Chuyển Nhanh</div>
+      <div class="px-set-sec-hd">🎮 Hoạt Động &amp; Tiện Ích</div>
       <div class="set-grid-3">
+        <button type="button" class="px-set-btn px-mint" onclick="closeModal('modal-settings');openDailyTitlesModal()">🎁 Điểm Danh &amp; NV Ngày</button>
+        <button type="button" class="px-set-btn px-blue" onclick="closeModal('modal-settings');openPhotoModeModal()">📸 Chụp Ảnh (K)</button>
+        <button type="button" class="px-set-btn px-amber" onclick="closeModal('modal-settings');startPixelCoachTour(false);">🎯 Tour Hướng Dẫn</button>
         <button type="button" class="px-set-btn px-coral study-only-ui" onclick="closeModal('modal-settings');openLocatePracticeModal()">🎯 Tô Đen Code</button>
         <button type="button" class="px-set-btn px-purple study-only-ui" onclick="closeModal('modal-settings');openClozePracticeModal()">🧩 Điền Ô Trống</button>
-        <button type="button" class="px-set-btn px-mint" onclick="closeModal('modal-settings');openDailyTitlesModal()">📅 NV Ngày &amp; Danh Hiệu</button>
         <button type="button" class="px-set-btn px-coral study-only-ui" onclick="closeModal('modal-settings');openCoopRaidModal()">🐉 Raid Boss 4P</button>
         <button type="button" class="px-set-btn px-gold study-only-ui" onclick="closeModal('modal-settings');openKahootModal()">🔔 Rung Chuông Vàng</button>
-        <button type="button" class="px-set-btn px-blue" onclick="closeModal('modal-settings');openPhotoModeModal()">📸 Chụp Ảnh (K)</button>
-        <button type="button" class="px-set-btn px-mint" onclick="closeModal('modal-settings');returnToMyOwnHome()">🏡 Nhà Của Tôi</button>
-        <button type="button" class="px-set-btn px-blue" onclick="closeModal('modal-settings');warpToZone(89,21,20,'up')">🏙️ Thành Phố SGU</button>
-        <button type="button" class="px-set-btn px-pink" onclick="closeModal('modal-settings');warpToZone(95,32,37,'up')">🎡 SGU Land</button>
       </div>
     </div>
 
     <div class="px-set-sec">
-      <div class="px-set-sec-hd">👤 Nhân Vật &amp; Phòng Chơi</div>
+      <div class="px-set-sec-hd">👤 Nhân Vật &amp; Tài Khoản</div>
       <div class="set-grid-3 set-sec-char-grid">
         <button type="button" class="px-set-btn px-gold" id="btn-skin" onclick="closeModal('modal-settings')">🎨 Đổi Skin</button>
         <button type="button" class="px-set-btn px-blue" id="btn-lobby" onclick="closeModal('modal-settings')">🌐 Đổi Nhánh</button>
@@ -3071,15 +3205,13 @@
     </div>
 
     <div class="px-set-sec">
-      <div class="px-set-sec-hd">🔊 Âm Thanh, Hướng Dẫn &amp; Hiển Thị</div>
+      <div class="px-set-sec-hd">🔊 Âm Thanh &amp; Hiển Thị</div>
       <div class="set-grid-3">
         <button type="button" class="px-set-btn px-slate" id="btn-bgm">🎵 Nhạc: Bật</button>
         <button type="button" class="px-set-btn px-slate" id="btn-sfx">🔊 SFX: Bật</button>
         <button type="button" class="px-set-btn px-slate" id="btn-weather-toggle" onclick="if(typeof cycleWeatherMode==='function')cycleWeatherMode()">🌦️ Thời Tiết: Tự Động</button>
         <button type="button" class="px-set-btn px-slate" id="btn-dpad-toggle" onclick="if(typeof cycleMobileControlsMode==='function')cycleMobileControlsMode();">🕹️ Tay Cầm: Tự Động</button>
         <button type="button" class="px-set-btn px-slate" id="btn-fullscreen">⛶ Toàn Màn Hình</button>
-        <button type="button" class="px-set-btn px-amber" onclick="closeModal('modal-settings');startPixelCoachTour(false);">🎯 Tour Hướng Dẫn</button>
-        <button type="button" class="px-set-btn px-gold" onclick="closeModal('modal-settings');openNewbieGuideModal(false);">📖 Cẩm Nang 5 Mục</button>
         <button type="button" class="px-set-btn px-slate" id="btn-changelog" onclick="closeModal('modal-settings');openChangelogModal(false);">📜 Nhật Ký</button>
       </div>
     </div>
@@ -3590,14 +3722,57 @@
   </div>
 </div>
 
-<!-- ==================== DAILY QUESTS & PIXEL TITLES MODAL ==================== -->
+<!-- ==================== DAILY QUESTS, 7-DAY CHECK-IN & PIXEL TITLES MODAL ==================== -->
 <div class="modal-bg" id="modal-daily-titles">
-  <div class="battle-modal" style="max-width:720px;max-height:90vh;overflow-y:auto;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h2 style="margin:0;font-size:1.1rem;color:#1e3a8a;">📅 Nhiệm Vụ Hàng Ngày &amp; 🏷️ Danh Hiệu Nhân Vật</h2>
-      <button class="c-btn sm coral" onclick="closeModal('modal-daily-titles')">✕</button>
+  <div class="battle-modal px-set-shell">
+    <div class="px-set-banner">
+      <div class="px-set-banner-l">
+        <div class="px-set-banner-ic" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges">
+            <rect x="2" y="3" width="12" height="11" fill="#f8fafc"/>
+            <rect x="2" y="3" width="12" height="3" fill="#ef4444"/>
+            <rect x="4" y="1" width="2" height="3" fill="#fde047"/>
+            <rect x="10" y="1" width="2" height="3" fill="#fde047"/>
+            <rect x="4" y="8" width="2" height="2" fill="#22c55e"/>
+            <rect x="7" y="8" width="2" height="2" fill="#38bdf8"/>
+            <rect x="10" y="8" width="2" height="2" fill="#facc15"/>
+            <rect x="4" y="11" width="2" height="2" fill="#94a3b8"/>
+            <rect x="7" y="11" width="2" height="2" fill="#94a3b8"/>
+          </svg>
+        </div>
+        <div>
+          <h2>📅 ĐIỂM DANH • NHIỆM VỤ &amp; DANH HIỆU</h2>
+          <div class="px-set-banner-sub">NHẬN QUÀ MỖI NGÀY SAU 00:00 • CÀY XU &amp; XP CỰC VUI</div>
+        </div>
+      </div>
+      <button type="button" class="px-set-btn px-close" onclick="closeModal('modal-daily-titles')">✕</button>
     </div>
     <div id="daily-titles-body"></div>
+  </div>
+</div>
+
+<!-- ==================== AUTO DAILY 7-DAY CHECK-IN POPUP (AFTER 00:00!) ==================== -->
+<div class="modal-bg" id="modal-checkin-7d" style="z-index:58;">
+  <div class="battle-modal px-set-shell" style="max-width:620px;">
+    <div class="px-set-banner" style="background:linear-gradient(90deg,#14532d 0%,#15803d 60%,#16a34a 100%);">
+      <div class="px-set-banner-l">
+        <div class="px-set-banner-ic" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges">
+            <rect x="2" y="6" width="12" height="8" fill="#facc15"/>
+            <rect x="1" y="4" width="14" height="3" fill="#fde047"/>
+            <rect x="7" y="4" width="2" height="10" fill="#ef4444"/>
+            <rect x="4" y="2" width="3" height="2" fill="#ef4444"/>
+            <rect x="9" y="2" width="3" height="2" fill="#ef4444"/>
+          </svg>
+        </div>
+        <div>
+          <h2>🎁 ĐIỂM DANH HÀNG NGÀY (7 NGÀY / TUẦN)</h2>
+          <div class="px-set-banner-sub">MỖI NGÀY SAU 00:00 VÀO GAME NHẬN QUÀ MIỄN PHÍ!</div>
+        </div>
+      </div>
+      <button type="button" class="px-set-btn px-close" onclick="closeModal('modal-checkin-7d')">✕</button>
+    </div>
+    <div class="px-set-sec" id="checkin-7d-body"></div>
   </div>
 </div>
 
@@ -3870,17 +4045,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.16.9-mxdck36q so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.17.0-mxdcy9fo so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.16.9-mxdck36q"></script>
-<script src="./courses_data.js?v=0.16.9-mxdck36q"></script>
-<script src="./exam_bank.js?v=0.16.9-mxdck36q"></script>
-<script src="./member_db_guides.js?v=0.16.9-mxdck36q"></script>
-<script src="./code_previews.js?v=0.16.9-mxdck36q"></script>
-<script src="./changelog_data.js?v=0.16.9-mxdck36q"></script>
-<script src="./world_map_ui.js?v=0.16.9-mxdck36q"></script>
-<script src="./locate_files.js?v=0.16.9-mxdck36q"></script>
-<script src="./cloze_bank.js?v=0.16.9-mxdck36q"></script>
+<script src="./config.js?v=0.17.0-mxdcy9fo"></script>
+<script src="./courses_data.js?v=0.17.0-mxdcy9fo"></script>
+<script src="./exam_bank.js?v=0.17.0-mxdcy9fo"></script>
+<script src="./member_db_guides.js?v=0.17.0-mxdcy9fo"></script>
+<script src="./code_previews.js?v=0.17.0-mxdcy9fo"></script>
+<script src="./changelog_data.js?v=0.17.0-mxdcy9fo"></script>
+<script src="./world_map_ui.js?v=0.17.0-mxdcy9fo"></script>
+<script src="./locate_files.js?v=0.17.0-mxdcy9fo"></script>
+<script src="./cloze_bank.js?v=0.17.0-mxdcy9fo"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -8665,7 +8840,7 @@ function forceKickLogout(reasonMsg) {
   if (typeof stopExamSpeech === 'function') stopExamSpeech();
   if (typeof closeCinemaWatchPartyModal === 'function') closeCinemaWatchPartyModal();
   closeDialogue();
-  ['modal-battle', 'modal-exam', 'modal-skin', 'modal-branch-picker', 'modal-lobby', 'modal-inspector', 'modal-pokedex', 'modal-shop', 'modal-petshop', 'modal-bag', 'modal-save', 'modal-leaderboard', 'modal-newbie-guide'].forEach(id => {
+  ['modal-battle', 'modal-exam', 'modal-skin', 'modal-branch-picker', 'modal-lobby', 'modal-inspector', 'modal-pokedex', 'modal-shop', 'modal-petshop', 'modal-bag', 'modal-save', 'modal-leaderboard', 'modal-newbie-guide', 'modal-daily-titles', 'modal-checkin-7d'].forEach(id => {
     try { closeModal(id); } catch {}
   });
   if (typeof window.stopPixelCoachTour === 'function') window.stopPixelCoachTour(false);
@@ -9073,6 +9248,12 @@ async function pullCloudAccountState(handle, silent = true) {
     if (cloudGuideDone && _coachActive && _coachAutoFirst) {
       window.stopPixelCoachTour(false);
     }
+    if (save && save.weeklyCheckin && save.weeklyCheckin.lastClaimDate) {
+      try { localStorage.setItem('tz_weekly_checkin_' + profile.handle, JSON.stringify(save.weeklyCheckin)); } catch {}
+      if (typeof canClaimDailyCheckinToday === 'function' && !canClaimDailyCheckinToday()) {
+        closeModal('modal-checkin-7d');
+      }
+    }
     if (data.economy) window.applyAuthoritativeEconomy(data.economy);
     moveAnim.active = false; cam.snap = true;
     updateHUD();
@@ -9128,6 +9309,7 @@ function sendGroupChat() {
   myChatText = text;
   myChatUntil = Date.now() + 5500;
   appendChatLog(profile.displayName, text, false);
+  if (typeof trackDailyProgress === 'function') trackDailyProgress('social', 1);
   SFX.talk();
   if (rtChannel && onlineConnected) {
     rtChannel.send({
@@ -12217,6 +12399,7 @@ window.acknowledgeChangelogAndClose = async function () {
     }
     showZoneToast(`📜 Đã đánh dấu đã đọc bản cập nhật v${ver} trong DB!`);
   }
+  setTimeout(() => { if (typeof window.checkAndShowDailyCheckinPopup === 'function') window.checkAndShowDailyCheckinPopup(false); }, 280);
 };
 
 async function logoutAccount() {
@@ -12235,6 +12418,8 @@ async function logoutAccount() {
   closeModal('modal-skin');
   closeModal('modal-branch-picker');
   closeModal('modal-newbie-guide');
+  closeModal('modal-daily-titles');
+  closeModal('modal-checkin-7d');
   if (typeof window.stopPixelCoachTour === 'function') window.stopPixelCoachTour(false);
   branchModalOpen = false;
   openAuthModal();
@@ -12726,7 +12911,11 @@ function _mergeSharedCosmeticsIntoSave(prevSave, nextSave) {
   nextSave.ownedMounts = uniq(prevSave.ownedMounts, nextSave.ownedMounts);
   nextSave.activeMount = prevSave.activeMount || nextSave.activeMount || null;
   nextSave.ownedTitles = uniq(prevSave.ownedTitles, nextSave.ownedTitles);
+  nextSave.unlockedTitles = uniq(prevSave.unlockedTitles, nextSave.unlockedTitles);
   nextSave.activeTitle = prevSave.activeTitle || nextSave.activeTitle || null;
+  if (prevSave.weeklyCheckin && (!nextSave.weeklyCheckin || (prevSave.weeklyCheckin.lastClaimDate || '') >= (nextSave.weeklyCheckin.lastClaimDate || ''))) {
+    nextSave.weeklyCheckin = { ...prevSave.weeklyCheckin };
+  }
   if (prevSave.guideCompleted) nextSave.guideCompleted = true;
   if (prevSave.parkRecords && !nextSave.parkRecords) nextSave.parkRecords = { ...prevSave.parkRecords };
   return nextSave;
@@ -12940,8 +13129,11 @@ function maybeOpenNewbieGuideOrChangelog(isBrandNew = false) {
         window.startPixelCoachTour(true, isBrandNew);
       }
     }, 340);
-  } else if (!isBrandNew) {
-    checkAndShowChangelogModal();
+  } else {
+    if (!isBrandNew) checkAndShowChangelogModal();
+    setTimeout(() => {
+      if (typeof window.checkAndShowDailyCheckinPopup === 'function') window.checkAndShowDailyCheckinPopup(false);
+    }, 520);
   }
 }
 
@@ -13530,6 +13722,9 @@ window.stopPixelCoachTour = function (markSeen = true) {
     if (wasAuto && !skipCl) {
       setTimeout(() => checkAndShowChangelogModal(), 280);
     }
+    setTimeout(() => {
+      if (typeof window.checkAndShowDailyCheckinPopup === 'function') window.checkAndShowDailyCheckinPopup(false);
+    }, 620);
   }
 };
 
@@ -19620,31 +19815,53 @@ function renderBagMountSection() {
 }
 
 // =========================================================================
-// TECHZONE QUEST — PROGRESSION, TITLES, DAILY QUESTS & PHOTO MODE ENGINE
-//  1. 🏷️ 10 Unlockable Pixel Titles (Realtime overhead glowing tags!)
-//  2. 📅 Daily Quests (Auto-resetting every YYYY-MM-DD for Xu farming!)
-//  3. 📸 Photo Mode (16-Bit Capstone Souvenir Polaroid + .PNG Download!)
+// TECHZONE QUEST — PROGRESSION, 7-DAY CHECK-IN, NON-CODE TITLES,
+// DAILY QUESTS (MODE-AWARE) & PHOTO MODE ENGINE (16-BIT PIXEL EDITION!)
 // =========================================================================
 
 const TITLE_CATALOG = [
-  { id: 'rookie',   label: '🌱 Tân Binh SGU',       bg: '#14532d', fg: '#86efac', reqText: 'Mở sẵn cho mọi thành viên', check: () => true },
-  { id: 'locator',  label: '🎯 Thánh Soi Code',     bg: '#1e3a8a', fg: '#93c5fd', reqText: 'Giải ≥ 5 bài Tô Đen Code Thật', check: s => Object.keys(s.solvedLocateIds || {}).length >= 5 },
-  { id: 'clozer',   label: '🧩 Cao Thủ Điền Code',  bg: '#4c1d95', fg: '#d8b4fe', reqText: 'Giải ≥ 5 bài Điền Ô Trống Code', check: s => Object.keys(s.solvedClozeIds || {}).length >= 5 },
-  { id: 'explorer', label: '🗺️ Nhà Thám Hiểm SGU', bg: '#0c4a6e', fg: '#7dd3fc', reqText: 'Tương tác ≥ 5 vật thể thú vị trên map', check: s => (s.mapPropsUsed || 0) >= 5 },
-  { id: 'hunter',   label: '🎁 Thợ Săn Kho Báu',    bg: '#78350f', fg: '#fde047', reqText: 'Mở ≥ 5 Rương Kho Báu ẩn', check: s => Object.keys(s.openedChests || {}).length >= 5 },
-  { id: 'petlover', label: '🐾 Chủ Trại Pet',       bg: '#065f46', fg: '#6ee7b7', reqText: 'Nhận nuôi ít nhất 1 Thú Cưng', check: s => (s.ownedPets || []).length >= 1 },
-  { id: 'radiant',  label: '✨ Chủ Nhân Hào Quang', bg: '#581c87', fg: '#f0abfc', reqText: 'Sở hữu ít nhất 1 Hào Quang', check: s => (s.ownedAuras || []).length >= 1 },
-  { id: 'racer',    label: '🛸 Tay Đua Công Nghệ',  bg: '#0369a1', fg: '#bae6fd', reqText: 'Sở hữu ít nhất 1 Phương Tiện', check: s => (s.ownedMounts || []).length >= 1 },
-  { id: 'prankster',label: '💩 Vua Quăng Đồ',       bg: '#451a03', fg: '#bef264', reqText: 'Quăng Bánh Mì / Poop ≥ 3 lần', check: s => (s.prankThrows || 0) >= 3 },
-  { id: 'champion', label: '👑 Thủ Khoa Tuần 15',   bg: '#854d0e', fg: '#fef08a', reqText: 'Đạt đủ 6/6 Huy Hiệu Vấn Đáp', check: s => Object.values(s.badges || {}).filter(Boolean).length >= 6 }
+  { id: 'rookie',    label: '🌱 Tân Binh SGU',       bg: '#14532d', fg: '#86efac', reqText: 'Mở sẵn cho mọi thành viên', check: () => true },
+  { id: 'farmer',    label: '🌾 Nông Dân Chăm Chỉ',  bg: '#365314', fg: '#bef264', reqText: 'Thu hoạch ≥ 3 bó lúa tại Nhà Của Tôi', check: s => ((s.homeData && s.homeData.totalHarvested) || 0) >= 3 },
+  { id: 'angler',    label: '🎣 Cần Thủ Huyền Thoại',bg: '#0c4a6e', fg: '#7dd3fc', reqText: 'Câu được ≥ 3 con cá bên bờ hồ', check: s => (s.fishCaught || 0) >= 3 },
+  { id: 'parkstar',  label: '🎡 Ngôi Sao SGU Land',  bg: '#831843', fg: '#f9a8d4', reqText: 'Chơi trò chơi Công Viên ≥ 2 lần', check: s => (s.parkPlays || 0) >= 2 || Object.values(s.parkRecords || {}).some(v => Number(v) > 0) },
+  { id: 'checkin7',  label: '📅 Chăm Chỉ Điểm Danh', bg: '#78350f', fg: '#fde047', reqText: 'Điểm danh tích lũy đủ 7 ngày', check: s => ((s.weeklyCheckin && s.weeklyCheckin.totalDays) || 0) >= 7 },
+  { id: 'explorer',  label: '🗺️ Nhà Thám Hiểm',      bg: '#1e3a8a', fg: '#93c5fd', reqText: 'Tương tác ≥ 5 điểm thú vị trên bản đồ', check: s => (s.mapPropsUsed || 0) >= 5 },
+  { id: 'petlover',  label: '🐾 Chủ Trại Pet',       bg: '#065f46', fg: '#6ee7b7', reqText: 'Nhận nuôi ít nhất 1 Thú Cưng', check: s => (s.ownedPets || []).length >= 1 },
+  { id: 'radiant',   label: '✨ Chủ Nhân Hào Quang', bg: '#581c87', fg: '#f0abfc', reqText: 'Sở hữu ít nhất 1 Hào Quang', check: s => (s.ownedAuras || []).length >= 1 },
+  { id: 'racer',     label: '🛸 Tay Đua Tốc Độ',     bg: '#0369a1', fg: '#bae6fd', reqText: 'Sở hữu ít nhất 1 Phương Tiện', check: s => (s.ownedMounts || []).length >= 1 },
+  { id: 'prankster', label: '🎉 Thánh Quẩy Online',  bg: '#7c2d12', fg: '#fdba74', reqText: 'Quăng đồ / tương tác vui ≥ 3 lần', check: s => (s.prankThrows || 0) >= 3 }
 ];
 
-const DAILY_QUEST_DEFS = [
-  { id: 'dq_locate',  type: 'locate',  icon: '🎯', title: 'Giải 2 bài Tô Đen Code Thật',        goal: 2, rewardCoins: 40, rewardXp: 50 },
-  { id: 'dq_cloze',   type: 'cloze',   icon: '🧩', title: 'Giải 2 bài Điền Ô Trống Code',       goal: 2, rewardCoins: 40, rewardXp: 50 },
-  { id: 'dq_explore', type: 'explore', icon: '🎁', title: 'Mở Rương hoặc tương tác 2 điểm trên map', goal: 2, rewardCoins: 10, rewardXp: 40 },
-  { id: 'dq_social',  type: 'social',  icon: '🤝', title: 'Ping / Quăng đồ / Tương tác nhóm',   goal: 2, rewardCoins: 10, rewardXp: 35 }
+const DAILY_QUEST_DEFS_STUDY = [
+  { id: 'dq_locate',  type: 'locate',  icon: '🎯', title: 'Giải 2 bài Tô Đen Code Thật',            goal: 2, rewardCoins: 40, rewardXp: 50 },
+  { id: 'dq_cloze',   type: 'cloze',   icon: '🧩', title: 'Giải 2 bài Điền Ô Trống Code',           goal: 2, rewardCoins: 40, rewardXp: 50 },
+  { id: 'dq_park',    type: 'park',    icon: '🎡', title: 'Chơi 1 trò chơi ở Công Viên SGU Land',   goal: 1, rewardCoins: 25, rewardXp: 35 },
+  { id: 'dq_social',  type: 'social',  icon: '🤝', title: 'Nhắn tin / Ping / Tương tác nhóm (2 lần)', goal: 2, rewardCoins: 15, rewardXp: 30 }
 ];
+
+const DAILY_QUEST_DEFS_FREE = [
+  { id: 'dq_park',    type: 'park',    icon: '🎡', title: 'Chơi 1 trò chơi ở Công Viên SGU Land',   goal: 1, rewardCoins: 25, rewardXp: 35 },
+  { id: 'dq_farm',    type: 'farm',    icon: '🌾', title: 'Cuốc / Gieo / Tưới / Gặt lúa tại Nhà (2 lần)', goal: 2, rewardCoins: 25, rewardXp: 35 },
+  { id: 'dq_fish',    type: 'fish',    icon: '🎣', title: 'Câu 1 con cá bất kỳ bên bờ hồ',          goal: 1, rewardCoins: 20, rewardXp: 30 },
+  { id: 'dq_social',  type: 'social',  icon: '🤝', title: 'Nhắn tin / Biểu cảm / Tương tác nhóm (2 lần)', goal: 2, rewardCoins: 15, rewardXp: 25 }
+];
+
+const WEEKLY_CHECKIN_REWARDS = [
+  { day: 1, icon: '🪙', title: 'Ngày 1', label: '+25 Xu • +20 XP',          coins: 25,  xp: 20,  seeds: 0 },
+  { day: 2, icon: '🌱', title: 'Ngày 2', label: '+35 Xu • +3 Hạt Lúa',      coins: 35,  xp: 25,  seeds: 3 },
+  { day: 3, icon: '🎡', title: 'Ngày 3', label: '+45 Xu • +35 XP',          coins: 45,  xp: 35,  seeds: 0 },
+  { day: 4, icon: '🌾', title: 'Ngày 4', label: '+55 Xu • +5 Hạt Lúa',      coins: 55,  xp: 40,  seeds: 5 },
+  { day: 5, icon: '✨', title: 'Ngày 5', label: '+70 Xu • +50 XP',          coins: 70,  xp: 50,  seeds: 0 },
+  { day: 6, icon: '🎁', title: 'Ngày 6', label: '+90 Xu • +6 Hạt Lúa',      coins: 90,  xp: 60,  seeds: 6 },
+  { day: 7, icon: '👑', title: 'Ngày 7 • ĐẠI LỄ', label: '+150 Xu • +10 Hạt Lúa • +100 XP', coins: 150, xp: 100, seeds: 10, grand: true }
+];
+
+let _dailyModalTab = 'checkin'; // 'checkin' | 'quests' | 'titles'
+
+function getActiveDailyQuestDefs() {
+  const free = typeof isNoBranchMode === 'function' && isNoBranchMode();
+  return free ? DAILY_QUEST_DEFS_FREE : DAILY_QUEST_DEFS_STUDY;
+}
 
 function getTodayDateKey() {
   const d = new Date();
@@ -19658,18 +19875,65 @@ function getTitleDef(id) {
 function ensureSaveProgressionFields() {
   if (typeof save === 'undefined' || !save) return;
   if (!Array.isArray(save.unlockedTitles)) save.unlockedTitles = ['rookie'];
+  // Migrate away any removed legacy code-specific titles cleanly
+  const validIds = new Set(TITLE_CATALOG.map(t => t.id));
+  save.unlockedTitles = save.unlockedTitles.filter(id => validIds.has(id));
   if (!save.unlockedTitles.includes('rookie')) save.unlockedTitles.push('rookie');
-  if (typeof save.activeTitle === 'undefined') save.activeTitle = 'rookie';
+  if (typeof save.activeTitle === 'undefined' || (save.activeTitle && !validIds.has(save.activeTitle))) {
+    save.activeTitle = 'rookie';
+  }
   if (typeof save.prankThrows !== 'number') save.prankThrows = 0;
+  if (typeof save.parkPlays !== 'number') save.parkPlays = 0;
 
   const today = getTodayDateKey();
   if (!save.dailyState || save.dailyState.date !== today) {
     save.dailyState = {
       date: today,
-      progress: { locate: 0, cloze: 0, explore: 0, social: 0 },
+      progress: { locate: 0, cloze: 0, explore: 0, social: 0, park: 0, farm: 0, fish: 0 },
       claimed: {}
     };
+  } else if (!save.dailyState.progress) {
+    save.dailyState.progress = { locate: 0, cloze: 0, explore: 0, social: 0, park: 0, farm: 0, fish: 0 };
   }
+
+  if (!save.weeklyCheckin || typeof save.weeklyCheckin !== 'object') {
+    save.weeklyCheckin = { claimedDays: 0, lastClaimDate: '', totalDays: 0 };
+  }
+  // Sync localStorage check-in mirror if newer for this handle
+  try {
+    const h = (typeof profile !== 'undefined' && profile && profile.handle) ? profile.handle : '';
+    if (h) {
+      const raw = localStorage.getItem('tz_weekly_checkin_' + h);
+      if (raw) {
+        const loc = JSON.parse(raw);
+        if (loc && loc.lastClaimDate && loc.lastClaimDate > (save.weeklyCheckin.lastClaimDate || '')) {
+          save.weeklyCheckin = {
+            claimedDays: Number(loc.claimedDays || 0),
+            lastClaimDate: String(loc.lastClaimDate || ''),
+            totalDays: Math.max(Number(loc.totalDays || 0), Number(save.weeklyCheckin.totalDays || 0))
+          };
+        }
+      }
+    }
+  } catch {}
+
+  // If previous 7-day cycle was completed on an earlier day, roll into fresh 7-day cycle today!
+  if (save.weeklyCheckin.claimedDays >= 7 && save.weeklyCheckin.lastClaimDate && save.weeklyCheckin.lastClaimDate !== today) {
+    save.weeklyCheckin.claimedDays = 0;
+  }
+}
+
+function canClaimDailyCheckinToday() {
+  ensureSaveProgressionFields();
+  if (typeof save === 'undefined' || !save || !save.weeklyCheckin) return false;
+  return save.weeklyCheckin.lastClaimDate !== getTodayDateKey();
+}
+
+function getNextCheckinDayNumber() {
+  ensureSaveProgressionFields();
+  const wc = save.weeklyCheckin;
+  if (wc.lastClaimDate === getTodayDateKey()) return Math.max(1, Math.min(7, wc.claimedDays || 1));
+  return Math.max(1, Math.min(7, (wc.claimedDays || 0) + 1));
 }
 
 function checkTitleUnlocks() {
@@ -19683,7 +19947,7 @@ function checkTitleUnlocks() {
     }
   });
   if (newlyUnlocked.length > 0 && typeof showZoneToast === 'function') {
-    showZoneToast(`🏆 MỞ KHÓA DANH HIỆU MỚI: ${newlyUnlocked[0].label}! (Đổi trong 🎒 Túi Đồ)`);
+    showZoneToast(`🏆 MỞ KHÓA DANH HIỆU MỚI: ${newlyUnlocked[0].label}! (Đổi trong 📅 Nhiệm Vụ)`);
   }
 }
 
@@ -19696,36 +19960,196 @@ function trackDailyProgress(type, amount = 1) {
 
 function claimDailyQuest(qid) {
   ensureSaveProgressionFields();
-  const def = DAILY_QUEST_DEFS.find(q => q.id === qid);
+  const def = getActiveDailyQuestDefs().find(q => q.id === qid) || DAILY_QUEST_DEFS_STUDY.find(q => q.id === qid) || DAILY_QUEST_DEFS_FREE.find(q => q.id === qid);
   if (!def) return;
   const cur = save.dailyState.progress[def.type] || 0;
   if (cur < def.goal || save.dailyState.claimed[qid]) return;
   save.dailyState.claimed[qid] = true;
   save.coins = (save.coins || 0) + def.rewardCoins;
+  const oldLv = Math.min(7, Math.floor((save.xp || 0) / 160) + 1);
   save.xp = (save.xp || 0) + def.rewardXp;
+  const newLv = Math.min(7, Math.floor(save.xp / 160) + 1);
   if (typeof serverEconClaimReward === 'function') serverEconClaimReward('daily_quest', `${save.dailyState.date || 'd'}_${qid}`, 1);
   if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
   if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
-  if (typeof persistSave === 'function') persistSave();
-  if (typeof showZoneToast === 'function') showZoneToast(`🎁 Nhận thưởng Nhiệm Vụ Ngày: +${def.rewardCoins} Xu, +${def.rewardXp} XP!`);
+  if (typeof updateHUD === 'function') updateHUD();
+  if (typeof persistSave === 'function') persistSave(true);
+  if (typeof pushCloudSaveNow === 'function') pushCloudSaveNow();
+  if (typeof showZoneToast === 'function') {
+    showZoneToast(newLv > oldLv
+      ? `🎉 LÊN CẤP Lv.${newLv}!! Nhận thưởng NV Ngày: +${def.rewardCoins} Xu, +${def.rewardXp} XP!`
+      : `🎁 Nhận thưởng Nhiệm Vụ Ngày: +${def.rewardCoins} Xu, +${def.rewardXp} XP!`);
+  }
   renderDailyTitlesModal();
 }
+
+window.claimWeeklyCheckin = function () {
+  ensureSaveProgressionFields();
+  if (!canClaimDailyCheckinToday()) {
+    if (typeof showZoneToast === 'function') showZoneToast('✅ Hôm nay bạn đã điểm danh rồi! Quay lại sau 00:00 ngày mai nhé!');
+    return;
+  }
+  const today = getTodayDateKey();
+  const dayNum = getNextCheckinDayNumber();
+  const rw = WEEKLY_CHECKIN_REWARDS[dayNum - 1] || WEEKLY_CHECKIN_REWARDS[0];
+
+  save.weeklyCheckin.claimedDays = dayNum;
+  save.weeklyCheckin.lastClaimDate = today;
+  save.weeklyCheckin.totalDays = (save.weeklyCheckin.totalDays || 0) + 1;
+
+  save.coins = (save.coins || 0) + rw.coins;
+  const oldLv = Math.min(7, Math.floor((save.xp || 0) / 160) + 1);
+  save.xp = (save.xp || 0) + rw.xp;
+  const newLv = Math.min(7, Math.floor(save.xp / 160) + 1);
+
+  if (rw.seeds > 0 && typeof ensureHomeData === 'function') {
+    const hd = ensureHomeData();
+    hd.seeds.rice = (hd.seeds.rice || 0) + rw.seeds;
+  }
+  if (typeof serverEconClaimReward === 'function') {
+    serverEconClaimReward('daily_quest', `checkin_${today}_d${dayNum}`, Math.max(1, Math.min(4, Math.round(rw.coins / 30))));
+  }
+  try {
+    const h = (typeof profile !== 'undefined' && profile && profile.handle) ? profile.handle : '';
+    if (h) localStorage.setItem('tz_weekly_checkin_' + h, JSON.stringify(save.weeklyCheckin));
+  } catch {}
+
+  checkTitleUnlocks();
+  if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+  if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, rw.grand ? 42 : 28);
+  if (typeof updateHUD === 'function') updateHUD();
+  if (typeof persistSave === 'function') persistSave(true);
+  if (typeof pushCloudSaveNow === 'function') pushCloudSaveNow();
+
+  const seedTxt = rw.seeds ? ` • +${rw.seeds} 🌱 Hạt Lúa` : '';
+  if (typeof showZoneToast === 'function') {
+    showZoneToast(newLv > oldLv
+      ? `🎉 LÊN CẤP Lv.${newLv}!! Điểm danh Ngày ${dayNum}: +${rw.coins} Xu • +${rw.xp} XP${seedTxt}!`
+      : `🎁 Điểm danh Ngày ${dayNum}/7 thành công: +${rw.coins} Xu • +${rw.xp} XP${seedTxt}!`);
+  }
+  renderWeeklyCheckinPopup();
+  renderDailyTitlesModal();
+};
+
+function _buildWeeklyCheckinGridHtml() {
+  ensureSaveProgressionFields();
+  const wc = save.weeklyCheckin;
+  const canClaim = canClaimDailyCheckinToday();
+  const activeDay = getNextCheckinDayNumber();
+
+  const cardsHtml = WEEKLY_CHECKIN_REWARDS.map(r => {
+    const isClaimed = r.day <= (wc.claimedDays || 0);
+    const isToday = canClaim && r.day === activeDay;
+    const isLocked = !isClaimed && !isToday;
+    const cls = [
+      'px-ci-day',
+      r.grand ? 'is-grand' : '',
+      isClaimed ? 'is-claimed' : '',
+      isToday ? 'is-today' : '',
+      isLocked ? 'is-locked' : ''
+    ].filter(Boolean).join(' ');
+    const badge = isClaimed
+      ? `<span class="px-ci-st done">✅ ĐÃ NHẬN</span>`
+      : (isToday
+        ? `<span class="px-ci-st now">🎁 HÔM NAY!</span>`
+        : `<span class="px-ci-st lock">🔒 NGÀY ${r.day}</span>`);
+    return `
+      <div class="${cls}" ${isToday ? 'onclick="claimWeeklyCheckin()" style="cursor:pointer;"' : ''}>
+        <div class="px-ci-top">
+          <span class="px-ci-num">${r.title}</span>
+          ${badge}
+        </div>
+        <div class="px-ci-ic">${r.icon}</div>
+        <div class="px-ci-rw">${r.label}</div>
+      </div>
+    `;
+  }).join('');
+
+  const cta = canClaim
+    ? `<button type="button" class="px-set-btn px-mint" style="font-size:0.86rem;min-height:42px;" onclick="claimWeeklyCheckin()">🎁 ĐIỂM DANH NGÀY ${activeDay}/7 — NHẬN QUÀ NGAY!</button>`
+    : `<div class="px-ci-done-bar">✅ Bạn đã điểm danh hôm nay (${getTodayDateKey()})! Hẹn gặp lại sau <strong>00:00 sáng mai</strong> để nhận quà Ngày ${activeDay >= 7 ? 1 : activeDay + 1} nhé!</div>`;
+
+  return `
+    <div class="px-ci-meta">
+      <span>📅 Chuỗi tuần này: <strong style="color:#fde047;">${wc.claimedDays || 0}/7 ngày</strong></span>
+      <span>🏆 Tổng tích lũy: <strong style="color:#4ade80;">${wc.totalDays || 0} ngày</strong></span>
+    </div>
+    <div class="px-ci-grid">${cardsHtml}</div>
+    <div style="margin-top:10px;">${cta}</div>
+  `;
+}
+
+function renderWeeklyCheckinPopup() {
+  const body = document.getElementById('checkin-7d-body');
+  if (!body) return;
+  body.innerHTML = _buildWeeklyCheckinGridHtml();
+}
+
+window.openWeeklyCheckinModal = function () {
+  ensureSaveProgressionFields();
+  renderWeeklyCheckinPopup();
+  if (typeof openModal === 'function') openModal('modal-checkin-7d');
+};
+
+let _lastAutoCheckinPopupDate = '';
+window.checkAndShowDailyCheckinPopup = function (forceAfterMidnight = false) {
+  if (typeof isLoggedIn === 'undefined' || !isLoggedIn) return;
+  if (typeof skinModalOpen !== 'undefined' && skinModalOpen) return;
+  if (typeof branchModalOpen !== 'undefined' && branchModalOpen) return;
+  if (typeof battleOpen !== 'undefined' && battleOpen) return;
+  if (typeof examModalOpen !== 'undefined' && examModalOpen) return;
+  if (typeof _coachActive !== 'undefined' && _coachActive) return;
+  const anyModal = document.querySelector('.modal-bg.open');
+  if (anyModal) return;
+
+  ensureSaveProgressionFields();
+  const today = getTodayDateKey();
+  if (!canClaimDailyCheckinToday()) {
+    _lastAutoCheckinPopupDate = today;
+    return;
+  }
+  if (!forceAfterMidnight && _lastAutoCheckinPopupDate === today) return;
+  _lastAutoCheckinPopupDate = today;
+  window.openWeeklyCheckinModal();
+};
+
+// Watch for midnight (00:00) rollover while playing so Check-in pops up automatically!
+let _midnightWatchDate = getTodayDateKey();
+setInterval(() => {
+  const nowKey = getTodayDateKey();
+  if (nowKey !== _midnightWatchDate) {
+    _midnightWatchDate = nowKey;
+    if (typeof isLoggedIn !== 'undefined' && isLoggedIn) {
+      ensureSaveProgressionFields();
+      if (typeof showZoneToast === 'function') showZoneToast('🌅 Đã sang ngày mới (00:00)! Quà Điểm Danh & Nhiệm Vụ Ngày đã làm mới!');
+      setTimeout(() => window.checkAndShowDailyCheckinPopup(true), 700);
+    }
+  }
+}, 20000);
 
 function equipTitle(titleId) {
   ensureSaveProgressionFields();
   if (titleId && !save.unlockedTitles.includes(titleId)) return;
   save.activeTitle = titleId || null;
   if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
-  if (typeof persistSave === 'function') persistSave();
+  if (typeof persistSave === 'function') persistSave(true);
   if (typeof broadcastMyState === 'function') broadcastMyState();
   const def = getTitleDef(titleId);
   if (typeof showZoneToast === 'function') showZoneToast(def ? `🏷️ Đã đeo danh hiệu: ${def.label}` : '🏷️ Đã ẩn danh hiệu.');
   renderDailyTitlesModal();
 }
 
-function openDailyTitlesModal() {
+window.switchDailyModalTab = function (tab) {
+  _dailyModalTab = tab;
+  if (typeof SFX !== 'undefined' && SFX.step) SFX.step();
+  renderDailyTitlesModal();
+};
+
+function openDailyTitlesModal(defaultTab = null) {
   ensureSaveProgressionFields();
   checkTitleUnlocks();
+  if (defaultTab) _dailyModalTab = defaultTab;
+  else _dailyModalTab = canClaimDailyCheckinToday() ? 'checkin' : 'quests';
   if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
   renderDailyTitlesModal();
   if (typeof openModal === 'function') openModal('modal-daily-titles');
@@ -19736,60 +20160,85 @@ function renderDailyTitlesModal() {
   const box = document.getElementById('daily-titles-body');
   if (!box) return;
   const today = save.dailyState.date;
-  const chestsDone = Object.keys(save.openedChests || {}).length;
-  const propsDone = save.mapPropsUsed || 0;
+  const activeQuests = getActiveDailyQuestDefs();
+  const claimableQuests = activeQuests.filter(q => (save.dailyState.progress[q.type] || 0) >= q.goal && !save.dailyState.claimed[q.id]).length;
+  const canCheckin = canClaimDailyCheckinToday();
 
-  const dailyHtml = DAILY_QUEST_DEFS.map(q => {
-    const cur = Math.min(q.goal, save.dailyState.progress[q.type] || 0);
-    const done = cur >= q.goal;
-    const claimed = Boolean(save.dailyState.claimed[q.id]);
-    const pct = Math.round((cur / q.goal) * 100);
-    const btn = claimed
-      ? `<span class="pill" style="background:#dcfce7;color:#15803d;font-size:0.72rem;">✅ Đã nhận</span>`
-      : (done
-        ? `<button type="button" class="c-btn sm mint" onclick="claimDailyQuest('${q.id}')">🎁 Nhận +${q.rewardCoins} Xu</button>`
-        : `<span style="font-size:0.74rem;font-weight:900;color:#64748b;">${cur}/${q.goal}</span>`);
-    return `
-      <div class="shop-row" style="align-items:center;padding:8px 10px;background:${claimed ? '#f8fafc' : (done ? '#f0fdf4' : '#fff')};border-color:${done && !claimed ? '#16a34a' : 'var(--ink)'};">
-        <div style="flex:1;min-width:0;">
-          <div style="font-weight:900;font-size:0.84rem;">${q.icon} ${q.title} <span style="color:#b45309;font-size:0.74rem;">(+${q.rewardCoins} Xu)</span></div>
-          <div style="height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:4px;max-width:220px;"><div style="height:100%;width:${pct}%;background:${done ? '#22c55e' : '#3b82f6'};"></div></div>
-        </div>
-        <div style="flex:none;">${btn}</div>
-      </div>
-    `;
-  }).join('');
-
-  const titlesHtml = TITLE_CATALOG.map(t => {
-    const unlocked = save.unlockedTitles.includes(t.id);
-    const active = save.activeTitle === t.id;
-    return `
-      <div class="shop-row" style="align-items:center;padding:7px 9px;opacity:${unlocked ? 1 : 0.62};background:${active ? '#fefce8' : '#fff'};border-color:${active ? '#eab308' : 'var(--ink)'};">
-        <div style="min-width:0;flex:1;">
-          <span style="display:inline-block;padding:2px 8px;border-radius:6px;background:${t.bg};color:${t.fg};font-size:0.76rem;font-weight:900;border:1.5px solid #020617;">${t.label}</span>
-          <div style="font-size:0.72rem;color:#475569;margin-top:3px;font-weight:700;">${unlocked ? '✅ Đã mở khóa' : '🔒 ' + t.reqText}</div>
-        </div>
-        <div style="flex:none;">
-          ${active
-            ? `<button type="button" class="c-btn sm coral" onclick="equipTitle(null)">Ẩn</button>`
-            : (unlocked
-              ? `<button type="button" class="c-btn sm mint" onclick="equipTitle('${t.id}')">Đeo</button>`
-              : `<span style="font-size:0.72rem;font-weight:800;color:#94a3b8;">🔒 Khóa</span>`)}
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding:7px 10px;background:#fefce8;border:2px solid #eab308;border-radius:10px;font-size:0.78rem;font-weight:800;">
-      <span>📅 Ngày hôm nay: <strong>${today}</strong></span>
-      <span>🎁 Rương: <strong>${chestsDone}/30</strong> • ✨ Tương tác map: <strong>${propsDone}</strong> • 🏷️ Danh hiệu: <strong>${save.unlockedTitles.length}/${TITLE_CATALOG.length}</strong></span>
+  const tabsHtml = `
+    <div class="px-dq-tabs">
+      <button type="button" class="px-dq-tab ${_dailyModalTab === 'checkin' ? 'active' : ''}" onclick="switchDailyModalTab('checkin')">
+        🎁 Điểm Danh 7N ${canCheckin ? '<span class="px-dq-dot">!</span>' : ''}
+      </button>
+      <button type="button" class="px-dq-tab ${_dailyModalTab === 'quests' ? 'active' : ''}" onclick="switchDailyModalTab('quests')">
+        📋 Nhiệm Vụ Ngày ${claimableQuests > 0 ? `<span class="px-dq-dot">${claimableQuests}</span>` : ''}
+      </button>
+      <button type="button" class="px-dq-tab ${_dailyModalTab === 'titles' ? 'active' : ''}" onclick="switchDailyModalTab('titles')">
+        🏷️ Danh Hiệu (${save.unlockedTitles.length}/${TITLE_CATALOG.length})
+      </button>
     </div>
-    <div style="font-weight:900;font-size:0.88rem;color:#1e3a8a;margin-bottom:6px;">📅 Nhiệm Vụ Hàng Ngày (Làm mới mỗi ngày — Cày Xu cực dễ!)</div>
-    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;">${dailyHtml}</div>
-    <div style="font-weight:900;font-size:0.88rem;color:#6b21a8;margin-bottom:6px;">🏷️ Bộ Sưu Tập Danh Hiệu Trên Đầu Nhân Vật (Đồng bộ Realtime)</div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px;">${titlesHtml}</div>
   `;
+
+  let paneHtml = '';
+  if (_dailyModalTab === 'checkin') {
+    paneHtml = `<div class="px-set-sec">${_buildWeeklyCheckinGridHtml()}</div>`;
+  } else if (_dailyModalTab === 'quests') {
+    const dailyHtml = activeQuests.map(q => {
+      const cur = Math.min(q.goal, save.dailyState.progress[q.type] || 0);
+      const done = cur >= q.goal;
+      const claimed = Boolean(save.dailyState.claimed[q.id]);
+      const pct = Math.round((cur / q.goal) * 100);
+      const btn = claimed
+        ? `<span class="px-ci-st done">✅ ĐÃ NHẬN</span>`
+        : (done
+          ? `<button type="button" class="px-set-btn px-mint" style="width:auto;min-height:30px;padding:4px 10px;" onclick="claimDailyQuest('${q.id}')">🎁 NHẬN +${q.rewardCoins} XU</button>`
+          : `<span class="px-dq-prog-num">${cur}/${q.goal}</span>`);
+      return `
+        <div class="px-dq-row ${done && !claimed ? 'is-ready' : ''} ${claimed ? 'is-done' : ''}">
+          <div class="px-dq-ic">${q.icon}</div>
+          <div style="flex:1;min-width:0;">
+            <div class="px-dq-title">${q.title}</div>
+            <div class="px-dq-reward">🪙 +${q.rewardCoins} Xu • ⭐ +${q.rewardXp} XP</div>
+            <div class="px-dq-bar"><div class="px-dq-fill ${done ? 'done' : ''}" style="width:${pct}%;"></div></div>
+          </div>
+          <div style="flex:none;">${btn}</div>
+        </div>
+      `;
+    }).join('');
+    paneHtml = `
+      <div class="px-set-sec">
+        <div class="px-set-sec-hd">📋 Nhiệm Vụ Hôm Nay (${today}) — Tự Làm Mới Sau 00:00</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">${dailyHtml}</div>
+      </div>
+    `;
+  } else {
+    const titlesHtml = TITLE_CATALOG.map(t => {
+      const unlocked = save.unlockedTitles.includes(t.id);
+      const active = save.activeTitle === t.id;
+      return `
+        <div class="px-title-card ${active ? 'is-active' : ''} ${!unlocked ? 'is-locked' : ''}">
+          <div style="min-width:0;flex:1;">
+            <span class="px-title-pill" style="background:${t.bg};color:${t.fg};">${t.label}</span>
+            <div class="px-title-req">${unlocked ? '✅ Đã mở khóa' : '🔒 ' + t.reqText}</div>
+          </div>
+          <div style="flex:none;">
+            ${active
+              ? `<button type="button" class="px-set-btn px-coral" style="width:auto;min-height:28px;padding:3px 9px;" onclick="equipTitle(null)">Ẩn</button>`
+              : (unlocked
+                ? `<button type="button" class="px-set-btn px-mint" style="width:auto;min-height:28px;padding:3px 9px;" onclick="equipTitle('${t.id}')">Đeo</button>`
+                : `<span class="px-ci-st lock">🔒 Khóa</span>`)}
+          </div>
+        </div>
+      `;
+    }).join('');
+    paneHtml = `
+      <div class="px-set-sec">
+        <div class="px-set-sec-hd">🏷️ Bộ Sưu Tập Danh Hiệu Trên Đầu Nhân Vật (Đồng Bộ Online)</div>
+        <div class="px-title-grid">${titlesHtml}</div>
+      </div>
+    `;
+  }
+
+  box.innerHTML = tabsHtml + paneHtml;
 }
 
 // Draw glowing 16-bit Pixel Title Tag right above player nameplate!
@@ -20787,7 +21236,10 @@ window.awardParkXp = function (amount, label = '', suppressToast = false) {
   const oldXp = Number(save.xp || 0);
   const oldLv = Math.min(7, Math.floor(oldXp / 160) + 1);
   save.xp = oldXp + gain;
+  save.parkPlays = (save.parkPlays || 0) + 1;
   const newLv = Math.min(7, Math.floor(save.xp / 160) + 1);
+  if (typeof trackDailyProgress === 'function') trackDailyProgress('park', 1);
+  if (typeof checkTitleUnlocks === 'function') checkTitleUnlocks();
   if (typeof updateHUD === 'function') updateHUD();
   if (typeof persistSave === 'function') persistSave(true);
   if (newLv > oldLv) {
@@ -30017,6 +30469,8 @@ function handleHomeTileAction(gx, gy) {
             if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
             const extra = (res.bonusRice || 0) > 0 ? ` (+${res.bonusRice} Lúa Vàng thưởng!)` : '';
             if (typeof showZoneToast === 'function') showZoneToast(`🌾 Gặt được +${res.harvested} Bó Lúa & +${res.harvested * 2} 🌱 Hạt Giống${extra}! Ra 🏙️ Thành Phố SGU bán lấy Xu nhé!`);
+            if (typeof trackDailyProgress === 'function') trackDailyProgress('farm', 1);
+            if (typeof checkTitleUnlocks === 'function') checkTitleUnlocks();
             broadcastMyHomeLiveUpdate();
             updateHomeDockBar(true);
             return;
@@ -30024,6 +30478,7 @@ function handleHomeTileAction(gx, gy) {
           if ((res.tilled || 0) > 0) {
             if (typeof SFX !== 'undefined' && SFX.step) SFX.step();
             if (typeof showZoneToast === 'function') showZoneToast(`⛏️ Đã cuốc ${res.tilled} ô đất! Chuyển sang [🌱 Trồng Lúa] để gieo hạt!`);
+            if (typeof trackDailyProgress === 'function') trackDailyProgress('farm', 1);
             broadcastMyHomeLiveUpdate();
             updateHomeDockBar(true);
             return;
@@ -30076,6 +30531,7 @@ function handleHomeTileAction(gx, gy) {
           if (res.fallbackOffline || (res.changed || 0) > 0) {
             if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
             if (typeof showZoneToast === 'function') showZoneToast(`🌱 Đã gieo hạt giống lúa! Còn ${ensureHomeData().seeds.rice} hạt.`);
+            if (typeof trackDailyProgress === 'function') trackDailyProgress('farm', 1);
             broadcastMyHomeLiveUpdate();
             updateHomeDockBar(true);
           }
@@ -30105,6 +30561,7 @@ function handleHomeTileAction(gx, gy) {
           if (res.fallbackOffline) plot.watered = true;
           if (typeof SFX !== 'undefined' && SFX.splash) SFX.splash();
           if (typeof showZoneToast === 'function') showZoneToast('💧 Đã tưới nước! Lúa sẽ chín nhanh gấp 2 lần!');
+          if (typeof trackDailyProgress === 'function') trackDailyProgress('farm', 1);
           broadcastMyHomeLiveUpdate();
         });
         return true;

@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.16.9';
+  const APP_VERSION = '0.17.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.17.0',
+      date: '07/12/2026',
+      title: '🎁 Điểm Danh 7 Ngày (Tự Pop-Up Sau 00:00) • 📅 Nhiệm Vụ Ngày & Danh Hiệu 16-Bit Pixel • ⚙️ Tối Giản Cài Đặt!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'ĐIỂM DANH 7N', text: '🎁 Bổ sung hệ thống **Điểm Danh 7 Ngày Trong Tuần** (7 khung quà Pixel: Xu, XP, Hạt Giống Lúa & Rương Đại Lễ Ngày 7 +150 Xu, +10 Hạt Lúa, +100 XP) — **tự động pop-up mỗi ngày mới sau 00:00** khi vào game và đồng bộ Cloud DB!' },
+        { tag: 'NHIỆM VỤ & TITLE', text: '📅 Làm lại giao diện **Nhiệm Vụ Ngày & Danh Hiệu** theo phong cách **Pixel 16-bit**; chế độ **Không Nhánh** chỉ hiển thị nhiệm vụ giải trí (**Công Viên SGU Land, Nông Trại Nhà Tôi, Câu Cá, Tương tác bạn bè**) không liên quan tới code, và 100% **Danh Hiệu** đều theo chủ đề thế giới RPG (Nông Dân, Cần Thủ, Ngôi Sao SGU Land, Chăm Chỉ Điểm Danh, Chủ Trại Pet...)!' },
+        { tag: 'CÀI ĐẶT GỌN', text: '⚙️ Tối giản menu **Cài Đặt 16-Bit**: gỡ bỏ các nút dịch chuyển đã có sẵn trên **🗺️ Bản Đồ Pixel** (Nhà Của Tôi, Thành Phố SGU, SGU Land) cho giao diện cực gọn mắt!' }
+      ]
+    },
     {
       version: '0.16.9',
       date: '07/12/2026',
       title: '✅ Lưu Trạng Thái Đã Hoàn Thành Hướng Dẫn Vĩnh Viễn Trên Cả Máy & Cloud DB!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'TIỆN ÍCH', text: '✅ Người chơi nào đã hoàn thành (hoặc bấm Bỏ qua) Tour Hướng Dẫn sẽ được đánh dấu hoàn thành vĩnh viễn (`_guideDone` / `guideCompleted`) và đồng bộ ngay lên Supabase Cloud — **không tự bật lại nữa** dù tải lại trang, cập nhật bản mới hay đổi thiết bị (chỉ mở khi chủ động bấm nút **📖 Hướng Dẫn**).' }
       ]
