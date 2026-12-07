@@ -2,7 +2,7 @@
 
 > **Chơi Online ngay:** https://vthongvthongvthong.github.io/techzone-quest-rpg/  
 > **App Windows Portable (8 KB, tự cập nhật):** Tải `TechZoneQuest.exe` ngay trong mục `⚙️ Cài Đặt` của game!  
-> **Phiên bản hiện tại:** `v0.19.0`
+> **Phiên bản hiện tại:** `v0.19.1`
 
 **TechZone Quest** là tựa game **16-bit Pixel RPG & Social Life-Sim** (lấy cảm hứng từ Pokémon Black 2 / White 2 & Stardew Valley) được xây dựng cho nhóm **4 thành viên đồ án SGU TechZone HRM** vừa ôn luyện thực chiến trước buổi **Bảo vệ Tuần 15** (ngồi hàng ngang 1 laptop/người, DB Local, chuẩn 3NF, Main–Subform, tìm kiếm AND/OR, thống kê Quý/Tháng/Năm & gõ code tay), vừa mở rộng thành một thế giới giải trí trực tuyến nhiều người chơi với **Thành Phố SGU, Công Viên SGU Land, Nhà Của Tôi (Biệt Thự & Nông Trại) và Đỉnh Tuyết SGU**.
 
@@ -20,7 +20,7 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
 
 ---
 
-## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.19.0`)
+## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.19.1`)
 
 ### 🗺️ 1. Thế Giới Pixel 16-Bit Liên Kết & Bản Đồ Lục Địa
 - **Hệ thống bản đồ mở rộng đa vùng:** Phòng KTX (`Zone 0`), 6 Zone học tập (`Zone 1–6`), Phòng Thi Thử (`Zone 99`), **Thành Phố SGU 54×34 (`Zone 89`)**, **Khu Vườn & Trong Nhà Riêng (`Zone 90–91`)**, **Công Viên SGU Land (`Zone 95` + Rạp Phim `92`, Bar Club `93`, Nhà Ma `94`)**, **SGU Cà Phê Phố (`Zone 88`)**, **Phòng Tập Gym SGU (`Zone 87`)**, **Đỉnh Tuyết SGU (`Zone 86`)**, và 3 shop nội thất (**Pet Shop `98`, Tiệm Hào Quang `97`, Tiệm Phương Tiện `96`**).
@@ -28,10 +28,11 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
 - **Bộ Biểu Tượng Pixel 16-Bit Toàn Cục (`Pixel Icon Engine`):** Tự vẽ pixel sprite thay cho emoji mặc định của Windows trên toàn bộ giao diện HUD, nút bấm, túi đồ, mobile deck và canvas.
 - **Điều khiển PC & Mobile tối ưu:** `WASD` / mũi tên / `Shift` chạy nhanh / Click-to-Walk BFS; trên điện thoại có **Joystick thả nổi linh hoạt** bên trái, **2 nút A & B cố định bên phải**, Live Chat Ticker 1 chạm và **Ping Bản Đồ 5 loại** ngay trong bánh xe `B`.
 
-### 🏙️ 2. Thành Phố SGU (`54×34`), Tiệm Cà Phê & Phòng Tập Gym
-- **Thành Phố SGU rộng thoáng** với các cửa hàng & văn phòng chuyên trách (từ lần gặp thứ 2 với NPC cửa hàng sẽ mở thẳng quầy, bỏ qua hội thoại giới thiệu):
+### 🏙️ 2. Thành Phố SGU (`64×40`), Tiệm Câu Cá, Tiệm Cà Phê & Phòng Tập Gym
+- **Thành Phố SGU siêu thoáng (`64×40` ô)** với đại lộ 3–4 làn, khoảng cách rộng giữa từng cửa hàng và **2 hồ nước công viên** để câu cá ngay trong phố (từ lần gặp thứ 2 với NPC cửa hàng sẽ mở thẳng quầy, bỏ qua thoại giới thiệu):
   - **🪑 Siêu Thị Nội & Ngoại Thất** (*Kiến Trúc Sư An*), **🌾 Sạp Thu Mua Lúa** (*Cô Ba Chợ Lúa*), **⚒️ Tiệm Công Cụ Nông Trại** (*Thợ Rèn Minh*).
-  - **🏛️ Sàn Bất Động Sản & Xây Dựng SGU** (*Thầu Xây Dựng Phát*) & **🗺️ Sở Địa Chính SGU** (*Kỹ Sư Địa Chính Lan*).
+  - **🏛️ Sàn Bất Động Sản & Xây Dựng SGU** (*Thầu Xây Dựng Phát*), **🗺️ Sở Địa Chính SGU** (*Kỹ Sư Địa Chính Lan*) & **🎣 Tiệm Dụng Cụ Câu & Chợ Cá SGU** (*Lão Ngư Ông Hải*).
+- **🎣 Hệ Thống Câu Cá Tại Bất Kỳ Hồ Nước Nào:** Đứng sát mép bất kỳ hồ nước nào trên mọi bản đồ (*TP SGU, Đỉnh Tuyết, SGU Land, Zone 1–6, Hồ Cá Koi Nhà Tôi*) để thả cần chơi **minigame kéo cá 16-bit**, nâng cấp **4 cấp Cần Câu** (*Cần Trúc 30 Xu → Carbon → Titan → Hoàng Kim*), **3 loại Mồi**, câu **12 loài cá** theo vùng, lưu kỷ lục chiều dài `cm` & bán cá lấy Xu!
 - **☕ Tiệm SGU Cà Phê Phố (`Zone 88`, mặt tiền Đại Lộ Nam):** Vào hẳn bên trong gọi miễn phí 4 thức uống (*Cà Phê Sữa Đá, Trà Sữa, Matcha Latte, Cold Brew*) với **Barista Linh**, tự động ngồi ghế gỗ chill & bật **🎵 Máy hát Lo-Fi Jukebox**.
 - **🏋️ Phòng Tập Gym SGU (`Zone 87`):** Có **HLV Thể Hình Hùng** và **3 dàn máy tập chơi được thật** nhận **XP + Xu**: **🏋️ Đẩy Tạ (Bench Press)**, **🚴 Đạp Chân (Leg Cycle)** và **🏃 Chạy Bộ (Treadmill)**.
 
@@ -62,10 +63,11 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
 
 ---
 
-## 📜 Nhật Ký Cập Nhật Gần Đây (`v0.17.2` → `v0.19.0`)
+## 📜 Nhật Ký Cập Nhật Gần Đây (`v0.17.2` → `v0.19.1`)
 
 | Phiên bản | Nội dung cập nhật chính |
 | :--- | :--- |
+| **`v0.19.1`** | **🎣 Câu cá tại bất kỳ hồ nước nào** (tự hiện nút thả cần + minigame kéo cá Stardew 16-bit + 12 loài cá theo vùng + Sổ Cá `cm`), mở **🐟 Tiệm Dụng Cụ Câu & Chợ Cá SGU** (*Lão Ngư Ông Hải* — 4 cấp Cần Câu, 3 loại Mồi, bán cá lấy Xu) & **mở rộng Thành Phố SGU siêu thoáng `64×40`** có thêm 2 hồ câu công viên. |
 | **`v0.19.0`** | **Đỉnh Tuyết SGU địa hình dốc 3 tầng theo phương Y**, rào chắn sườn dốc phải, **🚡 Trạm Cáp Treo Bay Tuyết** nối xuống sườn núi; nâng cấp cả **🎿 Trượt Tuyết (góc nhìn ngang Lên/Xuống + Fog + Mốc thời gian)** và **🪽 Flappy Hero** lên **Menu Bắt Đầu → Full Screen → Đếm ngược `3-2-1`**; cập nhật `README.md`. |
 | **`v0.18.8`** | Giảm nhịp độ **Chém Trái Cây** (chuẩn hóa `dt60` chống chạy nhanh trên 120Hz/144Hz), dời **☕ SGU Cà Phê** ra mặt tiền Đại Lộ Nam rộng thoáng, mở thông vòm **❄️ Cổng Đỉnh Tuyết** đi thẳng từ trên xuống. |
 | **`v0.18.7`** | **Mở rộng Thành Phố SGU (`54×34`)** với 2 văn phòng & 2 NPC mới (**Thầu Xây Dựng Phát** & **Kỹ Sư Địa Chính Lan**); **4 cấp Nhà & Biệt Thự/Dinh Thự** (ngoại thất & nội thất cùng to hơn), **8 màu mái & 6 màu tường**, **4 Phòng Chức Năng** (*Phòng Ngủ, Phòng Tắm Spa, Phòng Bếp, Phòng Game*), **Nhà Cho Pet 2 cấp** và **Mở rộng Sân Vườn chọn 4 hướng** lên tới `40×34` ô. |

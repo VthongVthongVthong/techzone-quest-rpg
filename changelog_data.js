@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.19.0';
+  const APP_VERSION = '0.19.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.19.1',
+      date: '07/12/2026',
+      title: '🎣 Câu Cá Tại Bất Kỳ Hồ Nước Nào • 🐟 Tiệm Cần Câu & Chợ Cá SGU • 🏙️ Mở Rộng Thành Phố SGU Siêu Thoáng (64×40)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CÂU CÁ', text: '🎣 Đứng trước **BẤT KỲ HỒ NƯỚC NÀO** trên mọi bản đồ (*2 hồ công viên TP SGU, Hồ Băng Đỉnh Tuyết, Hồ Đạp Vịt SGU Land, Zone 1–6 hay Hồ Cá Koi Nhà Tôi*) sẽ tự hiện nút **🎣 Thả Cần Câu** (hoặc bấm `Space`/`A`) mở minigame **Câu Cá 16-Bit kiểu Stardew** (chờ phao cắn → giữ thanh xanh kéo cá), sưu tầm **12 loài cá** theo vùng & lưu kỷ lục `cm`!' },
+        { tag: 'TIỆM CÂU CÁ', text: '🐟 Mở **🎣 Tiệm Dụng Cụ Câu & Chợ Cá SGU** (*Lão Ngư Ông Hải*, góc Đông Bắc TP SGU): bán **4 cấp Cần Câu** (*Cần Trúc 30 Xu → Carbon → Titan → Hoàng Kim*), **3 loại Mồi Câu**, **Bán Cá lấy Xu** và **📘 Sổ Tay Bách Khoa Cá**!' },
+        { tag: 'TP SGU 64×40', text: '🏙️ **Mở rộng Thành Phố SGU lên `64×40` ô** siêu rộng rãi với đại lộ 3–4 làn, khoảng thoáng 3 ô giữa mỗi cửa hàng & thêm **2 hồ nước công viên** ngay trong thành phố để câu cá chill!' }
+      ]
+    },
     {
       version: '0.19.0',
       date: '07/12/2026',
       title: '🏔️ Đỉnh Tuyết SGU Dốc 3 Tầng • 🚡 Trạm Cáp Treo Bay Tuyết • 🎿 Trượt Tuyết Ngang Full-Screen & Đếm Ngược 3-2-1!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MAP TUYẾT', text: '🏔️ Thiết kế lại **Đỉnh Tuyết SGU (40×30 ô)** có **độ dốc sườn núi 3 tầng rõ rệt theo phương Y** (Thung Lũng → Sườn Dốc Trung Tâm → Tầng Đỉnh Tuyết nối bằng cầu thang đá) và **sườn dốc tuyết hiểm trở mé phải bị rào chắn không cho đi**!' },
         { tag: 'CÁP TREO', text: '🚡 Thay tháp cũ bằng **Trạm Cáp Treo Bay Tuyết (`snow_cable_car`)** với bánh xe cáp xoay & 2 cabin cáp treo đung đưa chạy dọc dây cáp nối xuống sườn núi tuyết bên phải!' },

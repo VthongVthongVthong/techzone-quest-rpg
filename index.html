@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.19.0-mxdhdcm9" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.19.0-mxdhdcm9" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.19.0-mxdhdcm9" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.19.0-mxdhdcm9" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.19.0-mxdhdcm9" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.19.0-mxdhdcm9" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.19.0-mxdhdcm9" />
+  <link rel="manifest" href="./manifest.json?v=0.19.1-mxdhlpf1" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.19.1-mxdhlpf1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.19.1-mxdhlpf1" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.19.1-mxdhlpf1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.19.1-mxdhlpf1" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.19.1-mxdhlpf1" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.19.1-mxdhlpf1" />
   <script>
-    window.APP_BUILD_ID = "0.19.0-mxdhdcm9";
+    window.APP_BUILD_ID = "0.19.1-mxdhlpf1";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4771,17 +4771,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.19.0-mxdhdcm9 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.19.1-mxdhlpf1 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.19.0-mxdhdcm9"></script>
-<script src="./courses_data.js?v=0.19.0-mxdhdcm9"></script>
-<script src="./exam_bank.js?v=0.19.0-mxdhdcm9"></script>
-<script src="./member_db_guides.js?v=0.19.0-mxdhdcm9"></script>
-<script src="./code_previews.js?v=0.19.0-mxdhdcm9"></script>
-<script src="./changelog_data.js?v=0.19.0-mxdhdcm9"></script>
-<script src="./world_map_ui.js?v=0.19.0-mxdhdcm9"></script>
-<script src="./locate_files.js?v=0.19.0-mxdhdcm9"></script>
-<script src="./cloze_bank.js?v=0.19.0-mxdhdcm9"></script>
+<script src="./config.js?v=0.19.1-mxdhlpf1"></script>
+<script src="./courses_data.js?v=0.19.1-mxdhlpf1"></script>
+<script src="./exam_bank.js?v=0.19.1-mxdhlpf1"></script>
+<script src="./member_db_guides.js?v=0.19.1-mxdhlpf1"></script>
+<script src="./code_previews.js?v=0.19.1-mxdhlpf1"></script>
+<script src="./changelog_data.js?v=0.19.1-mxdhlpf1"></script>
+<script src="./world_map_ui.js?v=0.19.1-mxdhlpf1"></script>
+<script src="./locate_files.js?v=0.19.1-mxdhlpf1"></script>
+<script src="./cloze_bank.js?v=0.19.1-mxdhlpf1"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -9679,14 +9679,15 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     // Cute food bowl beside doorway
     ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 46, sy + 52, 10, 6);
     ctx.fillStyle = '#f59e0b'; ctx.fillRect(sx + 48, sy + 51, 6, 3);
-  } else if (st.kind === 'city_estate_office' || st.kind === 'city_land_office') {
-    // 6x4 tiles = 192x128 px Real Estate & Land Registry City Offices!
+  } else if (st.kind === 'city_estate_office' || st.kind === 'city_land_office' || st.kind === 'city_fishing_shop') {
+    // 6x4 tiles = 192x128 px Real Estate, Land Registry & Fishing Tackle Shop!
     const w = 6 * S, h = 4 * S;
     const isEstate = st.kind === 'city_estate_office';
-    const roofC = isEstate ? '#92400e' : '#0369a1';
-    const trimC = isEstate ? '#facc15' : '#38bdf8';
-    const signTxt = isEstate ? '🏛️ BẤT ĐỘNG SẢN SGU' : '🗺️ SỞ ĐỊA CHÍNH SGU';
-    const doorTxt = isEstate ? '🏰 XÂY NHÀ' : '🌿 MỞ ĐẤT';
+    const isFish = st.kind === 'city_fishing_shop';
+    const roofC = isEstate ? '#92400e' : (isFish ? '#0e7490' : '#0369a1');
+    const trimC = isEstate ? '#facc15' : (isFish ? '#22d3ee' : '#38bdf8');
+    const signTxt = isEstate ? '🏛️ BẤT ĐỘNG SẢN SGU' : (isFish ? '🎣 TIỆM CÂU CÁ SGU' : '🗺️ SỞ ĐỊA CHÍNH SGU');
+    const doorTxt = isEstate ? '🏰 XÂY NHÀ' : (isFish ? '🎣 CẦN CÂU' : '🌿 MỞ ĐẤT');
     ctx.fillStyle = 'rgba(15,23,42,0.38)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 12);
     ctx.fillStyle = O; ctx.fillRect(sx, sy + 6, w, h - 8);
     ctx.fillStyle = roofC; ctx.fillRect(sx + 4, sy + 10, w - 8, 36);
@@ -9694,11 +9695,12 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 10, sy + 17, w - 20, 20);
     ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Consolas'; ctx.textAlign = 'center';
     ctx.fillText(signTxt, sx + w / 2, sy + 30);
-    ctx.fillStyle = isEstate ? '#fef3c7' : '#e0f2fe'; ctx.fillRect(sx + 6, sy + 48, w - 12, h - 52);
+    ctx.fillStyle = isEstate ? '#fef3c7' : (isFish ? '#ecfeff' : '#e0f2fe'); ctx.fillRect(sx + 6, sy + 48, w - 12, h - 52);
     [sx + 16, sx + w - 60].forEach(wx => {
       ctx.fillStyle = '#0f172a'; ctx.fillRect(wx, sy + 58, 44, 36);
       ctx.fillStyle = '#bae6fd'; ctx.fillRect(wx + 3, sy + 61, 38, 30);
       ctx.fillStyle = trimC; ctx.fillRect(wx + 9, sy + 72, 26, 12);
+      if (isFish) { ctx.fillStyle = '#f59e0b'; ctx.fillRect(wx + 14, sy + 75, 14, 6); }
     });
     ctx.fillStyle = O; ctx.fillRect(sx + 74, sy + 70, 44, 54);
     ctx.fillStyle = roofC; ctx.fillRect(sx + 78, sy + 74, 36, 48);
@@ -10318,8 +10320,8 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
           lights.push({ x: sx + 96, y: sy + 108, rad: 120, col: '244,63,94', str: 0.85 });
         } else if (st.kind === 'city_gate' || st.kind === 'city_home_gate') {
           lights.push({ x: sx + 64, y: sy + 42, rad: 130, col: st.kind === 'city_gate' ? '56,189,248' : '74,222,128', str: 0.88 });
-        } else if (st.kind === 'city_furniture_shop' || st.kind === 'city_market_stall' || st.kind === 'city_tool_shop' || st.kind === 'city_estate_office' || st.kind === 'city_land_office' || st.kind === 'city_gym' || st.kind === 'city_cafe' || st.kind === 'my_home_house' || st.kind === 'pet_house' || st.kind === 'snow_ski_lodge' || st.kind === 'snow_cable_car' || st.kind === 'snow_flappy_tower' || st.kind === 'snow_gate') {
-          lights.push({ x: sx + (st.w || 6) * 16, y: sy + (st.h || 4) * 18, rad: 155, col: (st.kind === 'city_gym' || st.kind === 'city_land_office' || st.kind === 'snow_cable_car' || st.kind === 'snow_flappy_tower' || st.kind === 'snow_gate') ? '56,189,248' : '254,240,138', str: 0.88 });
+        } else if (st.kind === 'city_furniture_shop' || st.kind === 'city_market_stall' || st.kind === 'city_tool_shop' || st.kind === 'city_estate_office' || st.kind === 'city_land_office' || st.kind === 'city_fishing_shop' || st.kind === 'city_gym' || st.kind === 'city_cafe' || st.kind === 'my_home_house' || st.kind === 'pet_house' || st.kind === 'snow_ski_lodge' || st.kind === 'snow_cable_car' || st.kind === 'snow_flappy_tower' || st.kind === 'snow_gate') {
+          lights.push({ x: sx + (st.w || 6) * 16, y: sy + (st.h || 4) * 18, rad: 155, col: (st.kind === 'city_gym' || st.kind === 'city_land_office' || st.kind === 'city_fishing_shop' || st.kind === 'snow_cable_car' || st.kind === 'snow_flappy_tower' || st.kind === 'snow_gate') ? '56,189,248' : '254,240,138', str: 0.88 });
         } else if (st.kind === 'haunted_house') {
           lights.push({ x: sx + 80, y: sy + 72, rad: 115, col: '168,85,247', str: 0.85 });
         } else if (st.kind === 'swan_dock') {
@@ -13001,7 +13003,7 @@ function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true, warpMeta =
   if (isNoBranchMode() && !FREE_ROAM_ALLOWED_ZONES.has(zoneId)) {
     // Free-roam players stay strictly in SGU City / My Home / SGU Land & Shops!
     if (save.zoneId === 95 && zoneId === 1) {
-      warpToZone(89, 51, 17, 'left', playDoorSfx);
+      warpToZone(89, 61, 20, 'left', playDoorSfx);
       return;
     }
     if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
@@ -13011,7 +13013,7 @@ function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true, warpMeta =
   // Remember if player entered Pet/Aura/Mount shop from SGU City (89) or SGU Land (95) so map & exit stay accurate!
   if ((save.zoneId === 89 || save.zoneId === 95) && (zoneId === 98 || zoneId === 97 || zoneId === 96)) {
     window._cityShopReturn = save.zoneId === 89
-      ? { zoneId: 89, x: zoneId === 98 ? 6 : (zoneId === 97 ? 11 : 37), y: 24, dir: 'down' }
+      ? { zoneId: 89, x: zoneId === 98 ? 6 : (zoneId === 97 ? 13 : 40), y: 28, dir: 'down' }
       : { zoneId: 95, x: save.px, y: save.py, dir: 'down' };
   } else if (zoneId !== 98 && zoneId !== 97 && zoneId !== 96) {
     window._cityShopReturn = null;
@@ -13407,7 +13409,7 @@ function interactFront() {
       const parkGateSt = z.structures.find(st => st.kind === 'park_gate' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (parkGateSt) { warpToZone(95, z.id === 89 ? 2 : 32, z.id === 89 ? 33 : 37, z.id === 89 ? 'right' : 'up'); return; }
       const cityGateSt = z.structures.find(st => st.kind === 'city_gate' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
-      if (cityGateSt) { warpToZone(89, z.id === 95 ? 51 : 26, z.id === 95 ? 17 : (z.id === 86 ? 28 : 2), z.id === 95 ? 'left' : (z.id === 86 ? 'up' : 'down')); return; }
+      if (cityGateSt) { warpToZone(89, z.id === 95 ? 61 : 31, z.id === 95 ? 20 : (z.id === 86 ? 34 : 2), z.id === 95 ? 'left' : (z.id === 86 ? 'up' : 'down')); return; }
       const snowGateSt = z.structures.find(st => st.kind === 'snow_gate' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (snowGateSt) { warpToZone(86, 15, 24, 'up'); return; }
       const snowActSt = z.structures.find(st => ['snow_ski_lodge', 'snow_cable_car', 'snow_flappy_tower', 'snowman'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
@@ -13437,13 +13439,14 @@ function interactFront() {
       }
       const petHouseSt = z.structures.find(st => st.kind === 'pet_house' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (petHouseSt && typeof interactHomePetHouse === 'function') { interactHomePetHouse(); return; }
-      const cityShopSt = z.structures.find(st => ['city_furniture_shop', 'city_market_stall', 'city_tool_shop', 'city_estate_office', 'city_land_office', 'city_cafe', 'city_gym'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
+      const cityShopSt = z.structures.find(st => ['city_furniture_shop', 'city_market_stall', 'city_tool_shop', 'city_estate_office', 'city_land_office', 'city_fishing_shop', 'city_cafe', 'city_gym'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (cityShopSt) {
         if (cityShopSt.kind === 'city_furniture_shop' && typeof openCityFurnitureShop === 'function') openCityFurnitureShop('indoor');
         else if (cityShopSt.kind === 'city_market_stall' && typeof openCityMarketStall === 'function') openCityMarketStall();
         else if (cityShopSt.kind === 'city_tool_shop' && typeof openCityToolShop === 'function') openCityToolShop();
         else if (cityShopSt.kind === 'city_estate_office' && typeof openCityEstateOffice === 'function') openCityEstateOffice('house');
         else if (cityShopSt.kind === 'city_land_office' && typeof openCityLandOffice === 'function') openCityLandOffice();
+        else if (cityShopSt.kind === 'city_fishing_shop' && typeof openCityFishingShop === 'function') openCityFishingShop('rods');
         else if (cityShopSt.kind === 'city_cafe') warpToZone(88, 7, 9, 'up');
         else if (cityShopSt.kind === 'city_gym') warpToZone(87, 8, 9, 'up');
         return;
@@ -13471,6 +13474,10 @@ function interactFront() {
         return;
       }
     }
+  }
+  // If standing beside ANY lake/water tile on ANY outdoor map, cast fishing rod!
+  if (!z.isIndoor && typeof window.findAdjacentFishableTile === 'function' && window.findAdjacentFishableTile(z, save.px, save.py, save.dir)) {
+    if (typeof window.startFishingAtCurrentLake === 'function') window.startFishingAtCurrentLake();
   }
 }
 
@@ -13637,13 +13644,13 @@ cv.addEventListener('click', e => {
   }
 
   // Detect clicking on SGU City Shops, Estate/Land Offices, City Gates, Snow Peak Attractions, Cafe, Gym, or Personal Cottage/Pet House!
-  const CITY_CLICK_KINDS = ['city_gate', 'city_home_gate', 'snow_gate', 'snow_ski_lodge', 'snow_cable_car', 'snow_flappy_tower', 'snowman', 'city_furniture_shop', 'city_market_stall', 'city_tool_shop', 'city_estate_office', 'city_land_office', 'city_cafe', 'city_gym', 'my_home_house', 'pet_house'];
+  const CITY_CLICK_KINDS = ['city_gate', 'city_home_gate', 'snow_gate', 'snow_ski_lodge', 'snow_cable_car', 'snow_flappy_tower', 'snowman', 'city_furniture_shop', 'city_market_stall', 'city_tool_shop', 'city_estate_office', 'city_land_office', 'city_fishing_shop', 'city_cafe', 'city_gym', 'my_home_house', 'pet_house'];
   const hitCitySt = z.structures && z.structures.find(st => CITY_CLICK_KINDS.includes(st.kind) && gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
   if (hitCitySt) {
     const tx = hitCitySt.doorX ?? (hitCitySt.x + Math.floor(hitCitySt.w / 2));
     const ty = hitCitySt.doorY ?? (hitCitySt.y + hitCitySt.h - 1);
     const runCityAct = () => {
-      if (hitCitySt.kind === 'city_gate') warpToZone(89, z.id === 95 ? 51 : 26, z.id === 95 ? 17 : (z.id === 86 ? 28 : 2), z.id === 95 ? 'left' : (z.id === 86 ? 'up' : 'down'));
+      if (hitCitySt.kind === 'city_gate') warpToZone(89, z.id === 95 ? 61 : 31, z.id === 95 ? 20 : (z.id === 86 ? 34 : 2), z.id === 95 ? 'left' : (z.id === 86 ? 'up' : 'down'));
       else if (hitCitySt.kind === 'snow_gate') warpToZone(86, 15, 24, 'up');
       else if (hitCitySt.kind === 'snow_ski_lodge' && typeof openSnowSkiGame === 'function') openSnowSkiGame();
       else if ((hitCitySt.kind === 'snow_cable_car' || hitCitySt.kind === 'snow_flappy_tower') && typeof openSnowFlappyGame === 'function') openSnowFlappyGame();
@@ -13668,11 +13675,12 @@ cv.addEventListener('click', e => {
       else if (hitCitySt.kind === 'city_tool_shop' && typeof openCityToolShop === 'function') openCityToolShop();
       else if (hitCitySt.kind === 'city_estate_office' && typeof openCityEstateOffice === 'function') openCityEstateOffice('house');
       else if (hitCitySt.kind === 'city_land_office' && typeof openCityLandOffice === 'function') openCityLandOffice();
+      else if (hitCitySt.kind === 'city_fishing_shop' && typeof openCityFishingShop === 'function') openCityFishingShop('rods');
       else if (hitCitySt.kind === 'city_cafe') warpToZone(88, 7, 9, 'up');
       else if (hitCitySt.kind === 'city_gym') warpToZone(87, 8, 9, 'up');
     };
     addClickRipple(tx, ty, '#38bdf8');
-    const adjOnly = ['city_cafe', 'snowman', 'snow_ski_lodge', 'snow_cable_car', 'snow_flappy_tower', 'snow_gate', 'pet_house', 'city_estate_office', 'city_land_office'].includes(hitCitySt.kind);
+    const adjOnly = ['city_cafe', 'snowman', 'snow_ski_lodge', 'snow_cable_car', 'snow_flappy_tower', 'snow_gate', 'pet_house', 'city_estate_office', 'city_land_office', 'city_fishing_shop'].includes(hitCitySt.kind);
     const cPath = findBfsPath(save.px, save.py, tx, ty, adjOnly);
     if (cPath === null || cPath.length === 0) { clearAutoPath(); runCityAct(); return; }
     SFX.step(); autoPath = { steps: cPath, goal: { x: tx, y: ty }, color: '#38bdf8', onArrive: runCityAct };
@@ -13990,6 +13998,7 @@ function openCityShopByKind(kind) {
   if (kind === 'tools' && typeof openCityToolShop === 'function') { openCityToolShop(); return true; }
   if (kind === 'estate' && typeof openCityEstateOffice === 'function') { openCityEstateOffice('house'); return true; }
   if (kind === 'land' && typeof openCityLandOffice === 'function') { openCityLandOffice(); return true; }
+  if (kind === 'fishing' && typeof openCityFishingShop === 'function') { openCityFishingShop('rods'); return true; }
   return false;
 }
 
@@ -14055,11 +14064,13 @@ function talkToNpc(npc) {
           ? `<button class="c-btn sm" style="background:#d97706;color:#fff;" onclick="_pendingCityShopOnClose=null;closeDialogue();openCityEstateOffice('house')">🏛️ Mở Sàn Bất Động Sản</button>`
           : (npc.cityShopKind === 'land'
             ? `<button class="c-btn sm blue" onclick="_pendingCityShopOnClose=null;closeDialogue();openCityLandOffice()">🗺️ Mở Sở Địa Chính</button>`
-            : (npc.isSnowSkiGuide
-              ? `<button class="c-btn sm blue" onclick="closeDialogue();if(typeof openSnowSkiGame==='function')openSnowSkiGame()">🎿 Chơi Trượt Tuyết Ngay</button>`
-              : (npc.isSnowFlappyGuide
-                ? `<button class="c-btn sm blue" onclick="closeDialogue();if(typeof openSnowFlappyGame==='function')openSnowFlappyGame()">🪽 Chơi Flappy Hero Ngay</button>`
-                : ''))))));
+            : (npc.cityShopKind === 'fishing'
+              ? `<button class="c-btn sm blue" onclick="_pendingCityShopOnClose=null;closeDialogue();openCityFishingShop('rods')">🎣 Mở Tiệm Câu Cá</button>`
+              : (npc.isSnowSkiGuide
+                ? `<button class="c-btn sm blue" onclick="closeDialogue();if(typeof openSnowSkiGame==='function')openSnowSkiGame()">🎿 Chơi Trượt Tuyết Ngay</button>`
+                : (npc.isSnowFlappyGuide
+                  ? `<button class="c-btn sm blue" onclick="closeDialogue();if(typeof openSnowFlappyGame==='function')openSnowFlappyGame()">🪽 Chơi Flappy Hero Ngay</button>`
+                  : '')))))));
   document.getElementById('dlg-buttons').innerHTML = `${cityBtn}<button class="c-btn sm ${cityBtn ? 'white' : 'mint'}" onclick="_pendingCityShopOnClose=null;closeDialogue()">${cityBtn ? 'Đóng' : 'Đã Hiểu! (Space)'}</button>`;
   document.getElementById('pkmn-dialogue').classList.add('open');
 }
@@ -14688,6 +14699,7 @@ function drawWorld(dt60 = 1) {
     drawParkCoasterTrainOverlay(ctx, z, ox, oy, tick, TILE, rx, ry, ridingCoaster);
   }
   if (z.isSnowZone && typeof drawSnowCableCarOverlay === 'function') drawSnowCableCarOverlay(ctx, z, ox, oy, tick, TILE);
+  if (tick % 12 === 0 && typeof window.updateFishingNearbyPrompt === 'function') window.updateFishingNearbyPrompt();
   if (typeof drawSocialProjectiles === 'function') drawSocialProjectiles(ctx, ox, oy, dt60);
   if (typeof drawMapPings === 'function') drawMapPings(ctx, ox, oy, VIEW_W, VIEW_H, tick);
 
@@ -16049,7 +16061,7 @@ async function performRegister(usernameRaw, password, confirmPassword, remember,
 
   save = defaultCourseSave();
   if (isNoBranchMode(profile.courseSlug)) {
-    save.zoneId = 89; save.px = 26; save.py = 20; save.dir = 'up';
+    save.zoneId = 89; save.px = 31; save.py = 23; save.dir = 'up';
     save.metProfIntro = true;
   }
   moveAnim.active = false;
@@ -16815,10 +16827,10 @@ async function commitBranchSelection() {
     nextSave.zoneId = 1; nextSave.px = keepX; nextSave.py = keepY; nextSave.dir = keepDir;
   } else if (wasOnboarding && isNoBranchMode(profile.courseSlug)) {
     // Spawn Free-Roam new accounts right in SGU City central plaza!
-    nextSave.zoneId = 89; nextSave.px = 26; nextSave.py = 20; nextSave.dir = 'up';
+    nextSave.zoneId = 89; nextSave.px = 31; nextSave.py = 23; nextSave.dir = 'up';
     nextSave.metProfIntro = true;
   } else if (isNoBranchMode(profile.courseSlug) && ![86, 87, 88, 89, 90, 91, 92, 93, 94, 95].includes(nextSave.zoneId)) {
-    nextSave.zoneId = 89; nextSave.px = 26; nextSave.py = 20; nextSave.dir = 'up';
+    nextSave.zoneId = 89; nextSave.px = 31; nextSave.py = 23; nextSave.dir = 'up';
     nextSave.metProfIntro = true;
   }
   save = nextSave;
@@ -17901,7 +17913,7 @@ window.guideQuickAction = function (act) {
   window.closeNewbieGuideModal();
   if (act === 'home') { if (typeof returnToMyOwnHome === 'function') returnToMyOwnHome(); }
   else if (act === 'house_in') { window.visitingHome = null; warpToZone(91, 7, 10, 'up'); }
-  else if (act === 'city') { warpToZone(89, 26, 20, 'up'); }
+  else if (act === 'city') { warpToZone(89, 31, 23, 'up'); }
   else if (act === 'park') { warpToZone(95, 32, 37, 'up'); }
   else if (act === 'cinema') { warpToZone(92, 9, 12, 'up'); }
   else if (act === 'petshop') { warpToZone(98, 6, 8, 'up'); }
@@ -34312,40 +34324,50 @@ let _homeDockKey = '';
 // 3. ZONE TEMPLATES: ZONE 89 (SGU CITY), ZONE 90 (HOME GARDEN), ZONE 91 (HOME INTERIOR)
 // -------------------------------------------------------------------------
 function buildSguCityMap() {
-  // 54x34 spacious 16-bit SGU Metropolis with grand boulevards, shopping & real-estate districts, 4 gates!
-  const W = 54, H = 34;
+  // 64x40 ultra-spacious 16-bit SGU Metropolis with wide 3-4 tile boulevards, 2 fishing park ponds & 4 grand gates!
+  const W = 64, H = 40;
   const g = Array.from({ length: H }, () => Array(W).fill('.'));
   const put = (x, y, ch) => { if (x >= 0 && x < W && y >= 0 && y < H) g[y][x] = ch; };
   const fill = (x1, y1, x2, y2, ch) => { for (let y = y1; y <= y2; y++) for (let x = x1; x <= x2; x++) put(x, y, ch); };
 
-  // Perimeter trees / city boundary hedges
+  // Perimeter city boundary trees
   for (let x = 0; x < W; x++) { put(x, 0, '#'); put(x, 1, '#'); put(x, H - 1, '#'); }
   for (let y = 0; y < H; y++) { put(0, y, '#'); put(1, y, '#'); put(W - 1, y, '#'); put(W - 2, y, '#'); }
 
-  // Main paved avenues (North-South grand boulevard x=25..28, West-East grand avenue y=16..18)
-  fill(25, 0, 28, H - 2, '=');
-  fill(2, 16, W - 1, 18, '=');
-  // Central City Plaza around fountain (x=21..32, y=12..22)
-  fill(21, 12, 32, 22, '=');
-  // Shopping, Gym & Real-Estate North Promenade (y=8..9) + South Promenade (y=24..25)
-  fill(3, 8, 50, 9, '=');
-  fill(4, 24, 49, 25, '=');
-  // East & West vertical connectors so walking between North & South districts is super fast!
-  fill(19, 8, 20, 25, '=');
-  fill(33, 8, 34, 25, '=');
+  // Grand North-South Boulevard (x=30..33, 4 tiles wide!) & East-West Grand Avenue (y=19..21, 3 tiles wide!)
+  fill(30, 0, 33, H - 2, '=');
+  fill(2, 19, W - 1, 21, '=');
+  // Wide Central Fountain Plaza (x=25..38, y=15..25)
+  fill(25, 15, 38, 25, '=');
+  // Spacious 3-tile-wide North Commercial Promenade (y=10..12) & South Leisure Promenade (y=28..30)
+  fill(3, 10, 60, 12, '=');
+  fill(4, 28, 59, 30, '=');
+  // Wide North-South side avenues connecting every district effortlessly
+  fill(19, 10, 20, 30, '=');
+  fill(42, 10, 43, 30, '=');
+  // Paved spurs straight up to North row shop doors (y=8..9) & South row doors (y=27)
+  [7, 16, 25, 39, 48, 57].forEach(dx => fill(dx - 1, 8, dx + 1, 9, '='));
+  [6, 13, 20, 40, 48].forEach(dx => fill(dx - 1, 27, dx + 1, 27, '='));
 
-  // Decorative flowers & street lamps along boulevards
-  [[20, 11], [33, 11], [20, 23], [33, 23], [11, 9], [37, 9], [45, 9], [24, 28], [29, 28], [46, 15], [46, 19], [5, 15], [5, 19]].forEach(([x, y]) => put(x, y, 'L'));
-  [[18, 13], [18, 14], [35, 13], [35, 14], [18, 20], [18, 21], [35, 20], [35, 21], [6, 11], [7, 11], [44, 11], [45, 11], [15, 27], [16, 27], [42, 27], [43, 27]].forEach(([x, y]) => put(x, y, 'F'));
+  // Two scenic City Park Fishing Ponds ('~') in South-West & South-East green parks!
+  fill(6, 33, 18, 37, '~');
+  fill(45, 33, 57, 37, '~');
+  // Wooden/stone walkways right to the pond shores for easy fishing!
+  fill(11, 31, 13, 32, '=');
+  fill(50, 31, 52, 32, '=');
 
-  // Open North Gate to Zone 1 (x=26..27, y=0..1)
-  put(26, 0, '='); put(27, 0, '='); put(26, 1, '='); put(27, 1, '=');
-  // Open East Gate to Zone 95 Park (x=52..53, y=17)
-  put(W - 2, 17, '='); put(W - 1, 17, '=');
-  // Open West Gate to Zone 90 My Home (x=0..1, y=17)
-  put(0, 17, '='); put(1, 17, '=');
-  // Open South Cable Gate to Zone 86 Snow Peak (x=26..27, y=33)
-  put(26, H - 1, '='); put(27, H - 1, '=');
+  // Decorative street lamps ('L') & flower beds ('F') with plenty of open walking space
+  [[24, 14], [39, 14], [24, 26], [39, 26], [11, 13], [52, 13], [29, 33], [34, 33], [56, 18], [56, 22], [7, 18], [7, 22]].forEach(([x, y]) => put(x, y, 'L'));
+  [[23, 16], [23, 17], [40, 16], [40, 17], [23, 23], [23, 24], [40, 23], [40, 24], [9, 14], [10, 14], [53, 14], [54, 14], [20, 34], [21, 34], [42, 34], [43, 34]].forEach(([x, y]) => put(x, y, 'F'));
+
+  // Open North Gate to Zone 1 (x=31..32, y=0..1)
+  put(31, 0, '='); put(32, 0, '='); put(31, 1, '='); put(32, 1, '=');
+  // Open East Gate to Zone 95 Park (x=62..63, y=20)
+  put(W - 2, 20, '='); put(W - 1, 20, '=');
+  // Open West Gate to Zone 90 My Home (x=0..1, y=20)
+  put(0, 20, '='); put(1, 20, '=');
+  // Open South Cable Gate to Zone 86 Snow Peak (x=31..32, y=39)
+  put(31, H - 1, '='); put(32, H - 1, '=');
 
   return g.map(r => r.join(''));
 }
@@ -34385,88 +34407,101 @@ const SGU_CITY_ZONE_TEMPLATE = {
   biome: 'city',
   theme: { grass1: '#4ade80', grass2: '#22c55e', path1: '#cbd5e1', path2: '#94a3b8', tree1: '#ec4899', tree2: '#f472b6', trunk: '#78350f', accent: '#38bdf8' },
   particle: 'petal',
-  spawn: { x: 26, y: 20 },
+  spawn: { x: 31, y: 23 },
   map: buildSguCityMap(),
   structures: [
-    { kind: 'city_furniture_shop', x: 4,  y: 3,  w: 6, h: 4, doorX: 7,  doorY: 6 },
-    { kind: 'city_market_stall',   x: 12, y: 3,  w: 6, h: 4, doorX: 15, doorY: 6 },
-    { kind: 'city_tool_shop',      x: 31, y: 3,  w: 6, h: 4, doorX: 34, doorY: 6 },
-    { kind: 'city_gym',            x: 39, y: 3,  w: 6, h: 4, doorX: 42, doorY: 6 },
-    { kind: 'city_estate_office',  x: 46, y: 3,  w: 6, h: 4, doorX: 49, doorY: 6 },
-    { kind: 'fountain',            x: 26, y: 16, w: 2, h: 2 },
-    { kind: 'bench',               x: 22, y: 14, w: 2, h: 1, walkable: true },
-    { kind: 'bench',               x: 30, y: 14, w: 2, h: 1, walkable: true },
-    { kind: 'bench',               x: 22, y: 20, w: 2, h: 1, walkable: true },
-    { kind: 'bench',               x: 30, y: 20, w: 2, h: 1, walkable: true },
-    { kind: 'city_home_gate',      x: 3,  y: 13, w: 4, h: 3, doorX: 5,  doorY: 15 },
-    { kind: 'park_gate',           x: 47, y: 13, w: 4, h: 3, doorX: 49, doorY: 15 },
-    { kind: 'shop_pet',            x: 4,  y: 20, w: 4, h: 4, doorX: 6,  doorY: 23 },
-    { kind: 'shop_aura',           x: 9,  y: 21, w: 4, h: 3, doorX: 11, doorY: 23 },
-    { kind: 'city_cafe',           x: 14, y: 21, w: 5, h: 3, doorX: 16, doorY: 23 },
-    { kind: 'shop_mount',          x: 35, y: 21, w: 4, h: 3, doorX: 37, doorY: 23 },
-    { kind: 'city_land_office',    x: 41, y: 20, w: 6, h: 4, doorX: 44, doorY: 23 },
-    { kind: 'snow_gate',           x: 25, y: 29, w: 4, h: 3, doorX: 26, doorY: 30 },
-    { kind: 'vending',             x: 36, y: 26, w: 1, h: 2 }
+    // North Commercial & Services District (3-tile spacious gaps between every building!)
+    { kind: 'city_furniture_shop', x: 4,  y: 4,  w: 6, h: 4, doorX: 7,  doorY: 7 },
+    { kind: 'city_market_stall',   x: 13, y: 4,  w: 6, h: 4, doorX: 16, doorY: 7 },
+    { kind: 'city_tool_shop',      x: 22, y: 4,  w: 6, h: 4, doorX: 25, doorY: 7 },
+    { kind: 'city_gym',            x: 36, y: 4,  w: 6, h: 4, doorX: 39, doorY: 7 },
+    { kind: 'city_estate_office',  x: 45, y: 4,  w: 6, h: 4, doorX: 48, doorY: 7 },
+    { kind: 'city_fishing_shop',   x: 54, y: 4,  w: 6, h: 4, doorX: 57, doorY: 7 },
+    // Grand Central Plaza
+    { kind: 'fountain',            x: 31, y: 19, w: 2, h: 2 },
+    { kind: 'bench',               x: 27, y: 17, w: 2, h: 1, walkable: true },
+    { kind: 'bench',               x: 35, y: 17, w: 2, h: 1, walkable: true },
+    { kind: 'bench',               x: 27, y: 23, w: 2, h: 1, walkable: true },
+    { kind: 'bench',               x: 35, y: 23, w: 2, h: 1, walkable: true },
+    // West & East City Gates
+    { kind: 'city_home_gate',      x: 3,  y: 16, w: 4, h: 3, doorX: 5,  doorY: 18 },
+    { kind: 'park_gate',           x: 57, y: 16, w: 4, h: 3, doorX: 59, doorY: 18 },
+    // South Leisure, Cafe & Land Registry Boulevard (wide 3-tile promenade in front!)
+    { kind: 'shop_pet',            x: 4,  y: 23, w: 4, h: 4, doorX: 6,  doorY: 26 },
+    { kind: 'shop_aura',           x: 11, y: 24, w: 4, h: 3, doorX: 13, doorY: 26 },
+    { kind: 'city_cafe',           x: 18, y: 24, w: 5, h: 3, doorX: 20, doorY: 26 },
+    { kind: 'shop_mount',          x: 38, y: 24, w: 4, h: 3, doorX: 40, doorY: 26 },
+    { kind: 'city_land_office',    x: 45, y: 23, w: 6, h: 4, doorX: 48, doorY: 26 },
+    { kind: 'vending',             x: 54, y: 25, w: 1, h: 2 },
+    // South Grand Snow Peak Cable Gate
+    { kind: 'snow_gate',           x: 30, y: 35, w: 4, h: 3, doorX: 31, doorY: 36 }
   ],
   warps: [
-    { x: 26, y: 0,  toZone: 1,  toX: 32, toY: 33, toDir: 'up',    label: 'Về Zone 1 (Sảnh Chính)' },
-    { x: 27, y: 0,  toZone: 1,  toX: 33, toY: 33, toDir: 'up',    label: 'Về Zone 1 (Sảnh Chính)' },
-    { x: 52, y: 17, toZone: 95, toX: 2,  toY: 33, toDir: 'right', label: 'Sang Công Viên SGU Land' },
-    { x: 53, y: 17, toZone: 95, toX: 2,  toY: 33, toDir: 'right', label: 'Sang Công Viên SGU Land' },
-    { x: 49, y: 15, toZone: 95, toX: 2,  toY: 33, toDir: 'right', label: 'Sang Công Viên SGU Land' },
-    { x: 0,  y: 17, toZone: 90, toX: 21, toY: 7,  toDir: 'left',  label: 'Về Khu Vườn Nhà Tôi' },
-    { x: 1,  y: 17, toZone: 90, toX: 21, toY: 7,  toDir: 'left',  label: 'Về Khu Vườn Nhà Tôi' },
-    { x: 5,  y: 15, toZone: 90, toX: 21, toY: 7,  toDir: 'left',  label: 'Về Khu Vườn Nhà Tôi' },
-    { x: 6,  y: 23, toZone: 98, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Pet Shop SGU' },
-    { x: 11, y: 23, toZone: 97, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Tiệm Hào Quang' },
-    { x: 16, y: 23, toZone: 88, toX: 7,  toY: 9,  toDir: 'up',    label: 'Vào Tiệm SGU Cà Phê' },
-    { x: 37, y: 23, toZone: 96, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Tiệm Phương Tiện' },
-    { x: 42, y: 6,  toZone: 87, toX: 8,  toY: 9,  toDir: 'up',    label: 'Vào Phòng Gym SGU' },
-    { x: 26, y: 30, toZone: 86, toX: 15, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
-    { x: 27, y: 30, toZone: 86, toX: 16, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
-    { x: 26, y: 31, toZone: 86, toX: 15, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
-    { x: 27, y: 31, toZone: 86, toX: 16, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
-    { x: 26, y: 33, toZone: 86, toX: 15, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
-    { x: 27, y: 33, toZone: 86, toX: 16, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' }
+    { x: 31, y: 0,  toZone: 1,  toX: 32, toY: 33, toDir: 'up',    label: 'Về Zone 1 (Sảnh Chính)' },
+    { x: 32, y: 0,  toZone: 1,  toX: 33, toY: 33, toDir: 'up',    label: 'Về Zone 1 (Sảnh Chính)' },
+    { x: 62, y: 20, toZone: 95, toX: 2,  toY: 33, toDir: 'right', label: 'Sang Công Viên SGU Land' },
+    { x: 63, y: 20, toZone: 95, toX: 2,  toY: 33, toDir: 'right', label: 'Sang Công Viên SGU Land' },
+    { x: 59, y: 18, toZone: 95, toX: 2,  toY: 33, toDir: 'right', label: 'Sang Công Viên SGU Land' },
+    { x: 0,  y: 20, toZone: 90, toX: 21, toY: 7,  toDir: 'left',  label: 'Về Khu Vườn Nhà Tôi' },
+    { x: 1,  y: 20, toZone: 90, toX: 21, toY: 7,  toDir: 'left',  label: 'Về Khu Vườn Nhà Tôi' },
+    { x: 5,  y: 18, toZone: 90, toX: 21, toY: 7,  toDir: 'left',  label: 'Về Khu Vườn Nhà Tôi' },
+    { x: 6,  y: 26, toZone: 98, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Pet Shop SGU' },
+    { x: 13, y: 26, toZone: 97, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Tiệm Hào Quang' },
+    { x: 20, y: 26, toZone: 88, toX: 7,  toY: 9,  toDir: 'up',    label: 'Vào Tiệm SGU Cà Phê' },
+    { x: 40, y: 26, toZone: 96, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Tiệm Phương Tiện' },
+    { x: 39, y: 7,  toZone: 87, toX: 8,  toY: 9,  toDir: 'up',    label: 'Vào Phòng Gym SGU' },
+    { x: 31, y: 36, toZone: 86, toX: 15, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
+    { x: 32, y: 36, toZone: 86, toX: 16, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
+    { x: 31, y: 37, toZone: 86, toX: 15, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
+    { x: 32, y: 37, toZone: 86, toX: 16, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
+    { x: 31, y: 39, toZone: 86, toX: 15, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
+    { x: 32, y: 39, toZone: 86, toX: 16, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' }
   ],
   npcs: [
     {
-      id: 'npc_city_furn', name: 'Kiến Trúc Sư An', x: 7, y: 7, cityShopKind: 'furniture',
+      id: 'npc_city_furn', name: 'Kiến Trúc Sư An', x: 7, y: 9, cityShopKind: 'furniture',
       spriteCfg: { hair: '#1e293b', skin: '#fde68a', coat: '#6366f1', trim: '#facc15', pants: '#0f172a', hat: 'none', glasses: 'round' },
       intro: 'Chào mừng bạn đến Siêu Thị Nội & Ngoại Thất SGU! Mình có 24 món đồ 16-bit cực đẹp để bạn trang trí Khu Vườn & Phòng Riêng (xoay đủ 4 hướng)!',
       knowledgeTitle: '🪑 Mẹo Trang Trí Nhà Của Tôi (Zone 90–91)',
       knowledgeHtml: '• Mua <strong>🛋️ Nội Thất</strong> để đặt bên trong nhà (Zone 91) và <strong>🌳 Ngoại Thất</strong> để trang trí sân vườn (Zone 90).<br>• Bấm nút <strong>[🪑 Trang Trí]</strong> ở thanh phía dưới, nhấn phím <strong>R</strong> (hoặc click lại món đã đặt) để xoay 4 hướng 0°/90°/180°/270°!'
     },
     {
-      id: 'npc_city_market', name: 'Cô Ba Chợ Lúa', x: 15, y: 7, cityShopKind: 'market',
+      id: 'npc_city_market', name: 'Cô Ba Chợ Lúa', x: 16, y: 9, cityShopKind: 'market',
       spriteCfg: { hair: '#451a03', skin: '#fed7aa', coat: '#16a34a', trim: '#fef08a', pants: '#14532d', hat: 'cap', glasses: 'none' },
       intro: 'Lúa mới gặt đây con ơi! Sạp cô thu mua Lúa chín giá 25 Xu/bó không giới hạn, ai chăm trồng lúa ở vườn là giàu to luôn nha!',
       knowledgeTitle: '🌾 Hướng Dẫn Trồng Lúa Kiếm Xu',
       knowledgeHtml: '• Về <strong>🏡 Khu Vườn Nhà Tôi</strong> (cổng Tây Thành Phố): bạn có sẵn miễn phí <strong>⛏️ Cuốc Gỗ</strong> và <strong>5 🌱 Hạt Giống Lúa</strong>.<br>• Dùng Cuốc cày ô đất nâu → Gieo hạt → Chờ chín vàng (<strong>2 tiếng</strong>, tưới nước còn <strong>1 tiếng</strong> — vẫn tự lớn khi offline!) → Gặt ra <strong>+1 🌾 Bó Lúa (bán 25 Xu) &amp; rơi +2 🌱 Hạt Giống</strong>!'
     },
     {
-      id: 'npc_city_tool', name: 'Thợ Rèn Minh', x: 34, y: 7, cityShopKind: 'tools',
+      id: 'npc_city_tool', name: 'Thợ Rèn Minh', x: 25, y: 9, cityShopKind: 'tools',
       spriteCfg: { hair: '#7c2d12', skin: '#fdba74', coat: '#ea580c', trim: '#cbd5e1', pants: '#1e293b', hat: 'none', glasses: 'none' },
       intro: 'Muốn làm nông nhanh gấp nhiều lần? Ghé tiệm mình nâng cấp Bình Tưới Nước, Cuốc Sắt hoặc Cuốc Hoàng Kim 3×3 nhé!',
       knowledgeTitle: '⚒️ Bảng Nâng Cấp Công Cụ Nông Trại',
       knowledgeHtml: '• <strong>⛏️ Cuốc Gỗ:</strong> Miễn phí mặc định (cuốc &amp; gặt 1 ô).<br>• <strong>💧 Bình Tưới (80 Xu):</strong> Tưới ruộng giúp lúa chín nhanh gấp 2 lần!<br>• <strong>⚒️ Cuốc Sắt (180 Xu):</strong> Cuốc/gặt 3 ô ngang • <strong>✨ Cuốc Hoàng Kim (450 Xu):</strong> Quét 3×3 ô &amp; thưởng thêm lúa vàng!'
     },
     {
-      id: 'npc_city_estate', name: 'Thầu Xây Dựng Phát', x: 49, y: 7, cityShopKind: 'estate',
+      id: 'npc_city_estate', name: 'Thầu Xây Dựng Phát', x: 48, y: 9, cityShopKind: 'estate',
       spriteCfg: { hair: '#0f172a', skin: '#fde0c4', coat: '#d97706', trim: '#fef08a', pants: '#1e293b', hat: 'cap', glasses: 'none' },
       intro: 'Chào chủ nhân tương lai! Ở Sàn Bất Động Sản SGU mình nhận nâng cấp Nhà lên Biệt Thự & Dinh Thự (bên trong rộng gấp nhiều lần!), đổi màu mái & tường nhà, xây thêm Phòng Ngủ / Phòng Tắm / Phòng Bếp / Phòng Game và xây Nhà Riêng Cho Pet!',
       knowledgeTitle: '🏰 Dịch Vụ Xây Dựng & Biệt Thự SGU',
       knowledgeHtml: '• Nâng cấp <strong>4 cấp nhà</strong>: Nhà Gỗ → Nhà Phố 2 Tầng → Biệt Thự Sân Vườn → Dinh Thự Hoàng Gia (cả ngoại thất & nội thất đều to hơn!).<br>• Mua thêm <strong>4 phòng chức năng</strong>: Phòng Ngủ, Phòng Tắm Spa (có bồn tắm bong bóng!), Phòng Bếp, Phòng Giải Trí + <strong>Nhà Cho Pet</strong>!'
     },
     {
-      id: 'npc_city_land', name: 'Kỹ Sư Địa Chính Lan', x: 44, y: 24, cityShopKind: 'land',
+      id: 'npc_city_fishing', name: 'Lão Ngư Ông Hải', x: 57, y: 9, cityShopKind: 'fishing',
+      spriteCfg: { hair: '#e2e8f0', skin: '#fed7aa', coat: '#0284c7', trim: '#fef08a', pants: '#0f172a', hat: 'cap', glasses: 'none' },
+      intro: 'Hô hô! Muốn câu cá giải trí kiếm bộn Xu? Ghé tiệm ta sắm Cần Trúc (chỉ 30 Xu!), nâng cấp lên Cần Hoàng Kim, mua Mồi rồi đứng sát BẤT KỲ HỒ NƯỚC NÀO (ngay 2 hồ phía Nam TP SGU, Đỉnh Tuyết, SGU Land hay hồ Nhà Tôi) để thả cần nhé!',
+      knowledgeTitle: '🎣 Hướng Dẫn Câu Cá Mọi Hồ Nước',
+      knowledgeHtml: '• Đứng sát mép bất kỳ hồ nước nào và bấm nút <strong>[🎣 Thả Cần]</strong> (hoặc <strong>Space / A</strong>).<br>• Chờ phao chìm hiện <strong>❗ CÁ CẮN</strong> rồi giật ngay, sau đó giữ <strong>Space / Chạm</strong> giữ con cá trong vùng xanh để kéo lên!<br>• Mang cá về đây bán lấy Xu (mỗi vùng có loài cá hiếm riêng!).'
+    },
+    {
+      id: 'npc_city_land', name: 'Kỹ Sư Địa Chính Lan', x: 48, y: 28, cityShopKind: 'land',
       spriteCfg: { hair: '#581c87', skin: '#fde68a', coat: '#0284c7', trim: '#7dd3fc', pants: '#0f172a', hat: 'none', glasses: 'round' },
       intro: 'Xin chào! Sở Địa Chính SGU giúp bạn mua thêm sổ đỏ mở rộng Khu Vườn Nhà Tôi theo đúng hướng bạn chọn: Bắc, Nam, Đông hoặc Tây (+4 ô mỗi lần, tối đa 40×34 siêu rộng) mà không làm mất cây lúa hay đồ đã đặt!',
       knowledgeTitle: '🗺️ Quy Hoạch Mở Rộng Sân Vườn 4 Hướng',
       knowledgeHtml: '• Chọn tự do hướng mở rộng: <strong>⬆️ Bắc, ⬇️ Nam, ⬅️ Tây, ➡️ Đông</strong> (mỗi hướng nâng tối đa 2 cấp = +8 ô!).<br>• Mọi món ngoại thất &amp; luống lúa đang trồng sẽ tự động giữ nguyên vị trí an toàn!'
     },
     {
-      id: 'npc_city_branch', name: 'Cố Vấn Phân Nhánh', x: 29, y: 19, isBranchGuide: true,
+      id: 'npc_city_branch', name: 'Cố Vấn Phân Nhánh', x: 34, y: 22, isBranchGuide: true,
       spriteCfg: { hair: '#1e1b4b', skin: '#fde0c4', coat: '#4f46e5', trim: '#facc15', pants: '#1e293b', hat: 'none', glasses: 'round' },
       intro: 'Chào bạn đến Thành Phố SGU! Nói chuyện với mình bất cứ lúc nào nếu muốn chuyển đổi giữa chế độ Tự Do & các tuyến học tập HRM!',
       knowledgeTitle: '🧭 Đổi Chế Độ Chơi',
@@ -34499,8 +34534,8 @@ const SGU_HOME_GARDEN_TEMPLATE = {
   warps: [
     { x: 11, y: 5, toZone: 91, toX: 7, toY: 10, toDir: 'up',    label: 'Vào Trong Nhà' },
     { x: 12, y: 5, toZone: 91, toX: 8, toY: 10, toDir: 'up',    label: 'Vào Trong Nhà' },
-    { x: 23, y: 7, toZone: 89, toX: 2, toY: 17, toDir: 'right', label: 'Sang Thành Phố SGU' },
-    { x: 23, y: 8, toZone: 89, toX: 2, toY: 17, toDir: 'right', label: 'Sang Thành Phố SGU' }
+    { x: 23, y: 7, toZone: 89, toX: 2, toY: 20, toDir: 'right', label: 'Sang Thành Phố SGU' },
+    { x: 23, y: 8, toZone: 89, toX: 2, toY: 20, toDir: 'right', label: 'Sang Thành Phố SGU' }
   ],
   npcs: [],
   signText: '🏡 Khu Vườn Nhà Tôi — Dùng Cuốc cày ô đất nâu, trồng Hạt Giống Lúa, gặt lúa mang ra Thành Phố SGU bán lấy Xu & mua đồ trang trí!',
@@ -34574,8 +34609,8 @@ const SGU_CAFE_ROOM_TEMPLATE = {
     'WWWWWWWEEWWWWWWW'
   ],
   warps: [
-    { x: 7, y: 11, toZone: 89, toX: 16, toY: 24, toDir: 'down', label: 'Ra Thành Phố SGU' },
-    { x: 8, y: 11, toZone: 89, toX: 16, toY: 24, toDir: 'down', label: 'Ra Thành Phố SGU' }
+    { x: 7, y: 11, toZone: 89, toX: 20, toY: 28, toDir: 'down', label: 'Ra Thành Phố SGU' },
+    { x: 8, y: 11, toZone: 89, toX: 20, toY: 28, toDir: 'down', label: 'Ra Thành Phố SGU' }
   ],
   npcs: [
     {
@@ -34618,8 +34653,8 @@ const SGU_GYM_ROOM_TEMPLATE = {
     'WWWWWWWWEEWWWWWWWW'
   ],
   warps: [
-    { x: 8, y: 11, toZone: 89, toX: 42, toY: 7, toDir: 'down', label: 'Ra Thành Phố SGU' },
-    { x: 9, y: 11, toZone: 89, toX: 42, toY: 7, toDir: 'down', label: 'Ra Thành Phố SGU' }
+    { x: 8, y: 11, toZone: 89, toX: 39, toY: 9, toDir: 'down', label: 'Ra Thành Phố SGU' },
+    { x: 9, y: 11, toZone: 89, toX: 39, toY: 9, toDir: 'down', label: 'Ra Thành Phố SGU' }
   ],
   npcs: [
     {
@@ -37048,10 +37083,10 @@ function registerCityHomeChannelEvents(ch) {
       carveRoad(z1, 40, 33, 41, 35);
       if (!Array.isArray(z1.warps)) z1.warps = [];
       z1.warps = z1.warps.filter(w => w.toZone !== 95 && w.toZone !== 89);
-      z1.warps.push({ x: 32, y: 32, toZone: 89, toX: 26, toY: 2,  toDir: 'down', label: 'Vào Thành Phố SGU' });
-      z1.warps.push({ x: 33, y: 32, toZone: 89, toX: 27, toY: 2,  toDir: 'down', label: 'Vào Thành Phố SGU' });
-      z1.warps.push({ x: 32, y: 35, toZone: 89, toX: 26, toY: 2,  toDir: 'down', label: 'Vào Thành Phố SGU' });
-      z1.warps.push({ x: 33, y: 35, toZone: 89, toX: 27, toY: 2,  toDir: 'down', label: 'Vào Thành Phố SGU' });
+      z1.warps.push({ x: 32, y: 32, toZone: 89, toX: 31, toY: 2,  toDir: 'down', label: 'Vào Thành Phố SGU' });
+      z1.warps.push({ x: 33, y: 32, toZone: 89, toX: 32, toY: 2,  toDir: 'down', label: 'Vào Thành Phố SGU' });
+      z1.warps.push({ x: 32, y: 35, toZone: 89, toX: 31, toY: 2,  toDir: 'down', label: 'Vào Thành Phố SGU' });
+      z1.warps.push({ x: 33, y: 35, toZone: 89, toX: 32, toY: 2,  toDir: 'down', label: 'Vào Thành Phố SGU' });
       z1.warps.push({ x: 40, y: 32, toZone: 95, toX: 32, toY: 37, toDir: 'up',   label: 'Vào Công Viên SGU Land' });
       z1.warps.push({ x: 41, y: 32, toZone: 95, toX: 32, toY: 37, toDir: 'up',   label: 'Vào Công Viên SGU Land' });
       z1.warps.push({ x: 40, y: 35, toZone: 95, toX: 32, toY: 37, toDir: 'up',   label: 'Vào Công Viên SGU Land' });
@@ -37069,10 +37104,10 @@ function registerCityHomeChannelEvents(ch) {
         if (w.toZone === 1) { w.toX = 40; w.toY = 33; w.toDir = 'up'; }
       });
       if (!z95.warps.some(w => w.toZone === 89)) {
-        z95.warps.push({ x: 0, y: 33, toZone: 89, toX: 51, toY: 17, toDir: 'left', label: 'Sang Thành Phố SGU' });
-        z95.warps.push({ x: 0, y: 34, toZone: 89, toX: 51, toY: 17, toDir: 'left', label: 'Sang Thành Phố SGU' });
-        z95.warps.push({ x: 3, y: 32, toZone: 89, toX: 51, toY: 17, toDir: 'left', label: 'Sang Thành Phố SGU' });
-        z95.warps.push({ x: 4, y: 32, toZone: 89, toX: 51, toY: 17, toDir: 'left', label: 'Sang Thành Phố SGU' });
+        z95.warps.push({ x: 0, y: 33, toZone: 89, toX: 61, toY: 20, toDir: 'left', label: 'Sang Thành Phố SGU' });
+        z95.warps.push({ x: 0, y: 34, toZone: 89, toX: 61, toY: 20, toDir: 'left', label: 'Sang Thành Phố SGU' });
+        z95.warps.push({ x: 3, y: 32, toZone: 89, toX: 61, toY: 20, toDir: 'left', label: 'Sang Thành Phố SGU' });
+        z95.warps.push({ x: 4, y: 32, toZone: 89, toX: 61, toY: 20, toDir: 'left', label: 'Sang Thành Phố SGU' });
       }
     }
     if (!c.zones.some(z => z.id === 89)) {
@@ -37398,8 +37433,8 @@ function buildDynamicHomeGardenLayout(hd) {
   const warps = [
     { x: doorX,     y: doorY, toZone: 91, toX: inLayout.doorX,     toY: inLayout.doorY - 1, toDir: 'up',    label: 'Vào Trong Nhà' },
     { x: doorX + 1, y: doorY, toZone: 91, toX: inLayout.doorX + 1, toY: inLayout.doorY - 1, toDir: 'up',    label: 'Vào Trong Nhà' },
-    { x: W - 1, y: aveY,     toZone: 89, toX: 2, toY: 17, toDir: 'right', label: 'Sang Thành Phố SGU' },
-    { x: W - 1, y: aveY + 1, toZone: 89, toX: 2, toY: 17, toDir: 'right', label: 'Sang Thành Phố SGU' }
+    { x: W - 1, y: aveY,     toZone: 89, toX: 2, toY: 20, toDir: 'right', label: 'Sang Thành Phố SGU' },
+    { x: W - 1, y: aveY + 1, toZone: 89, toX: 2, toY: 20, toDir: 'right', label: 'Sang Thành Phố SGU' }
   ];
 
   return {
@@ -38055,6 +38090,739 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
 };
 
 // ============================================================================
+// 🎣 SGU FISHING ENGINE (v0.19.1) — FISH AT ANY LAKE / WATER TILE ON ANY MAP!
+//  - Works beside any '~' or 'O' water tile (and Home Garden Koi Pond 'out_pond'!)
+//  - 4 Fishing Rods + 3 Bait Packs sold by NPC Lão Ngư Ông Hải in SGU City
+//  - 12 Pixel Fish Species (Normal / Rare / Epic / Legendary + Biome-specific!)
+//  - 2-Phase Stardew-Style 16-Bit Fishing Minigame (Bobber Bite -> Tension Bar!)
+//  - Fish Basket, Fish Dex (cm records), Sell Fish for Coins & Live Water Prompt Pill!
+// ============================================================================
+
+const FISHING_RODS = [
+  { id: 'rod_bamboo', icon: '🎋', name: 'Cần Trúc Tập Sự',       price: 30,  barH: 58, speedMod: 1.0,  rareBonus: 0.00, sellMult: 1.00, desc: 'Cần trúc nhẹ dễ câu cho người mới bắt đầu!' },
+  { id: 'rod_carbon', icon: '🎣', name: 'Cần Carbon SGU',        price: 140, barH: 74, speedMod: 0.88, rareBonus: 0.14, sellMult: 1.10, desc: 'Thanh giữ cá to hơn +25%, tăng tỷ lệ gặp Cá Hiếm & Sử Thi!' },
+  { id: 'rod_titan',  icon: '⚡', name: 'Cần Sợi Titan Pro',     price: 320, barH: 90, speedMod: 0.76, rareBonus: 0.28, sellMult: 1.20, desc: 'Thanh giữ siêu rộng, cá đằm hơn, mở khóa câu Cá Huyền Thoại!' },
+  { id: 'rod_gold',   icon: '👑', name: 'Cần Hoàng Kim Thần Biển', price: 650, barH: 108, speedMod: 0.65, rareBonus: 0.45, sellMult: 1.35, desc: 'Đỉnh cao cần thủ: cắn siêu nhanh, thanh cực rộng & +35% giá bán cá!' }
+];
+
+const FISHING_BAITS = [
+  { id: 'bait_worm',   icon: '🪱', name: 'Mồi Giun Đất (x5)',      qty: 5, price: 15, rareBonus: 0.10, biteFast: 0.82, desc: 'Cá cắn nhanh hơn & +10% tỷ lệ gặp cá hiếm.' },
+  { id: 'bait_shrimp', icon: '🦐', name: 'Mồi Tôm Tươi (x5)',      qty: 5, price: 40, rareBonus: 0.25, biteFast: 0.68, desc: '+25% tỷ lệ câu trúng Cá Sử Thi & Huyền Thoại!' },
+  { id: 'bait_pearl',  icon: '✨', name: 'Mồi Ngọc Trai Vàng (x5)', qty: 5, price: 90, rareBonus: 0.45, biteFast: 0.55, desc: '+45% tỷ lệ câu Cá Huyền Thoại & Thần Thoại cực hiếm!' }
+];
+
+const FISHING_SPECIES = [
+  // Common / City / Standard Lakes
+  { id: 'ro_dong',     name: 'Cá Rô Đồng',         rarity: 'common',    price: 12,  xp: 8,  minCm: 12, maxCm: 28, diff: 0.85, col: '#94a3b8', fin: '#64748b', biomes: ['all'] },
+  { id: 'chep_vang',   name: 'Cá Chép Vàng',       rarity: 'common',    price: 24,  xp: 12, minCm: 22, maxCm: 48, diff: 1.00, col: '#f59e0b', fin: '#fde047', biomes: ['all'] },
+  { id: 'loc_bong',    name: 'Cá Lóc Bông',        rarity: 'rare',      price: 42,  xp: 18, minCm: 35, maxCm: 72, diff: 1.25, col: '#15803d', fin: '#86efac', biomes: ['all'] },
+  { id: 'tre_khonglo', name: 'Cá Trê Khổng Lồ',    rarity: 'epic',      price: 75,  xp: 26, minCm: 60, maxCm: 125,diff: 1.50, col: '#334155', fin: '#38bdf8', biomes: ['all'] },
+  { id: 'rong_vang',   name: 'Cá Rồng Hoàng Kim',  rarity: 'legendary', price: 180, xp: 45, minCm: 90, maxCm: 168,diff: 1.80, col: '#facc15', fin: '#ef4444', biomes: ['all'] },
+  // Snow Peak Frozen Ponds (Zone 86 / Zone 5)
+  { id: 'hoi_bang',    name: 'Cá Hồi Băng',        rarity: 'rare',      price: 38,  xp: 18, minCm: 32, maxCm: 66, diff: 1.20, col: '#fb7185', fin: '#e0f2fe', biomes: ['snow'] },
+  { id: 'tuyet_phale', name: 'Cá Tuyết Pha Lê',    rarity: 'epic',      price: 68,  xp: 28, minCm: 48, maxCm: 98, diff: 1.48, col: '#7dd3fc', fin: '#ffffff', biomes: ['snow'] },
+  { id: 'voi_bang',    name: 'Cá Voi Băng Mini',   rarity: 'legendary', price: 220, xp: 52, minCm: 110,maxCm: 195,diff: 1.85, col: '#0284c7', fin: '#bae6fd', biomes: ['snow'] },
+  // SGU Land Park / Special Lakes
+  { id: 'koi_cauvong', name: 'Cá Koi Cầu Vồng',    rarity: 'rare',      price: 55,  xp: 22, minCm: 30, maxCm: 64, diff: 1.28, col: '#ec4899', fin: '#fef08a', biomes: ['park', 'city', 'meadow'] },
+  { id: 'bachtuoc',    name: 'Bạch Tuộc Neon',     rarity: 'epic',      price: 88,  xp: 30, minCm: 42, maxCm: 88, diff: 1.55, col: '#a855f7', fin: '#38bdf8', biomes: ['park', 'cyber'] },
+  { id: 'cua_hoangde', name: 'Cua Hoàng Đế SGU',   rarity: 'epic',      price: 115, xp: 34, minCm: 45, maxCm: 95, diff: 1.62, col: '#dc2626', fin: '#fb923c', biomes: ['all'] },
+  { id: 'tinh_tu',     name: 'Cá Tinh Tú Huyền Ảo',rarity: 'legendary', price: 250, xp: 60, minCm: 120,maxCm: 210,diff: 1.95, col: '#6366f1', fin: '#facc15', biomes: ['all'] }
+];
+
+const FISH_RARITY_META = {
+  common:    { label: 'THƯỜNG',    col: '#cbd5e1', bg: '#334155' },
+  rare:      { label: 'HIẾM',      col: '#38bdf8', bg: '#0c4a6e' },
+  epic:      { label: 'SỬ THI',    col: '#e879f9', bg: '#581c87' },
+  legendary: { label: 'HUYỀN THOẠI', col: '#fde047', bg: '#854d0e' }
+};
+
+function getRodDef(id) { return FISHING_RODS.find(r => r.id === id) || null; }
+function getBaitDef(id) { return FISHING_BAITS.find(b => b.id === id) || null; }
+function getFishDef(id) { return FISHING_SPECIES.find(f => f.id === id) || FISHING_SPECIES[0]; }
+
+function ensureFishingData(hdOverride) {
+  const hd = hdOverride || (typeof ensureHomeData === 'function' ? ensureHomeData() : null);
+  if (!hd) return { rods: [], activeRod: null, baits: {}, activeBait: null, fishInv: {}, fishDex: {}, totalFishCaught: 0 };
+  if (!Array.isArray(hd.rods)) hd.rods = [];
+  if (hd.activeRod && !hd.rods.includes(hd.activeRod)) hd.activeRod = hd.rods[hd.rods.length - 1] || null;
+  if (!hd.activeRod && hd.rods.length > 0) hd.activeRod = hd.rods[hd.rods.length - 1];
+  if (!hd.baits || typeof hd.baits !== 'object') hd.baits = {};
+  if (hd.activeBait && !(hd.baits[hd.activeBait] > 0)) hd.activeBait = null;
+  if (!hd.fishInv || typeof hd.fishInv !== 'object') hd.fishInv = {};
+  if (!hd.fishDex || typeof hd.fishDex !== 'object') hd.fishDex = {};
+  if (typeof hd.totalFishCaught !== 'number') hd.totalFishCaught = 0;
+  return hd;
+}
+
+// Detect if a map tile (x, y) is a fishable water tile ('~', 'O', or placed Home Garden Koi Pond!)
+window.isFishableTileAt = function (z, x, y) {
+  if (!z || z.isIndoor || !z.map) return false;
+  const rows = z.map.length, cols = z.map[0].length;
+  if (x < 0 || x >= cols || y < 0 || y >= rows) return false;
+  const ch = z.map[y][x];
+  if (ch === '~' || ch === 'O') return true;
+  if (z.isHomeGarden && typeof findHomeFurnitureAt === 'function') {
+    const f = findHomeFurnitureAt(z, x, y);
+    if (f && f.itemId === 'out_pond') return true;
+  }
+  return false;
+};
+
+// Check if hero is standing on shore right beside ANY water tile!
+window.findAdjacentFishableTile = function (z, px, py, dir = 'down') {
+  if (!z || z.isIndoor || !z.map) return null;
+  // Don't prompt fishing while already swimming IN water
+  if (z.map[py] && (z.map[py][px] === '~' || z.map[py][px] === 'O')) return null;
+  const dx = dir === 'left' ? -1 : (dir === 'right' ? 1 : 0);
+  const dy = dir === 'up' ? -1 : (dir === 'down' ? 1 : 0);
+  const coords = [[px + dx, py + dy], [px, py + 1], [px, py - 1], [px + 1, py], [px - 1, py]];
+  for (const [cx, cy] of coords) {
+    if (window.isFishableTileAt(z, cx, cy)) return { x: cx, y: cy };
+  }
+  return null;
+};
+
+// Floating 1-click "🎣 Câu Cá!" Quick Prompt Pill whenever player stands beside ANY lake!
+let _fishPromptShown = false;
+window.updateFishingNearbyPrompt = function () {
+  if (typeof getZone !== 'function' || typeof save === 'undefined' || !save) return;
+  const z = getZone();
+  const inGameBusy = Boolean((typeof dialogueOpen !== 'undefined' && dialogueOpen) || (typeof battleOpen !== 'undefined' && battleOpen) || document.querySelector('.modal-bg.open') || document.getElementById('snow-fs-overlay'));
+  const near = (!inGameBusy && z) ? window.findAdjacentFishableTile(z, save.px, save.py, save.dir) : null;
+  let pill = document.getElementById('fish-nearby-pill');
+  if (!near) {
+    if (pill && _fishPromptShown) { pill.style.display = 'none'; _fishPromptShown = false; }
+    return;
+  }
+  if (!pill) {
+    pill = document.createElement('button');
+    pill.id = 'fish-nearby-pill';
+    pill.type = 'button';
+    pill.className = 'arc-px-btn start sm';
+    pill.style.cssText = 'position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:44;padding:6px 14px;font-size:0.82rem;box-shadow:0 4px 0 #020617;animation:none;';
+    pill.addEventListener('click', () => window.startFishingAtCurrentLake());
+    document.body.appendChild(pill);
+  }
+  const hd = ensureFishingData();
+  const rod = hd.activeRod ? getRodDef(hd.activeRod) : null;
+  pill.innerHTML = rod
+    ? `🎣 Thả Cần Câu (${rod.icon} ${rod.name}) [SPACE]`
+    : `🎣 Hồ Câu Cá! (Mua Cần Trúc 30 Xu ở TP SGU)`;
+  pill.style.display = 'inline-flex';
+  _fishPromptShown = true;
+};
+
+function _pickRandomFishForZone(z, rod, bait) {
+  const biome = z && z.isSnowZone ? 'snow' : (z && z.isParkZone ? 'park' : (z && z.isCityZone ? 'city' : (z && z.biome ? z.biome : 'all')));
+  const pool = FISHING_SPECIES.filter(f => f.biomes.includes('all') || f.biomes.includes(biome));
+  const rBonus = (rod ? rod.rareBonus : 0) + (bait ? bait.rareBonus : 0);
+  const canLegend = rod && (rod.id === 'rod_titan' || rod.id === 'rod_gold' || (bait && bait.id === 'bait_pearl'));
+
+  const roll = Math.random();
+  let targetRarity = 'common';
+  if (canLegend && roll < Math.min(0.28, 0.04 + rBonus * 0.28)) targetRarity = 'legendary';
+  else if (roll < Math.min(0.55, 0.14 + rBonus * 0.48)) targetRarity = 'epic';
+  else if (roll < Math.min(0.84, 0.42 + rBonus * 0.55)) targetRarity = 'rare';
+
+  let cands = pool.filter(f => f.rarity === targetRarity);
+  if (!cands.length) cands = pool;
+  return cands[Math.floor(Math.random() * cands.length)] || FISHING_SPECIES[0];
+}
+
+function _drawPixelFishSprite(g, fish, cx, cy, scale = 1, flipX = false) {
+  g.save();
+  g.translate(Math.round(cx), Math.round(cy));
+  if (flipX) g.scale(-1, 1);
+  g.scale(scale, scale);
+  // Crisp 16-bit pixel fish
+  g.fillStyle = '#020617';
+  g.fillRect(-13, -7, 22, 14);
+  g.fillRect(-18, -9, 7, 18); // tail outline
+  g.fillStyle = fish.fin;
+  g.fillRect(-16, -7, 5, 14); // tail fin
+  g.fillRect(-4, -10, 8, 4);  // dorsal fin
+  g.fillRect(-2, 6, 6, 4);    // belly fin
+  g.fillStyle = fish.col;
+  g.fillRect(-11, -5, 18, 10); // main body
+  g.fillStyle = 'rgba(255,255,255,0.45)';
+  g.fillRect(-8, -4, 12, 3);  // dorsal highlight
+  g.fillStyle = '#ffffff'; g.fillRect(3, -3, 4, 4); // eye white
+  g.fillStyle = '#020617'; g.fillRect(5, -2, 2, 2); // pupil
+  g.restore();
+}
+
+// ============================================================================
+// 1. 🎣 STARDEW-STYLE 16-BIT FISHING MINIGAME (BOBBER BITE -> TENSION BAR!)
+// ============================================================================
+window.startFishingAtCurrentLake = function () {
+  const hd = ensureFishingData();
+  if (!hd.activeRod || !getRodDef(hd.activeRod)) {
+    if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+    if (typeof showZoneToast === 'function') showZoneToast('🎣 Bạn chưa có Cần Câu! Ghé 🎣 Tiệm Câu Cá (góc Đông Bắc Thành Phố SGU — Lão Ngư Ông Hải) mua Cần Trúc chỉ 30 Xu nhé!');
+    return false;
+  }
+  const z = (typeof getZone === 'function') ? getZone() : null;
+  if (!z) return false;
+  const near = window.findAdjacentFishableTile(z, save.px, save.py, save.dir);
+  if (!near) {
+    if (typeof showZoneToast === 'function') showZoneToast('🌊 Hãy đứng sát mép bờ của bất kỳ hồ nước nào để thả cần câu nhé!');
+    return false;
+  }
+  if (typeof faceTarget === 'function') faceTarget(near.x, near.y);
+  openFishingMiniGame(z);
+  return true;
+};
+
+function openFishingMiniGame(z) {
+  if (typeof closeParkMiniGame === 'function') closeParkMiniGame();
+  const hd = ensureFishingData();
+  const rod = getRodDef(hd.activeRod);
+  if (!rod) return;
+  let bait = (hd.activeBait && (hd.baits[hd.activeBait] || 0) > 0) ? getBaitDef(hd.activeBait) : null;
+  if (bait) {
+    hd.baits[bait.id] = Math.max(0, (hd.baits[bait.id] || 0) - 1);
+    if (hd.baits[bait.id] <= 0) hd.activeBait = null;
+    if (typeof saveGame === 'function') saveGame();
+  }
+
+  if (typeof _activeParkGame !== 'undefined') _activeParkGame = 'fishing';
+  if (typeof SFX !== 'undefined' && SFX.step) SFX.step();
+  if (typeof openModal === 'function') openModal('modal-park-game');
+
+  const titleEl = document.getElementById('park-game-title');
+  const bodyEl = document.getElementById('park-game-body');
+  if (titleEl) titleEl.textContent = `🎣 CÂU CÁ 16-BIT • ${rod.icon} ${rod.name.toUpperCase()}`;
+  if (!bodyEl) return;
+
+  const totalFish = Object.values(hd.fishInv || {}).reduce((a, b) => a + b, 0);
+  bodyEl.innerHTML = `
+    <div class="arc-cabinet">
+      <div class="arc-hud-bar">
+        <div class="arc-hud-item"><span class="lbl">🎣 CẦN</span><span class="val">${rod.icon} ${esc(rod.name.split(' ').slice(0, 2).join(' '))}</span></div>
+        <div class="arc-hud-item"><span class="lbl">🪱 MỒI</span><span class="val">${bait ? bait.icon + ' ' + (hd.baits[bait.id] || 0) : 'Không'}</span></div>
+        <div class="arc-hud-item"><span class="lbl">🧺 GIỎ CÁ</span><span class="val" id="fish-bag-cnt">${totalFish} con</span></div>
+      </div>
+      <div class="arc-screen-wrap" style="display:flex;justify-content:center;background:#071b30;border:3px solid #38bdf8;padding:4px;touch-action:none;">
+        <canvas id="fish-canvas" width="400" height="260" style="width:100%;max-width:460px;height:auto;image-rendering:pixelated;display:block;cursor:pointer;touch-action:none;"></canvas>
+      </div>
+      <div id="fish-controls" style="display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap;">
+        <button type="button" id="fish-btn-action" class="arc-px-btn start" style="min-width:230px;font-size:0.94rem;">⏳ CHỜ PHAO NHẤP NHÁY...</button>
+      </div>
+      <div id="fish-hint" style="font-size:0.74rem;color:#cbd5e1;text-align:center;margin-top:6px;line-height:1.4;">
+        Chờ phao chìm hiện <strong>❗ CÁ CẮN!</strong> rồi bấm nhanh để giật — sau đó <strong>giữ nút / Space</strong> giữ con cá nằm trong thanh xanh để kéo lên!
+      </div>
+    </div>
+  `;
+
+  const cv = document.getElementById('fish-canvas');
+  const g = cv ? cv.getContext('2d') : null;
+  if (!cv || !g) return;
+  g.imageSmoothingEnabled = false;
+
+  const btnAct = document.getElementById('fish-btn-action');
+  const ctrlEl = document.getElementById('fish-controls');
+  const hintEl = document.getElementById('fish-hint');
+  const bagCntEl = document.getElementById('fish-bag-cnt');
+
+  const W = 400, H = 260;
+  let running = true;
+  let phase = 'wait'; // 'wait' -> 'bite' -> 'reel' -> 'done'
+  let rafId = null;
+  let lastTs = performance.now();
+  let tick = 0;
+
+  const fish = _pickRandomFishForZone(z, rod, bait);
+  let waitTimer = (1.6 + Math.random() * 2.2) * (bait ? bait.biteFast : 1.0) * (rod.id === 'rod_gold' ? 0.72 : 1.0);
+  let biteWindow = 1.45;
+
+  // Phase 2 Tension Bar geometry (right column x=296..328, y=24..234 -> height 210)
+  const BAR_TOP = 24, BAR_BOT = 234, BAR_TOTAL = BAR_BOT - BAR_TOP;
+  const greenH = rod.barH;
+  let greenY = BAR_BOT - greenH;
+  let greenVy = 0;
+  let fishY = BAR_TOP + BAR_TOTAL * 0.55;
+  let fishTargetY = BAR_TOP + 40;
+  let fishMoveCd = 0.5;
+  let catchProg = 26; // 0..100 (starts at 26% for fair tension!)
+  let holding = false;
+  const splashes = [];
+
+  const spawnSplash = (x, y, col = '#bae6fd', n = 10) => {
+    for (let i = 0; i < n; i++) {
+      splashes.push({ x, y, vx: (Math.random() - 0.5) * 4.5, vy: -1.5 - Math.random() * 3.5, col, life: 22 + Math.random() * 12 });
+    }
+  };
+
+  const hookNow = () => {
+    if (!running) return;
+    if (phase === 'wait') {
+      // Pulled too early
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      if (hintEl) hintEl.innerHTML = `<span style="color:#fbbf24;">⚠️ Giật hơi sớm! Hãy kiên nhẫn chờ phao chìm hiện <strong>❗ CÁ CẮN</strong> nhé!</span>`;
+      waitTimer = Math.max(1.0, waitTimer + 0.5);
+      return;
+    }
+    if (phase === 'bite') {
+      phase = 'reel';
+      holding = true;
+      if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+      spawnSplash(145, 152, '#ffffff', 14);
+      if (btnAct) {
+        btnAct.textContent = '🎣 GIỮ ĐỂ KÉO CÁ LÊN! [SPACE]';
+        btnAct.className = 'arc-px-btn mint';
+      }
+      if (hintEl) hintEl.innerHTML = `🔥 <strong>ĐANG KÉO CÁ!</strong> Giữ <strong>Space / Chuột / Nút</strong> để đẩy thanh xanh lên, thả ra cho tụt xuống — giữ cá nằm trong vùng xanh!`;
+    }
+  };
+
+  const onDown = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    if (!running) return;
+    if (phase === 'wait' || phase === 'bite') hookNow();
+    else if (phase === 'reel') holding = true;
+  };
+  const onUp = () => { holding = false; };
+
+  const onKeyDown = (e) => {
+    if (!running) return;
+    if (e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+      e.preventDefault();
+      if (!e.repeat && (phase === 'wait' || phase === 'bite')) hookNow();
+      else if (phase === 'reel') holding = true;
+    }
+  };
+  const onKeyUp = (e) => {
+    if (e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowUp' || e.code === 'KeyW') holding = false;
+  };
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+  cv.addEventListener('pointerdown', onDown);
+  window.addEventListener('pointerup', onUp);
+  if (btnAct) {
+    btnAct.addEventListener('pointerdown', onDown);
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btnAct.addEventListener(ev, onUp));
+  }
+
+  const cleanup = () => {
+    running = false;
+    cancelAnimationFrame(rafId); rafId = null;
+    window.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('keyup', onKeyUp);
+    window.removeEventListener('pointerup', onUp);
+  };
+  window._discoKeyCleanup = cleanup;
+
+  const endFishing = (caught) => {
+    if (!running) return;
+    phase = 'done';
+    cleanup();
+    if (caught) {
+      const curHd = ensureFishingData();
+      const lenCm = Math.round(fish.minCm + Math.random() * (fish.maxCm - fish.minCm));
+      curHd.fishInv[fish.id] = (curHd.fishInv[fish.id] || 0) + 1;
+      curHd.totalFishCaught = (curHd.totalFishCaught || 0) + 1;
+      const prevMax = curHd.fishDex[fish.id] || 0;
+      const isRec = lenCm > prevMax;
+      if (isRec) curHd.fishDex[fish.id] = lenCm;
+
+      if (typeof save !== 'undefined' && save) save.xp = (save.xp || 0) + fish.xp;
+      if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+      if (typeof burstConfetti === 'function' && (fish.rarity === 'epic' || fish.rarity === 'legendary')) {
+        burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
+      }
+      if (typeof myEmote !== 'undefined') myEmote = { icon: '🐟', text: `${fish.name}!`, until: Date.now() + 5000 };
+      if (typeof trackDailyProgress === 'function') trackDailyProgress('farm', 1);
+      if (typeof persistSave === 'function') persistSave();
+      if (typeof queueCloudSync === 'function') queueCloudSync(false);
+      if (typeof broadcastMyState === 'function') broadcastMyState();
+
+      const rar = FISH_RARITY_META[fish.rarity] || FISH_RARITY_META.common;
+      const sellPrice = Math.round(fish.price * (rod ? rod.sellMult : 1));
+      const newTotal = Object.values(curHd.fishInv || {}).reduce((a, b) => a + b, 0);
+      if (bagCntEl) bagCntEl.textContent = `${newTotal} con`;
+
+      // Render caught fish card right on canvas!
+      g.fillStyle = 'rgba(2, 6, 23, 0.80)'; g.fillRect(24, 34, W - 48, H - 68);
+      g.strokeStyle = rar.col; g.lineWidth = 3; g.strokeRect(24, 34, W - 48, H - 68);
+      _drawPixelFishSprite(g, fish, W / 2, 108, 2.2, false);
+      g.fillStyle = rar.col; g.font = 'bold 11px Consolas'; g.textAlign = 'center';
+      g.fillText(`★ ${rar.label} ★`, W / 2, 62);
+      g.fillStyle = '#fef08a'; g.font = 'bold 16px Consolas';
+      g.fillText(fish.name.toUpperCase(), W / 2, 162);
+      g.fillStyle = '#bae6fd'; g.font = 'bold 12px Consolas';
+      g.fillText(`Chiều dài: ${lenCm} cm ${isRec ? '🏆 KỶ LỤC!' : ''} • Giá bán ~${sellPrice} Xu`, W / 2, 186);
+      g.fillStyle = '#4ade80'; g.font = 'bold 12px Consolas';
+      g.fillText(`+${fish.xp} XP • Đã cất vào Giỏ Cá!`, W / 2, 208);
+
+      if (hintEl) hintEl.innerHTML = `🎉 Câu được <strong style="color:${rar.col};">${esc(fish.name)}</strong> (${lenCm}cm, trị giá ~<strong>${sellPrice} Xu</strong>)! Mang tới <strong>🎣 Lão Ngư Ông Hải</strong> ở Thành Phố SGU để bán lấy Xu nhé!`;
+    } else {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      g.fillStyle = 'rgba(2, 6, 23, 0.72)'; g.fillRect(46, 86, W - 92, 86);
+      g.strokeStyle = '#f43f5e'; g.lineWidth = 2.5; g.strokeRect(46, 86, W - 92, 86);
+      g.fillStyle = '#fda4af'; g.font = 'bold 15px Consolas'; g.textAlign = 'center';
+      g.fillText('💨 CÁ TUỘT MẤT RỒI!', W / 2, 124);
+      g.fillStyle = '#cbd5e1'; g.font = 'bold 11px Consolas';
+      g.fillText('Bấm Thả Cần Tiếp để thử lại nhé!', W / 2, 148);
+      if (hintEl) hintEl.innerHTML = `💨 Con cá vừa giật mạnh quá chạy mất rồi! Nâng cấp Cần Câu ở TP SGU để giữ cá dễ hơn nhé!`;
+    }
+    if (ctrlEl) {
+      ctrlEl.innerHTML = `
+        <button type="button" class="arc-px-btn start" onclick="startFishingAtCurrentLake()">🎣 Thả Cần Tiếp</button>
+        <button type="button" class="arc-px-btn lb" onclick="closeParkMiniGame();openCityFishingShop('sell')">🐟 Xem Giỏ Cá</button>
+        <button type="button" class="arc-px-btn back" onclick="closeParkMiniGame()">🚪 Thu Cần</button>
+      `;
+    }
+  };
+
+  const loop = (now) => {
+    if (!running) return;
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+    const dt60 = dt * 60;
+    tick++;
+
+    // State update
+    if (phase === 'wait') {
+      waitTimer -= dt;
+      if (waitTimer <= 0) {
+        phase = 'bite';
+        if (typeof SFX !== 'undefined' && SFX.alert) SFX.alert();
+        spawnSplash(145, 152, '#fef08a', 12);
+        if (btnAct) {
+          btnAct.textContent = '❗ CÁ CẮN RỒI!! GIẬT NGAY! [SPACE]';
+          btnAct.className = 'arc-px-btn coral';
+        }
+      }
+    } else if (phase === 'bite') {
+      biteWindow -= dt;
+      if (biteWindow <= 0) { endFishing(false); return; }
+    } else if (phase === 'reel') {
+      // Green catch bar physics (smooth Stardew feel!)
+      greenVy += (holding ? -0.34 : 0.30) * dt60;
+      greenVy = Math.max(-4.5, Math.min(4.5, greenVy));
+      greenY += greenVy * dt60;
+      if (greenY < BAR_TOP) { greenY = BAR_TOP; greenVy = Math.max(0, greenVy * -0.2); }
+      if (greenY + greenH > BAR_BOT) { greenY = BAR_BOT - greenH; greenVy = Math.min(0, greenVy * -0.25); }
+
+      // Fish AI darting up/down scaled by rarity diff & rod stability!
+      fishMoveCd -= dt;
+      if (fishMoveCd <= 0) {
+        fishTargetY = BAR_TOP + 16 + Math.random() * (BAR_TOTAL - 32);
+        fishMoveCd = Math.max(0.45, (1.25 / fish.diff) + Math.random() * 0.6);
+      }
+      const fSpd = (1.35 * fish.diff * rod.speedMod) * dt60;
+      const dy = fishTargetY - fishY;
+      fishY += Math.max(-fSpd, Math.min(fSpd, dy * 0.08 * dt60 + Math.sign(dy) * fSpd * 0.45));
+      fishY = Math.max(BAR_TOP + 12, Math.min(BAR_BOT - 12, fishY));
+
+      const inside = fishY >= greenY - 5 && fishY <= greenY + greenH + 5;
+      catchProg += (inside ? 0.56 : -0.34) * dt60;
+      if (inside && tick % 10 === 0) spawnSplash(145, 152, '#4ade80', 3);
+      if (catchProg >= 100) { catchProg = 100; endFishing(true); return; }
+      if (catchProg <= 0) { catchProg = 0; endFishing(false); return; }
+    }
+
+    // ---------- RENDER 16-BIT LAKE SCENE ----------
+    const isSnow = z && z.isSnowZone;
+    // Sky + distant trees
+    g.fillStyle = isSnow ? '#0c4a6e' : '#0369a1'; g.fillRect(0, 0, W, 112);
+    g.fillStyle = isSnow ? '#e0f2fe' : '#15803d'; g.fillRect(0, 88, W, 24);
+    // Shimmering lake water
+    g.fillStyle = isSnow ? '#0284c7' : '#0284c7'; g.fillRect(0, 112, W, H - 112);
+    g.fillStyle = '#38bdf8';
+    for (let wy = 122; wy < H; wy += 18) {
+      const ox = Math.round(Math.sin(tick * 0.06 + wy) * 8);
+      g.fillRect(24 + ox, wy, 48, 3); g.fillRect(140 - ox, wy + 5, 54, 3);
+    }
+    // Wooden pier deck on bottom-left + fishing rod casting out!
+    g.fillStyle = '#451a03'; g.fillRect(0, 186, 86, 74);
+    g.fillStyle = '#92400e'; g.fillRect(0, 190, 82, 16); g.fillRect(0, 210, 82, 16); g.fillRect(0, 230, 82, 16);
+    // Hero on pier holding rod
+    const hSpr = (typeof getMyHeroFrames === 'function') ? getMyHeroFrames().right[0] : null;
+    if (hSpr) g.drawImage(hSpr, 18, 150, 34, 40);
+    // Rod + taut fishing line to bobber
+    const bobX = 145, bobDip = phase === 'bite' ? 10 : (phase === 'reel' ? Math.sin(tick * 0.45) * 6 : Math.sin(tick * 0.1) * 2.5);
+    const bobY = 152 + bobDip;
+    g.strokeStyle = '#78350f'; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(46, 174); g.lineTo(94, 128); g.stroke();
+    g.strokeStyle = '#f8fafc'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(94, 128); g.lineTo(bobX, bobY); g.stroke();
+    // Ripples around bobber
+    const rip = 10 + (tick % 24) * 0.9;
+    g.strokeStyle = 'rgba(224,242,254,0.55)'; g.lineWidth = 1.5;
+    g.beginPath(); g.ellipse(bobX, 156, rip, rip * 0.38, 0, 0, Math.PI * 2); g.stroke();
+    // Red-white bobber
+    g.fillStyle = '#ef4444'; g.fillRect(bobX - 5, Math.round(bobY) - 6, 10, 6);
+    g.fillStyle = '#f8fafc'; g.fillRect(bobX - 5, Math.round(bobY), 10, 5);
+
+    if (phase === 'bite') {
+      g.fillStyle = '#020617'; g.fillRect(bobX - 42, 82, 84, 30);
+      g.strokeStyle = '#facc15'; g.lineWidth = 2.5; g.strokeRect(bobX - 42, 82, 84, 30);
+      g.fillStyle = '#fef08a'; g.font = 'bold 14px Consolas'; g.textAlign = 'center';
+      g.fillText('❗ CÁ CẮN!', bobX, 102);
+    }
+
+    // ---------- PHASE 2: STARDEW TENSION COLUMN (RIGHT SIDE) ----------
+    if (phase === 'reel') {
+      // Water column background
+      g.fillStyle = '#020617'; g.fillRect(288, BAR_TOP - 4, 42, BAR_TOTAL + 8);
+      g.fillStyle = '#0c4a6e'; g.fillRect(292, BAR_TOP, 34, BAR_TOTAL);
+      // Player green catch zone bar
+      const inZone = fishY >= greenY - 5 && fishY <= greenY + greenH + 5;
+      g.fillStyle = inZone ? '#4ade80' : '#22c55e';
+      g.fillRect(294, Math.round(greenY), 30, greenH);
+      g.fillStyle = 'rgba(255,255,255,0.38)';
+      g.fillRect(296, Math.round(greenY) + 3, 8, greenH - 6);
+      // Bobbing fish icon inside column
+      _drawPixelFishSprite(g, fish, 309, fishY, 0.72, false);
+
+      // Catch progress bar on far right (x=342..362)
+      g.fillStyle = '#020617'; g.fillRect(340, BAR_TOP - 4, 24, BAR_TOTAL + 8);
+      g.fillStyle = '#1e293b'; g.fillRect(343, BAR_TOP, 18, BAR_TOTAL);
+      const fillH = Math.round((catchProg / 100) * BAR_TOTAL);
+      g.fillStyle = catchProg > 70 ? '#4ade80' : (catchProg > 35 ? '#facc15' : '#f43f5e');
+      g.fillRect(343, BAR_BOT - fillH, 18, fillH);
+      g.fillStyle = '#fef08a'; g.font = 'bold 9.5px Consolas'; g.textAlign = 'center';
+      g.fillText(`${Math.round(catchProg)}%`, 352, BAR_TOP - 8);
+    }
+
+    // Splashes
+    for (let i = splashes.length - 1; i >= 0; i--) {
+      const p = splashes[i];
+      p.x += p.vx * dt60; p.y += p.vy * dt60; p.vy += 0.16 * dt60; p.life -= dt60;
+      g.fillStyle = p.col; g.fillRect(Math.round(p.x), Math.round(p.y), 4, 4);
+      if (p.life <= 0) splashes.splice(i, 1);
+    }
+
+    rafId = requestAnimationFrame(loop);
+  };
+  rafId = requestAnimationFrame(loop);
+}
+
+// ============================================================================
+// 2. 🎣 TIỆM DỤNG CỤ CÂU & THU MUA CÁ SGU (LÃO NGƯ ÔNG HẢI — ZONE 89)
+// ============================================================================
+let _fishShopTab = 'rods';
+
+window.openCityFishingShop = function (tab = 'rods') {
+  _fishShopTab = tab || 'rods';
+  renderCityFishingShop();
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  if (typeof openModal === 'function') openModal('modal-city-shop');
+};
+
+window.buyOrEquipFishingRod = async function (rodId) {
+  const hd = ensureFishingData();
+  const r = getRodDef(rodId);
+  if (!r) return;
+  if (!hd.rods.includes(rodId)) {
+    const paid = (typeof _spendEstateCoins === 'function')
+      ? await _spendEstateCoins(r.price, 'fishing_' + rodId)
+      : ((save.coins || 0) >= r.price ? (save.coins -= r.price, { ok: true }) : { ok: false });
+    if (!paid.ok) return;
+    hd.rods.push(rodId);
+    if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+    if (typeof showZoneToast === 'function') showZoneToast(`🎣 Đã mua & trang bị ${r.icon} ${r.name}! Ra bất kỳ hồ nước nào để thả cần ngay!`);
+  } else {
+    if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+    if (typeof showZoneToast === 'function') showZoneToast(`🎣 Đã đổi sang ${r.icon} ${r.name}!`);
+  }
+  hd.activeRod = rodId;
+  if (typeof updateHUD === 'function') updateHUD();
+  if (typeof persistSave === 'function') persistSave();
+  if (typeof queueCloudSync === 'function') queueCloudSync(true);
+  renderCityFishingShop();
+};
+
+window.buyOrEquipFishingBait = async function (baitId) {
+  const hd = ensureFishingData();
+  const b = getBaitDef(baitId);
+  if (!b) return;
+  const paid = (typeof _spendEstateCoins === 'function')
+    ? await _spendEstateCoins(b.price, 'fishing_' + baitId)
+    : ((save.coins || 0) >= b.price ? (save.coins -= b.price, { ok: true }) : { ok: false });
+  if (!paid.ok) return;
+  hd.baits[baitId] = (hd.baits[baitId] || 0) + b.qty;
+  hd.activeBait = baitId;
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  if (typeof updateHUD === 'function') updateHUD();
+  if (typeof persistSave === 'function') persistSave();
+  if (typeof queueCloudSync === 'function') queueCloudSync(true);
+  if (typeof showZoneToast === 'function') showZoneToast(`🪱 Đã mua +${b.qty} ${b.name} & gắn vào cần!`);
+  renderCityFishingShop();
+};
+
+window.selectActiveBait = function (baitId) {
+  const hd = ensureFishingData();
+  hd.activeBait = (hd.activeBait === baitId) ? null : baitId;
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  if (typeof persistSave === 'function') persistSave();
+  renderCityFishingShop();
+};
+
+window.sellCaughtFish = function (fishId = null) {
+  const hd = ensureFishingData();
+  const rod = hd.activeRod ? getRodDef(hd.activeRod) : null;
+  const mult = rod ? rod.sellMult : 1.0;
+  let totalCoins = 0, totalCount = 0;
+
+  if (fishId) {
+    const cnt = hd.fishInv[fishId] || 0;
+    if (cnt <= 0) return;
+    const f = getFishDef(fishId);
+    totalCoins = Math.round(f.price * mult) * cnt;
+    totalCount = cnt;
+    hd.fishInv[fishId] = 0;
+  } else {
+    Object.keys(hd.fishInv || {}).forEach(fid => {
+      const cnt = hd.fishInv[fid] || 0;
+      if (cnt > 0) {
+        const f = getFishDef(fid);
+        totalCoins += Math.round(f.price * mult) * cnt;
+        totalCount += cnt;
+        hd.fishInv[fid] = 0;
+      }
+    });
+  }
+  if (totalCount <= 0) {
+    if (typeof showZoneToast === 'function') showZoneToast('🧺 Giỏ cá đang trống! Ra bất kỳ hồ nước nào câu cá rồi mang về bán nhé!');
+    return;
+  }
+  if (typeof window.awardParkXp === 'function') {
+    window.awardParkXp(Math.min(30, totalCount * 4), `Bán ${totalCount} con cá`, true, totalCoins);
+  } else {
+    save.coins = (save.coins || 0) + totalCoins;
+  }
+  if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+  if (typeof updateHUD === 'function') updateHUD();
+  if (typeof persistSave === 'function') persistSave();
+  if (typeof queueCloudSync === 'function') queueCloudSync(true);
+  if (typeof showZoneToast === 'function') showZoneToast(`💰 Đã bán ${totalCount} con cá thu về +${totalCoins} Xu!`);
+  renderCityFishingShop();
+};
+
+function renderCityFishingShop() {
+  const titleEl = document.getElementById('city-shop-title');
+  const bodyEl = document.getElementById('city-shop-body');
+  if (!bodyEl) return;
+  const hd = ensureFishingData();
+  const rod = hd.activeRod ? getRodDef(hd.activeRod) : null;
+  const sellMult = rod ? rod.sellMult : 1.0;
+  const fishEntries = Object.entries(hd.fishInv || {}).filter(([, c]) => c > 0);
+  const totalFish = fishEntries.reduce((s, [, c]) => s + c, 0);
+  const totalValue = fishEntries.reduce((s, [fid, c]) => s + Math.round(getFishDef(fid).price * sellMult) * c, 0);
+
+  if (titleEl) titleEl.textContent = `🎣 TIỆM DỤNG CỤ CÂU & CHỢ CÁ SGU • 🪙 ${save.coins || 0} Xu`;
+
+  const tabsHtml = `
+    <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button type="button" class="arc-px-btn ${_fishShopTab === 'rods' ? 'start' : 'back'} sm" onclick="openCityFishingShop('rods')">🎣 Cần Câu</button>
+        <button type="button" class="arc-px-btn ${_fishShopTab === 'baits' ? 'start' : 'back'} sm" onclick="openCityFishingShop('baits')">🪱 Mồi Câu</button>
+        <button type="button" class="arc-px-btn ${_fishShopTab === 'sell' ? 'start' : 'back'} sm" onclick="openCityFishingShop('sell')">🐟 Bán Cá (${totalFish})</button>
+        <button type="button" class="arc-px-btn ${_fishShopTab === 'dex' ? 'start' : 'back'} sm" onclick="openCityFishingShop('dex')">📘 Sổ Cá (${Object.keys(hd.fishDex || {}).length}/${FISHING_SPECIES.length})</button>
+      </div>
+      <span style="font-size:0.75rem;color:#fef08a;font-weight:900;">🪙 ${save.coins || 0} Xu</span>
+    </div>
+  `;
+
+  let html = '';
+  if (_fishShopTab === 'rods') {
+    html = `
+      <div style="font-size:0.76rem;color:#bae6fd;margin-bottom:8px;">Mua Cần Câu xong bạn có thể đứng sát <strong>BẤT KỲ HỒ NƯỚC NÀO</strong> trên mọi bản đồ (TP SGU, Đỉnh Tuyết, SGU Land, Zone 1–6, Hồ Cá Koi Nhà Tôi) bấm <strong>🎣 Thả Cần</strong>!</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+        ${FISHING_RODS.map(r => {
+          const owned = hd.rods.includes(r.id);
+          const active = hd.activeRod === r.id;
+          const canBuy = (save.coins || 0) >= r.price;
+          return `
+            <div style="background:#0f172a;border:2.5px solid ${active ? '#4ade80' : (owned ? '#38bdf8' : '#475569')};padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
+              <div>
+                <div style="font-size:0.92rem;font-weight:900;color:#fef08a;">${r.icon} ${esc(r.name)}</div>
+                <div style="font-size:0.72rem;color:#cbd5e1;margin-top:4px;line-height:1.35;">${esc(r.desc)}</div>
+              </div>
+              <button type="button" class="arc-px-btn ${active ? 'mint' : (owned ? 'lb' : (canBuy ? 'start' : 'back'))} sm" onclick="buyOrEquipFishingRod('${r.id}')">
+                ${active ? '✅ Đang Cầm Cần' : (owned ? '🎣 Trang Bị' : `🪙 Mua ${r.price} Xu`)}
+              </button>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  } else if (_fishShopTab === 'baits') {
+    html = `
+      <div style="font-size:0.76rem;color:#fde68a;margin-bottom:8px;">Gắn Mồi Câu giúp cá cắn nhanh hơn &amp; tăng mạnh tỷ lệ gặp Cá Sử Thi / Huyền Thoại! (Tự tiêu hao 1 viên mỗi lần thả cần)</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+        ${FISHING_BAITS.map(b => {
+          const cnt = hd.baits[b.id] || 0;
+          const active = hd.activeBait === b.id && cnt > 0;
+          const canBuy = (save.coins || 0) >= b.price;
+          return `
+            <div style="background:#0f172a;border:2.5px solid ${active ? '#4ade80' : '#475569'};padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
+              <div>
+                <div style="font-size:0.9rem;font-weight:900;color:#fef08a;">${b.icon} ${esc(b.name)}</div>
+                <div style="font-size:0.72rem;color:#86efac;font-weight:800;margin:2px 0;">Đang có: ${cnt} viên</div>
+                <div style="font-size:0.72rem;color:#cbd5e1;line-height:1.35;">${esc(b.desc)}</div>
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button type="button" class="arc-px-btn ${canBuy ? 'start' : 'back'} sm" onclick="buyOrEquipFishingBait('${b.id}')">🪙 Mua ${b.price} Xu</button>
+                ${cnt > 0 ? `<button type="button" class="arc-px-btn ${active ? 'mint' : 'lb'} sm" onclick="selectActiveBait('${b.id}')">${active ? '✅ Đang Gắn' : 'Gắn Mồi'}</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  } else if (_fishShopTab === 'sell') {
+    html = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#14532d;border:2.5px solid #4ade80;padding:10px;margin-bottom:10px;">
+        <div style="font-size:0.82rem;color:#dcfce7;">
+          Giỏ cá hiện có: <strong style="color:#fef08a;">${totalFish} con</strong> • Tổng giá thu mua: <strong style="color:#4ade80;">+${totalValue} Xu</strong>
+          ${sellMult > 1 ? ` <span style="color:#fde047;">(Bonus +${Math.round((sellMult - 1) * 100)}% từ Cần!)</span>` : ''}
+        </div>
+        <button type="button" class="arc-px-btn start sm" onclick="sellCaughtFish(null)">💰 Bán Tất Cả (+${totalValue} Xu)</button>
+      </div>
+      ${fishEntries.length === 0
+        ? `<div style="text-align:center;padding:18px;color:#94a3b8;font-size:0.8rem;">🧺 Giỏ cá đang trống! Ra 2 hồ nước công viên phía Nam Thành Phố SGU hoặc bất kỳ hồ nào để câu cá nhé!</div>`
+        : `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;">
+            ${fishEntries.map(([fid, cnt]) => {
+              const f = getFishDef(fid);
+              const rar = FISH_RARITY_META[f.rarity] || FISH_RARITY_META.common;
+              const unitP = Math.round(f.price * sellMult);
+              return `
+                <div style="background:#0f172a;border:2px solid ${rar.col};padding:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <div>
+                    <div style="font-size:0.84rem;font-weight:900;color:${rar.col};">🐟 ${esc(f.name)} ×${cnt}</div>
+                    <div style="font-size:0.7rem;color:#94a3b8;">${rar.label} • ${unitP} Xu/con</div>
+                  </div>
+                  <button type="button" class="arc-px-btn mint sm" onclick="sellCaughtFish('${fid}')">+${unitP * cnt} Xu</button>
+                </div>
+              `;
+            }).join('')}
+          </div>`}
+    `;
+  } else {
+    html = `
+      <div style="font-size:0.76rem;color:#bae6fd;margin-bottom:8px;">Sưu tầm đủ <strong>${FISHING_SPECIES.length} loài cá</strong> khắp các hồ nước (Hồ Thành Phố, Hồ Tuyết Đỉnh Tuyết SGU, Hồ SGU Land)!</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:7px;">
+        ${FISHING_SPECIES.map(f => {
+          const maxCm = (hd.fishDex && hd.fishDex[f.id]) || 0;
+          const rar = FISH_RARITY_META[f.rarity] || FISH_RARITY_META.common;
+          return `
+            <div style="background:#0f172a;border:2px solid ${maxCm > 0 ? rar.col : '#334155'};padding:8px;opacity:${maxCm > 0 ? 1 : 0.6};">
+              <div style="font-size:0.82rem;font-weight:900;color:${maxCm > 0 ? rar.col : '#64748b'};">${maxCm > 0 ? '🐟 ' + esc(f.name) : '❓ Chưa phát hiện'}</div>
+              <div style="font-size:0.69rem;color:#94a3b8;margin-top:2px;">${rar.label} • ${maxCm > 0 ? `Kỷ lục: ${maxCm} cm` : `Giá ~${f.price} Xu`}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  bodyEl.innerHTML = tabsHtml + html;
+}
+
+// ============================================================================
 // ❄️ ĐỈNH TUYẾT SGU (ZONE 86) • Y-SLOPED ALPINE PEAK + CABLE CAR + FULL-SCREEN GAMES (v0.19.0)
 //  - Multi-tier Y-elevation snow terraces (Lower Valley -> Mid Plaza -> Upper Summit)
 //    connected by pixel alpine stairways + Blocked East Downhill Cliff Slope (x=29..39)!
@@ -38148,10 +38916,10 @@ const SGU_SNOW_PEAK_TEMPLATE = {
     { kind: 'city_gate',      x: 14, y: 26, w: 4, h: 3, doorX: 15, doorY: 28 }
   ],
   warps: [
-    { x: 15, y: 29, toZone: 89, toX: 26, toY: 28, toDir: 'up', label: 'Về Thành Phố SGU' },
-    { x: 16, y: 29, toZone: 89, toX: 27, toY: 28, toDir: 'up', label: 'Về Thành Phố SGU' },
-    { x: 15, y: 28, toZone: 89, toX: 26, toY: 28, toDir: 'up', label: 'Về Thành Phố SGU' },
-    { x: 16, y: 28, toZone: 89, toX: 27, toY: 28, toDir: 'up', label: 'Về Thành Phố SGU' }
+    { x: 15, y: 29, toZone: 89, toX: 31, toY: 34, toDir: 'up', label: 'Về Thành Phố SGU' },
+    { x: 16, y: 29, toZone: 89, toX: 32, toY: 34, toDir: 'up', label: 'Về Thành Phố SGU' },
+    { x: 15, y: 28, toZone: 89, toX: 31, toY: 34, toDir: 'up', label: 'Về Thành Phố SGU' },
+    { x: 16, y: 28, toZone: 89, toX: 32, toY: 34, toDir: 'up', label: 'Về Thành Phố SGU' }
   ],
   npcs: [
     {
