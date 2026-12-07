@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.18.7';
+  const APP_VERSION = '0.18.8';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.18.8',
+      date: '07/12/2026',
+      title: '🍉 Giảm Nhịp Độ Game Chém Trái Cây • ☕ Dời Tiệm Cà Phê Ra Mặt Tiền Rộng • ❄️ Fix Cổng Đỉnh Tuyết Đi Thẳng Từ Trên Xuống!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CHÉM TRÁI CÂY', text: '🍉 Làm dịu nhịp độ **Chém Trái Cây 16-Bit** (chuẩn hóa `dt60` chống chạy nhanh trên màn hình 120Hz/144Hz, trái cây bay cao và lơ lửng lâu hơn, giãn nhịp đợt ném để dễ tạo Combo!).' },
+        { tag: 'TP SGU', text: '☕ Dời **Tiệm SGU Cà Phê Phố** lên ngay mặt tiền Đại Lộ Nam rộng thoáng (cạnh Tiệm Hào Quang, cửa mở thẳng ra đường lớn) — bước vào & ra siêu dễ!' },
+        { tag: 'CỔNG TUYẾT', text: '❄️ Sửa va chạm vòm giữa **❄️ Cổng Đỉnh Tuyết** — giờ đi bộ thẳng từ đại lộ phía trên xuống hay từ dưới lên đều lọt qua cổng lên **Đỉnh Tuyết SGU** mượt mà!' }
+      ]
+    },
     {
       version: '0.18.7',
       date: '07/12/2026',
       title: '🏰 Nâng Cấp Biệt Thự & Dinh Thự • 🎨 Đổi Màu Mái/Tường • 🚪 Mở Phòng Ngủ/Tắm/Bếp/Game • 🐾 Nhà Pet • 🗺️ Mở Rộng Vườn 4 Hướng + Mở Rộng TP SGU!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'TP SGU LỚN HƠN', text: '🏙️ **Mở rộng Thành Phố SGU (54×34 ô)** thoáng rộng hơn hẳn với 2 khu văn phòng mới: **🏛️ Sàn Bất Động Sản SGU** (*Thầu Xây Dựng Phát* — góc Đông Bắc) & **🗺️ Sở Địa Chính SGU** (*Kỹ Sư Địa Chính Lan* — góc Đông Nam)!' },
         { tag: 'BIỆT THỰ & MÁI', text: '🏰 **Nâng cấp 4 cấp Nhà** (*Nhà Gỗ → Nhà Phố 2 Tầng → Biệt Thự Sân Vườn 8×4 → Dinh Thự Hoàng Gia 8×5*): **cả nhà ngoài vườn lẫn phòng bên trong đều to rộng hơn thật sự** (`16×12` → `28×18` ô), kèm **8 màu mái nhà** & **6 màu tường** đổi tự do!' },
