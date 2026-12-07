@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.18.8';
+  const APP_VERSION = '0.19.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.19.0',
+      date: '07/12/2026',
+      title: '🏔️ Đỉnh Tuyết SGU Dốc 3 Tầng • 🚡 Trạm Cáp Treo Bay Tuyết • 🎿 Trượt Tuyết Ngang Full-Screen & Đếm Ngược 3-2-1!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MAP TUYẾT', text: '🏔️ Thiết kế lại **Đỉnh Tuyết SGU (40×30 ô)** có **độ dốc sườn núi 3 tầng rõ rệt theo phương Y** (Thung Lũng → Sườn Dốc Trung Tâm → Tầng Đỉnh Tuyết nối bằng cầu thang đá) và **sườn dốc tuyết hiểm trở mé phải bị rào chắn không cho đi**!' },
+        { tag: 'CÁP TREO', text: '🚡 Thay tháp cũ bằng **Trạm Cáp Treo Bay Tuyết (`snow_cable_car`)** với bánh xe cáp xoay & 2 cabin cáp treo đung đưa chạy dọc dây cáp nối xuống sườn núi tuyết bên phải!' },
+        { tag: 'FULL SCREEN 3-2-1', text: '🎿🪽 Cả **Trượt Tuyết Đổ Dốc** lẫn **Flappy Hero Tuyết** nay có **Menu Bắt Đầu** → mở **Full Screen toàn màn hình (`100vw × 100vh`)** → **đếm ngược `3 - 2 - 1 - GO!!`**! Riêng Trượt Tuyết đã nâng cấp sang **góc nhìn ngang (di chuyển Lên/Xuống + Nhảy `Space`)** kết hợp Sương Mù (Fog) & Mốc Thời Gian!' }
+      ]
+    },
     {
       version: '0.18.8',
       date: '07/12/2026',
       title: '🍉 Giảm Nhịp Độ Game Chém Trái Cây • ☕ Dời Tiệm Cà Phê Ra Mặt Tiền Rộng • ❄️ Fix Cổng Đỉnh Tuyết Đi Thẳng Từ Trên Xuống!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CHÉM TRÁI CÂY', text: '🍉 Làm dịu nhịp độ **Chém Trái Cây 16-Bit** (chuẩn hóa `dt60` chống chạy nhanh trên màn hình 120Hz/144Hz, trái cây bay cao và lơ lửng lâu hơn, giãn nhịp đợt ném để dễ tạo Combo!).' },
         { tag: 'TP SGU', text: '☕ Dời **Tiệm SGU Cà Phê Phố** lên ngay mặt tiền Đại Lộ Nam rộng thoáng (cạnh Tiệm Hào Quang, cửa mở thẳng ra đường lớn) — bước vào & ra siêu dễ!' },
