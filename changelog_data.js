@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.17.2';
+  const APP_VERSION = '0.17.3';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.17.3',
+      date: '07/12/2026',
+      title: '📱 Full Icon Pixel 16-Bit Trên Điện Thoại • 💬 Chat Trực Tiếp & Chat Nhanh • 🅱️ Nút B Mở Biểu Cảm/Tư Thế • 🎬 Scrollbar Riêng Khung Chat Rạp!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'RẠP PHIM', text: '🎬 Cố định chiều cao & thêm **thanh cuộn pixel riêng (scrollbar)** cho khung **Chat Trong Rạp (`#wp-chat-log`)** kèm `overscroll-behavior: contain` — chat dài bao nhiêu cũng chỉ cuộn trong khung chat, không bao giờ đẩy trôi màn hình video player!' },
+        { tag: 'MOBILE CHAT', text: '💬 Thêm **Khung Chat Trực Tiếp nổi (`#m-live-chat`)** trên điện thoại (cả **màn dọc & màn ngang**): thấy ngay tin nhắn mới của đồng đội mà không cần mở bảng chat, kèm nút **Chat nhanh 1 chạm** (5 câu gửi nhanh + ô nhập gọn) và nút thu gọn `−` / mở full `▲`!' },
+        { tag: 'NÚT B', text: '🅱️ Nâng cấp **Nút B (`B / EMOTE`)** trên tay cầm điện thoại thành nút mở **Vòng Tròn Biểu Cảm & Tư Thế 16-Bit** (hỗ trợ chạm/vuốt mượt trên iOS & Android và vẽ lại toàn bộ lát bánh bằng Pixel SVG sắc nét)!' },
+        { tag: 'PIXEL ICON', text: '🎨 Thiết kế lại toàn bộ **icon trên điện thoại** (thanh menu nhanh, nút Biểu Cảm / Tư Thế / Ping, thanh HUD Xu / Trạng thái Online / Khu vực, tab Chat & Vòng Biểu Cảm) bằng **16-bit Pixel Art SVG (`crispEdges`)** thay cho emoji gốc của Apple/hệ thống!' }
+      ]
+    },
     {
       version: '0.17.2',
       date: '07/12/2026',
       title: '🤝 Giao Diện Tương Tác Đồng Đội & Lời Mời Thách Đấu 1v1 Phong Cách Pixel 16-Bit!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'PIXEL UI', text: '🤝 Thiết kế lại hoàn toàn khung **Tương Tác Với Đồng Đội (`#modal-peer-action`)** và **Lời Mời Solo 1v1 (`#modal-pvp-invite`)** theo đúng chuẩn Pixel RPG 16-bit: viền vàng-đen nổi khối, thẻ nhân vật kèm danh hiệu & vị trí tiếng Việt chuẩn (`🏙️ TP SGU`, `🎡 SGU Land`, `🏡 Vườn Nhà`...) và hệ thống nút bấm 3D pixel đồng bộ!' }
       ]

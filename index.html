@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.17.2-mxddbp2t" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.2-mxddbp2t" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.2-mxddbp2t" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.2-mxddbp2t" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.2-mxddbp2t" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.2-mxddbp2t" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.2-mxddbp2t" />
+  <link rel="manifest" href="./manifest.json?v=0.17.3-mxddo18z" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.3-mxddo18z" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.3-mxddo18z" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.3-mxddo18z" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.3-mxddo18z" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.3-mxddo18z" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.3-mxddo18z" />
   <script>
-    window.APP_BUILD_ID = "0.17.2-mxddbp2t";
+    window.APP_BUILD_ID = "0.17.3-mxddo18z";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2573,7 +2573,7 @@
       pointer-events: none; animation: wpFloatUp 2.2s ease-out forwards; z-index: 6;
     }
     .wp-layout {
-      display: grid; grid-template-columns: 1fr 270px; gap: 10px; align-items: stretch;
+      display: grid; grid-template-columns: minmax(0, 1fr) 276px; gap: 10px; align-items: start;
     }
     @media (max-width: 820px) { .wp-layout { grid-template-columns: 1fr; } }
     .wp-stage {
@@ -2641,14 +2641,30 @@
       position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5;
     }
     .wp-sidebar {
-      display: flex; flex-direction: column; gap: 8px; min-height: 0;
+      display: flex; flex-direction: column; gap: 8px; min-height: 0; min-width: 0;
     }
     .wp-panel {
-      background: #090617; border: 2px solid #334155; padding: 7px 8px;
+      background: #090617; border: 2px solid #334155; padding: 7px 8px; min-width: 0;
+    }
+    .wp-chat-panel {
+      display: flex; flex-direction: column; min-height: 0; overflow: hidden;
     }
     .wp-chat-box {
-      height: 145px; overflow-y: auto; background: #04030d; border: 2px solid #1e293b;
-      padding: 6px; margin-bottom: 6px;
+      height: 225px; min-height: 145px; max-height: 245px;
+      overflow-y: auto; overflow-x: hidden;
+      overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+      scrollbar-gutter: stable;
+      scrollbar-width: thin; scrollbar-color: #facc15 #0b1024;
+      background: #04030d; border: 2px solid #1e293b;
+      padding: 6px 7px; margin-bottom: 6px;
+      word-break: break-word; overflow-wrap: anywhere;
+    }
+    .wp-chat-box::-webkit-scrollbar { width: 8px; }
+    .wp-chat-box::-webkit-scrollbar-track { background: #090617; border-left: 1px solid #1e293b; }
+    .wp-chat-box::-webkit-scrollbar-thumb { background: #facc15; border: 2px solid #090617; }
+    .wp-chat-box::-webkit-scrollbar-thumb:hover { background: #fef08a; }
+    @media (max-width: 820px) {
+      .wp-chat-box { height: 170px; min-height: 130px; max-height: 190px; }
     }
     #home-dock-bar {
       position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
@@ -2684,7 +2700,31 @@
       max-width: 460px;
       margin: 0 auto;
     }
-    /* Fix mobile handheld quickbar so Free-Roam (6 btns) & Study (8 btns) never wrap awkwardly */
+    /* ==================== 16-BIT PIXEL MOBILE HUD, QUICKBAR, B-EMOTE & LIVE CHAT (v0.17.3) ==================== */
+    .px-chip-ic {
+      display: inline-block; width: 12px; height: 12px;
+      vertical-align: -2px; margin-right: 3px;
+      image-rendering: pixelated; flex: none;
+    }
+    .px-tab-ic {
+      display: inline-block; width: 13px; height: 13px;
+      vertical-align: -2px; margin-right: 4px;
+      image-rendering: pixelated;
+    }
+    body.is-mobile-ui .ig-chip,
+    body.is-mobile-ui .time-pill-btn {
+      border-radius: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 2px !important;
+      font-family: Consolas, 'Courier New', monospace !important;
+    }
+    body.is-mobile-ui .ig-player-card {
+      border-radius: 0 !important;
+      box-shadow: inset 1px 1px 0 rgba(255,255,255,0.14), 0 2px 0 #020617 !important;
+    }
+    body.is-mobile-ui .ig-avatar-btn { border-radius: 0 !important; }
+    /* Crisp 16-bit squared pixel bevels + Pixel Art SVG icons on Mobile Handheld Deck */
     body.is-mobile-ui .mh-quickbar {
       display: flex !important;
       gap: 4px !important;
@@ -2692,7 +2732,236 @@
     body.is-mobile-ui .mh-qbtn {
       flex: 1 1 0 !important;
       min-width: 0 !important;
+      border-radius: 0 !important;
+      height: 40px !important;
+      padding: 3px 1px 2px !important;
+      gap: 2px !important;
+      background: #172038 !important;
+      border: 2px solid #020617 !important;
+      box-shadow:
+        inset 2px 2px 0 #334155,
+        inset -2px -2px 0 #0b1120,
+        0 2px 0 #020617 !important;
+      color: #e2e8f0 !important;
+      font-family: Consolas, 'Courier New', monospace !important;
+      letter-spacing: 0.2px;
     }
+    body.is-mobile-ui .mh-qbtn .ic {
+      display: flex; align-items: center; justify-content: center;
+      width: 17px; height: 17px; line-height: 1;
+    }
+    body.is-mobile-ui .mh-qbtn .ic svg {
+      width: 16px; height: 16px; display: block;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 1px 0 #020617);
+    }
+    body.is-mobile-ui .mh-qbtn:active {
+      transform: translateY(2px) !important;
+      box-shadow: inset 2px 2px 0 #0b1120 !important;
+      background: #1e293b !important;
+      color: #fef08a !important;
+    }
+    body.is-mobile-ui .mh-qbtn.accent {
+      background: #1e3a8a !important;
+      border-color: #facc15 !important;
+      color: #fef08a !important;
+      box-shadow:
+        inset 2px 2px 0 #3b82f6,
+        inset -2px -2px 0 #172554,
+        0 2px 0 #020617 !important;
+    }
+    .mh-qdot {
+      position: absolute; top: -4px; right: -3px;
+      min-width: 13px; height: 13px; padding: 0 2px;
+      background: #ef4444; color: #fff;
+      border: 1.5px solid #020617;
+      font-size: 0.52rem; font-weight: 900; line-height: 10px;
+      text-align: center; display: none; z-index: 3;
+      box-shadow: 0 1px 0 #020617;
+    }
+    .mh-qdot.show { display: block; }
+    .mh-qdot.gold { background: #facc15; color: #020617; }
+    body.is-mobile-ui .mh-mini-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 28px; padding: 0;
+      border-radius: 0 !important;
+      background: #172038; border: 2px solid #020617;
+      box-shadow: inset 2px 2px 0 #334155, inset -2px -2px 0 #0b1120, 0 3px 0 #020617;
+    }
+    body.is-mobile-ui .mh-mini-pill svg {
+      width: 16px; height: 16px; display: block; image-rendering: pixelated;
+    }
+    /* Upgraded Golden 16-Bit Pixel "B / EMOTE" Button */
+    body.is-mobile-ui .mh-btn-b {
+      width: 50px !important; height: 50px !important;
+      bottom: 0px !important; left: 0px !important;
+      background: #d97706 !important;
+      border: 3px solid #020617 !important;
+      box-shadow:
+        0 -2px 0 #020617, 0 2px 0 #020617, -2px 0 0 #020617, 2px 0 0 #020617,
+        inset 3px 3px 0 #fde047,
+        inset -3px -3px 0 #92400e,
+        0 5px 0 #451a03 !important;
+      color: #fff !important;
+      flex-direction: column !important;
+      gap: 1px !important;
+    }
+    body.is-mobile-ui .mh-btn-b .b-letter {
+      font-size: 1.05rem; font-weight: 900; line-height: 1;
+      text-shadow: 2px 2px 0 #451a03;
+    }
+    body.is-mobile-ui .mh-btn-b .b-sub {
+      font-size: 0.44rem; font-weight: 900; letter-spacing: 0.4px;
+      color: #fef9c3; line-height: 1;
+    }
+    body.is-mobile-ui .mh-btn-b:active,
+    body.is-mobile-ui .mh-btn-b.pressed {
+      transform: translateY(3px) !important;
+      background: #b45309 !important;
+      box-shadow:
+        0 -2px 0 #020617, 0 2px 0 #020617, -2px 0 0 #020617, 2px 0 0 #020617,
+        inset 2px 2px 0 #78350f,
+        0 1px 0 #451a03 !important;
+    }
+    body.is-mobile-ui.mobile-landscape .mh-quickbar {
+      max-width: 312px !important;
+    }
+    body.is-mobile-ui.mobile-landscape .mh-qbtn {
+      height: 31px !important; font-size: 0.48rem !important;
+    }
+    body.is-mobile-ui.mobile-landscape .mh-qbtn .ic { width: 14px; height: 14px; }
+    body.is-mobile-ui.mobile-landscape .mh-qbtn .ic svg { width: 13px; height: 13px; }
+    body.is-mobile-ui.mobile-landscape .mh-btn-b {
+      width: 44px !important; height: 44px !important;
+    }
+    body.is-mobile-ui.mobile-landscape .mh-btn-b .b-letter { font-size: 0.92rem; }
+    body.is-mobile-ui.mobile-landscape .mh-btn-b .b-sub { font-size: 0.4rem; }
+
+    /* Mobile Live Chat Ticker & 1-Tap Quick-Reply Overlay (Portrait + Landscape!) */
+    #m-live-chat { display: none; }
+    body.is-mobile-ui #m-live-chat {
+      display: flex; flex-direction: column; gap: 3px;
+      position: absolute; left: 6px; bottom: 5px;
+      width: min(76%, 272px); max-width: calc(100% - 12px);
+      z-index: 22; pointer-events: none;
+      font-family: Consolas, 'Courier New', monospace;
+      transition: opacity 0.25s ease;
+    }
+    body.is-mobile-ui.mobile-landscape #m-live-chat {
+      left: 50%; bottom: 6px; transform: translateX(-50%);
+      width: min(44vw, 304px);
+    }
+    body.is-mobile-ui.mobile-landscape.home-zone-active #m-live-chat {
+      left: 6px; top: 52px; bottom: auto; transform: none;
+      width: min(36vw, 240px);
+    }
+    body.is-mobile-ui #m-live-chat.idle { opacity: 0.62; }
+    body.is-mobile-ui #m-live-chat.reply-open { opacity: 1 !important; pointer-events: auto; }
+    body.is-mobile-ui.fpv-active #m-live-chat,
+    #ig-chat-drawer.open ~ #m-live-chat,
+    #pkmn-dialogue.open ~ #m-live-chat {
+      display: none !important;
+    }
+    .m-lc-lines {
+      display: flex; flex-direction: column; gap: 2px;
+      background: rgba(7, 11, 24, 0.72);
+      border: 2px solid rgba(148, 163, 184, 0.55);
+      box-shadow: 0 2px 0 rgba(2, 6, 23, 0.85);
+      padding: 4px 6px;
+      max-height: 66px; overflow: hidden;
+      pointer-events: auto; cursor: pointer;
+    }
+    #m-live-chat.folded .m-lc-lines { display: none; }
+    .m-lc-line {
+      font-size: 0.64rem; line-height: 1.24; color: #f8fafc;
+      text-shadow: 1px 1px 0 #020617;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .m-lc-line .lc-n { color: #fde047; font-weight: 900; }
+    .m-lc-line.sys { color: #7dd3fc; font-weight: 800; }
+    .m-lc-bar {
+      display: inline-flex; align-items: center; gap: 3px;
+      align-self: flex-start; pointer-events: auto;
+    }
+    .m-lc-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(15, 23, 42, 0.9); color: #fef08a;
+      border: 2px solid #020617;
+      box-shadow: inset 1px 1px 0 #475569, 0 2px 0 #020617;
+      padding: 2px 7px; font-family: inherit; font-size: 0.62rem; font-weight: 900;
+      cursor: pointer; line-height: 1.2;
+    }
+    .m-lc-pill svg { width: 12px; height: 12px; image-rendering: pixelated; flex: none; }
+    .m-lc-pill:active { transform: translateY(1px); background: #1e293b; }
+    .m-lc-pill.mini { padding: 2px 6px; color: #cbd5e1; }
+    .m-lc-quick {
+      display: none; flex-direction: column; gap: 4px;
+      background: rgba(11, 17, 34, 0.96);
+      border: 2px solid #facc15;
+      box-shadow: 0 0 0 2px #020617, 0 4px 0 #020617;
+      padding: 5px 6px; pointer-events: auto;
+    }
+    #m-live-chat.reply-open .m-lc-quick { display: flex; }
+    .m-lc-chips {
+      display: flex; gap: 3px; flex-wrap: nowrap; overflow-x: auto;
+      scrollbar-width: none; padding-bottom: 1px;
+    }
+    .m-lc-chips::-webkit-scrollbar { display: none; }
+    .m-lc-chip {
+      flex: none; background: #1e293b; color: #fef08a;
+      border: 1.5px solid #475569; padding: 2px 6px;
+      font-family: inherit; font-size: 0.6rem; font-weight: 900;
+      cursor: pointer; white-space: nowrap;
+      box-shadow: 0 1px 0 #020617;
+    }
+    .m-lc-chip:active { background: #facc15; color: #020617; }
+    .m-lc-inprow { display: flex; gap: 4px; align-items: center; }
+    .m-lc-inp {
+      flex: 1; min-width: 0; background: #020617; color: #f8fafc;
+      border: 2px solid #38bdf8; padding: 3px 6px;
+      font-family: inherit; font-size: 0.7rem; font-weight: 700;
+      outline: none; border-radius: 0;
+    }
+    .m-lc-inp:focus { border-color: #facc15; }
+    .m-lc-send {
+      background: #22c55e; color: #020617; border: 2px solid #020617;
+      box-shadow: inset 1px 1px 0 #86efac, 0 2px 0 #020617;
+      padding: 3px 8px; font-family: inherit; font-size: 0.66rem; font-weight: 900;
+      cursor: pointer;
+    }
+    .m-lc-send:active { transform: translateY(1px); }
+
+    /* Responsive 16-Bit Pixel Radial Emote & Pose Wheel on Mobile */
+    body.is-mobile-ui .rw-tabs {
+      border-radius: 0 !important;
+      border: 2.5px solid #facc15 !important;
+      box-shadow: 0 0 0 2px #020617, 0 3px 0 #020617 !important;
+      gap: 4px; padding: 3px;
+    }
+    body.is-mobile-ui .rw-tab {
+      border-radius: 0 !important;
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: Consolas, 'Courier New', monospace !important;
+      font-size: 0.68rem !important; padding: 4px 8px !important;
+    }
+    body.is-mobile-ui .rw-wheel-wrap {
+      width: min(244px, 60vmin); height: min(244px, 60vmin);
+    }
+    body.is-mobile-ui #rw-svg {
+      width: 100%; height: 100%;
+    }
+    body.is-mobile-ui.mobile-landscape .rw-wheel-wrap {
+      width: min(214px, 64dvh); height: min(214px, 64dvh);
+    }
+    body.is-mobile-ui .rw-hint {
+      border-radius: 0 !important;
+      font-family: Consolas, 'Courier New', monospace !important;
+      font-size: 0.6rem !important; padding: 2px 8px !important;
+      max-width: 92%; text-align: center;
+    }
+    body.is-mobile-ui.mobile-landscape .rw-hint { display: none; }
+    .rw-tab svg { width: 13px; height: 13px; image-rendering: pixelated; flex: none; }
+    .rw-slice-txt { font-family: Consolas, 'Courier New', monospace !important; }
     /* ==================== CLEAN MOBILE MY-HOME DOCK UI (v0.14.11) ==================== */
     /* Portrait: dock cleanly OUTSIDE canvas inside handheld bezel (0% canvas obstruction!) */
     body.is-mobile-ui.mobile-portrait.home-zone-active #home-dock-mobile-host {
@@ -2916,12 +3185,12 @@
     <div class="ig-chat-drawer open" id="ig-chat-drawer" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
       <div class="ig-chat-hd">
         <div class="ig-chat-tabs">
-          <button type="button" class="ig-chat-tab active" id="ig-tab-chat" onclick="if(typeof switchChatDrawerTab==='function')switchChatDrawerTab('chat')">💬 Chat</button>
-          <button type="button" class="ig-chat-tab" id="ig-tab-friends" onclick="if(typeof switchChatDrawerTab==='function')switchChatDrawerTab('friends')">🤝 Bạn Bè <span id="chat-friends-badge" class="ig-chat-tab-badge" style="display:none;">0</span></button>
+          <button type="button" class="ig-chat-tab active" id="ig-tab-chat" onclick="if(typeof switchChatDrawerTab==='function')switchChatDrawerTab('chat')"><svg class="px-tab-ic" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="9" fill="#22c55e"/><rect x="3" y="3" width="10" height="7" fill="#dcfce7"/><rect x="4" y="11" width="3" height="2" fill="#22c55e"/><rect x="5" y="6" width="1" height="1" fill="#15803d"/><rect x="7" y="6" width="2" height="1" fill="#15803d"/><rect x="10" y="6" width="1" height="1" fill="#15803d"/></svg>Chat</button>
+          <button type="button" class="ig-chat-tab" id="ig-tab-friends" onclick="if(typeof switchChatDrawerTab==='function')switchChatDrawerTab('friends')"><svg class="px-tab-ic" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="3" width="4" height="4" fill="#fde0c4"/><rect x="9" y="3" width="4" height="4" fill="#fde0c4"/><rect x="2" y="8" width="6" height="5" fill="#4ade80"/><rect x="8" y="8" width="6" height="5" fill="#38bdf8"/><rect x="6" y="1" width="4" height="2" fill="#f43f5e"/></svg>Bạn Bè <span id="chat-friends-badge" class="ig-chat-tab-badge" style="display:none;">0</span></button>
         </div>
         <div class="ig-chat-hd-btns">
           <button type="button" class="ig-chat-mini" title="Mở rộng / Thu gọn khung chat" onclick="const d=document.getElementById('ig-chat-drawer');d.classList.toggle('expanded');this.textContent=d.classList.contains('expanded')?'▼ THU':'▲ CAO';">▲ CAO</button>
-          <button type="button" class="ig-chat-mini" title="Ẩn tạm khung chat (bấm icon 💬 để mở lại)" onclick="document.getElementById('ig-chat-drawer').classList.remove('open')">−</button>
+          <button type="button" class="ig-chat-mini" title="Ẩn tạm khung chat" onclick="document.getElementById('ig-chat-drawer').classList.remove('open')">−</button>
         </div>
       </div>
       <div class="ig-chat-body">
@@ -2934,6 +3203,35 @@
           </div>
         </div>
         <div id="ig-chat-friends-pane" class="ig-chat-friends-pane" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- MOBILE LIVE CHAT TICKER & 1-TAP QUICK-REPLY BAR (Visible on Mobile Portrait & Landscape without opening drawer!) -->
+    <div id="m-live-chat" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+      <div class="m-lc-quick" id="m-quick-reply-box">
+        <div class="m-lc-chips">
+          <button type="button" class="m-lc-chip" onclick="sendQuickMobileChat('Chào mọi người!')">Chào!</button>
+          <button type="button" class="m-lc-chip" onclick="sendQuickMobileChat('Đi chơi khu vui chơi đê!')">Đi chơi!</button>
+          <button type="button" class="m-lc-chip" onclick="sendQuickMobileChat('Đợi mình chút nhé!')">Đợi tí!</button>
+          <button type="button" class="m-lc-chip" onclick="sendQuickMobileChat('Hahaha vui quá!')">Haha!</button>
+          <button type="button" class="m-lc-chip" onclick="sendQuickMobileChat('GG đỉnh quá!')">GG!</button>
+        </div>
+        <div class="m-lc-inprow">
+          <input type="text" class="m-lc-inp" id="m-quick-chat-inp" maxlength="160" placeholder="Nhắn nhanh cả nhóm..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendQuickMobileChat();}" />
+          <button type="button" class="m-lc-send" onclick="sendQuickMobileChat()">GỬI</button>
+          <button type="button" class="m-lc-pill mini" onclick="toggleMobileQuickReply(false)" title="Đóng">✕</button>
+        </div>
+      </div>
+      <div class="m-lc-lines" id="m-live-chat-lines" onclick="toggleMobileQuickReply()" title="Chạm để nhắn nhanh">
+        <div class="m-lc-line sys">&gt; Chat trực tiếp hiện ngay tại đây — chạm để trả lời nhanh!</div>
+      </div>
+      <div class="m-lc-bar">
+        <button type="button" class="m-lc-pill" onclick="toggleMobileQuickReply()" title="Mở thanh chat nhanh">
+          <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="9" fill="#22c55e"/><rect x="3" y="3" width="10" height="7" fill="#dcfce7"/><rect x="4" y="11" width="3" height="2" fill="#22c55e"/><rect x="5" y="6" width="1" height="1" fill="#15803d"/><rect x="7" y="6" width="2" height="1" fill="#15803d"/><rect x="10" y="6" width="1" height="1" fill="#15803d"/></svg>
+          <span>Chat nhanh</span>
+        </button>
+        <button type="button" class="m-lc-pill mini" id="m-lc-fold-btn" onclick="toggleMobileLiveChatFold()" title="Thu gọn / Hiện dòng chat">−</button>
+        <button type="button" class="m-lc-pill mini" onclick="openMobileFullChatDrawer()" title="Mở đầy đủ Chat &amp; Bạn Bè">▲</button>
       </div>
     </div>
 
@@ -3126,15 +3424,44 @@
   <!-- ==================== DEDICATED 16-BIT MOBILE HANDHELD CONTROLLER DECK ==================== -->
   <div id="mobile-handheld-deck" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
     <div class="mh-quickbar">
-      <button type="button" class="mh-qbtn" id="mh-btn-bag" onclick="if(typeof openBagModal==='function')openBagModal()" title="Túi Đồ &amp; Pet"><span class="ic">🎒</span><span>Túi</span></button>
-      <button type="button" class="mh-qbtn study-only-ui" onclick="document.getElementById('btn-pokedex').click()" title="Sổ Tay &amp; DB"><span class="ic">📘</span><span>Sổ</span></button>
-      <button type="button" class="mh-qbtn study-only-ui" onclick="document.getElementById('btn-inspector').click()" title="Kho Code"><span class="ic">💻</span><span>Code</span></button>
-      <button type="button" class="mh-qbtn accent" id="mh-btn-map" onclick="openPixelWorldMap()" title="Bản Đồ &amp; Dịch Chuyển"><span class="ic">🗺️</span><span>Map</span></button>
-      <button type="button" class="mh-qbtn" id="mh-btn-friends" onclick="if(typeof openFriendsModal==='function')openFriendsModal()" title="Bạn Bè &amp; Thăm Nhà"><span class="ic">🤝</span><span>Bạn</span></button>
-      <button type="button" class="mh-qbtn" onclick="document.getElementById('btn-leaderboard').click()" title="Bảng Xếp Hạng"><span class="ic">🏆</span><span>Top</span></button>
-      <button type="button" class="mh-qbtn" id="mh-btn-chat" onclick="document.getElementById('btn-chat-toggle').click()" title="Chat Nhóm Online"><span class="ic">💬</span><span>Chat</span></button>
-      <button type="button" class="mh-qbtn" id="mh-btn-guide" onclick="startPixelCoachTour(false)" title="Hướng Dẫn Tương Tác &amp; Cẩm Nang"><span class="ic">📖</span><span>HD</span></button>
-      <button type="button" class="mh-qbtn" id="mh-btn-settings" onclick="openModal('modal-settings')" title="Cài Đặt"><span class="ic">⚙️</span><span>Cài</span></button>
+      <button type="button" class="mh-qbtn" id="mh-btn-bag" onclick="if(typeof openBagModal==='function')openBagModal()" title="Túi Đồ &amp; Pet">
+        <span class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="2" fill="#78350f"/><rect x="3" y="3" width="10" height="11" fill="#92400e"/><rect x="4" y="4" width="8" height="9" fill="#d97706"/><rect x="4" y="4" width="8" height="3" fill="#f59e0b"/><rect x="5" y="8" width="6" height="4" fill="#b45309"/><rect x="7" y="7" width="2" height="2" fill="#fef08a"/><rect x="2" y="6" width="2" height="6" fill="#78350f"/><rect x="12" y="6" width="2" height="6" fill="#78350f"/></svg></span>
+        <span>Túi</span>
+      </button>
+      <button type="button" class="mh-qbtn study-only-ui" onclick="document.getElementById('btn-pokedex').click()" title="Sổ Tay &amp; DB">
+        <span class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="10" height="14" fill="#1d4ed8"/><rect x="4" y="2" width="8" height="12" fill="#3b82f6"/><rect x="2" y="2" width="2" height="12" fill="#1e3a8a"/><rect x="5" y="4" width="6" height="2" fill="#fef08a"/><rect x="5" y="7" width="5" height="1" fill="#e0f2fe"/><rect x="5" y="9" width="6" height="1" fill="#e0f2fe"/><rect x="10" y="12" width="2" height="4" fill="#ef4444"/></svg></span>
+        <span>Sổ</span>
+      </button>
+      <button type="button" class="mh-qbtn study-only-ui" onclick="document.getElementById('btn-inspector').click()" title="Kho Code">
+        <span class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="2" width="14" height="12" fill="#581c87"/><rect x="2" y="3" width="12" height="10" fill="#0f172a"/><rect x="2" y="3" width="12" height="2" fill="#9333ea"/><rect x="4" y="7" width="1" height="1" fill="#38bdf8"/><rect x="5" y="8" width="1" height="1" fill="#38bdf8"/><rect x="4" y="9" width="1" height="1" fill="#38bdf8"/><rect x="7" y="9" width="4" height="1" fill="#4ade80"/></svg></span>
+        <span>Code</span>
+      </button>
+      <button type="button" class="mh-qbtn accent" id="mh-btn-map" onclick="openPixelWorldMap()" title="Bản Đồ &amp; Dịch Chuyển">
+        <span class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="3" width="4" height="10" fill="#fde68a"/><rect x="5" y="2" width="6" height="10" fill="#fef3c7"/><rect x="11" y="3" width="4" height="10" fill="#fcd34d"/><rect x="2" y="5" width="3" height="4" fill="#4ade80"/><rect x="6" y="4" width="4" height="3" fill="#38bdf8"/><rect x="7" y="7" width="2" height="2" fill="#ef4444"/><rect x="12" y="6" width="2" height="4" fill="#22c55e"/></svg></span>
+        <span>Map</span>
+      </button>
+      <button type="button" class="mh-qbtn" id="mh-btn-friends" onclick="if(typeof openFriendsModal==='function')openFriendsModal()" title="Bạn Bè &amp; Thăm Nhà">
+        <span class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="3" width="4" height="4" fill="#fde0c4"/><rect x="9" y="3" width="4" height="4" fill="#fde0c4"/><rect x="2" y="8" width="6" height="5" fill="#4ade80"/><rect x="8" y="8" width="6" height="5" fill="#38bdf8"/><rect x="6" y="1" width="4" height="2" fill="#f43f5e"/></svg></span>
+        <span>Bạn</span>
+        <span class="mh-qdot" id="mh-friends-badge">0</span>
+      </button>
+      <button type="button" class="mh-qbtn" onclick="document.getElementById('btn-leaderboard').click()" title="Bảng Xếp Hạng">
+        <span class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="2" width="8" height="6" fill="#facc15"/><rect x="2" y="3" width="2" height="3" fill="#eab308"/><rect x="12" y="3" width="2" height="3" fill="#eab308"/><rect x="5" y="3" width="2" height="3" fill="#fef08a"/><rect x="6" y="8" width="4" height="2" fill="#ca8a04"/><rect x="7" y="10" width="2" height="2" fill="#eab308"/><rect x="4" y="12" width="8" height="2" fill="#92400e"/></svg></span>
+        <span>Top</span>
+      </button>
+      <button type="button" class="mh-qbtn" id="mh-btn-chat" onclick="openMobileFullChatDrawer()" title="Chat Nhóm Online">
+        <span class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="9" fill="#22c55e"/><rect x="3" y="3" width="10" height="7" fill="#dcfce7"/><rect x="4" y="11" width="3" height="2" fill="#22c55e"/><rect x="4" y="13" width="2" height="1" fill="#15803d"/><rect x="5" y="6" width="1" height="1" fill="#15803d"/><rect x="7" y="6" width="2" height="1" fill="#15803d"/><rect x="10" y="6" width="1" height="1" fill="#15803d"/></svg></span>
+        <span>Chat</span>
+        <span class="mh-qdot gold" id="mh-chat-dot">!</span>
+      </button>
+      <button type="button" class="mh-qbtn" id="mh-btn-guide" onclick="startPixelCoachTour(false)" title="Hướng Dẫn Tương Tác &amp; Cẩm Nang">
+        <span class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#f59e0b"/><rect x="3" y="3" width="10" height="10" fill="#fef3c7"/><rect x="6" y="4" width="4" height="2" fill="#1d4ed8"/><rect x="9" y="6" width="2" height="2" fill="#1d4ed8"/><rect x="7" y="8" width="2" height="2" fill="#1d4ed8"/><rect x="7" y="11" width="2" height="2" fill="#dc2626"/></svg></span>
+        <span>HD</span>
+      </button>
+      <button type="button" class="mh-qbtn" id="mh-btn-settings" onclick="openModal('modal-settings')" title="Cài Đặt">
+        <span class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="2" fill="#cbd5e1"/><rect x="6" y="13" width="4" height="2" fill="#cbd5e1"/><rect x="1" y="6" width="2" height="4" fill="#cbd5e1"/><rect x="13" y="6" width="2" height="4" fill="#cbd5e1"/><rect x="3" y="3" width="2" height="2" fill="#94a3b8"/><rect x="11" y="3" width="2" height="2" fill="#94a3b8"/><rect x="3" y="11" width="2" height="2" fill="#94a3b8"/><rect x="11" y="11" width="2" height="2" fill="#94a3b8"/><rect x="4" y="4" width="8" height="8" fill="#e2e8f0"/><rect x="6" y="6" width="4" height="4" fill="#0f172a"/><rect x="7" y="7" width="2" height="2" fill="#38bdf8"/></svg></span>
+        <span>Cài</span>
+      </button>
     </div>
     <div id="home-dock-mobile-host" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()"></div>
     <div class="mh-pad-row">
@@ -3147,20 +3474,29 @@
         <div class="mjoy-nub" id="mjoy-nub"></div>
       </div>
 
-      <!-- Center Retro Handheld Pills (Emote / Pose) -->
+      <!-- Center Retro Handheld Pills (16-Bit Pixel Emote / Pose / Ping) -->
       <div class="mh-center-col">
         <div class="mh-brand-tag">TECHZONE<br/>POCKET 16</div>
         <div class="mh-pill-row">
-          <button type="button" class="mh-mini-pill" onclick="if(typeof openRadialWheel==='function')openRadialWheel('emote',null)" title="Biểu cảm">😊</button>
-          <button type="button" class="mh-mini-pill" onclick="if(typeof openRadialWheel==='function')openRadialWheel('pose',null)" title="Tư thế">🧘</button>
-          <button type="button" class="mh-mini-pill" onclick="if(typeof triggerQuickPingHere==='function')triggerQuickPingHere('rally')" title="Ping gọi bạn bè tới đây">📍</button>
+          <button type="button" class="mh-mini-pill" onclick="if(typeof openRadialWheel==='function')openRadialWheel('emote',null)" title="Biểu cảm">
+            <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="2" width="8" height="12" fill="#facc15"/><rect x="2" y="4" width="12" height="8" fill="#facc15"/><rect x="3" y="3" width="10" height="10" fill="#fde047"/><rect x="5" y="6" width="2" height="2" fill="#17152e"/><rect x="9" y="6" width="2" height="2" fill="#17152e"/><rect x="5" y="10" width="6" height="1" fill="#17152e"/><rect x="4" y="9" width="1" height="1" fill="#17152e"/><rect x="11" y="9" width="1" height="1" fill="#17152e"/></svg>
+          </button>
+          <button type="button" class="mh-mini-pill" onclick="if(typeof openRadialWheel==='function')openRadialWheel('pose',null)" title="Tư thế">
+            <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="4" fill="#fde0c4"/><rect x="6" y="1" width="4" height="1" fill="#1e3a8a"/><rect x="5" y="5" width="6" height="5" fill="#38bdf8"/><rect x="2" y="4" width="3" height="2" fill="#fde0c4"/><rect x="11" y="3" width="3" height="2" fill="#fde0c4"/><rect x="5" y="10" width="2" height="4" fill="#1e293b"/><rect x="9" y="10" width="3" height="3" fill="#1e293b"/><rect x="11" y="12" width="2" height="2" fill="#facc15"/></svg>
+          </button>
+          <button type="button" class="mh-mini-pill" onclick="if(typeof triggerQuickPingHere==='function')triggerQuickPingHere('rally')" title="Ping gọi bạn bè tới đây">
+            <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="2" fill="#ef4444"/><rect x="3" y="3" width="10" height="5" fill="#ef4444"/><rect x="4" y="4" width="8" height="3" fill="#f87171"/><rect x="6" y="4" width="4" height="3" fill="#fef08a"/><rect x="5" y="8" width="6" height="3" fill="#dc2626"/><rect x="7" y="11" width="2" height="3" fill="#b91c1c"/><rect x="4" y="14" width="8" height="1" fill="#38bdf8"/></svg>
+          </button>
         </div>
         <div class="mh-speaker"><i></i><i></i><i></i><i></i></div>
       </div>
 
-      <!-- Big Red 16-Bit Pixel "A" Button (Spacebar) + "B" Button -->
+      <!-- Big Red 16-Bit Pixel "A" Button (Spacebar) + Gold "B" Button (Emote / Pose) -->
       <div class="mh-ab-cluster">
-        <button type="button" class="mh-btn-b" id="mobile-btn-b" aria-label="Nút B (Đóng / Hủy)">B</button>
+        <button type="button" class="mh-btn-b" id="mobile-btn-b" aria-label="Nút B (Biểu cảm &amp; Tư thế)">
+          <span class="b-letter">B</span>
+          <span class="b-sub">EMOTE</span>
+        </button>
         <button type="button" class="mh-btn-a" id="mobile-btn-a" aria-label="Nút A (Tương tác / Space)">
           <span class="a-letter">A</span>
           <span class="a-sub">SPACE</span>
@@ -4078,11 +4414,14 @@
           <div style="font-size:0.76rem;font-weight:900;color:#facc15;margin-bottom:5px;">🎞️ DANH SÁCH CHỜ (QUEUE)</div>
           <div id="wp-queue-list" style="max-height:110px;overflow-y:auto;"></div>
         </div>
-        <div class="wp-panel" style="flex:1;display:flex;flex-direction:column;">
-          <div style="font-size:0.76rem;font-weight:900;color:#38bdf8;margin-bottom:5px;">💬 CHAT TRONG RẠP</div>
-          <div id="wp-chat-log" class="wp-chat-box" style="flex:1;"></div>
+        <div class="wp-panel wp-chat-panel">
+          <div style="font-size:0.76rem;font-weight:900;color:#38bdf8;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;">
+            <span>💬 CHAT TRONG RẠP</span>
+            <span style="font-size:0.62rem;color:#94a3b8;font-weight:700;">Cuộn riêng ↕</span>
+          </div>
+          <div id="wp-chat-log" class="wp-chat-box"></div>
           <div style="display:flex;gap:5px;">
-            <input class="lb-inp" id="wp-chat-inp" placeholder="Nhắn trong rạp..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendCinemaChatMsg();}" style="flex:1;background:#0f172a;color:#fff;border-color:#475569;font-size:0.76rem;padding:5px 8px;" />
+            <input class="lb-inp" id="wp-chat-inp" placeholder="Nhắn trong rạp..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendCinemaChatMsg();}" style="flex:1;min-width:0;background:#0f172a;color:#fff;border-color:#475569;font-size:0.76rem;padding:5px 8px;" />
             <button type="button" class="arc-px-btn mint sm" onclick="sendCinemaChatMsg()">GỬI</button>
           </div>
         </div>
@@ -4124,17 +4463,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.17.2-mxddbp2t so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.17.3-mxddo18z so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.17.2-mxddbp2t"></script>
-<script src="./courses_data.js?v=0.17.2-mxddbp2t"></script>
-<script src="./exam_bank.js?v=0.17.2-mxddbp2t"></script>
-<script src="./member_db_guides.js?v=0.17.2-mxddbp2t"></script>
-<script src="./code_previews.js?v=0.17.2-mxddbp2t"></script>
-<script src="./changelog_data.js?v=0.17.2-mxddbp2t"></script>
-<script src="./world_map_ui.js?v=0.17.2-mxddbp2t"></script>
-<script src="./locate_files.js?v=0.17.2-mxddbp2t"></script>
-<script src="./cloze_bank.js?v=0.17.2-mxddbp2t"></script>
+<script src="./config.js?v=0.17.3-mxddo18z"></script>
+<script src="./courses_data.js?v=0.17.3-mxddo18z"></script>
+<script src="./exam_bank.js?v=0.17.3-mxddo18z"></script>
+<script src="./member_db_guides.js?v=0.17.3-mxddo18z"></script>
+<script src="./code_previews.js?v=0.17.3-mxddo18z"></script>
+<script src="./changelog_data.js?v=0.17.3-mxddo18z"></script>
+<script src="./world_map_ui.js?v=0.17.3-mxddo18z"></script>
+<script src="./locate_files.js?v=0.17.3-mxddo18z"></script>
+<script src="./cloze_bank.js?v=0.17.3-mxddo18z"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -8550,10 +8889,33 @@ window.isPeerVisibleInMyInstance = function (rp) {
   return true;
 };
 
+const PX_HUD_SVGS = {
+  online:  '<rect x="5" y="2" width="6" height="2" fill="#22c55e"/><rect x="3" y="4" width="10" height="8" fill="#16a34a"/><rect x="4" y="5" width="8" height="6" fill="#4ade80"/><rect x="5" y="6" width="3" height="2" fill="#dcfce7"/>',
+  offline: '<rect x="3" y="3" width="10" height="10" fill="#64748b"/><rect x="4" y="4" width="8" height="8" fill="#94a3b8"/><rect x="6" y="6" width="4" height="4" fill="#334155"/>',
+  coin:    '<rect x="5" y="1" width="6" height="2" fill="#ca8a04"/><rect x="3" y="3" width="10" height="10" fill="#eab308"/><rect x="4" y="4" width="8" height="8" fill="#facc15"/><rect x="6" y="5" width="2" height="6" fill="#fef9c3"/><rect x="5" y="13" width="6" height="2" fill="#a16207"/>',
+  leaf:    '<rect x="8" y="2" width="5" height="3" fill="#22c55e"/><rect x="5" y="4" width="7" height="5" fill="#4ade80"/><rect x="4" y="7" width="6" height="4" fill="#16a34a"/><rect x="3" y="11" width="3" height="3" fill="#15803d"/><rect x="7" y="6" width="2" height="2" fill="#bbf7d0"/>',
+  medal:   '<rect x="5" y="1" width="2" height="5" fill="#ef4444"/><rect x="9" y="1" width="2" height="5" fill="#3b82f6"/><rect x="4" y="6" width="8" height="8" fill="#eab308"/><rect x="5" y="7" width="6" height="6" fill="#facc15"/><rect x="7" y="8" width="2" height="4" fill="#fef9c3"/>',
+  bolt:    '<rect x="8" y="1" width="4" height="3" fill="#facc15"/><rect x="6" y="4" width="5" height="3" fill="#fde047"/><rect x="4" y="7" width="8" height="3" fill="#facc15"/><rect x="7" y="10" width="4" height="3" fill="#eab308"/><rect x="5" y="13" width="3" height="2" fill="#ca8a04"/>',
+  park:    '<rect x="4" y="2" width="8" height="2" fill="#f472b6"/><rect x="2" y="4" width="12" height="7" fill="#38bdf8"/><rect x="4" y="5" width="8" height="5" fill="#fde047"/><rect x="7" y="6" width="2" height="3" fill="#ef4444"/><rect x="3" y="11" width="10" height="3" fill="#eab308"/>',
+  city:    '<rect x="2" y="4" width="4" height="10" fill="#64748b"/><rect x="7" y="2" width="5" height="12" fill="#38bdf8"/><rect x="11" y="6" width="3" height="8" fill="#475569"/><rect x="3" y="6" width="2" height="2" fill="#fef08a"/><rect x="8" y="4" width="2" height="2" fill="#fef08a"/><rect x="8" y="8" width="2" height="2" fill="#fef08a"/>',
+  home:    '<rect x="7" y="2" width="2" height="2" fill="#ef4444"/><rect x="5" y="4" width="6" height="2" fill="#ef4444"/><rect x="3" y="6" width="10" height="2" fill="#dc2626"/><rect x="4" y="8" width="8" height="6" fill="#fde68a"/><rect x="7" y="10" width="2" height="4" fill="#92400e"/>',
+  shop:    '<rect x="2" y="3" width="12" height="4" fill="#f43f5e"/><rect x="4" y="3" width="2" height="4" fill="#fef08a"/><rect x="10" y="3" width="2" height="4" fill="#fef08a"/><rect x="3" y="7" width="10" height="7" fill="#38bdf8"/><rect x="6" y="9" width="4" height="5" fill="#0f172a"/>',
+  cinema:  '<rect x="2" y="3" width="12" height="3" fill="#facc15"/><rect x="4" y="3" width="2" height="3" fill="#0f172a"/><rect x="10" y="3" width="2" height="3" fill="#0f172a"/><rect x="2" y="6" width="12" height="8" fill="#334155"/><rect x="6" y="8" width="4" height="4" fill="#ef4444"/>',
+  ghost:   '<rect x="4" y="2" width="8" height="10" fill="#e2e8f0"/><rect x="3" y="4" width="10" height="8" fill="#f8fafc"/><rect x="5" y="6" width="2" height="2" fill="#0f172a"/><rect x="9" y="6" width="2" height="2" fill="#0f172a"/><rect x="3" y="12" width="2" height="2" fill="#cbd5e1"/><rect x="7" y="12" width="2" height="2" fill="#cbd5e1"/><rect x="11" y="12" width="2" height="2" fill="#cbd5e1"/>',
+  music:   '<rect x="6" y="2" width="7" height="2" fill="#a855f7"/><rect x="6" y="4" width="2" height="8" fill="#c084fc"/><rect x="11" y="4" width="2" height="6" fill="#c084fc"/><rect x="3" y="10" width="5" height="4" fill="#f472b6"/><rect x="9" y="9" width="4" height="3" fill="#f472b6"/>',
+  school:  '<rect x="3" y="4" width="10" height="10" fill="#fb923c"/><rect x="2" y="3" width="12" height="2" fill="#b91c1c"/><rect x="6" y="9" width="4" height="5" fill="#78350f"/><rect x="5" y="6" width="2" height="2" fill="#fef08a"/><rect x="9" y="6" width="2" height="2" fill="#fef08a"/>'
+};
+
+function pxHudChip(kind, text) {
+  const inner = PX_HUD_SVGS[kind] || PX_HUD_SVGS.bolt;
+  return `<svg class="px-chip-ic" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${inner}</svg><span>${esc(text)}</span>`;
+}
+
 function setOnlineBadge(stateText, ok) {
   const el = document.getElementById('online-pill');
   if (!el) return;
-  el.textContent = stateText;
+  const cleanTxt = String(stateText || '').replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\s]+/u, '').trim() || String(stateText || '');
+  el.innerHTML = pxHudChip(ok ? 'online' : 'offline', cleanTxt);
   el.style.background = ok ? '#dcfce7' : '#f1f5f9';
   el.style.color = ok ? '#15803d' : '#475569';
 }
@@ -8684,7 +9046,7 @@ function renderOnlineStrip() {
   const sameZ = peers.filter(p => p.zoneId === save.zoneId).length;
 
   if (onlineConnected && pillEl) {
-    pillEl.textContent = `🟢 ${totalOnline} Online (${profile.roomCode})`;
+    pillEl.innerHTML = pxHudChip('online', `${totalOnline} Online (${profile.roomCode})`);
   }
   if (listEl) {
     if (!onlineConnected) {
@@ -8715,6 +9077,9 @@ function appendChatLog(sender, text, isSystem = false) {
   while (box.children.length > 35) box.removeChild(box.firstChild);
   box.scrollTop = box.scrollHeight;
   wakeChatDrawer(6500);
+  if (typeof window.pushMobileLiveChat === 'function') {
+    window.pushMobileLiveChat(sender, text, isSystem);
+  }
 }
 
 function broadcastMyState(extra = {}) {
@@ -9394,13 +9759,20 @@ window.applyLiveGameUpdate = async function () {
 
 setInterval(checkLiveGameUpdate, 90000);
 
-function sendGroupChat() {
+function sendGroupChat(overrideText) {
   const inp = document.getElementById('chat-input');
-  if (!inp) return;
-  const text = (inp.value !== undefined ? inp.value : (inp.textContent || '')).replace(/[\r\n]+/g, ' ').trim();
+  let text = '';
+  if (typeof overrideText === 'string') {
+    text = overrideText.replace(/[\r\n]+/g, ' ').trim();
+  } else {
+    if (!inp) return;
+    text = (inp.value !== undefined ? inp.value : (inp.textContent || '')).replace(/[\r\n]+/g, ' ').trim();
+  }
   if (!text) return;
-  if (inp.value !== undefined) inp.value = '';
-  else inp.textContent = '';
+  if (typeof overrideText !== 'string' && inp) {
+    if (inp.value !== undefined) inp.value = '';
+    else inp.textContent = '';
+  }
   myChatText = text;
   myChatUntil = Date.now() + 5500;
   appendChatLog(profile.displayName, text, false);
@@ -9429,8 +9801,10 @@ function updateHUD() {
   document.getElementById('hud-name').textContent = `${profile.displayName} — Lv.${lv}`;
   document.getElementById('hud-rank').textContent = `${getBranchShortTitle()} • ${RANKS[lv - 1]}`;
   document.getElementById('hud-xp').style.width = xpPct + '%';
-  document.getElementById('hud-coins').textContent = `🪙 ${save.coins} Xu`;
-  document.getElementById('hud-badges').textContent = isNoBranchMode() ? '🌿 Tự Do (Không Nhánh)' : `🏅 ${badgeCnt}/6 Huy Hiệu`;
+  document.getElementById('hud-coins').innerHTML = pxHudChip('coin', `${save.coins} Xu`);
+  document.getElementById('hud-badges').innerHTML = isNoBranchMode()
+    ? pxHudChip('leaf', 'Tự Do (Không Nhánh)')
+    : pxHudChip('medal', `${badgeCnt}/6 Huy Hiệu`);
   document.getElementById('dex-count').textContent = dexCnt;
   document.getElementById('shop-coins').textContent = `${save.coins} Xu`;
   if (typeof document !== 'undefined' && document.body) {
@@ -9445,8 +9819,24 @@ function updateHUD() {
   document.getElementById('zone-label').textContent = `[${isNoBranchMode() ? 'TỰ DO' : c.memberPreset.toUpperCase()}] ${z.code} • ${z.name.toUpperCase()}`;
 
   const energyPill = document.getElementById('hud-energy');
-  const ttlSuffix = (!z.isIndoor && m.nextExpireMs !== null) ? ` (⏳ ${formatEnergyTtl(m.nextExpireMs)})` : '';
-  energyPill.textContent = z.isClassroom ? '🏫 Phòng Thi Thử' : (z.isPetShopRoom ? '🐾 Cửa Hàng Pet' : (z.isAuraShopRoom ? '✨ Tiệm Hào Quang' : (z.isMountShopRoom ? '🛹 Tiệm Phương Tiện' : (z.isParkZone ? '🎡 SGU Land' : (z.isCityZone ? '🏙️ Thành Phố SGU' : (z.isHomeGarden ? (typeof isViewingOwnHome === 'function' && !isViewingOwnHome() ? `🏡 Thăm: ${getActiveHomeOwnerName()}` : '🏡 Vườn Nhà Tôi') : (z.isHomeInterior ? (typeof isViewingOwnHome === 'function' && !isViewingOwnHome() ? `🛋️ Nhà: ${getActiveHomeOwnerName()}` : '🛋️ Trong Nhà Tôi') : (z.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (z.isDiscoClubRoom ? '🪩 Bar Club' : (z.isCinemaRoom ? '🎬 SGU Cinema' : (z.isIndoor ? '🏠 Trong Nhà' : (isNoBranchMode() ? '🌿 Không Nhánh • Tự Do' : `⚡ ${Math.min(m.wildDone, m.wildReq)}/${m.wildReq} Bụi Cỏ${ttlSuffix}`))))))))))));
+  const ttlSuffix = (!z.isIndoor && m.nextExpireMs !== null) ? ` (${formatEnergyTtl(m.nextExpireMs)})` : '';
+  let epIcon = 'bolt';
+  let epTxt = '';
+  if (z.isClassroom) { epIcon = 'school'; epTxt = 'Phòng Thi Thử'; }
+  else if (z.isPetShopRoom) { epIcon = 'shop'; epTxt = 'Cửa Hàng Pet'; }
+  else if (z.isAuraShopRoom) { epIcon = 'shop'; epTxt = 'Tiệm Hào Quang'; }
+  else if (z.isMountShopRoom) { epIcon = 'shop'; epTxt = 'Tiệm Phương Tiện'; }
+  else if (z.isParkZone) { epIcon = 'park'; epTxt = 'SGU Land'; }
+  else if (z.isCityZone) { epIcon = 'city'; epTxt = 'Thành Phố SGU'; }
+  else if (z.isHomeGarden) { epIcon = 'home'; epTxt = (typeof isViewingOwnHome === 'function' && !isViewingOwnHome()) ? `Thăm: ${getActiveHomeOwnerName()}` : 'Vườn Nhà Tôi'; }
+  else if (z.isHomeInterior) { epIcon = 'home'; epTxt = (typeof isViewingOwnHome === 'function' && !isViewingOwnHome()) ? `Nhà: ${getActiveHomeOwnerName()}` : 'Trong Nhà Tôi'; }
+  else if (z.isHauntedRoom) { epIcon = 'ghost'; epTxt = 'Nhà Ma 16-Bit'; }
+  else if (z.isDiscoClubRoom) { epIcon = 'music'; epTxt = 'Bar Club'; }
+  else if (z.isCinemaRoom) { epIcon = 'cinema'; epTxt = 'SGU Cinema'; }
+  else if (z.isIndoor) { epIcon = 'home'; epTxt = 'Trong Nhà'; }
+  else if (isNoBranchMode()) { epIcon = 'leaf'; epTxt = 'Không Nhánh • Tự Do'; }
+  else { epIcon = 'bolt'; epTxt = `${Math.min(m.wildDone, m.wildReq)}/${m.wildReq} Bụi Cỏ${ttlSuffix}`; }
+  energyPill.innerHTML = pxHudChip(epIcon, epTxt);
   energyPill.title = 'Mỗi ⚡ năng lượng bụi cỏ có hiệu lực 8 tiếng kể từ lúc săn để giúp bạn ôn lại kiến thức chống quên!';
 
   const ql = document.getElementById('quest-log');
@@ -16643,6 +17033,34 @@ if (typeof window !== 'undefined') {
 //   - Hold hotkey (>= 210ms) + move mouse -> release key to trigger slice!
 // =========================================================================
 
+const RADIAL_PX_SVG = {
+  // Tabs & Hub
+  tab_emote: '<rect x="4" y="2" width="8" height="12" fill="#facc15"/><rect x="2" y="4" width="12" height="8" fill="#facc15"/><rect x="3" y="3" width="10" height="10" fill="#fde047"/><rect x="5" y="6" width="2" height="2" fill="#17152e"/><rect x="9" y="6" width="2" height="2" fill="#17152e"/><rect x="5" y="10" width="6" height="1" fill="#17152e"/><rect x="4" y="9" width="1" height="1" fill="#17152e"/><rect x="11" y="9" width="1" height="1" fill="#17152e"/>',
+  tab_pose:  '<rect x="6" y="1" width="4" height="4" fill="#fde0c4"/><rect x="6" y="1" width="4" height="1" fill="#1e3a8a"/><rect x="5" y="5" width="6" height="5" fill="#38bdf8"/><rect x="2" y="4" width="3" height="2" fill="#fde0c4"/><rect x="11" y="3" width="3" height="2" fill="#fde0c4"/><rect x="5" y="10" width="2" height="4" fill="#1e293b"/><rect x="9" y="10" width="3" height="3" fill="#1e293b"/><rect x="11" y="12" width="2" height="2" fill="#facc15"/>',
+  stand:     '<rect x="6" y="2" width="4" height="4" fill="#fde0c4"/><rect x="5" y="6" width="6" height="5" fill="#4ade80"/><rect x="5" y="11" width="2" height="4" fill="#1e293b"/><rect x="9" y="11" width="2" height="4" fill="#1e293b"/>',
+  // 6 Emotes
+  wave_em:   '<rect x="5" y="2" width="2" height="6" fill="#fde0c4"/><rect x="7" y="1" width="2" height="7" fill="#fde0c4"/><rect x="9" y="2" width="2" height="6" fill="#fde0c4"/><rect x="11" y="4" width="2" height="5" fill="#fde0c4"/><rect x="4" y="7" width="8" height="6" fill="#f5c396"/><rect x="5" y="8" width="6" height="4" fill="#fde0c4"/><rect x="2" y="3" width="2" height="1" fill="#facc15"/><rect x="13" y="2" width="2" height="1" fill="#facc15"/>',
+  fire_em:   '<rect x="7" y="1" width="2" height="3" fill="#f97316"/><rect x="5" y="4" width="6" height="4" fill="#ef4444"/><rect x="4" y="7" width="8" height="6" fill="#ef4444"/><rect x="6" y="6" width="4" height="6" fill="#facc15"/><rect x="7" y="9" width="2" height="4" fill="#fef08a"/><rect x="5" y="13" width="6" height="2" fill="#b91c1c"/>',
+  ask_em:    '<rect x="5" y="2" width="6" height="2" fill="#38bdf8"/><rect x="9" y="4" width="3" height="3" fill="#38bdf8"/><rect x="7" y="7" width="3" height="2" fill="#7dd3fc"/><rect x="7" y="9" width="2" height="2" fill="#38bdf8"/><rect x="7" y="12" width="2" height="2" fill="#facc15"/>',
+  gg_em:     '<rect x="4" y="3" width="8" height="6" fill="#facc15"/><rect x="2" y="4" width="2" height="3" fill="#eab308"/><rect x="12" y="4" width="2" height="3" fill="#eab308"/><rect x="6" y="9" width="4" height="2" fill="#ca8a04"/><rect x="4" y="11" width="8" height="2" fill="#92400e"/><rect x="2" y="1" width="2" height="2" fill="#f472b6"/><rect x="12" y="1" width="2" height="2" fill="#4ade80"/>',
+  pvp_em:    '<rect x="2" y="2" width="3" height="3" fill="#e2e8f0"/><rect x="5" y="5" width="3" height="3" fill="#cbd5e1"/><rect x="8" y="8" width="3" height="3" fill="#94a3b8"/><rect x="11" y="2" width="3" height="3" fill="#e2e8f0"/><rect x="8" y="5" width="3" height="3" fill="#cbd5e1"/><rect x="5" y="8" width="3" height="3" fill="#94a3b8"/><rect x="2" y="11" width="3" height="3" fill="#facc15"/><rect x="11" y="11" width="3" height="3" fill="#facc15"/>',
+  brd_em:    '<rect x="2" y="5" width="12" height="6" fill="#b45309"/><rect x="3" y="4" width="10" height="7" fill="#d97706"/><rect x="4" y="5" width="8" height="4" fill="#fbbf24"/><rect x="5" y="6" width="2" height="1" fill="#92400e"/><rect x="9" y="6" width="2" height="1" fill="#92400e"/><rect x="7" y="8" width="2" height="1" fill="#92400e"/>',
+  // 8 Poses
+  sit:       '<rect x="4" y="2" width="2" height="12" fill="#b45309"/><rect x="4" y="8" width="8" height="2" fill="#d97706"/><rect x="10" y="9" width="2" height="5" fill="#92400e"/><rect x="6" y="4" width="4" height="4" fill="#fde0c4"/>',
+  coding:    '<rect x="3" y="3" width="10" height="7" fill="#1e293b"/><rect x="4" y="4" width="8" height="5" fill="#38bdf8"/><rect x="5" y="5" width="4" height="1" fill="#fef08a"/><rect x="5" y="7" width="6" height="1" fill="#4ade80"/><rect x="1" y="10" width="14" height="3" fill="#cbd5e1"/><rect x="3" y="11" width="10" height="1" fill="#334155"/>',
+  sip:       '<rect x="8" y="1" width="2" height="4" fill="#f43f5e"/><rect x="4" y="4" width="8" height="2" fill="#334155"/><rect x="4" y="6" width="8" height="8" fill="#fde68a"/><rect x="4" y="9" width="8" height="5" fill="#f59e0b"/><rect x="5" y="12" width="1" height="1" fill="#17152e"/><rect x="8" y="12" width="1" height="1" fill="#17152e"/><rect x="10" y="11" width="1" height="1" fill="#17152e"/>',
+  wave:      '<rect x="6" y="2" width="4" height="4" fill="#fde0c4"/><rect x="5" y="6" width="6" height="5" fill="#38bdf8"/><rect x="11" y="3" width="3" height="4" fill="#fde0c4"/><rect x="2" y="6" width="3" height="2" fill="#fde0c4"/><rect x="5" y="11" width="2" height="3" fill="#1e293b"/><rect x="9" y="11" width="2" height="3" fill="#1e293b"/>',
+  cheer:     '<rect x="6" y="3" width="4" height="4" fill="#fde0c4"/><rect x="5" y="7" width="6" height="5" fill="#facc15"/><rect x="2" y="2" width="3" height="5" fill="#fde0c4"/><rect x="11" y="2" width="3" height="5" fill="#fde0c4"/><rect x="5" y="12" width="2" height="3" fill="#1e293b"/><rect x="9" y="12" width="2" height="3" fill="#1e293b"/>',
+  sleep:     '<rect x="2" y="3" width="5" height="2" fill="#93c5fd"/><rect x="5" y="5" width="2" height="2" fill="#93c5fd"/><rect x="2" y="7" width="5" height="2" fill="#93c5fd"/><rect x="9" y="6" width="4" height="2" fill="#e0f2fe"/><rect x="11" y="8" width="2" height="2" fill="#e0f2fe"/><rect x="9" y="10" width="4" height="2" fill="#e0f2fe"/>',
+  meditate:  '<rect x="6" y="2" width="4" height="4" fill="#fde0c4"/><rect x="5" y="6" width="6" height="4" fill="#a855f7"/><rect x="3" y="10" width="10" height="3" fill="#7e22ce"/><rect x="2" y="7" width="2" height="2" fill="#facc15"/><rect x="12" y="7" width="2" height="2" fill="#facc15"/>',
+  dance:     '<rect x="6" y="1" width="4" height="4" fill="#fde0c4"/><rect x="5" y="5" width="6" height="5" fill="#f43f5e"/><rect x="2" y="4" width="3" height="2" fill="#fde0c4"/><rect x="11" y="3" width="3" height="2" fill="#fde0c4"/><rect x="4" y="10" width="3" height="4" fill="#1e293b"/><rect x="9" y="10" width="3" height="3" fill="#1e293b"/><rect x="12" y="1" width="2" height="3" fill="#4ade80"/>'
+};
+
+function pxRadialSvgHtml(id, size = 16) {
+  const inner = RADIAL_PX_SVG[id] || RADIAL_PX_SVG.tab_emote;
+  return `<svg viewBox="0 0 16 16" width="${size}" height="${size}" shape-rendering="crispEdges" style="display:inline-block;image-rendering:pixelated;vertical-align:middle;">${inner}</svg>`;
+}
+
 const RADIAL_EMOTES = [
   { id: 'wave_em', key: '1', icon: '👋', label: 'Chào!' },
   { id: 'fire_em', key: '2', icon: '🔥', label: 'Cố lên!' },
@@ -16871,13 +17289,13 @@ function paintRadialSelection() {
   const hubText = document.getElementById('rw-hub-text');
   if (hubIcon && hubText) {
     if (idx >= 0 && items[idx]) {
-      hubIcon.textContent = items[idx].icon;
+      hubIcon.innerHTML = pxRadialSvgHtml(items[idx].id, 22);
       hubText.textContent = items[idx].label;
     } else if (radialWheel.mode === 'pose' && myPose !== 'idle') {
-      hubIcon.textContent = '🧍';
+      hubIcon.innerHTML = pxRadialSvgHtml('stand', 22);
       hubText.textContent = 'Đứng thẳng';
     } else {
-      hubIcon.textContent = radialWheel.mode === 'pose' ? '🕺' : '🎭';
+      hubIcon.innerHTML = pxRadialSvgHtml(radialWheel.mode === 'pose' ? 'tab_pose' : 'tab_emote', 22);
       hubText.textContent = 'Hủy / Đóng';
     }
   }
@@ -16904,23 +17322,25 @@ function renderRadialWheelDom() {
     const lx = cx + Math.cos(mid) * 84;
     const ly = cy + Math.sin(mid) * 84;
     const isCurrentPose = radialWheel.mode === 'pose' && myPose === it.id;
+    const pxInner = RADIAL_PX_SVG[it.id] || RADIAL_PX_SVG.tab_emote;
 
     return `
       <g class="rw-slice-g${isCurrentPose ? ' current-pose' : ''}" data-idx="${i}">
         <path class="rw-slice-path" d="${pathD}" />
-        <text x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" text-anchor="middle" font-size="20" style="pointer-events:none;">${it.icon}</text>
-        <text x="${lx.toFixed(1)}" y="${(ly + 13).toFixed(1)}" text-anchor="middle" class="rw-slice-txt" style="pointer-events:none;">${it.label}</text>
+        <g transform="translate(${(lx - 11).toFixed(1)}, ${(ly - 20).toFixed(1)}) scale(1.38)" shape-rendering="crispEdges" style="pointer-events:none;">${pxInner}</g>
+        <text x="${lx.toFixed(1)}" y="${(ly + 14).toFixed(1)}" text-anchor="middle" class="rw-slice-txt" style="pointer-events:none;">${it.label}</text>
       </g>`;
   }).join('');
 
+  const isMob = typeof document !== 'undefined' && document.body && document.body.classList.contains('is-mobile-ui');
   host.innerHTML = `
     <div class="rw-tabs" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
-      <button type="button" class="rw-tab${radialWheel.mode === 'emote' ? ' active' : ''}" onclick="switchRadialMode('emote')">🎭 Biểu Cảm [G]</button>
-      <button type="button" class="rw-tab${radialWheel.mode === 'pose' ? ' active' : ''}" onclick="switchRadialMode('pose')">🕺 Tư Thế [V]</button>
+      <button type="button" class="rw-tab${radialWheel.mode === 'emote' ? ' active' : ''}" onclick="switchRadialMode('emote')">${pxRadialSvgHtml('tab_emote', 13)} Biểu Cảm${isMob ? '' : ' [G]'}</button>
+      <button type="button" class="rw-tab${radialWheel.mode === 'pose' ? ' active' : ''}" onclick="switchRadialMode('pose')">${pxRadialSvgHtml('tab_pose', 13)} Tư Thế${isMob ? '' : ' [V]'}</button>
     </div>
     <div class="rw-wheel-wrap" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
       <svg id="rw-svg" viewBox="0 0 280 280" width="272" height="272">
-        <circle cx="140" cy="140" r="128" fill="rgba(2,6,23,0.72)" stroke="#facc15" stroke-width="3" stroke-dasharray="6,3" />
+        <circle cx="140" cy="140" r="128" fill="rgba(2,6,23,0.78)" stroke="#facc15" stroke-width="3" stroke-dasharray="6,3" />
         ${slicesSvg}
         <g id="rw-pointer" style="display:none;pointer-events:none;">
           <polygon points="140,86 134,98 146,98" fill="#fef08a" stroke="#020617" stroke-width="2"/>
@@ -16928,17 +17348,66 @@ function renderRadialWheelDom() {
         <circle cx="140" cy="140" r="40" fill="#0f172a" stroke="#facc15" stroke-width="3" class="rw-hub-hit" />
       </svg>
       <div class="rw-hub-label">
-        <div id="rw-hub-icon" style="font-size:1.35rem;line-height:1;">${radialWheel.mode === 'pose' ? '🕺' : '🎭'}</div>
-        <div id="rw-hub-text" style="font-size:0.66rem;font-weight:900;color:#fef08a;margin-top:2px;line-height:1.15;">Chọn hướng</div>
+        <div id="rw-hub-icon" style="line-height:1;">${pxRadialSvgHtml(radialWheel.mode === 'pose' ? 'tab_pose' : 'tab_emote', 22)}</div>
+        <div id="rw-hub-text" style="font-size:0.66rem;font-weight:900;color:#fef08a;margin-top:3px;line-height:1.15;">Chọn hướng</div>
       </div>
     </div>
-    <div class="rw-hint">Giữ <strong>G / V</strong> + trỏ chuột rồi <strong>nhả phím</strong> để chọn nhanh • Hoặc <strong>Click</strong> lát pizza</div>`;
+    <div class="rw-hint">${isMob ? 'Chạm lát để chọn • Đổi tab Biểu Cảm / Tư Thế • Bấm <strong>B</strong> hoặc tâm để đóng' : 'Giữ <strong>G / V</strong> + trỏ chuột rồi <strong>nhả phím</strong> để chọn nhanh • Hoặc <strong>Click</strong> lát pizza'}</div>`;
 
-  // Bind click on slices & center hub
+  // Bind touch + click on slices & center hub (100% accurate on iOS/Android!)
   const svgEl = document.getElementById('rw-svg');
+  let _rwLastTouchMs = 0;
+  function _pickAtPoint(cxPos, cyPos, targetEl) {
+    if (typeof cxPos === 'number' && typeof cyPos === 'number') {
+      _rwMouse.x = cxPos;
+      _rwMouse.y = cyPos;
+    }
+    const sliceG = targetEl && targetEl.closest ? targetEl.closest('.rw-slice-g') : null;
+    if (sliceG && sliceG.dataset.idx !== undefined) {
+      radialWheel.hoverIdx = parseInt(sliceG.dataset.idx, 10);
+      paintRadialSelection();
+    } else {
+      updateRadialHoverFromMouse();
+    }
+  }
+  svgEl.addEventListener('touchstart', (e) => {
+    const t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    e.preventDefault();
+    e.stopPropagation();
+    _rwLastTouchMs = Date.now();
+    _pickAtPoint(t.clientX, t.clientY, e.target);
+  }, { passive: false });
+  svgEl.addEventListener('touchmove', (e) => {
+    const t = e.touches && e.touches[0];
+    if (!t) return;
+    e.preventDefault();
+    e.stopPropagation();
+    _rwMouse.x = t.clientX;
+    _rwMouse.y = t.clientY;
+    updateRadialHoverFromMouse();
+  }, { passive: false });
+  svgEl.addEventListener('touchend', (e) => {
+    const t = e.changedTouches && e.changedTouches[0];
+    e.preventDefault();
+    e.stopPropagation();
+    _rwLastTouchMs = Date.now();
+    if (t) {
+      _rwMouse.x = t.clientX;
+      _rwMouse.y = t.clientY;
+      updateRadialHoverFromMouse();
+    }
+    if (radialWheel.hoverIdx >= 0) {
+      closeRadialWheel(true);
+    } else {
+      if (radialWheel.mode === 'pose' && myPose !== 'idle') setMyPose('idle');
+      closeRadialWheel(false);
+    }
+  }, { passive: false });
   svgEl.addEventListener('click', (e) => {
     e.stopPropagation();
-    updateRadialHoverFromMouse();
+    if (Date.now() - _rwLastTouchMs < 450) return;
+    _pickAtPoint(e.clientX, e.clientY, e.target);
     if (radialWheel.hoverIdx >= 0) {
       closeRadialWheel(true);
     } else {
@@ -28438,20 +28907,26 @@ function broadcastCinemaWatchParty(actionLabel = '') {
   }
 }
 
-function appendCinemaChat(sender, text, isSys = false) {
+function appendCinemaChat(sender, text, isSys = false, forceScroll = false) {
   _wpChatLog.push({ sender, text, isSys, at: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) });
-  if (_wpChatLog.length > 40) _wpChatLog.shift();
-  renderCinemaChatBox();
+  if (_wpChatLog.length > 60) _wpChatLog.shift();
+  renderCinemaChatBox(forceScroll);
 }
 
-function renderCinemaChatBox() {
+function renderCinemaChatBox(forceScroll = false) {
   const box = document.getElementById('wp-chat-log');
   if (!box) return;
+  const wasNearBottom = forceScroll || (box.scrollHeight - box.scrollTop - box.clientHeight <= 48);
+  const prevTop = box.scrollTop;
   box.innerHTML = _wpChatLog.map(m => m.isSys
-    ? `<div style="color:#7dd3fc;font-size:0.72rem;margin-bottom:3px;">⚡ ${esc(m.text)}</div>`
-    : `<div style="font-size:0.76rem;margin-bottom:3px;"><span style="color:#94a3b8;font-size:0.66rem;">[${m.at}]</span> <strong style="color:#fde047;">${esc(m.sender)}:</strong> <span style="color:#f8fafc;">${esc(m.text)}</span></div>`
+    ? `<div style="color:#7dd3fc;font-size:0.72rem;margin-bottom:3px;line-height:1.35;">⚡ ${esc(m.text)}</div>`
+    : `<div style="font-size:0.76rem;margin-bottom:4px;line-height:1.35;"><span style="color:#94a3b8;font-size:0.65rem;">[${m.at}]</span> <strong style="color:#fde047;">${esc(m.sender)}:</strong> <span style="color:#f8fafc;">${esc(m.text)}</span></div>`
   ).join('') || '<div style="color:#64748b;font-size:0.73rem;">💬 Nhắn tin hoặc thả cảm xúc khi xem phim cùng bạn bè...</div>';
-  box.scrollTop = box.scrollHeight;
+  if (wasNearBottom) {
+    box.scrollTop = box.scrollHeight;
+  } else {
+    box.scrollTop = prevTop;
+  }
 }
 
 function spawnCinemaReactionFloat(emoji, senderName) {
@@ -28482,7 +28957,7 @@ window.sendCinemaChatMsg = function () {
   if (!txt) return;
   inp.value = '';
   const myName = (typeof profile !== 'undefined' && profile) ? profile.displayName : 'Bạn';
-  appendCinemaChat(myName, txt, false);
+  appendCinemaChat(myName, txt, false, true);
   if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
   if (typeof rtChannel !== 'undefined' && rtChannel && typeof onlineConnected !== 'undefined' && onlineConnected) {
     rtChannel.send({ type: 'broadcast', event: 'cinema_wp_chat', payload: { sender: myName, text: txt } });
@@ -31278,11 +31753,11 @@ function refreshFriendButtonsUi() {
     openPeerActionModal(remotePlayers[activePeerHandle]);
   }
   const cnt = (ensureHomeData(), (save.friendReqIn || []).length);
-  ['friends-req-badge', 'chat-friends-badge'].forEach(id => {
+  ['friends-req-badge', 'chat-friends-badge', 'mh-friends-badge'].forEach(id => {
     const badge = document.getElementById(id);
     if (badge) {
       badge.textContent = cnt > 0 ? String(cnt) : '';
-      badge.style.display = cnt > 0 ? 'inline-block' : 'none';
+      badge.style.display = cnt > 0 ? (id === 'mh-friends-badge' ? 'block' : 'inline-block') : 'none';
     }
   });
   if (_chatDrawerTab === 'friends') renderChatFriendsPane();
@@ -32740,6 +33215,7 @@ function renderClozePracticeModal() {
 
   window.triggerMobileActionB = function () {
     try { if (navigator.vibrate) navigator.vibrate(10); } catch {}
+    if (typeof isLoggedIn !== 'undefined' && !isLoggedIn) return;
     if (typeof dialogueOpen !== 'undefined' && dialogueOpen && typeof closeDialogue === 'function') {
       closeDialogue();
       return;
@@ -32748,9 +33224,21 @@ function renderClozePracticeModal() {
       closeRadialWheel(false);
       return;
     }
+    const lc = document.getElementById('m-live-chat');
+    if (lc && lc.classList.contains('reply-open')) {
+      window.toggleMobileQuickReply(false);
+      return;
+    }
     const chatDr = document.getElementById('ig-chat-drawer');
     if (chatDr && chatDr.classList.contains('open')) {
       chatDr.classList.remove('open');
+      return;
+    }
+    if (typeof battleOpen !== 'undefined' && battleOpen) return;
+    if (typeof examModalOpen !== 'undefined' && examModalOpen) return;
+    if (typeof skinModalOpen !== 'undefined' && skinModalOpen) return;
+    if (typeof openRadialWheel === 'function') {
+      openRadialWheel('emote', null);
       return;
     }
     if (typeof clearAutoPath === 'function') clearAutoPath();
@@ -32758,6 +33246,105 @@ function renderClozePracticeModal() {
       followTargetHandle = null;
       if (typeof showZoneToast === 'function') showZoneToast('✋ Đã dừng đi theo đồng đội.');
     }
+  };
+
+  // ==================== MOBILE LIVE CHAT TICKER & 1-TAP QUICK REPLY ====================
+  const _mLiveChatBuf = [];
+  let _mLiveIdleTimer = null;
+
+  function _escLc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function wakeMobileLiveChat(ms = 10000) {
+    const el = document.getElementById('m-live-chat');
+    if (!el) return;
+    el.classList.remove('idle');
+    clearTimeout(_mLiveIdleTimer);
+    _mLiveIdleTimer = setTimeout(() => {
+      if (!el.classList.contains('reply-open')) el.classList.add('idle');
+    }, ms);
+  }
+
+  window.pushMobileLiveChat = function (sender, text, isSystem = false) {
+    _mLiveChatBuf.push({ sender: String(sender || ''), text: String(text || ''), isSystem: !!isSystem });
+    while (_mLiveChatBuf.length > 3) _mLiveChatBuf.shift();
+    const box = document.getElementById('m-live-chat-lines');
+    if (box) {
+      box.innerHTML = _mLiveChatBuf.map(m => m.isSystem
+        ? `<div class="m-lc-line sys">» ${_escLc(m.text)}</div>`
+        : `<div class="m-lc-line"><span class="lc-n">${_escLc(m.sender)}:</span> ${_escLc(m.text)}</div>`
+      ).join('');
+    }
+    wakeMobileLiveChat(10500);
+    const drawer = document.getElementById('ig-chat-drawer');
+    const dot = document.getElementById('mh-chat-dot');
+    if (dot && (!drawer || !drawer.classList.contains('open')) && !isSystem) {
+      dot.classList.add('show');
+    }
+  };
+
+  window.toggleMobileQuickReply = function (force) {
+    const el = document.getElementById('m-live-chat');
+    if (!el) return;
+    const next = typeof force === 'boolean' ? force : !el.classList.contains('reply-open');
+    el.classList.toggle('reply-open', next);
+    if (next) {
+      el.classList.remove('folded');
+      wakeMobileLiveChat(20000);
+      const fb = document.getElementById('m-lc-fold-btn');
+      if (fb) fb.textContent = '−';
+      const inp = document.getElementById('m-quick-chat-inp');
+      if (inp) setTimeout(() => { try { inp.focus(); } catch {} }, 40);
+    } else {
+      const inp = document.getElementById('m-quick-chat-inp');
+      if (inp) try { inp.blur(); } catch {}
+      wakeMobileLiveChat(6000);
+    }
+    if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  };
+
+  window.toggleMobileLiveChatFold = function () {
+    const el = document.getElementById('m-live-chat');
+    const fb = document.getElementById('m-lc-fold-btn');
+    if (!el) return;
+    const folded = el.classList.toggle('folded');
+    if (folded) el.classList.remove('reply-open');
+    if (fb) fb.textContent = folded ? '+' : '−';
+    wakeMobileLiveChat(8000);
+    if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  };
+
+  window.openMobileFullChatDrawer = function () {
+    const el = document.getElementById('m-live-chat');
+    if (el) el.classList.remove('reply-open');
+    const dot = document.getElementById('mh-chat-dot');
+    if (dot) dot.classList.remove('show');
+    const d = document.getElementById('ig-chat-drawer');
+    if (!d) return;
+    d.classList.toggle('open');
+    if (d.classList.contains('open')) {
+      if (typeof wakeChatDrawer === 'function') wakeChatDrawer(9000);
+      const ci = document.getElementById('chat-input');
+      if (ci) setTimeout(() => { try { ci.focus(); } catch {} }, 40);
+    }
+  };
+
+  window.sendQuickMobileChat = function (presetText) {
+    const inp = document.getElementById('m-quick-chat-inp');
+    const raw = (typeof presetText === 'string' && presetText.trim())
+      ? presetText.trim()
+      : (inp ? (inp.value || '').trim() : '');
+    if (!raw) return;
+    if (inp) { inp.value = ''; try { inp.blur(); } catch {} }
+    if (typeof sendGroupChat === 'function') {
+      sendGroupChat(raw);
+    }
+    const dot = document.getElementById('mh-chat-dot');
+    if (dot) dot.classList.remove('show');
+    window.toggleMobileQuickReply(false);
   };
 
   window.isPointNearHandheldControls = function (clientX, clientY) {
@@ -32770,6 +33357,13 @@ function renderClozePracticeModal() {
       const r = el.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) continue;
       if (clientX >= r.left - buf && clientX <= r.right + buf && clientY >= r.top - buf && clientY <= r.bottom + buf) {
+        return true;
+      }
+    }
+    const lc = document.getElementById('m-live-chat');
+    if (lc) {
+      const r = lc.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0 && clientX >= r.left - 6 && clientX <= r.right + 6 && clientY >= r.top - 6 && clientY <= r.bottom + 6) {
         return true;
       }
     }
