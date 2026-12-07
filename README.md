@@ -2,7 +2,7 @@
 
 > **Chơi Online ngay:** https://vthongvthongvthong.github.io/techzone-quest-rpg/  
 > **App Windows Portable (8 KB, tự cập nhật):** Tải `TechZoneQuest.exe` ngay trong mục `⚙️ Cài Đặt` của game!  
-> **Phiên bản hiện tại:** `v0.29.0`
+> **Phiên bản hiện tại:** `v0.29.1`
 
 **TechZone Quest** là tựa game **16-bit Pixel RPG & Social Life-Sim** (lấy cảm hứng từ Pokémon Black 2 / White 2 & Stardew Valley) được xây dựng cho nhóm **4 thành viên đồ án SGU TechZone HRM** vừa ôn luyện thực chiến trước buổi **Bảo vệ Tuần 15** (ngồi hàng ngang 1 laptop/người, DB Local, chuẩn 3NF, Main–Subform, tìm kiếm AND/OR, thống kê Quý/Tháng/Năm & gõ code tay), vừa mở rộng thành một thế giới giải trí trực tuyến nhiều người chơi với **Thành Phố SGU, Công Viên SGU Land, Nhà Của Tôi (Biệt Thự & Nông Trại) và Đỉnh Tuyết SGU**.
 
@@ -20,7 +20,7 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
 
 ---
 
-## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.29.0`)
+## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.29.1`)
 
 ### 🗺️ 1. Thế Giới Pixel 16-Bit Liên Kết & Bản Đồ Lục Địa
 - **Hệ thống bản đồ mở rộng đa vùng:** Phòng KTX (`Zone 0`), 6 Zone học tập (`Zone 1–6`), Phòng Thi Thử (`Zone 99`), **Thành Phố SGU 64×40 (`Zone 89`)**, **5 Không Gian Nội Thất Cửa Hàng TP SGU (`Zone 81–85`)**, **Khu Vườn & Trong Nhà Riêng (`Zone 90–91`)**, **Công Viên SGU Land (`Zone 95` + Rạp Phim `92`, Bar Club `93`, Nhà Ma `94`)**, **SGU Cà Phê Phố (`Zone 88`)**, **Phòng Tập Gym SGU (`Zone 87`)**, **Đỉnh Tuyết SGU (`Zone 86`)**, và 3 shop nội thất (**Pet Shop `98`, Tiệm Hào Quang `97`, Tiệm Phương Tiện `96`**).

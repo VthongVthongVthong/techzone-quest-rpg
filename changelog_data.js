@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.29.0';
+  const APP_VERSION = '0.29.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.29.1',
+      date: '08/12/2026',
+      title: '🔧 Fix Triệt Để Lỗi Bấm Tầng Thang Máy Không Chạy (`closeModal` Null Guard khi chưa mở modal nội thất)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'FIX THANG MÁY', text: '🛗 Khắc phục triệt để lỗi `TypeError: Cannot read properties of null (reading classList)` tại `closeModal` / `closeHomeFurnitureModal` khi nhấn chọn tầng trên bảng phím thang máy mới — thang máy giờ đóng cửa, chạy xuyên tầng & mở cửa mượt 100% cả chiều lên lẫn chiều xuống!' }
+      ]
+    },
     {
       version: '0.29.0',
       date: '08/12/2026',
       title: '⚖️ Cân Bằng Toàn Diện Hệ Thống Xu & XP Chống Lạm Phát (Toàn Bộ Trò Chơi, Nông Trại, Câu Cá, Gym, Đỉnh Tuyết & Tương Tác — Giữ Nguyên 100% Thưởng Học Code/Đánh Quái/Boss)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CHỐNG SPAM & LẠM PHÁT', text: '⚖️ Bổ sung cơ chế **chống lạm phát mềm theo cửa sổ 10 phút** (`100%` dưới 150 Xu → `50%` từ 150–260 Xu → `25%` trên 260 Xu, không áp dụng cho thu hoạch nông trại/câu cá và không ảnh hưởng thưởng học code) + **cooldown 60 giây** và tối thiểu 15 giây chơi thật cho Đạp Vịt, Xe Đụng, Trượt Băng, Cáp Treo & các trò cảm giác mạnh!' },
         { tag: 'MINIGAME THEO KỸ NĂNG', text: '🎮 Cân chỉnh lại thưởng Xu & XP cho toàn bộ **SGU Land** (*Chém Trái Cây, Đập Bug, Bắn Bóng, Bóng Rổ, Audition, Đấm Đo Lực, Cờ Vua/Caro/Oẳn Tù Tì*), **Đỉnh Tuyết** (*Trượt Tuyết, Flappy Hero*) & **Phòng Gym 5 máy**: điểm thấp chỉ nhận khuyến khích (`1–3 Xu`), chơi giỏi nhận đều đặn **`10–24 Xu` & `10–24 XP`**!' },

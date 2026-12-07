@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.29.0-mxdmjmuh" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.29.0-mxdmjmuh" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.29.0-mxdmjmuh" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.29.0-mxdmjmuh" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.29.0-mxdmjmuh" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.29.0-mxdmjmuh" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.29.0-mxdmjmuh" />
+  <link rel="manifest" href="./manifest.json?v=0.29.1-mxdmqzyw" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.29.1-mxdmqzyw" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.29.1-mxdmqzyw" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.29.1-mxdmqzyw" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.29.1-mxdmqzyw" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.29.1-mxdmqzyw" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.29.1-mxdmqzyw" />
   <script>
-    window.APP_BUILD_ID = "0.29.0-mxdmjmuh";
+    window.APP_BUILD_ID = "0.29.1-mxdmqzyw";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4772,17 +4772,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.29.0-mxdmjmuh so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.29.1-mxdmqzyw so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.29.0-mxdmjmuh"></script>
-<script src="./courses_data.js?v=0.29.0-mxdmjmuh"></script>
-<script src="./exam_bank.js?v=0.29.0-mxdmjmuh"></script>
-<script src="./member_db_guides.js?v=0.29.0-mxdmjmuh"></script>
-<script src="./code_previews.js?v=0.29.0-mxdmjmuh"></script>
-<script src="./changelog_data.js?v=0.29.0-mxdmjmuh"></script>
-<script src="./world_map_ui.js?v=0.29.0-mxdmjmuh"></script>
-<script src="./locate_files.js?v=0.29.0-mxdmjmuh"></script>
-<script src="./cloze_bank.js?v=0.29.0-mxdmjmuh"></script>
+<script src="./config.js?v=0.29.1-mxdmqzyw"></script>
+<script src="./courses_data.js?v=0.29.1-mxdmqzyw"></script>
+<script src="./exam_bank.js?v=0.29.1-mxdmqzyw"></script>
+<script src="./member_db_guides.js?v=0.29.1-mxdmqzyw"></script>
+<script src="./code_previews.js?v=0.29.1-mxdmqzyw"></script>
+<script src="./changelog_data.js?v=0.29.1-mxdmqzyw"></script>
+<script src="./world_map_ui.js?v=0.29.1-mxdmqzyw"></script>
+<script src="./locate_files.js?v=0.29.1-mxdmqzyw"></script>
+<script src="./cloze_bank.js?v=0.29.1-mxdmqzyw"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -15779,9 +15779,13 @@ document.getElementById('btl-hint').addEventListener('click', () => {
 // =========================================================================
 // ZONE-GATED POKÉDEX, CODE INSPECTOR, SHOP, LOBBY & LIVE LEADERBOARD
 // =========================================================================
-function openModal(id) { document.getElementById(id).classList.add('open'); }
+function openModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('open');
+}
 function closeModal(id) {
-  document.getElementById(id).classList.remove('open');
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('open');
   if (id === 'modal-inspector') { myActivity = 'idle'; broadcastMyState(); }
 }
 
@@ -39802,7 +39806,9 @@ window.openInWorldElevatorKeypad = function () {
 
 window.startInWorldElevatorRide = function (targetFloor) {
   window.closeInWorldElevatorKeypad();
-  if (typeof closeHomeFurnitureModal === 'function') closeHomeFurnitureModal();
+  if (typeof document !== 'undefined' && document.getElementById('modal-home-furn-ui') && typeof closeHomeFurnitureModal === 'function') {
+    closeHomeFurnitureModal();
+  }
   if (window._inWorldElevator && window._inWorldElevator.active) return false;
   const maxF = window.getActiveHomeMaxFloors();
   const z91 = (typeof getZones === 'function') ? getZones().find(z => z.id === 91) : null;
@@ -43021,8 +43027,10 @@ window.drawGardenBalconyPlayers = function (ctx, z, ox, oy, tickNow, TILE = 32) 
     _elevBusy = false;
     cancelAnimationFrame(_elevAnimRaf);
     const m = document.getElementById('modal-home-furn-ui');
-    if (m) m.classList.remove('open');
-    if (typeof closeModal === 'function') closeModal('modal-home-furn-ui');
+    if (m) {
+      m.classList.remove('open');
+      if (typeof closeModal === 'function') closeModal('modal-home-furn-ui');
+    }
   };
 
   window.furnUiRotateActive = function () {
