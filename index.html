@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.18.0-mxdfdurt" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.18.0-mxdfdurt" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.18.0-mxdfdurt" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.18.0-mxdfdurt" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.18.0-mxdfdurt" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.18.0-mxdfdurt" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.18.0-mxdfdurt" />
+  <link rel="manifest" href="./manifest.json?v=0.18.1-mxdfkhxy" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.18.1-mxdfkhxy" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.18.1-mxdfkhxy" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.18.1-mxdfkhxy" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.18.1-mxdfkhxy" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.18.1-mxdfkhxy" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.18.1-mxdfkhxy" />
   <script>
-    window.APP_BUILD_ID = "0.18.0-mxdfdurt";
+    window.APP_BUILD_ID = "0.18.1-mxdfkhxy";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4715,17 +4715,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.18.0-mxdfdurt so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.18.1-mxdfkhxy so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.18.0-mxdfdurt"></script>
-<script src="./courses_data.js?v=0.18.0-mxdfdurt"></script>
-<script src="./exam_bank.js?v=0.18.0-mxdfdurt"></script>
-<script src="./member_db_guides.js?v=0.18.0-mxdfdurt"></script>
-<script src="./code_previews.js?v=0.18.0-mxdfdurt"></script>
-<script src="./changelog_data.js?v=0.18.0-mxdfdurt"></script>
-<script src="./world_map_ui.js?v=0.18.0-mxdfdurt"></script>
-<script src="./locate_files.js?v=0.18.0-mxdfdurt"></script>
-<script src="./cloze_bank.js?v=0.18.0-mxdfdurt"></script>
+<script src="./config.js?v=0.18.1-mxdfkhxy"></script>
+<script src="./courses_data.js?v=0.18.1-mxdfkhxy"></script>
+<script src="./exam_bank.js?v=0.18.1-mxdfkhxy"></script>
+<script src="./member_db_guides.js?v=0.18.1-mxdfkhxy"></script>
+<script src="./code_previews.js?v=0.18.1-mxdfkhxy"></script>
+<script src="./changelog_data.js?v=0.18.1-mxdfkhxy"></script>
+<script src="./world_map_ui.js?v=0.18.1-mxdfkhxy"></script>
+<script src="./locate_files.js?v=0.18.1-mxdfkhxy"></script>
+<script src="./cloze_bank.js?v=0.18.1-mxdfkhxy"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -13008,7 +13008,7 @@ function interactFront() {
 }
 
 function getMiniMapRect(cols, rows) {
-  const ms = cols > 50 ? 2 : 3;
+  const ms = cols <= 22 ? 4 : (cols > 50 ? 2 : 3);
   const mw = cols * ms;
   const mh = rows * ms;
   const mx = VIEW_W - mw - 12;
@@ -13055,8 +13055,8 @@ cv.addEventListener('click', e => {
   const vy = ((e.clientY - r.top) / r.height) * VIEW_H;
   const z = getZone(), { cols, rows } = getZoneDims(z);
 
-  // Clicking on the top-right Mini-Map opens the Fast-Travel Map & Quest modal!
-  if (!z.isIndoor) {
+  // Clicking on the top-right Mini-Map opens the Fast-Travel Map & Quest modal (works both Outdoor & Indoor!)
+  if (!window.parkFirstPersonMode) {
     const { mw, mh, mx, my } = getMiniMapRect(cols, rows);
     if (vx >= mx - 6 && vx <= mx + mw + 6 && vy >= my - 6 && vy <= my + mh + 18) {
       SFX.click();
@@ -13612,17 +13612,26 @@ function updateCamera(rx, ry, z, dt60 = 1) {
 
 const _miniMapCache = {};
 function getMiniMapStaticCanvas(z, cols, rows, ms) {
-  const key = `${z.id}_${cols}x${rows}_${z.theme?.grass || ''}`;
+  const key = `${z.id}_${cols}x${rows}_${ms}_${z.theme?.grass || ''}`;
   if (_miniMapCache[key]) return _miniMapCache[key];
   const cv = document.createElement('canvas');
   cv.width = cols * ms; cv.height = rows * ms;
   const g = cv.getContext('2d');
+  const indoorFloor = z.isHauntedRoom ? '#1e1b4b' : (z.isCinemaRoom ? '#312e81' : (z.isDiscoClubRoom ? '#3b0764' : '#334155'));
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const ch = z.map[r][c];
-    g.fillStyle = ch === '#' ? z.theme.tree : ch === '=' ? z.theme.path : ch === '"' ? (z.theme.tallDark || '#14532d') : (ch === '~' || ch === 'O') ? z.theme.water : ch === 'G' ? '#38bdf8' : z.theme.grass;
+    if (z.isIndoor) {
+      g.fillStyle = (ch === '#' || ch === 'W') ? '#0f172a' : ch === '=' ? '#64748b' : (ch === 'D' ? '#92400e' : indoorFloor);
+    } else {
+      g.fillStyle = ch === '#' ? z.theme.tree : ch === '=' ? z.theme.path : ch === '"' ? (z.theme.tallDark || '#14532d') : (ch === '~' || ch === 'O') ? z.theme.water : ch === 'G' ? '#38bdf8' : (ch === 'D' ? '#92400e' : z.theme.grass);
+    }
     g.fillRect(c * ms, r * ms, ms, ms);
   }
   if (z.structures) z.structures.forEach(st => { g.fillStyle = st.kind === 'gym_arch' ? '#facc15' : (st.kind === 'shop_pet' ? '#10b981' : '#ef4444'); g.fillRect(st.x * ms, st.y * ms, st.w * ms, st.h * ms); });
+  if (z.isIndoor && Array.isArray(z.warps)) {
+    g.fillStyle = '#22d3ee';
+    z.warps.forEach(w => g.fillRect(w.x * ms, w.y * ms, ms, ms));
+  }
   _miniMapCache[key] = cv;
   return cv;
 }
@@ -14170,8 +14179,8 @@ function drawWorld(dt60 = 1) {
     drawParkFirstPersonView(ctx, z, VIEW_W, VIEW_H, tick);
   }
 
-  // Mini-Map (static terrain cached per zone + live online friends!)
-  if (!z.isIndoor) {
+  // Mini-Map (shown in BOTH outdoor & indoor rooms: Nhà Ma, Shops, Rạp Phim, Phòng Riêng!)
+  if (!isFpvActive) {
     const { ms, mw, mh, mx, my } = getMiniMapRect(cols, rows);
     ctx.fillStyle = 'rgba(15, 23, 42, 0.84)'; ctx.fillRect(mx - 4, my - 4, mw + 8, mh + 18);
     ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.strokeRect(mx - 4, my - 4, mw + 8, mh + 18);
@@ -28955,13 +28964,32 @@ function enterFreeBumperMode(wantCarIdx = -1) {
 
 function exitFreeBumperMode(silent = false) {
   if (!window.myFreeBumper) return;
+  const bSnap = { rx: window.myFreeBumper.rx, ry: window.myFreeBumper.ry };
   const elapsedMs = Date.now() - (window.myFreeBumper.startedAt || 0);
   const car = BUMPER_FLEET[window.myFreeBumper.carIdx];
-  if (car) { car.rx = window.myFreeBumper.rx; car.ry = window.myFreeBumper.ry; }
+  if (car) { car.rx = bSnap.rx; car.ry = bSnap.ry; }
   window.myFreeBumper = null;
   if (typeof resetParkFirstPersonMode === 'function') resetParkFirstPersonMode();
-  if (typeof save !== 'undefined' && save) { save.px = 8; save.py = 19; save.dir = 'down'; }
-  if (typeof moveAnim !== 'undefined') moveAnim = { active: false, fromX: 8, fromY: 19, toX: 8, toY: 19, t: 0, dur: 140, stepIdx: 0 };
+
+  // Step out onto the nearest walkable perimeter tile right beside the parked bumper car!
+  const z = typeof getZone === 'function' ? getZone() : null;
+  const st = (z && Array.isArray(z.structures))
+    ? (z.structures.find(s => s.kind === 'bumper_arena') || { x: 3, y: 12, w: 12, h: 7 })
+    : { x: 3, y: 12, w: 12, h: 7 };
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const cx = clamp(Math.round(bSnap.rx), st.x, st.x + st.w - 1);
+  const cy = clamp(Math.round(bSnap.ry), st.y, st.y + st.h - 1);
+  const exitCandidates = [
+    { x: st.x + st.w, y: cy, dir: 'right' },
+    { x: cx, y: st.y - 1, dir: 'up' },
+    { x: cx, y: st.y + st.h, dir: 'down' },
+    { x: st.x - 1, y: cy, dir: 'left' }
+  ].filter(p => typeof isSolid !== 'function' || !isSolid(p.x, p.y));
+  exitCandidates.sort((a, b) => Math.hypot(a.x - bSnap.rx, a.y - bSnap.ry) - Math.hypot(b.x - bSnap.rx, b.y - bSnap.ry));
+  const best = exitCandidates[0] || { x: st.x + st.w, y: cy, dir: 'right' };
+
+  if (typeof save !== 'undefined' && save) { save.px = best.x; save.py = best.y; save.dir = best.dir; }
+  if (typeof moveAnim !== 'undefined') moveAnim = { active: false, fromX: best.x, fromY: best.y, toX: best.x, toY: best.y, t: 0, dur: 140, stepIdx: 0 };
   if (typeof broadcastMyState === 'function') broadcastMyState();
   updateFreeVehicleControlsUi();
   if (!silent && elapsedMs >= 4000 && typeof window.awardParkXp === 'function') {

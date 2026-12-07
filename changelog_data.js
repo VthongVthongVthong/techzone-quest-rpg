@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.18.0';
+  const APP_VERSION = '0.18.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.18.1',
+      date: '07/12/2026',
+      title: '🗺️ Hiện Minimap Trong Nhà Ma, Các Shop, Rạp Phim & Phòng Riêng • 🚗 Fix Bấm [Q] Rời Xe Điện Đụng Ngay Cạnh Xe!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MINIMAP', text: '🗺️ Bật hiển thị **Minimap** ở tất cả các khu vực trong nhà (**Nhà Ma 16-Bit, Pet Shop, Tiệm Hào Quang, Tiệm Phương Tiện, Rạp Chiếu Phim, Bar Club, Trong Nhà Riêng...**), có vẽ rõ lối ra màu xanh ngọc & bấm trực tiếp để mở Bản Đồ Thế Giới!' },
+        { tag: 'XE ĐIỆN ĐỤNG', text: '🚗 Sửa lỗi bấm **`[Q]`** rời **Xe Điện Đụng** bị nhảy về góc dưới cố định `(8, 19)` — nay tự tìm ô đi được gần sát vị trí xe bạn vừa đỗ nhất quanh 4 mép bãi xe để bước ra ngay cạnh xe!' }
+      ]
+    },
     {
       version: '0.18.0',
       date: '07/12/2026',
       title: '🪙 Toàn Bộ Minigame & Trò Chơi Công Viên SGU Land Đều Thưởng Xu + XP!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'THƯỞNG XU', text: '🪙 Mọi minigame tại **SGU Land** nay đều thưởng **Xu + XP** đồng bộ Cloud DB (`park_win`): **Audition 16-Bit** (+15–60 Xu), **Đập Bug / Bắn Bóng Bay / Ném Bóng Rổ / Đấm Đo Lực** (+15–45 Xu theo điểm), **Gắp Thú Bông** (+15 Xu khi gắp trúng), **Cờ Vua / Cờ Caro / Oẳn Tù Tì 2P** (+45 Xu thắng / +15 Xu tham gia), cùng **Tàu Lượn (+30 Xu)** & các trò cảm giác mạnh / xe (+15 Xu)!' }
       ]
