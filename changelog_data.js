@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.18.5';
+  const APP_VERSION = '0.18.6';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.18.6',
+      date: '07/12/2026',
+      title: '❄️ Ra Mắt Map Mới: ĐỈNH TUYẾT SGU (Không Nhánh Vào Được) • 🎿 Trượt Tuyết Sương Mù (Fog + Mốc) • 🪽 Flappy Hero Tuyết!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'MAP MỚI', text: '❄️ Khai mở **Đỉnh Tuyết SGU (Zone 86)** — bản đồ mùa đông tuyết rơi có thể đi từ **Cổng Đỉnh Tuyết phía Nam Thành Phố SGU** hoặc bấm thẳng nút **❄️ ĐỈNH TUYẾT** trên Bản Đồ Thế Giới (mở sẵn cho cả chế độ **🌿 Không Nhánh / Tự Do** lẫn các tuyến học tập)!' },
+        { tag: 'TRƯỢT TUYẾT', text: '🎿 **Trạm Trượt Tuyết Đổ Dốc 16-Bit**: nhân vật của bạn trượt tuyết tránh Cây Thông, Đá & Quả Cầu Tuyết với **đồ họa Sương Mù (Fog) động + Mốc Thời Gian tăng thử thách** (*0s Dốc Nắng → 15s Sương Mù Fog Lv.1 → 30s Bão Tuyết + Đèn Pha → 50s Bão Cực Quang x3 điểm*), thưởng Xu & XP + lưu kỷ lục!' },
+        { tag: 'FLAPPY HERO', text: '🪽 **Tháp Bay Tuyết (Flappy Hero 16-Bit)**: kiểu Flappy Bird trên nền trời tuyết & cực quang nhưng **chính nhân vật bạn đang mặc skin sẽ mọc đôi cánh băng tuyết bay lượn** vượt các cột băng & ăn Sao Băng (+2đ), tăng tốc & cột di chuyển theo mốc điểm!' }
+      ]
+    },
     {
       version: '0.18.5',
       date: '07/12/2026',
       title: '☕ Vào Bên Trong Tiệm SGU Cà Phê Phố • 🏋️ Khai Trương Phòng Tập Gym SGU (Đẩy Tạ, Đạp Chân, Chạy Bộ)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'SGU CÀ PHÊ', text: '☕ **Tiệm SGU Cà Phê Phố** (phía Nam Thành Phố SGU) nay **vào thẳng bên trong được**: không gian quán gỗ 16-bit ấm cúng với quầy pha chế **Barista Linh** (gọi miễn phí *Cà Phê Sữa Đá, Trà Sữa, Matcha Latte, Cold Brew*), bàn ghế gỗ tự động ngồi chill cùng bạn bè và **🎵 Máy hát Lo-Fi Jukebox**!' },
         { tag: 'PHÒNG GYM SGU', text: '🏋️ Khai trương **Phòng Tập Gym SGU** (góc Đông Bắc Thành Phố SGU, cạnh Tiệm Công Cụ) với **3 dàn máy tập chơi được thật** nhận **+XP & +Xu thưởng** cùng Kỷ Lục cá nhân: **🏋️ Máy Đẩy Tạ (Bench Press)**, **🚴 Máy Đạp Chân (Leg Cycle)** và **🏃 Máy Chạy Bộ (Treadmill)** (hỗ trợ cả phím PC lẫn nút chạm điện thoại)!' }

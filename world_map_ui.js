@@ -14,6 +14,7 @@
     { id: 0,  x: 68,  y: 236, r: 22, kind: 'home',   short: 'PHÒNG KTX',    biomeCol: '#4ade80' },
     { id: 90, x: 108, y: 304, r: 24, kind: 'myhome', short: '🏡 NHÀ TÔI',   biomeCol: '#84cc16' },
     { id: 89, x: 196, y: 304, r: 26, kind: 'city',   short: '🏙️ TP SGU',    biomeCol: '#0ea5e9' },
+    { id: 86, x: 298, y: 310, r: 24, kind: 'snowpeak', short: '❄️ ĐỈNH TUYẾT', biomeCol: '#bae6fd' },
     { id: 1,  x: 158, y: 190, r: 28, kind: 'z1',     short: 'ZONE 1',       biomeCol: '#22c55e' },
     { id: 95, x: 264, y: 262, r: 26, kind: 'park',   short: '🎡 SGU LAND',  biomeCol: '#ec4899' },
     { id: 99, x: 112, y: 102, r: 24, kind: 'exam',   short: 'PHÒNG THI',    biomeCol: '#f59e0b' },
@@ -25,10 +26,10 @@
   ];
 
   const ROADS = [
-    [0, 1], [1, 89], [95, 89], [89, 90], [1, 95], [1, 99], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]
+    [0, 1], [1, 89], [95, 89], [89, 90], [89, 86], [95, 86], [1, 95], [1, 99], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]
   ];
 
-  const FREE_ROAM_NODE_IDS = new Set([89, 90, 95]);
+  const FREE_ROAM_NODE_IDS = new Set([86, 89, 90, 95]);
   function isFreeRoamMapMode() {
     return typeof isNoBranchMode === 'function' && isNoBranchMode();
   }
@@ -47,11 +48,11 @@
     return [];
   }
 
-  const FREE_ROAM_ALL_ZONES = new Set([87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
+  const FREE_ROAM_ALL_ZONES = new Set([86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
 
   function isZoneUnlockedOnMap(id) {
     if (isFreeRoamMapMode()) return FREE_ROAM_ALL_ZONES.has(id);
-    if (id === 0 || id === 87 || id === 88 || id === 89 || id === 90 || id === 91 || id === 99 || id === 95 || id === 94 || id === 93 || id === 92 || id === 1) return true;
+    if (id === 0 || id === 86 || id === 87 || id === 88 || id === 89 || id === 90 || id === 91 || id === 99 || id === 95 || id === 94 || id === 93 || id === 92 || id === 1) return true;
     const unl = (typeof save !== 'undefined' && save) ? (save.unlockedZone || 1) : 1;
     return id <= unl;
   }
@@ -78,6 +79,7 @@
     const blobs = [
       { cx: 120, cy: 236, rx: 88, ry: 74, col: '#22c55e', hi: '#4ade80' }, // Home + Z1 lush green
       { cx: 148, cy: 302, rx: 86, ry: 44, col: '#0284c7', hi: '#38bdf8' }, // SGU City & My Home Peninsula!
+      { cx: 298, cy: 310, rx: 46, ry: 32, col: '#7dd3fc', hi: '#ffffff' }, // SGU Snow Peak Winter Island!
       { cx: 264, cy: 262, rx: 56, ry: 48, col: '#db2777', hi: '#f472b6' }, // SGU Land Park Island!
       { cx: 124, cy: 116, rx: 64, ry: 56, col: '#16a34a', hi: '#4ade80' }, // Exam Hill
       { cx: 264, cy: 122, rx: 84, ry: 68, col: '#b45309', hi: '#d97706' }, // Z2 Canyon/Cave
@@ -215,6 +217,12 @@
         g.fillStyle = '#6366f1'; g.fillRect(x + 6, y - 5, 6, 15);
         g.fillStyle = '#fef08a';
         g.fillRect(x - 9, y - 5, 3, 3); g.fillRect(x - 1, y - 9, 4, 3); g.fillRect(x - 1, y - 3, 4, 3); g.fillRect(x + 8, y - 2, 2, 3);
+      } else if (kind === 'snowpeak') {
+        // 16-bit Snow-Capped Alpine Peak + Pine!
+        g.fillStyle = '#0284c7'; g.fillRect(x - 12, y + 3, 24, 7); g.fillRect(x - 8, y - 3, 16, 6); g.fillRect(x - 4, y - 9, 8, 6);
+        g.fillStyle = '#ffffff'; g.fillRect(x - 5, y - 11, 10, 6); g.fillRect(x - 8, y - 5, 6, 3);
+        g.fillStyle = '#0f766e'; g.fillRect(x + 5, y + 1, 6, 8);
+        g.fillStyle = '#e0f2fe'; g.fillRect(x + 6, y - 1, 4, 3);
       } else if (kind === 'exam') {
         g.fillStyle = '#1d4ed8'; g.fillRect(x - 12, y - 10, 24, 6); g.fillRect(x - 8, y - 13, 16, 3);
         g.fillStyle = '#fffbeb'; g.fillRect(x - 10, y - 4, 20, 14);

@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.18.5-mxdg9dt0" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.18.5-mxdg9dt0" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.18.5-mxdg9dt0" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.18.5-mxdg9dt0" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.18.5-mxdg9dt0" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.18.5-mxdg9dt0" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.18.5-mxdg9dt0" />
+  <link rel="manifest" href="./manifest.json?v=0.18.6-mxdgjf9a" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.18.6-mxdgjf9a" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.18.6-mxdgjf9a" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.18.6-mxdgjf9a" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.18.6-mxdgjf9a" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.18.6-mxdgjf9a" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.18.6-mxdgjf9a" />
   <script>
-    window.APP_BUILD_ID = "0.18.5-mxdg9dt0";
+    window.APP_BUILD_ID = "0.18.6-mxdgjf9a";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4771,17 +4771,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.18.5-mxdg9dt0 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.18.6-mxdgjf9a so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.18.5-mxdg9dt0"></script>
-<script src="./courses_data.js?v=0.18.5-mxdg9dt0"></script>
-<script src="./exam_bank.js?v=0.18.5-mxdg9dt0"></script>
-<script src="./member_db_guides.js?v=0.18.5-mxdg9dt0"></script>
-<script src="./code_previews.js?v=0.18.5-mxdg9dt0"></script>
-<script src="./changelog_data.js?v=0.18.5-mxdg9dt0"></script>
-<script src="./world_map_ui.js?v=0.18.5-mxdg9dt0"></script>
-<script src="./locate_files.js?v=0.18.5-mxdg9dt0"></script>
-<script src="./cloze_bank.js?v=0.18.5-mxdg9dt0"></script>
+<script src="./config.js?v=0.18.6-mxdgjf9a"></script>
+<script src="./courses_data.js?v=0.18.6-mxdgjf9a"></script>
+<script src="./exam_bank.js?v=0.18.6-mxdgjf9a"></script>
+<script src="./member_db_guides.js?v=0.18.6-mxdgjf9a"></script>
+<script src="./code_previews.js?v=0.18.6-mxdgjf9a"></script>
+<script src="./changelog_data.js?v=0.18.6-mxdgjf9a"></script>
+<script src="./world_map_ui.js?v=0.18.6-mxdgjf9a"></script>
+<script src="./locate_files.js?v=0.18.6-mxdgjf9a"></script>
+<script src="./cloze_bank.js?v=0.18.6-mxdgjf9a"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -9452,6 +9452,98 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
     ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 80, sy + 74, 15, 44); ctx.fillRect(sx + 97, sy + 74, 15, 44);
     ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8px Consolas';
     ctx.fillText('🏋️ TẬP GYM', sx + w / 2, sy + 115);
+  } else if (st.kind === 'snow_gate') {
+    // 4x3 tiles = 128x96 px Icy Alpine Archway Portal to Đỉnh Tuyết SGU!
+    const w = 4 * S, h = 3 * S;
+    ctx.fillStyle = 'rgba(15,23,42,0.38)'; ctx.fillRect(sx + 6, sy + h - 8, w - 12, 10);
+    ctx.fillStyle = O; ctx.fillRect(sx + 4, sy + 8, w - 8, 28);
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(sx + 8, sy + 12, w - 16, 20);
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 6, sy + 8, w - 12, 7); // snow roof cap
+    // Left & right frosty stone pillars
+    ctx.fillStyle = O; ctx.fillRect(sx + 8, sy + 36, 22, h - 40); ctx.fillRect(sx + w - 30, sy + 36, 22, h - 40);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 11, sy + 38, 16, h - 44); ctx.fillRect(sx + w - 27, sy + 38, 16, h - 44);
+    ctx.fillStyle = '#e0f2fe'; ctx.fillRect(sx + 13, sy + 40, 5, h - 48); ctx.fillRect(sx + w - 25, sy + 40, 5, h - 48);
+    // Shimmering snow portal veil in center
+    const pulse = 0.28 + Math.sin(tick * 0.1) * 0.14;
+    ctx.fillStyle = `rgba(186,230,253,${pulse.toFixed(2)})`;
+    ctx.fillRect(sx + 30, sy + 36, w - 60, h - 40);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText('❄️ ĐỈNH TUYẾT', sx + w / 2, sy + 27);
+    ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 8px Consolas';
+    ctx.fillText('▼ VÀO ▼', sx + w / 2, sy + 64 + Math.round(Math.sin(tick * 0.12) * 2));
+  } else if (st.kind === 'snow_ski_lodge') {
+    // 6x4 tiles = 192x128 px Alpine Wooden Ski Chalet!
+    const w = 6 * S, h = 4 * S;
+    ctx.fillStyle = 'rgba(15,23,42,0.38)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 12);
+    // Steep snow-blanketed chalet roof
+    ctx.fillStyle = O; ctx.fillRect(sx - 2, sy + 6, w + 4, 46);
+    ctx.fillStyle = '#7c2d12'; ctx.fillRect(sx + 2, sy + 10, w - 4, 38);
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 2, sy + 10, w - 4, 14);
+    ctx.fillStyle = '#bae6fd'; ctx.fillRect(sx + 6, sy + 22, w - 12, 4);
+    // Sign banner
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 14, sy + 27, w - 28, 18);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9.5px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText('🎿 TRƯỢT TUYẾT', sx + w / 2, sy + 39);
+    // Warm timber cabin walls
+    ctx.fillStyle = O; ctx.fillRect(sx + 6, sy + 52, w - 12, h - 54);
+    ctx.fillStyle = '#92400e'; ctx.fillRect(sx + 10, sy + 56, w - 20, h - 60);
+    ctx.fillStyle = '#b45309';
+    for (let ly = 60; ly < h - 8; ly += 10) ctx.fillRect(sx + 12, sy + ly, w - 24, 4);
+    // Glowing amber chalet windows + crossed pixel skis
+    [sx + 18, sx + w - 58].forEach(wx => {
+      ctx.fillStyle = '#451a03'; ctx.fillRect(wx, sy + 64, 40, 30);
+      ctx.fillStyle = '#fde047'; ctx.fillRect(wx + 3, sy + 67, 34, 24);
+      ctx.fillStyle = '#78350f'; ctx.fillRect(wx + 19, sy + 67, 2, 24); ctx.fillRect(wx + 3, sy + 78, 34, 2);
+    });
+    // Crossed red skis standing next to door
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(sx + 64, sy + 72, 4, 40); ctx.fillRect(sx + w - 68, sy + 72, 4, 40);
+    // Cozy cabin entrance door
+    ctx.fillStyle = O; ctx.fillRect(sx + 74, sy + 70, 44, 54);
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(sx + 78, sy + 74, 36, 48);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8px Consolas';
+    ctx.fillText('🎿 CHƠI', sx + w / 2, sy + 114);
+  } else if (st.kind === 'snow_flappy_tower') {
+    // 6x4 tiles = 192x128 px Crystal Ice Flight Tower (Flappy Hero)!
+    const w = 6 * S, h = 4 * S;
+    ctx.fillStyle = 'rgba(15,23,42,0.40)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 12);
+    ctx.fillStyle = O; ctx.fillRect(sx + 2, sy + 4, w - 4, h - 6);
+    // Frosted sky-blue crystal rooftop & animated wing emblem
+    ctx.fillStyle = '#0c4a6e'; ctx.fillRect(sx + 6, sy + 8, w - 12, 36);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 6, sy + 8, w - 12, 6);
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 6, sy + 14, w - 12, 4);
+    const wBob = Math.round(Math.sin(tick * 0.16) * 2);
+    ctx.fillStyle = '#fef08a';
+    ctx.fillRect(sx + 12, sy + 20 + wBob, 14, 8); ctx.fillRect(sx + w - 26, sy + 20 + wBob, 14, 8);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 28, sy + 18, w - 56, 19);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText('🪽 FLAPPY HERO', sx + w / 2, sy + 31);
+    // Ice-stone tower wall
+    ctx.fillStyle = '#0369a1'; ctx.fillRect(sx + 8, sy + 44, w - 16, h - 48);
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(sx + 12, sy + 48, w - 24, h - 54);
+    // Ice-pillar showcase windows
+    [sx + 18, sx + w - 58].forEach(wx => {
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(wx, sy + 56, 40, 38);
+      ctx.fillStyle = '#7dd3fc'; ctx.fillRect(wx + 3, sy + 59, 34, 32);
+      ctx.fillStyle = '#0369a1'; ctx.fillRect(wx + 14, sy + 59, 12, 11); ctx.fillRect(wx + 14, sy + 80, 12, 11);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(wx + 7, sy + 72 + wBob, 7, 6);
+    });
+    // Flight launch gate door
+    ctx.fillStyle = O; ctx.fillRect(sx + 74, sy + 68, 44, 56);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 78, sy + 72, 36, 50);
+    ctx.fillStyle = '#e0f2fe'; ctx.fillRect(sx + 84, sy + 76, 24, 30);
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 8px Consolas';
+    ctx.fillText('🪽 BAY', sx + w / 2, sy + 115);
+  } else if (st.kind === 'snowman') {
+    // 1x2 tiles = 32x64 px Cute 16-bit Snowman with carrot nose & red scarf!
+    ctx.fillStyle = 'rgba(15,23,42,0.24)'; ctx.fillRect(sx + 5, sy + 54, 22, 6);
+    ctx.fillStyle = O; ctx.fillRect(sx + 5, sy + 32, 22, 24); ctx.fillRect(sx + 8, sy + 16, 16, 18);
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 7, sy + 34, 18, 20); ctx.fillRect(sx + 10, sy + 18, 12, 14);
+    ctx.fillStyle = '#bae6fd'; ctx.fillRect(sx + 19, sy + 36, 5, 16);
+    // Red scarf + top hat
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(sx + 8, sy + 31, 16, 4); ctx.fillRect(sx + 18, sy + 34, 4, 8);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 7, sy + 15, 18, 3); ctx.fillRect(sx + 10, sy + 7, 12, 9);
+    ctx.fillStyle = '#020617'; ctx.fillRect(sx + 12, sy + 22, 2, 2); ctx.fillRect(sx + 18, sy + 22, 2, 2);
+    ctx.fillStyle = '#f97316'; ctx.fillRect(sx + 15, sy + 25, 6, 2);
   } else if (st.kind === 'my_home_house') {
     const w = 6 * S, h = 4 * S;
     ctx.fillStyle = 'rgba(15,23,42,0.38)'; ctx.fillRect(sx + 4, sy + h - 8, w - 8, 12);
@@ -10092,8 +10184,8 @@ function drawDayNightAtmosphere(ctx, z, ox, oy, heroRx, heroRy, tick, VIEW_W, VI
           lights.push({ x: sx + 96, y: sy + 108, rad: 120, col: '244,63,94', str: 0.85 });
         } else if (st.kind === 'city_gate' || st.kind === 'city_home_gate') {
           lights.push({ x: sx + 64, y: sy + 42, rad: 130, col: st.kind === 'city_gate' ? '56,189,248' : '74,222,128', str: 0.88 });
-        } else if (st.kind === 'city_furniture_shop' || st.kind === 'city_market_stall' || st.kind === 'city_tool_shop' || st.kind === 'city_gym' || st.kind === 'city_cafe' || st.kind === 'my_home_house') {
-          lights.push({ x: sx + (st.w || 6) * 16, y: sy + (st.h || 4) * 18, rad: 155, col: st.kind === 'city_gym' ? '56,189,248' : '254,240,138', str: 0.88 });
+        } else if (st.kind === 'city_furniture_shop' || st.kind === 'city_market_stall' || st.kind === 'city_tool_shop' || st.kind === 'city_gym' || st.kind === 'city_cafe' || st.kind === 'my_home_house' || st.kind === 'snow_ski_lodge' || st.kind === 'snow_flappy_tower' || st.kind === 'snow_gate') {
+          lights.push({ x: sx + (st.w || 6) * 16, y: sy + (st.h || 4) * 18, rad: 155, col: (st.kind === 'city_gym' || st.kind === 'snow_flappy_tower' || st.kind === 'snow_gate') ? '56,189,248' : '254,240,138', str: 0.88 });
         } else if (st.kind === 'haunted_house') {
           lights.push({ x: sx + 80, y: sy + 72, rad: 115, col: '168,85,247', str: 0.85 });
         } else if (st.kind === 'swan_dock') {
@@ -11443,7 +11535,7 @@ function getZoneDifficulty(zoneId) {
 }
 
 function getZoneMastery(z) {
-  if (!z || z.isIndoor || z.isParkZone || isNoBranchMode()) return { mentorsTotal: 0, mentorsDone: 0, missingMentors: [], wildDone: 0, wildReq: 0, missingPrevBadges: [], diff: ZONE_BOSS_TIERS[1], nextExpireMs: null, ready: false };
+  if (!z || z.isIndoor || z.isParkZone || z.isCityZone || z.isHomeGarden || z.isSnowZone || isNoBranchMode()) return { mentorsTotal: 0, mentorsDone: 0, missingMentors: [], wildDone: 0, wildReq: 0, missingPrevBadges: [], diff: ZONE_BOSS_TIERS[1], nextExpireMs: null, ready: false };
   const diff = getZoneDifficulty(z.id);
   const mentors = z.npcs.filter(n => !n.isShop && !n.isBranchGuide);
   const missingMentors = mentors.filter(n => !save.talkedNpcs[n.id]);
@@ -12443,6 +12535,7 @@ function updateHUD() {
   else if (z.isMountShopRoom) { epIcon = 'shop'; epTxt = 'Tiệm Phương Tiện'; }
   else if (z.isParkZone) { epIcon = 'park'; epTxt = 'SGU Land'; }
   else if (z.isCityZone) { epIcon = 'city'; epTxt = 'Thành Phố SGU'; }
+  else if (z.isSnowZone) { epIcon = 'sparkle'; epTxt = 'Đỉnh Tuyết SGU'; }
   else if (z.isHomeGarden) { epIcon = 'home'; epTxt = (typeof isViewingOwnHome === 'function' && !isViewingOwnHome()) ? `Thăm: ${getActiveHomeOwnerName()}` : 'Vườn Nhà Tôi'; }
   else if (z.isHomeInterior) { epIcon = 'home'; epTxt = (typeof isViewingOwnHome === 'function' && !isViewingOwnHome()) ? `Nhà: ${getActiveHomeOwnerName()}` : 'Trong Nhà Tôi'; }
   else if (z.isCafeRoom) { epIcon = 'shop'; epTxt = 'SGU Cà Phê'; }
@@ -12522,7 +12615,14 @@ function updateHUD() {
       <div>🪑 Ghé <strong>Siêu Thị Nội &amp; Ngoại Thất</strong> (phía Tây Bắc) mua 24 món đồ xoay 4 hướng về trang trí <strong>🏡 Nhà Của Tôi</strong>!</div>
       <div>🌾 Ghé <strong>Sạp Thu Mua Lúa</strong> (giữa phố) bán lúa đã gặt lấy <strong>25 Xu/bó</strong> hoặc mua thêm hạt giống!</div>
       <div>⚒️ Ghé <strong>Tiệm Công Cụ</strong> (phía Đông Bắc) mua <strong>💧 Bình Tưới</strong> &amp; nâng cấp <strong>Cuốc Sắt / Cuốc Hoàng Kim</strong>!</div>
-      <div>🚪 Phía Tây về <strong>🏡 Nhà Của Tôi</strong> • Phía Đông sang <strong>🎡 Công Viên SGU Land</strong>${isNoBranchMode() ? '' : ' • Phía Bắc về <strong>Zone 1</strong>'}.</div>
+      <div>🚪 Phía Tây về <strong>🏡 Nhà Của Tôi</strong> • Phía Đông sang <strong>🎡 Công Viên SGU Land</strong> • Phía Nam lên <strong>❄️ Đỉnh Tuyết SGU</strong>${isNoBranchMode() ? '' : ' • Phía Bắc về <strong>Zone 1</strong>'}.</div>
+    `;
+  } else if (z.isSnowZone) {
+    ql.innerHTML = `
+      ${storyBox}
+      <div>🎿 Ghé <strong>Trạm Trượt Tuyết</strong> (phía Tây Bắc): trượt tránh Cây Thông, Đá &amp; Cầu Tuyết qua các <strong>Mốc Thời Gian &amp; Sương Mù (Fog 15s / 30s / 50s)</strong>!</div>
+      <div>🪽 Ghé <strong>Tháp Bay Tuyết</strong> (phía Đông Bắc): chơi <strong>Flappy Hero 16-Bit</strong> — chính nhân vật của bạn mọc cánh bay vượt cột băng!</div>
+      <div>🚪 Cổng phía Nam quay lại <strong>🏙️ Thành Phố SGU</strong>.</div>
     `;
   } else if (z.isHomeGarden || z.isHomeInterior) {
     ql.innerHTML = `
@@ -12592,21 +12692,21 @@ function updateHUD() {
     `;
   }
 
-  document.getElementById('badge-case').innerHTML = getZones().filter(zn => !zn.isIndoor && !zn.isParkZone && !zn.isCityZone && !zn.isHomeGarden).map(zn => `
+  document.getElementById('badge-case').innerHTML = getZones().filter(zn => !zn.isIndoor && !zn.isParkZone && !zn.isCityZone && !zn.isHomeGarden && !zn.isSnowZone).map(zn => `
     <div class="gym-badge ${save.badges[zn.id] ? 'earned' : ''}">${zn.badgeName}</div>
   `).join('');
 
   const zjl = document.getElementById('zone-jump-list');
   zjl.innerHTML = '';
-  const freeRoamJumpIds = new Set([87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
+  const freeRoamJumpIds = new Set([86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
   const jumpZones = isNoBranchMode() ? getZones().filter(zn => freeRoamJumpIds.has(zn.id)) : getZones();
   jumpZones.forEach(zn => {
     const b = document.createElement('button');
     b.className = 'zj-btn' + (zn.id === save.zoneId ? ' active' : '');
-    const locked = isNoBranchMode() ? false : (zn.isPetShopRoom ? (save.unlockedZone < 2) : (zn.isAuraShopRoom ? (save.unlockedZone < 3) : (zn.isMountShopRoom ? (save.unlockedZone < 4) : (!zn.isIndoor && !zn.isParkZone && !zn.isCityZone && !zn.isHomeGarden && zn.id > save.unlockedZone))));
+    const locked = isNoBranchMode() ? false : (zn.isPetShopRoom ? (save.unlockedZone < 2) : (zn.isAuraShopRoom ? (save.unlockedZone < 3) : (zn.isMountShopRoom ? (save.unlockedZone < 4) : (!zn.isIndoor && !zn.isParkZone && !zn.isCityZone && !zn.isHomeGarden && !zn.isSnowZone && zn.id > save.unlockedZone))));
     b.disabled = locked;
-    b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isPetShopRoom ? (locked ? '🔒 🐾 Pet Shop (Z2)' : '🐾 Pet Shop (Z2)') : (zn.isAuraShopRoom ? (locked ? '🔒 ✨ Hào Quang (Z3)' : '✨ Hào Quang (Z3)') : (zn.isMountShopRoom ? (locked ? '🔒 🛹 Tiệm Xe (Z4)' : '🛹 Tiệm Xe (Z4)') : (zn.isParkZone ? '🎡 Công Viên SGU Land' : (zn.isCityZone ? '🏙️ Thành Phố SGU' : (zn.isHomeGarden ? '🏡 Vườn Nhà Tôi' : (zn.isHomeInterior ? '🛋️ Trong Nhà Tôi' : (zn.isCafeRoom ? '☕ SGU Cà Phê' : (zn.isGymRoom ? '🏋️ Phòng Gym SGU' : (zn.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (zn.isDiscoClubRoom ? '🪩 SGU Bar Club' : (zn.isCinemaRoom ? '🎬 SGU Cinema' : (zn.isIndoor ? '🏠 Phòng KTX' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' '))))))))))))));
-    b.addEventListener('click', () => { if (zn.id === 90 || zn.id === 91) window.visitingHome = null; closeModal('modal-questmap'); warpToZone(zn.id, zn.spawn.x, zn.spawn.y, (zn.isClassroom || zn.isPetShopRoom || zn.isAuraShopRoom || zn.isMountShopRoom || zn.isParkZone || zn.isCityZone || zn.isHomeGarden || zn.isHomeInterior || zn.isCafeRoom || zn.isGymRoom || zn.isHauntedRoom || zn.isDiscoClubRoom || zn.isCinemaRoom) ? 'up' : (zn.isIndoor ? 'down' : 'right')); });
+    b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isPetShopRoom ? (locked ? '🔒 🐾 Pet Shop (Z2)' : '🐾 Pet Shop (Z2)') : (zn.isAuraShopRoom ? (locked ? '🔒 ✨ Hào Quang (Z3)' : '✨ Hào Quang (Z3)') : (zn.isMountShopRoom ? (locked ? '🔒 🛹 Tiệm Xe (Z4)' : '🛹 Tiệm Xe (Z4)') : (zn.isParkZone ? '🎡 Công Viên SGU Land' : (zn.isCityZone ? '🏙️ Thành Phố SGU' : (zn.isSnowZone ? '❄️ Đỉnh Tuyết SGU' : (zn.isHomeGarden ? '🏡 Vườn Nhà Tôi' : (zn.isHomeInterior ? '🛋️ Trong Nhà Tôi' : (zn.isCafeRoom ? '☕ SGU Cà Phê' : (zn.isGymRoom ? '🏋️ Phòng Gym SGU' : (zn.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (zn.isDiscoClubRoom ? '🪩 SGU Bar Club' : (zn.isCinemaRoom ? '🎬 SGU Cinema' : (zn.isIndoor ? '🏠 Phòng KTX' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' ')))))))))))))));
+    b.addEventListener('click', () => { if (zn.id === 90 || zn.id === 91) window.visitingHome = null; closeModal('modal-questmap'); warpToZone(zn.id, zn.spawn.x, zn.spawn.y, (zn.isClassroom || zn.isPetShopRoom || zn.isAuraShopRoom || zn.isMountShopRoom || zn.isParkZone || zn.isCityZone || zn.isSnowZone || zn.isHomeGarden || zn.isHomeInterior || zn.isCafeRoom || zn.isGymRoom || zn.isHauntedRoom || zn.isDiscoClubRoom || zn.isCinemaRoom) ? 'up' : (zn.isIndoor ? 'down' : 'right')); });
     zjl.appendChild(b);
   });
 
@@ -12729,7 +12829,7 @@ function spawnStepParticles(wx, wy, terrain, theme) {
   }
 }
 
-const FREE_ROAM_ALLOWED_ZONES = new Set([89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
+const FREE_ROAM_ALLOWED_ZONES = new Set([86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
 
 function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true, warpMeta = null) {
   // Smart return when exiting Pet/Aura/Mount shop that was entered from SGU City (or in Free-Roam mode!)
@@ -12783,7 +12883,7 @@ function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true, warpMeta =
     window._cityShopReturn = null;
   }
   const target = getZones().find(x => x.id === zoneId);
-  if (!target || (!target.isIndoor && !target.isParkZone && !target.isCityZone && !target.isHomeGarden && zoneId > save.unlockedZone) || warping) return;
+  if (!target || (!target.isIndoor && !target.isParkZone && !target.isCityZone && !target.isHomeGarden && !target.isSnowZone && zoneId > save.unlockedZone) || warping) return;
   const leavingHauntedWin = Boolean(warpMeta && warpMeta.isHauntedWin && getZone().isHauntedRoom);
   const hauntedElapsedSec = (leavingHauntedWin && typeof _hauntedEnteredAt !== 'undefined' && _hauntedEnteredAt)
     ? Math.max(1, (Date.now() - _hauntedEnteredAt) / 1000)
@@ -12828,7 +12928,7 @@ function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true, warpMeta =
       warping = false;
       if (zoneId === 1 && !save.metProfIntro && !isNoBranchMode()) {
         triggerProfessorIntroCutscene();
-      } else if (!target.isIndoor && !target.isParkZone && !target.isCityZone && !target.isHomeGarden && target.story && !save.seenZoneStory[zoneId] && !isNoBranchMode()) {
+      } else if (!target.isIndoor && !target.isParkZone && !target.isCityZone && !target.isHomeGarden && !target.isSnowZone && target.story && !save.seenZoneStory[zoneId] && !isNoBranchMode()) {
         save.seenZoneStory[zoneId] = true;
         persistSave();
         openZoneStoryBriefing(target);
@@ -13165,7 +13265,21 @@ function interactFront() {
       const parkGateSt = z.structures.find(st => st.kind === 'park_gate' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (parkGateSt) { warpToZone(95, z.id === 89 ? 2 : 32, z.id === 89 ? 33 : 37, z.id === 89 ? 'right' : 'up'); return; }
       const cityGateSt = z.structures.find(st => st.kind === 'city_gate' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
-      if (cityGateSt) { warpToZone(89, z.id === 95 ? 41 : 21, z.id === 95 ? 16 : 2, z.id === 95 ? 'left' : 'down'); return; }
+      if (cityGateSt) { warpToZone(89, z.id === 95 ? 41 : 21, z.id === 95 ? 16 : (z.id === 86 ? 25 : 2), z.id === 95 ? 'left' : (z.id === 86 ? 'up' : 'down')); return; }
+      const snowGateSt = z.structures.find(st => st.kind === 'snow_gate' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
+      if (snowGateSt) { warpToZone(86, 18, 21, 'up'); return; }
+      const snowActSt = z.structures.find(st => ['snow_ski_lodge', 'snow_flappy_tower', 'snowman'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
+      if (snowActSt) {
+        if (snowActSt.kind === 'snow_ski_lodge' && typeof openSnowSkiGame === 'function') openSnowSkiGame();
+        else if (snowActSt.kind === 'snow_flappy_tower' && typeof openSnowFlappyGame === 'function') openSnowFlappyGame();
+        else if (snowActSt.kind === 'snowman') {
+          if (typeof myEmote !== 'undefined') myEmote = { icon: '⛄', text: 'Tuyết rơi!', until: Date.now() + 4000 };
+          if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+          showZoneToast('⛄ Người Tuyết SGU chúc bạn phá kỷ lục Trượt Tuyết & Flappy Hero!');
+          if (typeof broadcastMyState === 'function') broadcastMyState();
+        }
+        return;
+      }
       const cityHomeGateSt = z.structures.find(st => st.kind === 'city_home_gate' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (cityHomeGateSt) { window.visitingHome = null; warpToZone(90, 21, 7, 'left'); return; }
       const myHouseSt = z.structures.find(st => st.kind === 'my_home_house' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
@@ -13367,14 +13481,23 @@ cv.addEventListener('click', e => {
     }
   }
 
-  // Detect clicking on SGU City Shops, City Gates, Cafe, Gym, or Personal Cottage!
-  const CITY_CLICK_KINDS = ['city_gate', 'city_home_gate', 'city_furniture_shop', 'city_market_stall', 'city_tool_shop', 'city_cafe', 'city_gym', 'my_home_house'];
+  // Detect clicking on SGU City Shops, City Gates, Snow Peak Attractions, Cafe, Gym, or Personal Cottage!
+  const CITY_CLICK_KINDS = ['city_gate', 'city_home_gate', 'snow_gate', 'snow_ski_lodge', 'snow_flappy_tower', 'snowman', 'city_furniture_shop', 'city_market_stall', 'city_tool_shop', 'city_cafe', 'city_gym', 'my_home_house'];
   const hitCitySt = z.structures && z.structures.find(st => CITY_CLICK_KINDS.includes(st.kind) && gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
   if (hitCitySt) {
     const tx = hitCitySt.doorX ?? (hitCitySt.x + Math.floor(hitCitySt.w / 2));
     const ty = hitCitySt.doorY ?? (hitCitySt.y + hitCitySt.h - 1);
     const runCityAct = () => {
-      if (hitCitySt.kind === 'city_gate') warpToZone(89, z.id === 95 ? 41 : 21, z.id === 95 ? 16 : 2, z.id === 95 ? 'left' : 'down');
+      if (hitCitySt.kind === 'city_gate') warpToZone(89, z.id === 95 ? 41 : 21, z.id === 95 ? 16 : (z.id === 86 ? 25 : 2), z.id === 95 ? 'left' : (z.id === 86 ? 'up' : 'down'));
+      else if (hitCitySt.kind === 'snow_gate') warpToZone(86, 18, 21, 'up');
+      else if (hitCitySt.kind === 'snow_ski_lodge' && typeof openSnowSkiGame === 'function') openSnowSkiGame();
+      else if (hitCitySt.kind === 'snow_flappy_tower' && typeof openSnowFlappyGame === 'function') openSnowFlappyGame();
+      else if (hitCitySt.kind === 'snowman') {
+        if (typeof myEmote !== 'undefined') myEmote = { icon: '⛄', text: 'Tuyết rơi!', until: Date.now() + 4000 };
+        if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+        showZoneToast('⛄ Người Tuyết SGU chúc bạn phá kỷ lục Trượt Tuyết & Flappy Hero!');
+        if (typeof broadcastMyState === 'function') broadcastMyState();
+      }
       else if (hitCitySt.kind === 'city_home_gate') { window.visitingHome = null; warpToZone(90, 21, 7, 'left'); }
       else if (hitCitySt.kind === 'my_home_house') warpToZone(91, 7, 10, 'up');
       else if (hitCitySt.kind === 'city_furniture_shop' && typeof openCityFurnitureShop === 'function') openCityFurnitureShop('indoor');
@@ -13384,7 +13507,8 @@ cv.addEventListener('click', e => {
       else if (hitCitySt.kind === 'city_gym') warpToZone(87, 8, 9, 'up');
     };
     addClickRipple(tx, ty, '#38bdf8');
-    const cPath = findBfsPath(save.px, save.py, tx, ty, hitCitySt.kind === 'city_cafe');
+    const adjOnly = hitCitySt.kind === 'city_cafe' || hitCitySt.kind === 'snowman' || hitCitySt.kind === 'snow_ski_lodge' || hitCitySt.kind === 'snow_flappy_tower' || hitCitySt.kind === 'snow_gate';
+    const cPath = findBfsPath(save.px, save.py, tx, ty, adjOnly);
     if (cPath === null || cPath.length === 0) { clearAutoPath(); runCityAct(); return; }
     SFX.step(); autoPath = { steps: cPath, goal: { x: tx, y: ty }, color: '#38bdf8', onArrive: runCityAct };
     return;
@@ -13756,7 +13880,11 @@ function talkToNpc(npc) {
       ? `<button class="c-btn sm mint" onclick="_pendingCityShopOnClose=null;closeDialogue();openCityMarketStall()">🌾 Mở Sạp Bán Lúa</button>`
       : (npc.cityShopKind === 'tools'
         ? `<button class="c-btn sm" style="background:#f59e0b;color:#17152e;" onclick="_pendingCityShopOnClose=null;closeDialogue();openCityToolShop()">⚒️ Mở Tiệm Công Cụ</button>`
-        : ''));
+        : (npc.isSnowSkiGuide
+          ? `<button class="c-btn sm blue" onclick="closeDialogue();if(typeof openSnowSkiGame==='function')openSnowSkiGame()">🎿 Chơi Trượt Tuyết Ngay</button>`
+          : (npc.isSnowFlappyGuide
+            ? `<button class="c-btn sm blue" onclick="closeDialogue();if(typeof openSnowFlappyGame==='function')openSnowFlappyGame()">🪽 Chơi Flappy Hero Ngay</button>`
+            : ''))));
   document.getElementById('dlg-buttons').innerHTML = `${cityBtn}<button class="c-btn sm ${cityBtn ? 'white' : 'mint'}" onclick="_pendingCityShopOnClose=null;closeDialogue()">${cityBtn ? 'Đóng' : 'Đã Hiểu! (Space)'}</button>`;
   document.getElementById('pkmn-dialogue').classList.add('open');
 }
@@ -16512,7 +16640,7 @@ async function commitBranchSelection() {
     // Spawn Free-Roam new accounts right in SGU City central plaza!
     nextSave.zoneId = 89; nextSave.px = 21; nextSave.py = 20; nextSave.dir = 'up';
     nextSave.metProfIntro = true;
-  } else if (isNoBranchMode(profile.courseSlug) && ![89, 90, 91, 92, 93, 94, 95].includes(nextSave.zoneId)) {
+  } else if (isNoBranchMode(profile.courseSlug) && ![86, 87, 88, 89, 90, 91, 92, 93, 94, 95].includes(nextSave.zoneId)) {
     nextSave.zoneId = 89; nextSave.px = 21; nextSave.py = 20; nextSave.dir = 'up';
     nextSave.metProfIntro = true;
   }
@@ -18515,8 +18643,8 @@ function followTargetToZone(rp, instantSilent = false) {
   const tz = getZones().find(z => z.id === rp.zoneId);
   if (!tz) return;
   const isFree = typeof isNoBranchMode === 'function' && isNoBranchMode();
-  const freeRoamLocked = isFree && ![87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98].includes(tz.id);
-  const locked = freeRoamLocked || (!isFree && (tz.isPetShopRoom ? (save.unlockedZone < 2) : (tz.isAuraShopRoom ? (save.unlockedZone < 3) : (tz.isMountShopRoom ? (save.unlockedZone < 4) : (!tz.isIndoor && !tz.isParkZone && !tz.isCityZone && !tz.isHomeGarden && tz.id > save.unlockedZone)))));
+  const freeRoamLocked = isFree && ![86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98].includes(tz.id);
+  const locked = freeRoamLocked || (!isFree && (tz.isPetShopRoom ? (save.unlockedZone < 2) : (tz.isAuraShopRoom ? (save.unlockedZone < 3) : (tz.isMountShopRoom ? (save.unlockedZone < 4) : (!tz.isIndoor && !tz.isParkZone && !tz.isCityZone && !tz.isHomeGarden && !tz.isSnowZone && tz.id > save.unlockedZone)))));
   if (locked) {
     if (_lastFollowLockedWarnZone !== tz.id) {
       _lastFollowLockedWarnZone = tz.id;
@@ -18773,7 +18901,7 @@ function openPeerActionModal(rp) {
   const cObj = COURSES.find(x => x.slug === rp.courseSlug);
   const cTitle = peerIsFree ? '🌿 Không Nhánh (Tự Do)' : (cObj ? `📘 ${cObj.shortTitle}` : `📘 ${rp.courseSlug || 'SGU HRM'}`);
   const statusTxt = rp.status === 'boss' ? '⚔️ Đang đấu Boss' : (rp.status === 'wild' ? '🌿 Đang săn bụi cỏ' : (rp.status === 'code' ? '📚 Đang soi Code' : '🚶 Đang khám phá'));
-  const zLbl = rp.zoneId === 0 ? 'Phòng KTX' : (rp.zoneId === 87 ? '🏋️ Phòng Gym SGU' : (rp.zoneId === 88 ? '☕ SGU Cà Phê' : (rp.zoneId === 89 ? '🏙️ TP SGU' : (rp.zoneId === 90 ? '🏡 Vườn Nhà' : (rp.zoneId === 91 ? '🛋️ Trong Nhà' : (rp.zoneId === 92 ? '🎬 Rạp Phim' : (rp.zoneId === 95 ? '🎡 SGU Land' : (rp.zoneId === 98 ? '🐾 Pet Shop' : (rp.zoneId === 97 ? '✨ Tiệm Hào Quang' : (rp.zoneId === 96 ? '🚗 Tiệm Xe' : `Zone ${rp.zoneId}`))))))))));
+  const zLbl = rp.zoneId === 0 ? 'Phòng KTX' : (rp.zoneId === 86 ? '❄️ Đỉnh Tuyết SGU' : (rp.zoneId === 87 ? '🏋️ Phòng Gym SGU' : (rp.zoneId === 88 ? '☕ SGU Cà Phê' : (rp.zoneId === 89 ? '🏙️ TP SGU' : (rp.zoneId === 90 ? '🏡 Vườn Nhà' : (rp.zoneId === 91 ? '🛋️ Trong Nhà' : (rp.zoneId === 92 ? '🎬 Rạp Phim' : (rp.zoneId === 95 ? '🎡 SGU Land' : (rp.zoneId === 98 ? '🐾 Pet Shop' : (rp.zoneId === 97 ? '✨ Tiệm Hào Quang' : (rp.zoneId === 96 ? '🚗 Tiệm Xe' : `Zone ${rp.zoneId}`)))))))))));
   const titleDef = (typeof getTitleDef === 'function' && rp.activeTitle) ? getTitleDef(rp.activeTitle) : null;
   let avUrl = '';
   try { avUrl = getFramesForAvatar(rp.avatarCfg, rp.preset).down[0].toDataURL(); } catch {}
@@ -19739,6 +19867,7 @@ function getZoneShortLabelForPing(zoneId) {
   if (zoneId === 89) return '🏙️ Thành Phố SGU';
   if (zoneId === 88) return '☕ SGU Cà Phê';
   if (zoneId === 87) return '🏋️ Phòng Gym SGU';
+  if (zoneId === 86) return '❄️ Đỉnh Tuyết SGU';
   if (zoneId === 90) return '🏡 Vườn Nhà Tôi';
   if (zoneId === 91) return '🛋️ Trong Nhà Tôi';
   return `Zone ${zoneId}`;
@@ -34030,6 +34159,8 @@ function buildSguCityMap() {
   put(W - 2, 16, '='); put(W - 1, 16, '=');
   // Open West Gate to Zone 90 My Home (x=0..1, y=16)
   put(0, 16, '='); put(1, 16, '=');
+  // Open South Cable Gate to Zone 86 Snow Peak (x=21..22, y=29)
+  put(21, H - 1, '='); put(22, H - 1, '=');
 
   return g.map(r => r.join(''));
 }
@@ -34087,6 +34218,7 @@ const SGU_CITY_ZONE_TEMPLATE = {
     { kind: 'shop_aura',           x: 10, y: 20, w: 4, h: 3, doorX: 12, doorY: 22 },
     { kind: 'shop_mount',          x: 30, y: 20, w: 4, h: 3, doorX: 32, doorY: 22 },
     { kind: 'city_cafe',           x: 9,  y: 25, w: 5, h: 3, doorX: 11, doorY: 27 },
+    { kind: 'snow_gate',           x: 20, y: 26, w: 4, h: 3, doorX: 21, doorY: 28 },
     { kind: 'vending',             x: 30, y: 25, w: 1, h: 2 }
   ],
   warps: [
@@ -34102,7 +34234,10 @@ const SGU_CITY_ZONE_TEMPLATE = {
     { x: 12, y: 22, toZone: 97, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Tiệm Hào Quang' },
     { x: 32, y: 22, toZone: 96, toX: 6,  toY: 8,  toDir: 'up',    label: 'Vào Tiệm Phương Tiện' },
     { x: 11, y: 27, toZone: 88, toX: 7,  toY: 9,  toDir: 'up',    label: 'Vào Tiệm SGU Cà Phê' },
-    { x: 37, y: 6,  toZone: 87, toX: 8,  toY: 9,  toDir: 'up',    label: 'Vào Phòng Gym SGU' }
+    { x: 37, y: 6,  toZone: 87, toX: 8,  toY: 9,  toDir: 'up',    label: 'Vào Phòng Gym SGU' },
+    { x: 21, y: 28, toZone: 86, toX: 18, toY: 21, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
+    { x: 21, y: 29, toZone: 86, toX: 18, toY: 21, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
+    { x: 22, y: 29, toZone: 86, toX: 19, toY: 21, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' }
   ],
   npcs: [
     {
@@ -36795,6 +36930,1005 @@ function registerCityHomeChannelEvents(ch) {
   }
 })();
 
+
+// ============================================================================
+// ❄️ ĐỈNH TUYẾT SGU (ZONE 86) • WINTER ALPINE RESORT + 2 PLAYABLE 16-BIT GAMES!
+// 1. 🎿 Trượt Tuyết Đổ Dốc (Alpine Ski Dodge) — Dynamic Fog + Time Milestones!
+// 2. 🪽 Flappy Hero Tuyết — YOUR OWN HERO FLIES with pixel wings across ice pillars!
+// Accessible freely in BOTH Không Nhánh (Free-Roam) and all HRM learning branches!
+// ============================================================================
+
+function buildSguSnowMap() {
+  // 38x26 cozy winter alpine resort with frozen lake, snow pines, ski & flight plazas!
+  const W = 38, H = 26;
+  const g = Array.from({ length: H }, () => Array(W).fill('.'));
+  const put = (x, y, ch) => { if (x >= 0 && x < W && y >= 0 && y < H) g[y][x] = ch; };
+  const fill = (x1, y1, x2, y2, ch) => { for (let y = y1; y <= y2; y++) for (let x = x1; x <= x2; x++) put(x, y, ch); };
+
+  // Dense snow-pine border
+  for (let x = 0; x < W; x++) { put(x, 0, '#'); put(x, 1, '#'); put(x, H - 1, '#'); }
+  for (let y = 0; y < H; y++) { put(0, y, '#'); put(1, y, '#'); put(W - 1, y, '#'); put(W - 2, y, '#'); }
+
+  // Extra scenic alpine pine clusters along north cliffs
+  fill(2, 2, 4, 4, '#');
+  fill(33, 2, 35, 4, '#');
+  fill(16, 2, 21, 3, '#');
+
+  // Paved frosty cobblestone plaza & walkways
+  fill(17, 10, 20, H - 1, '=');   // North-South grand road from South Cable Gate!
+  fill(5, 10, 32, 12, '=');       // East-West Alpine Promenade connecting Ski Lodge & Flappy Tower!
+  fill(14, 13, 23, 18, '=');      // Central Winter Bonfire Square
+  // Path spurs right up to both attraction doors
+  fill(8, 8, 10, 10, '=');        // Up to Ski Lodge door (9, 8)
+  fill(27, 8, 29, 10, '=');       // Up to Flappy Tower door (28, 8)
+
+  // Frozen crystal ponds flanking the South boulevard!
+  fill(4, 16, 11, 21, '~');
+  fill(26, 16, 33, 21, '~');
+
+  // Snow lanterns ('L'), alpine flowers/snowberries ('F') & wooden signpost ('T')
+  [[16, 12], [21, 12], [16, 18], [21, 18], [7, 10], [30, 10], [16, 23], [21, 23]].forEach(([x, y]) => put(x, y, 'L'));
+  [[13, 13], [13, 14], [24, 13], [24, 14], [5, 14], [32, 14]].forEach(([x, y]) => put(x, y, 'F'));
+  put(15, 19, 'T');
+
+  // Open South Cable Gate road back to Thành Phố SGU (x=18..19, y=25)
+  put(18, H - 1, '='); put(19, H - 1, '=');
+  return g.map(r => r.join(''));
+}
+
+const SGU_SNOW_PEAK_TEMPLATE = {
+  id: 86,
+  code: 'SNOW PEAK',
+  name: '❄️ Đỉnh Tuyết SGU • Khu Trượt Tuyết & Bay Vượt Băng',
+  badgeName: '❄️ Đỉnh Tuyết SGU',
+  isIndoor: false,
+  isSnowZone: true,
+  biome: 'snow',
+  theme: {
+    grass: '#e0f2fe', grass2: '#bae6fd', grassHi: '#ffffff', grassSh: '#7dd3fc',
+    path: '#cbd5e1', pathAlt: '#94a3b8', pathBorder: '#64748b', pathHi: '#f8fafc',
+    water: '#38bdf8', waterDeep: '#0284c7',
+    tallDark: '#0369a1', tallMid: '#38bdf8', tallHi: '#e0f2fe',
+    tree: '#0f766e', treeHi: '#99f6e4', treeSh: '#134e4a', trunk: '#5c3a21',
+    flower: '#38bdf8'
+  },
+  particle: 'snow',
+  spawn: { x: 18, y: 21 },
+  map: buildSguSnowMap(),
+  structures: [
+    { kind: 'snow_ski_lodge',    x: 6,  y: 4,  w: 6, h: 4, doorX: 9,  doorY: 7 },
+    { kind: 'snow_flappy_tower', x: 25, y: 4,  w: 6, h: 4, doorX: 28, doorY: 7 },
+    { kind: 'campfire',          x: 18, y: 15, w: 2, h: 1 },
+    { kind: 'bench',             x: 14, y: 15, w: 2, h: 1, walkable: true },
+    { kind: 'bench',             x: 22, y: 15, w: 2, h: 1, walkable: true },
+    { kind: 'snowman',           x: 12, y: 8,  w: 1, h: 2 },
+    { kind: 'snowman',           x: 24, y: 8,  w: 1, h: 2 },
+    { kind: 'city_gate',         x: 17, y: 22, w: 4, h: 3, doorX: 19, doorY: 24 }
+  ],
+  warps: [
+    { x: 18, y: 25, toZone: 89, toX: 21, toY: 25, toDir: 'up', label: 'Về Thành Phố SGU' },
+    { x: 19, y: 25, toZone: 89, toX: 22, toY: 25, toDir: 'up', label: 'Về Thành Phố SGU' },
+    { x: 19, y: 24, toZone: 89, toX: 21, toY: 25, toDir: 'up', label: 'Về Thành Phố SGU' }
+  ],
+  npcs: [
+    {
+      id: 'npc_snow_skier', name: 'HLV Trượt Tuyết Băng', x: 11, y: 9, isSnowSkiGuide: true,
+      spriteCfg: { hair: '#0284c7', skin: '#fde0c4', coat: '#ef4444', trim: '#f8fafc', pants: '#0f172a', hat: 'cap', glasses: 'none' },
+      intro: 'Chào mừng tới Đỉnh Tuyết SGU! Trạm Trượt Tuyết bên cạnh có hệ thống Mốc Thời Gian & Sương Mù (Fog): 15s sương mù tràn về, 30s bão tuyết tăng tốc, 50s Cực Quang siêu tốc! Sẵn sàng đổ dốc nhận Xu & XP chưa?'
+    },
+    {
+      id: 'npc_snow_pilot', name: 'Phi Công Tuyết Bảo', x: 26, y: 9, isSnowFlappyGuide: true,
+      spriteCfg: { hair: '#1e293b', skin: '#fde0c4', coat: '#0ea5e9', trim: '#fef08a', pants: '#1e3a8a', hat: 'none', glasses: 'round' },
+      intro: 'Tháp Bay Tuyết bên cạnh là sân chơi Flappy Hero 16-bit độc quyền! Nhân vật của chính bạn sẽ mọc đôi cánh băng tuyết bay lượn vượt cột băng — chạm màn hình hoặc bấm Space để vỗ cánh nhé!'
+    }
+  ],
+  signText: '❄️ Đỉnh Tuyết SGU: Phía Tây là 🎿 Trạm Trượt Tuyết (có Sương Mù & Mốc Thử Thách) • Phía Đông là 🪽 Tháp Bay Tuyết (Flappy Hero) • Phía Nam về 🏙️ Thành Phố SGU!',
+  story: {
+    chapter: '❄️ Đỉnh Tuyết SGU • Thiên Đường Mùa Đông',
+    crisis: 'Trải nghiệm 2 trò chơi mùa đông siêu cuốn: 🎿 Trượt Tuyết Đổ Dốc (Sương Mù + Mốc Thử Thách) và 🪽 Flappy Hero Tuyết!',
+    whyWild: '', whyBoss: ''
+  }
+};
+
+// ============================================================================
+// 1. 🎿 TRƯỢT TUYẾT TRÁNH CHƯỚNG NGẠI VẬT (ALPINE SKI DODGE + FOG & MILESTONES!)
+// ============================================================================
+window.openSnowSkiGame = function () {
+  if (typeof closeParkMiniGame === 'function') closeParkMiniGame();
+  if (typeof ensureSaveParkRecords === 'function') ensureSaveParkRecords();
+  if (typeof save !== 'undefined' && save && !save.parkRecords) save.parkRecords = {};
+  if (typeof _activeParkGame !== 'undefined') _activeParkGame = 'snow_ski';
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  if (typeof openModal === 'function') openModal('modal-park-game');
+
+  const titleEl = document.getElementById('park-game-title');
+  const bodyEl = document.getElementById('park-game-body');
+  if (titleEl) titleEl.textContent = '🎿 TRƯỢT TUYẾT ĐỔ DỐC 16-BIT • SƯƠNG MÙ & MỐC THỬ THÁCH';
+  if (!bodyEl) return;
+
+  const hiScore = (save && save.parkRecords && save.parkRecords.snow_ski) ? save.parkRecords.snow_ski : 0;
+
+  bodyEl.innerHTML = `
+    <div class="arc-cabinet">
+      <div class="arc-hud-bar">
+        <div class="arc-hud-item"><span class="lbl">🎿 ĐIỂM</span><span class="val" id="ski-score">0</span></div>
+        <div class="arc-hud-item"><span class="lbl">⏱️ MỐC</span><span class="val" id="ski-time">0.0s</span></div>
+        <div class="arc-hud-item"><span class="lbl">❤️ MÁU</span><span class="val" id="ski-hp">❤️❤️❤️</span></div>
+        <div class="arc-hud-item"><span class="lbl">🏆 KỶ LỤC</span><span class="val" id="ski-hi">${hiScore}</span></div>
+      </div>
+      <div id="ski-stage-bar" style="display:flex;align-items:center;gap:6px;margin:4px 0 6px;padding:4px 8px;background:#0f172a;border:2px solid #38bdf8;font-size:0.72rem;font-weight:900;color:#bae6fd;">
+        <span id="ski-stage-lbl">☀️ Mốc 1: Dốc Nắng Sớm (0s)</span>
+        <div style="flex:1;height:8px;background:#1e293b;border:1.5px solid #475569;position:relative;overflow:hidden;">
+          <div id="ski-prog-fill" style="height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#a855f7,#facc15);"></div>
+        </div>
+        <span id="ski-next-lbl" style="color:#fde047;">→ 15s Fog</span>
+      </div>
+      <div class="arc-screen-wrap" style="position:relative;display:flex;justify-content:center;background:#0c4a6e;border:3px solid #7dd3fc;padding:4px;touch-action:none;">
+        <canvas id="ski-canvas" width="400" height="270" style="width:100%;max-width:460px;height:auto;image-rendering:pixelated;display:block;cursor:ew-resize;touch-action:none;"></canvas>
+      </div>
+      <div id="ski-controls" style="display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap;">
+        <button type="button" id="ski-btn-l" class="arc-px-btn lb" style="min-width:105px;font-size:0.86rem;">⬅️ TRÁI [A]</button>
+        <button type="button" id="ski-btn-j" class="arc-px-btn mint" style="min-width:108px;font-size:0.86rem;">⏫ NHẢY [SPACE]</button>
+        <button type="button" id="ski-btn-r" class="arc-px-btn lb" style="min-width:105px;font-size:0.86rem;">PHẢI [D] ➡️</button>
+      </div>
+      <div id="ski-hint" style="font-size:0.73rem;color:#cbd5e1;text-align:center;margin-top:6px;line-height:1.4;">
+        Giữ <strong>A / D (← / →)</strong> hoặc kéo ngón tay trên dốc tuyết để lạng tránh Cây Thông 🌲, Đá 🪨 &amp; Quả Cầu Tuyết ⚪! Bấm <strong>Space</strong> nhảy vượt đá nhỏ!
+      </div>
+    </div>
+  `;
+
+  const cv = document.getElementById('ski-canvas');
+  const g = cv ? cv.getContext('2d') : null;
+  if (!cv || !g) return;
+  g.imageSmoothingEnabled = false;
+
+  const scoreEl = document.getElementById('ski-score');
+  const timeEl = document.getElementById('ski-time');
+  const hpEl = document.getElementById('ski-hp');
+  const hiEl = document.getElementById('ski-hi');
+  const stageLbl = document.getElementById('ski-stage-lbl');
+  const nextLbl = document.getElementById('ski-next-lbl');
+  const progFill = document.getElementById('ski-prog-fill');
+  const ctrlEl = document.getElementById('ski-controls');
+  const hintEl = document.getElementById('ski-hint');
+
+  const W = 400, H = 270;
+  const STAGES = [
+    { t: 0,  name: '☀️ Mốc 1: Dốc Nắng Sớm',       next: '→ 15s Fog',      fog: 0.06, speed: 3.3, spawnMs: 42, mult: 1, banner: '' },
+    { t: 15, name: '🌫️ Mốc 2: Sương Mù Tràn Về',   next: '→ 30s Bão Tuyết', fog: 0.44, speed: 4.4, spawnMs: 32, mult: 1.5, banner: '⚠️ MỐC 15s: SƯƠNG MÙ TRÀN VỀ!' },
+    { t: 30, name: '❄️ Mốc 3: Bão Tuyết Dày Đặc',  next: '→ 50s Cực Quang', fog: 0.70, speed: 5.5, spawnMs: 24, mult: 2, banner: '❄️ MỐC 30s: BÃO TUYẾT TĂNG TỐC!' },
+    { t: 50, name: '🌌 Mốc 4: Bão Cực Quang x3',   next: '🔥 MAX LEVEL',    fog: 0.84, speed: 6.7, spawnMs: 18, mult: 3, banner: '🌌 MỐC 50s: CỰC QUANG SIÊU TỐC x3!' }
+  ];
+
+  let running = true;
+  let rafId = null;
+  let startTs = performance.now();
+  let lastTs = startTs;
+  let elapsed = 0;
+  let stageIdx = 0;
+  let bannerText = '';
+  let bannerTimer = 0;
+
+  let score = 0;
+  let distScore = 0;
+  let hp = 3;
+  let invuln = 0;
+  let heroX = W / 2;
+  const heroY = 205;
+  let heroVx = 0;
+  let jumpZ = 0;
+  let jumpVz = 0;
+  let holdL = false, holdR = false;
+  let dragTargetX = null;
+
+  const trails = [];
+  const obstacles = [];
+  const coins = [];
+  const snowFlakes = Array.from({ length: 48 }, () => ({
+    x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, vy: 1.5 + Math.random() * 2.5, vx: -0.6 + Math.random() * 1.2
+  }));
+  const fogPuffs = Array.from({ length: 14 }, (_, i) => ({
+    x: (i * 47) % (W + 120) - 60, y: 16 + (i * 29) % 155, r: 44 + (i % 4) * 18, vx: 0.35 + (i % 3) * 0.25
+  }));
+  const particles = [];
+  let spawnCd = 25;
+  let coinCd = 40;
+  let scrollY = 0;
+  let tick = 0;
+
+  const heroSpr = (typeof getMyHeroFrames === 'function') ? getMyHeroFrames().down[0] : null;
+
+  const playMilestoneChime = () => {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ac = new AC();
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        const o = ac.createOscillator(), gn = ac.createGain();
+        o.type = 'square'; o.frequency.value = f;
+        const t0 = ac.currentTime + idx * 0.08;
+        gn.gain.setValueAtTime(0.06, t0);
+        gn.gain.exponentialRampToValueAtTime(0.001, t0 + 0.16);
+        o.connect(gn); gn.connect(ac.destination);
+        o.start(t0); o.stop(t0 + 0.18);
+      });
+      setTimeout(() => { try { ac.close(); } catch (_) {} }, 900);
+    } catch (_) {}
+  };
+
+  const spawnBurst = (x, y, col, n = 10) => {
+    for (let i = 0; i < n; i++) {
+      particles.push({ x, y, vx: (Math.random() - 0.5) * 5, vy: (Math.random() - 0.5) * 4 - 1, col, life: 22 + Math.random() * 12 });
+    }
+  };
+
+  const doJump = () => {
+    if (!running) return;
+    if (jumpZ <= 1) {
+      jumpVz = 6.8;
+      if (typeof SFX !== 'undefined' && SFX.step) SFX.step();
+      spawnBurst(heroX, heroY + 12, '#e0f2fe', 6);
+    }
+  };
+
+  const onKeyDown = (e) => {
+    if (!running) return;
+    if (e.code === 'ArrowLeft' || e.code === 'KeyA') { e.preventDefault(); holdL = true; dragTargetX = null; }
+    else if (e.code === 'ArrowRight' || e.code === 'KeyD') { e.preventDefault(); holdR = true; dragTargetX = null; }
+    else if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); doJump(); }
+  };
+  const onKeyUp = (e) => {
+    if (e.code === 'ArrowLeft' || e.code === 'KeyA') holdL = false;
+    else if (e.code === 'ArrowRight' || e.code === 'KeyD') holdR = false;
+  };
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+
+  // Touch / Mouse direct steering on the ski slope canvas!
+  const setDragFromEvent = (e) => {
+    const r = cv.getBoundingClientRect();
+    const cx = ((e.clientX - r.left) / r.width) * W;
+    dragTargetX = Math.max(24, Math.min(W - 24, cx));
+  };
+  let pointerDown = false;
+  cv.addEventListener('pointerdown', (e) => { pointerDown = true; setDragFromEvent(e); });
+  cv.addEventListener('pointermove', (e) => { if (pointerDown) setDragFromEvent(e); });
+  const endDrag = () => { pointerDown = false; dragTargetX = null; };
+  cv.addEventListener('pointerup', endDrag);
+  cv.addEventListener('pointercancel', endDrag);
+
+  const bindHold = (el, setter) => {
+    if (!el) return;
+    el.addEventListener('pointerdown', (e) => { e.preventDefault(); dragTargetX = null; setter(true); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => el.addEventListener(ev, () => setter(false)));
+  };
+  bindHold(document.getElementById('ski-btn-l'), v => { holdL = v; });
+  bindHold(document.getElementById('ski-btn-r'), v => { holdR = v; });
+  const btnJ = document.getElementById('ski-btn-j');
+  if (btnJ) btnJ.addEventListener('pointerdown', (e) => { e.preventDefault(); doJump(); });
+
+  const cleanup = () => {
+    running = false;
+    cancelAnimationFrame(rafId); rafId = null;
+    window.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('keyup', onKeyUp);
+  };
+  window._discoKeyCleanup = cleanup;
+
+  const finishSki = () => {
+    if (!running) return;
+    cleanup();
+    const finalScore = Math.floor(score);
+    let isNewHi = false;
+    if (save && save.parkRecords) {
+      if (finalScore > (save.parkRecords.snow_ski || 0)) {
+        save.parkRecords.snow_ski = finalScore;
+        isNewHi = true;
+      }
+      if (hiEl) hiEl.textContent = String(save.parkRecords.snow_ski || finalScore);
+    }
+    const xpGain = Math.max(12, Math.min(60, Math.round(12 + finalScore / 35)));
+    const coinGain = Math.max(8, Math.min(45, Math.round(8 + finalScore / 45)));
+    if (typeof window.awardParkXp === 'function') {
+      window.awardParkXp(xpGain, `Trượt Tuyết (${finalScore}đ • ${elapsed.toFixed(1)}s)`, false, coinGain);
+    }
+    if (typeof myEmote !== 'undefined') myEmote = { icon: '🎿', text: `${finalScore}đ!`, until: Date.now() + 5000 };
+    if (typeof broadcastMyState === 'function') broadcastMyState();
+    if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+
+    if (ctrlEl) {
+      ctrlEl.innerHTML = `
+        <button type="button" class="arc-px-btn start" onclick="openSnowSkiGame()">🔁 Trượt Lại Ngay</button>
+        <button type="button" class="arc-px-btn back" onclick="closeParkMiniGame()">🚪 Về Đỉnh Tuyết</button>
+      `;
+    }
+    if (hintEl) {
+      hintEl.innerHTML = `<strong style="color:#38bdf8;">🎿 KẾT THÚC LƯỢT TRƯỢT!</strong> Đạt <strong>${STAGES[stageIdx].name}</strong> (${elapsed.toFixed(1)}s) • <strong style="color:#fef08a;">${finalScore} điểm</strong> ${isNewHi ? '🏆 <strong style="color:#facc15;">KỶ LỤC MỚI!</strong>' : ''} • Nhận <strong style="color:#4ade80;">+${xpGain} XP &amp; +${coinGain} Xu</strong>!`;
+    }
+  };
+
+  const loop = (now) => {
+    if (!running) return;
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+    const dt60 = dt * 60;
+    elapsed = (now - startTs) / 1000;
+    tick++;
+
+    // Advance milestone stage by elapsed time!
+    let newIdx = 0;
+    for (let i = STAGES.length - 1; i >= 0; i--) {
+      if (elapsed >= STAGES[i].t) { newIdx = i; break; }
+    }
+    if (newIdx > stageIdx) {
+      stageIdx = newIdx;
+      bannerText = STAGES[stageIdx].banner;
+      bannerTimer = 155;
+      score += 100 * stageIdx;
+      playMilestoneChime();
+      spawnBurst(heroX, heroY - 12, '#facc15', 18);
+    }
+    const st = STAGES[stageIdx];
+    const spd = st.speed + Math.min(1.6, (elapsed - st.t) * 0.035);
+    scrollY = (scrollY + spd * dt60) % 32;
+    distScore += spd * dt60 * 0.32 * st.mult;
+    if (distScore >= 1) {
+      const add = Math.floor(distScore);
+      distScore -= add;
+      score += add;
+    }
+
+    // Hero steering + jump physics
+    if (dragTargetX !== null) {
+      const diff = dragTargetX - heroX;
+      heroVx = Math.max(-6.2, Math.min(6.2, diff * 0.22));
+    } else {
+      const ax = (holdR ? 1 : 0) - (holdL ? 1 : 0);
+      heroVx = ax !== 0 ? (heroVx * 0.68 + ax * 5.6 * 0.32) : (heroVx * 0.8);
+    }
+    heroX = Math.max(24, Math.min(W - 24, heroX + heroVx * dt60));
+
+    if (jumpZ > 0 || jumpVz !== 0) {
+      jumpZ += jumpVz * dt60;
+      jumpVz -= 0.42 * dt60;
+      if (jumpZ <= 0) { jumpZ = 0; jumpVz = 0; }
+    }
+    if (invuln > 0) invuln -= dt60;
+    if (bannerTimer > 0) bannerTimer -= dt60;
+
+    // Record dual carved ski tracks in the snow
+    if (jumpZ < 2 && tick % 2 === 0) {
+      trails.push({ x: heroX, y: heroY + 12 });
+      if (trails.length > 34) trails.shift();
+    }
+    for (let i = trails.length - 1; i >= 0; i--) {
+      trails[i].y -= spd * dt60;
+      if (trails[i].y < -10) trails.splice(i, 1);
+    }
+
+    // Spawn obstacles scaled by stage milestone!
+    spawnCd -= dt60;
+    if (spawnCd <= 0) {
+      const roll = Math.random();
+      let kind = 'pine';
+      if (stageIdx >= 2 && roll < 0.28) kind = 'snowball';
+      else if (stageIdx >= 1 && roll < 0.56) kind = 'rock';
+      else if (stageIdx >= 3 && roll < 0.72) kind = 'ice_spike';
+      const ox = 28 + Math.random() * (W - 56);
+      const ovx = (kind === 'snowball') ? ((Math.random() < 0.5 ? -1 : 1) * (1.4 + stageIdx * 0.4)) : 0;
+      obstacles.push({ x: ox, y: -26, kind, vx: ovx, hit: false });
+      spawnCd = Math.max(12, st.spawnMs - Math.random() * 8);
+    }
+
+    // Spawn bonus golden snow stars
+    coinCd -= dt60;
+    if (coinCd <= 0) {
+      coins.push({ x: 34 + Math.random() * (W - 68), y: -18 });
+      coinCd = 45 + Math.random() * 25;
+    }
+
+    // Update obstacles & collision
+    for (let i = obstacles.length - 1; i >= 0; i--) {
+      const ob = obstacles[i];
+      ob.y += spd * (ob.kind === 'snowball' ? 1.18 : 1.0) * dt60;
+      ob.x += ob.vx * dt60;
+      if (ob.x < 18 || ob.x > W - 18) ob.vx *= -1;
+      if (ob.y > H + 30) { obstacles.splice(i, 1); continue; }
+      const canHopOver = (ob.kind === 'rock' || ob.kind === 'ice_spike') && jumpZ > 12;
+      if (!ob.hit && !canHopOver && invuln <= 0) {
+        const dx = Math.abs(ob.x - heroX), dy = Math.abs(ob.y - heroY);
+        if (dx < 16 && dy < 14) {
+          ob.hit = true;
+          hp--;
+          invuln = 65;
+          if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+          spawnBurst(heroX, heroY, '#ef4444', 14);
+          if (hp <= 0) {
+            if (hpEl) hpEl.textContent = '💔';
+            finishSki();
+            return;
+          }
+        }
+      }
+    }
+
+    // Update golden stars
+    for (let i = coins.length - 1; i >= 0; i--) {
+      const c = coins[i];
+      c.y += spd * dt60;
+      if (c.y > H + 20) { coins.splice(i, 1); continue; }
+      if (Math.hypot(c.x - heroX, c.y - heroY) < 22) {
+        score += Math.round(50 * st.mult);
+        if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+        spawnBurst(c.x, c.y, '#facc15', 10);
+        coins.splice(i, 1);
+      }
+    }
+
+    // ---------- RENDER 16-BIT ALPINE SLOPE ----------
+    // Snow slope background (subtle cool tint deepens across milestones)
+    g.fillStyle = stageIdx >= 3 ? '#c7d2fe' : (stageIdx >= 2 ? '#dbeafe' : '#e0f2fe');
+    g.fillRect(0, 0, W, H);
+    // Scrolling snow contour lines + side slope banks
+    g.fillStyle = 'rgba(255,255,255,0.65)';
+    for (let sy = -32 + scrollY; sy < H + 32; sy += 32) {
+      g.fillRect(24, Math.round(sy), W - 48, 4);
+    }
+    g.fillStyle = '#93c5fd';
+    g.fillRect(0, 0, 14, H); g.fillRect(W - 14, 0, 14, H);
+
+    // Carved ski trails
+    g.fillStyle = 'rgba(56, 189, 248, 0.45)';
+    for (const tr of trails) {
+      g.fillRect(Math.round(tr.x) - 6, Math.round(tr.y), 3, 5);
+      g.fillRect(Math.round(tr.x) + 3, Math.round(tr.y), 3, 5);
+    }
+
+    // Bonus Stars
+    for (const c of coins) {
+      const cx = Math.round(c.x), cy = Math.round(c.y);
+      g.fillStyle = '#020617'; g.fillRect(cx - 7, cy - 7, 14, 14);
+      g.fillStyle = '#facc15'; g.fillRect(cx - 5, cy - 5, 10, 10);
+      g.fillStyle = '#fef9c3'; g.fillRect(cx - 3, cy - 3, 4, 4);
+    }
+
+    // Obstacles
+    for (const ob of obstacles) {
+      const ox = Math.round(ob.x), oy = Math.round(ob.y);
+      if (ob.kind === 'pine') {
+        // 16-bit snow-dusted pine tree
+        g.fillStyle = 'rgba(15,23,42,0.22)'; g.fillRect(ox - 12, oy + 8, 24, 6);
+        g.fillStyle = '#5c3a21'; g.fillRect(ox - 3, oy + 4, 6, 9);
+        g.fillStyle = '#0f766e';
+        g.fillRect(ox - 12, oy - 2, 24, 8);
+        g.fillRect(ox - 9, oy - 9, 18, 8);
+        g.fillRect(ox - 5, oy - 16, 10, 8);
+        g.fillStyle = '#f8fafc'; // snow cap
+        g.fillRect(ox - 4, oy - 16, 8, 4);
+        g.fillRect(ox - 8, oy - 9, 16, 3);
+      } else if (ob.kind === 'rock') {
+        // Craggy rock (can jump over!)
+        g.fillStyle = '#020617'; g.fillRect(ox - 11, oy - 6, 22, 14);
+        g.fillStyle = '#64748b'; g.fillRect(ox - 9, oy - 4, 18, 10);
+        g.fillStyle = '#cbd5e1'; g.fillRect(ox - 7, oy - 4, 10, 4);
+      } else if (ob.kind === 'ice_spike') {
+        // Crystal ice spike
+        g.fillStyle = '#0284c7'; g.fillRect(ox - 8, oy - 8, 16, 16);
+        g.fillStyle = '#7dd3fc'; g.fillRect(ox - 5, oy - 12, 10, 16);
+        g.fillStyle = '#ffffff'; g.fillRect(ox - 2, oy - 10, 4, 8);
+      } else {
+        // Rolling giant snowball!
+        g.fillStyle = 'rgba(15,23,42,0.24)'; g.fillRect(ox - 11, oy + 8, 22, 5);
+        g.fillStyle = '#0f172a'; g.beginPath(); g.arc(ox, oy, 12, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#f8fafc'; g.beginPath(); g.arc(ox, oy, 10, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#bae6fd'; g.beginPath(); g.arc(ox + 3, oy + 3, 5, 0, Math.PI * 2); g.fill();
+      }
+    }
+
+    // Hero Skier (uses your real customized avatar on 16-bit skis!)
+    const blinkHide = invuln > 0 && Math.floor(invuln / 4) % 2 === 0;
+    if (!blinkHide) {
+      const hx = Math.round(heroX), hy = Math.round(heroY - jumpZ);
+      // Shadow on snow
+      g.fillStyle = 'rgba(15,23,42,0.28)';
+      g.fillRect(hx - 10, heroY + 11, 20, 5);
+      // Pixel skis tilted slightly with steering
+      g.save();
+      g.translate(hx, hy);
+      g.rotate(heroVx * 0.05);
+      g.fillStyle = '#ef4444'; g.fillRect(-9, 6, 4, 14); g.fillRect(5, 6, 4, 14);
+      g.fillStyle = '#facc15'; g.fillRect(-9, 6, 4, 3); g.fillRect(5, 6, 4, 3);
+      if (heroSpr) {
+        g.drawImage(heroSpr, -16, -24, 32, 36);
+      } else {
+        g.fillStyle = '#2563eb'; g.fillRect(-8, -12, 16, 18);
+        g.fillStyle = '#fde0c4'; g.fillRect(-6, -22, 12, 11);
+      }
+      g.restore();
+    }
+
+    // Falling snow / blizzard streaks
+    g.fillStyle = '#ffffff';
+    const windX = stageIdx >= 2 ? (stageIdx >= 3 ? -3.4 : -2.1) : -0.4;
+    for (const fl of snowFlakes) {
+      fl.y += (fl.vy + spd * 0.35) * dt60;
+      fl.x += (fl.vx + windX) * dt60;
+      if (fl.y > H) { fl.y = -4; fl.x = Math.random() * W; }
+      if (fl.x < -4) fl.x = W + 2;
+      if (fl.x > W + 4) fl.x = -2;
+      g.fillRect(Math.round(fl.x), Math.round(fl.y), Math.round(fl.r), Math.round(fl.r));
+    }
+
+    // ---------- DYNAMIC ATMOSPHERIC FOG LAYER (SCALES BY MILESTONE!) ----------
+    if (st.fog > 0.05) {
+      const fogAlpha = st.fog;
+      // Top-down creeping alpine mist curtain
+      const fogGrad = g.createLinearGradient(0, 0, 0, H * (0.55 + fogAlpha * 0.42));
+      if (stageIdx >= 3) {
+        // Aurora Blizzard Fog (deep mystical violet-cyan!)
+        fogGrad.addColorStop(0, `rgba(15, 23, 42, ${Math.min(0.92, fogAlpha + 0.06)})`);
+        fogGrad.addColorStop(0.45, `rgba(49, 46, 129, ${(fogAlpha * 0.78).toFixed(2)})`);
+        fogGrad.addColorStop(0.82, `rgba(56, 189, 248, ${(fogAlpha * 0.25).toFixed(2)})`);
+        fogGrad.addColorStop(1, 'rgba(224, 242, 254, 0)');
+      } else {
+        // Thick icy white-blue mountain fog
+        fogGrad.addColorStop(0, `rgba(226, 232, 240, ${Math.min(0.92, fogAlpha + 0.08)})`);
+        fogGrad.addColorStop(0.55, `rgba(203, 213, 225, ${(fogAlpha * 0.72).toFixed(2)})`);
+        fogGrad.addColorStop(1, 'rgba(224, 242, 254, 0)');
+      }
+      g.fillStyle = fogGrad;
+      g.fillRect(0, 0, W, H);
+
+      // Drifting volumetric fog puffs across the upper slope!
+      for (const fp of fogPuffs) {
+        fp.x += fp.vx * (1 + stageIdx * 0.5) * dt60;
+        if (fp.x - fp.r > W + 20) fp.x = -fp.r - 20;
+        g.fillStyle = stageIdx >= 3
+          ? `rgba(129, 140, 248, ${(fogAlpha * 0.20).toFixed(2)})`
+          : `rgba(241, 245, 249, ${(fogAlpha * 0.34).toFixed(2)})`;
+        g.beginPath(); g.arc(fp.x, fp.y, fp.r, 0, Math.PI * 2); g.fill();
+      }
+
+      // Warm headlamp glow ahead of hero during thick Fog Lv.2 / Lv.3!
+      if (stageIdx >= 2) {
+        const cone = g.createRadialGradient(heroX, heroY - 45, 8, heroX, heroY - 45, 95);
+        cone.addColorStop(0, 'rgba(254, 240, 138, 0.22)');
+        cone.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        g.fillStyle = cone;
+        g.fillRect(0, 0, W, H);
+      }
+    }
+
+    // Particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt60; p.y += p.vy * dt60; p.life -= dt60;
+      g.fillStyle = p.col; g.fillRect(Math.round(p.x), Math.round(p.y), 4, 4);
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+
+    // Milestone Flash Announcement Banner!
+    if (bannerTimer > 0 && bannerText) {
+      const a = Math.min(1, bannerTimer / 25);
+      g.save();
+      g.globalAlpha = a;
+      g.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      g.fillRect(28, 18, W - 56, 30);
+      g.strokeStyle = '#facc15'; g.lineWidth = 2.5;
+      g.strokeRect(28, 18, W - 56, 30);
+      g.fillStyle = '#fef08a'; g.font = 'bold 12px Consolas'; g.textAlign = 'center';
+      g.fillText(bannerText, W / 2, 37);
+      g.restore();
+    }
+
+    // HUD updates
+    if (scoreEl) scoreEl.textContent = String(Math.floor(score));
+    if (timeEl) timeEl.textContent = `${elapsed.toFixed(1)}s`;
+    if (hpEl) hpEl.textContent = '❤️'.repeat(Math.max(0, hp));
+    if (stageLbl) stageLbl.textContent = st.name;
+    if (nextLbl) nextLbl.textContent = st.next;
+    if (progFill) progFill.style.width = `${Math.min(100, (elapsed / 50) * 100).toFixed(1)}%`;
+
+    rafId = requestAnimationFrame(loop);
+  };
+  rafId = requestAnimationFrame(loop);
+};
+
+// ============================================================================
+// 2. 🪽 FLAPPY HERO TUYẾT (YOUR OWN HERO FLIES INSTEAD OF A BIRD!)
+// ============================================================================
+window.openSnowFlappyGame = function () {
+  if (typeof closeParkMiniGame === 'function') closeParkMiniGame();
+  if (typeof ensureSaveParkRecords === 'function') ensureSaveParkRecords();
+  if (typeof save !== 'undefined' && save && !save.parkRecords) save.parkRecords = {};
+  if (typeof _activeParkGame !== 'undefined') _activeParkGame = 'snow_flappy';
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  if (typeof openModal === 'function') openModal('modal-park-game');
+
+  const titleEl = document.getElementById('park-game-title');
+  const bodyEl = document.getElementById('park-game-body');
+  if (titleEl) titleEl.textContent = '🪽 FLAPPY HERO TUYẾT 16-BIT • NHÂN VẬT BAY VƯỢT BĂNG';
+  if (!bodyEl) return;
+
+  const hiScore = (save && save.parkRecords && save.parkRecords.snow_flappy) ? save.parkRecords.snow_flappy : 0;
+
+  bodyEl.innerHTML = `
+    <div class="arc-cabinet">
+      <div class="arc-hud-bar">
+        <div class="arc-hud-item"><span class="lbl">🪽 CỘT QUA</span><span class="val" id="flp-score">0</span></div>
+        <div class="arc-hud-item"><span class="lbl">❄️ THỬ THÁCH</span><span class="val" id="flp-tier">Cấp 1</span></div>
+        <div class="arc-hud-item"><span class="lbl">🏆 KỶ LỤC</span><span class="val" id="flp-hi">${hiScore}</span></div>
+      </div>
+      <div class="arc-screen-wrap" style="position:relative;display:flex;justify-content:center;background:#0c1e3a;border:3px solid #38bdf8;padding:4px;touch-action:none;">
+        <canvas id="flp-canvas" width="400" height="270" style="width:100%;max-width:460px;height:auto;image-rendering:pixelated;display:block;cursor:pointer;touch-action:none;"></canvas>
+      </div>
+      <div id="flp-controls" style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
+        <button type="button" id="flp-btn-flap" class="arc-px-btn start" style="min-width:230px;font-size:0.94rem;">🪽 VỖ CÁNH BAY! [SPACE]</button>
+      </div>
+      <div id="flp-hint" style="font-size:0.73rem;color:#cbd5e1;text-align:center;margin-top:6px;line-height:1.4;">
+        Chạm màn hình hoặc nhấn <strong>Space / ↑</strong> để nhân vật của bạn vỗ cánh băng tuyết bay qua các khe cột băng &amp; ăn <strong>❄️ Sao Băng (+2)</strong>!
+      </div>
+    </div>
+  `;
+
+  const cv = document.getElementById('flp-canvas');
+  const g = cv ? cv.getContext('2d') : null;
+  if (!cv || !g) return;
+  g.imageSmoothingEnabled = false;
+
+  const scoreEl = document.getElementById('flp-score');
+  const tierEl = document.getElementById('flp-tier');
+  const hiEl = document.getElementById('flp-hi');
+  const ctrlEl = document.getElementById('flp-controls');
+  const hintEl = document.getElementById('flp-hint');
+
+  const W = 400, H = 270;
+  let running = true;
+  let started = false;
+  let rafId = null;
+  let lastTs = performance.now();
+  let tick = 0;
+
+  let score = 0;
+  let heroY = H * 0.46;
+  let heroVy = 0;
+  const heroX = 104;
+  let wingFlapAnim = 0;
+
+  const pipes = [];
+  const particles = [];
+  const flakes = Array.from({ length: 36 }, () => ({
+    x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2, s: 0.7 + Math.random() * 1.4
+  }));
+  let mtnScroll = 0;
+  let groundScroll = 0;
+
+  const heroFrames = (typeof getMyHeroFrames === 'function') ? getMyHeroFrames() : null;
+
+  const spawnBurst = (x, y, col, n = 8) => {
+    for (let i = 0; i < n; i++) {
+      particles.push({ x, y, vx: (Math.random() - 0.5) * 4.2, vy: (Math.random() - 0.5) * 3.6, col, life: 20 + Math.random() * 10 });
+    }
+  };
+
+  const spawnPipe = (startX) => {
+    const tier = Math.floor(score / 5);
+    const gap = Math.max(76, 102 - tier * 4);
+    const minTop = 34;
+    const maxTop = H - 36 - gap - 34;
+    const topH = minTop + Math.random() * Math.max(20, maxTop - minTop);
+    const moving = score >= 10 && Math.random() < 0.45;
+    pipes.push({
+      x: startX,
+      w: 44,
+      topH,
+      gap,
+      passed: false,
+      moving,
+      moveDir: Math.random() < 0.5 ? 1 : -1,
+      bonus: Math.random() < 0.45 ? { dy: topH + gap / 2, taken: false } : null
+    });
+  };
+
+  const flap = () => {
+    if (!running) return;
+    if (!started) {
+      started = true;
+      spawnPipe(W + 30);
+      spawnPipe(W + 195);
+    }
+    heroVy = -5.45;
+    wingFlapAnim = 12;
+    if (typeof SFX !== 'undefined' && SFX.step) SFX.step();
+    spawnBurst(heroX - 10, heroY + 4, '#bae6fd', 5);
+  };
+
+  const onKeyDown = (e) => {
+    if (!running) return;
+    if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+      e.preventDefault();
+      flap();
+    }
+  };
+  window.addEventListener('keydown', onKeyDown);
+  cv.addEventListener('pointerdown', (e) => { e.preventDefault(); flap(); });
+  const btnFlap = document.getElementById('flp-btn-flap');
+  if (btnFlap) btnFlap.addEventListener('pointerdown', (e) => { e.preventDefault(); flap(); });
+
+  const cleanup = () => {
+    running = false;
+    cancelAnimationFrame(rafId); rafId = null;
+    window.removeEventListener('keydown', onKeyDown);
+  };
+  window._discoKeyCleanup = cleanup;
+
+  const finishFlappy = () => {
+    if (!running) return;
+    cleanup();
+    let isNewHi = false;
+    if (save && save.parkRecords) {
+      if (score > (save.parkRecords.snow_flappy || 0)) {
+        save.parkRecords.snow_flappy = score;
+        isNewHi = true;
+      }
+      if (hiEl) hiEl.textContent = String(save.parkRecords.snow_flappy || score);
+    }
+    const xpGain = Math.max(10, Math.min(55, Math.round(10 + score * 2.5)));
+    const coinGain = Math.max(6, Math.min(40, Math.round(6 + score * 1.8)));
+    if (typeof window.awardParkXp === 'function') {
+      window.awardParkXp(xpGain, `Flappy Hero Tuyết (${score}đ)`, false, coinGain);
+    }
+    if (typeof myEmote !== 'undefined') myEmote = { icon: '🪽', text: `Bay ${score}đ!`, until: Date.now() + 5000 };
+    if (typeof broadcastMyState === 'function') broadcastMyState();
+    if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+
+    if (ctrlEl) {
+      ctrlEl.innerHTML = `
+        <button type="button" class="arc-px-btn start" onclick="openSnowFlappyGame()">🔁 Bay Lại Ngay</button>
+        <button type="button" class="arc-px-btn back" onclick="closeParkMiniGame()">🚪 Về Đỉnh Tuyết</button>
+      `;
+    }
+    if (hintEl) {
+      hintEl.innerHTML = `<strong style="color:#38bdf8;">🪽 ĐÃ HẠ CÁNH!</strong> Thành tích: <strong style="color:#fef08a;">${score} điểm</strong> ${isNewHi ? '🏆 <strong style="color:#facc15;">KỶ LỤC MỚI!</strong>' : ''} • Nhận <strong style="color:#4ade80;">+${xpGain} XP &amp; +${coinGain} Xu</strong>!`;
+    }
+  };
+
+  const loop = (now) => {
+    if (!running) return;
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+    const dt60 = dt * 60;
+    tick++;
+
+    const tier = 1 + Math.floor(score / 5);
+    const pipeSpd = Math.min(4.4, 2.35 + (tier - 1) * 0.25);
+    mtnScroll = (mtnScroll + pipeSpd * 0.22 * dt60) % 160;
+    groundScroll = (groundScroll + pipeSpd * dt60) % 24;
+
+    if (!started) {
+      heroY = H * 0.45 + Math.sin(tick * 0.09) * 7;
+    } else {
+      heroVy += 0.27 * dt60;
+      heroVy = Math.min(7.0, heroVy);
+      heroY += heroVy * dt60;
+      if (wingFlapAnim > 0) wingFlapAnim -= dt60;
+
+      // Ground / Ceiling check
+      if (heroY + 13 >= H - 24 || heroY - 14 < 0) {
+        spawnBurst(heroX, heroY, '#ef4444', 14);
+        finishFlappy();
+        return;
+      }
+
+      // Move pipes & spawn next
+      if (pipes.length > 0 && pipes[pipes.length - 1].x < W - 165) {
+        spawnPipe(W + 24);
+      }
+      for (let i = pipes.length - 1; i >= 0; i--) {
+        const p = pipes[i];
+        p.x -= pipeSpd * dt60;
+        if (p.moving) {
+          p.topH += p.moveDir * 0.55 * dt60;
+          if (p.topH < 30 || p.topH > H - 24 - p.gap - 30) p.moveDir *= -1;
+          if (p.bonus) p.bonus.dy = p.topH + p.gap / 2;
+        }
+        if (!p.passed && p.x + p.w < heroX) {
+          p.passed = true;
+          score++;
+          if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+          spawnBurst(heroX, heroY - 14, '#4ade80', 6);
+        }
+        // Check bonus snowflake star inside gap
+        if (p.bonus && !p.bonus.taken) {
+          const bx = p.x + p.w / 2, by = p.bonus.dy;
+          if (Math.hypot(bx - heroX, by - heroY) < 20) {
+            p.bonus.taken = true;
+            score += 2;
+            if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
+            spawnBurst(bx, by, '#facc15', 10);
+          }
+        }
+        // Forgiving pixel hitbox around hero torso
+        if (heroX + 10 > p.x + 2 && heroX - 10 < p.x + p.w - 2) {
+          if (heroY - 11 < p.topH || heroY + 11 > p.topH + p.gap) {
+            spawnBurst(heroX, heroY, '#ef4444', 14);
+            finishFlappy();
+            return;
+          }
+        }
+        if (p.x + p.w < -16) pipes.splice(i, 1);
+      }
+    }
+
+    // ---------- RENDER 16-BIT WINTER SKY & FLYING HERO ----------
+    const skyGrad = g.createLinearGradient(0, 0, 0, H);
+    if (score >= 12) {
+      skyGrad.addColorStop(0, '#0f172a');
+      skyGrad.addColorStop(0.45, '#312e81');
+      skyGrad.addColorStop(1, '#0284c7');
+    } else {
+      skyGrad.addColorStop(0, '#0c4a6e');
+      skyGrad.addColorStop(0.55, '#0284c7');
+      skyGrad.addColorStop(1, '#bae6fd');
+    }
+    g.fillStyle = skyGrad;
+    g.fillRect(0, 0, W, H);
+
+    // Shimmering Aurora ribbon at higher tiers
+    if (score >= 8) {
+      g.fillStyle = 'rgba(74, 222, 128, 0.18)';
+      for (let ax = 0; ax < W; ax += 20) {
+        const ay = 26 + Math.sin(tick * 0.05 + ax * 0.04) * 10;
+        g.fillRect(ax, Math.round(ay), 18, 12);
+      }
+    }
+
+    // Parallax snowy alpine mountains
+    for (let mx = -160; mx < W + 160; mx += 160) {
+      const bx = Math.round(mx - mtnScroll);
+      g.fillStyle = '#334155';
+      g.beginPath(); g.moveTo(bx, H - 24); g.lineTo(bx + 70, 125); g.lineTo(bx + 150, H - 24); g.fill();
+      g.fillStyle = '#e0f2fe';
+      g.beginPath(); g.moveTo(bx + 45, 165); g.lineTo(bx + 70, 125); g.lineTo(bx + 98, 165); g.fill();
+    }
+
+    // Falling snow particles
+    g.fillStyle = 'rgba(255,255,255,0.85)';
+    for (const fl of flakes) {
+      fl.x -= (fl.s + pipeSpd * 0.45) * dt60;
+      fl.y += fl.s * 0.7 * dt60;
+      if (fl.x < -4) { fl.x = W + 4; fl.y = Math.random() * (H - 30); }
+      if (fl.y > H - 24) { fl.y = -4; fl.x = Math.random() * W; }
+      g.fillRect(Math.round(fl.x), Math.round(fl.y), Math.round(fl.r), Math.round(fl.r));
+    }
+
+    // 16-bit Frosted Ice Pillars
+    for (const p of pipes) {
+      const px0 = Math.round(p.x), pw = p.w, th = Math.round(p.topH), by = Math.round(p.topH + p.gap);
+      // Top ice column
+      g.fillStyle = '#020617'; g.fillRect(px0 - 2, -2, pw + 4, th + 4);
+      g.fillStyle = '#0369a1'; g.fillRect(px0, 0, pw, th);
+      g.fillStyle = '#38bdf8'; g.fillRect(px0 + 4, 0, 12, th);
+      g.fillStyle = '#e0f2fe'; g.fillRect(px0 - 3, th - 10, pw + 6, 10); // icicle lip
+      // Icicle teeth hanging down
+      g.fillStyle = '#bae6fd';
+      g.fillRect(px0 + 4, th, 6, 5); g.fillRect(px0 + 18, th, 7, 7); g.fillRect(px0 + 32, th, 6, 4);
+
+      // Bottom ice column
+      const bh = H - 24 - by;
+      g.fillStyle = '#020617'; g.fillRect(px0 - 2, by - 2, pw + 4, bh + 4);
+      g.fillStyle = '#0369a1'; g.fillRect(px0, by, pw, bh);
+      g.fillStyle = '#38bdf8'; g.fillRect(px0 + 4, by, 12, bh);
+      g.fillStyle = '#f8fafc'; g.fillRect(px0 - 3, by, pw + 6, 10); // snow cap
+
+      // Bonus floating snow star inside gap
+      if (p.bonus && !p.bonus.taken) {
+        const sx = Math.round(px0 + pw / 2), sy = Math.round(p.bonus.dy + Math.sin(tick * 0.14) * 3);
+        g.fillStyle = '#020617'; g.fillRect(sx - 6, sy - 6, 12, 12);
+        g.fillStyle = '#facc15'; g.fillRect(sx - 4, sy - 4, 8, 8);
+        g.fillStyle = '#ffffff'; g.fillRect(sx - 2, sy - 2, 3, 3);
+      }
+    }
+
+    // Gentle frosty mist fog from score >= 10!
+    if (score >= 10) {
+      const mAlpha = Math.min(0.36, (score - 9) * 0.03);
+      g.fillStyle = `rgba(224, 242, 254, ${mAlpha.toFixed(2)})`;
+      g.fillRect(0, 0, W, H - 24);
+    }
+
+    // Snowy ground strip
+    g.fillStyle = '#0f172a'; g.fillRect(0, H - 26, W, 26);
+    g.fillStyle = '#f8fafc'; g.fillRect(0, H - 24, W, 10);
+    g.fillStyle = '#7dd3fc';
+    for (let gx = -Math.floor(groundScroll); gx < W; gx += 24) {
+      g.fillRect(gx, H - 14, 14, 14);
+    }
+
+    // ---------- YOUR CUSTOM HERO FLYING WITH ANIMATED PIXEL WINGS! ----------
+    g.save();
+    g.translate(heroX, Math.round(heroY));
+    const tilt = started ? Math.max(-0.42, Math.min(0.65, heroVy * 0.09)) : 0;
+    g.rotate(tilt);
+
+    // Animated frosty-gold angel wings behind hero!
+    const wingUp = wingFlapAnim > 0 || (Math.floor(tick / 8) % 2 === 0);
+    const wy = wingUp ? -12 : 0;
+    g.fillStyle = '#020617';
+    g.fillRect(-24, wy - 2, 16, 12);
+    g.fillStyle = '#e0f2fe';
+    g.fillRect(-22, wy, 13, 8);
+    g.fillStyle = '#fef08a';
+    g.fillRect(-20, wy + 2, 9, 4);
+
+    // Draw player's exact equipped avatar facing right!
+    const hSpr = heroFrames ? heroFrames.right[Math.floor(tick / 6) % heroFrames.right.length] : null;
+    if (hSpr) {
+      g.drawImage(hSpr, -16, -21, 32, 36);
+    } else {
+      g.fillStyle = '#2563eb'; g.fillRect(-9, -8, 18, 16);
+      g.fillStyle = '#fde0c4'; g.fillRect(-7, -18, 14, 11);
+    }
+    g.restore();
+
+    // Particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt60; p.y += p.vy * dt60; p.life -= dt60;
+      g.fillStyle = p.col; g.fillRect(Math.round(p.x), Math.round(p.y), 4, 4);
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+
+    // Start overlay prompt before first flap
+    if (!started) {
+      g.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      g.fillRect(58, 188, W - 116, 34);
+      g.strokeStyle = '#facc15'; g.lineWidth = 2;
+      g.strokeRect(58, 188, W - 116, 34);
+      g.fillStyle = '#fef08a'; g.font = 'bold 11.5px Consolas'; g.textAlign = 'center';
+      g.fillText('🪽 NHẤN SPACE / CHẠM ĐỂ CẤT CÁNH!', W / 2, 209);
+    }
+
+    if (scoreEl) scoreEl.textContent = String(score);
+    if (tierEl) tierEl.textContent = `Cấp ${tier}`;
+
+    rafId = requestAnimationFrame(loop);
+  };
+  rafId = requestAnimationFrame(loop);
+};
+
+// ============================================================================
+// 3. INJECT ZONE 86 (❄️ ĐỈNH TUYẾT SGU) INTO EVERY COURSE AT STARTUP!
+// ============================================================================
+(function injectSguSnowPeakZone() {
+  if (typeof ZONE_TILES !== 'undefined' && typeof buildZoneTileset === 'function') {
+    ZONE_TILES[86] = buildZoneTileset(SGU_SNOW_PEAK_TEMPLATE.theme, 'snow');
+  }
+  if (typeof COURSES === 'undefined' || !Array.isArray(COURSES)) return;
+  COURSES.forEach(c => {
+    if (!c || !Array.isArray(c.zones)) return;
+    if (!c.zones.some(z => z.id === 86)) {
+      c.zones.push({
+        ...SGU_SNOW_PEAK_TEMPLATE,
+        structures: SGU_SNOW_PEAK_TEMPLATE.structures.map(s => ({ ...s })),
+        warps: SGU_SNOW_PEAK_TEMPLATE.warps.map(w => ({ ...w })),
+        npcs: SGU_SNOW_PEAK_TEMPLATE.npcs.map(n => ({ ...n }))
+      });
+    }
+    if (typeof NPC_SPRITES !== 'undefined' && typeof buildChibiSprite === 'function') {
+      SGU_SNOW_PEAK_TEMPLATE.npcs.forEach(n => {
+        const cfg = {
+          skin: '#fde0c4', skinSh: '#e7b992', hair: n.spriteCfg.hair || '#0284c7', hairHi: '#bae6fd',
+          longHair: false, hatStyle: n.spriteCfg.hat === 'cap' ? 'cap' : 'none', hatColor: '#ef4444', cap: null,
+          coat: n.spriteCfg.coat || '#0ea5e9', coatSh: '#1e293b', coatHi: n.spriteCfg.trim || '#f8fafc',
+          pants: n.spriteCfg.pants || '#0f172a', boots: '#78350f', accent: '#facc15', scarf: '#f8fafc',
+          glasses: n.spriteCfg.glasses === 'round', apron: false
+        };
+        NPC_SPRITES[c.slug + ':' + n.id] = buildChibiSprite(cfg, 'down', 0);
+      });
+    }
+  });
+})();
 
 // =========================================================================
 // TECHZONE QUEST — "🎯 TÔ ĐEN CODE THẬT" (FULL-FILE CODE LOCATE ENGINE)
