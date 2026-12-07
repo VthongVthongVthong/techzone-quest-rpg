@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.17.8';
+  const APP_VERSION = '0.17.9';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.17.9',
+      date: '07/12/2026',
+      title: '🎨 Phòng Tùy Chỉnh Skin 16-Bit Pixel • 🏷️ Gắn Biệt Hiệu Ngay Trong Túi Đồ • 📍 Tab Ping 5 Loại Trong Vòng Nút B!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'SKIN STUDIO', text: '🎨 Thiết kế lại toàn bộ **Phòng Tùy Chỉnh Skin (`#modal-skin`)** theo chuẩn **16-Bit Pixel RPG**: khung nền tối viền vàng nổi khối, bệ xem trước pixel, ô chọn màu vuông có viền phát sáng vàng & nút chọn kiểu pixel bevel.' },
+        { tag: 'TÚI ĐỒ', text: '🏷️ Tích hợp mục **Danh Hiệu & Biệt Hiệu** (`🗺️ Nhà Thám Hiểm SGU`, `🌾 Nông Dân Chăm Chỉ`, `🎡 Ngôi Sao SGU Land`, `🐾 Chủ Trại Pet`...) ngay trong **Túi Đồ (`#modal-bag`)** để gắn/gỡ trực tiếp và hiện trên đầu nhân vật Realtime!' },
+        { tag: 'MOBILE PING', text: '📍 Thêm **Tab Ping (5 loại: Tới đây, Tập trung, Xem này, Hỏi bài, Đánh Boss)** ngay trong **Vòng Tròn Nút `B`** — điện thoại xoay ngang hay dọc đều Ping đủ 5 loại dễ dàng chỉ với 1 chạm!' }
+      ]
+    },
     {
       version: '0.17.8',
       date: '07/12/2026',
       title: '🎨 Toàn Bộ Icon Trong Game Vẽ Pixel 16-Bit (Không Mượn Emoji Windows/Apple) • 📌 Khóa Cứng Nút A/B Khi Kéo Joystick!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'PIXEL ICON', text: '🎨 Tích hợp **16-Bit Pixel Art Icon Engine** (tự vẽ sprite pixel 12×12 cho cả giao diện DOM lẫn Canvas): toàn bộ icon trên menu, cài đặt, túi đồ, nhiệm vụ ngày, điểm danh 7 ngày, chat, bản đồ thế giới, minimap & bong bóng biểu cảm đều hiển thị **Pixel Art sắc nét** đồng bộ, không còn dùng emoji mặc định của Windows hay Apple!' },
         { tag: 'JOYSTICK', text: '📌 Sửa lỗi nút **A** và **B** bị dịch chuyển sang trái khi kích hoạt **Floating Joystick** — bọc Joystick trong khung giữ chỗ cố định (`.mjoy-slot`) và khóa `margin-left: auto` để cụm A/B luôn đứng yên tuyệt đối bên phải!' }

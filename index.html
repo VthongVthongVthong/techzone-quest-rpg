@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.17.8-mxdeofdz" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.8-mxdeofdz" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.8-mxdeofdz" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.8-mxdeofdz" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.8-mxdeofdz" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.8-mxdeofdz" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.8-mxdeofdz" />
+  <link rel="manifest" href="./manifest.json?v=0.17.9-mxdf9ybw" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.9-mxdf9ybw" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.9-mxdf9ybw" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.9-mxdf9ybw" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.9-mxdf9ybw" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.9-mxdf9ybw" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.9-mxdf9ybw" />
   <script>
-    window.APP_BUILD_ID = "0.17.8-mxdeofdz";
+    window.APP_BUILD_ID = "0.17.9-mxdf9ybw";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -2080,7 +2080,8 @@
     #modal-peer-action .px-set-shell,
     #modal-pvp-invite .px-set-shell,
     #modal-bag .px-set-shell,
-    #modal-questmap .px-set-shell {
+    #modal-questmap .px-set-shell,
+    #modal-skin .px-set-shell {
       max-width: 680px;
       max-height: 91vh;
       overflow-y: auto;
@@ -2095,8 +2096,13 @@
     }
     #modal-peer-action .px-set-shell { max-width: 540px; }
     #modal-pvp-invite .px-set-shell { max-width: 450px; }
-    #modal-bag .px-set-shell { max-width: 590px; }
+    #modal-bag .px-set-shell { max-width: 600px; }
     #modal-questmap .px-set-shell { max-width: 760px; }
+    #modal-skin .px-set-shell { max-width: 790px; }
+    .px-bag-title-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    }
+    @media (max-width: 560px) { .px-bag-title-grid { grid-template-columns: 1fr; } }
     #modal-daily-titles .px-set-btn,
     #modal-checkin-7d .px-set-btn,
     #modal-peer-action .px-set-btn,
@@ -2105,7 +2111,9 @@
     #modal-bag .px-set-btn,
     #modal-bag .c-btn,
     #modal-questmap .px-set-btn,
-    #modal-questmap .c-btn {
+    #modal-questmap .c-btn,
+    #modal-skin .px-set-btn,
+    #modal-skin .c-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       width: 100%; min-height: 36px; padding: 6px 10px;
       font-family: inherit; font-size: 0.77rem; font-weight: 900; text-decoration: none;
@@ -2114,16 +2122,16 @@
       transition: transform 0.06s, filter 0.1s; color: #0f172a; background: #e2e8f0;
       text-align: center; line-height: 1.2;
     }
-    #modal-bag .c-btn, #modal-questmap .c-btn { width: auto; min-height: 30px; padding: 4px 10px; font-size: 0.74rem; }
-    #modal-bag .px-set-btn.px-close, #modal-questmap .px-set-btn.px-close {
+    #modal-bag .c-btn, #modal-questmap .c-btn, #modal-skin .c-btn { width: auto; min-height: 30px; padding: 5px 10px; font-size: 0.74rem; }
+    #modal-bag .px-set-btn.px-close, #modal-questmap .px-set-btn.px-close, #modal-skin .px-set-btn.px-close {
       width: auto; min-width: 34px; min-height: 32px; padding: 4px 10px;
       background: #ef4444; color: #fff; text-shadow: 1px 1px 0 #020617;
     }
-    #modal-bag .c-btn.mint, #modal-questmap .c-btn.mint { background: #4ade80; color: #052e16; }
-    #modal-bag .c-btn.blue, #modal-questmap .c-btn.blue { background: #38bdf8; color: #082f49; }
-    #modal-bag .c-btn.purple, #modal-questmap .c-btn.purple { background: #a855f7; color: #ffffff; text-shadow: 1px 1px 0 #020617; }
-    #modal-bag .c-btn.coral, #modal-questmap .c-btn.coral { background: #fb7185; color: #17152e; }
-    #modal-bag .c-btn.white, #modal-questmap .c-btn.white { background: #cbd5e1; color: #0f172a; }
+    #modal-bag .c-btn.mint, #modal-questmap .c-btn.mint, #modal-skin .c-btn.mint { background: #4ade80; color: #052e16; }
+    #modal-bag .c-btn.blue, #modal-questmap .c-btn.blue, #modal-skin .c-btn.blue { background: #38bdf8; color: #082f49; }
+    #modal-bag .c-btn.purple, #modal-questmap .c-btn.purple, #modal-skin .c-btn.purple { background: #a855f7; color: #ffffff; text-shadow: 1px 1px 0 #020617; }
+    #modal-bag .c-btn.coral, #modal-questmap .c-btn.coral, #modal-skin .c-btn.coral { background: #fb7185; color: #17152e; }
+    #modal-bag .c-btn.white, #modal-questmap .c-btn.white, #modal-skin .c-btn.white { background: #cbd5e1; color: #0f172a; }
     /* 16-Bit Pixel Bag Components */
     .px-bag-wallet {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
@@ -2396,38 +2404,84 @@
       .px-title-grid { grid-template-columns: 1fr; }
     }
     .skin-layout {
-      display: grid; grid-template-columns: 210px 1fr; gap: 14px; align-items: start;
+      display: grid; grid-template-columns: 224px 1fr; gap: 12px; align-items: start;
     }
     @media (max-width: 720px) { .skin-layout { grid-template-columns: 1fr; } }
     .skin-preview-box {
-      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 62%, #86efac 62%, #4ade80 100%);
-      border: 3.5px solid var(--ink); border-radius: 14px; padding: 12px;
-      text-align: center; box-shadow: 0 4px 0 var(--ink);
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0 4px, transparent 4px 8px),
+        linear-gradient(180deg, #38bdf8 0%, #bae6fd 58%, #22c55e 58%, #15803d 100%);
+      border: 3px solid #facc15; border-radius: 3px; padding: 11px 10px;
+      text-align: center;
+      box-shadow: 0 0 0 2.5px #020617, 0 4px 0 #020617, inset 0 0 0 2px #020617;
     }
     .skin-preview-box canvas {
       image-rendering: pixelated; width: 120px; height: 144px;
-      filter: drop-shadow(0 6px 0 rgba(15, 23, 42, 0.3));
+      filter: drop-shadow(0 5px 0 rgba(2, 6, 23, 0.45));
     }
-    .skin-group { margin-bottom: 9px; }
-    .skin-label { font-size: 0.76rem; font-weight: 900; color: #1e293b; margin-bottom: 4px; display: block; }
+    .skin-name-card {
+      margin-top: 9px; padding: 8px 9px;
+      background: #172036; border: 2.5px solid #020617; border-radius: 3px;
+      box-shadow: 0 3px 0 #020617;
+    }
+    #modal-skin #skin-display-name {
+      background: #0b1220; color: #fef08a; border: 2px solid #38bdf8;
+      border-radius: 2px; font-family: Consolas, 'Courier New', monospace;
+      font-weight: 900; padding: 6px 8px; width: 100%; box-sizing: border-box;
+    }
+    #modal-skin #skin-display-name:focus { border-color: #facc15; }
+    #skin-controls {
+      max-height: 430px; overflow-y: auto; padding-right: 6px;
+      scrollbar-width: thin; scrollbar-color: #facc15 #0b1220;
+    }
+    #skin-controls::-webkit-scrollbar { width: 8px; }
+    #skin-controls::-webkit-scrollbar-track { background: #0b1220; border: 1px solid #1e293b; }
+    #skin-controls::-webkit-scrollbar-thumb { background: #facc15; border: 2px solid #0b1220; }
+    .skin-group {
+      margin-bottom: 8px; padding: 8px 9px;
+      background: #172036; border: 2.5px solid #020617; border-radius: 3px;
+      box-shadow: 0 3px 0 #020617, inset 0 2px 0 rgba(255,255,255,0.05);
+    }
+    .skin-group.skin-preset-box {
+      background: #1e1b4b; border-color: #facc15;
+      box-shadow: 0 3px 0 #020617, inset 0 0 14px rgba(250, 204, 21, 0.12);
+    }
+    .skin-label {
+      font-size: 0.74rem; font-weight: 900; color: #fde047;
+      text-transform: uppercase; letter-spacing: 0.35px;
+      margin-bottom: 6px; display: block;
+      text-shadow: 1px 1px 0 #020617;
+    }
     .swatch-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .swatch {
-      width: 26px; height: 26px; border-radius: 8px; border: 2.5px solid var(--ink);
-      cursor: pointer; padding: 0; position: relative; box-shadow: 0 2px 0 var(--ink);
-      transition: transform 0.1s;
+      width: 26px; height: 26px; border-radius: 2px; border: 2.5px solid #020617;
+      cursor: pointer; padding: 0; position: relative;
+      box-shadow: inset 2px 2px 0 rgba(255,255,255,0.28), inset -2px -2px 0 rgba(0,0,0,0.28), 0 2px 0 #020617;
+      transition: transform 0.08s;
     }
     .swatch:hover { transform: scale(1.1); }
-    .swatch.active { outline: 3px solid #2563eb; outline-offset: 1px; transform: scale(1.12); }
+    .swatch.active {
+      outline: 3px solid #facc15; outline-offset: 1px;
+      transform: scale(1.12); z-index: 2;
+    }
     .swatch.none-sw {
-      width: auto; padding: 0 8px; background: #f1f5f9; font-size: 0.72rem;
-      font-weight: 900; color: #475569; font-family: inherit;
+      width: auto; padding: 0 8px; background: #1e293b; font-size: 0.72rem;
+      font-weight: 900; color: #e2e8f0; font-family: Consolas, monospace;
     }
     .toggle-pill {
-      padding: 4px 10px; border-radius: 9px; border: 2.5px solid var(--ink);
-      background: #f8fafc; font-family: inherit; font-size: 0.76rem; font-weight: 800;
-      cursor: pointer; box-shadow: 0 2px 0 var(--ink);
+      padding: 4px 9px; border-radius: 2px; border: 2px solid #020617;
+      background: #0f172a; color: #e2e8f0;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.73rem; font-weight: 800; cursor: pointer;
+      box-shadow: inset 1px 1px 0 #334155, 0 2px 0 #020617;
+      transition: transform 0.06s, background 0.08s;
     }
-    .toggle-pill.active { background: #fef08a; border-color: #1d4ed8; color: #1e3a8a; }
+    .toggle-pill:hover { background: #1e293b; border-color: #64748b; }
+    .toggle-pill:active { transform: translateY(1px); }
+    .toggle-pill.active {
+      background: #facc15; border-color: #020617; color: #0f172a; font-weight: 900;
+      box-shadow: inset 2px 2px 0 #fef08a, inset -2px -2px 0 #ca8a04, 0 2px 0 #020617;
+    }
     /* ==================== 16-BIT PIXEL ARCADE CABINET CRT THEME (v0.9.1) ==================== */
     @keyframes arcBlink { 0%,49%{opacity:1;} 50%,100%{opacity:0.22;} }
     @keyframes arcFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
@@ -3612,7 +3666,7 @@
           <button type="button" class="mh-mini-pill" onclick="if(typeof openRadialWheel==='function')openRadialWheel('pose',null)" title="Tư thế">
             <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="4" fill="#fde0c4"/><rect x="6" y="1" width="4" height="1" fill="#1e3a8a"/><rect x="5" y="5" width="6" height="5" fill="#38bdf8"/><rect x="2" y="4" width="3" height="2" fill="#fde0c4"/><rect x="11" y="3" width="3" height="2" fill="#fde0c4"/><rect x="5" y="10" width="2" height="4" fill="#1e293b"/><rect x="9" y="10" width="3" height="3" fill="#1e293b"/><rect x="11" y="12" width="2" height="2" fill="#facc15"/></svg>
           </button>
-          <button type="button" class="mh-mini-pill" onclick="if(typeof triggerQuickPingHere==='function')triggerQuickPingHere('rally')" title="Ping gọi bạn bè tới đây">
+          <button type="button" class="mh-mini-pill" onclick="if(typeof openRadialWheel==='function')openRadialWheel('ping',null);else if(typeof triggerQuickPingHere==='function')triggerQuickPingHere('rally');" title="Mở vòng chọn 5 loại Ping">
             <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="2" fill="#ef4444"/><rect x="3" y="3" width="10" height="5" fill="#ef4444"/><rect x="4" y="4" width="8" height="3" fill="#f87171"/><rect x="6" y="4" width="4" height="3" fill="#fef08a"/><rect x="5" y="8" width="6" height="3" fill="#dc2626"/><rect x="7" y="11" width="2" height="3" fill="#b91c1c"/><rect x="4" y="14" width="8" height="1" fill="#38bdf8"/></svg>
           </button>
         </div>
@@ -3956,15 +4010,28 @@
   </div>
 </div>
 
-<!-- ==================== FIRST-LOGIN & ANYTIME SKIN CUSTOMIZER MODAL ==================== -->
+<!-- ==================== FIRST-LOGIN & ANYTIME SKIN CUSTOMIZER MODAL (16-BIT PIXEL STUDIO) ==================== -->
 <div class="modal-bg" id="modal-skin" style="z-index:55;">
-  <div class="battle-modal" style="max-width:760px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
-      <div>
-        <h2 style="margin:0;font-size:1.12rem;" id="skin-modal-title">🎨 Tùy Chỉnh Skin Nhân Vật</h2>
-        <div style="font-size:0.78rem;color:#475569;font-weight:700;" id="skin-modal-sub">Tạo phong cách 16-bit riêng của bạn — bạn bè trong phòng Online sẽ thấy đúng Skin này!</div>
+  <div class="battle-modal px-set-shell">
+    <div class="px-set-banner">
+      <div class="px-set-banner-l">
+        <div class="px-set-banner-ic" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges">
+            <rect x="4" y="2" width="8" height="12" fill="#fde68a"/>
+            <rect x="2" y="4" width="12" height="8" fill="#fef3c7"/>
+            <rect x="4" y="4" width="2" height="2" fill="#ef4444"/>
+            <rect x="8" y="4" width="2" height="2" fill="#38bdf8"/>
+            <rect x="10" y="7" width="2" height="2" fill="#22c55e"/>
+            <rect x="5" y="9" width="2" height="2" fill="#a855f7"/>
+            <rect x="9" y="10" width="2" height="2" fill="#0f172a"/>
+          </svg>
+        </div>
+        <div>
+          <h2 id="skin-modal-title">PHÒNG TÙY CHỈNH SKIN 16-BIT</h2>
+          <div class="px-set-banner-sub" id="skin-modal-sub">TẠO PHONG CÁCH RIÊNG • ĐỒNG BỘ REALTIME CHO BẠN BÈ ONLINE</div>
+        </div>
       </div>
-      <button class="c-btn sm coral" id="btn-skin-close">✕</button>
+      <button type="button" class="px-set-btn px-close" id="btn-skin-close">✕</button>
     </div>
 
     <div class="skin-layout">
@@ -3980,18 +4047,18 @@
             <button type="button" class="c-btn sm white" id="btn-skin-reset">↺ Mặc Định</button>
           </div>
         </div>
-        <div style="margin-top:10px;">
-          <label class="skin-label">🏷️ Tên hiển thị trong game:</label>
+        <div class="skin-name-card">
+          <label class="skin-label" for="skin-display-name">🏷️ Tên hiển thị trong game:</label>
           <input class="lb-inp" id="skin-display-name" maxlength="40" />
         </div>
       </div>
 
-      <div id="skin-controls" style="max-height:420px;overflow-y:auto;padding-right:6px;"></div>
+      <div id="skin-controls"></div>
     </div>
 
-    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap;">
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap;padding-top:8px;border-top:2px dashed #334155;">
       <button type="button" class="c-btn white" id="btn-skin-skip" style="display:none;">Giữ Mặc Định &amp; Vào Game</button>
-      <button type="button" class="c-btn mint" id="btn-skin-save" style="font-size:0.9rem;">✅ Lưu Skin &amp; Vào Bản Đồ!</button>
+      <button type="button" class="c-btn mint" id="btn-skin-save" style="font-size:0.86rem;padding:7px 14px;">✅ Lưu Skin &amp; Vào Bản Đồ!</button>
     </div>
   </div>
 </div>
@@ -4163,6 +4230,12 @@
     <div class="px-bag-wallet">
       <div style="font-weight:900;font-size:0.86rem;color:#fef08a;">💰 VÍ HIỆN CÓ: <span id="bag-coins" style="color:#4ade80;">0 Xu</span></div>
       <div style="font-size:0.72rem;color:#cbd5e1;font-weight:800;">Bật / Tắt trang bị mọi lúc mọi nơi!</div>
+    </div>
+
+    <div class="px-set-sec">
+      <div class="px-set-sec-hd">Danh Hiệu &amp; Biệt Hiệu (Hiển Thị Trên Đầu Nhân Vật)</div>
+      <div id="bag-title-status" class="px-bag-status"></div>
+      <div id="bag-title-list"></div>
     </div>
 
     <div class="px-set-sec">
@@ -4642,17 +4715,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.17.8-mxdeofdz so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.17.9-mxdf9ybw so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.17.8-mxdeofdz"></script>
-<script src="./courses_data.js?v=0.17.8-mxdeofdz"></script>
-<script src="./exam_bank.js?v=0.17.8-mxdeofdz"></script>
-<script src="./member_db_guides.js?v=0.17.8-mxdeofdz"></script>
-<script src="./code_previews.js?v=0.17.8-mxdeofdz"></script>
-<script src="./changelog_data.js?v=0.17.8-mxdeofdz"></script>
-<script src="./world_map_ui.js?v=0.17.8-mxdeofdz"></script>
-<script src="./locate_files.js?v=0.17.8-mxdeofdz"></script>
-<script src="./cloze_bank.js?v=0.17.8-mxdeofdz"></script>
+<script src="./config.js?v=0.17.9-mxdf9ybw"></script>
+<script src="./courses_data.js?v=0.17.9-mxdf9ybw"></script>
+<script src="./exam_bank.js?v=0.17.9-mxdf9ybw"></script>
+<script src="./member_db_guides.js?v=0.17.9-mxdf9ybw"></script>
+<script src="./code_previews.js?v=0.17.9-mxdf9ybw"></script>
+<script src="./changelog_data.js?v=0.17.9-mxdf9ybw"></script>
+<script src="./world_map_ui.js?v=0.17.9-mxdf9ybw"></script>
+<script src="./locate_files.js?v=0.17.9-mxdf9ybw"></script>
+<script src="./cloze_bank.js?v=0.17.9-mxdf9ybw"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -15750,8 +15823,8 @@ function renderSkinControls() {
   ).join('');
 
   wrap.innerHTML = `
-    <div class="skin-group" style="background:#eff6ff;border:2px solid #93c5fd;border-radius:10px;padding:7px 9px;">
-      <span class="skin-label" style="color:#1d4ed8;">⚡ Chọn Nhanh Bộ Skin Mẫu (1-Click):</span>
+    <div class="skin-group skin-preset-box">
+      <span class="skin-label" style="color:#fde047;">⚡ Chọn Nhanh Bộ Skin Mẫu (1-Click):</span>
       <div class="swatch-row">${SKIN_PALETTES.presets.map((p, i) => `<button type="button" class="toggle-pill" data-preset-idx="${i}">${p.name}</button>`).join('')}</div>
     </div>
 
@@ -19848,7 +19921,14 @@ const RADIAL_PX_SVG = {
   // Tabs & Hub
   tab_emote: '<rect x="4" y="2" width="8" height="12" fill="#facc15"/><rect x="2" y="4" width="12" height="8" fill="#facc15"/><rect x="3" y="3" width="10" height="10" fill="#fde047"/><rect x="5" y="6" width="2" height="2" fill="#17152e"/><rect x="9" y="6" width="2" height="2" fill="#17152e"/><rect x="5" y="10" width="6" height="1" fill="#17152e"/><rect x="4" y="9" width="1" height="1" fill="#17152e"/><rect x="11" y="9" width="1" height="1" fill="#17152e"/>',
   tab_pose:  '<rect x="6" y="1" width="4" height="4" fill="#fde0c4"/><rect x="6" y="1" width="4" height="1" fill="#1e3a8a"/><rect x="5" y="5" width="6" height="5" fill="#38bdf8"/><rect x="2" y="4" width="3" height="2" fill="#fde0c4"/><rect x="11" y="3" width="3" height="2" fill="#fde0c4"/><rect x="5" y="10" width="2" height="4" fill="#1e293b"/><rect x="9" y="10" width="3" height="3" fill="#1e293b"/><rect x="11" y="12" width="2" height="2" fill="#facc15"/>',
+  tab_ping:  '<rect x="5" y="1" width="6" height="2" fill="#ef4444"/><rect x="3" y="3" width="10" height="5" fill="#ef4444"/><rect x="4" y="4" width="8" height="3" fill="#f87171"/><rect x="6" y="4" width="4" height="3" fill="#fef08a"/><rect x="5" y="8" width="6" height="3" fill="#dc2626"/><rect x="7" y="11" width="2" height="3" fill="#b91c1c"/><rect x="4" y="14" width="8" height="1" fill="#38bdf8"/>',
   stand:     '<rect x="6" y="2" width="4" height="4" fill="#fde0c4"/><rect x="5" y="6" width="6" height="5" fill="#4ade80"/><rect x="5" y="11" width="2" height="4" fill="#1e293b"/><rect x="9" y="11" width="2" height="4" fill="#1e293b"/>',
+  // 5 Pings
+  ping_rally:'<rect x="5" y="1" width="6" height="2" fill="#ef4444"/><rect x="3" y="3" width="10" height="5" fill="#ef4444"/><rect x="6" y="4" width="4" height="3" fill="#fef08a"/><rect x="5" y="8" width="6" height="3" fill="#dc2626"/><rect x="7" y="11" width="2" height="3" fill="#b91c1c"/><rect x="3" y="14" width="10" height="1" fill="#38bdf8"/>',
+  ping_party:'<rect x="4" y="3" width="8" height="6" fill="#4ade80"/><rect x="2" y="4" width="2" height="3" fill="#22c55e"/><rect x="12" y="4" width="2" height="3" fill="#22c55e"/><rect x="6" y="9" width="4" height="2" fill="#facc15"/><rect x="4" y="11" width="8" height="2" fill="#ca8a04"/><rect x="2" y="1" width="2" height="2" fill="#f472b6"/><rect x="12" y="1" width="2" height="2" fill="#38bdf8"/>',
+  ping_look: '<rect x="3" y="4" width="10" height="8" fill="#c084fc"/><rect x="2" y="6" width="12" height="4" fill="#f8fafc"/><rect x="5" y="5" width="6" height="6" fill="#38bdf8"/><rect x="7" y="6" width="2" height="4" fill="#0f172a"/><rect x="6" y="6" width="1" height="1" fill="#ffffff"/>',
+  ping_help: '<rect x="5" y="2" width="6" height="2" fill="#facc15"/><rect x="9" y="4" width="3" height="3" fill="#facc15"/><rect x="7" y="7" width="3" height="2" fill="#fef08a"/><rect x="7" y="9" width="2" height="2" fill="#facc15"/><rect x="7" y="12" width="2" height="2" fill="#ef4444"/>',
+  ping_boss: '<rect x="7" y="1" width="2" height="3" fill="#f97316"/><rect x="5" y="4" width="6" height="4" fill="#ef4444"/><rect x="4" y="7" width="8" height="6" fill="#ef4444"/><rect x="6" y="6" width="4" height="6" fill="#facc15"/><rect x="7" y="9" width="2" height="4" fill="#fef08a"/>',
   // 6 Emotes
   wave_em:   '<rect x="5" y="2" width="2" height="6" fill="#fde0c4"/><rect x="7" y="1" width="2" height="7" fill="#fde0c4"/><rect x="9" y="2" width="2" height="6" fill="#fde0c4"/><rect x="11" y="4" width="2" height="5" fill="#fde0c4"/><rect x="4" y="7" width="8" height="6" fill="#f5c396"/><rect x="5" y="8" width="6" height="4" fill="#fde0c4"/><rect x="2" y="3" width="2" height="1" fill="#facc15"/><rect x="13" y="2" width="2" height="1" fill="#facc15"/>',
   fire_em:   '<rect x="7" y="1" width="2" height="3" fill="#f97316"/><rect x="5" y="4" width="6" height="4" fill="#ef4444"/><rect x="4" y="7" width="8" height="6" fill="#ef4444"/><rect x="6" y="6" width="4" height="6" fill="#facc15"/><rect x="7" y="9" width="2" height="4" fill="#fef08a"/><rect x="5" y="13" width="6" height="2" fill="#b91c1c"/>',
@@ -19890,6 +19970,14 @@ const RADIAL_POSES = [
   { id: 'sleep',    icon: '😴', label: 'Ngủ Zzz' },
   { id: 'meditate', icon: '🧘', label: 'Thiền DB' },
   { id: 'dance',    icon: '💃', label: 'Nhảy Điệu' }
+];
+
+const RADIAL_PINGS = [
+  { id: 'ping_rally', pingKind: 'rally', icon: '📍', label: 'Tới đây!' },
+  { id: 'ping_party', pingKind: 'party', icon: '🎉', label: 'Tập trung!' },
+  { id: 'ping_look',  pingKind: 'look',  icon: '👀', label: 'Xem này!' },
+  { id: 'ping_help',  pingKind: 'help',  icon: '❓', label: 'Hỏi bài!' },
+  { id: 'ping_boss',  pingKind: 'boss',  icon: '🔥', label: 'Đánh Boss!' }
 ];
 
 let myPose = 'idle'; // 'idle' | 'sit' | 'coding' | 'sip' | 'wave' | 'cheer' | 'sleep' | 'meditate' | 'dance'
@@ -19999,7 +20087,9 @@ function fireRadialEmote(idx) {
 // 2. PIZZA RADIAL WHEEL UI (CENTER OF #gameCanvas STAGE)
 // =========================================================================
 function getRadialItems(mode) {
-  return mode === 'pose' ? RADIAL_POSES : RADIAL_EMOTES;
+  if (mode === 'pose') return RADIAL_POSES;
+  if (mode === 'ping') return RADIAL_PINGS;
+  return RADIAL_EMOTES;
 }
 
 function openRadialWheel(mode = 'emote', heldKey = null) {
@@ -20028,7 +20118,10 @@ function closeRadialWheel(commit = false) {
 
   if (commit && pickIdx >= 0) {
     if (mode === 'emote') fireRadialEmote(pickIdx);
-    else {
+    else if (mode === 'ping') {
+      const pg = RADIAL_PINGS[pickIdx];
+      if (pg && typeof triggerQuickPingHere === 'function') triggerQuickPingHere(pg.pingKind);
+    } else {
       const p = RADIAL_POSES[pickIdx];
       if (p) setMyPose(myPose === p.id ? 'idle' : p.id);
     }
@@ -20108,7 +20201,7 @@ function paintRadialSelection() {
       hubIcon.innerHTML = pxRadialSvgHtml('stand', 22);
       hubText.textContent = 'Đứng thẳng';
     } else {
-      hubIcon.innerHTML = pxRadialSvgHtml(radialWheel.mode === 'pose' ? 'tab_pose' : 'tab_emote', 22);
+      hubIcon.innerHTML = pxRadialSvgHtml(radialWheel.mode === 'pose' ? 'tab_pose' : (radialWheel.mode === 'ping' ? 'tab_ping' : 'tab_emote'), 22);
       hubText.textContent = 'Hủy / Đóng';
     }
   }
@@ -20150,6 +20243,7 @@ function renderRadialWheelDom() {
     <div class="rw-tabs" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
       <button type="button" class="rw-tab${radialWheel.mode === 'emote' ? ' active' : ''}" onclick="switchRadialMode('emote')">${pxRadialSvgHtml('tab_emote', 13)} Biểu Cảm${isMob ? '' : ' [G]'}</button>
       <button type="button" class="rw-tab${radialWheel.mode === 'pose' ? ' active' : ''}" onclick="switchRadialMode('pose')">${pxRadialSvgHtml('tab_pose', 13)} Tư Thế${isMob ? '' : ' [V]'}</button>
+      <button type="button" class="rw-tab${radialWheel.mode === 'ping' ? ' active' : ''}" onclick="switchRadialMode('ping')">${pxRadialSvgHtml('tab_ping', 13)} Ping${isMob ? '' : ' [P]'}</button>
     </div>
     <div class="rw-wheel-wrap" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
       <svg id="rw-svg" viewBox="0 0 280 280" width="272" height="272">
@@ -20161,11 +20255,11 @@ function renderRadialWheelDom() {
         <circle cx="140" cy="140" r="40" fill="#0f172a" stroke="#facc15" stroke-width="3" class="rw-hub-hit" />
       </svg>
       <div class="rw-hub-label">
-        <div id="rw-hub-icon" style="line-height:1;">${pxRadialSvgHtml(radialWheel.mode === 'pose' ? 'tab_pose' : 'tab_emote', 22)}</div>
+        <div id="rw-hub-icon" style="line-height:1;">${pxRadialSvgHtml(radialWheel.mode === 'pose' ? 'tab_pose' : (radialWheel.mode === 'ping' ? 'tab_ping' : 'tab_emote'), 22)}</div>
         <div id="rw-hub-text" style="font-size:0.66rem;font-weight:900;color:#fef08a;margin-top:3px;line-height:1.15;">Chọn hướng</div>
       </div>
     </div>
-    <div class="rw-hint">${isMob ? 'Chạm lát để chọn • Đổi tab Biểu Cảm / Tư Thế • Bấm <strong>B</strong> hoặc tâm để đóng' : 'Giữ <strong>G / V</strong> + trỏ chuột rồi <strong>nhả phím</strong> để chọn nhanh • Hoặc <strong>Click</strong> lát pizza'}</div>`;
+    <div class="rw-hint">${isMob ? 'Chạm lát để chọn • Đổi tab Biểu Cảm / Tư Thế / Ping • Bấm <strong>B</strong> để đóng' : 'Giữ <strong>G / V</strong> + trỏ chuột rồi <strong>nhả phím</strong> để chọn nhanh • Hoặc <strong>Click</strong> lát pizza'}</div>`;
 
   // Bind touch + click on slices & center hub (100% accurate on iOS/Android!)
   const svgEl = document.getElementById('rw-svg');
@@ -21238,6 +21332,7 @@ function renderBagModal() {
       <span class="px-bag-qty">x${it.count}</span>
     </div>
   `).join('');
+  if (typeof renderBagTitleSection === 'function') renderBagTitleSection();
   if (typeof renderBagAuraSection === 'function') renderBagAuraSection();
   if (typeof renderBagMountSection === 'function') renderBagMountSection();
 }
@@ -23230,7 +23325,7 @@ const TITLE_CATALOG = [
   { id: 'angler',    label: '🎣 Cần Thủ Huyền Thoại',bg: '#0c4a6e', fg: '#7dd3fc', reqText: 'Câu được ≥ 3 con cá bên bờ hồ', check: s => (s.fishCaught || 0) >= 3 },
   { id: 'parkstar',  label: '🎡 Ngôi Sao SGU Land',  bg: '#831843', fg: '#f9a8d4', reqText: 'Chơi trò chơi Công Viên ≥ 2 lần', check: s => (s.parkPlays || 0) >= 2 || Object.values(s.parkRecords || {}).some(v => Number(v) > 0) },
   { id: 'checkin7',  label: '📅 Chăm Chỉ Điểm Danh', bg: '#78350f', fg: '#fde047', reqText: 'Điểm danh tích lũy đủ 7 ngày', check: s => ((s.weeklyCheckin && s.weeklyCheckin.totalDays) || 0) >= 7 },
-  { id: 'explorer',  label: '🗺️ Nhà Thám Hiểm',      bg: '#1e3a8a', fg: '#93c5fd', reqText: 'Tương tác ≥ 5 điểm thú vị trên bản đồ', check: s => (s.mapPropsUsed || 0) >= 5 },
+  { id: 'explorer',  label: '🗺️ Nhà Thám Hiểm SGU',  bg: '#1e3a8a', fg: '#93c5fd', reqText: 'Tương tác ≥ 5 điểm thú vị trên bản đồ', check: s => (s.mapPropsUsed || 0) >= 5 },
   { id: 'petlover',  label: '🐾 Chủ Trại Pet',       bg: '#065f46', fg: '#6ee7b7', reqText: 'Nhận nuôi ít nhất 1 Thú Cưng', check: s => (s.ownedPets || []).length >= 1 },
   { id: 'radiant',   label: '✨ Chủ Nhân Hào Quang', bg: '#581c87', fg: '#f0abfc', reqText: 'Sở hữu ít nhất 1 Hào Quang', check: s => (s.ownedAuras || []).length >= 1 },
   { id: 'racer',     label: '🛸 Tay Đua Tốc Độ',     bg: '#0369a1', fg: '#bae6fd', reqText: 'Sở hữu ít nhất 1 Phương Tiện', check: s => (s.ownedMounts || []).length >= 1 },
@@ -23542,7 +23637,39 @@ function equipTitle(titleId) {
   const def = getTitleDef(titleId);
   if (typeof showZoneToast === 'function') showZoneToast(def ? `🏷️ Đã đeo danh hiệu: ${def.label}` : '🏷️ Đã ẩn danh hiệu.');
   renderDailyTitlesModal();
+  if (typeof renderBagTitleSection === 'function') renderBagTitleSection();
 }
+
+window.renderBagTitleSection = function () {
+  ensureSaveProgressionFields();
+  checkTitleUnlocks();
+  const statusEl = document.getElementById('bag-title-status');
+  const listEl = document.getElementById('bag-title-list');
+  if (!statusEl || !listEl) return;
+  const curDef = getTitleDef(save.activeTitle);
+  const unlockedCnt = (save.unlockedTitles || []).length;
+  statusEl.innerHTML = curDef
+    ? `<span>🏷️ Đang đeo: <span style="display:inline-block;padding:2px 8px;background:${curDef.bg};color:${curDef.fg};border:2px solid #020617;font-weight:900;font-size:0.74rem;box-shadow:0 2px 0 #020617;">${curDef.label}</span></span><button type="button" class="c-btn sm coral" onclick="equipTitle(null)">Ẩn Danh Hiệu</button>`
+    : `<span>🏷️ Chưa đeo biệt hiệu (${unlockedCnt}/${TITLE_CATALOG.length} đã mở khóa)</span>`;
+
+  listEl.innerHTML = `<div class="px-bag-title-grid">${TITLE_CATALOG.map(t => {
+    const unlocked = (save.unlockedTitles || []).includes(t.id);
+    const active = save.activeTitle === t.id;
+    const actionBtn = active
+      ? `<button type="button" class="c-btn sm coral" onclick="equipTitle(null)">Gỡ</button>`
+      : unlocked
+        ? `<button type="button" class="c-btn sm mint" onclick="equipTitle('${t.id}')">🏷️ Gắn</button>`
+        : `<span class="px-bag-lock">🔒 Khóa</span>`;
+    return `
+      <div class="px-bag-row${active ? ' active' : (!unlocked ? ' locked' : '')}" style="padding:6px 8px;gap:7px;">
+        <div style="flex:1;min-width:0;">
+          <div style="display:inline-block;padding:2px 7px;background:${t.bg};color:${t.fg};border:2px solid #020617;font-weight:900;font-size:0.74rem;box-shadow:0 2px 0 #020617;margin-bottom:3px;">${t.label}</div>
+          <div style="font-size:0.7rem;color:#cbd5e1;line-height:1.3;">${unlocked ? (active ? '✨ Đang hiển thị trên đầu nhân vật!' : 'Đã mở khóa — bấm Gắn để đeo!') : t.reqText}</div>
+        </div>
+        <div style="flex-shrink:0;">${actionBtn}</div>
+      </div>`;
+  }).join('')}</div>`;
+};
 
 window.switchDailyModalTab = function (tab) {
   _dailyModalTab = tab;
