@@ -2,7 +2,7 @@
 
 > **Chơi Online ngay:** https://vthongvthongvthong.github.io/techzone-quest-rpg/  
 > **App Windows Portable (8 KB, tự cập nhật):** Tải `TechZoneQuest.exe` ngay trong mục `⚙️ Cài Đặt` của game!  
-> **Phiên bản hiện tại:** `v0.26.0`
+> **Phiên bản hiện tại:** `v0.26.1`
 
 **TechZone Quest** là tựa game **16-bit Pixel RPG & Social Life-Sim** (lấy cảm hứng từ Pokémon Black 2 / White 2 & Stardew Valley) được xây dựng cho nhóm **4 thành viên đồ án SGU TechZone HRM** vừa ôn luyện thực chiến trước buổi **Bảo vệ Tuần 15** (ngồi hàng ngang 1 laptop/người, DB Local, chuẩn 3NF, Main–Subform, tìm kiếm AND/OR, thống kê Quý/Tháng/Năm & gõ code tay), vừa mở rộng thành một thế giới giải trí trực tuyến nhiều người chơi với **Thành Phố SGU, Công Viên SGU Land, Nhà Của Tôi (Biệt Thự & Nông Trại) và Đỉnh Tuyết SGU**.
 
@@ -20,7 +20,7 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
 
 ---
 
-## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.26.0`)
+## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.26.1`)
 
 ### 🗺️ 1. Thế Giới Pixel 16-Bit Liên Kết & Bản Đồ Lục Địa
 - **Hệ thống bản đồ mở rộng đa vùng:** Phòng KTX (`Zone 0`), 6 Zone học tập (`Zone 1–6`), Phòng Thi Thử (`Zone 99`), **Thành Phố SGU 64×40 (`Zone 89`)**, **5 Không Gian Nội Thất Cửa Hàng TP SGU (`Zone 81–85`)**, **Khu Vườn & Trong Nhà Riêng (`Zone 90–91`)**, **Công Viên SGU Land (`Zone 95` + Rạp Phim `92`, Bar Club `93`, Nhà Ma `94`)**, **SGU Cà Phê Phố (`Zone 88`)**, **Phòng Tập Gym SGU (`Zone 87`)**, **Đỉnh Tuyết SGU (`Zone 86`)**, và 3 shop nội thất (**Pet Shop `98`, Tiệm Hào Quang `97`, Tiệm Phương Tiện `96`**).
@@ -106,10 +106,11 @@ Các nguyên tắc cốt lõi áp dụng bắt buộc cho mọi bản cập nh�
 
 ---
 
-## 📜 Nhật Ký Cập Nhật Gần Đây (`v0.17.2` → `v0.26.0`)
+## 📜 Nhật Ký Cập Nhật Gần Đây (`v0.17.2` → `v0.26.1`)
 
 | Phiên bản | Nội dung cập nhật chính |
 | :--- | :--- |
+| **`v0.26.1`** | **🪜 Cầu thang bộ 2×2 có tay vịn bước lên/xuống kèm hiệu ứng làm mờ chuyển tầng mượt**; **🎢🛗 Mua Thang Cuốn / Thang Máy sẽ thay thế trực tiếp cầu thang bộ & bật/tắt ngay trong thanh `🪑 Decor`** (không chiếm slot đặt đồ rời); **🪟 Ẩn các nút chỉnh Sáng/Chiều/Đêm/Mưa thủ công** khi ngắm Cửa Sổ 1P (luôn đồng bộ giờ & thời tiết thật); **🌿 Fix đứng trên Ban Công (cả 2D lẫn 1P) nhìn thấy rõ bạn bè đang đi dạo bên dưới sân vườn**; **🏔️🚡 Làm đẹp cảnh quan Cáp Treo 1P** với 3 lớp núi tuyết, Làng Trượt Tuyết sáng đèn, rừng thông, mây thung lũng, sông băng, trụ tháp 3D & Ga Thung Lũng! |
 | **`v0.26.0`** | **🐱 Pet Trưởng Thành 3 Giai Đoạn** (*Bé Con → Hơi Lớn → Trưởng Thành* cho Mèo, Cún & Chim — kích thước lớn dần thật sự + đồng bộ Realtime); **🏷️ Hỏi Đặt Tên Pet ngay sau khi mua** (hiển thị tên trên đầu Pet & đổi tên tự do); **🎀🧶 Mua Quần Áo (5 món đeo trực tiếp lên sprite Pet) & Đồ Chơi / Banh Mèo (4 món)** + **Click trực tiếp vào Pet mở Khu Chơi 16-Bit ném banh, vuốt ve & cho ăn tăng XP**; **🪵🧺🥣 Thêm nội thất Cat Tree 3 tầng (`115 Xu`), Ổ Nệm Tròn (`65 Xu`) & Khay Ăn Cho Pet (`50 Xu`)**! |
 | **`v0.25.0`** | **🎨 Đồng bộ giao diện 16-bit Pixel RPG** cho toàn bộ menu **Showroom Xe**, **Tiệm Hào Quang** và **Pet Shop**; **🚘 Cho phép đi vào bên trong Xưởng Gara Xe (`Zone 80` — `18×12` / `22×14` VIP)** trưng bày xe trên bục sáng, nổ máy lái ngay, cầu nâng bảo dưỡng & khu rửa xe; **🚜 Di chuyển cả Ruộng Lúa `7×7`** sang bãi cỏ trống bất kỳ (giữ nguyên 100% cây trồng); **🎮 Bỏ mục xem/ngồi code trong Phòng Game** thay bằng chơi game giải trí 16-bit; **🛝🎡⛱️ Thêm ngoại thất chơi được thật: Cầu Trượt Sân Vườn (`120 Xu`), Đu Quay Xích Đu (`145 Xu`) và Dù Che Nắng 4 màu (`75 Xu`)**! |
 | **`v0.24.1`** | **🐾 Sửa thứ tự lớp vẽ Nhà Cho Pet** (cùng Ban Công & Gara) để **Pet luôn hiển thị nổi trên Nhà Pet** không bị đè; **⛸️ Sửa lỗi ẩn nhân vật khi Trượt Băng Tự Do** (hiển thị đầy đủ nhân vật đi giày trượt băng 16-bit + nhảy xoay 360°); **🏔️🚡 Mở rộng thung lũng sườn núi tuyết mé bên phải (`58×32` ô, thêm suối băng, rừng thông, 2 trụ tháp & Ga Thung Lũng 480m) + nâng cấp Cabin Cáp Treo kính lớn `68×50` px chứa và hiển thị rõ nhân vật của bạn & bạn bè ngồi bên trong**! |

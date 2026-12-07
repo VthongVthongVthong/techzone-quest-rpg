@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.26.0-mxdkq8ke" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.26.0-mxdkq8ke" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.26.0-mxdkq8ke" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.26.0-mxdkq8ke" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.26.0-mxdkq8ke" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.26.0-mxdkq8ke" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.26.0-mxdkq8ke" />
+  <link rel="manifest" href="./manifest.json?v=0.26.1-mxdkx6a9" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.26.1-mxdkx6a9" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.26.1-mxdkx6a9" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.26.1-mxdkx6a9" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.26.1-mxdkx6a9" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.26.1-mxdkx6a9" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.26.1-mxdkx6a9" />
   <script>
-    window.APP_BUILD_ID = "0.26.0-mxdkq8ke";
+    window.APP_BUILD_ID = "0.26.1-mxdkx6a9";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4772,17 +4772,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.26.0-mxdkq8ke so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.26.1-mxdkx6a9 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.26.0-mxdkq8ke"></script>
-<script src="./courses_data.js?v=0.26.0-mxdkq8ke"></script>
-<script src="./exam_bank.js?v=0.26.0-mxdkq8ke"></script>
-<script src="./member_db_guides.js?v=0.26.0-mxdkq8ke"></script>
-<script src="./code_previews.js?v=0.26.0-mxdkq8ke"></script>
-<script src="./changelog_data.js?v=0.26.0-mxdkq8ke"></script>
-<script src="./world_map_ui.js?v=0.26.0-mxdkq8ke"></script>
-<script src="./locate_files.js?v=0.26.0-mxdkq8ke"></script>
-<script src="./cloze_bank.js?v=0.26.0-mxdkq8ke"></script>
+<script src="./config.js?v=0.26.1-mxdkx6a9"></script>
+<script src="./courses_data.js?v=0.26.1-mxdkx6a9"></script>
+<script src="./exam_bank.js?v=0.26.1-mxdkx6a9"></script>
+<script src="./member_db_guides.js?v=0.26.1-mxdkx6a9"></script>
+<script src="./code_previews.js?v=0.26.1-mxdkx6a9"></script>
+<script src="./changelog_data.js?v=0.26.1-mxdkx6a9"></script>
+<script src="./world_map_ui.js?v=0.26.1-mxdkx6a9"></script>
+<script src="./locate_files.js?v=0.26.1-mxdkx6a9"></script>
+<script src="./cloze_bank.js?v=0.26.1-mxdkx6a9"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -15198,6 +15198,7 @@ function drawWorld(dt60 = 1) {
   }
 
   // First-person POV screen splat overlay (Poop / Bánh Mì ~5s fade-out) drawn on top of everything!
+  if (typeof drawAndTickHomeFloorFade === 'function') drawAndTickHomeFloorFade(ctx, VIEW_W, VIEW_H, dt60);
   if (typeof drawPovSplatOverlay === 'function') drawPovSplatOverlay(ctx, VIEW_W, VIEW_H, tick);
   if (typeof drawPingRadialWheel === 'function') drawPingRadialWheel(ctx, VIEW_W, VIEW_H, tick);
   if (typeof drawParkRideHud === 'function') drawParkRideHud(ctx, VIEW_W, VIEW_H, tick);
@@ -37939,7 +37940,7 @@ function updateHomeDockBar(force = false) {
   const invSum = Object.values(myHd.furnitureInv || {}).reduce((a, b) => a + b, 0);
   const seedSig = Object.entries(myHd.seeds || {}).map(([k, v]) => k + ':' + v).join(',');
   const cropSum = Object.values(myHd.crops || {}).reduce((a, b) => a + Number(b || 0), 0);
-  const key = `${z.id}|${own}|${getActiveHomeOwnerHandle()}|${_homeMode}|${_homeSelectedItem}|${_homePlaceRot}|${seedSig}|${window._activeSeedId || 'rice'}|${cropSum}|${myHd.tools.join(',')}|${invSum}|${curF}/${maxF}|${mvId}|${_homeDockCollapsed ? 1 : 0}`;
+  const key = `${z.id}|${own}|${getActiveHomeOwnerHandle()}|${_homeMode}|${_homeSelectedItem}|${_homePlaceRot}|${seedSig}|${window._activeSeedId || 'rice'}|${cropSum}|${myHd.tools.join(',')}|${invSum}|${curF}/${maxF}|${myHd.verticalTransport || 'stairs'}|${mvId}|${_homeDockCollapsed ? 1 : 0}`;
   if (!force && key === _homeDockKey) return;
   _homeDockKey = key;
   dock.style.display = 'flex';
@@ -38003,7 +38004,7 @@ function updateHomeDockBar(force = false) {
   }
 
   const needCat = z.isHomeInterior ? 'indoor' : 'outdoor';
-  const ownedDecor = HOME_FURNITURE_CATALOG.filter(f => f.cat === needCat && (myHd.furnitureInv[f.id] || 0) > 0);
+  const ownedDecor = HOME_FURNITURE_CATALOG.filter(f => f.cat === needCat && f.id !== 'in_elevator' && f.id !== 'in_escalator' && (myHd.furnitureInv[f.id] || 0) > 0);
 
   let decorRow = '';
   if (_homeMode === 'seed' && z.isHomeGarden && typeof FARM_CROP_CATALOG !== 'undefined' && typeof GARDEN_TREE_CATALOG !== 'undefined') {
@@ -38032,10 +38033,21 @@ function updateHomeDockBar(force = false) {
       decorRow = `<div class="hd-decor-strip"><span style="color:#bae6fd;font-size:0.72rem;font-weight:800;white-space:nowrap;">✋ Chạm vào BẤT KỲ nội thất nào trong phòng để nhấc lên &amp; di chuyển sang vị trí mới!</span></div>`;
     }
   } else if (_homeMode === 'decor') {
+    const vMode = myHd.verticalTransport || 'stairs';
+    const hasEsc = (typeof hasOwnedHomeTransport === 'function') && hasOwnedHomeTransport(myHd, 'escalator');
+    const hasElv = (typeof hasOwnedHomeTransport === 'function') && hasOwnedHomeTransport(myHd, 'elevator');
+    const transportStrip = (z.isHomeInterior && maxF > 1)
+      ? `<div class="hd-decor-strip" style="border-bottom:1.5px solid #334155;padding-bottom:4px;margin-bottom:4px;">
+          <span style="color:#7dd3fc;font-size:0.7rem;font-weight:900;white-space:nowrap;">🏢 Lối lên tầng:</span>
+          <button type="button" class="arc-px-btn ${vMode === 'stairs' ? 'start' : 'back'} sm" onclick="setHomeVerticalTransport('stairs')">🪜 Thang Bộ</button>
+          <button type="button" class="arc-px-btn ${vMode === 'escalator' ? 'start' : (hasEsc ? 'lb' : 'back')} sm" onclick="setHomeVerticalTransport('escalator')">${hasEsc ? '🎢 Thang Cuốn' : '🔒 🎢 Thang Cuốn'}</button>
+          <button type="button" class="arc-px-btn ${vMode === 'elevator' ? 'start' : (hasElv ? 'purple' : 'back')} sm" onclick="setHomeVerticalTransport('elevator')">${hasElv ? '🛗 Thang Máy' : '🔒 🛗 Thang Máy'}</button>
+        </div>`
+      : '';
     if (ownedDecor.length === 0) {
-      decorRow = `<div class="hd-decor-strip"><span style="color:#fde68a;font-size:0.7rem;font-weight:800;white-space:nowrap;">📦 Chưa có ${z.isHomeInterior ? 'Nội Thất' : 'Ngoại Thất'} trong kho!</span><button type="button" class="arc-px-btn lb sm" onclick="warpToZone(89,7,8,'up')">🏙️ Mua Ở TP SGU</button></div>`;
+      decorRow = transportStrip + `<div class="hd-decor-strip"><span style="color:#fde68a;font-size:0.7rem;font-weight:800;white-space:nowrap;">📦 Chưa có ${z.isHomeInterior ? 'Nội Thất' : 'Ngoại Thất'} trong kho!</span><button type="button" class="arc-px-btn lb sm" onclick="warpToZone(89,7,8,'up')">🏙️ Mua Ở TP SGU</button></div>`;
     } else {
-      decorRow = `<div class="hd-decor-strip">
+      decorRow = transportStrip + `<div class="hd-decor-strip">
         <button type="button" class="arc-px-btn purple sm" onclick="rotateHomePlacement()">🔄 ${_homePlaceRot * 90}°</button>
         ${ownedDecor.map(f => `
           <button type="button" class="arc-px-btn ${_homeSelectedItem === f.id ? 'start' : 'back'} sm" onclick="selectHomeFurnitureToPlace('${f.id}')">${f.icon} ${esc(f.name)} (x${myHd.furnitureInv[f.id]})</button>
@@ -38125,11 +38137,18 @@ window.buyCityFurniture = async function (itemId) {
     else save.coins = Math.max(0, (save.coins || 0) - def.price);
     hd.furnitureInv[itemId] = (hd.furnitureInv[itemId] || 0) + 1;
   }
+  if (itemId === 'in_elevator' || itemId === 'in_escalator') {
+    hd.verticalTransport = itemId === 'in_elevator' ? 'elevator' : 'escalator';
+  }
   if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
   if (typeof updateHUD === 'function') updateHUD();
   if (typeof saveGame === 'function') saveGame();
   if (typeof queueCloudSync === 'function') queueCloudSync(false);
-  if (typeof showZoneToast === 'function') showZoneToast(`🛍️ Đã mua ${def.icon} ${def.name}! Về 🏡 Nhà Của Tôi bấm [🪑 Decor] để đặt nhé!`);
+  if (typeof showZoneToast === 'function') {
+    showZoneToast((itemId === 'in_elevator' || itemId === 'in_escalator')
+      ? `🛍️ Đã mua & kích hoạt ${def.icon} ${def.name} thay thế cầu thang bộ! Bạn có thể bật/tắt tùy ý ngay trong mục [🪑 Decor] khi ở trong nhà!`
+      : `🛍️ Đã mua ${def.icon} ${def.name}! Về 🏡 Nhà Của Tôi bấm [🪑 Decor] để đặt nhé!`);
+  }
   renderCityShopModal('furniture');
 };
 
@@ -38968,6 +38987,7 @@ function ensureHomeEstateFields(hd) {
   if (!hd.farmShift || typeof hd.farmShift !== 'object') hd.farmShift = { dx: 0, dy: 0 };
   hd.farmShift.dx = Number(hd.farmShift.dx || 0);
   hd.farmShift.dy = Number(hd.farmShift.dy || 0);
+  if (!['stairs', 'escalator', 'elevator'].includes(hd.verticalTransport)) hd.verticalTransport = 'stairs';
   ['north', 'south', 'west', 'east'].forEach(d => {
     hd.gardenExp[d] = Math.max(0, Math.min(2, Number(hd.gardenExp[d] || 0)));
   });
@@ -38987,6 +39007,36 @@ window.getActiveHomeFloor = function () {
   window._activeHomeFloor = f;
   return f;
 };
+window.hasOwnedHomeTransport = function (hd, mode) {
+  if (mode === 'stairs') return true;
+  if (!hd) return false;
+  const fid = mode === 'elevator' ? 'in_elevator' : 'in_escalator';
+  return Boolean((hd.furnitureInv && (hd.furnitureInv[fid] || 0) > 0) || (hd.indoorItems || []).some(it => it.itemId === fid));
+};
+
+window.setHomeVerticalTransport = function (mode) {
+  if (typeof ensureHomeData !== 'function') return;
+  const hd = ensureHomeEstateFields(ensureHomeData());
+  if (!['stairs', 'escalator', 'elevator'].includes(mode)) return;
+  if (!window.hasOwnedHomeTransport(hd, mode)) {
+    if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+    if (typeof showZoneToast === 'function') {
+      showZoneToast(`🔒 Hãy mua ${mode === 'elevator' ? '🛗 Thang Máy Kính (180 Xu)' : '🎢 Thang Cuốn (150 Xu)'} tại Siêu Thị Nội Thất để thay thế cầu thang bộ nhé!`);
+    }
+    return;
+  }
+  // Toggle off back to stairs if clicking already-active escalator/elevator
+  hd.verticalTransport = (hd.verticalTransport === mode && mode !== 'stairs') ? 'stairs' : mode;
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  if (typeof broadcastMyHomeLiveUpdate === 'function') broadcastMyHomeLiveUpdate();
+  if (typeof updateHomeDockBar === 'function') updateHomeDockBar(true);
+  const lbl = hd.verticalTransport === 'elevator' ? '🛗 Thang Máy Kính' : (hd.verticalTransport === 'escalator' ? '🎢 Thang Cuốn Tự Động' : '🪜 Cầu Thang Bộ');
+  if (typeof showZoneToast === 'function') showZoneToast(`✨ Đã đổi lối lên tầng trong nhà sang: ${lbl}!`);
+};
+
+// Cinematic Floor Cross-Fade Transition State (fades current floor out while stepping up/down -> fades next floor in!)
+window._homeFloorFade = null; // { phase:'out'|'in', alpha:0..1, dir:'up'|'down', targetFloor, transport, label }
+
 window.setActiveHomeFloor = function (targetFloor, opts = {}) {
   const maxF = window.getActiveHomeMaxFloors();
   const nextF = Math.max(1, Math.min(maxF, Number(targetFloor || 1)));
@@ -38996,9 +39046,9 @@ window.setActiveHomeFloor = function (targetFloor, opts = {}) {
   const z91 = (typeof getZones === 'function') ? getZones().find(z => z.id === 91) : null;
   if (z91 && typeof save !== 'undefined' && save && save.zoneId === 91) {
     if (opts.viaStairs === 'up' && z91._stairsDown) {
-      save.px = z91._stairsDown.x; save.py = Math.min(z91.map.length - 2, z91._stairsDown.y + 1); save.dir = 'down';
+      save.px = z91._stairsDown.x; save.py = Math.min((z91._mainH || z91.map.length) - 2, z91._stairsDown.y + 2); save.dir = 'down';
     } else if (opts.viaStairs === 'down' && z91._stairsUp) {
-      save.px = z91._stairsUp.x; save.py = Math.min(z91.map.length - 2, z91._stairsUp.y + 1); save.dir = 'down';
+      save.px = z91._stairsUp.x; save.py = Math.min((z91._mainH || z91.map.length) - 2, z91._stairsUp.y + 2); save.dir = 'down';
     } else if (z91.spawn) {
       save.px = z91.spawn.x; save.py = z91.spawn.y; save.dir = 'up';
     }
@@ -39009,17 +39059,60 @@ window.setActiveHomeFloor = function (targetFloor, opts = {}) {
   if (typeof updateHUD === 'function') updateHUD();
   if (typeof updateHomeDockBar === 'function') updateHomeDockBar(true);
   if (typeof broadcastMyState === 'function') broadcastMyState();
-  if (nextF !== prevF && typeof showZoneToast === 'function') {
-    showZoneToast(`🏢 Đã lên/xuống ${window.getHomeFloorLabel(nextF)} — Nhấn cửa sổ 🪟 hoặc bước ra Ban Công ngắm khu vườn thật góc nhìn 1P!`);
+  if (nextF !== prevF && !opts.silentToast && typeof showZoneToast === 'function') {
+    showZoneToast(`🏢 Đã lên/xuống ${window.getHomeFloorLabel(nextF)} — Nhấn cửa sổ 🪟 hoặc bước ra Ban Công ngắm khu vườn thật!`);
   }
   return nextF;
 };
+
 window.stepHomeStairs = function (dir) {
+  if (window._homeFloorFade && window._homeFloorFade.phase === 'out') return true;
+  const hd = (typeof getActiveHomeData === 'function') ? getActiveHomeData() : null;
+  const transport = (hd && hd.verticalTransport) || 'stairs';
   const cur = window.getActiveHomeFloor();
   const maxF = window.getActiveHomeMaxFloors();
-  if (dir === 'up' && cur < maxF) { window.setActiveHomeFloor(cur + 1, { viaStairs: 'up' }); return true; }
-  if (dir === 'down' && cur > 1) { window.setActiveHomeFloor(cur - 1, { viaStairs: 'down' }); return true; }
-  return false;
+  if (transport === 'elevator' && maxF > 1 && typeof openHomeFurnitureModal === 'function') {
+    // Elevator replaces staircase: stepping into Elevator opens animated Floor Selector cabin!
+    openHomeFurnitureModal({ id: 'builtin_elevator', itemId: 'in_elevator', x: 0, y: 0, rot: 0, floor: cur, _builtinTransport: true });
+    return true;
+  }
+  const targetF = dir === 'up' ? (cur < maxF ? cur + 1 : 0) : (cur > 1 ? cur - 1 : 0);
+  if (!targetF) return false;
+  if (typeof clearAutoPath === 'function') clearAutoPath();
+  if (typeof SFX !== 'undefined' && SFX.step) SFX.step();
+  const icon = transport === 'escalator' ? '🎢' : '🪜';
+  const verb = transport === 'escalator' ? (dir === 'up' ? 'Đang lướt thang cuốn lên' : 'Đang lướt thang cuốn xuống') : (dir === 'up' ? 'Đang bước cầu thang lên' : 'Đang bước cầu thang xuống');
+  window._homeFloorFade = {
+    phase: 'out', alpha: 0, dir, targetFloor: targetF, transport,
+    label: `${icon} ${verb} ${window.getHomeFloorLabel(targetF)}...`
+  };
+  return true;
+};
+
+window.drawAndTickHomeFloorFade = function (ctx, W, H, dt60 = 1) {
+  const f = window._homeFloorFade;
+  if (!f) return;
+  if (f.phase === 'out') {
+    f.alpha = Math.min(1, f.alpha + 0.085 * dt60);
+    if (f.alpha >= 1) {
+      window.setActiveHomeFloor(f.targetFloor, { viaStairs: f.dir, silentToast: true });
+      f.phase = 'in';
+    }
+  } else {
+    f.alpha = Math.max(0, f.alpha - 0.075 * dt60);
+    if (f.alpha <= 0) { window._homeFloorFade = null; return; }
+  }
+  ctx.save();
+  ctx.fillStyle = `rgba(2, 6, 23, ${(f.alpha * 0.92).toFixed(3)})`;
+  ctx.fillRect(0, 0, W, H);
+  if (f.alpha > 0.25) {
+    ctx.globalAlpha = Math.min(1, f.alpha * 1.2);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(W / 2 - 190, H / 2 - 22, 380, 44);
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.strokeRect(W / 2 - 190, H / 2 - 22, 380, 44);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 14px Consolas'; ctx.textAlign = 'center';
+    ctx.fillText(f.label, W / 2, H / 2 + 5);
+  }
+  ctx.restore();
 };
 
 // Returns live Balcony state when Hero stands on outdoor Balcony ('B') on an upper floor (for 2-way Garden visibility!)
@@ -39093,7 +39186,7 @@ function buildDynamicHomeInteriorLayout(hd, floorNum = 1) {
   const mainW = tDef.inW;
   const mainH = tDef.inH;
   const totalW = mainW + westW + eastW;
-  const totalH = mainH + (hasBalcony ? 3 : 0);
+  const totalH = mainH + (hasBalcony ? 7 : 0); // 3 rows balcony + 4 visible Garden overlook rows below railing!
   const mx0 = westW;
   const mx1 = westW + mainW - 1;
 
@@ -39117,6 +39210,7 @@ function buildDynamicHomeInteriorLayout(hd, floorNum = 1) {
     if (maxFloors >= 2) {
       const sx = mx1 - 2, sy = 2;
       put(sx, sy, 'U'); put(sx + 1, sy, 'U');
+      put(sx, sy + 1, 'U'); put(sx + 1, sy + 1, 'U'); // Real 2x2 walkable staircase flight!
       stairsUp = { x: sx, y: sy };
     }
   } else {
@@ -39126,10 +39220,12 @@ function buildDynamicHomeInteriorLayout(hd, floorNum = 1) {
     put(doorX, mainH - 3, 'R'); put(doorX + 1, mainH - 3, 'R');
     const dx = mx1 - 2, dy = 2;
     put(dx, dy, 'D'); put(dx + 1, dy, 'D');
+    put(dx, dy + 1, 'D'); put(dx + 1, dy + 1, 'D'); // Real 2x2 walkable staircase flight!
     stairsDown = { x: dx, y: dy };
     if (floor < maxFloors) {
       const ux = mx0 + 1, uy = 2;
       put(ux, uy, 'U'); put(ux + 1, uy, 'U');
+      put(ux, uy + 1, 'U'); put(ux + 1, uy + 1, 'U');
       stairsUp = { x: ux, y: uy };
     }
     if (hasBalcony) {
@@ -39379,8 +39475,9 @@ window.applyActiveHomeLayout = function (clampHero = true) {
       save.px = Math.max(1, Math.min(z90.map[0].length - 2, save.px));
       save.py = Math.max(1, Math.min(z90.map.length - 2, save.py));
     } else if (save.zoneId === 91 && z91) {
+      const maxY = z91._hasBalcony ? ((z91._mainH || z91.map.length) + 1) : ((z91._mainH || z91.map.length) - 2);
       save.px = Math.max(1, Math.min(z91.map[0].length - 2, save.px));
-      save.py = Math.max(2, Math.min(z91.map.length - 2, save.py));
+      save.py = Math.max(2, Math.min(maxY, save.py));
     }
   }
   return gLay;
@@ -39485,18 +39582,46 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
       ctx.fillStyle = '#e2e8f0'; ctx.fillRect(sx, sy, TILE, TILE);
       ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx, sy + 2, TILE, 4); ctx.fillRect(sx, sy + TILE - 5, TILE, 3);
     } else if (ch === 'U' || ch === 'D') {
-      // Grand 16-Bit Wooden/Marble Staircase Up ('U') or Down ('D')!
-      ctx.fillStyle = O; ctx.fillRect(sx + 1, sy + 1, TILE - 2, TILE - 2);
-      const stepMain = ch === 'U' ? '#92400e' : '#334155';
-      const stepHi = ch === 'U' ? '#f59e0b' : '#38bdf8';
-      for (let st = 0; st < 5; st++) {
-        ctx.fillStyle = (st % 2 === 0) ? stepMain : '#78350f';
-        ctx.fillRect(sx + 3, sy + 3 + st * 5, TILE - 6, 4);
-        ctx.fillStyle = stepHi;
-        ctx.fillRect(sx + 3, sy + 3 + st * 5, TILE - 6, 1);
+      // Dynamic Vertical Transport Slot: Real Walkable Stairs OR Escalator OR Glass Elevator (toggled in Decor!)
+      const vMode = hd.verticalTransport || 'stairs';
+      ctx.fillStyle = O; ctx.fillRect(sx, sy, TILE, TILE);
+      if (vMode === 'elevator') {
+        ctx.fillStyle = '#334155'; ctx.fillRect(sx + 1, sy + 1, TILE - 2, TILE - 2);
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(sx + 3, sy + 4, 12, TILE - 6); ctx.fillRect(sx + 17, sy + 4, 12, TILE - 6);
+        ctx.fillStyle = '#7dd3fc'; ctx.fillRect(sx + 5, sy + 6, 8, TILE - 12); ctx.fillRect(sx + 19, sy + 6, 8, TILE - 12);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 15, sy + 4, 2, TILE - 6);
+        ctx.fillStyle = (Math.floor(tickNow / 14) % 2 === 0) ? '#4ade80' : '#facc15';
+        ctx.fillRect(sx + 12, sy + 1, 8, 3);
+      } else if (vMode === 'escalator') {
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 2, sy + 1, TILE - 4, TILE - 2);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 1, sy, 3, TILE); ctx.fillRect(sx + TILE - 4, sy, 3, TILE);
+        const dirSign = ch === 'U' ? -1 : 1;
+        const sh = (((Math.floor(tickNow / 4) * dirSign) % 6) + 6) % 6;
+        for (let sy2 = sh; sy2 < TILE; sy2 += 6) {
+          ctx.fillStyle = '#cbd5e1'; ctx.fillRect(sx + 5, sy + sy2, TILE - 10, 4);
+          ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 5, sy + sy2, TILE - 10, 1);
+        }
+      } else {
+        // Real Walkable 16-Bit Wooden/Marble Staircase Flight with Wooden Handrails!
+        const stepMain = ch === 'U' ? '#b45309' : '#475569';
+        const stepDark = ch === 'U' ? '#78350f' : '#334155';
+        const stepHi   = ch === 'U' ? '#fde047' : '#7dd3fc';
+        for (let st = 0; st < 4; st++) {
+          ctx.fillStyle = (st % 2 === 0) ? stepMain : stepDark;
+          ctx.fillRect(sx + 4, sy + st * 8, TILE - 8, 7);
+          ctx.fillStyle = stepHi;
+          ctx.fillRect(sx + 4, sy + st * 8, TILE - 8, 2);
+        }
+        // Left & Right wooden banister handrails
+        ctx.fillStyle = '#451a03'; ctx.fillRect(sx + 1, sy, 3, TILE); ctx.fillRect(sx + TILE - 4, sy, 3, TILE);
+        ctx.fillStyle = '#f59e0b'; ctx.fillRect(sx + 2, sy, 1, TILE); ctx.fillRect(sx + TILE - 3, sy, 1, TILE);
       }
-      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8.5px Consolas'; ctx.textAlign = 'center';
-      ctx.fillText(ch === 'U' ? '▲LÊN' : '▼XUỐNG', sx + 16, sy + 20);
+      if (r === 2) {
+        const badgeTxt = vMode === 'elevator' ? '🛗 THANG' : (vMode === 'escalator' ? (ch === 'U' ? '🎢▲LÊN' : '🎢▼XUỐNG') : (ch === 'U' ? '▲LÊN' : '▼XUỐNG'));
+        ctx.fillStyle = 'rgba(15,23,42,0.86)'; ctx.fillRect(sx + 1, sy + 10, TILE - 2, 12);
+        ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8px Consolas'; ctx.textAlign = 'center';
+        ctx.fillText(badgeTxt, sx + 16, sy + 19);
+      }
     } else if (ch === 'R') {
       ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 8);
       ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(sx + 4, sy + 6, TILE - 8, TILE - 12);
@@ -39570,26 +39695,55 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
     ctx.restore();
   }
 
-  // LIVE 2-WAY GARDEN VIEW BELOW BALCONY: See friends currently walking outside in your Zone 90 Garden!
-  if (z._hasBalcony && typeof remotePlayers === 'object' && remotePlayers) {
-    const ownerH = (typeof getActiveHomeOwnerHandle === 'function') ? getActiveHomeOwnerHandle() : '';
-    const railY = (rows) * TILE - oy;
-    // Draw live garden yard apron right below the balcony edge
-    ctx.fillStyle = '#15803d'; ctx.fillRect(0, railY - 12, 768, 120);
-    ctx.fillStyle = '#d6d3d1'; ctx.fillRect((z._mainCenterX - 1.5) * TILE - ox, railY - 10, 3 * TILE, 120);
-    Object.values(remotePlayers).forEach(rp => {
-      if (!rp || rp.zoneId !== 90) return;
-      const rpOwner = String(rp.homeOwner || rp.visitingHomeOwner || rp.handle || '').toLowerCase();
-      if (ownerH && rpOwner && rpOwner !== String(ownerH).toLowerCase()) return;
-      const fx = ((z._balconyX1 || 4) + Math.max(0, Math.min(1, (rp.rx || 12) / 24)) * Math.max(4, (z._balconyX2 || 14) - (z._balconyX1 || 4))) * TILE - ox;
-      const fy = railY + 14 + Math.max(0, Math.min(48, ((rp.ry || 8) - 6) * 4));
-      const frames = (typeof getFramesForAvatar === 'function') ? getFramesForAvatar(rp.avatarCfg, rp.preset) : null;
-      const spr = frames && frames[rp.dir || 'down'] ? frames[rp.dir || 'down'][0] : null;
-      if (spr) ctx.drawImage(spr, Math.round(fx - 12), Math.round(fy - 18), 24, 30);
-      if (typeof drawNameplate === 'function') {
-        drawNameplate(fx, fy - 24, `🏡 ${rp.displayName || rp.handle} (Ngoài sân)`, 'rgba(21,128,61,0.9)', '#fef08a');
-      }
-    });
+  // LIVE 2-WAY GARDEN VIEW BELOW BALCONY: 4 visible rows of live Garden yard right below the railing!
+  if (z._hasBalcony) {
+    const ownerH = String((typeof getActiveHomeOwnerHandle === 'function') ? getActiveHomeOwnerHandle() : '').toLowerCase();
+    const mainH = z._mainH || (rows - 7);
+    const railY = (mainH + 3) * TILE - oy;
+    const yardH = 4 * TILE + 24;
+    // Render lush sunlit lawn, stone front walkway, garden flowers & depth shadow below the balcony!
+    ctx.fillStyle = '#16a34a'; ctx.fillRect(0, railY, 768, yardH);
+    for (let gr = 0; gr < 4; gr++) {
+      ctx.fillStyle = (gr % 2 === 0) ? 'rgba(21,128,61,0.35)' : 'rgba(74,222,128,0.16)';
+      ctx.fillRect(0, railY + gr * TILE, 768, TILE);
+    }
+    ctx.fillStyle = 'rgba(15,23,42,0.28)'; ctx.fillRect(0, railY, 768, 10); // Balcony drop shadow on lawn
+    ctx.fillStyle = '#cbd5e1'; ctx.fillRect((z._mainCenterX - 1.5) * TILE - ox, railY, 3 * TILE, yardH);
+    ctx.fillStyle = '#94a3b8'; ctx.fillRect((z._mainCenterX - 1.5) * TILE - ox, railY, 3, yardH); ctx.fillRect((z._mainCenterX + 1.5) * TILE - ox - 3, railY, 3, yardH);
+
+    // Draw LIVE online friends currently walking outside in Zone 90 Garden!
+    let belowCount = 0;
+    if (typeof remotePlayers === 'object' && remotePlayers) {
+      const z90 = (typeof getZones === 'function') ? getZones().find(zn => zn && zn.id === 90) : null;
+      const gW = (z90 && z90.map && z90.map[0]) ? z90.map[0].length : 24;
+      const gH = (z90 && z90.map) ? z90.map.length : 18;
+      Object.values(remotePlayers).forEach(rp => {
+        if (!rp || rp.zoneId !== 90) return;
+        const rpOwner = String(rp.homeOwner || rp.visitingHomeOwner || rp.handle || '').toLowerCase();
+        if (ownerH && rpOwner && rpOwner !== ownerH) return;
+        belowCount++;
+        const rpx = Number(rp.rx ?? rp.px ?? (gW / 2));
+        const rpy = Number(rp.ry ?? rp.py ?? 8);
+        const normX = Math.max(0.06, Math.min(0.94, rpx / Math.max(1, gW)));
+        const normY = Math.max(0.05, Math.min(0.92, (rpy - 4) / Math.max(6, gH - 5)));
+        const fx = (1 + normX * (cols - 2)) * TILE - ox;
+        const fy = railY + 18 + normY * (3.2 * TILE);
+        ctx.fillStyle = 'rgba(15,23,42,0.3)';
+        ctx.beginPath(); ctx.ellipse(fx, fy + 10, 10, 4, 0, 0, Math.PI * 2); ctx.fill();
+        const frames = (typeof getFramesForAvatar === 'function') ? getFramesForAvatar(rp.avatarCfg, rp.preset) : null;
+        const spr = frames && frames[rp.dir || 'down'] ? frames[rp.dir || 'down'][0] : null;
+        if (spr) ctx.drawImage(spr, Math.round(fx - 13), Math.round(fy - 18), 26, 32);
+        if (typeof drawNameplate === 'function') {
+          drawNameplate(fx, fy - 24, `🏡 ${rp.displayName || rp.handle} (Ngoài sân)`, 'rgba(21,128,61,0.92)', '#fef08a');
+        }
+        if (rp.chatText && rp.chatUntil && Date.now() < rp.chatUntil && typeof drawNameplate === 'function') {
+          drawNameplate(fx, fy - 38, `💬 ${rp.chatText.slice(0, 26)}`, 'rgba(15,23,42,0.92)', '#ffffff');
+        }
+      });
+    }
+    if (typeof drawNameplate === 'function') {
+      drawNameplate(z._mainCenterX * TILE - ox, railY + 14, belowCount > 0 ? `🌿 SÂN VƯỜN PHÍA DƯỚI • ${belowCount} BẠN BÈ ĐANG ĐI DẠO` : '🌿 SÂN VƯỜN PHÍA DƯỚI (NHẤN LAN CAN ĐỂ NGẮM 1P)', 'rgba(15,23,42,0.82)', '#86efac');
+    }
   }
 
   if (typeof drawNameplate === 'function') {
@@ -40328,7 +40482,7 @@ function getHomeLayoutSignature(hd) {
   ensureHomeEstateFields(hd);
   const g = hd.gardenExp || {};
   const fs = hd.farmShift || { dx: 0, dy: 0 };
-  return `${hd.houseTier}|${hd.extraFloors || 0}|${window._activeHomeFloor || 1}|${JSON.stringify(hd.floorRooms || {})}|${(hd.balconyFloors || []).join(',')}|${hd.petHouse}|${hd.garageLv || 0}|${g.north || 0},${g.south || 0},${g.west || 0},${g.east || 0}|${fs.dx || 0},${fs.dy || 0}|${typeof getActiveHomeOwnerHandle === 'function' ? getActiveHomeOwnerHandle() : ''}`;
+  return `${hd.houseTier}|${hd.extraFloors || 0}|${window._activeHomeFloor || 1}|${hd.verticalTransport || 'stairs'}|${JSON.stringify(hd.floorRooms || {})}|${(hd.balconyFloors || []).join(',')}|${hd.petHouse}|${hd.garageLv || 0}|${g.north || 0},${g.south || 0},${g.west || 0},${g.east || 0}|${fs.dx || 0},${fs.dy || 0}|${typeof getActiveHomeOwnerHandle === 'function' ? getActiveHomeOwnerHandle() : ''}`;
 }
 
 // Validate & relocate the entire 7x7 Farm Field anywhere in Zone 90 Garden (preserving 100% of crops!)
@@ -40583,9 +40737,28 @@ window.drawGardenBalconyPlayers = function (ctx, z, ox, oy, tickNow, TILE = 32) 
       }
     }
 
-    // Paint Snow Peak East Downhill Slope & Barrier directly onto Mode-7 ground
+    // Paint Snow Peak East Downhill Valley, Glacial River & Ski Trails directly onto Mode-7 ground
     if (z.isSnowZone) {
-      g.fillStyle = '#7dd3fc'; g.fillRect(31 * S, 0, (cols - 31) * S, h);
+      const vg = g.createLinearGradient(31 * S, 0, cols * S, h);
+      vg.addColorStop(0, '#e0f2fe');
+      vg.addColorStop(0.45, '#bae6fd');
+      vg.addColorStop(0.85, '#7dd3fc');
+      vg.addColorStop(1, '#38bdf8');
+      g.fillStyle = vg; g.fillRect(31 * S, 0, (cols - 31) * S, h);
+      // Sunlit snow contours & curved ski tracks across the valley floor
+      g.fillStyle = 'rgba(255,255,255,0.48)';
+      g.beginPath(); g.ellipse(42 * S, 9 * S, 6.5 * S, 3.6 * S, 0, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.ellipse(49 * S, 16 * S, 5.5 * S, 4 * S, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,0.65)'; g.lineWidth = 2;
+      for (let sk = 2; sk < rows - 2; sk += 4) {
+        g.beginPath(); g.moveTo(32 * S, sk * S); g.lineTo((cols - 1) * S, (sk + 6) * S); g.stroke();
+      }
+      // Sparkling turquoise glacial river winding through lower valley
+      g.strokeStyle = '#0284c7'; g.lineWidth = 10;
+      g.beginPath(); g.moveTo(34 * S, 24 * S); g.quadraticCurveTo(42 * S, 27 * S, 55 * S, 29 * S); g.stroke();
+      g.strokeStyle = '#7dd3fc'; g.lineWidth = 5;
+      g.beginPath(); g.moveTo(34 * S, 24 * S); g.quadraticCurveTo(42 * S, 27 * S, 55 * S, 29 * S); g.stroke();
+      // Safety barrier along x=31
       g.fillStyle = '#ef4444'; g.fillRect(31 * S, 2 * S, 5, h - 3 * S);
     }
 
@@ -40682,26 +40855,76 @@ window.drawGardenBalconyPlayers = function (ctx, z, ox, oy, tickNow, TILE = 32) 
       ctx.fillRect(cx, cy, 44, 11); ctx.fillRect(cx + 8, cy - 7, 26, 9);
     }
 
-    // Distant Horizon Mountains / SGU City Silhouette + Spinning SGU Land Ferris Wheel
+    // Distant Horizon Mountains / Scenic Alpine Panorama + Alpine Village (Snow Zone) OR SGU City + Ferris Wheel!
     const panShift = -(cam.yaw - Math.PI * 0.5) * 190;
-    const mtCol = atm.isNight ? '#0f172a' : (atm.isDusk ? '#4c1d95' : (targetZone?.isSnowZone ? '#475569' : '#334155'));
-    [[-160, 140, 56], [-40, 170, 74], [90, 130, 48], [260, 160, 62]].forEach(([ox, mw, mh]) => {
-      const mx = W * 0.5 + ox + panShift * 0.5;
-      ctx.fillStyle = mtCol;
-      ctx.beginPath(); ctx.moveTo(mx - mw / 2, horizonY + 4); ctx.lineTo(mx, horizonY - mh); ctx.lineTo(mx + mw / 2, horizonY + 4); ctx.closePath(); ctx.fill();
-      if (targetZone?.isSnowZone || ox < 0) {
-        ctx.fillStyle = atm.isNight ? '#bae6fd' : '#f8fafc';
-        ctx.beginPath(); ctx.moveTo(mx - mw * 0.22, horizonY - mh * 0.56); ctx.lineTo(mx, horizonY - mh); ctx.lineTo(mx + mw * 0.22, horizonY - mh * 0.56); ctx.closePath(); ctx.fill();
+    if (targetZone && targetZone.isSnowZone) {
+      // 1) Far Towering Snow-Capped Himalayan/Alpine Range (3 atmospheric depth layers!)
+      const farCol = atm.isNight ? '#0f172a' : (atm.isDusk ? '#4c1d95' : '#475569');
+      const midCol = atm.isNight ? '#1e293b' : (atm.isDusk ? '#6d28d9' : '#334155');
+      const capCol = atm.isNight ? '#bae6fd' : (atm.isDusk ? '#fed7aa' : '#f8fafc');
+      [[-320, 210, 96], [-180, 240, 118], [-20, 260, 132], [140, 230, 108], [300, 250, 122], [450, 220, 98]].forEach(([ox, mw, mh]) => {
+        const mx = W * 0.5 + ox + panShift * 0.36;
+        ctx.fillStyle = farCol;
+        ctx.beginPath(); ctx.moveTo(mx - mw / 2, horizonY + 8); ctx.lineTo(mx, horizonY - mh); ctx.lineTo(mx + mw / 2, horizonY + 8); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = capCol;
+        ctx.beginPath(); ctx.moveTo(mx - mw * 0.24, horizonY - mh * 0.52); ctx.lineTo(mx, horizonY - mh); ctx.lineTo(mx + mw * 0.24, horizonY - mh * 0.52); ctx.lineTo(mx + mw * 0.1, horizonY - mh * 0.44); ctx.lineTo(mx - mw * 0.08, horizonY - mh * 0.58); ctx.closePath(); ctx.fill();
+      });
+      // 2) Rolling Mid-Distance Pine Ridges + Drifting Valley Mist Clouds
+      [[-240, 190, 56], [-70, 220, 68], [110, 200, 60], [280, 210, 64]].forEach(([ox, mw, mh]) => {
+        const mx = W * 0.5 + ox + panShift * 0.55;
+        ctx.fillStyle = midCol;
+        ctx.beginPath(); ctx.moveTo(mx - mw / 2, horizonY + 8); ctx.lineTo(mx, horizonY - mh); ctx.lineTo(mx + mw / 2, horizonY + 8); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = atm.isNight ? '#064e3b' : '#0f766e';
+        for (let tx = -mw * 0.36; tx <= mw * 0.36; tx += 14) {
+          const ty = horizonY + 2 - (1 - Math.abs(tx) / (mw * 0.5)) * (mh * 0.65);
+          ctx.beginPath(); ctx.moveTo(mx + tx, ty - 14); ctx.lineTo(mx + tx - 6, ty); ctx.lineTo(mx + tx + 6, ty); ctx.closePath(); ctx.fill();
+        }
+      });
+      // 3) Picturesque Distant Glowing Alpine Ski Village Chalets nestled on the far snowy slope!
+      [[-120, 10], [-78, 6], [-34, 12], [92, 8], [136, 11]].forEach(([vx, vyOff], vi) => {
+        const cx = W * 0.5 + vx + panShift * 0.68;
+        const cy = horizonY - vyOff;
+        ctx.fillStyle = '#78350f'; ctx.fillRect(Math.round(cx - 10), Math.round(cy - 10), 20, 12);
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath(); ctx.moveTo(cx - 13, cy - 9); ctx.lineTo(cx, cy - 18); ctx.lineTo(cx + 13, cy - 9); ctx.closePath(); ctx.fill();
+        // Warm glowing golden chalet windows & curling chimney smoke!
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(Math.round(cx - 6), Math.round(cy - 6), 4, 4); ctx.fillRect(Math.round(cx + 2), Math.round(cy - 6), 4, 4);
+        const smk = ((tickNow * 0.3 + vi * 7) % 14);
+        ctx.fillStyle = 'rgba(241,245,249,0.55)'; ctx.fillRect(Math.round(cx + 5), Math.round(cy - 18 - smk), 4, 4);
+      });
+      // 4) Soft Drifting Alpine Valley Mist Ribbon & Soaring Mountain Birds!
+      ctx.fillStyle = atm.isNight ? 'rgba(148,163,184,0.16)' : 'rgba(255,255,255,0.42)';
+      for (let mi = 0; mi < 6; mi++) {
+        const mx = (((mi * 145 + tickNow * 0.32 + panShift * 0.45) % (W + 160)) + (W + 160)) % (W + 160) - 80;
+        ctx.fillRect(mx, horizonY - 6 + (mi % 2) * 7, 76, 8);
       }
-    });
-    // Distant Spinning SGU Land Ferris Wheel
-    const fwX = W * 0.8 + panShift * 0.65, fwR = 26, fwY = horizonY - fwR - 8;
-    ctx.strokeStyle = atm.isNight ? '#38bdf8' : 'rgba(241,245,249,0.85)'; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.arc(fwX, fwY, fwR, 0, Math.PI * 2); ctx.stroke();
-    for (let s = 0; s < 8; s++) {
-      const a = tickNow * 0.014 + s * Math.PI * 0.25;
-      ctx.fillStyle = ['#ef4444', '#facc15', '#38bdf8', '#4ade80'][s % 4];
-      ctx.fillRect(fwX + Math.cos(a) * fwR - 2, fwY + Math.sin(a) * fwR - 2, 4, 4);
+      ctx.strokeStyle = atm.isNight ? '#e2e8f0' : '#0f172a'; ctx.lineWidth = 1.6;
+      for (let bi = 0; bi < 3; bi++) {
+        const bx = (((bi * 210 + tickNow * 0.75 + panShift * 0.5) % (W + 80)) + (W + 80)) % (W + 80) - 40;
+        const by = 46 + bi * 22 + Math.sin(tickNow * 0.08 + bi) * 5;
+        const fl = Math.sin(tickNow * 0.25 + bi * 2) * 3;
+        ctx.beginPath(); ctx.moveTo(bx - 6, by + fl); ctx.lineTo(bx, by); ctx.lineTo(bx + 6, by + fl); ctx.stroke();
+      }
+    } else {
+      const mtCol = atm.isNight ? '#0f172a' : (atm.isDusk ? '#4c1d95' : '#334155');
+      [[-160, 140, 56], [-40, 170, 74], [90, 130, 48], [260, 160, 62]].forEach(([ox, mw, mh]) => {
+        const mx = W * 0.5 + ox + panShift * 0.5;
+        ctx.fillStyle = mtCol;
+        ctx.beginPath(); ctx.moveTo(mx - mw / 2, horizonY + 4); ctx.lineTo(mx, horizonY - mh); ctx.lineTo(mx + mw / 2, horizonY + 4); ctx.closePath(); ctx.fill();
+        if (ox < 0) {
+          ctx.fillStyle = atm.isNight ? '#bae6fd' : '#f8fafc';
+          ctx.beginPath(); ctx.moveTo(mx - mw * 0.22, horizonY - mh * 0.56); ctx.lineTo(mx, horizonY - mh); ctx.lineTo(mx + mw * 0.22, horizonY - mh * 0.56); ctx.closePath(); ctx.fill();
+        }
+      });
+      // Distant Spinning SGU Land Ferris Wheel
+      const fwX = W * 0.8 + panShift * 0.65, fwR = 26, fwY = horizonY - fwR - 8;
+      ctx.strokeStyle = atm.isNight ? '#38bdf8' : 'rgba(241,245,249,0.85)'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(fwX, fwY, fwR, 0, Math.PI * 2); ctx.stroke();
+      for (let s = 0; s < 8; s++) {
+        const a = tickNow * 0.014 + s * Math.PI * 0.25;
+        ctx.fillStyle = ['#ef4444', '#facc15', '#38bdf8', '#4ade80'][s % 4];
+        ctx.fillRect(fwX + Math.cos(a) * fwR - 2, fwY + Math.sin(a) * fwR - 2, 4, 4);
+      }
     }
 
     // 2. TRUE PIXEL-ORIGINAL SNES MODE-7 FLOOR PROJECTION FROM REAL ZONE TILES!
@@ -40790,6 +41013,52 @@ window.drawGardenBalconyPlayers = function (ctx, z, ox, oy, tickNow, TILE = 32) 
       }
     }
 
+    // 3b2. Rich 3D Snow Valley Landmarks below Cable Car (Steel Pylons, Slalom Flags & Lower Valley Lodge!)
+    if (targetZone && targetZone.isSnowZone) {
+      [[36.6, 12.4], [44.8, 19.6]].forEach(([px, py]) => {
+        const pr = _proj3D(px, py, 0, cam, W, horizonY);
+        if (!pr || pr.fwd > 46) return;
+        const sc = pr.scale;
+        drawList.push({
+          fwd: pr.fwd,
+          draw: () => {
+            ctx.fillStyle = '#0f172a'; ctx.fillRect(Math.round(pr.sx - sc * 0.14), Math.round(pr.sy - sc * 2.4), Math.max(4, Math.round(sc * 0.28)), Math.round(sc * 2.4));
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(Math.round(pr.sx - sc * 0.08), Math.round(pr.sy - sc * 2.35), Math.max(2, Math.round(sc * 0.16)), Math.round(sc * 2.3));
+            ctx.fillStyle = '#facc15'; ctx.fillRect(Math.round(pr.sx - sc * 0.65), Math.round(pr.sy - sc * 2.35), Math.round(sc * 1.3), Math.max(3, Math.round(sc * 0.2)));
+          }
+        });
+      });
+      [[34, 9], [37, 15], [41, 13], [45, 20], [49, 14], [38, 23], [46, 25], [53, 21]].forEach(([fx, fy], fi) => {
+        const pr = _proj3D(fx + 0.5, fy + 0.5, 0, cam, W, horizonY);
+        if (!pr || pr.fwd > 40) return;
+        const sc = pr.scale;
+        drawList.push({
+          fwd: pr.fwd,
+          draw: () => {
+            ctx.fillStyle = '#0f172a'; ctx.fillRect(Math.round(pr.sx), Math.round(pr.sy - sc * 0.9), Math.max(2, Math.round(sc * 0.08)), Math.round(sc * 0.9));
+            ctx.fillStyle = fi % 2 === 0 ? '#ef4444' : '#2563eb'; ctx.fillRect(Math.round(pr.sx + 2), Math.round(pr.sy - sc * 0.9), Math.max(4, Math.round(sc * 0.38)), Math.max(3, Math.round(sc * 0.26)));
+          }
+        });
+      });
+      const lp = _proj3D(52.5, 26.5, 0, cam, W, horizonY);
+      if (lp && lp.fwd < 52) {
+        const sc = lp.scale;
+        drawList.push({
+          fwd: lp.fwd,
+          draw: () => {
+            const w = sc * 3.4, h = sc * 2.0;
+            ctx.fillStyle = '#78350f'; ctx.fillRect(Math.round(lp.sx - w / 2), Math.round(lp.sy - h * 0.72), Math.round(w), Math.round(h * 0.72));
+            ctx.fillStyle = '#991b1b';
+            ctx.beginPath(); ctx.moveTo(lp.sx - w * 0.58, lp.sy - h * 0.68); ctx.lineTo(lp.sx, lp.sy - h * 1.25); ctx.lineTo(lp.sx + w * 0.58, lp.sy - h * 0.68); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc';
+            ctx.beginPath(); ctx.moveTo(lp.sx - w * 0.5, lp.sy - h * 0.72); ctx.lineTo(lp.sx, lp.sy - h * 1.25); ctx.lineTo(lp.sx + w * 0.5, lp.sy - h * 0.72); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#fef08a'; ctx.fillRect(Math.round(lp.sx - w * 0.34), Math.round(lp.sy - h * 0.45), Math.max(4, Math.round(w * 0.16)), Math.max(4, Math.round(h * 0.22)));
+            ctx.fillRect(Math.round(lp.sx + w * 0.18), Math.round(lp.sy - h * 0.45), Math.max(4, Math.round(w * 0.16)), Math.max(4, Math.round(h * 0.22)));
+          }
+        });
+      }
+    }
+
     // 3c. Zone 90 Real Placed Outdoor Furniture, Planted Big Trees & Resting Pets!
     if (targetZone.id === 90 && typeof getActiveHomeData === 'function') {
       const hd = getActiveHomeData();
@@ -40854,19 +41123,22 @@ window.drawGardenBalconyPlayers = function (ctx, z, ox, oy, tickNow, TILE = 32) 
         if (!rp || rp.zoneId !== targetZone.id) return;
         const rpOwner = String(rp.homeOwner || rp.visitingHomeOwner || rp.handle || '').toLowerCase();
         if (targetZone.id === 90 && ownerH && rpOwner && rpOwner !== String(ownerH).toLowerCase()) return;
-        const pr = _proj3D((rp.rx || 10) + 0.5, (rp.ry || 10) + 0.5, 0, cam, W, horizonY);
-        if (!pr || pr.fwd > 36) return;
+        const rpx = Number(rp.rx ?? rp.px ?? 10);
+        const rpy = Number(rp.ry ?? rp.py ?? 10);
+        const pr = _proj3D(rpx + 0.5, rpy + 0.5, 0, cam, W, horizonY);
+        if (!pr || pr.fwd > 38) return;
         const frames = (typeof getFramesForAvatar === 'function') ? getFramesForAvatar(rp.avatarCfg, rp.preset) : null;
         const spr = frames && frames[rp.dir || 'down'] ? frames[rp.dir || 'down'][0] : null;
-        const dh = pr.scale * 1.25, dw = dh * 0.82;
+        const dh = Math.min(110, Math.max(16, pr.scale * 1.25)), dw = dh * 0.82;
+        const drawSy = Math.min(H - 18, pr.sy);
         drawList.push({
           fwd: pr.fwd,
           draw: () => {
-            if (spr) ctx.drawImage(spr, Math.round(pr.sx - dw * 0.5), Math.round(pr.sy - dh * 0.94), Math.round(dw), Math.round(dh));
-            ctx.fillStyle = 'rgba(15,23,42,0.85)';
-            ctx.fillRect(Math.round(pr.sx - 34), Math.round(pr.sy - dh - 14), 68, 12);
-            ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8px Consolas'; ctx.textAlign = 'center';
-            ctx.fillText((rp.displayName || rp.handle).slice(0, 11), pr.sx, pr.sy - dh - 5);
+            if (spr) ctx.drawImage(spr, Math.round(pr.sx - dw * 0.5), Math.round(drawSy - dh * 0.94), Math.round(dw), Math.round(dh));
+            ctx.fillStyle = 'rgba(15,23,42,0.88)';
+            ctx.fillRect(Math.round(pr.sx - 38), Math.round(drawSy - dh - 14), 76, 13);
+            ctx.fillStyle = '#fef08a'; ctx.font = 'bold 8.5px Consolas'; ctx.textAlign = 'center';
+            ctx.fillText((rp.displayName || rp.handle).slice(0, 12), pr.sx, drawSy - dh - 5);
           }
         });
       });
@@ -40935,15 +41207,10 @@ window.drawGardenBalconyPlayers = function (ctx, z, ox, oy, tickNow, TILE = 32) 
       <div style="position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#020617;">
         <canvas id="home-window-pov-cv" width="640" height="360" style="width:100%;height:100%;object-fit:cover;image-rendering:pixelated;cursor:grab;touch-action:none;display:block;"></canvas>
       </div>
-      <div id="home-pov-ctrlbar" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;background:rgba(15,23,42,0.96);border-top:3px solid #334155;flex-wrap:wrap;z-index:2;">
-        <button type="button" id="pov-amb-live" class="arc-px-btn start sm" style="min-height:46px;padding:6px 11px;touch-action:none;" onclick="setHomeWindowAmbiance('live')">🌍 Giờ &amp; Thời Tiết Thật</button>
-        <button type="button" id="pov-amb-day" class="arc-px-btn back sm" style="min-height:46px;padding:6px 10px;touch-action:none;" onclick="setHomeWindowAmbiance('day')">☀️ Sáng</button>
-        <button type="button" id="pov-amb-sunset" class="arc-px-btn back sm" style="min-height:46px;padding:6px 10px;touch-action:none;" onclick="setHomeWindowAmbiance('sunset')">🌇 Chiều</button>
-        <button type="button" id="pov-amb-night" class="arc-px-btn back sm" style="min-height:46px;padding:6px 10px;touch-action:none;" onclick="setHomeWindowAmbiance('night')">🌙 Đêm</button>
-        <button type="button" id="pov-amb-rain" class="arc-px-btn back sm" style="min-height:46px;padding:6px 10px;touch-action:none;" onclick="setHomeWindowAmbiance('rain')">🌧️ Mưa</button>
-        <button type="button" id="pov-btn-curtain" class="arc-px-btn purple sm" style="min-height:46px;padding:6px 10px;touch-action:none;" onclick="toggleHomeWindowCurtains()">🪟 Khép Rèm</button>
-        <button type="button" id="pov-btn-zoom" class="arc-px-btn lb sm" style="min-height:46px;padding:6px 10px;touch-action:none;" onclick="toggleHomeWindowZoom()">🔭 Zoom 1.0x</button>
-        <button type="button" class="arc-px-btn mint sm" style="min-height:46px;padding:6px 10px;touch-action:none;" onclick="recenterHomeWindowPov()">🎯 Nhìn Thẳng</button>
+      <div id="home-pov-ctrlbar" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px;background:rgba(15,23,42,0.96);border-top:3px solid #334155;flex-wrap:wrap;z-index:2;">
+        <button type="button" id="pov-btn-curtain" class="arc-px-btn purple sm" style="min-height:46px;padding:6px 12px;touch-action:none;" onclick="toggleHomeWindowCurtains()">🪟 Khép Rèm</button>
+        <button type="button" id="pov-btn-zoom" class="arc-px-btn lb sm" style="min-height:46px;padding:6px 12px;touch-action:none;" onclick="toggleHomeWindowZoom()">🔭 Zoom 1.0x</button>
+        <button type="button" class="arc-px-btn mint sm" style="min-height:46px;padding:6px 12px;touch-action:none;" onclick="recenterHomeWindowPov()">🎯 Nhìn Thẳng</button>
       </div>
     `;
     document.body.appendChild(el);
@@ -41036,19 +41303,20 @@ window.drawGardenBalconyPlayers = function (ctx, z, ox, oy, tickNow, TILE = 32) 
     const z90 = (typeof getZones === 'function') ? getZones().find(z => z.id === 90) : null;
     const hb = (z90 && z90._houseBox) ? z90._houseBox : { x: 9, y: 2, w: 6, h: 4 };
 
-    // Camera stands right at your house's real front window/balcony looking South (+Y = Math.PI/2) across YOUR REAL GARDEN!
-    const eyeZ = 1.45 + (floor - 1) * 2.15;
+    // Camera stands right at your house's real front window/balcony looking South (+Y = Math.PI/2) down over YOUR REAL GARDEN!
+    const eyeZ = 1.35 + (floor - 1) * 0.95;
     const cam = {
       x: hb.x + hb.w * 0.5,
-      y: hb.y + hb.h - 0.35,
+      y: hb.y + hb.h - 2.15,
       z: eyeZ,
       yaw: Math.PI * 0.5 + _pov.yaw,
       zoom: _pov.zoom
     };
-    const horizonY = Math.round(H * (0.43 - (floor - 1) * 0.045) - _pov.pitch * 155);
+    const pitchBase = _pov.fromBalcony ? 0.14 : 0.04;
+    const horizonY = Math.round(H * (0.38 - (floor - 1) * 0.03) - (_pov.pitch + pitchBase) * 145);
 
     const atm = z90
-      ? window.renderZoneMode7PixelPanorama(ctx, W, H, z90, cam, horizonY, _pov.tick, { ambianceOverride: _pov.ambiance, skipOwnHouse: true })
+      ? window.renderZoneMode7PixelPanorama(ctx, W, H, z90, cam, horizonY, _pov.tick, { ambianceOverride: 'live', skipOwnHouse: true })
       : null;
 
     // Foreground Frame: Either Open-Air Balcony Railing OR Architectural Window Frame + Animated Curtains!
@@ -41705,7 +41973,12 @@ window.drawGardenBalconyPlayers = function (ctx, z, ox, oy, tickNow, TILE = 32) 
       _startGardenSwingPreview(Number(item.swingPower || 1));
     }
 
-    if (own) {
+    if (own && item._builtinTransport) {
+      footEl.innerHTML = `
+        <button type="button" class="arc-px-btn lb sm" style="min-height:42px;padding:6px 12px;" onclick="closeHomeFurnitureModal();if(typeof setHomeMode==='function')setHomeMode('decor')">🪜 Đổi Lối Lên Tầng (Decor)</button>
+        <button type="button" class="arc-px-btn back sm" style="min-height:42px;padding:6px 12px;" onclick="closeHomeFurnitureModal()">Đóng</button>
+      `;
+    } else if (own) {
       footEl.innerHTML = `
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="arc-px-btn start sm" style="min-height:42px;padding:6px 12px;touch-action:none;" onclick="startMovingHomeFurniture(window._activeFurnRef())">✋ Di Chuyển Món Này</button>

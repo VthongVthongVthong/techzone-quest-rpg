@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.26.0';
+  const APP_VERSION = '0.26.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.26.1',
+      date: '08/12/2026',
+      title: '🪜 Cầu Thang 2×2 Bước Lên Làm Mờ Chuyển Tầng • 🎢🛗 Bật/Tắt Thang Cuốn & Thang Máy Thay Cầu Thang Trong Decor • 🌿 Fix Ban Công Nhìn Rõ Bạn Bè Dưới Sân • 🏔️ Cáp Treo 1P Thêm Rừng Thông, Làng Tuyết & Thung Lũng Đẹp!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'CẦU THANG & DECOR', text: '🪜 Nâng cấp cầu thang thành **dãy bậc 2×2 có tay vịn** — bước lên/xuống có **hiệu ứng làm mờ tầng hiện tại → chuyển mượt sang tầng kế tiếp**! Khi mua **🎢 Thang Cuốn** hoặc **🛗 Thang Máy**, chúng **thay thế trực tiếp vị trí cầu thang bộ** và bật/tắt ngay trong thanh **🪑 Decor** (không chiếm slot đặt đồ rời)!' },
+        { tag: 'BAN CÔNG 2 CHIỀU', text: '🌿 Sửa lỗi đứng trên Ban Công không thấy người chơi phía dưới: mở rộng thêm **4 hàng sân vườn nhìn thẳng xuống dưới lan can** + tối ưu góc camera **Ban Công 1P** giúp thấy rõ bạn bè đang đi dạo, bảng tên & bong bóng chat dưới sân!' },
+        { tag: 'CỬA SỔ 1P GỌN ĐẸP', text: '🪟 Ẩn toàn bộ các nút chỉnh Sáng/Chiều/Đêm/Mưa thủ công trên màn hình Cửa Sổ & Ban Công 1P — luôn tự động đồng bộ 100% thời gian & thời tiết thật!' },
+        { tag: 'CÁP TREO 1P TUYỆT ĐẸP', text: '🏔️🚡 Nâng cấp cảnh quan **Cáp Treo Đỉnh Tuyết 1P** thêm **3 lớp dãy núi tuyết hùng vĩ, rừng thông, Làng Trượt Tuyết sáng đèn có khói ống khói, mây thung lũng trôi, chim núi, sông băng uốn lượn, 2 trụ tháp thép 3D & Ga Thung Lũng**!' }
+      ]
+    },
     {
       version: '0.26.0',
       date: '08/12/2026',
       title: '🐱 Pet Trưởng Thành 3 Giai Đoạn (Con → Hơi Lớn → Trưởng Thành) • 🏷️ Đặt Tên Pet Ngay Sau Khi Mua • 🎀 Mua Quần Áo & Banh Đồ Chơi Tương Tác Khi Click Vào Pet • 🪵 Nội Thất Cat Tree, Ổ Nệm & Khay Ăn Cho Pet!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: '3 GIAI ĐOẠN PET', text: '🐱🐶🐦 Mỗi thú cưng đều lớn dần qua **3 giai đoạn thật** (*Mèo Con → Mèo Nhỡ Hơi Lớn → Mèo Trưởng Thành*; *Cún Con → Cún Nhỡ → Cún Trưởng Thành*; *Chim Non → Chim Chuyền → Chim Trưởng Thành*) với **kích thước lớn dần thật sự trên bản đồ** (`0.74× → 0.92× → 1.12×`) và đồng bộ Realtime!' },
         { tag: 'ĐẶT TÊN PET', text: '🏷️ Ngay sau khi nhận nuôi Pet mới, game tự mở hộp thoại **Đặt Tên Cho Bé Pet** (kèm tên gợi ý đáng yêu *Mochi, Bơ, Nấm, Kem...*), hiện bảng tên ngay trên đầu bé trên bản đồ & Nhà Pet (đổi tên lại bất kỳ lúc nào)!' },
