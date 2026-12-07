@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.26.1';
+  const APP_VERSION = '0.27.0';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.27.0',
+      date: '08/12/2026',
+      title: '⛽ Hệ Thống Xăng Xe & Trạm Xăng 24/7 • 🔧 Tiệm Độ Tốc Độ, Đổi 8 Màu Sơn & Bảo Dưỡng Rửa Xe (`Zone 79`) • 💩 Hiệu Ứng Xe Bẩn Cũ Dần • 🚘 Gara Gọn Chỉ Gồm Slot/Quản Lý Xe + Mua Mở Rộng Tới 12 Slot!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'XĂNG & TRẠM XĂNG', text: '⛽ Xe máy, mô tô & ô tô nay có **bình xăng thực tế (0–100%)** hiển thị trực tiếp trên thanh HUD góc dưới trái! Khi hết xăng xe chạy rất chậm — ghé **⛽ Trạm Xăng SGU 24/7** (*Nhân Viên Nam*) ở Đại Lộ Nam TP SGU đổ đầy xăng (4–20 Xu) hoặc mua **🛢️ Bình Xăng Dự Phòng (25 Xu)**!' },
+        { tag: 'TIỆM ĐỘ & SƠN XE', text: '🔧 Khai trương **Tiệm Độ Xe, Sơn Xe & Bảo Dưỡng SGU (`Zone 79`, đi vào bên trong được!)** tại Đại Lộ Tây-Giữa TP SGU (*Thợ Độ Xe Khôi*): **🎨 Đổi 8 màu sơn xe (`45 Xu`)**, **⚡ Độ Động Cơ 3 Cấp (`90 / 180 / 320 Xu`, +10%→+30% tốc độ + tia lửa ống xả & đèn gầm Neon)** và **🧼 Rửa & Bảo Dưỡng Xe (`25 Xu`, +10 XP)**!' },
+        { tag: 'XE BẨN CŨ DẦN', text: '💩 Xe chạy lâu ngày (nhất là trời mưa) sẽ **dính bùn đất, ố màu cũ dần & xì khói** trực tiếp trên sprite xe ngoài đường — mang qua **🔧 Tiệm Bảo Dưỡng SGU** rửa bóng loáng như mới!' },
+        { tag: 'MỞ RỘNG SLOT GARA', text: '🚘 Tinh gọn **Gara Xe Nhà Tôi (`Zone 80`)** chỉ gồm **bục đậu xe & Quầy Quản Lý Xe** (bỏ rửa xe/cầu nâng trong gara nhà) + mở bán **➕ Mở Rộng Thêm Slot Gara (`120 Xu/slot`, tối đa 12 slot)** tại Sàn BĐS & Quầy Quản Lý Gara!' }
+      ]
+    },
     {
       version: '0.26.1',
       date: '08/12/2026',
       title: '🪜 Cầu Thang 2×2 Bước Lên Làm Mờ Chuyển Tầng • 🎢🛗 Bật/Tắt Thang Cuốn & Thang Máy Thay Cầu Thang Trong Decor • 🌿 Fix Ban Công Nhìn Rõ Bạn Bè Dưới Sân • 🏔️ Cáp Treo 1P Thêm Rừng Thông, Làng Tuyết & Thung Lũng Đẹp!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'CẦU THANG & DECOR', text: '🪜 Nâng cấp cầu thang thành **dãy bậc 2×2 có tay vịn** — bước lên/xuống có **hiệu ứng làm mờ tầng hiện tại → chuyển mượt sang tầng kế tiếp**! Khi mua **🎢 Thang Cuốn** hoặc **🛗 Thang Máy**, chúng **thay thế trực tiếp vị trí cầu thang bộ** và bật/tắt ngay trong thanh **🪑 Decor** (không chiếm slot đặt đồ rời)!' },
         { tag: 'BAN CÔNG 2 CHIỀU', text: '🌿 Sửa lỗi đứng trên Ban Công không thấy người chơi phía dưới: mở rộng thêm **4 hàng sân vườn nhìn thẳng xuống dưới lan can** + tối ưu góc camera **Ban Công 1P** giúp thấy rõ bạn bè đang đi dạo, bảng tên & bong bóng chat dưới sân!' },

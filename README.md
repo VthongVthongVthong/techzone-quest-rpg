@@ -2,7 +2,7 @@
 
 > **Chơi Online ngay:** https://vthongvthongvthong.github.io/techzone-quest-rpg/  
 > **App Windows Portable (8 KB, tự cập nhật):** Tải `TechZoneQuest.exe` ngay trong mục `⚙️ Cài Đặt` của game!  
-> **Phiên bản hiện tại:** `v0.26.1`
+> **Phiên bản hiện tại:** `v0.27.0`
 
 **TechZone Quest** là tựa game **16-bit Pixel RPG & Social Life-Sim** (lấy cảm hứng từ Pokémon Black 2 / White 2 & Stardew Valley) được xây dựng cho nhóm **4 thành viên đồ án SGU TechZone HRM** vừa ôn luyện thực chiến trước buổi **Bảo vệ Tuần 15** (ngồi hàng ngang 1 laptop/người, DB Local, chuẩn 3NF, Main–Subform, tìm kiếm AND/OR, thống kê Quý/Tháng/Năm & gõ code tay), vừa mở rộng thành một thế giới giải trí trực tuyến nhiều người chơi với **Thành Phố SGU, Công Viên SGU Land, Nhà Của Tôi (Biệt Thự & Nông Trại) và Đỉnh Tuyết SGU**.
 
@@ -20,7 +20,7 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
 
 ---
 
-## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.26.1`)
+## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.27.0`)
 
 ### 🗺️ 1. Thế Giới Pixel 16-Bit Liên Kết & Bản Đồ Lục Địa
 - **Hệ thống bản đồ mở rộng đa vùng:** Phòng KTX (`Zone 0`), 6 Zone học tập (`Zone 1–6`), Phòng Thi Thử (`Zone 99`), **Thành Phố SGU 64×40 (`Zone 89`)**, **5 Không Gian Nội Thất Cửa Hàng TP SGU (`Zone 81–85`)**, **Khu Vườn & Trong Nhà Riêng (`Zone 90–91`)**, **Công Viên SGU Land (`Zone 95` + Rạp Phim `92`, Bar Club `93`, Nhà Ma `94`)**, **SGU Cà Phê Phố (`Zone 88`)**, **Phòng Tập Gym SGU (`Zone 87`)**, **Đỉnh Tuyết SGU (`Zone 86`)**, và 3 shop nội thất (**Pet Shop `98`, Tiệm Hào Quang `97`, Tiệm Phương Tiện `96`**).
@@ -61,7 +61,11 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
   - **Nội thất cho Pet trong nhà** tại Siêu Thị Nội Thất: **🪵 Cây Leo Mèo Cat Tree 3 Tầng (`115 Xu`)**, **🧺 Ổ Nệm Tròn (`65 Xu`)** & **🥣 Khay Ăn Sữa (`50 Xu`)** — cùng **Nhà Cho Pet ngoài vườn** (trống khi chưa mua Pet, cho Pet nghỉ ở nhà hoặc đi theo chủ).
 - **🌱 6 Loại Nông Sản & 🌳 4 Loại Cây Lớn Trồng Ở BẤT KỲ Ô CỎ NÀO Trong Vườn:** Mua đa dạng hạt giống tại **Sạp Nông Sản Cô Ba** (*🌾 Lúa Vàng, 🌽 Bắp Ngọt, 🌻 Hướng Dương, 🍓 Dâu Tây, 🍉 Dưa Hấu, 🎃 Bí Ngô*) và **4 hạt giống Cây Lớn** (*🍎 Táo Đỏ, 🥭 Xoài Cát, 🌸 Anh Đào Cổ Thụ, ✨ Cây Hoàng Kim*) trồng tự do ở bất kỳ đâu trong khu vườn — lớn thành cây tán rộng, có **UI Cây Lớn** để tưới nước x2 tốc độ & thu hoạch trái lặp lại mãi mãi!
 - **🎨 Đồng Bộ UI 16-Bit Pixel Toàn Bộ Cửa Hàng:** Toàn bộ menu **🏎️ Showroom Xe SGU**, **✨ Tiệm Hào Quang**, **🐾 Pet Shop**, **🪑 Siêu Thị Nội Thất** và **🏛️ Sàn Bất Động Sản** đều dùng chung phong cách 16-bit Pixel RPG sắc nét.
-- **🚘 Xưởng Gara Xe Đi Vào Bên Trong (`Zone 80`, `18×12` / `22×14` VIP) & 🏎️ Showroom Xe SGU (`Zone 96`, `22×14`):** Xây **Gara Gia Đình (3 xe)** hoặc **Siêu Gara Showroom VIP (6 xe)** tại Sàn Bất Động Sản và **đi thẳng cửa vào bên trong Gara** để ngắm xe đậu trên bục phát sáng, nổ máy lái ngay, dùng **🧰 Tủ Đồ Nghề**, **🔧 Cầu Nâng Bảo Dưỡng (+6 XP)** và **🚿 Khu Rửa Xe (+10 XP)**!
+- **⛽ Hệ Thống Xăng, Hiệu Ứng Xe Bẩn Cũ Dần, Trạm Xăng 24/7 & 🔧 Tiệm Độ Xe / Sơn Xe / Bảo Dưỡng (`Zone 79`):**
+  - Xe gắn máy, mô tô & ô tô tiêu hao **⛽ xăng (0–100%)** và **bẩn/cũ dần** (hiện vết bùn, màu ố & khói xe thật trên bản đồ), hiển thị thanh đồng hồ xe trực tiếp góc dưới màn hình.
+  - **⛽ Trạm Xăng SGU 24/7** (*Đại Lộ Nam TP SGU*): đổ đầy xăng (4–20 Xu) & mua **🛢️ Bình Xăng Dự Phòng (25 Xu)** dùng mọi nơi.
+  - **🔧 Tiệm Độ Xe, Sơn Xe & Bảo Dưỡng SGU (`Zone 79`, `18×12` đi vào bên trong được):** đổi **8 màu sơn xe (`45 Xu`)**, **độ động cơ 3 cấp (`+10% / +20% / +30%` tốc độ + lửa ống xả & gầm đèn Neon)**, và **rửa sạch bảo dưỡng xe (`25 Xu`, `+10 XP`)**.
+- **🚘 Xưởng Gara Xe Riêng (`Zone 80` — Slot & Quản Lý Xe + Mở Rộng Tới 12 Slot):** Tinh gọn chỉ gồm **các bục đậu xe phát sáng & Quầy Quản Lý Xe**, đồng thời cho **mua mở rộng thêm slot đậu xe (`120 Xu/slot`, tối đa 12 slot)** ngay trong Gara hoặc tại Sàn Bất Động Sản!
 - **🚜 Di Chuyển Toàn Bộ Ruộng Lúa `7×7` & 🌿 Mở Rộng Sân Vườn 4 Hướng (`⬆️ Bắc / ⬇️ Nam / ⬅️ Tây / ➡️ Đông`):** Dùng nút **`🚜 Dời Ruộng`** ngay trên thanh dock Khu Vườn để di chuyển cả khu ruộng lúa sang bãi cỏ trống bất kỳ (giữ nguyên 100% cây đang trồng & nước tưới); mở rộng sân vườn từ `24×18` lên tối đa **`40×34` ô**.
 - **🎮 Phòng Game Thuần Giải Trí & 🛝🎡⛱️ Ngoại Thất Sân Vườn Chơi Được Thật:** Góc Gaming RGB & Phòng Game chỉ chuyên **chơi game giải trí 16-bit** (*Chém Trái Cây, Flappy Hero, Bắn Bóng Bay, Ném Bóng Rổ, Audition* + đổi màu LED RGB, không có mục code đồ án). Siêu Thị Ngoại Thất mở bán thêm **🛝 Cầu Trượt Sân Vườn (`120 Xu`)** (có hoạt ảnh nhân vật trượt cầu trượt!), **🎡 Đu Quay / Xích Đu (`145 Xu`)** (đu nhẹ / đu mạnh / xoay vòng) và **⛱️ Dù Che Nắng Sân Vườn (`75 Xu`)** (gấp/mở dù, đổi 4 màu tán dù & nằm nghỉ mát)!
 
@@ -106,10 +110,11 @@ Các nguyên tắc cốt lõi áp dụng bắt buộc cho mọi bản cập nh�
 
 ---
 
-## 📜 Nhật Ký Cập Nhật Gần Đây (`v0.17.2` → `v0.26.1`)
+## 📜 Nhật Ký Cập Nhật Gần Đây (`v0.17.2` → `v0.27.0`)
 
 | Phiên bản | Nội dung cập nhật chính |
 | :--- | :--- |
+| **`v0.27.0`** | **⛽ Hệ thống Xăng xe (0–100%), HUD đồng hồ xăng/độ sạch & Trạm Xăng SGU 24/7** (đổ xăng + mua Bình Xăng Dự Phòng); **💩 Hiệu ứng xe bẩn & cũ dần trực tiếp trên bản đồ** theo quãng đường & thời tiết; **🔧 Khai trương Tiệm Độ Xe, Sơn Xe & Bảo Dưỡng SGU (`Zone 79`, đi vào bên trong được)** đổi **8 màu sơn (`45 Xu`)**, **độ tốc độ 3 cấp (+10%→+30% + tia lửa & đèn gầm Neon)** và **rửa/bảo dưỡng (`25 Xu`)**; **🚘 Tinh gọn Gara Xe Nhà Tôi (`Zone 80`) chỉ gồm Slot xe & Quản Lý Xe + mở bán Mở Rộng Thêm Slot Gara (`120 Xu/slot`, tối đa 12 slot)**! |
 | **`v0.26.1`** | **🪜 Cầu thang bộ 2×2 có tay vịn bước lên/xuống kèm hiệu ứng làm mờ chuyển tầng mượt**; **🎢🛗 Mua Thang Cuốn / Thang Máy sẽ thay thế trực tiếp cầu thang bộ & bật/tắt ngay trong thanh `🪑 Decor`** (không chiếm slot đặt đồ rời); **🪟 Ẩn các nút chỉnh Sáng/Chiều/Đêm/Mưa thủ công** khi ngắm Cửa Sổ 1P (luôn đồng bộ giờ & thời tiết thật); **🌿 Fix đứng trên Ban Công (cả 2D lẫn 1P) nhìn thấy rõ bạn bè đang đi dạo bên dưới sân vườn**; **🏔️🚡 Làm đẹp cảnh quan Cáp Treo 1P** với 3 lớp núi tuyết, Làng Trượt Tuyết sáng đèn, rừng thông, mây thung lũng, sông băng, trụ tháp 3D & Ga Thung Lũng! |
 | **`v0.26.0`** | **🐱 Pet Trưởng Thành 3 Giai Đoạn** (*Bé Con → Hơi Lớn → Trưởng Thành* cho Mèo, Cún & Chim — kích thước lớn dần thật sự + đồng bộ Realtime); **🏷️ Hỏi Đặt Tên Pet ngay sau khi mua** (hiển thị tên trên đầu Pet & đổi tên tự do); **🎀🧶 Mua Quần Áo (5 món đeo trực tiếp lên sprite Pet) & Đồ Chơi / Banh Mèo (4 món)** + **Click trực tiếp vào Pet mở Khu Chơi 16-Bit ném banh, vuốt ve & cho ăn tăng XP**; **🪵🧺🥣 Thêm nội thất Cat Tree 3 tầng (`115 Xu`), Ổ Nệm Tròn (`65 Xu`) & Khay Ăn Cho Pet (`50 Xu`)**! |
 | **`v0.25.0`** | **🎨 Đồng bộ giao diện 16-bit Pixel RPG** cho toàn bộ menu **Showroom Xe**, **Tiệm Hào Quang** và **Pet Shop**; **🚘 Cho phép đi vào bên trong Xưởng Gara Xe (`Zone 80` — `18×12` / `22×14` VIP)** trưng bày xe trên bục sáng, nổ máy lái ngay, cầu nâng bảo dưỡng & khu rửa xe; **🚜 Di chuyển cả Ruộng Lúa `7×7`** sang bãi cỏ trống bất kỳ (giữ nguyên 100% cây trồng); **🎮 Bỏ mục xem/ngồi code trong Phòng Game** thay bằng chơi game giải trí 16-bit; **🛝🎡⛱️ Thêm ngoại thất chơi được thật: Cầu Trượt Sân Vườn (`120 Xu`), Đu Quay Xích Đu (`145 Xu`) và Dù Che Nắng 4 màu (`75 Xu`)**! |

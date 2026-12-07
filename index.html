@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.26.1-mxdkx6a9" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.26.1-mxdkx6a9" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.26.1-mxdkx6a9" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.26.1-mxdkx6a9" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.26.1-mxdkx6a9" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.26.1-mxdkx6a9" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.26.1-mxdkx6a9" />
+  <link rel="manifest" href="./manifest.json?v=0.27.0-mxdl95uc" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.27.0-mxdl95uc" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.27.0-mxdl95uc" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.27.0-mxdl95uc" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.27.0-mxdl95uc" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.27.0-mxdl95uc" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.27.0-mxdl95uc" />
   <script>
-    window.APP_BUILD_ID = "0.26.1-mxdkx6a9";
+    window.APP_BUILD_ID = "0.27.0-mxdl95uc";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4772,17 +4772,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.26.1-mxdkx6a9 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.27.0-mxdl95uc so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.26.1-mxdkx6a9"></script>
-<script src="./courses_data.js?v=0.26.1-mxdkx6a9"></script>
-<script src="./exam_bank.js?v=0.26.1-mxdkx6a9"></script>
-<script src="./member_db_guides.js?v=0.26.1-mxdkx6a9"></script>
-<script src="./code_previews.js?v=0.26.1-mxdkx6a9"></script>
-<script src="./changelog_data.js?v=0.26.1-mxdkx6a9"></script>
-<script src="./world_map_ui.js?v=0.26.1-mxdkx6a9"></script>
-<script src="./locate_files.js?v=0.26.1-mxdkx6a9"></script>
-<script src="./cloze_bank.js?v=0.26.1-mxdkx6a9"></script>
+<script src="./config.js?v=0.27.0-mxdl95uc"></script>
+<script src="./courses_data.js?v=0.27.0-mxdl95uc"></script>
+<script src="./exam_bank.js?v=0.27.0-mxdl95uc"></script>
+<script src="./member_db_guides.js?v=0.27.0-mxdl95uc"></script>
+<script src="./code_previews.js?v=0.27.0-mxdl95uc"></script>
+<script src="./changelog_data.js?v=0.27.0-mxdl95uc"></script>
+<script src="./world_map_ui.js?v=0.27.0-mxdl95uc"></script>
+<script src="./locate_files.js?v=0.27.0-mxdl95uc"></script>
+<script src="./cloze_bank.js?v=0.27.0-mxdl95uc"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -8324,6 +8324,9 @@ function buildClassroomTiles() {
 
 // --- 2F. Multi-Tile Hand-Crafted Pixel Buildings (Houses, SGU Lab, Boba Shop, Exam Hall, Gym Arch) ---
 function drawStructure(ctx, st, sx, sy, tick, bossReady) {
+  if ((st.kind === 'city_gas_station' || st.kind === 'city_auto_shop') && typeof drawCityAutoServiceStructure === 'function') {
+    if (drawCityAutoServiceStructure(ctx, st, sx, sy, tick)) return;
+  }
   const S = 32; // tile size
   const O = '#17152e';
   if (st.kind === 'house_home') {
@@ -12932,6 +12935,7 @@ function updateHUD() {
   else if (z.isHomeGarden) { epIcon = 'home'; epTxt = (typeof isViewingOwnHome === 'function' && !isViewingOwnHome()) ? `Thăm: ${getActiveHomeOwnerName()}` : 'Vườn Nhà Tôi'; }
   else if (z.isHomeInterior) { epIcon = 'home'; epTxt = (typeof isViewingOwnHome === 'function' && !isViewingOwnHome()) ? `Nhà: ${getActiveHomeOwnerName()}` : 'Trong Nhà Tôi'; }
   else if (z.isHomeGarageRoom) { epIcon = 'car'; epTxt = (typeof isViewingOwnHome === 'function' && !isViewingOwnHome()) ? `Gara: ${getActiveHomeOwnerName()}` : 'Xưởng Gara Xe'; }
+  else if (z.isAutoShopRoom) { epIcon = 'car'; epTxt = 'Tiệm Độ Xe SGU'; }
   else if (z.isCafeRoom) { epIcon = 'shop'; epTxt = 'SGU Cà Phê'; }
   else if (z.isGymRoom) { epIcon = 'bolt'; epTxt = 'Phòng Gym SGU'; }
   else if (z.isFurnShopRoom) { epIcon = 'shop'; epTxt = 'Siêu Thị Nội Thất'; }
@@ -13047,8 +13051,14 @@ function updateHUD() {
   } else if (z.isHomeGarageRoom) {
     ql.innerHTML = `
       ${storyBox}
-      <div>🚘 Bạn đang ở bên trong <strong>${esc(z.name)}</strong> — chạm vào <strong>xe đang trưng bày</strong> để nổ máy lái ngay, <strong>🧰 Tủ Đồ Nghề</strong> để sắp xếp xe, <strong>🔧 Cầu Nâng</strong> bảo dưỡng hoặc <strong>🚿 Khu Rửa Xe</strong> (+XP)!</div>
+      <div>🚘 Bạn đang ở bên trong <strong>${esc(z.name)}</strong> — chạm vào <strong>xe đang trưng bày</strong> để nổ máy lái ngay, hoặc <strong>🧰 Quầy Quản Lý Xe</strong> để sắp xếp &amp; mua mở rộng thêm slot đậu xe!</div>
       <div>🚪 Bước xuống <strong>Thảm VƯỜN</strong> phía dưới để quay lại <strong>🏡 Khu Vườn Nhà Tôi</strong>.</div>
+    `;
+  } else if (z.isAutoShopRoom) {
+    ql.innerHTML = `
+      ${storyBox}
+      <div>🔧 Bạn đang ở trong <strong>Tiệm Độ Xe, Sơn Xe &amp; Bảo Dưỡng SGU</strong> — chạm vào <strong>🎨 Buồng Sơn</strong>, <strong>⚡ Bàn Độ Động Cơ</strong>, <strong>🧼 Khu Rửa Xe</strong> hoặc nói chuyện với <strong>Thợ Độ Xe Khôi</strong>!</div>
+      <div>🚪 Bước xuống <strong>Thảm PHỐ</strong> phía dưới để ra lại <strong>🏙️ Thành Phố SGU</strong>.</div>
     `;
   } else if (z.isFurnShopRoom || z.isToolShopRoom || z.isEstateOfficeRoom || z.isLandOfficeRoom || z.isFishingShopRoom) {
     ql.innerHTML = `
@@ -13116,8 +13126,8 @@ function updateHUD() {
     b.className = 'zj-btn' + (zn.id === save.zoneId ? ' active' : '');
     const locked = isNoBranchMode() ? false : (zn.isPetShopRoom ? (save.unlockedZone < 2) : (zn.isAuraShopRoom ? (save.unlockedZone < 3) : (zn.isMountShopRoom ? (save.unlockedZone < 4) : (!zn.isIndoor && !zn.isParkZone && !zn.isCityZone && !zn.isHomeGarden && !zn.isSnowZone && zn.id > save.unlockedZone))));
     b.disabled = locked;
-    b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isPetShopRoom ? (locked ? '🔒 🐾 Pet Shop (Z2)' : '🐾 Pet Shop (Z2)') : (zn.isAuraShopRoom ? (locked ? '🔒 ✨ Hào Quang (Z3)' : '✨ Hào Quang (Z3)') : (zn.isMountShopRoom ? (locked ? '🔒 🛹 Tiệm Xe (Z4)' : '🛹 Tiệm Xe (Z4)') : (zn.isParkZone ? '🎡 Công Viên SGU Land' : (zn.isCityZone ? '🏙️ Thành Phố SGU' : (zn.isSnowZone ? '❄️ Đỉnh Tuyết SGU' : (zn.isHomeGarden ? '🏡 Vườn Nhà Tôi' : (zn.isHomeInterior ? '🛋️ Trong Nhà Tôi' : (zn.isHomeGarageRoom ? '🚘 Xưởng Gara Xe' : (zn.isFurnShopRoom ? '🪑 Siêu Thị Nội Thất' : (zn.isToolShopRoom ? '⚒️ Lò Rèn Công Cụ' : (zn.isEstateOfficeRoom ? '🏛️ Sàn Bất Động Sản' : (zn.isLandOfficeRoom ? '🗺️ Sở Địa Chính' : (zn.isFishingShopRoom ? '🎣 Tiệm Câu Cá' : (zn.isCafeRoom ? '☕ SGU Cà Phê' : (zn.isGymRoom ? '🏋️ Phòng Gym SGU' : (zn.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (zn.isDiscoClubRoom ? '🪩 SGU Bar Club' : (zn.isCinemaRoom ? '🎬 SGU Cinema' : (zn.isIndoor ? '🏠 Phòng KTX' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' ')))))))))))))))))))));
-    b.addEventListener('click', () => { if (zn.id === 80 || zn.id === 90 || zn.id === 91) window.visitingHome = null; closeModal('modal-questmap'); warpToZone(zn.id, zn.spawn.x, zn.spawn.y, (zn.isClassroom || zn.isPetShopRoom || zn.isAuraShopRoom || zn.isMountShopRoom || zn.isParkZone || zn.isCityZone || zn.isSnowZone || zn.isHomeGarden || zn.isHomeInterior || zn.isHomeGarageRoom || zn.isFurnShopRoom || zn.isToolShopRoom || zn.isEstateOfficeRoom || zn.isLandOfficeRoom || zn.isFishingShopRoom || zn.isCafeRoom || zn.isGymRoom || zn.isHauntedRoom || zn.isDiscoClubRoom || zn.isCinemaRoom) ? 'up' : (zn.isIndoor ? 'down' : 'right')); });
+    b.textContent = zn.isClassroom ? '🏫 Phòng Thi Thử' : (zn.isPetShopRoom ? (locked ? '🔒 🐾 Pet Shop (Z2)' : '🐾 Pet Shop (Z2)') : (zn.isAuraShopRoom ? (locked ? '🔒 ✨ Hào Quang (Z3)' : '✨ Hào Quang (Z3)') : (zn.isMountShopRoom ? (locked ? '🔒 🛹 Tiệm Xe (Z4)' : '🛹 Tiệm Xe (Z4)') : (zn.isParkZone ? '🎡 Công Viên SGU Land' : (zn.isCityZone ? '🏙️ Thành Phố SGU' : (zn.isSnowZone ? '❄️ Đỉnh Tuyết SGU' : (zn.isHomeGarden ? '🏡 Vườn Nhà Tôi' : (zn.isHomeInterior ? '🛋️ Trong Nhà Tôi' : (zn.isHomeGarageRoom ? '🚘 Xưởng Gara Xe' : (zn.isAutoShopRoom ? '🔧 Tiệm Độ Xe SGU' : (zn.isFurnShopRoom ? '🪑 Siêu Thị Nội Thất' : (zn.isToolShopRoom ? '⚒️ Lò Rèn Công Cụ' : (zn.isEstateOfficeRoom ? '🏛️ Sàn Bất Động Sản' : (zn.isLandOfficeRoom ? '🗺️ Sở Địa Chính' : (zn.isFishingShopRoom ? '🎣 Tiệm Câu Cá' : (zn.isCafeRoom ? '☕ SGU Cà Phê' : (zn.isGymRoom ? '🏋️ Phòng Gym SGU' : (zn.isHauntedRoom ? '👻 Nhà Ma 16-Bit' : (zn.isDiscoClubRoom ? '🪩 SGU Bar Club' : (zn.isCinemaRoom ? '🎬 SGU Cinema' : (zn.isIndoor ? '🏠 Phòng KTX' : (locked ? '🔒 ' : `${zn.id}. `) + zn.name.split(' ').slice(0, 3).join(' '))))))))))))))))))))));
+    b.addEventListener('click', () => { if (zn.id === 80 || zn.id === 90 || zn.id === 91) window.visitingHome = null; closeModal('modal-questmap'); warpToZone(zn.id, zn.spawn.x, zn.spawn.y, (zn.isClassroom || zn.isPetShopRoom || zn.isAuraShopRoom || zn.isMountShopRoom || zn.isParkZone || zn.isCityZone || zn.isSnowZone || zn.isHomeGarden || zn.isHomeInterior || zn.isHomeGarageRoom || zn.isAutoShopRoom || zn.isFurnShopRoom || zn.isToolShopRoom || zn.isEstateOfficeRoom || zn.isLandOfficeRoom || zn.isFishingShopRoom || zn.isCafeRoom || zn.isGymRoom || zn.isHauntedRoom || zn.isDiscoClubRoom || zn.isCinemaRoom) ? 'up' : (zn.isIndoor ? 'down' : 'right')); });
     zjl.appendChild(b);
   });
 
@@ -13240,7 +13250,7 @@ function spawnStepParticles(wx, wy, terrain, theme) {
   }
 }
 
-const FREE_ROAM_ALLOWED_ZONES = new Set([80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
+const FREE_ROAM_ALLOWED_ZONES = new Set([79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98]);
 
 function warpToZone(zoneId, tx, ty, dir = 'down', playDoorSfx = true, warpMeta = null) {
   // Smart return when exiting Pet/Aura/Mount shop that was entered from SGU City (or in Free-Roam mode!)
@@ -13439,7 +13449,7 @@ function isSolid(x, y) {
   else if (z.isHomeInterior) { if (['W', 'V', 'N', ' ', 'b', 'u', 's', 'k', 'g'].includes(ch)) return true; if (typeof isHomeFurnitureSolidAt === 'function' && isHomeFurnitureSolidAt(z, x, y)) return true; }
   else if (z.isCafeRoom) { if (['W', 'V', 'M', 'B', 'T', 'P', 'J'].includes(ch)) return true; }
   else if (z.isGymRoom) { if (['W', 'M', 'D', 'G', 'L', 'K', 'P', 'T'].includes(ch)) return true; if (ch === 'R' && !(y === rows - 2 && (x === 9 || x === 10))) return true; }
-  else if (z.isHomeGarageRoom) { if (!['.', 'R', 'E'].includes(ch)) return true; }
+  else if (z.isHomeGarageRoom || z.isAutoShopRoom) { if (!['.', 'R', 'E'].includes(ch)) return true; }
   else if (z.isFurnShopRoom || z.isToolShopRoom || z.isEstateOfficeRoom || z.isLandOfficeRoom || z.isFishingShopRoom) { if (!['.', 'R', 'E'].includes(ch)) return true; }
   else if (z.isIndoor) { if (['W', 'I', 'B', 'K', 'S', 'V', 'P'].includes(ch)) return true; }
   else {
@@ -13491,6 +13501,7 @@ function startStep(dir) {
     save.px = nx; save.py = ny;
     spawnStepParticles(nx * TILE, ny * TILE, inWater ? 'water' : inTall, z.theme);
     if (inWater) SFX.splash(); else if (inTall) SFX.rustle(); else SFX.step();
+    if (!z.isIndoor && !inWater && save.activeMount && typeof tickVehicleStepUsage === 'function') tickVehicleStepUsage(z);
     broadcastMyState();
   }
 }
@@ -13617,6 +13628,10 @@ function interactIndoorTile(ch) {
   }
   if (z.isHomeGarageRoom) {
     if (typeof interactHomeGarageTile === 'function') return interactHomeGarageTile(ch);
+    return false;
+  }
+  if (z.isAutoShopRoom) {
+    if (typeof interactAutoShopTile === 'function') return interactAutoShopTile(ch);
     return false;
   }
   if (z.isFurnShopRoom || z.isToolShopRoom || z.isEstateOfficeRoom || z.isLandOfficeRoom || z.isFishingShopRoom) {
@@ -13750,7 +13765,7 @@ function interactFront() {
       }
       const petHouseSt = z.structures.find(st => st.kind === 'pet_house' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (petHouseSt && typeof interactHomePetHouse === 'function') { interactHomePetHouse(); return; }
-      const cityShopSt = z.structures.find(st => ['city_furniture_shop', 'city_market_stall', 'city_tool_shop', 'city_estate_office', 'city_land_office', 'city_fishing_shop', 'city_cafe', 'city_gym'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
+      const cityShopSt = z.structures.find(st => ['city_furniture_shop', 'city_market_stall', 'city_tool_shop', 'city_estate_office', 'city_land_office', 'city_fishing_shop', 'city_gas_station', 'city_auto_shop', 'city_cafe', 'city_gym'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (cityShopSt) {
         if (cityShopSt.kind === 'city_furniture_shop') warpToZone(85, 11, 13, 'up');
         else if (cityShopSt.kind === 'city_market_stall' && typeof openCityMarketStall === 'function') openCityMarketStall();
@@ -13758,6 +13773,8 @@ function interactFront() {
         else if (cityShopSt.kind === 'city_estate_office') warpToZone(83, 9, 11, 'up');
         else if (cityShopSt.kind === 'city_land_office') warpToZone(82, 8, 9, 'up');
         else if (cityShopSt.kind === 'city_fishing_shop') warpToZone(81, 8, 9, 'up');
+        else if (cityShopSt.kind === 'city_gas_station' && typeof openGasStationModal === 'function') openGasStationModal();
+        else if (cityShopSt.kind === 'city_auto_shop') warpToZone(79, 8, 9, 'up');
         else if (cityShopSt.kind === 'city_cafe') warpToZone(88, 7, 9, 'up');
         else if (cityShopSt.kind === 'city_gym') warpToZone(87, 9, 10, 'up');
         return;
@@ -13990,7 +14007,7 @@ cv.addEventListener('click', e => {
   }
 
   // Detect clicking on SGU City Shops, Estate/Land Offices, City Gates, Snow Peak Attractions, Cafe, Gym, or Personal Cottage/Pet House/Garage!
-  const CITY_CLICK_KINDS = ['city_gate', 'city_home_gate', 'snow_gate', 'snow_ski_lodge', 'snow_cable_car', 'snow_flappy_tower', 'snow_skate_booth', 'snowman', 'city_furniture_shop', 'city_market_stall', 'city_tool_shop', 'city_estate_office', 'city_land_office', 'city_fishing_shop', 'city_cafe', 'city_gym', 'my_home_house', 'pet_house', 'home_garage'];
+  const CITY_CLICK_KINDS = ['city_gate', 'city_home_gate', 'snow_gate', 'snow_ski_lodge', 'snow_cable_car', 'snow_flappy_tower', 'snow_skate_booth', 'snowman', 'city_furniture_shop', 'city_market_stall', 'city_tool_shop', 'city_estate_office', 'city_land_office', 'city_fishing_shop', 'city_gas_station', 'city_auto_shop', 'city_cafe', 'city_gym', 'my_home_house', 'pet_house', 'home_garage'];
   const hitCitySt = z.structures && z.structures.find(st => CITY_CLICK_KINDS.includes(st.kind) && gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
   if (hitCitySt) {
     const tx = hitCitySt.doorX ?? (hitCitySt.x + Math.floor(hitCitySt.w / 2));
@@ -14025,11 +14042,13 @@ cv.addEventListener('click', e => {
       else if (hitCitySt.kind === 'city_estate_office') warpToZone(83, 9, 11, 'up');
       else if (hitCitySt.kind === 'city_land_office') warpToZone(82, 8, 9, 'up');
       else if (hitCitySt.kind === 'city_fishing_shop') warpToZone(81, 8, 9, 'up');
+      else if (hitCitySt.kind === 'city_gas_station' && typeof openGasStationModal === 'function') openGasStationModal();
+      else if (hitCitySt.kind === 'city_auto_shop') warpToZone(79, 8, 9, 'up');
       else if (hitCitySt.kind === 'city_cafe') warpToZone(88, 7, 9, 'up');
       else if (hitCitySt.kind === 'city_gym') warpToZone(87, 9, 10, 'up');
     };
     addClickRipple(tx, ty, '#38bdf8');
-    const adjOnly = ['city_cafe', 'snowman', 'snow_ski_lodge', 'snow_cable_car', 'snow_flappy_tower', 'snow_skate_booth', 'snow_gate', 'pet_house', 'home_garage', 'city_estate_office', 'city_land_office', 'city_fishing_shop'].includes(hitCitySt.kind);
+    const adjOnly = ['city_cafe', 'snowman', 'snow_ski_lodge', 'snow_cable_car', 'snow_flappy_tower', 'snow_skate_booth', 'snow_gate', 'pet_house', 'home_garage', 'city_estate_office', 'city_land_office', 'city_fishing_shop', 'city_gas_station', 'city_auto_shop'].includes(hitCitySt.kind);
     const cPath = findBfsPath(save.px, save.py, tx, ty, adjOnly);
     if (cPath === null || cPath.length === 0) { clearAutoPath(); runCityAct(); return; }
     SFX.step(); autoPath = { steps: cPath, goal: { x: tx, y: ty }, color: '#38bdf8', onArrive: runCityAct };
@@ -14160,7 +14179,7 @@ cv.addEventListener('click', e => {
     acceptAdj = true; col = '#f97316';
     const ch = z.map[gy][gx];
     onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
-  } else if (z.isHomeGarageRoom && !['.', 'W', 'R', 'E'].includes(z.map[gy][gx])) {
+  } else if ((z.isHomeGarageRoom || z.isAutoShopRoom) && !['.', 'W', 'R', 'E'].includes(z.map[gy][gx])) {
     acceptAdj = true; col = '#38bdf8';
     const ch = z.map[gy][gx];
     onArrive = () => { faceTarget(gx, gy); interactIndoorTile(ch); };
@@ -14373,6 +14392,8 @@ function openCityShopByKind(kind) {
   if (kind === 'estate' && typeof openCityEstateOffice === 'function') { openCityEstateOffice('house'); return true; }
   if (kind === 'land' && typeof openCityLandOffice === 'function') { openCityLandOffice(); return true; }
   if (kind === 'fishing' && typeof openCityFishingShop === 'function') { openCityFishingShop('rods'); return true; }
+  if (kind === 'gas_station' && typeof openGasStationModal === 'function') { openGasStationModal(); return true; }
+  if (kind === 'auto_shop' && typeof openAutoTuneShopModal === 'function') { openAutoTuneShopModal('paint'); return true; }
   return false;
 }
 
@@ -14615,6 +14636,7 @@ function drawWorld(dt60 = 1) {
   const cableCarPos = (z.isSnowZone && typeof tickSnowCableCarRide === 'function') ? tickSnowCableCarRide(dt60, tick) : null;
   if (z.isParkZone && typeof updateFreeVehicleControlsUi === 'function') updateFreeVehicleControlsUi();
   if (typeof updateSnowActivityControlsUi === 'function') updateSnowActivityControlsUi();
+  if (typeof updateVehicleHudGauge === 'function') updateVehicleHudGauge();
   const activeRideOrVeh = ridePos || freeSwanPos || freeBumperPos || freeIcePos || cableCarPos;
   const hideHeroEntity = Boolean(ridePos || freeSwanPos || freeBumperPos || cableCarPos);
   if (activeRideOrVeh) {
@@ -14664,6 +14686,8 @@ function drawWorld(dt60 = 1) {
     if (typeof drawGymInteriorRoom === 'function') drawGymInteriorRoom(ctx, z, cols, rows, ox, oy, tick);
   } else if (z.isHomeGarageRoom) {
     if (typeof drawHomeGarageInteriorRoom === 'function') drawHomeGarageInteriorRoom(ctx, z, cols, rows, ox, oy, tick);
+  } else if (z.isAutoShopRoom) {
+    if (typeof drawAutoShopInteriorRoom === 'function') drawAutoShopInteriorRoom(ctx, z, cols, rows, ox, oy, tick);
   } else if (z.isFurnShopRoom || z.isToolShopRoom || z.isEstateOfficeRoom || z.isLandOfficeRoom || z.isFishingShopRoom) {
     if (typeof drawCityShopInteriorRoom === 'function') drawCityShopInteriorRoom(ctx, z, cols, rows, ox, oy, tick);
   } else if (z.isClassroom) {
@@ -24536,6 +24560,24 @@ const MOUNT_CATALOG = [
 ];
 
 const _SHOWROOM_LOCAL_MOUNT_IDS = new Set(['road_bike', 'wave_bike', 'scooter_vespa', 'moto_sport', 'moto_cyber', 'car_sedan', 'car_super']);
+const VEHICLE_FUEL_IDS = new Set(['wave_bike', 'scooter_vespa', 'moto_sport', 'moto_cyber', 'car_sedan', 'car_super']);
+
+const VEHICLE_PAINT_COLORS = [
+  { id: 'red',    name: 'Đỏ Ferrari',      main: '#dc2626', hi: '#fca5a5', dark: '#991b1b', price: 45 },
+  { id: 'cyan',   name: 'Xanh Cyber',      main: '#0284c7', hi: '#7dd3fc', dark: '#0369a1', price: 45 },
+  { id: 'gold',   name: 'Vàng Siêu Xe',    main: '#eab308', hi: '#fef08a', dark: '#a16207', price: 45 },
+  { id: 'black',  name: 'Đen Nhám Stealth',main: '#1e293b', hi: '#64748b', dark: '#0f172a', price: 45 },
+  { id: 'white',  name: 'Trắng Ngọc Trai', main: '#e2e8f0', hi: '#ffffff', dark: '#94a3b8', price: 45 },
+  { id: 'purple', name: 'Tím Neon VIP',    main: '#9333ea', hi: '#e879f9', dark: '#581c87', price: 45 },
+  { id: 'green',  name: 'Xanh Lá Racing',  main: '#16a34a', hi: '#86efac', dark: '#14532d', price: 45 },
+  { id: 'pink',   name: 'Hồng Pastel',     main: '#ec4899', hi: '#fbcfe8', dark: '#9d174d', price: 45 }
+];
+
+const VEHICLE_TUNE_TIERS = [
+  { lv: 1, name: 'Lọc Gió & Pô Thể Thao', price: 90,  boostTxt: '+10% Tốc Độ', desc: 'Tăng tốc nhẹ & tiếng nổ pô giòn hơn!' },
+  { lv: 2, name: 'Turbo Tăng Áp Đôi',     price: 180, boostTxt: '+20% Tốc Độ', desc: 'Tăng tốc cực mạnh + tia lửa xanh ở ống xả!' },
+  { lv: 3, name: 'Siêu Động Cơ Nitro SGU',price: 320, boostTxt: '+30% Tốc Độ', desc: 'Tốc độ tối thượng + đèn gầm Neon & khói Nitro tím!' }
+];
 
 function getMountDef(mountId) {
   try { return MOUNT_CATALOG.find(m => m.id === mountId) || null; } catch { return null; }
@@ -24545,13 +24587,112 @@ function ensureSaveMountFields() {
   if (typeof save === 'undefined' || !save) return;
   if (!Array.isArray(save.ownedMounts)) save.ownedMounts = [];
   if (typeof save.activeMount === 'undefined') save.activeMount = null;
+  if (!save.vehicleStats || typeof save.vehicleStats !== 'object') save.vehicleStats = {};
+  if (typeof save.jerryCans !== 'number') save.jerryCans = 0;
 }
+
+window.isVehicleFuelPowered = function (mountId) {
+  return VEHICLE_FUEL_IDS.has(mountId);
+};
+
+window.getVehicleState = function (mountId) {
+  ensureSaveMountFields();
+  if (!mountId || typeof save === 'undefined' || !save) return { fuel: 100, dirt: 0, paint: null, tuneLv: 0 };
+  if (!save.vehicleStats[mountId]) {
+    save.vehicleStats[mountId] = { fuel: 100, dirt: 0, paint: null, tuneLv: 0 };
+  }
+  const st = save.vehicleStats[mountId];
+  st.fuel = Math.max(0, Math.min(100, Number(st.fuel ?? 100)));
+  st.dirt = Math.max(0, Math.min(100, Number(st.dirt ?? 0)));
+  st.tuneLv = Math.max(0, Math.min(3, Number(st.tuneLv || 0)));
+  return st;
+};
+
+let _lastLowFuelWarnAt = 0;
+window.tickVehicleStepUsage = function (z) {
+  ensureSaveMountFields();
+  if (!save || !save.activeMount || (z && z.isIndoor)) return;
+  const mid = save.activeMount;
+  const st = window.getVehicleState(mid);
+  const wx = (typeof getEffectiveWeather === 'function' && z) ? getEffectiveWeather(z) : 'clear';
+  const dirtAdd = (wx === 'rain' || wx === 'storm') ? 0.68 : 0.36;
+  st.dirt = Math.min(100, st.dirt + dirtAdd);
+  if (window.isVehicleFuelPowered(mid)) {
+    const prevFuel = st.fuel;
+    st.fuel = Math.max(0, st.fuel - 0.45);
+    const now = Date.now();
+    if (st.fuel <= 0 && (prevFuel > 0 || now - _lastLowFuelWarnAt > 9000)) {
+      _lastLowFuelWarnAt = now;
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      if (typeof showZoneToast === 'function') showZoneToast('⛽ Xe đã HẾT XĂNG (chạy rất chậm)! Ghé ⛽ Trạm Xăng SGU ở TP SGU đổ xăng hoặc dùng Bình Dự Phòng nhé!');
+    } else if (st.fuel <= 15 && prevFuel > 15 && typeof showZoneToast === 'function') {
+      showZoneToast('⚠️ Xăng xe còn dưới 15%! Hãy ghé ⛽ Trạm Xăng SGU đổ xăng kẻo hết giữa đường!');
+    }
+  }
+  window.updateVehicleHudGauge();
+};
+
+window.useJerryCanRefuel = function () {
+  ensureSaveMountFields();
+  if (!save.activeMount || !window.isVehicleFuelPowered(save.activeMount)) return;
+  if ((save.jerryCans || 0) <= 0) {
+    if (typeof showZoneToast === 'function') showZoneToast('🛢️ Bạn chưa có Bình Xăng Dự Phòng — mua tại ⛽ Trạm Xăng SGU (25 Xu)!');
+    return;
+  }
+  const st = window.getVehicleState(save.activeMount);
+  save.jerryCans--;
+  st.fuel = Math.min(100, st.fuel + 60);
+  if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+  if (typeof persistSave === 'function') persistSave();
+  if (typeof showZoneToast === 'function') showZoneToast(`🛢️ Đã châm +60% xăng từ Bình Dự Phòng! (Xăng hiện tại: ${Math.round(st.fuel)}%)`);
+  window.updateVehicleHudGauge(true);
+};
+
+let _lastVehHudKey = '';
+window.updateVehicleHudGauge = function (force = false) {
+  let el = document.getElementById('vehicle-status-hud');
+  const z = (typeof getZone === 'function') ? getZone() : null;
+  const active = Boolean(typeof save !== 'undefined' && save && save.activeMount && z && !z.isIndoor && typeof isLoggedIn !== 'undefined' && isLoggedIn);
+  if (!active) {
+    if (el) el.style.display = 'none';
+    _lastVehHudKey = 'OFF';
+    return;
+  }
+  const mid = save.activeMount;
+  const def = getMountDef(mid);
+  const st = window.getVehicleState(mid);
+  const usesFuel = window.isVehicleFuelPowered(mid);
+  const fPct = Math.round(st.fuel);
+  const cleanPct = Math.round(100 - st.dirt);
+  const key = `${mid}|${fPct}|${cleanPct}|${st.tuneLv}|${save.jerryCans || 0}`;
+  if (!force && key === _lastVehHudKey) return;
+  _lastVehHudKey = key;
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'vehicle-status-hud';
+    el.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:8400;background:rgba(15,23,42,0.92);border:3px solid #38bdf8;padding:6px 10px;color:#f8fafc;font-family:Consolas,monospace;font-size:0.74rem;box-shadow:0 4px 0 #020617;display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:92vw;';
+    document.body.appendChild(el);
+  }
+  el.style.display = 'flex';
+  const fCol = fPct <= 15 ? '#ef4444' : (fPct <= 40 ? '#facc15' : '#4ade80');
+  const cCol = cleanPct <= 35 ? '#d97706' : (cleanPct <= 65 ? '#fde047' : '#38bdf8');
+  el.innerHTML = `
+    <span style="font-weight:900;color:#fef08a;">${def ? def.icon : '🚗'} ${st.tuneLv > 0 ? `⚡Lv.${st.tuneLv}` : ''}</span>
+    ${usesFuel ? `<span style="font-weight:900;color:${fCol};">⛽ ${fPct}%</span>` : '<span style="color:#86efac;font-weight:800;">⚡ Không tốn xăng</span>'}
+    <span style="font-weight:900;color:${cCol};">${cleanPct <= 35 ? '💩 Bẩn' : (cleanPct <= 65 ? '🌫️ Bụi' : '✨ Sạch')} ${cleanPct}%</span>
+    ${(usesFuel && fPct < 90 && (save.jerryCans || 0) > 0) ? `<button type="button" class="arc-px-btn start sm" style="min-height:28px;padding:2px 7px;font-size:0.68rem;" onclick="useJerryCanRefuel()">🛢️ Châm (${save.jerryCans})</button>` : ''}
+  `;
+};
 
 function getMountSpeedMultiplier() {
   ensureSaveMountFields();
   if (typeof getZone === 'function' && getZone()?.isIndoor) return 1.0; // Ride outdoors!
   const def = getMountDef(save.activeMount);
-  return def ? def.speedMult : 1.0;
+  if (!def) return 1.0;
+  const st = window.getVehicleState(save.activeMount);
+  if (window.isVehicleFuelPowered(save.activeMount) && st.fuel <= 0) return 1.35; // Out of gas -> slow push!
+  const tuneBonus = 1 - (st.tuneLv || 0) * 0.08;
+  return Math.max(0.32, def.speedMult * tuneBonus);
 }
 
 // Vertical lift offset so character appears riding cleanly ON TOP of mount!
@@ -24564,7 +24705,7 @@ function getMountRiderLiftY(mountId, tickNow) {
   return -3; // skateboard
 }
 
-function drawMountUnder(ctx, mountId, sx, sy, dir, tickNow, isMoving) {
+function drawMountUnder(ctx, mountId, sx, sy, dir, tickNow, isMoving, customState = null) {
   const def = getMountDef(mountId);
   if (!def) return;
   const cx = Math.round(sx + 16);
@@ -24573,34 +24714,38 @@ function drawMountUnder(ctx, mountId, sx, sy, dir, tickNow, isMoving) {
   const facingLeft = dir === 'left';
   const wheelSpin = isMoving ? (Math.floor(tickNow / 4) % 2) : 0;
 
+  const vSt = customState || (typeof window.getVehicleState === 'function' && typeof save !== 'undefined' && save && save.ownedMounts && save.ownedMounts.includes(mountId) ? window.getVehicleState(mountId) : null) || { fuel: 100, dirt: 0, paint: null, tuneLv: 0 };
+  const paintDef = vSt.paint ? VEHICLE_PAINT_COLORS.find(p => p.id === vSt.paint) : null;
+  const tuneLv = Number(vSt.tuneLv || 0);
+  const dirt = Number(vSt.dirt || 0);
+
   ctx.save();
+  // Level 3 Nitro Neon Underglow beneath tuned vehicle!
+  if (tuneLv >= 3) {
+    const glowA = (0.32 + 0.16 * Math.sin(tickNow * 0.2)).toFixed(2);
+    ctx.fillStyle = `rgba(192,132,252,${glowA})`;
+    ctx.beginPath(); ctx.ellipse(cx, by + 4, 24, 7, 0, 0, Math.PI * 2); ctx.fill();
+  }
   if (mountId === 'skateboard') {
-    // Shadow
     ctx.fillStyle = 'rgba(15,23,42,0.34)';
     ctx.fillRect(cx - 13, by + 3, 26, 4);
-    // Wheels
     ctx.fillStyle = O; ctx.fillRect(cx - 10, by, 5, 5); ctx.fillRect(cx + 5, by, 5, 5);
     ctx.fillStyle = wheelSpin ? '#fef08a' : '#38bdf8';
     ctx.fillRect(cx - 9, by + 1, 3, 3); ctx.fillRect(cx + 6, by + 1, 3, 3);
-    // Curved Neon Deck
     ctx.fillStyle = O; ctx.fillRect(cx - 15, by - 4, 30, 5);
-    ctx.fillStyle = '#f97316'; ctx.fillRect(cx - 13, by - 3, 26, 3);
-    ctx.fillStyle = '#fef08a'; ctx.fillRect(cx - 6, by - 3, 12, 2);
+    ctx.fillStyle = paintDef ? paintDef.main : '#f97316'; ctx.fillRect(cx - 13, by - 3, 26, 3);
+    ctx.fillStyle = paintDef ? paintDef.hi : '#fef08a'; ctx.fillRect(cx - 6, by - 3, 12, 2);
   } else if (mountId === 'bicycle') {
-    // Shadow
     ctx.fillStyle = 'rgba(15,23,42,0.34)';
     ctx.fillRect(cx - 16, by + 3, 32, 4);
-    // Front & rear pixel wheels
     [cx - 11, cx + 11].forEach(wx => {
       ctx.fillStyle = O; ctx.fillRect(wx - 5, by - 6, 10, 10);
       ctx.fillStyle = '#94a3b8'; ctx.fillRect(wx - 3, by - 4, 6, 6);
       ctx.fillStyle = wheelSpin ? '#e2e8f0' : '#38bdf8'; ctx.fillRect(wx - 1, by - 2, 2, 2);
     });
-    // Blue campus frame
-    ctx.fillStyle = '#0284c7';
+    ctx.fillStyle = paintDef ? paintDef.main : '#0284c7';
     ctx.fillRect(cx - 10, by - 8, 20, 3);
     ctx.fillRect(cx - 2, by - 12, 4, 9);
-    // Handlebar & little basket
     const frontX = facingLeft ? cx - 12 : cx + 8;
     ctx.fillStyle = '#facc15'; ctx.fillRect(frontX, by - 14, 5, 4);
     ctx.fillStyle = '#e2e8f0'; ctx.fillRect(frontX + 1, by - 16, 3, 3);
@@ -24608,11 +24753,11 @@ function drawMountUnder(ctx, mountId, sx, sy, dir, tickNow, isMoving) {
     ctx.fillStyle = 'rgba(15,23,42,0.34)'; ctx.fillRect(cx - 17, by + 3, 34, 4);
     [cx - 12, cx + 12].forEach(wx => {
       ctx.fillStyle = O; ctx.fillRect(wx - 5, by - 6, 10, 10);
-      ctx.fillStyle = '#22c55e'; ctx.fillRect(wx - 3, by - 4, 6, 6);
+      ctx.fillStyle = paintDef ? paintDef.main : '#22c55e'; ctx.fillRect(wx - 3, by - 4, 6, 6);
       ctx.fillStyle = wheelSpin ? '#ffffff' : '#0f172a'; ctx.fillRect(wx - 1, by - 2, 2, 2);
     });
-    ctx.fillStyle = '#15803d'; ctx.fillRect(cx - 11, by - 8, 22, 3);
-    ctx.fillStyle = '#4ade80'; ctx.fillRect(cx - 8, by - 10, 16, 2);
+    ctx.fillStyle = paintDef ? paintDef.dark : '#15803d'; ctx.fillRect(cx - 11, by - 8, 22, 3);
+    ctx.fillStyle = paintDef ? paintDef.hi : '#4ade80'; ctx.fillRect(cx - 8, by - 10, 16, 2);
     const fx = facingLeft ? cx - 13 : cx + 10;
     ctx.fillStyle = '#e2e8f0'; ctx.fillRect(fx, by - 14, 4, 6);
   } else if (mountId === 'wave_bike' || mountId === 'scooter_vespa') {
@@ -24624,74 +24769,67 @@ function drawMountUnder(ctx, mountId, sx, sy, dir, tickNow, isMoving) {
       ctx.fillStyle = wheelSpin ? '#fef08a' : '#475569'; ctx.fillRect(wx - 1, by - 1, 2, 2);
     });
     ctx.fillStyle = O; ctx.fillRect(cx - 16, by - 11, 32, 9);
-    ctx.fillStyle = isVespa ? '#f472b6' : '#dc2626'; ctx.fillRect(cx - 14, by - 10, 28, 7);
-    ctx.fillStyle = isVespa ? '#fbcfe8' : '#f8fafc'; ctx.fillRect(cx - 10, by - 9, 14, 3);
-    // Front shield & headlight
+    ctx.fillStyle = paintDef ? paintDef.main : (isVespa ? '#f472b6' : '#dc2626'); ctx.fillRect(cx - 14, by - 10, 28, 7);
+    ctx.fillStyle = paintDef ? paintDef.hi : (isVespa ? '#fbcfe8' : '#f8fafc'); ctx.fillRect(cx - 10, by - 9, 14, 3);
     const fx = facingLeft ? cx - 15 : cx + 9;
-    ctx.fillStyle = isVespa ? '#ec4899' : '#b91c1c'; ctx.fillRect(fx, by - 16, 6, 9);
+    ctx.fillStyle = paintDef ? paintDef.dark : (isVespa ? '#ec4899' : '#b91c1c'); ctx.fillRect(fx, by - 16, 6, 9);
     ctx.fillStyle = '#fef08a'; ctx.fillRect(facingLeft ? cx - 17 : cx + 14, by - 14, 3, 4);
   } else if (mountId === 'moto_sport' || mountId === 'moto_cyber') {
     const isCyber = mountId === 'moto_cyber';
     ctx.fillStyle = 'rgba(15,23,42,0.40)'; ctx.fillRect(cx - 20, by + 3, 40, 5);
     [cx - 13, cx + 13].forEach(wx => {
       ctx.fillStyle = O; ctx.fillRect(wx - 6, by - 6, 12, 10);
-      ctx.fillStyle = isCyber ? '#38bdf8' : '#ef4444'; ctx.fillRect(wx - 4, by - 4, 8, 6);
+      ctx.fillStyle = paintDef ? paintDef.hi : (isCyber ? '#38bdf8' : '#ef4444'); ctx.fillRect(wx - 4, by - 4, 8, 6);
       ctx.fillStyle = wheelSpin ? '#fef08a' : '#0f172a'; ctx.fillRect(wx - 2, by - 2, 4, 2);
     });
     ctx.fillStyle = O; ctx.fillRect(cx - 17, by - 13, 34, 10);
-    ctx.fillStyle = isCyber ? '#581c87' : '#b91c1c'; ctx.fillRect(cx - 15, by - 12, 30, 8);
-    ctx.fillStyle = isCyber ? '#c084fc' : '#f8fafc'; ctx.fillRect(cx - 10, by - 11, 20, 3);
-    // Windscreen + LED Headlight + exhaust flare
+    ctx.fillStyle = paintDef ? paintDef.main : (isCyber ? '#581c87' : '#b91c1c'); ctx.fillRect(cx - 15, by - 12, 30, 8);
+    ctx.fillStyle = paintDef ? paintDef.hi : (isCyber ? '#c084fc' : '#f8fafc'); ctx.fillRect(cx - 10, by - 11, 20, 3);
     ctx.fillStyle = isCyber ? '#38bdf8' : '#bae6fd';
     ctx.fillRect(facingLeft ? cx - 14 : cx + 8, by - 16, 7, 5);
     ctx.fillStyle = '#fef08a'; ctx.fillRect(facingLeft ? cx - 19 : cx + 16, by - 11, 4, 4);
     if (isMoving) {
-      ctx.fillStyle = isCyber ? '#38bdf8' : '#fb923c';
-      ctx.fillRect(facingLeft ? cx + 17 : cx - 22, by - 5, 5, 3);
+      ctx.fillStyle = tuneLv >= 3 ? '#c084fc' : (tuneLv >= 2 ? '#38bdf8' : (isCyber ? '#38bdf8' : '#fb923c'));
+      ctx.fillRect(facingLeft ? cx + 17 : cx - 22, by - 5, 5 + tuneLv * 2, 3);
     }
   } else if (mountId === 'car_sedan' || mountId === 'car_super') {
     const isSuper = mountId === 'car_super';
     ctx.fillStyle = 'rgba(15,23,42,0.42)'; ctx.fillRect(cx - 23, by + 3, 46, 5);
-    // Car lower chassis
     ctx.fillStyle = O; ctx.fillRect(cx - 22, by - 12, 44, 13);
-    ctx.fillStyle = isSuper ? '#eab308' : '#0284c7'; ctx.fillRect(cx - 20, by - 10, 40, 10);
-    // Racing stripe / highlight
-    ctx.fillStyle = isSuper ? '#fef08a' : '#7dd3fc'; ctx.fillRect(cx - 18, by - 9, 36, 3);
-    // Cabin & tinted windshield
+    ctx.fillStyle = paintDef ? paintDef.main : (isSuper ? '#eab308' : '#0284c7'); ctx.fillRect(cx - 20, by - 10, 40, 10);
+    ctx.fillStyle = paintDef ? paintDef.hi : (isSuper ? '#fef08a' : '#7dd3fc'); ctx.fillRect(cx - 18, by - 9, 36, 3);
     ctx.fillStyle = O; ctx.fillRect(cx - 12, by - 19, 24, 9);
-    ctx.fillStyle = isSuper ? '#ca8a04' : '#0369a1'; ctx.fillRect(cx - 10, by - 17, 20, 7);
+    ctx.fillStyle = paintDef ? paintDef.dark : (isSuper ? '#ca8a04' : '#0369a1'); ctx.fillRect(cx - 10, by - 17, 20, 7);
     ctx.fillStyle = '#bae6fd'; ctx.fillRect(cx - 8, by - 16, 16, 5);
-    // Super Car rear carbon spoiler!
     if (isSuper) {
       const spX = facingLeft ? cx + 16 : cx - 22;
       ctx.fillStyle = '#0f172a'; ctx.fillRect(spX, by - 16, 6, 6);
       ctx.fillStyle = '#ef4444'; ctx.fillRect(spX - 1, by - 17, 8, 2);
     }
-    // Headlights & Taillights
     ctx.fillStyle = '#fef08a'; ctx.fillRect(facingLeft ? cx - 22 : cx + 18, by - 9, 4, 4);
     ctx.fillStyle = '#ef4444'; ctx.fillRect(facingLeft ? cx + 18 : cx - 22, by - 9, 4, 4);
-    // Spinning Alloy Wheels
     [cx - 13, cx + 13].forEach(wx => {
       ctx.fillStyle = O; ctx.fillRect(wx - 5, by - 4, 10, 8);
       ctx.fillStyle = wheelSpin ? '#f8fafc' : '#94a3b8'; ctx.fillRect(wx - 3, by - 2, 6, 4);
     });
+    if (isMoving && tuneLv >= 2) {
+      ctx.fillStyle = tuneLv >= 3 ? '#c084fc' : '#38bdf8';
+      ctx.fillRect(facingLeft ? cx + 22 : cx - 29, by - 6, 7, 3);
+    }
   } else if (mountId === 'cloud') {
     const bob = Math.round(Math.sin(tickNow * 0.16) * 2);
     const cy = by - 3 + bob;
-    // Soft shadow below hovering cloud
     ctx.fillStyle = 'rgba(15,23,42,0.25)';
     ctx.beginPath(); ctx.ellipse(cx, by + 5, 16, 4, 0, 0, Math.PI * 2); ctx.fill();
-    // Fluffy Golden Nimbus Cloud
-    ctx.fillStyle = '#d97706';
+    ctx.fillStyle = paintDef ? paintDef.dark : '#d97706';
     ctx.fillRect(cx - 17, cy - 4, 34, 10);
     ctx.fillRect(cx - 12, cy - 8, 24, 14);
-    ctx.fillStyle = '#facc15';
+    ctx.fillStyle = paintDef ? paintDef.main : '#facc15';
     ctx.fillRect(cx - 15, cy - 3, 30, 8);
     ctx.fillRect(cx - 10, cy - 7, 20, 11);
-    ctx.fillStyle = '#fef9c3';
+    ctx.fillStyle = paintDef ? paintDef.hi : '#fef9c3';
     ctx.fillRect(cx - 11, cy - 5, 10, 4);
     ctx.fillRect(cx + 2, cy - 4, 9, 3);
-    // Trailing mini cloud puffs when moving
     if (isMoving) {
       const tx = facingLeft ? cx + 18 : cx - 22;
       ctx.fillStyle = 'rgba(254, 249, 195, 0.75)';
@@ -24700,22 +24838,37 @@ function drawMountUnder(ctx, mountId, sx, sy, dir, tickNow, isMoving) {
   } else if (mountId === 'ufo') {
     const bob = Math.round(Math.sin(tickNow * 0.16) * 2);
     const cy = by - 3 + bob;
-    // Glowing green tractor beam underneath
     ctx.fillStyle = 'rgba(74, 222, 128, 0.28)';
     ctx.beginPath();
     ctx.moveTo(cx - 8, cy + 3); ctx.lineTo(cx + 8, cy + 3);
     ctx.lineTo(cx + 15, by + 8); ctx.lineTo(cx - 15, by + 8);
     ctx.closePath(); ctx.fill();
-    // Metallic Saucer Ring
     ctx.fillStyle = O; ctx.fillRect(cx - 18, cy - 4, 36, 9);
-    ctx.fillStyle = '#334155'; ctx.fillRect(cx - 16, cy - 3, 32, 7);
-    ctx.fillStyle = '#38bdf8'; ctx.fillRect(cx - 14, cy - 2, 28, 3);
-    // Blinking neon saucer lights!
+    ctx.fillStyle = paintDef ? paintDef.dark : '#334155'; ctx.fillRect(cx - 16, cy - 3, 32, 7);
+    ctx.fillStyle = paintDef ? paintDef.main : '#38bdf8'; ctx.fillRect(cx - 14, cy - 2, 28, 3);
     const blink = Math.floor(tickNow / 6) % 3;
     [-11, 0, 11].forEach((dx, idx) => {
       ctx.fillStyle = (idx === blink) ? '#fef08a' : '#4ade80';
       ctx.fillRect(cx + dx - 2, cy + 1, 4, 2);
     });
+  }
+
+  // REAL VISUAL DIRTY / AGED / WORN EFFECT OVERLAY ON VEHICLE!
+  if (dirt >= 35) {
+    const heavy = dirt >= 70;
+    ctx.fillStyle = heavy ? 'rgba(120,53,15,0.44)' : 'rgba(120,53,15,0.24)';
+    ctx.fillRect(cx - 16, by - 10, 32, 10);
+    // Mud splatters & dust flecks on chassis and wheels
+    ctx.fillStyle = '#78350f';
+    ctx.fillRect(cx - 12, by - 4, 4, 3); ctx.fillRect(cx + 5, by - 6, 5, 3);
+    ctx.fillRect(cx - 2, by - 9, 4, 2);
+    if (heavy) {
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(cx - 15, by - 8, 5, 4); ctx.fillRect(cx + 9, by - 3, 5, 3);
+      ctx.fillStyle = 'rgba(148,163,184,0.68)';
+      const smkOff = (tickNow % 22);
+      ctx.fillRect(facingLeft ? (cx + 16 + smkOff * 0.5) : (cx - 20 - smkOff * 0.5), by - 6 - smkOff * 0.3, 6, 5);
+    }
   }
   ctx.restore();
 }
@@ -35566,9 +35719,10 @@ function buildSguCityMap() {
   // Wide North-South side avenues connecting every district effortlessly
   fill(19, 10, 20, 30, '=');
   fill(42, 10, 43, 30, '=');
-  // Paved spurs straight up to North row shop doors (y=8..9) & South row doors (y=27)
+  // Paved spurs straight up to North row shop doors (y=8..9), Mid Auto Shop (y=18) & South row doors (y=27)
   [7, 16, 25, 39, 48, 57].forEach(dx => fill(dx - 1, 8, dx + 1, 9, '='));
-  [6, 13, 20, 40, 48].forEach(dx => fill(dx - 1, 27, dx + 1, 27, '='));
+  fill(13, 18, 15, 18, '='); // Auto Tune & Paint Shop spur into East-West Grand Avenue
+  [6, 13, 20, 40, 48, 57].forEach(dx => fill(dx - 1, 27, dx + 1, 27, '='));
 
   // Two scenic City Park Fishing Ponds ('~') in South-West & South-East green parks!
   fill(6, 33, 18, 37, '~');
@@ -35647,13 +35801,16 @@ const SGU_CITY_ZONE_TEMPLATE = {
     // West & East City Gates
     { kind: 'city_home_gate',      x: 3,  y: 16, w: 4, h: 3, doorX: 5,  doorY: 18 },
     { kind: 'park_gate',           x: 57, y: 16, w: 4, h: 3, doorX: 59, doorY: 18 },
-    // South Leisure, Cafe & Land Registry Boulevard (wide 3-tile promenade in front!)
+    // West-Mid Auto Tune, Paint & Maintenance Workshop (Enterable -> Zone 79!)
+    { kind: 'city_auto_shop',      x: 11, y: 14, w: 6, h: 4, doorX: 14, doorY: 17 },
+    // South Leisure, Cafe, Land Registry & 24/7 Gas Station Boulevard (wide 3-tile promenade in front!)
     { kind: 'shop_pet',            x: 4,  y: 23, w: 4, h: 4, doorX: 6,  doorY: 26 },
     { kind: 'shop_aura',           x: 11, y: 24, w: 4, h: 3, doorX: 13, doorY: 26 },
     { kind: 'city_cafe',           x: 18, y: 24, w: 5, h: 3, doorX: 20, doorY: 26 },
     { kind: 'shop_mount',          x: 38, y: 24, w: 4, h: 3, doorX: 40, doorY: 26 },
     { kind: 'city_land_office',    x: 45, y: 23, w: 6, h: 4, doorX: 48, doorY: 26 },
-    { kind: 'vending',             x: 54, y: 25, w: 1, h: 2 },
+    { kind: 'vending',             x: 52, y: 25, w: 1, h: 2 },
+    { kind: 'city_gas_station',    x: 54, y: 23, w: 6, h: 4, doorX: 57, doorY: 26 },
     // South Grand Snow Peak Cable Gate
     { kind: 'snow_gate',           x: 30, y: 35, w: 4, h: 3, doorX: 31, doorY: 36 }
   ],
@@ -35677,6 +35834,7 @@ const SGU_CITY_ZONE_TEMPLATE = {
     { x: 20, y: 26, toZone: 88, toX: 7,  toY: 9,  toDir: 'up',    label: 'Vào Tiệm SGU Cà Phê' },
     { x: 40, y: 26, toZone: 96, toX: 10, toY: 11, toDir: 'up',    label: 'Vào Showroom Xe SGU' },
     { x: 48, y: 26, toZone: 82, toX: 8,  toY: 9,  toDir: 'up',    label: 'Vào Sở Địa Chính SGU' },
+    { x: 14, y: 17, toZone: 79, toX: 8,  toY: 9,  toDir: 'up',    label: 'Vào Tiệm Độ Xe & Bảo Dưỡng SGU' },
     { x: 31, y: 36, toZone: 86, toX: 15, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
     { x: 32, y: 36, toZone: 86, toX: 16, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
     { x: 31, y: 37, toZone: 86, toX: 15, toY: 24, toDir: 'up',    label: 'Lên Đỉnh Tuyết SGU' },
@@ -35692,6 +35850,11 @@ const SGU_CITY_ZONE_TEMPLATE = {
       intro: 'Lúa mới gặt đây con ơi! Sạp cô bán ngoài trời thu mua Lúa chín giá 25 Xu/bó không giới hạn, ai chăm trồng lúa ở vườn là giàu to luôn nha!',
       knowledgeTitle: '🌾 Hướng Dẫn Trồng Lúa Kiếm Xu',
       knowledgeHtml: '• Về <strong>🏡 Khu Vườn Nhà Tôi</strong> (cổng Tây Thành Phố): bạn có sẵn miễn phí <strong>⛏️ Cuốc Gỗ</strong> và <strong>5 🌱 Hạt Giống Lúa</strong>.<br>• Dùng Cuốc cày ô đất nâu → Gieo hạt → Chờ chín vàng (<strong>2 tiếng</strong>, tưới nước còn <strong>1 tiếng</strong> — vẫn tự lớn khi offline!) → Gặt ra <strong>+1 🌾 Bó Lúa (bán 25 Xu) &amp; rơi +2 🌱 Hạt Giống</strong>!'
+    },
+    {
+      id: 'npc_city_gas', name: 'Nhân Viên Trạm Xăng Nam', x: 57, y: 27, cityShopKind: 'gas_station',
+      spriteCfg: { hair: '#1e293b', skin: '#fde0c4', coat: '#059669', trim: '#facc15', pants: '#0f172a', hat: 'cap', glasses: 'none' },
+      intro: 'Chào bác tài! Trạm Xăng SGU mở cửa 24/7 — đổ đầy bình xăng giá rẻ bèo & có bán Bình Xăng Dự Phòng mang theo khi đi xa nhé!'
     },
     {
       id: 'npc_city_branch', name: 'Cố Vấn Phân Nhánh', x: 34, y: 22, isBranchGuide: true,
@@ -40331,9 +40494,11 @@ function renderCityEstateOffice() {
   } else if (_estateTab === 'garage') {
     const gTiers = (typeof HOME_GARAGE_TIERS !== 'undefined') ? HOME_GARAGE_TIERS : [];
     const curG = hd.garageLv || 0;
+    const maxSlots = (typeof getHomeGarageMaxSlots === 'function' && curG >= 1) ? getHomeGarageMaxSlots(hd) : 0;
+    const canAddSlot = curG >= 1 && maxSlots < 12;
     contentHtml = `
       <div style="background:#1e293b;border:2px solid #38bdf8;padding:8px 10px;margin-bottom:10px;font-size:0.77rem;color:#e0f2fe;">
-        Xây <strong>🚘 Xưởng Gara Xe</strong> ngay cạnh nhà ngoài Khu Vườn (Zone 90) để đậu &amp; trưng bày <strong>Xe Hơi, Siêu Xe, Mô Tô, Xe Máy, Xe Đạp</strong> mua từ Showroom Xe SGU!
+        Xây <strong>🚘 Xưởng Gara Xe</strong> ngay cạnh nhà ngoài Khu Vườn (Zone 90) để đậu &amp; quản lý bộ sưu tập xe — có thể <strong>mua mở rộng thêm slot đậu xe (tối đa 12 slot)</strong>!
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;">
         ${gTiers.map(g => {
@@ -40344,7 +40509,7 @@ function renderCityEstateOffice() {
             <div style="background:#0f172a;border:2.5px solid ${owned ? '#4ade80' : (isNext ? '#38bdf8' : '#334155')};padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
               <div>
                 <div style="font-size:0.95rem;font-weight:900;color:#fef08a;">${g.icon} ${esc(g.name)} (Cấp ${g.lv})</div>
-                <div style="font-size:0.72rem;color:#7dd3fc;margin:3px 0;font-weight:800;">Sức chứa: ${g.cap} xe • Có cửa cuốn &amp; UI Rửa Xe +XP</div>
+                <div style="font-size:0.72rem;color:#7dd3fc;margin:3px 0;font-weight:800;">Sức chứa gốc: ${g.cap} slot xe • Đi vào trong Gara được!</div>
                 <div style="font-size:0.73rem;color:#cbd5e1;line-height:1.4;">${esc(g.desc)}</div>
               </div>
               ${owned
@@ -40355,6 +40520,18 @@ function renderCityEstateOffice() {
             </div>
           `;
         }).join('')}
+        ${curG >= 1 ? `
+          <div style="background:#0f172a;border:2.5px solid #a855f7;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+            <div>
+              <div style="font-size:0.95rem;font-weight:900;color:#e879f9;">➕ Mở Rộng Thêm Slot Xe Gara</div>
+              <div style="font-size:0.72rem;color:#7dd3fc;margin:3px 0;font-weight:800;">Hiện tại: ${maxSlots}/12 slot đậu xe</div>
+              <div style="font-size:0.73rem;color:#cbd5e1;line-height:1.4;">Mua thêm bục đậu xe phát sáng bên trong Gara để trưng bày đủ toàn bộ 11 mẫu xe!</div>
+            </div>
+            ${canAddSlot
+              ? `<button type="button" class="arc-px-btn ${(save.coins || 0) >= 120 ? 'start' : 'back'} sm" onclick="buyExtraGarageSlot()">➕ Mở +1 Slot Xe • 🪙 120 Xu</button>`
+              : `<span style="display:inline-block;background:#14532d;color:#86efac;border:1.5px solid #4ade80;padding:3px 9px;font-size:0.72rem;font-weight:900;">✅ ĐÃ TỐI ĐA 12 SLOT</span>`}
+          </div>
+        ` : ''}
       </div>
     `;
   } else if (_estateTab === 'pet') {
@@ -40482,7 +40659,7 @@ function getHomeLayoutSignature(hd) {
   ensureHomeEstateFields(hd);
   const g = hd.gardenExp || {};
   const fs = hd.farmShift || { dx: 0, dy: 0 };
-  return `${hd.houseTier}|${hd.extraFloors || 0}|${window._activeHomeFloor || 1}|${hd.verticalTransport || 'stairs'}|${JSON.stringify(hd.floorRooms || {})}|${(hd.balconyFloors || []).join(',')}|${hd.petHouse}|${hd.garageLv || 0}|${g.north || 0},${g.south || 0},${g.west || 0},${g.east || 0}|${fs.dx || 0},${fs.dy || 0}|${typeof getActiveHomeOwnerHandle === 'function' ? getActiveHomeOwnerHandle() : ''}`;
+  return `${hd.houseTier}|${hd.extraFloors || 0}|${window._activeHomeFloor || 1}|${hd.verticalTransport || 'stairs'}|${JSON.stringify(hd.floorRooms || {})}|${(hd.balconyFloors || []).join(',')}|${hd.petHouse}|${hd.garageLv || 0}|${hd.garageExtraSlots || 0}|${g.north || 0},${g.south || 0},${g.west || 0},${g.east || 0}|${fs.dx || 0},${fs.dy || 0}|${typeof getActiveHomeOwnerHandle === 'function' ? getActiveHomeOwnerHandle() : ''}`;
 }
 
 // Validate & relocate the entire 7x7 Farm Field anywhere in Zone 90 Garden (preserving 100% of crops!)
@@ -42752,14 +42929,53 @@ window.washHomeGarageVehicles = function () {
   if (typeof SFX !== 'undefined' && SFX.splash) SFX.splash();
 };
 
+const GARAGE_EXTRA_SLOT_PRICE = 120;
+const GARAGE_MAX_TOTAL_SLOTS = 12;
+const GARAGE_SLOT_CHARS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C'];
+
+window.getHomeGarageMaxSlots = function (hd) {
+  if (!hd) return 3;
+  const gDef = HOME_GARAGE_TIERS.find(g => g.lv === (hd.garageLv || 1)) || HOME_GARAGE_TIERS[0];
+  const extra = Math.max(0, Math.min(6, Number(hd.garageExtraSlots || 0)));
+  return Math.min(GARAGE_MAX_TOTAL_SLOTS, gDef.cap + extra);
+};
+
+window.buyExtraGarageSlot = async function () {
+  const hd = ensureGardenExtendedFields(ensureHomeData());
+  if ((hd.garageLv || 0) < 1) {
+    if (typeof showZoneToast === 'function') showZoneToast('⚠️ Hãy xây Xưởng Gara trước rồi mới mở rộng slot nhé!');
+    return;
+  }
+  const curCap = window.getHomeGarageMaxSlots(hd);
+  if (curCap >= GARAGE_MAX_TOTAL_SLOTS) {
+    if (typeof showZoneToast === 'function') showZoneToast(`🚘 Gara đã đạt tối đa ${GARAGE_MAX_TOTAL_SLOTS}/${GARAGE_MAX_TOTAL_SLOTS} slot đậu xe!`);
+    return;
+  }
+  const paid = (typeof _spendEstateCoins === 'function')
+    ? await _spendEstateCoins(GARAGE_EXTRA_SLOT_PRICE, 'garage_extra_slot_' + (curCap + 1))
+    : ((save.coins || 0) >= GARAGE_EXTRA_SLOT_PRICE ? (applyLocalCoinDelta(-GARAGE_EXTRA_SLOT_PRICE), { ok: true }) : { ok: false });
+  if (!paid.ok) return;
+  hd.garageExtraSlots = Number(hd.garageExtraSlots || 0) + 1;
+  const newCap = window.getHomeGarageMaxSlots(hd);
+  if (typeof applyActiveHomeLayout === 'function') applyActiveHomeLayout(false);
+  if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+  if (typeof broadcastMyHomeLiveUpdate === 'function') broadcastMyHomeLiveUpdate();
+  if (typeof showZoneToast === 'function') showZoneToast(`🚘✨ Đã mở rộng Gara lên ${newCap} slot đậu xe! Bước vào trong Gara để ngắm ô đậu mới!`);
+  if (typeof renderCityEstateOffice === 'function' && document.getElementById('modal-city-shop')?.classList.contains('open')) {
+    const t = document.getElementById('city-shop-title')?.textContent || '';
+    if (t.includes('BẤT ĐỘNG SẢN')) renderCityEstateOffice();
+    else window.openHomeGarageModal();
+  }
+};
+
 window.toggleParkMountInGarage = function (mountId) {
   const hd = ensureGardenExtendedFields(ensureHomeData());
-  const gDef = HOME_GARAGE_TIERS.find(g => g.lv === (hd.garageLv || 1)) || HOME_GARAGE_TIERS[0];
+  const maxCap = window.getHomeGarageMaxSlots(hd);
   if (hd.parkedMounts.includes(mountId)) {
     hd.parkedMounts = hd.parkedMounts.filter(id => id !== mountId);
   } else {
-    if (hd.parkedMounts.length >= gDef.cap) {
-      if (typeof showZoneToast === 'function') showZoneToast(`🚘 Gara đã đầy ${gDef.cap}/${gDef.cap} chỗ (nâng cấp Siêu Gara VIP để chứa 6 xe nhé)!`);
+    if (hd.parkedMounts.length >= maxCap) {
+      if (typeof showZoneToast === 'function') showZoneToast(`🚘 Gara đã đầy ${maxCap}/${maxCap} chỗ — hãy mua Mở Rộng Slot Gara (+120 Xu/slot) nhé!`);
       return;
     }
     if (save.activeMount === mountId && typeof unequipMount === 'function') unequipMount();
@@ -42775,22 +42991,24 @@ window.openHomeGarageModal = function () {
   const own = (typeof isViewingOwnHome === 'function') ? isViewingOwnHome() : true;
   const lv = hd.garageLv || 1;
   const gDef = HOME_GARAGE_TIERS.find(g => g.lv === lv) || HOME_GARAGE_TIERS[0];
+  const maxCap = window.getHomeGarageMaxSlots(hd);
+  const canExpand = own && maxCap < GARAGE_MAX_TOTAL_SLOTS;
   const titleEl = document.getElementById('city-shop-title');
   const bodyEl = document.getElementById('city-shop-body');
   if (!bodyEl) return;
   window._petHouseModalOpen = false;
-  if (titleEl) titleEl.textContent = `${gDef.icon} ${gDef.name.toUpperCase()} • ${hd.parkedMounts.length}/${gDef.cap} XE`;
+  if (titleEl) titleEl.textContent = `${gDef.icon} ${gDef.name.toUpperCase()} • ${hd.parkedMounts.length}/${maxCap} SLOT XE`;
 
   const owned = (own && typeof save !== 'undefined' && Array.isArray(save.ownedMounts)) ? save.ownedMounts : [];
   let html = `
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#1e293b;border:2px solid #38bdf8;padding:10px;margin-bottom:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#1e293b;border:3px solid #38bdf8;padding:10px;margin-bottom:10px;box-shadow:0 3px 0 #020617;">
       <span style="font-size:0.78rem;color:#e0f2fe;">
-        Cửa cuốn: <strong style="color:${hd.garageDoorOpen ? '#4ade80' : '#facc15'};">${hd.garageDoorOpen ? 'ĐANG MỞ' : 'ĐANG ĐÓNG'}</strong> • Đậu trong gara: <strong>${hd.parkedMounts.length}/${gDef.cap}</strong>
+        Cửa cuốn: <strong style="color:${hd.garageDoorOpen ? '#4ade80' : '#facc15'};">${hd.garageDoorOpen ? 'ĐANG MỞ' : 'ĐANG ĐÓNG'}</strong> • Slot đậu xe: <strong style="color:#fef08a;">${hd.parkedMounts.length}/${maxCap}</strong>
       </span>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button type="button" class="arc-px-btn start sm" style="min-height:40px;" onclick="closeModal('modal-city-shop');if(typeof enterHomeGarageInterior==='function')enterHomeGarageInterior()">🚶 Đi Vào Trong Gara</button>
-        ${own ? `<button type="button" class="arc-px-btn lb sm" style="min-height:40px;" onclick="toggleHomeGarageDoor()">🚪 ${hd.garageDoorOpen ? 'Đóng Cửa Cuốn' : 'Mở Cửa Cuốn'}</button>` : ''}
-        <button type="button" class="arc-px-btn mint sm" style="min-height:40px;" onclick="washHomeGarageVehicles()">🚿 Rửa Xe (+${lv >= 2 ? 10 : 5} XP)</button>
+        <button type="button" class="arc-px-btn start sm" style="min-height:40px;" onclick="closeModal('modal-city-shop');if(typeof enterHomeGarageInterior==='function')enterHomeGarageInterior()">🚶 Vào Gara</button>
+        ${own ? `<button type="button" class="arc-px-btn lb sm" style="min-height:40px;" onclick="toggleHomeGarageDoor()">🚪 ${hd.garageDoorOpen ? 'Đóng Cửa' : 'Mở Cửa'}</button>` : ''}
+        ${canExpand ? `<button type="button" class="arc-px-btn purple sm" style="min-height:40px;" onclick="buyExtraGarageSlot()">➕ Mở +1 Slot (${GARAGE_EXTRA_SLOT_PRICE} Xu)</button>` : ''}
       </div>
     </div>
   `;
@@ -42850,32 +43068,36 @@ window.drawHomeGarageParkedMounts = function (ctx, z, ox, oy, tickNow, TILE = 32
 };
 
 // ============================================================================
-// 6. 🚘 ENTERABLE HOME GARAGE INTERIOR (ZONE 80 — 18x12 LV.1 / 22x14 LV.2 VIP!)
+// 6. 🚘 ENTERABLE HOME GARAGE INTERIOR (ZONE 80 — SLOTS & VEHICLE MANAGEMENT ONLY!)
 // ============================================================================
-window.buildHomeGarageInteriorLayout = function (lv = 1) {
-  const isVip = lv >= 2;
-  const W = isVip ? 22 : 18;
-  const H = isVip ? 14 : 12;
+window.buildHomeGarageInteriorLayout = function (lv = 1, totalSlots = 0) {
+  const baseCap = lv >= 2 ? 6 : 3;
+  const slots = Math.max(3, Math.min(GARAGE_MAX_TOTAL_SLOTS, totalSlots || baseCap));
+  const colsPerRow = slots > 6 ? 4 : 3;
+  const numRows = Math.ceil(slots / colsPerRow);
+  const W = colsPerRow === 4 ? 24 : (lv >= 2 ? 20 : 18);
+  const H = numRows >= 3 ? 16 : (numRows === 2 ? 14 : 11);
   const g = Array.from({ length: H }, () => Array(W).fill('.'));
   const put = (x, y, ch) => { if (x >= 0 && x < W && y >= 0 && y < H) g[y][x] = ch; };
   for (let x = 0; x < W; x++) { put(x, 0, 'W'); put(x, 1, 'W'); put(x, H - 1, 'W'); }
   for (let y = 0; y < H; y++) { put(0, y, 'W'); put(W - 1, y, 'W'); }
 
-  // Mechanic tool wall ('T'), Hydraulic Lift ('H') & Car Wash Bay ('S')
-  put(2, 2, 'T'); put(3, 2, 'T'); put(4, 2, 'T');
-  put(W - 4, 2, 'H'); put(W - 3, 2, 'H');
-  put(W - 4, H - 3, 'S'); put(W - 3, H - 3, 'S');
+  // Vehicle Management Desk ('T') ONLY — tuning/washing/painting moved to dedicated Auto Shop (Zone 79)!
+  put(2, 2, 'T'); put(3, 2, 'T');
 
-  // Illuminated Vehicle Display Bays ('1'..'3' for Lv.1, '1'..'6' for Lv.2 VIP!)
-  const bayCoords = isVip
-    ? [
-        { ch: '1', x: 4, y: 5 }, { ch: '2', x: 9, y: 5 }, { ch: '3', x: 14, y: 5 },
-        { ch: '4', x: 4, y: 9 }, { ch: '5', x: 9, y: 9 }, { ch: '6', x: 14, y: 9 }
-      ]
-    : [
-        { ch: '1', x: 4, y: 6 }, { ch: '2', x: 9, y: 6 }, { ch: '3', x: 14, y: 6 }
-      ];
-  bayCoords.forEach(b => put(b.x, b.y, b.ch));
+  // Dynamic Illuminated Vehicle Parking Bays ('1'..'9', 'A'..'C' up to 12 slots!)
+  const bayCoords = [];
+  const xStart = colsPerRow === 4 ? 4 : 4;
+  const xStep = colsPerRow === 4 ? 5 : 5;
+  for (let i = 0; i < slots; i++) {
+    const rIdx = Math.floor(i / colsPerRow);
+    const cIdx = i % colsPerRow;
+    const bx = xStart + cIdx * xStep;
+    const by = 5 + rIdx * 3;
+    const ch = GARAGE_SLOT_CHARS[i];
+    put(bx, by, ch);
+    bayCoords.push({ ch, x: bx, y: by, idx: i });
+  }
 
   const doorX = Math.floor(W / 2) - 1;
   put(doorX, H - 2, 'R'); put(doorX + 1, H - 2, 'R');
@@ -42885,7 +43107,8 @@ window.buildHomeGarageInteriorLayout = function (lv = 1) {
     map: g.map(r => r.join('')),
     W, H, doorX, doorY: H - 1,
     spawn: { x: doorX, y: H - 3 },
-    bayCoords
+    bayCoords,
+    slots
   };
 };
 
@@ -42896,14 +43119,16 @@ window.syncHomeGarageInteriorZone = function (hd, gSt) {
   if (!z80) return null;
   ensureGardenExtendedFields(hd);
   const lv = Math.max(1, hd.garageLv || 1);
-  const lay = window.buildHomeGarageInteriorLayout(lv);
+  const maxSlots = window.getHomeGarageMaxSlots(hd);
+  const lay = window.buildHomeGarageInteriorLayout(lv, maxSlots);
   z80.map = lay.map;
   z80.spawn = lay.spawn;
   z80._garageLv = lv;
   z80._bayCoords = lay.bayCoords;
+  z80._maxSlots = maxSlots;
   const gDef = HOME_GARAGE_TIERS.find(t => t.lv === lv) || HOME_GARAGE_TIERS[0];
   const ownerName = (typeof getActiveHomeOwnerName === 'function') ? getActiveHomeOwnerName() : 'Tôi';
-  z80.name = `${gDef.icon} ${gDef.name} • ${ownerName}`;
+  z80.name = `${gDef.icon} ${gDef.name} (${maxSlots} Slot) • ${ownerName}`;
   const outX = gSt ? gSt.x + 1 : 6;
   const outY = gSt ? gSt.y + gSt.h : 6;
   z80.warps = [
@@ -42932,7 +43157,7 @@ window.enterHomeGarageInterior = function () {
 function _getGarageDisplayList(hd) {
   ensureGardenExtendedFields(hd);
   const own = (typeof isViewingOwnHome === 'function') ? isViewingOwnHome() : true;
-  const cap = (hd.garageLv || 1) >= 2 ? 6 : 3;
+  const cap = window.getHomeGarageMaxSlots(hd);
   const list = [...(hd.parkedMounts || [])];
   if (own && typeof save !== 'undefined' && Array.isArray(save.ownedMounts)) {
     save.ownedMounts.forEach(mid => { if (!list.includes(mid) && list.length < cap) list.push(mid); });
@@ -42945,6 +43170,7 @@ window.drawHomeGarageInteriorRoom = function (ctx, z, cols, rows, ox, oy, tickNo
   const O = '#020617';
   const hd = ensureGardenExtendedFields(typeof getActiveHomeData === 'function' ? getActiveHomeData() : ensureHomeData());
   const isVip = (hd.garageLv || 1) >= 2;
+  const maxSlots = window.getHomeGarageMaxSlots(hd);
   const displayed = _getGarageDisplayList(hd);
 
   ctx.fillStyle = '#090d16';
@@ -42952,7 +43178,6 @@ window.drawHomeGarageInteriorRoom = function (ctx, z, cols, rows, ox, oy, tickNo
 
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
-    // Glossy Epoxy Checkerboard Garage Floor
     ctx.fillStyle = ((r + c) % 2 === 0) ? (isVip ? '#1e293b' : '#263348') : (isVip ? '#0f172a' : '#1e293b');
     ctx.fillRect(sx, sy, TILE, TILE);
     if (isVip && r >= 3 && r <= rows - 3 && (c === 1 || c === cols - 2)) {
@@ -42965,33 +43190,19 @@ window.drawHomeGarageInteriorRoom = function (ctx, z, cols, rows, ox, oy, tickNo
       ctx.fillStyle = isVip ? '#38bdf8' : '#f59e0b'; ctx.fillRect(sx, sy + TILE - 6, TILE, 3);
       ctx.fillStyle = O; ctx.fillRect(sx, sy + TILE - 3, TILE, 3);
     } else if (ch === 'T') {
-      // Red Mechanic Tool Chest & Pegboard Wall
+      // Vehicle Management Desk & Key Cabinet ONLY
       ctx.fillStyle = O; ctx.fillRect(sx + 2, sy + 2, 28, 28);
-      ctx.fillStyle = '#dc2626'; ctx.fillRect(sx + 4, sy + 4, 24, 24);
-      ctx.fillStyle = '#991b1b'; ctx.fillRect(sx + 6, sy + 9, 20, 4); ctx.fillRect(sx + 6, sy + 16, 20, 4); ctx.fillRect(sx + 6, sy + 22, 20, 4);
-      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(sx + 12, sy + 10, 8, 2); ctx.fillRect(sx + 12, sy + 17, 8, 2); ctx.fillRect(sx + 12, sy + 23, 8, 2);
-    } else if (ch === 'H') {
-      // Hydraulic Car Lift & Diagnostic Console
-      ctx.fillStyle = O; ctx.fillRect(sx + 2, sy + 2, 28, 28);
-      ctx.fillStyle = '#1e3a8a'; ctx.fillRect(sx + 4, sy + 4, 24, 24);
-      ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 6, sy + 6, 4, 20); ctx.fillRect(sx + 22, sy + 6, 4, 20);
-      ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 11, sy + 10, 10, 8);
-    } else if (ch === 'S') {
-      // High-Pressure Foam Car Wash Bay
-      ctx.fillStyle = '#0369a1'; ctx.fillRect(sx + 1, sy + 1, TILE - 2, TILE - 2);
-      ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 4, sy + 4, TILE - 8, TILE - 8);
-      const foam = Math.round(Math.sin(tickNow * 0.14 + c) * 2);
-      ctx.fillStyle = '#e0f2fe'; ctx.fillRect(sx + 8, sy + 10 + foam, 6, 5); ctx.fillRect(sx + 18, sy + 16 - foam, 7, 5);
-    } else if (['1', '2', '3', '4', '5', '6'].includes(ch)) {
-      // Illuminated Vehicle Showroom Display Pad (expanded visual halo around bay!)
-      const slotIdx = Number(ch) - 1;
+      ctx.fillStyle = '#0369a1'; ctx.fillRect(sx + 4, sy + 4, 24, 24);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 6, sy + 7, 20, 9);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 8, sy + 20, 16, 4);
+    } else if (GARAGE_SLOT_CHARS.includes(ch)) {
+      const slotIdx = GARAGE_SLOT_CHARS.indexOf(ch);
       const mid = displayed[slotIdx] || null;
       const pulse = 0.55 + 0.35 * Math.sin(tickNow * 0.08 + slotIdx);
       ctx.fillStyle = mid ? `rgba(56,189,248,${(0.18 + pulse * 0.12).toFixed(2)})` : 'rgba(148,163,184,0.12)';
       ctx.fillRect(sx - 18, sy - 10, TILE + 36, TILE + 20);
       ctx.strokeStyle = mid ? '#38bdf8' : '#475569'; ctx.lineWidth = 2;
       ctx.strokeRect(sx - 16, sy - 8, TILE + 32, TILE + 16);
-      // Yellow parking corner guides
       ctx.fillStyle = '#facc15';
       ctx.fillRect(sx - 16, sy - 8, 8, 2); ctx.fillRect(sx + TILE + 8, sy - 8, 8, 2);
       ctx.fillRect(sx - 16, sy + TILE + 6, 8, 2); ctx.fillRect(sx + TILE + 8, sy + TILE + 6, 8, 2);
@@ -43003,7 +43214,7 @@ window.drawHomeGarageInteriorRoom = function (ctx, z, cols, rows, ox, oy, tickNo
         }
       } else {
         ctx.fillStyle = '#64748b'; ctx.font = 'bold 10px Consolas'; ctx.textAlign = 'center';
-        ctx.fillText(`🅿️ Ô #${slotIdx + 1}`, sx + 16, sy + 20);
+        ctx.fillText(`🅿️ SLOT #${slotIdx + 1}`, sx + 16, sy + 20);
       }
     } else if (ch === 'R') {
       ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 8);
@@ -43018,10 +43229,8 @@ window.drawHomeGarageInteriorRoom = function (ctx, z, cols, rows, ox, oy, tickNo
 
   if (typeof drawNameplate === 'function') {
     const owner = (typeof getActiveHomeOwnerName === 'function') ? getActiveHomeOwnerName().toUpperCase() : 'TÔI';
-    drawNameplate((cols / 2) * TILE - ox, 1 * TILE - oy + 11, `${isVip ? '🏎️ SIÊU GARA SHOWROOM VIP' : '🚘 XƯỞNG GARA GIA ĐÌNH'} • ${owner}`, 'rgba(12,74,110,0.94)', '#fef08a');
-    drawNameplate(3.5 * TILE - ox, 2 * TILE - oy - 4, '🧰 Quản Lý Xe', 'rgba(185,28,28,0.92)', '#fef08a');
-    drawNameplate((cols - 3) * TILE - ox, 2 * TILE - oy - 4, '🔧 Cầu Nâng Bảo Dưỡng', 'rgba(30,58,138,0.92)', '#fef08a');
-    drawNameplate((cols - 3) * TILE - ox, (rows - 3) * TILE - oy - 4, '🚿 Khu Rửa Xe', 'rgba(2,132,199,0.92)', '#fef08a');
+    drawNameplate((cols / 2) * TILE - ox, 1 * TILE - oy + 11, `${isVip ? '🏎️ SIÊU GARA VIP' : '🚘 GARA XE'} (${maxSlots} SLOT) • ${owner}`, 'rgba(12,74,110,0.94)', '#fef08a');
+    drawNameplate(3 * TILE - ox, 2 * TILE - oy - 4, '🧰 Quản Lý & Mở Slot Xe', 'rgba(3,105,161,0.92)', '#fef08a');
     drawNameplate((cols / 2) * TILE - ox, (rows - 1) * TILE - oy - 4, '🚪 Ra Khu Vườn', 'rgba(21,128,61,0.92)', '#fef08a');
   }
 };
@@ -43033,24 +43242,14 @@ window.interactHomeGarageTile = function (ch) {
     window.openHomeGarageModal();
     return true;
   }
-  if (ch === 'S') {
-    window.washHomeGarageVehicles();
-    return true;
-  }
-  if (ch === 'H') {
-    if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
-    if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(0, 6);
-    if (typeof showZoneToast === 'function') showZoneToast('🔧 Đã kiểm tra động cơ & cân chỉnh áp suất lốp trên Cầu Nâng Thủy Lực! (+6 XP)');
-    return true;
-  }
-  if (['1', '2', '3', '4', '5', '6'].includes(ch)) {
-    const slotIdx = Number(ch) - 1;
+  if (GARAGE_SLOT_CHARS.includes(ch)) {
+    const slotIdx = GARAGE_SLOT_CHARS.indexOf(ch);
     const displayed = _getGarageDisplayList(hd);
     const mid = displayed[slotIdx];
     if (mid && own && typeof equipMount === 'function') {
       const mDef = (typeof getMountDef === 'function') ? getMountDef(mid) : null;
       equipMount(mid);
-      if (typeof showZoneToast === 'function') showZoneToast(`🔑 Đã nổ máy ${mDef ? mDef.icon + ' ' + mDef.name : 'xe'} ngay trong Gara! Đi ra cửa để lái dạo phố nhé!`);
+      if (typeof showZoneToast === 'function') showZoneToast(`🔑 Đã nổ máy ${mDef ? mDef.icon + ' ' + mDef.name : 'xe'} từ Slot #${slotIdx + 1}! Đi ra cửa lái phố nhé!`);
       return true;
     }
     window.openHomeGarageModal();
@@ -43088,6 +43287,522 @@ window.interactHomeGarageTile = function (ch) {
       c.zones.push({ ...tpl, warps: tpl.warps.map(w => ({ ...w })), npcs: [], structures: [] });
     }
   });
+})();
+
+// ============================================================================
+// ⛽ TRẠM XĂNG SGU & 🔧 TIỆM ĐỘ XE, SƠN XE, BẢO DƯỠNG SGU (ZONE 79) — v0.27.0
+//  - Outdoor Drive-In Gas Station (`city_gas_station` in Zone 89):
+//    Refuel any motorized vehicle + buy Portable Jerry Cans (25 Xu)!
+//  - Enterable Bespoke Auto Tune & Paint Shop (`city_auto_shop` -> Zone 79, 18x12):
+//    1. 🎨 Repaint vehicles (8 colors — 45 Xu)
+//    2. ⚡ Tune Engine Speed (3 tiers: +10% / +20% / +30% + flames & Neon underglow)
+//    3. 🧼 Professional Wash & Maintenance (25 Xu -> dirt=0 + 10 XP)
+// ============================================================================
+
+(function () {
+  'use strict';
+
+  function _spendAutoCoins(price) {
+    if ((save.coins || 0) < price) {
+      if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+      if (typeof showZoneToast === 'function') showZoneToast(`🪙 Cần ${price} Xu (Hiện có ${save.coins || 0} Xu)!`);
+      return false;
+    }
+    if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(-price);
+    else save.coins = Math.max(0, (save.coins || 0) - price);
+    return true;
+  }
+
+  // ==========================================================================
+  // 1. ⛽ TRẠM XĂNG SGU (GAS STATION MODAL)
+  // ==========================================================================
+  let _gasSelectedMount = null;
+
+  window.selectGasStationMount = function (mid) {
+    _gasSelectedMount = mid;
+    if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+    window.openGasStationModal();
+  };
+
+  window.refuelVehicleAtGasStation = function (mid) {
+    if (typeof ensureSaveMountFields === 'function') ensureSaveMountFields();
+    if (!mid || !save.ownedMounts.includes(mid)) return;
+    if (typeof isVehicleFuelPowered === 'function' && !isVehicleFuelPowered(mid)) {
+      if (typeof showZoneToast === 'function') showZoneToast('⚡ Phương tiện này chạy bằng sức người/phép thuật, không cần đổ xăng!');
+      return;
+    }
+    const st = window.getVehicleState(mid);
+    const missing = Math.max(0, 100 - st.fuel);
+    if (missing < 2) {
+      if (typeof showZoneToast === 'function') showZoneToast('⛽ Bình xăng xe đã đầy 100% rồi!');
+      return;
+    }
+    const cost = Math.max(4, Math.ceil(missing / 5));
+    if (!_spendAutoCoins(cost)) return;
+    st.fuel = 100;
+    if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+    if (typeof persistSave === 'function') persistSave();
+    if (typeof updateHUD === 'function') updateHUD();
+    if (typeof updateVehicleHudGauge === 'function') updateVehicleHudGauge(true);
+    const def = (typeof getMountDef === 'function') ? getMountDef(mid) : null;
+    if (typeof showZoneToast === 'function') showZoneToast(`⛽ Đã đổ ĐẦY 100% xăng cho ${def ? def.icon + ' ' + def.name : 'xe'} (-${cost} Xu)!`);
+    window.openGasStationModal();
+  };
+
+  window.buyGasJerryCan = function () {
+    if (typeof ensureSaveMountFields === 'function') ensureSaveMountFields();
+    if (!_spendAutoCoins(25)) return;
+    save.jerryCans = (save.jerryCans || 0) + 1;
+    if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+    if (typeof persistSave === 'function') persistSave();
+    if (typeof updateHUD === 'function') updateHUD();
+    if (typeof updateVehicleHudGauge === 'function') updateVehicleHudGauge(true);
+    if (typeof showZoneToast === 'function') showZoneToast(`🛢️ Đã mua +1 Bình Xăng Dự Phòng (hiện có ${save.jerryCans} bình)!`);
+    window.openGasStationModal();
+  };
+
+  window.openGasStationModal = function () {
+    if (typeof ensureSaveMountFields === 'function') ensureSaveMountFields();
+    const titleEl = document.getElementById('city-shop-title');
+    const bodyEl = document.getElementById('city-shop-body');
+    if (!bodyEl) return;
+    window._petHouseModalOpen = false;
+    if (titleEl) titleEl.textContent = '⛽ TRẠM XĂNG SGU • ĐỔ XĂNG & BÌNH DỰ PHÒNG';
+
+    const owned = save.ownedMounts || [];
+    const motorOwned = owned.filter(id => typeof isVehicleFuelPowered === 'function' && isVehicleFuelPowered(id));
+    if (!_gasSelectedMount || !owned.includes(_gasSelectedMount)) {
+      _gasSelectedMount = (save.activeMount && owned.includes(save.activeMount)) ? save.activeMount : (motorOwned[0] || owned[0] || null);
+    }
+
+    let html = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#064e3b;border:3px solid #4ade80;padding:10px;margin-bottom:10px;box-shadow:0 3px 0 #020617;">
+        <div style="font-size:0.82rem;color:#d1fae5;font-weight:900;">🪙 Ví: <span style="color:#fef08a;">${save.coins || 0} Xu</span> • 🛢️ Bình dự phòng: <span style="color:#7dd3fc;">${save.jerryCans || 0}</span></div>
+        <button type="button" class="arc-px-btn start sm" style="min-height:40px;" onclick="buyGasJerryCan()">🛢️ Mua Bình Xăng Dự Phòng (25 Xu)</button>
+      </div>
+    `;
+
+    if (owned.length === 0) {
+      html += `
+        <div style="background:#1e293b;border:3px solid #f59e0b;padding:12px;font-size:0.82rem;color:#fef3c7;">
+          🏎️ Bạn chưa sở hữu phương tiện nào! Hãy ghé <strong>Showroom Xe SGU</strong> mua Xe Máy, Mô Tô hoặc Xe Hơi nhé!
+        </div>
+      `;
+    } else {
+      html += `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+        ${owned.map(id => {
+          const d = getMountDef(id);
+          return d ? `<button type="button" class="arc-px-btn ${_gasSelectedMount === id ? 'start' : 'lb'} sm" style="min-height:36px;" onclick="selectGasStationMount('${id}')">${d.icon} ${esc(d.name.split(' ').slice(0, 3).join(' '))}</button>` : '';
+        }).join('')}
+      </div>`;
+
+      const def = getMountDef(_gasSelectedMount);
+      const st = window.getVehicleState(_gasSelectedMount);
+      const usesFuel = window.isVehicleFuelPowered(_gasSelectedMount);
+      const fPct = Math.round(st.fuel);
+      const cost = Math.max(4, Math.ceil((100 - st.fuel) / 5));
+      html += `
+        <div style="background:#1e293b;border:3px solid #38bdf8;padding:12px;box-shadow:0 4px 0 #020617;">
+          <div style="font-weight:900;color:#fef08a;font-size:0.95rem;margin-bottom:6px;">${def ? def.icon + ' ' + esc(def.name) : 'Phương tiện'}</div>
+          ${usesFuel ? `
+            <div style="font-size:0.78rem;color:#bae6fd;margin-bottom:4px;font-weight:900;">⛽ Mức xăng hiện tại: <strong style="color:${fPct <= 20 ? '#ef4444' : '#4ade80'};">${fPct}% / 100%</strong></div>
+            <div style="height:14px;background:#020617;border:2px solid #475569;margin-bottom:10px;">
+              <div style="height:100%;width:${fPct}%;background:${fPct <= 20 ? '#ef4444' : (fPct <= 50 ? '#facc15' : '#22c55e')};"></div>
+            </div>
+            <button type="button" class="arc-px-btn ${fPct >= 99 ? 'back' : 'start'} sm" style="min-height:44px;width:100%;" onclick="refuelVehicleAtGasStation('${_gasSelectedMount}')">
+              ${fPct >= 99 ? '✅ Bình Xăng Đã Đầy 100%' : `⛽ Đổ Đầy Bình Xăng Ngay • 🪙 ${cost} Xu`}
+            </button>
+          ` : `
+            <div style="font-size:0.8rem;color:#86efac;">⚡ Phương tiện này không dùng xăng — chạy thoải mái không tốn nhiên liệu!</div>
+          `}
+        </div>
+      `;
+    }
+    bodyEl.innerHTML = html;
+    if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+    if (typeof openModal === 'function') openModal('modal-city-shop');
+  };
+
+  // ==========================================================================
+  // 2. 🔧 TIỆM ĐỘ XE, ĐỔI MÀU SƠN & BẢO DƯỠNG SGU (MODAL + ZONE 79 INTERIOR)
+  // ==========================================================================
+  let _autoShopTab = 'paint'; // 'paint' | 'tune' | 'wash'
+  let _autoSelectedMount = null;
+
+  window.setAutoShopTab = function (tab) {
+    _autoShopTab = tab || 'paint';
+    if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+    window.openAutoTuneShopModal(_autoShopTab);
+  };
+  window.selectAutoShopMount = function (mid) {
+    _autoSelectedMount = mid;
+    if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+    window.openAutoTuneShopModal(_autoShopTab);
+  };
+
+  window.paintSelectedVehicle = function (mid, colorId) {
+    if (!mid || !save.ownedMounts.includes(mid)) return;
+    const st = window.getVehicleState(mid);
+    if (colorId === 'reset') {
+      st.paint = null;
+      if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+      if (typeof persistSave === 'function') persistSave();
+      if (typeof showZoneToast === 'function') showZoneToast('🎨 Đã khôi phục màu sơn nguyên bản cho xe!');
+      window.openAutoTuneShopModal('paint');
+      return;
+    }
+    const pDef = (typeof VEHICLE_PAINT_COLORS !== 'undefined') ? VEHICLE_PAINT_COLORS.find(p => p.id === colorId) : null;
+    if (!pDef) return;
+    if (st.paint === colorId) {
+      if (typeof showZoneToast === 'function') showZoneToast(`🎨 Xe đang mang màu ${pDef.name} rồi!`);
+      return;
+    }
+    if (!_spendAutoCoins(pDef.price)) return;
+    st.paint = colorId;
+    if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+    if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
+    if (typeof persistSave === 'function') persistSave();
+    if (typeof updateHUD === 'function') updateHUD();
+    if (typeof showZoneToast === 'function') showZoneToast(`🎨 Đã sơn mới xe sang màu ${pDef.name} bóng loáng! (-${pDef.price} Xu)`);
+    window.openAutoTuneShopModal('paint');
+  };
+
+  window.upgradeVehicleTuneLv = function (mid, targetLv) {
+    if (!mid || !save.ownedMounts.includes(mid)) return;
+    const st = window.getVehicleState(mid);
+    const tDef = (typeof VEHICLE_TUNE_TIERS !== 'undefined') ? VEHICLE_TUNE_TIERS.find(t => t.lv === targetLv) : null;
+    if (!tDef) return;
+    if (st.tuneLv >= targetLv) return;
+    if (targetLv > st.tuneLv + 1) {
+      if (typeof showZoneToast === 'function') showZoneToast(`⚠️ Hãy độ cấp Lv.${st.tuneLv + 1} trước nhé!`);
+      return;
+    }
+    if (!_spendAutoCoins(tDef.price)) return;
+    st.tuneLv = targetLv;
+    if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+    if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 30);
+    if (typeof persistSave === 'function') persistSave();
+    if (typeof updateHUD === 'function') updateHUD();
+    if (typeof updateVehicleHudGauge === 'function') updateVehicleHudGauge(true);
+    if (typeof showZoneToast === 'function') showZoneToast(`⚡ Đã độ ${tDef.name} (${tDef.boostTxt}) thành công! (-${tDef.price} Xu)`);
+    window.openAutoTuneShopModal('tune');
+  };
+
+  window.washAndMaintainVehicle = function (mid) {
+    if (!mid || !save.ownedMounts.includes(mid)) return;
+    const st = window.getVehicleState(mid);
+    if (st.dirt < 2) {
+      if (typeof showZoneToast === 'function') showZoneToast('✨ Xe đang sạch bóng 100% như mới xuất xưởng rồi!');
+      return;
+    }
+    if (!_spendAutoCoins(25)) return;
+    st.dirt = 0;
+    if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(0, 10);
+    if (typeof SFX !== 'undefined' && SFX.splash) SFX.splash();
+    if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 20);
+    if (typeof persistSave === 'function') persistSave();
+    if (typeof updateHUD === 'function') updateHUD();
+    if (typeof updateVehicleHudGauge === 'function') updateVehicleHudGauge(true);
+    if (typeof showZoneToast === 'function') showZoneToast('🧼✨ Đã rửa sạch 100% bùn đất, đánh bóng sơn & bảo dưỡng máy xe như mới! (-25 Xu • +10 XP)');
+    window.openAutoTuneShopModal('wash');
+  };
+
+  window.openAutoTuneShopModal = function (tab = null) {
+    if (tab) _autoShopTab = tab;
+    if (typeof ensureSaveMountFields === 'function') ensureSaveMountFields();
+    const titleEl = document.getElementById('city-shop-title');
+    const bodyEl = document.getElementById('city-shop-body');
+    if (!bodyEl) return;
+    window._petHouseModalOpen = false;
+    if (titleEl) titleEl.textContent = '🔧 TIỆM ĐỘ XE • ĐỔI MÀU SƠN & BẢO DƯỠNG SGU';
+
+    const owned = save.ownedMounts || [];
+    if (!_autoSelectedMount || !owned.includes(_autoSelectedMount)) {
+      _autoSelectedMount = (save.activeMount && owned.includes(save.activeMount)) ? save.activeMount : (owned[0] || null);
+    }
+
+    let html = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;background:#1e293b;border:3px solid #facc15;padding:8px 10px;margin-bottom:8px;box-shadow:0 3px 0 #020617;">
+        <span style="font-weight:900;color:#fef08a;font-size:0.84rem;">🪙 Ví hiện có: <strong style="color:#4ade80;">${save.coins || 0} Xu</strong></span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button type="button" class="arc-px-btn ${_autoShopTab === 'paint' ? 'start' : 'lb'} sm" style="min-height:36px;" onclick="setAutoShopTab('paint')">🎨 Đổi Màu Sơn</button>
+          <button type="button" class="arc-px-btn ${_autoShopTab === 'tune' ? 'start' : 'purple'} sm" style="min-height:36px;" onclick="setAutoShopTab('tune')">⚡ Độ Tốc Độ</button>
+          <button type="button" class="arc-px-btn ${_autoShopTab === 'wash' ? 'start' : 'mint'} sm" style="min-height:36px;" onclick="setAutoShopTab('wash')">🧼 Rửa &amp; Bảo Dưỡng</button>
+        </div>
+      </div>
+    `;
+
+    if (owned.length === 0) {
+      html += `
+        <div style="background:#0f172a;border:3px solid #f59e0b;padding:12px;font-size:0.82rem;color:#fef3c7;">
+          🏎️ Bạn chưa sở hữu xe nào! Ghé <strong>Showroom Xe SGU</strong> mua xe rồi mang qua đây độ tốc độ &amp; đổi màu sơn nhé!
+        </div>
+      `;
+      bodyEl.innerHTML = html;
+      if (typeof openModal === 'function') openModal('modal-city-shop');
+      return;
+    }
+
+    // Vehicle selector strip + live preview canvas
+    const def = getMountDef(_autoSelectedMount);
+    const st = window.getVehicleState(_autoSelectedMount);
+    const cleanPct = Math.round(100 - st.dirt);
+    html += `
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
+        ${owned.map(id => {
+          const d = getMountDef(id);
+          return d ? `<button type="button" class="arc-px-btn ${_autoSelectedMount === id ? 'start' : 'back'} sm" style="min-height:34px;" onclick="selectAutoShopMount('${id}')">${d.icon} ${esc(d.name.split(' ').slice(0, 3).join(' '))}</button>` : '';
+        }).join('')}
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;background:#0f172a;border:3px solid #38bdf8;padding:10px;margin-bottom:10px;">
+        <canvas id="auto-shop-preview-cv" width="96" height="64" style="width:96px;height:64px;image-rendering:pixelated;border:2.5px solid #facc15;background:#1e293b;flex:none;"></canvas>
+        <div style="font-size:0.78rem;line-height:1.5;color:#e2e8f0;">
+          <div style="font-weight:900;color:#fef08a;font-size:0.9rem;">${def ? def.icon + ' ' + esc(def.name) : ''}</div>
+          <div>⚡ Độ tốc độ: <strong style="color:#c084fc;">Lv.${st.tuneLv}/3</strong> • ✨ Độ sạch: <strong style="color:${cleanPct <= 35 ? '#f97316' : '#4ade80'};">${cleanPct}%</strong></div>
+          <div>🎨 Màu sơn: <strong style="color:#7dd3fc;">${st.paint ? (VEHICLE_PAINT_COLORS.find(p => p.id === st.paint)?.name || st.paint) : 'Nguyên bản'}</strong></div>
+        </div>
+      </div>
+    `;
+
+    if (_autoShopTab === 'paint') {
+      html += `
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;">
+          ${VEHICLE_PAINT_COLORS.map(p => {
+            const cur = st.paint === p.id;
+            return `
+              <button type="button" class="arc-px-btn ${cur ? 'start' : 'back'} sm" style="min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;" onclick="paintSelectedVehicle('${_autoSelectedMount}','${p.id}')">
+                <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;background:${p.main};border:2px solid #fff;display:inline-block;"></span>${p.name}</span>
+                <span style="color:#fef08a;font-size:0.7rem;">${cur ? '✔' : p.price + ' Xu'}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${st.paint ? `<div style="margin-top:8px;"><button type="button" class="arc-px-btn lb sm" onclick="paintSelectedVehicle('${_autoSelectedMount}','reset')">🔄 Khôi Phục Màu Zin (Miễn Phí)</button></div>` : ''}
+      `;
+    } else if (_autoShopTab === 'tune') {
+      html += `<div style="display:flex;flex-direction:column;gap:8px;">
+        ${VEHICLE_TUNE_TIERS.map(t => {
+          const done = st.tuneLv >= t.lv;
+          const next = st.tuneLv + 1 === t.lv;
+          const canBuy = next && (save.coins || 0) >= t.price;
+          return `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:${done ? '#3b0764' : '#1e293b'};border:3px solid ${done ? '#c084fc' : (next ? '#38bdf8' : '#334155')};box-shadow:0 3px 0 #020617;">
+              <div>
+                <div style="font-weight:900;color:#fef08a;font-size:0.86rem;">⚡ Lv.${t.lv}: ${t.name} <span style="color:#4ade80;font-size:0.74rem;">(${t.boostTxt})</span></div>
+                <div style="font-size:0.74rem;color:#cbd5e1;margin-top:2px;">${t.desc}</div>
+              </div>
+              ${done
+                ? '<span style="color:#4ade80;font-weight:900;font-size:0.78rem;">✔ ĐÃ ĐỘ</span>'
+                : `<button type="button" class="arc-px-btn ${canBuy ? 'start' : 'back'} sm" style="min-height:40px;flex:none;" onclick="upgradeVehicleTuneLv('${_autoSelectedMount}',${t.lv})">🪙 ${t.price} Xu</button>`}
+            </div>
+          `;
+        }).join('')}
+      </div>`;
+    } else {
+      html += `
+        <div style="background:#1e293b;border:3px solid #38bdf8;padding:12px;">
+          <div style="font-size:0.82rem;color:#e0f2fe;margin-bottom:8px;line-height:1.5;">
+            🧼 Xe chạy lâu ngày sẽ dính bùn đất, trầy xước &amp; xì khói cũ dần! Bảo dưỡng định kỳ giúp xe sạch bóng <strong>100%</strong> như xe mới xuất xưởng (+10 XP).
+          </div>
+          <div style="font-size:0.78rem;color:#bae6fd;margin-bottom:4px;font-weight:900;">✨ Độ sạch &amp; mới của xe: <strong style="color:${cleanPct <= 35 ? '#f97316' : '#4ade80'};">${cleanPct}%</strong></div>
+          <div style="height:12px;background:#020617;border:2px solid #475569;margin-bottom:10px;">
+            <div style="height:100%;width:${cleanPct}%;background:linear-gradient(90deg,#f97316,#facc15,#38bdf8);"></div>
+          </div>
+          <button type="button" class="arc-px-btn ${st.dirt < 2 ? 'back' : 'mint'} sm" style="min-height:44px;width:100%;" onclick="washAndMaintainVehicle('${_autoSelectedMount}')">
+            ${st.dirt < 2 ? '✨ Xe Đang Sạch Bóng 100%!' : '🧼 Rửa Xe & Bảo Dưỡng Toàn Diện • 🪙 25 Xu (+10 XP)'}
+          </button>
+        </div>
+      `;
+    }
+
+    bodyEl.innerHTML = html;
+    // Render live vehicle preview (showing current paint, dirt & tune!)
+    const cv = document.getElementById('auto-shop-preview-cv');
+    if (cv && typeof drawMountUnder === 'function') {
+      const g = cv.getContext('2d');
+      g.imageSmoothingEnabled = false;
+      g.clearRect(0, 0, 96, 64);
+      drawMountUnder(g, _autoSelectedMount, 32, 22, 'right', 16, true, st);
+    }
+    if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+    if (typeof openModal === 'function') openModal('modal-city-shop');
+  };
+
+  // ==========================================================================
+  // 3. BESPOKE 16-BIT EXTERIOR ARCHITECTURE (GAS STATION & AUTO TUNE SHOP)
+  // ==========================================================================
+  window.drawCityAutoServiceStructure = function (ctx, st, sx, sy, tickNow) {
+    const TILE = 32;
+    const O = '#020617';
+    const w = (st.w || 6) * TILE, h = (st.h || 4) * TILE;
+    if (st.kind === 'city_gas_station') {
+      // ⛽ OPEN-AIR PETROL STATION CANOPY WITH 3 FUEL PUMPS & GLOWING SIGN!
+      ctx.fillStyle = '#334155'; ctx.fillRect(sx + 4, sy + h - 42, w - 8, 42);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 8, sy + h - 40, w - 16, 3);
+      // Support steel pillars
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(sx + 14, sy + 28, 10, h - 38); ctx.fillRect(sx + w - 24, sy + 28, 10, h - 38);
+      // 3 Red-Yellow Digital Fuel Pumps
+      [sx + 44, sx + 88, sx + 132].forEach(px => {
+        ctx.fillStyle = O; ctx.fillRect(px, sy + h - 46, 20, 32);
+        ctx.fillStyle = '#dc2626'; ctx.fillRect(px + 2, sy + h - 44, 16, 28);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(px + 4, sy + h - 41, 12, 9);
+        ctx.fillStyle = '#facc15'; ctx.fillRect(px + 5, sy + h - 28, 10, 6);
+      });
+      // Illuminated Emerald-Yellow Gas Station Canopy Roof
+      ctx.fillStyle = O; ctx.fillRect(sx - 4, sy + 4, w + 8, 30);
+      ctx.fillStyle = '#059669'; ctx.fillRect(sx - 2, sy + 6, w + 4, 26);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(sx - 2, sy + 25, w + 4, 6);
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 12px Consolas'; ctx.textAlign = 'center';
+      ctx.fillText('⛽ TRẠM XĂNG SGU 24/7', sx + w / 2, sy + 21);
+      return true;
+    }
+    if (st.kind === 'city_auto_shop') {
+      // 🔧 BESPOKE RACING GARAGE & AUTO TUNE SHOP (ENTERABLE -> ZONE 79!)
+      ctx.fillStyle = 'rgba(15,23,42,0.28)'; ctx.fillRect(sx + 4, sy + h - 6, w - 4, 10);
+      ctx.fillStyle = O; ctx.fillRect(sx, sy + 14, w, h - 14);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(sx + 3, sy + 17, w - 6, h - 20);
+      // Racing checkered stripe along upper facade
+      for (let cx = 4; cx < w - 8; cx += 12) {
+        ctx.fillStyle = ((cx / 12) % 2 === 0) ? '#f8fafc' : '#0f172a';
+        ctx.fillRect(sx + cx, sy + 20, 12, 7);
+      }
+      // Roof Neon Signboard + Giant Spinning Alloy Wheel Emblem!
+      ctx.fillStyle = O; ctx.fillRect(sx + 10, sy - 6, w - 20, 22);
+      ctx.fillStyle = '#7c3aed'; ctx.fillRect(sx + 12, sy - 4, w - 24, 18);
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10.5px Consolas'; ctx.textAlign = 'center';
+      ctx.fillText('🔧 ĐỘ XE • SƠN • BẢO DƯỠNG', sx + w / 2, sy + 9);
+      // Wide Illuminated Workshop Entrance Door (center bay)
+      const dx = sx + w / 2 - 28;
+      ctx.fillStyle = O; ctx.fillRect(dx - 2, sy + 44, 60, h - 44);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(dx, sy + 46, 56, h - 46);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(dx + 4, sy + 50, 48, 8);
+      // Side paint & turbo display windows
+      ctx.fillStyle = '#fb923c'; ctx.fillRect(sx + 12, sy + 52, 34, 24);
+      ctx.fillStyle = '#c084fc'; ctx.fillRect(sx + w - 46, sy + 52, 34, 24);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 8.5px Consolas';
+      ctx.fillText('🎨SƠN', sx + 29, sy + 67);
+      ctx.fillText('⚡ĐỘ', sx + w - 29, sy + 67);
+      return true;
+    }
+    return false;
+  };
+
+  // ==========================================================================
+  // 4. ZONE 79 INTERIOR RENDERER & INTERACTION (🔧 TIỆM ĐỘ XE SGU — 18x12)
+  // ==========================================================================
+  function buildAutoShopMap() {
+    const W = 18, H = 12;
+    const g = Array.from({ length: H }, () => Array(W).fill('.'));
+    const put = (x, y, ch) => { g[y][x] = ch; };
+    for (let x = 0; x < W; x++) { put(x, 0, 'W'); put(x, 1, 'W'); put(x, H - 1, 'W'); }
+    for (let y = 0; y < H; y++) { put(0, y, 'W'); put(W - 1, y, 'W'); }
+    // Paint Booth ('P'), Dyno Engine Tuner ('D'), Car Wash & Maintenance Bay ('S')
+    put(2, 3, 'P'); put(3, 3, 'P'); put(4, 3, 'P');
+    put(8, 3, 'D'); put(9, 3, 'D');
+    put(13, 3, 'S'); put(14, 3, 'S'); put(15, 3, 'S');
+    put(8, 10, 'R'); put(9, 10, 'R');
+    put(8, 11, 'E'); put(9, 11, 'E');
+    return g.map(r => r.join(''));
+  }
+
+  window.drawAutoShopInteriorRoom = function (ctx, z, cols, rows, ox, oy, tickNow) {
+    const TILE = 32, O = '#020617';
+    ctx.fillStyle = '#090d16'; ctx.fillRect(0, 0, 768, 480);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const ch = z.map[r][c], sx = c * TILE - ox, sy = r * TILE - oy;
+      ctx.fillStyle = ((r + c) % 2 === 0) ? '#1e293b' : '#263348';
+      ctx.fillRect(sx, sy, TILE, TILE);
+      if (ch === 'W') {
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(sx, sy, TILE, TILE);
+        ctx.fillStyle = '#334155'; ctx.fillRect(sx + 1, sy + 2, TILE - 2, TILE - 8);
+        ctx.fillStyle = '#a855f7'; ctx.fillRect(sx, sy + TILE - 6, TILE, 3);
+      } else if (ch === 'P') {
+        ctx.fillStyle = O; ctx.fillRect(sx + 2, sy + 2, 28, 28);
+        const colsArr = ['#ef4444', '#38bdf8', '#facc15', '#ec4899'];
+        ctx.fillStyle = colsArr[(c + Math.floor(tickNow / 20)) % colsArr.length];
+        ctx.fillRect(sx + 4, sy + 4, 24, 24);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 8, sy + 12, 16, 8);
+      } else if (ch === 'D') {
+        ctx.fillStyle = O; ctx.fillRect(sx + 2, sy + 2, 28, 28);
+        ctx.fillStyle = '#581c87'; ctx.fillRect(sx + 4, sy + 4, 24, 24);
+        ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 7, sy + 7, 18, 6);
+        ctx.fillStyle = (Math.floor(tickNow / 8) % 2 === 0) ? '#38bdf8' : '#c084fc';
+        ctx.fillRect(sx + 8, sy + 16, 16, 8);
+      } else if (ch === 'S') {
+        ctx.fillStyle = '#0369a1'; ctx.fillRect(sx + 1, sy + 1, TILE - 2, TILE - 2);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(sx + 4, sy + 4, TILE - 8, TILE - 8);
+        const f = Math.round(Math.sin(tickNow * 0.14 + c) * 2);
+        ctx.fillStyle = '#e0f2fe'; ctx.fillRect(sx + 8, sy + 10 + f, 7, 5); ctx.fillRect(sx + 17, sy + 16 - f, 7, 5);
+      } else if (ch === 'R') {
+        ctx.fillStyle = '#b91c1c'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 8);
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(sx + 4, sy + 6, TILE - 8, TILE - 12);
+      } else if (ch === 'E') {
+        ctx.fillStyle = '#15803d'; ctx.fillRect(sx + 2, sy + 4, TILE - 4, TILE - 6);
+        ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + 4, sy + 6, TILE - 8, TILE - 10);
+        ctx.fillStyle = '#fef08a'; ctx.font = 'bold 9.5px Consolas'; ctx.textAlign = 'center';
+        ctx.fillText('PHỐ', sx + 16, sy + 20);
+      }
+    }
+    if (typeof drawNameplate === 'function') {
+      drawNameplate(9 * TILE - ox, 1 * TILE - oy + 11, '🔧 TIỆM ĐỘ XE • SƠN XE & BẢO DƯỠNG SGU', 'rgba(88,28,135,0.94)', '#fef08a');
+      drawNameplate(3.5 * TILE - ox, 3 * TILE - oy - 4, '🎨 Buồng Sơn Xe', 'rgba(220,38,38,0.92)', '#fef08a');
+      drawNameplate(9 * TILE - ox, 3 * TILE - oy - 4, '⚡ Độ Động Cơ Turbo', 'rgba(124,58,237,0.92)', '#fef08a');
+      drawNameplate(14.5 * TILE - ox, 3 * TILE - oy - 4, '🧼 Rửa & Bảo Dưỡng', 'rgba(2,132,199,0.92)', '#fef08a');
+      drawNameplate(9 * TILE - ox, 11 * TILE - oy - 4, '🚪 Ra TP SGU', 'rgba(21,128,61,0.92)', '#fef08a');
+    }
+  };
+
+  window.interactAutoShopTile = function (ch) {
+    if (ch === 'P') { window.openAutoTuneShopModal('paint'); return true; }
+    if (ch === 'D') { window.openAutoTuneShopModal('tune'); return true; }
+    if (ch === 'S') { window.openAutoTuneShopModal('wash'); return true; }
+    return false;
+  };
+
+  // Auto-inject Zone 79 (Enterable Auto Tune & Paint Shop) into every course!
+  (function registerAutoShopInteriorZone() {
+    if (typeof COURSES === 'undefined' || !Array.isArray(COURSES)) return;
+    const tpl = {
+      id: 79,
+      code: 'AUTO SHOP',
+      name: '🔧 Tiệm Độ Xe, Sơn Xe & Bảo Dưỡng SGU',
+      badgeName: '🔧 Tiệm Độ Xe SGU',
+      isIndoor: true,
+      isAutoShopRoom: true,
+      theme: { grass: '#1e293b', path: '#334155', water: '#38bdf8', tree: '#0f172a', flower: '#facc15' },
+      particle: 'none',
+      spawn: { x: 8, y: 9 },
+      map: buildAutoShopMap(),
+      structures: [],
+      warps: [
+        { x: 8, y: 11, toZone: 89, toX: 14, toY: 18, toDir: 'down', label: 'Ra Thành Phố SGU' },
+        { x: 9, y: 11, toZone: 89, toX: 14, toY: 18, toDir: 'down', label: 'Ra Thành Phố SGU' }
+      ],
+      npcs: [
+        {
+          id: 'npc_auto_tuner', name: 'Thợ Độ Xe Khôi', x: 9, y: 6, cityShopKind: 'auto_shop',
+          spriteCfg: { hair: '#0f172a', skin: '#fde0c4', coat: '#7c3aed', trim: '#facc15', pants: '#1e293b', hat: 'cap', glasses: 'none' },
+          intro: 'Chào tay đua! Ghé Buồng Sơn để đổi 8 màu sơn siêu xe, Bàn Dyno để độ tốc độ lên tới +30% & Khu Rửa Xe làm sạch bùn đất cũ bẩn nhé!'
+        }
+      ],
+      story: { chapter: '🔧 Tiệm Độ Xe & Bảo Dưỡng SGU', crisis: 'Đổi màu sơn, độ động cơ Turbo/Nitro và rửa sạch bảo dưỡng xe!', whyWild: '', whyBoss: '' }
+    };
+    COURSES.forEach(c => {
+      if (!c || !Array.isArray(c.zones)) return;
+      if (!c.zones.some(z => z.id === 79)) {
+        c.zones.push({ ...tpl, warps: tpl.warps.map(w => ({ ...w })), npcs: tpl.npcs.map(n => ({ ...n })), structures: [] });
+      }
+      if (typeof NPC_SPRITES !== 'undefined' && typeof buildChibiSprite === 'function') {
+        tpl.npcs.forEach(n => {
+          NPC_SPRITES[c.slug + ':' + n.id] = buildChibiSprite({
+            skin: '#fde0c4', skinSh: '#e7b992', hair: '#0f172a', hairHi: '#475569',
+            longHair: false, hatStyle: 'cap', hatColor: '#7c3aed', cap: null,
+            coat: '#7c3aed', coatSh: '#4c1d95', coatHi: '#facc15', pants: '#1e293b', boots: '#0f172a', accent: '#facc15', scarf: null, glasses: false, apron: false
+          }, 'down', 0);
+        });
+      }
+    });
+  })();
 })();
 
 // ============================================================================
