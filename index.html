@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.29.1-mxdmqzyw" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.29.1-mxdmqzyw" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.29.1-mxdmqzyw" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.29.1-mxdmqzyw" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.29.1-mxdmqzyw" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.29.1-mxdmqzyw" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.29.1-mxdmqzyw" />
+  <link rel="manifest" href="./manifest.json?v=0.29.2-mxdmtu6u" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.29.2-mxdmtu6u" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.29.2-mxdmtu6u" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.29.2-mxdmtu6u" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.29.2-mxdmtu6u" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.29.2-mxdmtu6u" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.29.2-mxdmtu6u" />
   <script>
-    window.APP_BUILD_ID = "0.29.1-mxdmqzyw";
+    window.APP_BUILD_ID = "0.29.2-mxdmtu6u";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4772,17 +4772,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.29.1-mxdmqzyw so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.29.2-mxdmtu6u so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.29.1-mxdmqzyw"></script>
-<script src="./courses_data.js?v=0.29.1-mxdmqzyw"></script>
-<script src="./exam_bank.js?v=0.29.1-mxdmqzyw"></script>
-<script src="./member_db_guides.js?v=0.29.1-mxdmqzyw"></script>
-<script src="./code_previews.js?v=0.29.1-mxdmqzyw"></script>
-<script src="./changelog_data.js?v=0.29.1-mxdmqzyw"></script>
-<script src="./world_map_ui.js?v=0.29.1-mxdmqzyw"></script>
-<script src="./locate_files.js?v=0.29.1-mxdmqzyw"></script>
-<script src="./cloze_bank.js?v=0.29.1-mxdmqzyw"></script>
+<script src="./config.js?v=0.29.2-mxdmtu6u"></script>
+<script src="./courses_data.js?v=0.29.2-mxdmtu6u"></script>
+<script src="./exam_bank.js?v=0.29.2-mxdmtu6u"></script>
+<script src="./member_db_guides.js?v=0.29.2-mxdmtu6u"></script>
+<script src="./code_previews.js?v=0.29.2-mxdmtu6u"></script>
+<script src="./changelog_data.js?v=0.29.2-mxdmtu6u"></script>
+<script src="./world_map_ui.js?v=0.29.2-mxdmtu6u"></script>
+<script src="./locate_files.js?v=0.29.2-mxdmtu6u"></script>
+<script src="./cloze_bank.js?v=0.29.2-mxdmtu6u"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -40688,6 +40688,14 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
 
   // Smoothly animate per-floor visibility so the floor you leave dims gracefully while the floor you enter brightens!
   const bands = Array.isArray(z._floorBands) ? z._floorBands : [{ floor: activeFloor, y0: 0, y1: rows - 1, totalEndY: rows - 1, mainH: z._mainH || rows, hasBalcony: z._hasBalcony, stairX: z._stairX || (cols - 3) }];
+  const heroX = (typeof save !== 'undefined' && save) ? save.px : 4;
+  const activeBand = bands.find(b => b.floor === activeFloor) || bands[0];
+  const heroOnBalcony = Boolean(
+    activeBand && activeBand.hasBalcony && (
+      heroY >= activeBand.y0 + activeBand.mainH - 0.35 ||
+      (z.map[Math.round(heroY)] && z.map[Math.round(heroY)][Math.round(heroX)] === 'B')
+    )
+  );
   bands.forEach(b => {
     const target = (b.floor === activeFloor) ? 1 : 0.34;
     const curA = (window._homeFloorVisAlpha[b.floor] !== undefined) ? window._homeFloorVisAlpha[b.floor] : target;
@@ -40706,6 +40714,9 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
     const sy = r * TILE - oy;
     if (sy < -TILE || sy > 520) continue;
     const fHere = rowFloor(r);
+    // When standing out on the Balcony, hide ALL lower floors (e.g. Tầng Trệt) so only the open outdoor Garden shows below!
+    if (heroOnBalcony && fHere < activeFloor) continue;
+    if (heroOnBalcony && activeBand && r >= activeBand.y0 + activeBand.mainH + 3) continue;
     for (let c = 0; c < cols; c++) {
       const sx = c * TILE - ox;
       if (sx < -TILE || sx > 800) continue;
@@ -40897,6 +40908,7 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
     const f = it.floor || 1;
     const b = window.getHomeFloorBand(z, f);
     if (!b || f > (z._maxFloors || 1)) return;
+    if (heroOnBalcony && f < activeFloor) return;
     if (f !== activeFloor && it.y >= b.mainH) return;
     const wx = it.x * TILE - ox;
     const wy = (b.y0 + it.y) * TILE - oy;
@@ -40928,21 +40940,23 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
   bands.forEach(band => {
     if (!band.hasBalcony || band.floor !== activeFloor) return;
     const railY = (band.y0 + band.mainH + 3) * TILE - oy;
-    const yardH = 3 * TILE;
+    const yardH = heroOnBalcony ? Math.max(4 * TILE, 500 - railY) : (3 * TILE);
     if (railY > 520 || railY + yardH < -32) return;
-    const ovW = ((z._maxFloors || 1) > 1 ? (band.stairX - 1) : cols) * TILE - ox;
-    const ovX = Math.max(0, -ox);
+    const ovX = heroOnBalcony ? 0 : Math.max(0, -ox);
+    const ovW = heroOnBalcony ? 768 : (((z._maxFloors || 1) > 1 ? (band.stairX - 1) : cols) * TILE - ox);
     const drawW = Math.max(0, Math.min(768, ovW) - ovX);
     if (drawW > 0) {
       ctx.fillStyle = '#16a34a'; ctx.fillRect(ovX, railY, drawW, yardH);
-      for (let gr = 0; gr < 3; gr++) {
+      const stripeRows = Math.ceil(yardH / TILE);
+      for (let gr = 0; gr < stripeRows; gr++) {
         ctx.fillStyle = (gr % 2 === 0) ? 'rgba(21,128,61,0.35)' : 'rgba(74,222,128,0.16)';
         ctx.fillRect(ovX, railY + gr * TILE, drawW, TILE);
       }
       ctx.fillStyle = 'rgba(15,23,42,0.28)'; ctx.fillRect(ovX, railY, drawW, 8);
       const pathX = (z._mainCenterX - 1.5) * TILE - ox;
-      if (pathX + 3 * TILE <= ovW) {
+      if (heroOnBalcony || pathX + 3 * TILE <= ovW) {
         ctx.fillStyle = '#cbd5e1'; ctx.fillRect(pathX, railY, 3 * TILE, yardH);
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(pathX, railY, 3, yardH); ctx.fillRect(pathX + 3 * TILE - 3, railY, 3, yardH);
       }
     }
     let belowCount = 0;
@@ -40977,6 +40991,7 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
   // SMOOTH DYNAMIC FLOOR DIMMING: Dim non-active floors smoothly (leaving staircase/elevator shaft bright & clear!)
   if (bands.length > 1) {
     bands.forEach(band => {
+      if (heroOnBalcony && band.floor < activeFloor) return;
       const vis = (window._homeFloorVisAlpha[band.floor] !== undefined) ? window._homeFloorVisAlpha[band.floor] : (band.floor === activeFloor ? 1 : 0.34);
       const dimAlpha = Math.max(0, 1 - vis);
       if (dimAlpha < 0.02) return;
@@ -41000,6 +41015,7 @@ window.drawHomeInteriorRoomV2 = function (ctx, z, cols, rows, ox, oy, tickNow) {
     const maxF = z._maxFloors || 1;
     const cx = (z._mainCenterX || cols / 2) * TILE - ox;
     bands.forEach(band => {
+      if (heroOnBalcony && band.floor < activeFloor) return;
       const headerY = (band.y0 + 1) * TILE - oy + 12;
       if (headerY > -30 && headerY < 510) {
         const fLbl = window.getHomeFloorLabel(band.floor).toUpperCase();

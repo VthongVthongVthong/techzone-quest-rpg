@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.29.1';
+  const APP_VERSION = '0.29.2';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.29.2',
+      date: '08/12/2026',
+      title: '🌿 Ẩn Hoàn Toàn Tầng Trệt Khi Bước Ra Ban Công — Mở Rộng Sân Vườn Xanh Mát Phía Dưới!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'BAN CÔNG THOÁNG ĐẸP', text: '🌿 Khi nhân vật bước ra **Ban Công ngoài trời**, toàn bộ **Tầng Trệt (và các tầng dưới)** được ẩn hoàn toàn — thay bằng **thảm cỏ sân vườn xanh mát + lối đi lát đá trải rộng xuống tận mép dưới màn hình**, ngắm bạn bè dưới sân cực tự nhiên!' }
+      ]
+    },
     {
       version: '0.29.1',
       date: '08/12/2026',
       title: '🔧 Fix Triệt Để Lỗi Bấm Tầng Thang Máy Không Chạy (`closeModal` Null Guard khi chưa mở modal nội thất)!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'FIX THANG MÁY', text: '🛗 Khắc phục triệt để lỗi `TypeError: Cannot read properties of null (reading classList)` tại `closeModal` / `closeHomeFurnitureModal` khi nhấn chọn tầng trên bảng phím thang máy mới — thang máy giờ đóng cửa, chạy xuyên tầng & mở cửa mượt 100% cả chiều lên lẫn chiều xuống!' }
       ]
