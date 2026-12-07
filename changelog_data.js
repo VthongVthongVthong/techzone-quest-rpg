@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.27.0';
+  const APP_VERSION = '0.27.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.27.1',
+      date: '08/12/2026',
+      title: '🐾 Tương Tác Pet Trực Tiếp Ngoài Bản Đồ (Như Tương Tác Bạn Bè) • 🥣 Phải Mua Đồ Ăn (Trừ Số Lượng) & Mua Banh Mới Chơi Được • 🏡 Khay Thức Ăn Tự Động Tại Nhà Pet Cho Pet Tự Ăn Theo Thời Gian!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'TƯƠNG TÁC NGOÀI MAP', text: '🐾 Click vào Pet nay mở **bảng chọn gọn kiểu tương tác bạn bè** — bấm phát đóng menu và **tương tác diễn ra trực tiếp ngoài bản đồ chính** (ném banh nảy thật trên đường để Pet chạy đuổi vồ, đặt bát đồ ăn ngay trước mặt Pet, tim bay khi vuốt ve)!' },
+        { tag: 'MUA ĐỒ ĂN & BANH', text: '🥣🧶 Thêm **3 loại Đồ Ăn Pet** (*🥣 Hạt Dinh Dưỡng 15 Xu, 🍼 Sữa Tăng Trưởng 20 Xu, 🥫 Pate Cá Hồi 25 Xu*) tại Pet Shop — **bắt buộc phải mua đồ ăn (trừ `-1` mỗi lần cho ăn) và phải mua banh/đồ chơi mới ném banh được** (không tặng sẵn)!' },
+        { tag: 'TỰ ĂN TẠI NHÀ PET', text: '🏡 Bổ sung **🥣 Khay Thức Ăn Tự Động ngay tại Nhà Cho Pet** (vẽ bát thức ăn đầy/vơi ngoài vườn kèm số lượng `🥣xN`): bỏ đồ ăn vào khay để **các bé Pet nghỉ ở nhà tự ăn 1 phần mỗi 10 phút (+15 XP Pet/lượt, hoạt động cả khi offline)** và tự lớn lên theo thời gian!' }
+      ]
+    },
     {
       version: '0.27.0',
       date: '08/12/2026',
       title: '⛽ Hệ Thống Xăng Xe & Trạm Xăng 24/7 • 🔧 Tiệm Độ Tốc Độ, Đổi 8 Màu Sơn & Bảo Dưỡng Rửa Xe (`Zone 79`) • 💩 Hiệu Ứng Xe Bẩn Cũ Dần • 🚘 Gara Gọn Chỉ Gồm Slot/Quản Lý Xe + Mua Mở Rộng Tới 12 Slot!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'XĂNG & TRẠM XĂNG', text: '⛽ Xe máy, mô tô & ô tô nay có **bình xăng thực tế (0–100%)** hiển thị trực tiếp trên thanh HUD góc dưới trái! Khi hết xăng xe chạy rất chậm — ghé **⛽ Trạm Xăng SGU 24/7** (*Nhân Viên Nam*) ở Đại Lộ Nam TP SGU đổ đầy xăng (4–20 Xu) hoặc mua **🛢️ Bình Xăng Dự Phòng (25 Xu)**!' },
         { tag: 'TIỆM ĐỘ & SƠN XE', text: '🔧 Khai trương **Tiệm Độ Xe, Sơn Xe & Bảo Dưỡng SGU (`Zone 79`, đi vào bên trong được!)** tại Đại Lộ Tây-Giữa TP SGU (*Thợ Độ Xe Khôi*): **🎨 Đổi 8 màu sơn xe (`45 Xu`)**, **⚡ Độ Động Cơ 3 Cấp (`90 / 180 / 320 Xu`, +10%→+30% tốc độ + tia lửa ống xả & đèn gầm Neon)** và **🧼 Rửa & Bảo Dưỡng Xe (`25 Xu`, +10 XP)**!' },
