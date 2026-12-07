@@ -5,14 +5,25 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.17.6';
+  const APP_VERSION = '0.17.7';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.17.7',
+      date: '07/12/2026',
+      title: '🎒 Túi Đồ & Bản Đồ 16-Bit Pixel • 🕹️ Floating Joystick Động 1/4 Trái • 🗺️ Fix Che Minimap & Tour SGU Land!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'PIXEL UI', text: '🎒🗺️ Thiết kế lại hoàn toàn giao diện **Túi Đồ (`#modal-bag`)** (Thú Cưng, Hào Quang, Phương Tiện, Vật Phẩm) và **Bản Đồ Thế Giới (`#modal-questmap`)** cùng khung Nhiệm Vụ / Huy Hiệu bên dưới sang phong cách **16-Bit Pixel RPG** viền vàng-đen đồng bộ!' },
+        { tag: 'JOYSTICK ĐỘNG', text: '🕹️ Thêm **Floating Dynamic Joystick** trên điện thoại (cả **màn ngang & màn dọc**): chỉ cần chạm & kéo ở bất kỳ điểm nào vùng **1/4 bên trái màn hình**, Joystick 16-bit sẽ tự xuất hiện ngay dưới ngón tay cái để di chuyển cực mượt!' },
+        { tag: 'SỬA LỖI', text: '🗺️ Fix lỗi **Minimap góc trên phải trên điện thoại ngang** bị thanh menu nhanh che (tự động hạ xuống ngay dưới thanh menu) và fix `z-index` lớp **Tour Hướng Dẫn (`#px-coach-layer`)** nổi hẳn lên trên Bản Đồ Thế Giới để khoanh tròn `🎡 SGU LAND` rõ nét 100%!' },
+        { tag: 'TỐI GIẢN', text: '✨ Gỡ nút **Hướng Dẫn** trùng lặp ngoài UI chính (vẫn luôn có **🎯 Tour Hướng Dẫn** bên trong menu **⚙️ Cài Đặt**).' }
+      ]
+    },
     {
       version: '0.17.6',
       date: '07/12/2026',
       title: '🛡️ Chống Spam Tài Khoản Clone: Giới Hạn Tối Đa 2 Tài Khoản / Thiết Bị / Ngày!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'BẢO MẬT', text: '🛡️ Giới hạn mỗi thiết bị chỉ được đăng ký tối đa **2 tài khoản / ngày** (tự reset sau 00:00), hiển thị rõ số lượt còn lại ngay trên form Đăng Ký và lưu kiểm tra 2 lớp (LocalStorage + Cookie + Device Fingerprint gửi lên RPC `fn_register_player` phía Supabase DB).' }
       ]

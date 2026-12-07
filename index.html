@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.17.6-mxde1g91" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.6-mxde1g91" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.6-mxde1g91" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.6-mxde1g91" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.6-mxde1g91" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.6-mxde1g91" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.6-mxde1g91" />
+  <link rel="manifest" href="./manifest.json?v=0.17.7-mxdecncl" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.17.7-mxdecncl" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.17.7-mxdecncl" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.17.7-mxdecncl" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.17.7-mxdecncl" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.17.7-mxdecncl" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.17.7-mxdecncl" />
   <script>
-    window.APP_BUILD_ID = "0.17.6-mxde1g91";
+    window.APP_BUILD_ID = "0.17.7-mxdecncl";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -1813,7 +1813,7 @@
 
     /* ==================== 16-BIT PIXEL SPOTLIGHT COACHMARK WALKTHROUGH ==================== */
     #px-coach-layer {
-      position: fixed; inset: 0; z-index: 95; display: none; pointer-events: none;
+      position: fixed; inset: 0; z-index: 420; display: none; pointer-events: none;
       font-family: inherit;
     }
     #px-coach-layer.active { display: block; }
@@ -1830,7 +1830,7 @@
       background: rgba(7, 11, 24, 0.36);
     }
     #px-coach-ring {
-      position: fixed; pointer-events: none; z-index: 96;
+      position: fixed; pointer-events: none; z-index: 421;
       border: 4px solid #fde047;
       box-shadow:
         0 0 0 3px #17152e,
@@ -1860,7 +1860,7 @@
       50% { filter: drop-shadow(0 0 14px rgba(250, 204, 21, 1)); transform: scale(1.03); }
     }
     #px-coach-arrow {
-      position: fixed; z-index: 97; pointer-events: none; width: 34px; height: 34px;
+      position: fixed; z-index: 422; pointer-events: none; width: 34px; height: 34px;
       image-rendering: pixelated;
       filter: drop-shadow(0 3px 0 #17152e);
       animation: pxArrowBob 0.7s steps(2, end) infinite;
@@ -1885,7 +1885,7 @@
       50% { transform: translate(-5px, 0); }
     }
     #px-coach-card {
-      position: fixed; z-index: 97; pointer-events: auto;
+      position: fixed; z-index: 422; pointer-events: auto;
       width: min(372px, calc(100vw - 16px));
       background: #fffbeb;
       border: 4px solid #17152e;
@@ -1953,7 +1953,7 @@
     .px-coach-btn.ghost { background: #f1f5f9; color: #475569; }
     #px-coach-resume-ribbon {
       position: fixed; top: 8px; left: 50%; transform: translateX(-50%);
-      z-index: 98; display: none; pointer-events: auto;
+      z-index: 425; display: none; pointer-events: auto;
       background: #1e293b; color: #fde047; border: 3px solid #fde047;
       box-shadow: 0 4px 0 #17152e; border-radius: 6px;
       padding: 6px 11px; font-size: 0.77rem; font-weight: 900;
@@ -2074,11 +2074,13 @@
       .px-set-banner h2 { font-size: 0.88rem; }
     }
 
-    /* ==================== 16-BIT PIXEL DAILY QUESTS, TITLES, CHECK-IN & PEER INTERACTION ==================== */
+    /* ==================== 16-BIT PIXEL DAILY QUESTS, TITLES, CHECK-IN, PEER, BAG & WORLD MAP ==================== */
     #modal-daily-titles .px-set-shell,
     #modal-checkin-7d .px-set-shell,
     #modal-peer-action .px-set-shell,
-    #modal-pvp-invite .px-set-shell {
+    #modal-pvp-invite .px-set-shell,
+    #modal-bag .px-set-shell,
+    #modal-questmap .px-set-shell {
       max-width: 680px;
       max-height: 91vh;
       overflow-y: auto;
@@ -2093,11 +2095,17 @@
     }
     #modal-peer-action .px-set-shell { max-width: 540px; }
     #modal-pvp-invite .px-set-shell { max-width: 450px; }
+    #modal-bag .px-set-shell { max-width: 590px; }
+    #modal-questmap .px-set-shell { max-width: 760px; }
     #modal-daily-titles .px-set-btn,
     #modal-checkin-7d .px-set-btn,
     #modal-peer-action .px-set-btn,
     #modal-peer-action .c-btn,
-    #modal-pvp-invite .px-set-btn {
+    #modal-pvp-invite .px-set-btn,
+    #modal-bag .px-set-btn,
+    #modal-bag .c-btn,
+    #modal-questmap .px-set-btn,
+    #modal-questmap .c-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       width: 100%; min-height: 36px; padding: 6px 10px;
       font-family: inherit; font-size: 0.77rem; font-weight: 900; text-decoration: none;
@@ -2105,6 +2113,99 @@
       box-shadow: 0 3px 0 #020617, inset 0 2px 0 rgba(255,255,255,0.34), inset 0 -2px 0 rgba(0,0,0,0.22);
       transition: transform 0.06s, filter 0.1s; color: #0f172a; background: #e2e8f0;
       text-align: center; line-height: 1.2;
+    }
+    #modal-bag .c-btn, #modal-questmap .c-btn { width: auto; min-height: 30px; padding: 4px 10px; font-size: 0.74rem; }
+    #modal-bag .px-set-btn.px-close, #modal-questmap .px-set-btn.px-close {
+      width: auto; min-width: 34px; min-height: 32px; padding: 4px 10px;
+      background: #ef4444; color: #fff; text-shadow: 1px 1px 0 #020617;
+    }
+    #modal-bag .c-btn.mint, #modal-questmap .c-btn.mint { background: #4ade80; color: #052e16; }
+    #modal-bag .c-btn.blue, #modal-questmap .c-btn.blue { background: #38bdf8; color: #082f49; }
+    #modal-bag .c-btn.purple, #modal-questmap .c-btn.purple { background: #a855f7; color: #ffffff; text-shadow: 1px 1px 0 #020617; }
+    #modal-bag .c-btn.coral, #modal-questmap .c-btn.coral { background: #fb7185; color: #17152e; }
+    #modal-bag .c-btn.white, #modal-questmap .c-btn.white { background: #cbd5e1; color: #0f172a; }
+    /* 16-Bit Pixel Bag Components */
+    .px-bag-wallet {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      padding: 8px 10px; margin-bottom: 9px;
+      background: #1c1917; border: 2.5px solid #facc15;
+      box-shadow: 0 3px 0 #020617, inset 0 2px 0 rgba(254, 240, 138, 0.14);
+      font-family: Consolas, 'Courier New', monospace;
+    }
+    .px-bag-status {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 7px;
+      padding: 6px 9px; margin-bottom: 7px;
+      background: #0b1220; border: 2px solid #334155;
+      box-shadow: inset 0 2px 0 rgba(0,0,0,0.35);
+      font-size: 0.78rem; font-weight: 800; color: #e2e8f0;
+    }
+    .px-bag-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 9px;
+      padding: 7px 9px; background: #0f172a; border: 2.5px solid #334155;
+      box-shadow: 0 2px 0 #020617; color: #f8fafc;
+    }
+    .px-bag-row.active { background: #052e16; border-color: #4ade80; box-shadow: 0 2px 0 #020617, inset 0 0 12px rgba(74,222,128,0.16); }
+    .px-bag-row.locked { opacity: 0.68; background: #0b1120; }
+    .px-bag-empty {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 7px;
+      padding: 8px 10px; background: #0b1220; border: 2px dashed #475569;
+      font-size: 0.77rem; color: #cbd5e1; font-weight: 700; line-height: 1.45;
+    }
+    .px-bag-lock {
+      font-size: 0.7rem; font-weight: 900; color: #94a3b8; padding: 3px 7px;
+      background: #1e293b; border: 2px solid #475569; font-family: Consolas, monospace;
+    }
+    .px-bag-qty {
+      font-weight: 900; font-size: 0.84rem; padding: 3px 9px;
+      background: #facc15; border: 2px solid #020617; color: #020617;
+      box-shadow: 0 2px 0 #020617; font-family: Consolas, monospace;
+    }
+    /* 16-Bit Pixel World Map Below-Map Panels (Quest Log & Badge Case) */
+    .px-map-frame {
+      background: #020617; border: 3px solid #facc15;
+      box-shadow: 0 0 0 2px #020617, 0 4px 0 #020617;
+      overflow: hidden; margin-bottom: 10px;
+    }
+    #modal-questmap #world-map-info {
+      background: #0b1220; border-top: 2.5px solid #334155;
+      padding: 7px 10px; font-size: 0.78rem; font-weight: 800; color: #e2e8f0;
+      font-family: Consolas, 'Courier New', monospace;
+    }
+    #modal-questmap #quest-log {
+      font-size: 0.81rem; font-weight: 700; line-height: 1.55; color: #e2e8f0;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    #modal-questmap #quest-log strong { color: #fef08a; }
+    #modal-questmap #quest-log code {
+      background: #0b1220; color: #7dd3fc; border: 1.5px solid #334155;
+      padding: 1px 5px; font-family: Consolas, monospace; font-size: 0.75rem;
+    }
+    #modal-questmap #quest-log .story-mini {
+      background: #0b1220 !important; border: 2px solid #38bdf8 !important;
+      border-radius: 3px !important; color: #e0f2fe !important;
+      padding: 7px 9px !important; margin-bottom: 4px !important;
+      box-shadow: 0 2px 0 #020617 !important;
+    }
+    #modal-questmap #badge-case {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 6px;
+    }
+    #modal-questmap .badge-slot {
+      background: #0b1220 !important; border: 2px solid #334155 !important;
+      border-radius: 3px !important; color: #cbd5e1 !important;
+      box-shadow: 0 2px 0 #020617 !important;
+    }
+    #modal-questmap .badge-slot.earned {
+      background: #1e1b4b !important; border-color: #facc15 !important;
+      color: #fef08a !important;
+    }
+    /* Floating Dynamic Joystick (Left 1/4 Touch Zone on Mobile Landscape & Portrait!) */
+    .mjoy-zone.floating-active {
+      position: fixed !important;
+      margin: 0 !important;
+      z-index: 38 !important;
+      opacity: 1 !important;
+      pointer-events: none !important;
+      transition: none !important;
     }
     #modal-peer-action .px-set-btn:hover,
     #modal-peer-action .c-btn:hover,
@@ -3393,19 +3494,6 @@
         <span class="px-icon-lbl">Chat Nhóm</span>
       </button>
 
-      <!-- Pixel Guide Book: Hướng Dẫn Tương Tác -->
-      <button type="button" class="px-icon-btn" id="btn-newbie-guide" onclick="startPixelCoachTour(false)" title="Hướng Dẫn Tương Tác Khoanh Tròn &amp; Cẩm Nang Tân Thủ">
-        <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
-          <rect x="2" y="2" width="12" height="12" fill="#f59e0b"/>
-          <rect x="3" y="3" width="10" height="10" fill="#fef3c7"/>
-          <rect x="6" y="4" width="4" height="2" fill="#1d4ed8"/>
-          <rect x="9" y="6" width="2" height="2" fill="#1d4ed8"/>
-          <rect x="7" y="8" width="2" height="2" fill="#1d4ed8"/>
-          <rect x="7" y="11" width="2" height="2" fill="#dc2626"/>
-        </svg>
-        <span class="px-icon-lbl">Hướng Dẫn</span>
-      </button>
-
       <!-- Pixel Gear: Cài Đặt & Tiện Ích -->
       <button type="button" class="px-icon-btn" id="btn-settings" onclick="openModal('modal-settings')" title="Cài Đặt, Âm Thanh, Skin, Shop, Khóa Học &amp; Save">
         <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
@@ -3459,10 +3547,6 @@
         <span>Chat</span>
         <span class="mh-qdot gold" id="mh-chat-dot">!</span>
       </button>
-      <button type="button" class="mh-qbtn" id="mh-btn-guide" onclick="startPixelCoachTour(false)" title="Hướng Dẫn Tương Tác &amp; Cẩm Nang">
-        <span class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#f59e0b"/><rect x="3" y="3" width="10" height="10" fill="#fef3c7"/><rect x="6" y="4" width="4" height="2" fill="#1d4ed8"/><rect x="9" y="6" width="2" height="2" fill="#1d4ed8"/><rect x="7" y="8" width="2" height="2" fill="#1d4ed8"/><rect x="7" y="11" width="2" height="2" fill="#dc2626"/></svg></span>
-        <span>HD</span>
-      </button>
       <button type="button" class="mh-qbtn" id="mh-btn-settings" onclick="openModal('modal-settings')" title="Cài Đặt">
         <span class="ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="2" fill="#cbd5e1"/><rect x="6" y="13" width="4" height="2" fill="#cbd5e1"/><rect x="1" y="6" width="2" height="4" fill="#cbd5e1"/><rect x="13" y="6" width="2" height="4" fill="#cbd5e1"/><rect x="3" y="3" width="2" height="2" fill="#94a3b8"/><rect x="11" y="3" width="2" height="2" fill="#94a3b8"/><rect x="3" y="11" width="2" height="2" fill="#94a3b8"/><rect x="11" y="11" width="2" height="2" fill="#94a3b8"/><rect x="4" y="4" width="8" height="8" fill="#e2e8f0"/><rect x="6" y="6" width="4" height="4" fill="#0f172a"/><rect x="7" y="7" width="2" height="2" fill="#38bdf8"/></svg></span>
         <span>Cài</span>
@@ -3511,32 +3595,45 @@
   </div>
 </div>
 
-<!-- ==================== IN-GAME PIXEL WORLD MAP, QUEST & BADGES MODAL ==================== -->
+<!-- ==================== IN-GAME PIXEL WORLD MAP, QUEST & BADGES MODAL (16-BIT PIXEL RPG) ==================== -->
 <div class="modal-bg" id="modal-questmap">
-  <div class="battle-modal rpg-lb-modal" style="max-width:760px;max-height:92vh;overflow-y:auto;">
-    <div class="rpg-lb-banner" style="margin-bottom:10px;">
-      <div>
-        <h2>🗺️ BẢN ĐỒ THẾ GIỚI PIXEL &amp; NHIỆM VỤ</h2>
-        <div style="font-size:0.74rem;font-weight:800;opacity:0.9;">Click vào khu vực đã mở khóa để dịch chuyển tức thì • Khu vực có 🔒 cần hạ Boss trước đó!</div>
+  <div class="battle-modal px-set-shell">
+    <div class="px-set-banner">
+      <div class="px-set-banner-l">
+        <div class="px-set-banner-ic" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges">
+            <rect x="1" y="3" width="4" height="10" fill="#fde68a"/>
+            <rect x="5" y="2" width="6" height="10" fill="#fef3c7"/>
+            <rect x="11" y="3" width="4" height="10" fill="#fcd34d"/>
+            <rect x="2" y="5" width="3" height="4" fill="#4ade80"/>
+            <rect x="6" y="4" width="4" height="3" fill="#38bdf8"/>
+            <rect x="7" y="7" width="2" height="2" fill="#ef4444"/>
+            <rect x="12" y="6" width="2" height="4" fill="#22c55e"/>
+          </svg>
+        </div>
+        <div>
+          <h2>BẢN ĐỒ THẾ GIỚI PIXEL &amp; NHIỆM VỤ</h2>
+          <div class="px-set-banner-sub">CHẠM KHU VỰC ĐÃ MỞ KHÓA ĐỂ DỊCH CHUYỂN TỨC THÌ</div>
+        </div>
       </div>
-      <button class="c-btn sm coral" onclick="closeModal('modal-questmap')">✕</button>
+      <button type="button" class="px-set-btn px-close" onclick="closeModal('modal-questmap')">✕</button>
     </div>
 
-    <div style="background:#020617;border:3px solid #facc15;border-radius:12px;overflow:hidden;margin-bottom:8px;box-shadow:0 4px 0 #020617;">
+    <div class="px-map-frame">
       <canvas id="worldMapCanvas" width="680" height="350" style="width:100%;height:auto;display:block;image-rendering:pixelated;"></canvas>
-      <div id="world-map-info" style="background:#0f172a;border-top:2px solid #334155;padding:7px 11px;font-size:0.79rem;font-weight:700;color:#e2e8f0;">
-        🗺️ Di chuột qua các khu vực trên bản đồ để xem chi tiết — Click khu vực đã mở khóa để dịch chuyển ngay!
+      <div id="world-map-info">
+        🗺️ Di chuột / chạm vào khu vực trên bản đồ để xem chi tiết — Bấm khu vực đã mở khóa để dịch chuyển ngay!
       </div>
     </div>
 
     <div class="zone-jump-list" id="zone-jump-list" style="display:none;"></div>
 
-    <div class="c-box side-card" style="margin-bottom:10px;color:#17152e;">
-      <h3>🧭 Nhiệm Vụ &amp; Tích Lũy Vùng Hiện Tại</h3>
-      <div id="quest-log" style="font-size:0.83rem;font-weight:600;line-height:1.55;"></div>
+    <div class="px-set-sec">
+      <div class="px-set-sec-hd">Nhiệm Vụ &amp; Thông Tin Vùng Hiện Tại</div>
+      <div id="quest-log"></div>
     </div>
-    <div class="c-box side-card study-only-ui" style="color:#17152e;">
-      <h3>🏅 Hộp Huy Hiệu Vấn Đáp (6 Vòng)</h3>
+    <div class="px-set-sec study-only-ui">
+      <div class="px-set-sec-hd">Hộp Huy Hiệu Vấn Đáp (6 Vòng)</div>
       <div class="badge-case" id="badge-case"></div>
     </div>
   </div>
@@ -3999,28 +4096,58 @@
   </div>
 </div>
 
-<!-- ==================== BAG / INVENTORY & PET TOGGLE MODAL ==================== -->
+<!-- ==================== BAG / INVENTORY & PET TOGGLE MODAL (16-BIT PIXEL RPG) ==================== -->
 <div class="modal-bg" id="modal-bag">
-  <div class="battle-modal" style="max-width:580px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h2 style="margin:0;font-size:1.12rem;color:#92400e;">🎒 Túi Đồ &amp; Thú Cưng Của Bạn</h2>
-      <button class="c-btn sm coral" onclick="closeModal('modal-bag')">✕</button>
+  <div class="battle-modal px-set-shell">
+    <div class="px-set-banner">
+      <div class="px-set-banner-l">
+        <div class="px-set-banner-ic" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="22" height="22" shape-rendering="crispEdges">
+            <rect x="5" y="1" width="6" height="2" fill="#78350f"/>
+            <rect x="3" y="3" width="10" height="11" fill="#92400e"/>
+            <rect x="4" y="4" width="8" height="9" fill="#d97706"/>
+            <rect x="4" y="4" width="8" height="3" fill="#f59e0b"/>
+            <rect x="5" y="8" width="6" height="4" fill="#b45309"/>
+            <rect x="7" y="7" width="2" height="2" fill="#fef08a"/>
+            <rect x="2" y="6" width="2" height="6" fill="#78350f"/>
+            <rect x="12" y="6" width="2" height="6" fill="#78350f"/>
+          </svg>
+        </div>
+        <div>
+          <h2>TÚI ĐỒ, THÚ CƯNG &amp; TRANG BỊ</h2>
+          <div class="px-set-banner-sub">PHÍM TẮT [B] • BẬT/TẮT PET, HÀO QUANG &amp; PHƯƠNG TIỆN</div>
+        </div>
+      </div>
+      <button type="button" class="px-set-btn px-close" onclick="closeModal('modal-bag')">✕</button>
     </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding:7px 10px;background:#fefce8;border:2.5px solid var(--ink);border-radius:10px;">
-      <div style="font-weight:900;font-size:0.88rem;">💰 Ví hiện có: <span id="bag-coins" style="color:#b45309;">0 Xu</span></div>
-      <div style="font-size:0.76rem;color:#475569;font-weight:800;">Phím tắt: <code>B</code> • Bật / Tắt Pet mọi lúc mọi nơi!</div>
+
+    <div class="px-bag-wallet">
+      <div style="font-weight:900;font-size:0.86rem;color:#fef08a;">💰 VÍ HIỆN CÓ: <span id="bag-coins" style="color:#4ade80;">0 Xu</span></div>
+      <div style="font-size:0.72rem;color:#cbd5e1;font-weight:800;">Bật / Tắt trang bị mọi lúc mọi nơi!</div>
     </div>
-    <div style="font-weight:900;font-size:0.86rem;color:#065f46;margin:6px 0 5px;">🐾 Thú Cưng (Bật / Tắt / Đổi Pet)</div>
-    <div id="bag-pet-status" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;padding:6px 10px;background:#ecfdf5;border:2px solid #10b981;border-radius:9px;font-size:0.81rem;font-weight:800;"></div>
-    <div id="bag-pet-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;"></div>
-    <div style="font-weight:900;font-size:0.86rem;color:#6b21a8;margin:6px 0 5px;">✨ Hào Quang &amp; Bóng Mờ (Bật / Tắt / Đổi Hào Quang)</div>
-    <div id="bag-aura-status" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;padding:6px 10px;background:#faf5ff;border:2px solid #a855f7;border-radius:9px;font-size:0.81rem;font-weight:800;"></div>
-    <div id="bag-aura-list" style="margin-bottom:12px;"></div>
-    <div style="font-weight:900;font-size:0.86rem;color:#0369a1;margin:6px 0 5px;">🛹 Phương Tiện Di Chuyển (+25% đến +40% Tốc Độ)</div>
-    <div id="bag-mount-status" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;padding:6px 10px;background:#f0f9ff;border:2px solid #38bdf8;border-radius:9px;font-size:0.81rem;font-weight:800;"></div>
-    <div id="bag-mount-list" style="margin-bottom:12px;"></div>
-    <div class="study-only-ui" style="font-weight:900;font-size:0.86rem;color:#1e3a8a;margin:4px 0 5px;">🧃 Vật Phẩm Chiến Đấu Trong Túi</div>
-    <div id="bag-item-list" class="study-only-ui" style="display:flex;flex-direction:column;gap:6px;"></div>
+
+    <div class="px-set-sec">
+      <div class="px-set-sec-hd">Thú Cưng (Bật / Tắt / Đổi Pet)</div>
+      <div id="bag-pet-status" class="px-bag-status"></div>
+      <div id="bag-pet-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+
+    <div class="px-set-sec">
+      <div class="px-set-sec-hd">Hào Quang &amp; Bóng Mờ</div>
+      <div id="bag-aura-status" class="px-bag-status"></div>
+      <div id="bag-aura-list"></div>
+    </div>
+
+    <div class="px-set-sec">
+      <div class="px-set-sec-hd">Phương Tiện Di Chuyển (+25% đến +40% Tốc Độ)</div>
+      <div id="bag-mount-status" class="px-bag-status"></div>
+      <div id="bag-mount-list"></div>
+    </div>
+
+    <div class="px-set-sec study-only-ui">
+      <div class="px-set-sec-hd">Vật Phẩm Chiến Đấu Trong Túi</div>
+      <div id="bag-item-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
   </div>
 </div>
 
@@ -4476,17 +4603,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.17.6-mxde1g91 so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.17.7-mxdecncl so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.17.6-mxde1g91"></script>
-<script src="./courses_data.js?v=0.17.6-mxde1g91"></script>
-<script src="./exam_bank.js?v=0.17.6-mxde1g91"></script>
-<script src="./member_db_guides.js?v=0.17.6-mxde1g91"></script>
-<script src="./code_previews.js?v=0.17.6-mxde1g91"></script>
-<script src="./changelog_data.js?v=0.17.6-mxde1g91"></script>
-<script src="./world_map_ui.js?v=0.17.6-mxde1g91"></script>
-<script src="./locate_files.js?v=0.17.6-mxde1g91"></script>
-<script src="./cloze_bank.js?v=0.17.6-mxde1g91"></script>
+<script src="./config.js?v=0.17.7-mxdecncl"></script>
+<script src="./courses_data.js?v=0.17.7-mxdecncl"></script>
+<script src="./exam_bank.js?v=0.17.7-mxdecncl"></script>
+<script src="./member_db_guides.js?v=0.17.7-mxdecncl"></script>
+<script src="./code_previews.js?v=0.17.7-mxdecncl"></script>
+<script src="./changelog_data.js?v=0.17.7-mxdecncl"></script>
+<script src="./world_map_ui.js?v=0.17.7-mxdecncl"></script>
+<script src="./locate_files.js?v=0.17.7-mxdecncl"></script>
+<script src="./cloze_bank.js?v=0.17.7-mxdecncl"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -10541,6 +10668,44 @@ function interactFront() {
   }
 }
 
+function getMiniMapRect(cols, rows) {
+  const ms = cols > 50 ? 2 : 3;
+  const mw = cols * ms;
+  const mh = rows * ms;
+  const mx = VIEW_W - mw - 12;
+  let my = 10;
+  if (typeof document !== 'undefined' && document.body && document.body.classList.contains('is-mobile-ui')) {
+    if (document.body.classList.contains('mobile-landscape')) {
+      my = 58;
+      try {
+        const qb = document.querySelector('#mobile-handheld-deck .mh-quickbar');
+        const cRect = cv.getBoundingClientRect();
+        if (qb && cRect.height > 40) {
+          const qbR = qb.getBoundingClientRect();
+          if (qbR.height > 0 && qbR.bottom > cRect.top) {
+            const clearY = Math.ceil(((qbR.bottom - cRect.top + 8) / cRect.height) * VIEW_H);
+            my = Math.max(48, Math.min(110, clearY));
+          }
+        }
+      } catch {}
+    } else if (document.body.classList.contains('mobile-portrait')) {
+      try {
+        const tl = document.querySelector('.ig-top-left');
+        const cRect = cv.getBoundingClientRect();
+        if (tl && cRect.width > 40 && cRect.height > 40) {
+          const tlR = tl.getBoundingClientRect();
+          const mapLeftCss = cRect.left + ((mx - 6) / VIEW_W) * cRect.width;
+          if (tlR.right > mapLeftCss) {
+            const clearY = Math.ceil(((tlR.bottom - cRect.top + 6) / cRect.height) * VIEW_H);
+            my = Math.max(10, Math.min(96, clearY));
+          }
+        }
+      } catch {}
+    }
+  }
+  return { ms, mw, mh, mx, my };
+}
+
 cv.addEventListener('click', e => {
   if (!isLoggedIn || skinModalOpen || branchModalOpen || examModalOpen || dialogueOpen || battleOpen || warping) return;
   // Prevent accidental click-to-walk when touching/releasing the mobile pixel joystick or A/B buttons!
@@ -10553,7 +10718,7 @@ cv.addEventListener('click', e => {
 
   // Clicking on the top-right Mini-Map opens the Fast-Travel Map & Quest modal!
   if (!z.isIndoor) {
-    const ms = cols > 50 ? 2 : 3, mw = cols * ms, mh = rows * ms, mx = VIEW_W - mw - 12, my = 10;
+    const { mw, mh, mx, my } = getMiniMapRect(cols, rows);
     if (vx >= mx - 6 && vx <= mx + mw + 6 && vy >= my - 6 && vy <= my + mh + 18) {
       SFX.click();
       if (typeof openPixelWorldMap === 'function') openPixelWorldMap();
@@ -11668,7 +11833,7 @@ function drawWorld(dt60 = 1) {
 
   // Mini-Map (static terrain cached per zone + live online friends!)
   if (!z.isIndoor) {
-    const ms = cols > 50 ? 2 : 3, mw = cols * ms, mh = rows * ms, mx = VIEW_W - mw - 12, my = 10;
+    const { ms, mw, mh, mx, my } = getMiniMapRect(cols, rows);
     ctx.fillStyle = 'rgba(15, 23, 42, 0.84)'; ctx.fillRect(mx - 4, my - 4, mw + 8, mh + 18);
     ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.strokeRect(mx - 4, my - 4, mw + 8, mh + 18);
     ctx.drawImage(getMiniMapStaticCanvas(z, cols, rows, ms), mx, my);
@@ -14429,6 +14594,7 @@ function _renderPixelCoachStep() {
   }
 
   _coachStartPos = save ? { px: save.px, py: save.py } : null;
+  if (typeof window !== 'undefined') window._coachTourStepId = step ? step.id : null;
 
   // Bind real interactive click trigger after layout settles (especially right after Home warp)
   const attachAndPlace = () => {
@@ -18735,43 +18901,45 @@ function renderBagModal() {
   const ownedCount = save.ownedPets.length;
 
   if (petStatusEl) {
+    const isFree = typeof isNoBranchMode === 'function' && isNoBranchMode();
     if (curDef) {
       petStatusEl.innerHTML = `
-        <span>🐾 Đang bật: <strong style="color:#065f46;">${curDef.icon} ${curDef.name}</strong></span>
-        <button class="c-btn sm coral" style="padding:4px 10px;font-size:0.76rem;" onclick="togglePetFromBag('${curDef.id}')">😴 Tắt Pet</button>
+        <span>🐾 Đang bật: <strong style="color:#4ade80;">${curDef.icon} ${curDef.name}</strong></span>
+        <button class="c-btn sm coral" onclick="togglePetFromBag('${curDef.id}')">😴 Tắt Pet</button>
       `;
     } else if (ownedCount > 0) {
       const firstId = save.ownedPets[0];
       const firstDef = getPetDef(firstId);
       petStatusEl.innerHTML = `
-        <span style="color:#475569;">🐾 Pet đang tắt (Sở hữu ${ownedCount}/${PET_CATALOG.length} bé)</span>
-        <button class="c-btn sm mint" style="padding:4px 10px;font-size:0.76rem;" onclick="togglePetFromBag('${firstId}')">🐾 Bật ${firstDef ? firstDef.icon : 'Pet'}</button>
+        <span style="color:#cbd5e1;">🐾 Pet đang tắt (Sở hữu ${ownedCount}/${PET_CATALOG.length} bé)</span>
+        <button class="c-btn sm mint" onclick="togglePetFromBag('${firstId}')">🐾 Bật ${firstDef ? firstDef.icon : 'Pet'}</button>
       `;
     } else {
-      const z2Unlocked = (save.unlockedZone || 1) >= 2;
+      const canWarp = isFree || (save.unlockedZone || 1) >= 2;
       petStatusEl.innerHTML = `
-        <span style="color:#475569;">🐾 Chưa có thú cưng — ghé <strong>Pet Shop Zone 2</strong> nhận nuôi (500 Xu/bé)!</span>
-        ${z2Unlocked ? `<button class="c-btn sm blue" style="padding:4px 10px;font-size:0.75rem;" onclick="closeModal('modal-bag');warpToZone(2,26,7,'up')">🗺️ Tới Pet Shop Z2</button>` : ''}
+        <span style="color:#cbd5e1;">🐾 Chưa có thú cưng — ghé <strong style="color:#fef08a;">Pet Shop</strong> nhận nuôi (500 Xu/bé)!</span>
+        ${canWarp ? `<button class="c-btn sm blue" onclick="closeModal('modal-bag');${isFree ? "window._cityShopReturn={zoneId:89,x:14,y:15};warpToZone(98,6,9,'up')" : "warpToZone(2,26,7,'up')"}">🐾 Tới Pet Shop</button>` : ''}
       `;
     }
   }
 
   const sprites = ensurePetSprites();
+  const isFreeBag = typeof isNoBranchMode === 'function' && isNoBranchMode();
   petGridEl.innerHTML = PET_CATALOG.map(pet => {
     const owned = save.ownedPets.includes(pet.id);
     const active = save.activePet === pet.id;
     const actionBtn = active
-      ? `<button class="c-btn sm coral" style="padding:4px 10px;font-size:0.74rem;" onclick="togglePetFromBag('${pet.id}')">😴 Tắt</button>`
+      ? `<button class="c-btn sm coral" onclick="togglePetFromBag('${pet.id}')">😴 Tắt</button>`
       : owned
-        ? `<button class="c-btn sm mint" style="padding:4px 10px;font-size:0.74rem;" onclick="togglePetFromBag('${pet.id}')">🐾 Bật</button>`
-        : `<span style="font-size:0.72rem;font-weight:900;color:#64748b;padding:3px 7px;background:#e2e8f0;border:1.5px solid #94a3b8;border-radius:8px;">🔒 500 Xu (Z2)</span>`;
+        ? `<button class="c-btn sm mint" onclick="togglePetFromBag('${pet.id}')">🐾 Bật</button>`
+        : `<span class="px-bag-lock">🔒 500 Xu${isFreeBag ? '' : ' (Z2)'}</span>`;
 
     return `
-      <div class="shop-row" style="align-items:center;gap:9px;padding:7px 9px;${active ? 'background:#ecfdf5;border-color:#10b981;' : (!owned ? 'opacity:0.65;background:#f8fafc;' : '')}">
-        <canvas id="bag-pet-prev-${pet.id}" width="40" height="40" style="width:40px;height:40px;image-rendering:pixelated;background:${owned ? 'linear-gradient(180deg,#e0f2fe,#dcfce7)' : '#e2e8f0'};border:2px solid #17152e;border-radius:8px;flex-shrink:0;"></canvas>
+      <div class="px-bag-row${active ? ' active' : (!owned ? ' locked' : '')}">
+        <canvas id="bag-pet-prev-${pet.id}" width="40" height="40" style="width:40px;height:40px;image-rendering:pixelated;background:${owned ? '#1e293b' : '#0f172a'};border:2px solid ${active ? '#4ade80' : '#475569'};flex-shrink:0;"></canvas>
         <div style="flex:1;min-width:0;">
-          <div style="font-weight:900;font-size:0.84rem;">${pet.icon} ${pet.name} ${active ? '<span style="color:#059669;font-size:0.72rem;">• ĐANG BẬT</span>' : ''}</div>
-          <div style="font-size:0.74rem;color:#475569;">${pet.id === 'bird' ? 'Bay theo & tự đậu lên vai khi đứng yên!' : 'Chạy theo sát chủ & biết bơi qua hồ!'}</div>
+          <div style="font-weight:900;font-size:0.82rem;color:#fef08a;">${pet.icon} ${pet.name} ${active ? '<span style="color:#4ade80;font-size:0.7rem;">• ĐANG BẬT</span>' : ''}</div>
+          <div style="font-size:0.73rem;color:#cbd5e1;">${pet.id === 'bird' ? 'Bay theo & tự đậu lên vai khi đứng yên!' : 'Chạy theo sát chủ & biết bơi qua hồ!'}</div>
         </div>
         <div style="flex-shrink:0;">${actionBtn}</div>
       </div>
@@ -18796,12 +18964,12 @@ function renderBagModal() {
     { icon: '🛡️', name: 'Khiên Chống Trừ Điểm', count: save.items?.shield || 0, desc: 'Miễn nhiễm 1 lần trả lời sai không mất ❤️.' }
   ];
   itemListEl.innerHTML = items.map(it => `
-    <div class="shop-row" style="padding:7px 10px;align-items:center;">
+    <div class="px-bag-row">
       <div>
-        <strong style="font-size:0.86rem;">${it.icon} ${it.name}</strong>
-        <div style="font-size:0.74rem;color:#475569;">${it.desc}</div>
+        <strong style="font-size:0.84rem;color:#fef08a;">${it.icon} ${it.name}</strong>
+        <div style="font-size:0.73rem;color:#cbd5e1;">${it.desc}</div>
       </div>
-      <span style="font-weight:900;font-size:0.88rem;padding:3px 10px;border-radius:999px;background:#fef08a;border:2px solid #17152e;color:#17152e;">x${it.count}</span>
+      <span class="px-bag-qty">x${it.count}</span>
     </div>
   `).join('');
   if (typeof renderBagAuraSection === 'function') renderBagAuraSection();
@@ -19783,12 +19951,13 @@ function renderBagAuraSection() {
   if (!statusEl || !listEl) return;
   const curDef = getAuraDef(save.activeAura);
   statusEl.innerHTML = curDef
-    ? `<span>✨ Đang bật: <strong>${curDef.icon} ${curDef.name}</strong></span><button type="button" class="c-btn sm white" style="padding:2px 8px;font-size:0.72rem;" onclick="unequipAura()">Tắt</button>`
+    ? `<span>✨ Đang bật: <strong style="color:#c084fc;">${curDef.icon} ${curDef.name}</strong></span><button type="button" class="c-btn sm coral" onclick="unequipAura()">Tắt</button>`
     : `<span>✨ Chưa bật hào quang (${save.ownedAuras.length}/${AURA_CATALOG.length} đã sở hữu)</span>`;
 
   if (save.ownedAuras.length === 0) {
-    const z3Unlocked = (save.unlockedZone || 1) >= 3;
-    listEl.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#f8fafc;border:2px dashed #94a3b8;border-radius:9px;font-size:0.78rem;color:#475569;font-weight:700;"><span>Chưa có hào quang nào! Ghé <strong>✨ Tiệm Hào Quang</strong> tại <strong>Zone 3</strong> (250–500 Xu) để bước vào xem trực tiếp &amp; mua nhé!</span>${z3Unlocked ? `<button type="button" class="c-btn sm purple" style="padding:4px 10px;font-size:0.74rem;" onclick="closeModal('modal-bag');warpToZone(97,6,8,'up')">✨ Vào Tiệm Hào Quang</button>` : ''}</div>`;
+    const isFree = typeof isNoBranchMode === 'function' && isNoBranchMode();
+    const canWarp = isFree || (save.unlockedZone || 1) >= 3;
+    listEl.innerHTML = `<div class="px-bag-empty"><span>Chưa có hào quang nào! Ghé <strong style="color:#fef08a;">✨ Tiệm Hào Quang</strong> (${isFree ? 'Thành Phố SGU' : 'Zone 3'}, 250–500 Xu) để bước vào xem trực tiếp &amp; mua nhé!</span>${canWarp ? `<button type="button" class="c-btn sm purple" onclick="closeModal('modal-bag');${isFree ? "window._cityShopReturn={zoneId:89,x:21,y:15};" : ""}warpToZone(97,6,8,'up')">✨ Vào Tiệm Hào Quang</button>` : ''}</div>`;
     return;
   }
   listEl.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;">${save.ownedAuras.map(id => {
@@ -20767,12 +20936,13 @@ function renderBagMountSection() {
   if (!statusEl || !listEl) return;
   const curDef = getMountDef(save.activeMount);
   statusEl.innerHTML = curDef
-    ? `<span>🛹 Đang cưỡi: <strong>${curDef.icon} ${curDef.name}</strong> (${curDef.speedText})</span><button type="button" class="c-btn sm white" style="padding:2px 8px;font-size:0.72rem;" onclick="unequipMount()">Xuống xe</button>`
+    ? `<span>🛹 Đang cưỡi: <strong style="color:#38bdf8;">${curDef.icon} ${curDef.name}</strong> (${curDef.speedText})</span><button type="button" class="c-btn sm coral" onclick="unequipMount()">Xuống xe</button>`
     : `<span>🛹 Chưa cưỡi phương tiện (${save.ownedMounts.length}/${MOUNT_CATALOG.length} đã sở hữu)</span>`;
 
   if (save.ownedMounts.length === 0) {
-    const z4Unlocked = (save.unlockedZone || 1) >= 4;
-    listEl.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#f8fafc;border:2px dashed #94a3b8;border-radius:9px;font-size:0.78rem;color:#475569;font-weight:700;"><span>Chưa có phương tiện nào! Ghé <strong>🛹 Tiệm Phương Tiện</strong> tại <strong>Zone 4</strong> (300–600 Xu) để tậu xe chạy siêu nhanh!</span>${z4Unlocked ? `<button type="button" class="c-btn sm blue" style="padding:4px 10px;font-size:0.74rem;" onclick="closeModal('modal-bag');warpToZone(96,6,8,'up')">🛹 Vào Tiệm Xe</button>` : ''}</div>`;
+    const isFree = typeof isNoBranchMode === 'function' && isNoBranchMode();
+    const canWarp = isFree || (save.unlockedZone || 1) >= 4;
+    listEl.innerHTML = `<div class="px-bag-empty"><span>Chưa có phương tiện nào! Ghé <strong style="color:#fef08a;">🛹 Tiệm Phương Tiện</strong> (${isFree ? 'Thành Phố SGU' : 'Zone 4'}, 300–600 Xu) để tậu xe chạy siêu nhanh!</span>${canWarp ? `<button type="button" class="c-btn sm blue" onclick="closeModal('modal-bag');${isFree ? "window._cityShopReturn={zoneId:89,x:27,y:15};" : ""}warpToZone(96,6,8,'up')">🛹 Vào Tiệm Xe</button>` : ''}</div>`;
     return;
   }
   listEl.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;">${save.ownedMounts.map(id => {
@@ -33435,6 +33605,9 @@ function renderClozePracticeModal() {
   let joySprint = false;
   let joyPointerId = null;
   let joyTouchId = null;
+  let joyFloating = false;
+  let joyOriginX = 0;
+  let joyOriginY = 0;
   let mobileInitializedChatHidden = false;
   window._joyIsDragging = false;
   window._lastHandheldTouchAt = 0;
@@ -33519,7 +33692,93 @@ function renderClozePracticeModal() {
     if (pad) {
       pad.removeAttribute('data-dir');
       pad.classList.remove('active', 'sprint');
+      if (joyFloating) {
+        pad.classList.remove('floating-active');
+        pad.style.left = '';
+        pad.style.top = '';
+      }
     }
+    joyFloating = false;
+  }
+
+  function startJoystickAnchor(clientX, clientY, asFloating) {
+    const pad = document.getElementById('mobile-joystick');
+    if (!pad) return;
+    if (asFloating) {
+      const vw = window.innerWidth || 360;
+      const vh = window.innerHeight || 640;
+      const pw = pad.offsetWidth || 104;
+      const ph = pad.offsetHeight || 104;
+      const cx = Math.max(pw / 2 + 4, Math.min(vw - pw / 2 - 4, clientX));
+      const cy = Math.max(ph / 2 + 4, Math.min(vh - ph / 2 - 4, clientY));
+      joyOriginX = cx;
+      joyOriginY = cy;
+      joyFloating = true;
+      pad.classList.add('floating-active');
+      pad.style.left = Math.round(cx - pw / 2) + 'px';
+      pad.style.top = Math.round(cy - ph / 2) + 'px';
+    } else {
+      joyFloating = false;
+      const rect = pad.getBoundingClientRect();
+      joyOriginX = rect.left + rect.width / 2;
+      joyOriginY = rect.top + rect.height / 2;
+    }
+    pad.classList.add('active');
+    const nub = document.getElementById('mjoy-nub');
+    if (nub) nub.classList.add('active');
+  }
+
+  function canStartFloatingJoystick(clientX, clientY, target) {
+    if (!document.body.classList.contains('is-mobile-ui')) return false;
+    if (joyTouchId !== null) return false;
+    if (typeof isLoggedIn !== 'undefined' && !isLoggedIn) return false;
+    if (typeof dialogueOpen !== 'undefined' && dialogueOpen) return false;
+    if (typeof battleOpen !== 'undefined' && battleOpen) return false;
+    if (typeof examModalOpen !== 'undefined' && examModalOpen) return false;
+    if (typeof skinModalOpen !== 'undefined' && skinModalOpen) return false;
+    if (typeof branchModalOpen !== 'undefined' && branchModalOpen) return false;
+    if (typeof radialWheel !== 'undefined' && radialWheel.open) return false;
+    if (document.body.classList.contains('fpv-active') && !document.body.classList.contains('fpv-vehicle')) return false;
+    if (document.querySelector('.modal-bg.open')) return false;
+    const chatDr = document.getElementById('ig-chat-drawer');
+    if (chatDr && chatDr.classList.contains('open')) return false;
+    const lc = document.getElementById('m-live-chat');
+    if (lc && lc.classList.contains('reply-open')) return false;
+    // During interactive Coach Tour, only allow floating joystick on the Move step so farm/button clicks aren't stolen
+    const coachLayer = document.getElementById('px-coach-layer');
+    if (coachLayer && coachLayer.classList.contains('active') && window._coachTourStepId && window._coachTourStepId !== 'move') {
+      return false;
+    }
+    // Never hijack taps on buttons, inputs, chat ticker, home dock, HUD, or A/B buttons
+    if (target && target.closest && target.closest('button, input, textarea, select, a, label, [contenteditable="true"], .mh-qbtn, .mh-mini-pill, #m-live-chat, #home-dock-bar, #mobile-btn-a, #mobile-btn-b, #mobile-joystick, #park-ride-controls, .ig-top-left, #px-coach-card, #px-coach-resume-ribbon')) {
+      return false;
+    }
+
+    const vw = window.innerWidth || 360;
+    const vh = window.innerHeight || 640;
+    const isLandscape = document.body.classList.contains('mobile-landscape');
+    const inHomeEdit = (typeof _homeMode !== 'undefined' && _homeMode && _homeMode !== 'walk') && document.body.classList.contains('home-zone-active');
+
+    if (isLandscape) {
+      // Landscape: left ~1/3 below top HUD (if actively farming/decorating, restrict to bottom-left corner so farm tiles stay clickable!)
+      if (inHomeEdit) return clientX <= vw * 0.24 && clientY >= vh * 0.62;
+      return clientX <= vw * 0.34 && clientY >= Math.max(52, vh * 0.18);
+    }
+
+    // Portrait: anywhere in left half of handheld pad row OR left 1/4 of the game canvas (when not in Home farm/decor edit mode)
+    const padRow = document.querySelector('#mobile-handheld-deck .mh-pad-row');
+    if (padRow) {
+      const pr = padRow.getBoundingClientRect();
+      if (clientY >= pr.top - 8 && clientX <= vw * 0.48) return true;
+    }
+    if (!inHomeEdit) {
+      const st = document.querySelector('.canvas-stage');
+      if (st) {
+        const sr = st.getBoundingClientRect();
+        if (clientX <= vw * 0.28 && clientY >= sr.top + 46 && clientY <= sr.bottom) return true;
+      }
+    }
+    return false;
   }
 
   function applyJoystickVector(clientX, clientY) {
@@ -33528,9 +33787,9 @@ function renderClozePracticeModal() {
     const nub = document.getElementById('mjoy-nub');
     if (!pad || !nub) return;
     const rect = pad.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const maxR = rect.width * 0.36;
+    const cx = joyFloating ? joyOriginX : (rect.left + rect.width / 2);
+    const cy = joyFloating ? joyOriginY : (rect.top + rect.height / 2);
+    const maxR = (rect.width || 104) * 0.36;
     const dx = clientX - cx;
     const dy = clientY - cy;
     const dist = Math.hypot(dx, dy);
@@ -33769,6 +34028,21 @@ function renderClozePracticeModal() {
         joyTouchId = t.identifier;
         window._joyIsDragging = true;
         markHandheldTouch();
+        startJoystickAnchor(t.clientX, t.clientY, false);
+        applyJoystickVector(t.clientX, t.clientY);
+      }, { passive: false });
+
+      // Floating Dynamic Joystick: touch & drag ANYWHERE in the left 1/4 of the screen (Landscape & Portrait!)
+      window.addEventListener('touchstart', e => {
+        if (joyTouchId !== null) return;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        if (!canStartFloatingJoystick(t.clientX, t.clientY, e.target)) return;
+        e.preventDefault();
+        joyTouchId = t.identifier;
+        window._joyIsDragging = true;
+        markHandheldTouch();
+        startJoystickAnchor(t.clientX, t.clientY, true);
         applyJoystickVector(t.clientX, t.clientY);
       }, { passive: false });
 
