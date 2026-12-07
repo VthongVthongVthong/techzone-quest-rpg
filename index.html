@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.18.3-mxdfrb9m" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.18.3-mxdfrb9m" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.18.3-mxdfrb9m" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.18.3-mxdfrb9m" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.18.3-mxdfrb9m" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.18.3-mxdfrb9m" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.18.3-mxdfrb9m" />
+  <link rel="manifest" href="./manifest.json?v=0.18.4-mxdfwmio" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.18.4-mxdfwmio" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.18.4-mxdfwmio" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.18.4-mxdfwmio" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.18.4-mxdfwmio" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.18.4-mxdfwmio" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.18.4-mxdfwmio" />
   <script>
-    window.APP_BUILD_ID = "0.18.3-mxdfrb9m";
+    window.APP_BUILD_ID = "0.18.4-mxdfwmio";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4771,17 +4771,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.18.3-mxdfrb9m so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.18.4-mxdfwmio so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.18.3-mxdfrb9m"></script>
-<script src="./courses_data.js?v=0.18.3-mxdfrb9m"></script>
-<script src="./exam_bank.js?v=0.18.3-mxdfrb9m"></script>
-<script src="./member_db_guides.js?v=0.18.3-mxdfrb9m"></script>
-<script src="./code_previews.js?v=0.18.3-mxdfrb9m"></script>
-<script src="./changelog_data.js?v=0.18.3-mxdfrb9m"></script>
-<script src="./world_map_ui.js?v=0.18.3-mxdfrb9m"></script>
-<script src="./locate_files.js?v=0.18.3-mxdfrb9m"></script>
-<script src="./cloze_bank.js?v=0.18.3-mxdfrb9m"></script>
+<script src="./config.js?v=0.18.4-mxdfwmio"></script>
+<script src="./courses_data.js?v=0.18.4-mxdfwmio"></script>
+<script src="./exam_bank.js?v=0.18.4-mxdfwmio"></script>
+<script src="./member_db_guides.js?v=0.18.4-mxdfwmio"></script>
+<script src="./code_previews.js?v=0.18.4-mxdfwmio"></script>
+<script src="./changelog_data.js?v=0.18.4-mxdfwmio"></script>
+<script src="./world_map_ui.js?v=0.18.4-mxdfwmio"></script>
+<script src="./locate_files.js?v=0.18.4-mxdfwmio"></script>
+<script src="./cloze_bank.js?v=0.18.4-mxdfwmio"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -9621,6 +9621,40 @@ function drawStructure(ctx, st, sx, sy, tick, bossReady) {
       ctx.fillStyle = '#facc15'; ctx.fillRect(cx0 + 37, sy + 49, 3, 3);
     });
     if (typeof drawArcadeBoothWorldStatus === 'function') drawArcadeBoothWorldStatus(ctx, sx + w / 2, sy - 18);
+  } else if (st.kind === 'booth_fruit') {
+    // 3x2 tiles = 96x64 px 16-BIT FRUIT NINJA ARCADE BOOTH!
+    const w = 3 * S, h = 2 * S;
+    const bl = Math.floor(tick / 10) % 2;
+    const bob = Math.round(Math.sin(tick * 0.14) * 3);
+    ctx.fillStyle = 'rgba(15,23,42,0.32)'; ctx.fillRect(sx + 4, sy + h - 6, w - 8, 8);
+    // Wooden Dojo Roof + Striped Emerald/Red Canopy
+    ctx.fillStyle = O; ctx.fillRect(sx + 2, sy + 2, w - 4, 20);
+    for (let i = 0; i < 6; i++) {
+      ctx.fillStyle = (i + bl) % 2 === 0 ? '#16a34a' : '#ef4444';
+      ctx.fillRect(sx + 5 + i * 14, sy + 5, 14, 14);
+    }
+    // Neon Title Marquee
+    ctx.fillStyle = O; ctx.fillRect(sx + 6, sy + 6, w - 12, 12);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx + 8, sy + 8, w - 16, 8);
+    ctx.fillStyle = '#fef08a'; ctx.font = 'bold 7.5px Consolas, monospace'; ctx.textAlign = 'center';
+    ctx.fillText('⚔️ CHÉM TRÁI CÂY', sx + w / 2, sy + 14.5);
+    // Arcade Cabinet Body + Glowing Fruit Screen
+    ctx.fillStyle = O; ctx.fillRect(sx + 6, sy + 22, w - 12, h - 24);
+    ctx.fillStyle = '#78350f'; ctx.fillRect(sx + 9, sy + 24, w - 18, h - 28);
+    ctx.fillStyle = '#090617'; ctx.fillRect(sx + 13, sy + 26, w - 26, 22);
+    // Animated Pixel Watermelon + Katana Slash inside screen!
+    const fx = sx + w / 2, fy = sy + 37 + bob;
+    ctx.fillStyle = '#15803d'; ctx.fillRect(fx - 7, fy - 5, 14, 10);
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(fx - 5, fy - 3, 10, 6);
+    ctx.fillStyle = '#020617'; ctx.fillRect(fx - 2, fy - 1, 2, 2); ctx.fillRect(fx + 2, fy, 2, 2);
+    if (bl === 0) {
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(fx - 13, fy + 6); ctx.lineTo(fx + 13, fy - 6); ctx.stroke();
+    }
+    // Counter Ledge
+    ctx.fillStyle = '#d97706'; ctx.fillRect(sx + 9, sy + 50, w - 18, 8);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(sx + 13, sy + 52, 8, 3);
+    ctx.fillStyle = '#4ade80'; ctx.fillRect(sx + w - 21, sy + 52, 8, 3);
   } else if (st.kind === 'exam_hall') {
     // 5x4 tiles = 160x128 px SGU Mock Oral Exam Hall (Phòng Thi Thử)!
     const w = 5 * S, h = 4 * S;
@@ -13047,7 +13081,7 @@ function interactFront() {
       }
       const raidSt = z.structures.find(st => st.kind === 'raid_altar' && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (raidSt && typeof openCoopRaidModal === 'function') { openCoopRaidModal(); return; }
-      const PARK_INTERACT_KINDS = ['ferris_wheel', 'coaster_station', 'carousel', 'pirate_ship', 'drop_tower', 'swan_dock', 'bumper_arena', 'disco_club', 'cinema_hall', 'dj_booth', 'haunted_house', 'popcorn_cart', 'booth_mole', 'booth_claw', 'booth_wheel', 'booth_shoot', 'booth_hoops', 'booth_punch', 'booth_arcade'];
+      const PARK_INTERACT_KINDS = ['ferris_wheel', 'coaster_station', 'carousel', 'pirate_ship', 'drop_tower', 'swan_dock', 'bumper_arena', 'disco_club', 'cinema_hall', 'dj_booth', 'haunted_house', 'popcorn_cart', 'booth_mole', 'booth_claw', 'booth_wheel', 'booth_shoot', 'booth_hoops', 'booth_punch', 'booth_arcade', 'booth_fruit'];
       const parkSt = z.structures.find(st => PARK_INTERACT_KINDS.includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
       if (parkSt && typeof interactParkAttraction === 'function' && interactParkAttraction(parkSt)) return;
       const propSt = z.structures.find(st => ['fountain', 'bench', 'campfire', 'vending', 'firework', 'waypoint'].includes(st.kind) && cx >= st.x && cx < st.x + st.w && cy >= st.y && cy < st.y + st.h);
@@ -13256,7 +13290,7 @@ cv.addEventListener('click', e => {
   }
 
   // Detect clicking on SGU Land Rides, Bar Club, Bumper Arena, Haunted House & Carnival Mini-Game Booths!
-  const PARK_CLICK_KINDS = ['ferris_wheel', 'coaster_station', 'carousel', 'pirate_ship', 'drop_tower', 'swan_dock', 'bumper_arena', 'disco_club', 'cinema_hall', 'dj_booth', 'haunted_house', 'popcorn_cart', 'booth_mole', 'booth_claw', 'booth_wheel', 'booth_shoot', 'booth_hoops', 'booth_punch', 'booth_arcade'];
+  const PARK_CLICK_KINDS = ['ferris_wheel', 'coaster_station', 'carousel', 'pirate_ship', 'drop_tower', 'swan_dock', 'bumper_arena', 'disco_club', 'cinema_hall', 'dj_booth', 'haunted_house', 'popcorn_cart', 'booth_mole', 'booth_claw', 'booth_wheel', 'booth_shoot', 'booth_hoops', 'booth_punch', 'booth_arcade', 'booth_fruit'];
   const hitParkRide = z.structures && z.structures.find(st => PARK_CLICK_KINDS.includes(st.kind) && gx >= st.x && gx < st.x + st.w && gy >= st.y && gy < st.y + st.h);
   if (hitParkRide && typeof interactParkAttraction === 'function') {
     if (hitParkRide.kind === 'bumper_arena' && window.myFreeBumper) return;
@@ -25842,6 +25876,7 @@ function interactParkAttraction(st) {
   if (st.kind === 'dj_booth')     { openParkMiniGame('dance'); return true; }
   if (st.kind === 'booth_hoops')  { openParkMiniGame('hoops'); return true; }
   if (st.kind === 'booth_punch')  { openParkMiniGame('punch'); return true; }
+  if (st.kind === 'booth_fruit')  { openParkMiniGame('fruit'); return true; }
   if (st.kind === 'booth_arcade') { if (typeof openArcade2PModal === 'function') openArcade2PModal(); return true; }
 
   if (st.kind === 'popcorn_cart') {
@@ -26003,7 +26038,8 @@ function _launchParkMiniGameDirect(kind) {
     shoot: '🎯 BẮN BÓNG BAY • ARCADE',
     dance: '💃 AUDITION 16-BIT CLUB • ARCADE',
     hoops: '🏀 NÉM BÓNG RỔ • ARCADE',
-    punch: '🥊 MÁY ĐẤM ĐO LỰC 999 • ARCADE'
+    punch: '🥊 MÁY ĐẤM ĐO LỰC 999 • ARCADE',
+    fruit: '⚔️ CHÉM TRÁI CÂY 16-BIT • ARCADE'
   };
   if (titleEl) titleEl.textContent = titles[kind] || '🎪 SGU ARCADE 16-BIT';
   if (kind === 'mole')  startWhackABugGame();
@@ -26013,8 +26049,22 @@ function _launchParkMiniGameDirect(kind) {
   if (kind === 'dance' && typeof startDiscoDanceGame === 'function') startDiscoDanceGame();
   if (kind === 'hoops' && typeof startBasketballGame === 'function') startBasketballGame();
   if (kind === 'punch' && typeof startPunchMachineGame === 'function') startPunchMachineGame();
+  if (kind === 'fruit' && typeof startFruitSliceGame === 'function') startFruitSliceGame();
   if (typeof mountPetMiniGameBanner === 'function') mountPetMiniGameBanner('park-game-body', kind);
 }
+
+// Auto-place ⚔️ Chém Trái Cây 16-Bit Arcade Booth in Zone 95 (SGU Land) across all courses!
+(function ensureFruitSliceBoothInSguLand() {
+  try {
+    const courses = (typeof window !== 'undefined' && Array.isArray(window.RPG_COURSES)) ? window.RPG_COURSES : [];
+    courses.forEach(c => {
+      const z95 = (c.zones || []).find(z => z.id === 95);
+      if (z95 && Array.isArray(z95.structures) && !z95.structures.some(s => s.kind === 'booth_fruit')) {
+        z95.structures.push({ kind: 'booth_fruit', x: 44, y: 29, w: 3, h: 2 });
+      }
+    });
+  } catch {}
+})();
 
 // -------------------------------------------------------------------------
 // MINI-GAME 1: 🔨 ĐẬP BUG 16-BIT (FREE FUN ARCADE + HIGH SCORE — NO COIN FARMING!)
@@ -28410,6 +28460,406 @@ function registerParkArcadeChannelEvents(ch) {
 }
 
 // =========================================================================
+// MINI-GAME 8: ⚔️ CHÉM TRÁI CÂY 16-BIT (FRUIT SLICE ARCADE — PC + MOBILE!)
+// =========================================================================
+function startFruitSliceGame() {
+  ensureSaveParkRecords();
+  const box = document.getElementById('park-game-body');
+  if (!box) return;
+  const W = 440, H = 250;
+  const TOTAL_SEC = 35;
+  let score = 0, timeLeft = TOTAL_SEC, lives = 3, slicedCount = 0, maxCombo = 0;
+  let gameOver = false;
+  let fruits = [];
+  let halves = [];
+  let drops = [];
+  let popups = [];
+  let trail = [];
+  let slicing = false;
+  let lastPt = null;
+  let swipeHits = 0;
+  let swipeWindowUntil = 0;
+  let flashRed = 0;
+  let shakeTick = 0;
+  let spawnAcc = 0;
+
+  const FRUIT_KINDS = [
+    { id: 'melon',  name: 'Dưa Hấu',   pts: 15, r: 20, rind: '#15803d', inner: '#ef4444', juice: '#f87171', seed: '#020617', weight: 24 },
+    { id: 'orange', name: 'Cam Vàng',  pts: 10, r: 17, rind: '#ea580c', inner: '#fb923c', juice: '#fdba74', seed: '#fef08a', weight: 22 },
+    { id: 'apple',  name: 'Táo Đỏ',    pts: 10, r: 16, rind: '#b91c1c', inner: '#fef3c7', juice: '#fca5a5', seed: '#78350f', weight: 22 },
+    { id: 'kiwi',   name: 'Kiwi Xanh', pts: 15, r: 16, rind: '#78350f', inner: '#4ade80', juice: '#86efac', seed: '#020617', weight: 18 },
+    { id: 'pine',   name: 'Dứa Vàng',  pts: 20, r: 19, rind: '#ca8a04', inner: '#fde047', juice: '#fef08a', seed: '#92400e', weight: 14 },
+    { id: 'star',   name: 'Sao Vàng',  pts: 35, r: 17, rind: '#f59e0b', inner: '#fef08a', juice: '#fde047', seed: '#ffffff', weight: 6 },
+    { id: 'bomb',   name: 'BOM',       pts: 0,  r: 17, rind: '#0f172a', inner: '#334155', juice: '#ef4444', seed: '#facc15', weight: 15, isBomb: true }
+  ];
+  const TOTAL_WEIGHT = FRUIT_KINDS.reduce((s, f) => s + f.weight, 0);
+
+  function pickKind(allowBomb = true) {
+    let roll = Math.random() * TOTAL_WEIGHT;
+    for (const k of FRUIT_KINDS) {
+      roll -= k.weight;
+      if (roll <= 0) {
+        if (k.isBomb && !allowBomb) return FRUIT_KINDS[0];
+        return k;
+      }
+    }
+    return FRUIT_KINDS[0];
+  }
+
+  box.innerHTML = `
+    <div class="arc-hud-bar">
+      <span>SCORE: <strong id="fr-score" style="color:#4ade80;">0đ</strong> • <span id="fr-lives" style="color:#fb7185;">❤️❤️❤️</span></span>
+      <span class="arc-timer-px" id="fr-timer">⏱ ${TOTAL_SEC}s</span>
+    </div>
+    <div class="arc-screen-wrap">
+      <canvas id="fr-cv" width="${W}" height="${H}" style="cursor:crosshair;touch-action:none;"></canvas>
+    </div>
+    <div id="fr-res" class="arc-status-strip">⚔️ Giữ chuột kéo / vuốt ngón tay để CHÉM trái cây tạo Combo! Né BOM ĐEN 💣!</div>
+  `;
+
+  const cv = document.getElementById('fr-cv');
+  const g = cv.getContext('2d');
+  g.imageSmoothingEnabled = false;
+
+  function spawnWave() {
+    if (gameOver) return;
+    const count = 2 + Math.floor(Math.random() * 3); // 2..4 fruits per wave
+    let spawnedBomb = false;
+    for (let i = 0; i < count; i++) {
+      const k = pickKind(!spawnedBomb && timeLeft < TOTAL_SEC - 2);
+      if (k.isBomb) spawnedBomb = true;
+      const sx = 54 + Math.random() * (W - 108);
+      const centerBias = (W / 2 - sx) * (0.008 + Math.random() * 0.009);
+      fruits.push({
+        kind: k,
+        x: sx,
+        y: H + 22 + i * 10,
+        vx: centerBias + (Math.random() - 0.5) * 1.6,
+        vy: -(7.2 + Math.random() * 2.1),
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.14,
+        r: k.r
+      });
+    }
+  }
+
+  function distToSegment(px, py, x1, y1, x2, y2) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const len2 = dx * dx + dy * dy;
+    if (len2 < 0.001) return Math.hypot(px - x1, py - y1);
+    const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / len2));
+    return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+  }
+
+  function finishFruitGame(bombedOut = false) {
+    if (gameOver) return;
+    gameOver = true;
+    clearInterval(_parkGameTimer); _parkGameTimer = null;
+    const isRec = score > (save.parkRecords.fruit || 0);
+    if (isRec) save.parkRecords.fruit = score;
+    if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('fruit', score);
+    const fruitXp = 15 + Math.min(25, Math.floor(score / 18));
+    const fruitCoins = score >= 280 ? 60 : (score >= 160 ? 45 : (score >= 70 ? 30 : 15));
+    if (typeof window.awardParkXp === 'function') window.awardParkXp(fruitXp, 'Chém Trái Cây 16-Bit', false, fruitCoins);
+    if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+    if (isRec && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
+    const rEl = document.getElementById('fr-res');
+    if (rEl) {
+      rEl.className = 'arc-result-box';
+      rEl.innerHTML = `<div style="color:${bombedOut ? '#f87171' : '#4ade80'};font-size:0.95rem;margin-bottom:4px;">${bombedOut ? '💥 NỔ BOM • GAME OVER!' : '⚔️ HẾT GIỜ • ĐỈNH CAO KIẾM SĨ!'}</div>
+        <div>SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> • CHÉM: <span style="color:#4ade80;">${slicedCount} quả</span> • MAX COMBO: <span style="color:#f472b6;">${maxCombo}x</span> ${isRec ? '🏆 NEW HI!' : ''} • <strong style="color:#38bdf8;">+${fruitXp} XP</strong> • <strong style="color:#fde047;">🪙 +${fruitCoins} Xu</strong></div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
+          <button type="button" class="arc-px-btn start sm" onclick="_launchParkMiniGameDirect('fruit')">▶ CHÉM TIẾP</button>
+          <button type="button" class="arc-px-btn lb sm" onclick="renderArcadeCabinetStartScreen('fruit', true)">🏆 BXH</button>
+        </div>`;
+    }
+  }
+
+  function handleSliceSegment(x1, y1, x2, y2) {
+    if (gameOver) return;
+    const now = performance.now();
+    if (now > swipeWindowUntil) swipeHits = 0;
+
+    for (let i = fruits.length - 1; i >= 0; i--) {
+      const f = fruits[i];
+      if (distToSegment(f.x, f.y, x1, y1, x2, y2) <= f.r + 7) {
+        fruits.splice(i, 1);
+        if (f.kind.isBomb) {
+          lives = Math.max(0, lives - 1);
+          flashRed = 14;
+          shakeTick = 12;
+          const lvEl = document.getElementById('fr-lives');
+          if (lvEl) lvEl.textContent = lives > 0 ? '❤️'.repeat(lives) : '💀';
+          for (let p = 0; p < 18; p++) {
+            const a = (Math.PI * 2 * p) / 18;
+            drops.push({ x: f.x, y: f.y, vx: Math.cos(a) * (2.5 + Math.random() * 4), vy: Math.sin(a) * (2.5 + Math.random() * 4), col: p % 2 ? '#ef4444' : '#facc15', sz: 4, life: 28 });
+          }
+          popups.push({ x: f.x, y: f.y, text: '💥 -1 ❤️ BOM!', col: '#f87171', life: 36 });
+          if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
+          if (lives <= 0) { finishFruitGame(true); return; }
+          continue;
+        }
+
+        // Fruit sliced!
+        slicedCount++;
+        swipeHits++;
+        swipeWindowUntil = now + 220;
+        let gain = f.kind.pts;
+        if (swipeHits >= 3) {
+          const bonus = swipeHits * 5;
+          gain += bonus;
+          if (swipeHits > maxCombo) maxCombo = swipeHits;
+          popups.push({ x: f.x, y: f.y - 16, text: `⚡ COMBO x${swipeHits}! +${bonus}`, col: '#38bdf8', life: 36 });
+        } else if (swipeHits > maxCombo) {
+          maxCombo = swipeHits;
+        }
+        score += gain;
+        const scEl = document.getElementById('fr-score');
+        if (scEl) scEl.textContent = `${score}đ`;
+        popups.push({ x: f.x, y: f.y, text: `+${f.kind.pts}`, col: f.kind.id === 'star' ? '#fde047' : '#4ade80', life: 28 });
+
+        // Spawn 2 spinning sliced halves + pixel juice droplets!
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        halves.push(
+          { kind: f.kind, x: f.x - 4, y: f.y, vx: f.vx - 2.2, vy: f.vy - 1.2, rot: ang, vrot: -0.18, side: -1, life: 42 },
+          { kind: f.kind, x: f.x + 4, y: f.y, vx: f.vx + 2.2, vy: f.vy - 1.2, rot: ang, vrot: 0.18, side: 1, life: 42 }
+        );
+        for (let p = 0; p < 10; p++) {
+          drops.push({
+            x: f.x, y: f.y,
+            vx: (Math.random() - 0.5) * 6,
+            vy: (Math.random() - 0.8) * 5,
+            col: p % 3 === 0 ? '#fef08a' : f.kind.juice,
+            sz: 3 + (p % 2),
+            life: 22 + Math.floor(Math.random() * 12)
+          });
+        }
+        if (typeof tone === 'function') {
+          tone(520 + Math.min(7, swipeHits) * 85, 0.08, 'triangle', 0.16, 0, 2400);
+        } else if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+      }
+    }
+  }
+
+  function getCanvasPt(clientX, clientY) {
+    const r = cv.getBoundingClientRect();
+    return {
+      x: ((clientX - r.left) / r.width) * W,
+      y: ((clientY - r.top) / r.height) * H
+    };
+  }
+
+  function pushTrailPt(pt) {
+    trail.push({ x: pt.x, y: pt.y, life: 10 });
+    if (trail.length > 16) trail.shift();
+    if (lastPt) handleSliceSegment(lastPt.x, lastPt.y, pt.x, pt.y);
+    else handleSliceSegment(pt.x - 2, pt.y - 2, pt.x + 2, pt.y + 2);
+    lastPt = pt;
+  }
+
+  cv.addEventListener('mousedown', e => {
+    if (gameOver) return;
+    slicing = true;
+    lastPt = null;
+    pushTrailPt(getCanvasPt(e.clientX, e.clientY));
+  });
+  cv.addEventListener('mousemove', e => {
+    if (!slicing || gameOver) return;
+    pushTrailPt(getCanvasPt(e.clientX, e.clientY));
+  });
+  const endMouse = () => { slicing = false; lastPt = null; };
+  cv.addEventListener('mouseup', endMouse);
+  cv.addEventListener('mouseleave', endMouse);
+
+  cv.addEventListener('touchstart', e => {
+    if (gameOver) return;
+    const t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    e.preventDefault();
+    slicing = true;
+    lastPt = null;
+    pushTrailPt(getCanvasPt(t.clientX, t.clientY));
+  }, { passive: false });
+  cv.addEventListener('touchmove', e => {
+    if (!slicing || gameOver) return;
+    const t = e.touches && e.touches[0];
+    if (!t) return;
+    e.preventDefault();
+    pushTrailPt(getCanvasPt(t.clientX, t.clientY));
+  }, { passive: false });
+  cv.addEventListener('touchend', endMouse);
+  cv.addEventListener('touchcancel', endMouse);
+
+  function drawPixelFruit(f, halfSide = 0) {
+    const k = f.kind;
+    const r = k.r;
+    g.save();
+    g.translate(Math.round(f.x), Math.round(f.y));
+    g.rotate(f.rot);
+    if (halfSide !== 0) {
+      g.beginPath();
+      g.rect(halfSide < 0 ? -r - 4 : 0, -r - 4, r + 4, (r + 4) * 2);
+      g.clip();
+    }
+    if (k.isBomb) {
+      // Chunky 16-bit Bomb with sparking red-gold fuse!
+      g.fillStyle = '#020617'; g.fillRect(-r, -r + 2, r * 2, r * 2 - 4); g.fillRect(-r + 2, -r, r * 2 - 4, r * 2);
+      g.fillStyle = '#1e293b'; g.fillRect(-r + 3, -r + 3, r * 2 - 6, r * 2 - 6);
+      g.fillStyle = '#64748b'; g.fillRect(-r + 5, -r + 5, 6, 4);
+      // Red danger X
+      g.fillStyle = '#ef4444'; g.fillRect(-4, -2, 8, 4); g.fillRect(-2, -4, 4, 8);
+      // Fuse + spark
+      g.fillStyle = '#d97706'; g.fillRect(-2, -r - 5, 4, 6);
+      g.fillStyle = Math.floor(performance.now() / 80) % 2 === 0 ? '#fef08a' : '#ef4444';
+      g.fillRect(-4, -r - 9, 8, 5);
+    } else if (k.id === 'star') {
+      // Golden Starfruit
+      g.fillStyle = '#17152e'; g.fillRect(-r, -6, r * 2, 12); g.fillRect(-6, -r, 12, r * 2); g.fillRect(-11, -11, 22, 22);
+      g.fillStyle = '#facc15'; g.fillRect(-r + 2, -4, r * 2 - 4, 8); g.fillRect(-4, -r + 2, 8, r * 2 - 4); g.fillRect(-9, -9, 18, 18);
+      g.fillStyle = '#fef08a'; g.fillRect(-5, -5, 10, 10);
+      g.fillStyle = '#ffffff'; g.fillRect(-2, -2, 4, 4);
+    } else {
+      // Crisp 16-bit octagonal pixel fruit
+      g.fillStyle = '#17152e';
+      g.fillRect(-r, -r + 4, r * 2, r * 2 - 8);
+      g.fillRect(-r + 4, -r, r * 2 - 8, r * 2);
+      g.fillStyle = k.rind;
+      g.fillRect(-r + 2, -r + 5, r * 2 - 4, r * 2 - 10);
+      g.fillRect(-r + 5, -r + 2, r * 2 - 10, r * 2 - 4);
+      g.fillStyle = k.inner;
+      g.fillRect(-r + 5, -r + 6, r * 2 - 10, r * 2 - 12);
+      g.fillRect(-r + 6, -r + 5, r * 2 - 12, r * 2 - 10);
+      // Leaf crown for apple / pineapple
+      if (k.id === 'apple' || k.id === 'pine') {
+        g.fillStyle = '#22c55e';
+        g.fillRect(-4, -r - 4, 8, 5);
+        if (k.id === 'pine') g.fillRect(-8, -r - 2, 16, 4);
+      }
+      // Seeds / shine
+      g.fillStyle = k.seed;
+      g.fillRect(-5, -3, 3, 3);
+      g.fillRect(3, 1, 3, 3);
+      g.fillRect(-1, 4, 3, 3);
+      g.fillStyle = 'rgba(255,255,255,0.45)';
+      g.fillRect(-r + 6, -r + 6, 4, 3);
+    }
+    g.restore();
+  }
+
+  spawnWave();
+  _parkGameTimer = setInterval(() => {
+    if (gameOver) return;
+    timeLeft--;
+    const tEl = document.getElementById('fr-timer');
+    if (tEl) tEl.textContent = `⏱ ${timeLeft}s`;
+    if (timeLeft <= 0) finishFruitGame(false);
+  }, 1000);
+
+  const loop = () => {
+    if (_activeParkGame !== 'fruit') return;
+    g.save();
+    if (shakeTick > 0) {
+      shakeTick--;
+      g.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8);
+    }
+
+    // 16-bit Dojo Wooden Plank Backdrop
+    g.fillStyle = '#1c1008'; g.fillRect(0, 0, W, H);
+    for (let y = 0; y < H; y += 28) {
+      g.fillStyle = (y / 28) % 2 === 0 ? '#2b180c' : '#24140a';
+      g.fillRect(0, y, W, 26);
+      g.fillStyle = '#120a05';
+      g.fillRect(0, y + 26, W, 2);
+    }
+    // Subtle lantern glow at top corners
+    g.fillStyle = 'rgba(250, 204, 21, 0.08)';
+    g.fillRect(0, 0, W, 44);
+
+    if (!gameOver) {
+      spawnAcc++;
+      const interval = Math.max(46, 78 - Math.floor((TOTAL_SEC - timeLeft) * 0.9));
+      if (spawnAcc >= interval) {
+        spawnAcc = 0;
+        spawnWave();
+      }
+    }
+
+    // Update & draw fruits
+    for (let i = fruits.length - 1; i >= 0; i--) {
+      const f = fruits[i];
+      f.x += f.vx;
+      f.y += f.vy;
+      f.vy += 0.175;
+      f.rot += f.vrot;
+      if (f.y > H + 52 && f.vy > 0) { fruits.splice(i, 1); continue; }
+      drawPixelFruit(f, 0);
+    }
+
+    // Sliced halves
+    for (let i = halves.length - 1; i >= 0; i--) {
+      const h = halves[i];
+      h.x += h.vx; h.y += h.vy; h.vy += 0.24; h.rot += h.vrot; h.life--;
+      if (h.life <= 0 || h.y > H + 40) { halves.splice(i, 1); continue; }
+      g.globalAlpha = Math.min(1, h.life / 14);
+      drawPixelFruit(h, h.side);
+      g.globalAlpha = 1;
+    }
+
+    // Juice droplets
+    for (let i = drops.length - 1; i >= 0; i--) {
+      const d = drops[i];
+      d.x += d.vx; d.y += d.vy; d.vy += 0.22; d.life--;
+      if (d.life <= 0) { drops.splice(i, 1); continue; }
+      g.fillStyle = d.col;
+      g.fillRect(Math.round(d.x), Math.round(d.y), d.sz, d.sz);
+    }
+
+    // Glowing Katana Blade Trail
+    for (let i = trail.length - 1; i >= 0; i--) {
+      trail[i].life--;
+      if (trail[i].life <= 0) trail.splice(i, 1);
+    }
+    if (trail.length >= 2) {
+      for (let i = 1; i < trail.length; i++) {
+        const p0 = trail[i - 1], p1 = trail[i];
+        const ratio = i / trail.length;
+        g.strokeStyle = '#38bdf8';
+        g.lineWidth = Math.max(2, ratio * 9);
+        g.beginPath(); g.moveTo(p0.x, p0.y); g.lineTo(p1.x, p1.y); g.stroke();
+        g.strokeStyle = '#ffffff';
+        g.lineWidth = Math.max(1, ratio * 4);
+        g.beginPath(); g.moveTo(p0.x, p0.y); g.lineTo(p1.x, p1.y); g.stroke();
+      }
+    }
+
+    // Floating Score & Combo Popups
+    for (let i = popups.length - 1; i >= 0; i--) {
+      const p = popups[i];
+      p.y -= 0.9; p.life--;
+      if (p.life <= 0) { popups.splice(i, 1); continue; }
+      g.font = 'bold 13px Consolas, monospace';
+      g.textAlign = 'center';
+      g.fillStyle = '#020617';
+      g.fillText(p.text, Math.round(p.x) + 1, Math.round(p.y) + 1);
+      g.fillStyle = p.col;
+      g.fillText(p.text, Math.round(p.x), Math.round(p.y));
+    }
+
+    if (flashRed > 0) {
+      flashRed--;
+      g.fillStyle = `rgba(239, 68, 68, ${(flashRed / 14) * 0.45})`;
+      g.fillRect(0, 0, W, H);
+    }
+    g.restore();
+
+    if (!gameOver || halves.length > 0 || drops.length > 0 || popups.length > 0) {
+      _parkGameRaf = requestAnimationFrame(loop);
+    }
+  };
+  _parkGameRaf = requestAnimationFrame(loop);
+}
+
+// =========================================================================
 // TECHZONE QUEST — 🎪 SGU LAND v0.9.0 IMMERSIVE OVERHAUL ENGINE
 //  1. 🕹️ Retro Arcade Start Screen + Realtime Team Leaderboard + Live World Booth Anims
 //  2. 🦢 Free-Drive Swan Pedal Boat (Confirm -> WASD in Lagoon -> [Q] Swim to Shore!)
@@ -28429,7 +28879,8 @@ const PARK_ARCADE_META = {
   shoot: { booth: 'booth_shoot', icon: '🎯', title: 'BẮN BÓNG BAY HỘI CHỢ', color: '#0284c7', accent: '#38bdf8', unit: 'đ',   cost: 'MIỄN PHÍ', desc: 'Bắn vỡ bóng bay nhiều màu trong 20 giây — bóng vàng +20đ, combo càng cao điểm càng khủng!' },
   hoops: { booth: 'booth_hoops', icon: '🏀', title: 'NÉM BÓNG RỔ ARCADE',  color: '#ea580c', accent: '#fb923c', unit: 'đ',   cost: 'MIỄN PHÍ', desc: 'Canh đúng thanh lực màu xanh/vàng ném bóng vào rổ trong 25 giây để lập kỷ lục!' },
   punch: { booth: 'booth_punch', icon: '🥊', title: 'MÁY ĐẤM ĐO LỰC 999',  color: '#b91c1c', accent: '#f87171', unit: ' KG', cost: 'MIỄN PHÍ', desc: 'Bấm đấm liên tục hết tốc lực trong 4 giây để phá mốc 999 KG huyền thoại!' },
-  dance: { booth: 'dj_booth',    icon: '💃', title: 'AUDITION 16-BIT CLUB', color: '#a21caf', accent: '#f472b6', unit: 'đ',   cost: 'MIỄN PHÍ', desc: 'Bấm chuẩn mũi tên (WASD / Phím mũi tên / 4 nút màu) khi nốt nhạc rơi trúng vạch vàng!' }
+  dance: { booth: 'dj_booth',    icon: '💃', title: 'AUDITION 16-BIT CLUB', color: '#a21caf', accent: '#f472b6', unit: 'đ',   cost: 'MIỄN PHÍ', desc: 'Bấm chuẩn mũi tên (WASD / Phím mũi tên / 4 nút màu) khi nốt nhạc rơi trúng vạch vàng!' },
+  fruit: { booth: 'booth_fruit', icon: '⚔️', title: 'CHÉM TRÁI CÂY 16-BIT', color: '#15803d', accent: '#4ade80', unit: 'đ',   cost: 'MIỄN PHÍ', desc: 'Vuốt / kéo chuột chém thật nhiều trái cây tung lên trong 35 giây để tạo Combo nhận Xu & XP! Nhớ né Bom đen!' }
 };
 
 let parkTeamLeaderboard = {};
@@ -28468,6 +28919,7 @@ function mountPetMiniGameBanner(containerId, gameKind) {
     hoops: `${pDef.name} đang nhảy tưng tưng chuyền bóng rổ cho bạn! 🏀`,
     punch: `${pDef.name} đang gồng mình tiếp thêm +100% sức mạnh đấm 999 KG! 🥊`,
     dance: `${pDef.name} đang lắc lư nhún nhảy theo nhạc Audition cùng bạn! 💃`,
+    fruit: `${pDef.name} đang tung trái cây lên trời phụ bạn chém Combo! ⚔️`,
     caro:  `${pDef.name} đang ngồi cạnh bàn cờ Caro soi nước đi 5 ô cùng bạn! ❌⭕`,
     rps:   `${pDef.name} đang cổ vũ bạn ra đòn thắng trận Oẳn Tù Tì BO5! ✊✌️`
   };
@@ -28539,6 +28991,7 @@ function getArcadePixelIconSvg(kind) {
     hoops: `<svg viewBox="0 0 16 16" width="60" height="60" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="7" fill="#e2e8f0"/><rect x="5" y="4" width="6" height="4" fill="#ef4444"/><rect x="4" y="8" width="8" height="2" fill="#f97316"/><rect x="5" y="10" width="1" height="4" fill="#ffffff"/><rect x="8" y="10" width="1" height="4" fill="#ffffff"/><rect x="10" y="10" width="1" height="4" fill="#ffffff"/><rect x="6" y="11" width="4" height="4" fill="#ea580c"/></svg>`,
     punch: `<svg viewBox="0 0 16 16" width="60" height="60" shape-rendering="crispEdges"><rect x="3" y="4" width="10" height="8" fill="#dc2626"/><rect x="2" y="6" width="12" height="5" fill="#ef4444"/><rect x="4" y="5" width="4" height="2" fill="#fca5a5"/><rect x="4" y="12" width="8" height="3" fill="#facc15"/><rect x="1" y="1" width="3" height="2" fill="#fef08a"/><rect x="12" y="1" width="3" height="2" fill="#fef08a"/></svg>`,
     dance: `<svg viewBox="0 0 16 16" width="60" height="60" shape-rendering="crispEdges"><rect x="2" y="6" width="3" height="3" fill="#ec4899"/><rect x="5" y="10" width="3" height="3" fill="#38bdf8"/><rect x="8" y="3" width="3" height="3" fill="#4ade80"/><rect x="11" y="6" width="3" height="3" fill="#facc15"/><rect x="6" y="6" width="4" height="4" fill="#ffffff"/></svg>`,
+    fruit: `<svg viewBox="0 0 16 16" width="60" height="60" shape-rendering="crispEdges"><rect x="2" y="6" width="12" height="7" fill="#15803d"/><rect x="3" y="7" width="10" height="5" fill="#4ade80"/><rect x="4" y="7" width="8" height="4" fill="#ef4444"/><rect x="5" y="8" width="1" height="1" fill="#020617"/><rect x="8" y="9" width="1" height="1" fill="#020617"/><rect x="10" y="8" width="1" height="1" fill="#020617"/><rect x="1" y="12" width="3" height="2" fill="#38bdf8"/><rect x="4" y="10" width="3" height="2" fill="#7dd3fc"/><rect x="7" y="8" width="3" height="2" fill="#e0f2fe"/><rect x="10" y="5" width="3" height="2" fill="#7dd3fc"/><rect x="12" y="2" width="3" height="3" fill="#facc15"/></svg>`,
     swan:  `<svg viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges"><rect x="1" y="12" width="14" height="3" fill="#0284c7"/><rect x="2" y="13" width="4" height="1" fill="#7dd3fc"/><rect x="9" y="13" width="5" height="1" fill="#7dd3fc"/><rect x="3" y="8" width="9" height="4" fill="#ffffff"/><rect x="4" y="9" width="6" height="2" fill="#e0f2fe"/><rect x="10" y="3" width="2" height="6" fill="#ffffff"/><rect x="9" y="2" width="4" height="3" fill="#ffffff"/><rect x="11" y="3" width="1" height="1" fill="#020617"/><rect x="13" y="3" width="2" height="2" fill="#f97316"/><rect x="10" y="6" width="2" height="1" fill="#ec4899"/></svg>`,
     bumper:`<svg viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges"><rect x="11" y="1" width="1" height="5" fill="#cbd5e1"/><rect x="10" y="0" width="3" height="2" fill="#facc15"/><rect x="4" y="5" width="7" height="4" fill="#38bdf8"/><rect x="2" y="8" width="12" height="4" fill="#ef4444"/><rect x="3" y="9" width="10" height="2" fill="#facc15"/><rect x="1" y="11" width="14" height="3" fill="#1e293b"/><rect x="2" y="12" width="12" height="1" fill="#64748b"/><rect x="13" y="9" width="2" height="2" fill="#fef08a"/></svg>`
   };

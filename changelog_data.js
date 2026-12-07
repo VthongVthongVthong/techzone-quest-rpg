@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.18.3';
+  const APP_VERSION = '0.18.4';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.18.4',
+      date: '07/12/2026',
+      title: '⚔️ Minigame Mới Tại SGU Land: CHÉM TRÁI CÂY 16-BIT (Vuốt Kiếm Combo • Thưởng Xu + XP • BXH)!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'GAME MỚI', text: '⚔️🍉 Ra mắt quầy máy **CHÉM TRÁI CÂY 16-BIT** ngay hàng trò chơi tại **Công Viên SGU Land** (bên cạnh máy Arcade 2P): vuốt ngón tay trên điện thoại hoặc giữ chuột kéo trên PC để chém **Dưa Hấu, Cam, Táo, Kiwi, Dứa, Sao Vàng**, tạo **Combo x3/x4**, né **Bom Đen 💣**, lưu Bảng Xếp Hạng và nhận **+15 đến +60 Xu & +15 đến +40 XP**!' }
+      ]
+    },
     {
       version: '0.18.3',
       date: '07/12/2026',
       title: '🛏️ Ngủ Trên Giường • 📺 Bật Xem Tivi Retro Tại Nhà • 🪑 Ngồi Ghế Sân Vườn, Sofa & Bàn Picnic!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'NHÀ CỦA TÔI', text: '🛏️🪑 **Tương tác thật với Nội Thất & Ngoại Thất** (chạm trực tiếp hoặc đứng cạnh bấm `Space`/`A`, hoạt động cả ở nhà mình lẫn khi thăm nhà bạn bè): **Giường Gỗ Ấm** nhảy lên nằm ngủ `Zzz`, **Sofa Nhung / Ghế Đẩu / Ghế Gỗ Sân Vườn / Bàn Picnic** ngồi thư giãn, **PC Gaming** ngồi code, **Đàn Piano** dạo nhạc, **Tủ Lạnh Mini** lấy trà sữa, **Bếp BBQ / Hồ Cá Koi / Đài Phun Nước** có hiệu ứng riêng!' },
         { tag: 'TIVI 16-BIT', text: '📺 **Tivi Retro 16-Bit** nay mở được màn hình TV thật tại nhà với **5 kênh chill sẵn có** + ô dán link **YouTube bất kỳ** (`youtu.be` / `watch?v=` / `shorts`) và nút chuyển nhanh **🎬 Watch Party** xem cùng bạn bè!' }
