@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.17.5';
+  const APP_VERSION = '0.17.6';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.17.6',
+      date: '07/12/2026',
+      title: '🛡️ Chống Spam Tài Khoản Clone: Giới Hạn Tối Đa 2 Tài Khoản / Thiết Bị / Ngày!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'BẢO MẬT', text: '🛡️ Giới hạn mỗi thiết bị chỉ được đăng ký tối đa **2 tài khoản / ngày** (tự reset sau 00:00), hiển thị rõ số lượt còn lại ngay trên form Đăng Ký và lưu kiểm tra 2 lớp (LocalStorage + Cookie + Device Fingerprint gửi lên RPC `fn_register_player` phía Supabase DB).' }
+      ]
+    },
     {
       version: '0.17.5',
       date: '07/12/2026',
       title: '🎯 Nâng Cấp Tour Hướng Dẫn Thực Hành 10 Bước: Cuốc Đất Thử • Trồng Lúa Thử • Khoanh Tròn SGU Land Không Bị Che • Chọn Thử Biểu Cảm!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'HƯỚNG DẪN', text: '⛏️🌱 **Thực hành trồng cây thật ngay trong Tour**: Sau khi chọn **Cuốc** sẽ khoanh tròn thẳng vào ô đất nâu trên ruộng cho bấm cuốc thử; sau khi chọn **Lúa** sẽ khoanh tròn ngay vào ô đất vừa cuốc cho trồng thử cây lúa đầu tiên!' },
         { tag: 'BẢN ĐỒ', text: '🗺️ **Khoanh tròn chuẩn 🎡 SGU LAND không bị che**: Nâng cấp thuật toán định vị chống chồng lấp cho bảng hướng dẫn (`Zero-Overlap Placement`) + tự cuộn bản đồ lên đầu khung, đảm bảo vòng khoanh `SGU LAND` luôn lộ rõ 100% trên PC, điện thoại dọc và điện thoại ngang!' },
