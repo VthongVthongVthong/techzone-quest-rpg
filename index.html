@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.22.0-mxdj1ihi" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.22.0-mxdj1ihi" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.22.0-mxdj1ihi" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.22.0-mxdj1ihi" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.22.0-mxdj1ihi" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.22.0-mxdj1ihi" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.22.0-mxdj1ihi" />
+  <link rel="manifest" href="./manifest.json?v=0.22.1-mxdj5n6j" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.22.1-mxdj5n6j" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.22.1-mxdj5n6j" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.22.1-mxdj5n6j" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.22.1-mxdj5n6j" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.22.1-mxdj5n6j" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.22.1-mxdj5n6j" />
   <script>
-    window.APP_BUILD_ID = "0.22.0-mxdj1ihi";
+    window.APP_BUILD_ID = "0.22.1-mxdj5n6j";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4772,17 +4772,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.22.0-mxdj1ihi so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.22.1-mxdj5n6j so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.22.0-mxdj1ihi"></script>
-<script src="./courses_data.js?v=0.22.0-mxdj1ihi"></script>
-<script src="./exam_bank.js?v=0.22.0-mxdj1ihi"></script>
-<script src="./member_db_guides.js?v=0.22.0-mxdj1ihi"></script>
-<script src="./code_previews.js?v=0.22.0-mxdj1ihi"></script>
-<script src="./changelog_data.js?v=0.22.0-mxdj1ihi"></script>
-<script src="./world_map_ui.js?v=0.22.0-mxdj1ihi"></script>
-<script src="./locate_files.js?v=0.22.0-mxdj1ihi"></script>
-<script src="./cloze_bank.js?v=0.22.0-mxdj1ihi"></script>
+<script src="./config.js?v=0.22.1-mxdj5n6j"></script>
+<script src="./courses_data.js?v=0.22.1-mxdj5n6j"></script>
+<script src="./exam_bank.js?v=0.22.1-mxdj5n6j"></script>
+<script src="./member_db_guides.js?v=0.22.1-mxdj5n6j"></script>
+<script src="./code_previews.js?v=0.22.1-mxdj5n6j"></script>
+<script src="./changelog_data.js?v=0.22.1-mxdj5n6j"></script>
+<script src="./world_map_ui.js?v=0.22.1-mxdj5n6j"></script>
+<script src="./locate_files.js?v=0.22.1-mxdj5n6j"></script>
+<script src="./cloze_bank.js?v=0.22.1-mxdj5n6j"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -22020,23 +22020,47 @@ function equipPet(petId) {
   ensureSavePetFields();
   const pet = getPetDef(petId);
   if (!pet || !save.ownedPets.includes(petId)) return;
+  const prevPet = save.activePet;
   save.activePet = petId;
+  // Remove newly active pet from restingPets at Pet House; if switching pets & player has a Pet House, send old pet to rest at home!
+  if (typeof ensureHomeData === 'function' && typeof ensureHomeEstateFields === 'function') {
+    const hd = ensureHomeEstateFields(ensureHomeData());
+    hd.restingPets = hd.restingPets.filter(id => id !== petId);
+    if (prevPet && prevPet !== petId && hd.petHouse >= 1 && !hd.restingPets.includes(prevPet)) {
+      hd.restingPets.push(prevPet);
+    }
+  }
   if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
   if (typeof persistSave === 'function') persistSave();
   if (typeof broadcastMyState === 'function') broadcastMyState();
-  if (typeof showZoneToast === 'function') showZoneToast(`🐾 Đã gọi ${pet.name} đồng hành!`);
+  if (typeof broadcastMyHomeLiveUpdate === 'function') broadcastMyHomeLiveUpdate();
+  if (typeof showZoneToast === 'function') showZoneToast(`🐾 Đã gọi ${pet.name} đi theo chủ!`);
   renderPetShopModal();
+  if (typeof renderBagModal === 'function') renderBagModal();
   if (typeof updateBagDockBadge === 'function') updateBagDockBadge();
 }
 
-function unequipPet() {
+function unequipPet(sendHome = true) {
   ensureSavePetFields();
+  const prevPet = save.activePet;
   save.activePet = null;
   delete petStates['hero'];
+  let sentToHouse = false;
+  if (sendHome && prevPet && typeof ensureHomeData === 'function' && typeof ensureHomeEstateFields === 'function') {
+    const hd = ensureHomeEstateFields(ensureHomeData());
+    if (!hd.restingPets.includes(prevPet)) hd.restingPets.push(prevPet);
+    sentToHouse = hd.petHouse >= 1;
+  }
   if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
   if (typeof persistSave === 'function') persistSave();
   if (typeof broadcastMyState === 'function') broadcastMyState();
-  if (typeof showZoneToast === 'function') showZoneToast('🐾 Đã cất thú cưng về nhà nghỉ ngơi.');
+  if (typeof broadcastMyHomeLiveUpdate === 'function') broadcastMyHomeLiveUpdate();
+  if (typeof showZoneToast === 'function') {
+    const pName = prevPet ? (getPetDef(prevPet)?.name || 'Thú cưng') : 'Thú cưng';
+    showZoneToast(sentToHouse
+      ? `🏡 ${pName} đã tự về nghỉ ngơi tại Nhà Cho Pet ở Khu Vườn!`
+      : `🐾 Đã cất ${pName} nghỉ ngơi (xây Nhà Cho Pet để thấy bé chơi ngoài vườn!).`);
+  }
   renderPetShopModal();
   renderBagModal();
 }
@@ -22150,17 +22174,18 @@ function renderBagModal() {
 
   if (petStatusEl) {
     const isFree = typeof isNoBranchMode === 'function' && isNoBranchMode();
+    const restingList = (typeof getHomeRestingPets === 'function') ? getHomeRestingPets() : [];
     if (curDef) {
       petStatusEl.innerHTML = `
-        <span>🐾 Đang bật: <strong style="color:#4ade80;">${curDef.icon} ${curDef.name}</strong></span>
-        <button class="c-btn sm coral" onclick="togglePetFromBag('${curDef.id}')">😴 Tắt Pet</button>
+        <span>🐾 Đang đi theo chủ: <strong style="color:#4ade80;">${curDef.icon} ${curDef.name}</strong></span>
+        <button class="c-btn sm coral" onclick="togglePetFromBag('${curDef.id}')">🏡 Cất Về Nhà Nghỉ</button>
       `;
     } else if (ownedCount > 0) {
       const firstId = save.ownedPets[0];
       const firstDef = getPetDef(firstId);
       petStatusEl.innerHTML = `
-        <span style="color:#cbd5e1;">🐾 Pet đang tắt (Sở hữu ${ownedCount}/${PET_CATALOG.length} bé)</span>
-        <button class="c-btn sm mint" onclick="togglePetFromBag('${firstId}')">🐾 Bật ${firstDef ? firstDef.icon : 'Pet'}</button>
+        <span style="color:#cbd5e1;">🏡 ${restingList.length > 0 ? `${restingList.length} bé đang nghỉ tại Nhà Pet` : `Đang cất (${ownedCount}/${PET_CATALOG.length} bé)`}</span>
+        <button class="c-btn sm mint" onclick="togglePetFromBag('${firstId}')">🚶 Gọi ${firstDef ? firstDef.icon : 'Pet'} Đi Theo</button>
       `;
     } else {
       const canWarp = isFree || (save.unlockedZone || 1) >= 2;
@@ -22173,20 +22198,25 @@ function renderBagModal() {
 
   const sprites = ensurePetSprites();
   const isFreeBag = typeof isNoBranchMode === 'function' && isNoBranchMode();
+  const restingIds = (typeof getHomeRestingPets === 'function') ? getHomeRestingPets() : [];
   petGridEl.innerHTML = PET_CATALOG.map(pet => {
     const owned = save.ownedPets.includes(pet.id);
     const active = save.activePet === pet.id;
+    const resting = owned && !active && restingIds.includes(pet.id);
     const actionBtn = active
-      ? `<button class="c-btn sm coral" onclick="togglePetFromBag('${pet.id}')">😴 Tắt</button>`
+      ? `<button class="c-btn sm coral" onclick="togglePetFromBag('${pet.id}')">🏡 Nghỉ Ở Nhà</button>`
       : owned
-        ? `<button class="c-btn sm mint" onclick="togglePetFromBag('${pet.id}')">🐾 Bật</button>`
+        ? `<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
+            <button class="c-btn sm mint" onclick="togglePetFromBag('${pet.id}')">🚶 Theo Chủ</button>
+            ${!resting ? `<button class="c-btn sm blue" onclick="if(typeof sendPetToRestAtHome==='function')sendPetToRestAtHome('${pet.id}')">🏡 Ở Nhà</button>` : ''}
+          </div>`
         : `<span class="px-bag-lock">🔒 500 Xu${isFreeBag ? '' : ' (Z2)'}</span>`;
 
     return `
       <div class="px-bag-row${active ? ' active' : (!owned ? ' locked' : '')}">
-        <canvas id="bag-pet-prev-${pet.id}" width="40" height="40" style="width:40px;height:40px;image-rendering:pixelated;background:${owned ? '#1e293b' : '#0f172a'};border:2px solid ${active ? '#4ade80' : '#475569'};flex-shrink:0;"></canvas>
+        <canvas id="bag-pet-prev-${pet.id}" width="40" height="40" style="width:40px;height:40px;image-rendering:pixelated;background:${owned ? '#1e293b' : '#0f172a'};border:2px solid ${active ? '#4ade80' : (resting ? '#f472b6' : '#475569')};flex-shrink:0;"></canvas>
         <div style="flex:1;min-width:0;">
-          <div style="font-weight:900;font-size:0.82rem;color:#fef08a;">${pet.icon} ${pet.name} ${active ? '<span style="color:#4ade80;font-size:0.7rem;">• ĐANG BẬT</span>' : ''}</div>
+          <div style="font-weight:900;font-size:0.82rem;color:#fef08a;">${pet.icon} ${pet.name} ${active ? '<span style="color:#4ade80;font-size:0.7rem;">• 🚶 THEO CHỦ</span>' : (resting ? '<span style="color:#f9a8d4;font-size:0.7rem;">• 🏡 NGHỈ Ở NHÀ</span>' : '')}</div>
           <div style="font-size:0.73rem;color:#cbd5e1;">${pet.id === 'bird' ? 'Bay theo & tự đậu lên vai khi đứng yên!' : 'Chạy theo sát chủ & biết bơi qua hồ!'}</div>
         </div>
         <div style="flex-shrink:0;">${actionBtn}</div>
@@ -37888,6 +37918,7 @@ function ensureHomeEstateFields(hd) {
   hd.extraFloors = Math.max(0, Math.min(3, Number(hd.extraFloors || 0)));
   if (!hd.seededRoomFurn || typeof hd.seededRoomFurn !== 'object') hd.seededRoomFurn = {};
   hd.petHouse = Math.max(0, Math.min(2, Number(hd.petHouse || 0)));
+  if (!Array.isArray(hd.restingPets)) hd.restingPets = [];
   if (!hd.gardenExp || typeof hd.gardenExp !== 'object') hd.gardenExp = { north: 0, south: 0, west: 0, east: 0 };
   ['north', 'south', 'west', 'east'].forEach(d => {
     hd.gardenExp[d] = Math.max(0, Math.min(2, Number(hd.gardenExp[d] || 0)));
@@ -38489,24 +38520,155 @@ window.interactHomeRoomTile = function (ch) {
 };
 
 let _lastPetHouseInteractAt = 0;
-window.interactHomePetHouse = function () {
+
+window.getHomeRestingPets = function (hdOverride = null) {
+  const hd = hdOverride || (typeof getActiveHomeData === 'function' ? getActiveHomeData() : null);
+  if (!hd) return [];
+  ensureHomeEstateFields(hd);
+  const own = (typeof isViewingOwnHome === 'function') ? isViewingOwnHome() : true;
+  if (own && typeof save !== 'undefined' && save) {
+    const owned = Array.isArray(save.ownedPets) ? save.ownedPets : [];
+    // Filter strictly to pets the player actually OWNS and is NOT currently walking with!
+    return hd.restingPets.filter(pid => owned.includes(pid) && save.activePet !== pid);
+  }
+  return Array.isArray(hd.restingPets) ? hd.restingPets.slice() : [];
+};
+
+window.sendPetToRestAtHome = function (petId) {
+  if (typeof save === 'undefined' || !save) return;
+  if (typeof ensureSavePetFields === 'function') ensureSavePetFields();
+  if (!save.ownedPets.includes(petId)) return;
+  const hd = ensureHomeEstateFields(ensureHomeData());
+  if (save.activePet === petId) {
+    save.activePet = null;
+    if (typeof petStates !== 'undefined') delete petStates['hero'];
+  }
+  if (!hd.restingPets.includes(petId)) hd.restingPets.push(petId);
+  const pDef = (typeof getPetDef === 'function') ? getPetDef(petId) : null;
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  if (typeof persistSave === 'function') persistSave();
+  if (typeof broadcastMyState === 'function') broadcastMyState();
+  if (typeof broadcastMyHomeLiveUpdate === 'function') broadcastMyHomeLiveUpdate();
+  if (typeof renderBagModal === 'function') renderBagModal();
+  if (typeof renderPetShopModal === 'function') renderPetShopModal();
+  if (typeof updateBagDockBadge === 'function') updateBagDockBadge();
+  if (typeof showZoneToast === 'function') {
+    showZoneToast(`🏡 ${pDef ? (pDef.icon + ' ' + pDef.name) : 'Thú cưng'} đang về nghỉ ngơi tại Nhà Cho Pet ở Khu Vườn!`);
+  }
+  if (document.getElementById('modal-city-shop')?.classList.contains('open') && window._petHouseModalOpen) {
+    window.openHomePetHouseModal();
+  }
+};
+
+window.removePetFromHomeRest = function (petId) {
+  const hd = ensureHomeEstateFields(ensureHomeData());
+  hd.restingPets = hd.restingPets.filter(id => id !== petId);
+  if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
+  if (typeof broadcastMyHomeLiveUpdate === 'function') broadcastMyHomeLiveUpdate();
+  if (typeof renderBagModal === 'function') renderBagModal();
+  if (window._petHouseModalOpen) window.openHomePetHouseModal();
+};
+
+window.petHomeRestingCompanions = function () {
   const hd = getActiveHomeData();
   ensureHomeEstateFields(hd);
+  const resting = window.getHomeRestingPets(hd);
+  if (!resting.length) {
+    if (typeof showZoneToast === 'function') showZoneToast('🏡 Chưa có bé Pet nào đang nghỉ tại Nhà Cho Pet!');
+    return;
+  }
   const lv = hd.petHouse || 1;
   const now = Date.now();
-  const canXp = (now - _lastPetHouseInteractAt) > 15000;
-  if (canXp) {
+  if ((now - _lastPetHouseInteractAt) > 15000) {
     _lastPetHouseInteractAt = now;
     const gain = lv >= 2 ? 10 : 5;
-    if (typeof save !== 'undefined' && save) save.xp = (save.xp || 0) + gain;
+    if (typeof applyLocalCoinDelta === 'function') applyLocalCoinDelta(0, gain);
+    else if (typeof save !== 'undefined' && save) save.xp = (save.xp || 0) + gain;
     if (typeof persistSave === 'function') persistSave();
-    if (typeof showZoneToast === 'function') showZoneToast(`🐾 Bạn vuốt ve & cho Pet ăn tại ${lv >= 2 ? 'Biệt Thự Pet Mini' : 'Nhà Gỗ Cho Pet'}! (+${gain} XP)`);
+    if (typeof showZoneToast === 'function') showZoneToast(`🐾 Bạn vuốt ve & cho ${resting.length} bé Pet ăn tại ${lv >= 2 ? 'Biệt Thự Pet Mini' : 'Nhà Gỗ Cho Pet'}! (+${gain} XP)`);
   } else {
-    if (typeof showZoneToast === 'function') showZoneToast('🐾 Pet đang vẫy đuôi vui vẻ trong ngôi nhà riêng của nó!');
+    if (typeof showZoneToast === 'function') showZoneToast('🐾 Các bé Pet đang vẫy đuôi vui vẻ quanh ngôi nhà riêng của mình!');
   }
   if (typeof myEmote !== 'undefined') myEmote = { icon: '🐾', text: 'Yêu Pet!', until: Date.now() + 4500 };
   if (typeof SFX !== 'undefined' && SFX.learn) SFX.learn();
   if (typeof broadcastMyState === 'function') broadcastMyState();
+};
+
+window.openHomePetHouseModal = function () {
+  const hd = getActiveHomeData();
+  ensureHomeEstateFields(hd);
+  const own = (typeof isViewingOwnHome === 'function') ? isViewingOwnHome() : true;
+  const lv = hd.petHouse || 1;
+  const resting = window.getHomeRestingPets(hd);
+  const ownedPets = (own && typeof save !== 'undefined' && Array.isArray(save.ownedPets)) ? save.ownedPets : [];
+  const titleEl = document.getElementById('city-shop-title');
+  const bodyEl = document.getElementById('city-shop-body');
+  if (!bodyEl) return;
+  window._petHouseModalOpen = true;
+  if (titleEl) titleEl.textContent = lv >= 2 ? '🐾 BIỆT THỰ PET MINI • QUẢN LÝ THÚ CƯNG' : '🐶 NHÀ GỖ CHO PET • QUẢN LÝ THÚ CƯNG';
+
+  const petList = (typeof PET_CATALOG !== 'undefined') ? PET_CATALOG : [];
+  let html = '';
+
+  if (!own) {
+    html = resting.length
+      ? `<div style="background:#1e293b;border:2px solid #f472b6;padding:10px;margin-bottom:10px;font-size:0.8rem;color:#fce7f3;">
+          🏡 Đang có <strong>${resting.length}</strong> bé thú cưng nghỉ ngơi tại nhà của <strong>${esc(getActiveHomeOwnerName())}</strong>!
+        </div>
+        <button type="button" class="arc-px-btn start sm" style="min-height:46px;touch-action:none;" onclick="petHomeRestingCompanions()">❤️ Vuốt Ve Các Bé Pet (+${lv >= 2 ? 10 : 5} XP)</button>`
+      : `<div style="background:#1e293b;border:2px solid #475569;padding:12px;font-size:0.8rem;color:#cbd5e1;">🏡 Nhà Pet của ${esc(getActiveHomeOwnerName())} hiện đang trống (chưa có bé Pet nào ở nhà).</div>`;
+    bodyEl.innerHTML = html;
+    if (typeof openModal === 'function') openModal('modal-city-shop');
+    return;
+  }
+
+  if (ownedPets.length === 0) {
+    const isFree = typeof isNoBranchMode === 'function' && isNoBranchMode();
+    const canWarp = isFree || (save && (save.unlockedZone || 1) >= 2);
+    html = `
+      <div style="background:#1e293b;border:2px solid #f59e0b;padding:12px;margin-bottom:10px;font-size:0.82rem;color:#fef3c7;line-height:1.5;">
+        🏡 <strong>Nhà Cho Pet hiện đang trống!</strong><br/>
+        Bạn chưa nhận nuôi bé thú cưng nào — hãy ghé <strong>🐾 Pet Shop</strong> ở Thành Phố SGU (hoặc Zone 2) để nhận nuôi Mèo Trắng, Mèo Đen, Cún Sữa, Milo hoặc Chim Vàng Anh nhé!
+      </div>
+      ${canWarp ? `<button type="button" class="arc-px-btn start sm" style="min-height:46px;touch-action:none;" onclick="closeModal('modal-city-shop');window._cityShopReturn={zoneId:89,x:6,y:28};warpToZone(98,6,8,'up')">🐾 Tới Pet Shop Nhận Nuôi Ngay</button>` : ''}
+    `;
+  } else {
+    html = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#1e293b;border:2px solid #f472b6;padding:9px 11px;margin-bottom:10px;font-size:0.78rem;color:#fce7f3;">
+        <span>🐾 Đang nghỉ ở Nhà Pet: <strong style="color:#fef08a;">${resting.length} bé</strong> • Đang đi theo chủ: <strong style="color:#4ade80;">${save.activePet ? (getPetDef(save.activePet)?.name || '1 bé') : 'Không có'}</strong></span>
+        ${resting.length > 0 ? `<button type="button" class="arc-px-btn start sm" style="min-height:42px;touch-action:none;" onclick="petHomeRestingCompanions()">❤️ Vuốt Ve &amp; Cho Ăn (+${lv >= 2 ? 10 : 5} XP)</button>` : ''}
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;">
+        ${ownedPets.map(pid => {
+          const p = petList.find(x => x.id === pid);
+          if (!p) return '';
+          const isFollow = save.activePet === pid;
+          const isRest = resting.includes(pid);
+          return `
+            <div style="background:#0f172a;border:2.5px solid ${isFollow ? '#4ade80' : (isRest ? '#f472b6' : '#334155')};padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+              <div>
+                <div style="font-size:0.9rem;font-weight:900;color:#fef08a;">${p.icon} ${esc(p.name)}</div>
+                <div style="font-size:0.72rem;font-weight:800;margin-top:3px;color:${isFollow ? '#4ade80' : (isRest ? '#f9a8d4' : '#94a3b8')};">
+                  ${isFollow ? '🚶 Đang đi theo chủ' : (isRest ? '🏡 Đang nghỉ & chơi tại Nhà Pet' : '📦 Đang cất trong túi')}
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${!isFollow ? `<button type="button" class="arc-px-btn mint sm" style="min-height:42px;touch-action:none;" onclick="equipPet('${pid}');openHomePetHouseModal()">🚶 Đi Theo Chủ</button>` : ''}
+                ${!isRest ? `<button type="button" class="arc-px-btn purple sm" style="min-height:42px;touch-action:none;" onclick="sendPetToRestAtHome('${pid}')">🏡 Nghỉ Ở Nhà</button>` : `<button type="button" class="arc-px-btn back sm" style="min-height:42px;touch-action:none;" onclick="removePetFromHomeRest('${pid}')">📦 Cất Vào Túi</button>`}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+  bodyEl.innerHTML = html;
+  if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
+  if (typeof openModal === 'function') openModal('modal-city-shop');
+};
+
+window.interactHomePetHouse = function () {
+  window.openHomePetHouseModal();
 };
 
 // ============================================================================
@@ -38950,34 +39112,54 @@ window.ensureSyncedActiveHomeLayout = function () {
   }
 };
 
-// Draw live lounging Pet companion in front of the Pet House in Zone 90!
+// Draw ONLY real owned pets that are resting at the Pet House in Zone 90!
+// (If player hasn't bought a pet or no pet is resting at home, the Pet House stays empty!)
 window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32) {
   if (!z || !z.isHomeGarden || !Array.isArray(z.structures)) return;
   const ph = z.structures.find(s => s.kind === 'pet_house');
   if (!ph) return;
-  const sx = (ph.x + 1) * TILE - ox;
-  const sy = (ph.y + 2) * TILE - oy;
-  const bob = Math.round(Math.sin(tickNow * 0.14) * 2);
-  let drawnReal = false;
-  if (typeof drawPetSpriteAt === 'function' && typeof save !== 'undefined' && save) {
-    const petId = save.activePet || (Array.isArray(save.ownedPets) && save.ownedPets[0]) || 'shiba';
-    try {
-      drawPetSpriteAt(ctx, petId, sx - 16, sy - 10 + bob, tickNow, 'down');
-      drawnReal = true;
-    } catch {}
-  }
-  if (!drawnReal) {
-    // Cute pixel puppy/kitten fallback lounging in front of Pet House!
-    ctx.fillStyle = '#020617'; ctx.fillRect(sx - 9, sy - 6 + bob, 18, 12);
-    ctx.fillStyle = '#f59e0b'; ctx.fillRect(sx - 7, sy - 4 + bob, 14, 8);
-    ctx.fillStyle = '#fef3c7'; ctx.fillRect(sx - 5, sy - 2 + bob, 10, 4);
-    ctx.fillStyle = '#020617'; ctx.fillRect(sx - 4, sy - 2 + bob, 2, 2); ctx.fillRect(sx + 2, sy - 2 + bob, 2, 2);
-  }
-  // Floating tiny heart above Pet House
-  if (Math.floor(tickNow / 24) % 2 === 0) {
-    ctx.fillStyle = '#fb7185'; ctx.font = 'bold 10px Consolas'; ctx.textAlign = 'center';
-    ctx.fillText('♥', sx, sy - 28 + bob);
-  }
+  const resting = (typeof getHomeRestingPets === 'function') ? getHomeRestingPets() : [];
+  if (!resting.length) return;
+  const sprites = (typeof ensurePetSprites === 'function') ? ensurePetSprites() : null;
+  if (!sprites) return;
+
+  resting.forEach((petId, idx) => {
+    const sp = sprites[petId];
+    if (!sp) return;
+    // Gentle lounging / wandering offsets around the Pet House yard!
+    const angle = tickNow * 0.018 + idx * 2.1;
+    const wanderX = Math.sin(angle) * (14 + (idx % 2) * 8);
+    const wanderY = Math.cos(angle * 0.7) * 5;
+    const sx = (ph.x + 1) * TILE - ox + (idx - (resting.length - 1) / 2) * 26 + Math.round(wanderX);
+    const sy = (ph.y + 2) * TILE - oy + 6 + Math.round(wanderY);
+    const isRestingSit = (Math.floor((tickNow + idx * 55) / 90) % 2 === 0);
+    const facingRight = Math.cos(angle) >= 0;
+
+    // Ground shadow
+    ctx.fillStyle = 'rgba(15,23,42,0.28)';
+    ctx.beginPath(); ctx.ellipse(sx, sy + 7, 10, 4, 0, 0, Math.PI * 2); ctx.fill();
+
+    let img = null;
+    if (petId === 'bird') {
+      img = isRestingSit ? sp.perch : ((Math.floor(tickNow / 8) % 2 === 0) ? sp.fly0 : sp.fly1);
+    } else {
+      img = isRestingSit ? sp.sit : ((Math.floor(tickNow / 12) % 2 === 0) ? sp.walk0 : sp.walk1);
+    }
+    if (img) {
+      const bob = (petId === 'bird' && !isRestingSit) ? Math.round(Math.sin(tickNow * 0.25) * 4) - 6 : 0;
+      if (typeof drawPetSpriteFlipped === 'function') {
+        drawPetSpriteFlipped(ctx, img, sx, sy - 6 + bob, 26, facingRight ? 1 : -1);
+      } else {
+        ctx.drawImage(img, Math.round(sx - 13), Math.round(sy - 19 + bob), 26, 26);
+      }
+    }
+    // Cute floating Zzz / Heart above resting pet!
+    if (Math.floor((tickNow + idx * 17) / 30) % 2 === 0) {
+      ctx.fillStyle = isRestingSit ? '#bae6fd' : '#fb7185';
+      ctx.font = 'bold 9px Consolas'; ctx.textAlign = 'center';
+      ctx.fillText(isRestingSit ? 'Zzz' : '♥', sx, sy - 22);
+    }
+  });
 };
 
 // ============================================================================
@@ -39412,17 +39594,21 @@ window.drawHomePetHouseCompanion = function (ctx, z, ox, oy, tickNow, TILE = 32)
       ctx.restore();
     });
 
-    // Pet House & Wandering Pet outside if unlocked!
+    // Pet House outside if unlocked — ONLY draw resting pet if owner actually has a pet resting at home!
     if ((hd.petHouse || 0) >= 1) {
       const phX = W * 0.72 + panX * 1.18, phY = gTop + 68 + altFactor * 12;
       ctx.fillStyle = hd.petHouse >= 2 ? '#be185d' : '#b45309';
       ctx.beginPath(); ctx.moveTo(phX - 24, phY - 14); ctx.lineTo(phX, phY - 30); ctx.lineTo(phX + 24, phY - 14); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#fef3c7'; ctx.fillRect(phX - 18, phY - 14, 36, 22);
       ctx.fillStyle = '#0f172a'; ctx.fillRect(phX - 6, phY - 4, 12, 12);
-      // Cute animated Pet hopping in front!
-      const petX = phX + Math.sin(tick * 0.04) * 26, petY = phY + 12 + Math.abs(Math.sin(tick * 0.14)) * -4;
-      ctx.fillStyle = '#f59e0b'; ctx.fillRect(petX - 7, petY - 6, 14, 8);
-      ctx.fillStyle = '#fef3c7'; ctx.fillRect(petX - 5, petY - 4, 10, 4);
+      const restingPets = (typeof getHomeRestingPets === 'function') ? getHomeRestingPets(hd) : [];
+      if (restingPets.length > 0) {
+        const pColMap = { cat_white: '#f8fafc', cat_black: '#1e293b', dog_white: '#fef3c7', dog_black: '#334155', bird: '#facc15' };
+        const pCol = pColMap[restingPets[0]] || '#f59e0b';
+        const petX = phX + Math.sin(tick * 0.04) * 26, petY = phY + 12 + Math.abs(Math.sin(tick * 0.14)) * -4;
+        ctx.fillStyle = '#020617'; ctx.fillRect(petX - 8, petY - 7, 16, 10);
+        ctx.fillStyle = pCol; ctx.fillRect(petX - 7, petY - 6, 14, 8);
+      }
     }
 
     // Animated Birds in Sky

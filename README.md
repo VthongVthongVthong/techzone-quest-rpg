@@ -2,7 +2,7 @@
 
 > **Chơi Online ngay:** https://vthongvthongvthong.github.io/techzone-quest-rpg/  
 > **App Windows Portable (8 KB, tự cập nhật):** Tải `TechZoneQuest.exe` ngay trong mục `⚙️ Cài Đặt` của game!  
-> **Phiên bản hiện tại:** `v0.22.0`
+> **Phiên bản hiện tại:** `v0.22.1`
 
 **TechZone Quest** là tựa game **16-bit Pixel RPG & Social Life-Sim** (lấy cảm hứng từ Pokémon Black 2 / White 2 & Stardew Valley) được xây dựng cho nhóm **4 thành viên đồ án SGU TechZone HRM** vừa ôn luyện thực chiến trước buổi **Bảo vệ Tuần 15** (ngồi hàng ngang 1 laptop/người, DB Local, chuẩn 3NF, Main–Subform, tìm kiếm AND/OR, thống kê Quý/Tháng/Năm & gõ code tay), vừa mở rộng thành một thế giới giải trí trực tuyến nhiều người chơi với **Thành Phố SGU, Công Viên SGU Land, Nhà Của Tôi (Biệt Thự & Nông Trại) và Đỉnh Tuyết SGU**.
 
@@ -20,7 +20,7 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
 
 ---
 
-## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.22.0`)
+## ✨ Toàn Bộ Tính Năng Nổi Bật (`v0.1.0` → `v0.22.1`)
 
 ### 🗺️ 1. Thế Giới Pixel 16-Bit Liên Kết & Bản Đồ Lục Địa
 - **Hệ thống bản đồ mở rộng đa vùng:** Phòng KTX (`Zone 0`), 6 Zone học tập (`Zone 1–6`), Phòng Thi Thử (`Zone 99`), **Thành Phố SGU 64×40 (`Zone 89`)**, **5 Không Gian Nội Thất Cửa Hàng TP SGU (`Zone 81–85`)**, **Khu Vườn & Trong Nhà Riêng (`Zone 90–91`)**, **Công Viên SGU Land (`Zone 95` + Rạp Phim `92`, Bar Club `93`, Nhà Ma `94`)**, **SGU Cà Phê Phố (`Zone 88`)**, **Phòng Tập Gym SGU (`Zone 87`)**, **Đỉnh Tuyết SGU (`Zone 86`)**, và 3 shop nội thất (**Pet Shop `98`, Tiệm Hào Quang `97`, Tiệm Phương Tiện `96`**).
@@ -52,7 +52,8 @@ Mọi thành viên có thể tự do đổi chế độ bất kỳ lúc nào qua
 - **🎨 Đổi Màu Mái (8 màu) & Màu Tường (6 màu)** — mua 1 lần đổi miễn phí mãi mãi.
 - **🚪 Mua Thêm 4 Phòng Chức Năng + Tự Do Di Chuyển Nội Thất (`✋ Di Chuyển`):** **🛏️ Phòng Ngủ Riêng** (*Giường King Size ngủ thật `Zzz`*), **🛁 Phòng Tắm Spa** (*Bồn Tắm Bong Bóng & Gương Soi*), **🍳 Phòng Bếp** (*Bếp Gas & Tủ Lạnh*) & **🎮 Phòng Giải Trí RGB** (*Góc Gaming 2 Màn Hình & Sofa*) — toàn bộ đồ đi kèm trong các phòng đều là **vật dụng thật có thể nhấc lên di chuyển, xoay 4 hướng, đổi phòng hoặc mang lên tầng trên tự do**!
 - **🎛️ Giao Diện UI Tương Tác Riêng Cho MỌI Vật Dụng:** Bấm vào bất kỳ món nội/ngoại thất nào đều mở UI riêng tương tác thật (*Ngủ trên Giường `Zzz`, Tắm Spa Oải Hương, Soi Gương → Đổi Skin, Bếp Nấu 4 Món / BBQ, Đàn Piano 8 Phím chơi WebAudio thật, Tivi Retro 5 kênh + YouTube, PC Gaming đổi màu LED RGB, Tủ Lạnh lấy đồ uống, Kệ Sách lật trang, Đèn đổi 4 màu ánh sáng, Hồ Cá Koi câu cá, Chăm sóc Cây Cảnh...*), kèm nút `✋ Di Chuyển Món Này` ngay trong UI!
-- **🐾 Nhà Cho Pet Ngoài Vườn (2 cấp)** & **🌿 Mở Rộng Sân Vườn Chọn Hướng (`⬆️ Bắc / ⬇️ Nam / ⬅️ Tây / ➡️ Đông`)** từ `24×18` lên tối đa **`40×34` ô** bảo toàn 100% ruộng lúa & ngoại thất.
+- **🐾 Nhà Cho Pet Ngoài Vườn (2 cấp — Pet Thật Nghỉ Ở Nhà Hoặc Đi Theo Chủ):** Nhà Pet sẽ trống hoàn toàn khi chưa nhận nuôi Pet; khi đã mua Pet ở Pet Shop, người chơi có thể bấm vào **Nhà Cho Pet** hoặc **🎒 Túi Đồ** để cho Pet **🏡 Nghỉ Ở Nhà** (tự động về chơi/ngủ `Zzz` bằng sprite thật ngay trước Nhà Pet — kể cả khi bấm cất Pet trong Túi Đồ!) hoặc **🚶 Đi Theo Chủ** & vuốt ve nhận XP!
+- **🌿 Mở Rộng Sân Vườn Chọn Hướng (`⬆️ Bắc / ⬇️ Nam / ⬅️ Tây / ➡️ Đông`)** từ `24×18` lên tối đa **`40×34` ô** bảo toàn 100% ruộng lúa & ngoại thất.
 
 ### ❄️ 4. Map Đỉnh Tuyết SGU (`Zone 86`, `42×32`) — Đồi Tuyết Lồi Lõm, Đi Cáp Treo 1P Chung Bạn Bè, Sân Trượt Băng & 2 Game Full-Screen
 - Mở sẵn cho cả chế độ **Không Nhánh**, đi thẳng từ **❄️ Cổng Đỉnh Tuyết** cuối Đại Lộ Nam TP SGU hoặc bấm thẳng trên Bản Đồ Thế Giới — và đi xuống vòm **Cổng Về TP SGU** sẽ **tự động dịch chuyển ngay** không cần bấm `Space`.
@@ -95,10 +96,11 @@ Các nguyên tắc cốt lõi áp dụng bắt buộc cho mọi bản cập nh�
 
 ---
 
-## 📜 Nhật Ký Cập Nhật Gần Đây (`v0.17.2` → `v0.22.0`)
+## 📜 Nhật Ký Cập Nhật Gần Đây (`v0.17.2` → `v0.22.1`)
 
 | Phiên bản | Nội dung cập nhật chính |
 | :--- | :--- |
+| **`v0.22.1`** | **🐾 Nhà Cho Pet Thật & Chế Độ Nghỉ Ở Nhà / Đi Theo Chủ:** Khi chưa mua Pet ở Pet Shop, Nhà Cho Pet ngoài vườn (và góc nhìn Cửa Sổ 1P) sẽ **trống hoàn toàn** (không hiện thú giả); khi đã sở hữu Pet, bấm **🏡 Cất Về Nhà Nghỉ** trong **🎒 Túi Đồ** hoặc quản lý trực tiếp qua **UI Nhà Cho Pet** sẽ cho chính bé Pet thật của bạn về vui chơi/ngủ `Zzz` quanh Nhà Pet hoặc gọi **🚶 Đi Theo Chủ** bất cứ lúc nào! |
 | **`v0.22.0`** | **🪙 Sửa triệt để lỗi đồng bộ Xu** (khắc phục race condition giữa `fn_sync_cloud_save` và ví Xu giúp mọi game Đỉnh Tuyết, SGU Land, Gym, Câu Cá đều cộng đúng `+Xu` & mọi lần mua nâng cấp nhà/tầng/đồ câu/đồ công viên đều trừ đúng `-Xu` bền vững); **🚡 Ra mắt Đi Cáp Treo Đỉnh Tuyết thật** (Phòng chờ đợi bạn bè lên chung cabin + **Góc Nhìn Thứ Nhất 1P** trong cabin kính); **🪽 Tách riêng Tháp Flappy Hero** lên đỉnh giữa; **🏔️ Tái thiết kế Đỉnh Tuyết `42×32` địa hình lồi lõm tự nhiên** (đồi tuyết, thung lũng trũng, bậc đá riêng); **⛸️ Mở Khu Vực Trượt Băng Tự Do** (lướt quán tính như Đạp Vịt + Xoay 360°); **🚪 Fix cổng về TP SGU ở Đỉnh Tuyết tự động dịch chuyển** khi đi bộ xuống. |
 | **`v0.21.0`** | **🪟 Cửa Sổ Góc Nhìn Thứ Nhất (1P Panorama Full-Screen)** ngắm khu vườn thật, TP SGU, Vòng Quay SGU Land & Đỉnh Tuyết theo cấp nhà & độ cao tầng (xoay tự do, đổi Sáng/Chiều/Đêm/Hoa Đào, rèm cửa, zoom); **🏢 Mua Xây Thêm Tầng (Lầu 2, Tầng 3, Tầng 4 Sky Penthouse)** cho Nhà Phố/Biệt Thự/Dinh Thự kèm **Cầu Thang Lên/Xuống thật**; **🛏️ Phòng Ngủ ngủ thật trên Giường King Size (`Zzz`)** + **✋ Chế Độ Di Chuyển Nội Thất Mọi Phòng & Các Tầng**; **🎛️ Giao Diện UI Tương Tác Riêng cho TẤT CẢ vật dụng** (Piano 8 phím, Bếp nấu 4 món, Tắm Spa, Gương → Skin, PC RGB, Tủ Lạnh, Kệ Sách, Đèn đổi màu, Hồ Koi câu cá...); bổ sung **Quy tắc #5** vào `README.md`. |
 | **`v0.20.0`** | **🏋️ Phòng Gym SGU (`20×13`) nâng cấp 5 máy tập thực tế** (*Olympic Bench Press, 45° Leg Press Sled, Spin Bike, Cable Lat Pulldown, Motorized Treadmill*) theo lộ trình **Dễ → Khó / Chậm → Nhanh** + **nút cảm ứng Mobile lớn & chạm trực tiếp canvas**; **7 kiến trúc ngoại thất 16-bit riêng biệt** cho các tiệm tại TP SGU (không còn khối vuông giống nhau); **mở đi vào bên trong 5 tiệm mới (`Zone 81–85`) với không gian riêng theo đúng quy mô** (*Siêu Thị Nội Thất `24×16`, Sàn BĐS `20×14`, Sở Địa Chính `18×12`, Tiệm Câu Cá `18×12`, Lò Rèn `16×12`*, giữ *Sạp Lúa* ngoài trời); bổ sung mục **📐 Quy Tắc Thiết Kế Game** vào `README.md`. |

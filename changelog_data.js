@@ -5,14 +5,23 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.22.0';
+  const APP_VERSION = '0.22.1';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.22.1',
+      date: '07/12/2026',
+      title: '🐾 Nhà Cho Pet Thực Tế: Trống Khi Chưa Mua Pet • Cho Pet Nghỉ Ở Nhà (Tự Về Nhà Khi Cất Trong Túi Đồ) Hoặc Đi Theo Chủ!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'NHÀ PET THẬT', text: '🐶 **Nhà Cho Pet ngoài vườn (và khi nhìn từ Cửa Sổ 1P)** nay sẽ **trống hoàn toàn** nếu bạn chưa nhận nuôi Pet ở Pet Shop — không còn hiện thú ảo mặc định!' },
+        { tag: 'NGHỈ Ở NHÀ / THEO CHỦ', text: '🏡🚶 Khi đã mua Pet (*Mèo Trắng, Mèo Đen, Cún Sữa, Milo, Chim Vàng Anh*), bạn có thể bấm **🏡 Cất Về Nhà Nghỉ** ngay trong **🎒 Túi Đồ** (hoặc mở **UI Quản Lý Nhà Cho Pet** khi nhấn vào Nhà Pet) để **chính bé Pet thật của bạn tự về chơi & ngủ `Zzz` trước Nhà Pet**, hoặc gọi **🚶 Đi Theo Chủ** bất kỳ lúc nào!' }
+      ]
+    },
     {
       version: '0.22.0',
       date: '07/12/2026',
       title: '🚡 Đi Cáp Treo 1P (Đợi Bạn Bè) • ⛸️ Khu Trượt Băng Tự Do • 🏔️ Đỉnh Tuyết Lồi Lõm • 🪽 Tách Riêng Tháp Flappy • 🪙 Fix Cộng/Trừ Xu Toàn Game & Tự Tele Cổng Tuyết!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'FIX VÍ XU', text: '🪙 **Sửa triệt để lỗi cộng/trừ Xu**: khắc phục triệt để việc đồng bộ Cloud ghi đè ví Xu cũ — giờ chơi **tất cả các game ở Đỉnh Tuyết, SGU Land, Gym, Câu Cá** đều **cộng Xu ngay & lưu vĩnh viễn**, và **mọi giao dịch mua đồ / nâng cấp nhà / xây tầng / mua cần câu / trò chơi công viên** đều **trừ đúng Xu**!' },
         { tag: 'CÁP TREO 1P', text: '🚡 **Đi Cáp Treo Đỉnh Tuyết thật sự** (tách riêng khỏi Flappy Hero): vào **Phòng Chờ Cáp Treo** đợi bạn bè online lên chung cabin (hoặc bấm **🚀 Khởi Hành Ngay**), chuyển linh hoạt giữa **3P trên bản đồ** và **👁️ Góc Nhìn Thứ Nhất (1P)** trong cabin kính xoay 360° ngắm núi tuyết & cực quang (+25 XP • +20 Xu)!' },
