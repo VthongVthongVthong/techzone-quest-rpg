@@ -5,14 +5,22 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.28.2';
+  const APP_VERSION = '0.28.3';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.28.3',
+      date: '08/12/2026',
+      title: '🧹 Gỡ Toàn Bộ Nút Tắt "Trệt / T1 / T2 / Cửa Sổ 1P" Trên Thanh UI Trong Nhà — Tương Tác 100% Trực Tiếp Trong Game!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'UI TRONG NHÀ SIÊU GỌN', text: '🧹 Gỡ hoàn toàn các nút nhảy tầng (**Trệt / T1 / T2 / T3**) và nút tắt **🪟 Cửa Sổ 1P / Ngắm Cửa Sổ** khỏi thanh công cụ trong nhà (cả khi ở nhà mình lẫn thăm nhà bạn và trong góc nhìn cửa sổ) — mọi thao tác lên/xuống tầng & ngắm cảnh đều tương tác thật trực tiếp trên cầu thang, thang cuốn, thang máy, cửa sổ và lan can Ban Công!' }
+      ]
+    },
     {
       version: '0.28.2',
       date: '08/12/2026',
       title: '🏠 Ẩn Ban Công & Sân Vườn Tầng Trên Khi Ở Tầng Trệt • 🛗 Tự Động Thu Hồi Thang Máy/Thang Cuốn Bản Cũ & Đồng Bộ Tầng Chính Xác!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'TẦNG TRỆT GỌN SẠCH', text: '🏠 Khi đứng ở **Tầng Trệt** (hoặc tầng khác), phần **Ban Công & Sân Vườn nhìn xuống của các tầng trên được ẩn hoàn toàn** — chỉ hiện rõ rực rỡ khi bạn bước lên đúng tầng có Ban Công!' },
         { tag: 'THANG MÁY ỔN ĐỊNH', text: '🛗 Tự động thu hồi các mục thang máy/thang cuốn đặt rời bản cũ về kho (tránh xung đột) và luôn xác định tầng hiện tại chuẩn theo vị trí nhân vật khi mở bảng chọn tầng thang máy!' }

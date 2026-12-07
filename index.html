@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.28.2-mxdmb8hq" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.28.2-mxdmb8hq" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.28.2-mxdmb8hq" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.28.2-mxdmb8hq" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.28.2-mxdmb8hq" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.28.2-mxdmb8hq" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.28.2-mxdmb8hq" />
+  <link rel="manifest" href="./manifest.json?v=0.28.3-mxdmd5nf" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.28.3-mxdmd5nf" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.28.3-mxdmd5nf" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.28.3-mxdmd5nf" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.28.3-mxdmd5nf" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.28.3-mxdmd5nf" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.28.3-mxdmd5nf" />
   <script>
-    window.APP_BUILD_ID = "0.28.2-mxdmb8hq";
+    window.APP_BUILD_ID = "0.28.3-mxdmd5nf";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -4772,17 +4772,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.28.2-mxdmb8hq so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.28.3-mxdmd5nf so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.28.2-mxdmb8hq"></script>
-<script src="./courses_data.js?v=0.28.2-mxdmb8hq"></script>
-<script src="./exam_bank.js?v=0.28.2-mxdmb8hq"></script>
-<script src="./member_db_guides.js?v=0.28.2-mxdmb8hq"></script>
-<script src="./code_previews.js?v=0.28.2-mxdmb8hq"></script>
-<script src="./changelog_data.js?v=0.28.2-mxdmb8hq"></script>
-<script src="./world_map_ui.js?v=0.28.2-mxdmb8hq"></script>
-<script src="./locate_files.js?v=0.28.2-mxdmb8hq"></script>
-<script src="./cloze_bank.js?v=0.28.2-mxdmb8hq"></script>
+<script src="./config.js?v=0.28.3-mxdmd5nf"></script>
+<script src="./courses_data.js?v=0.28.3-mxdmd5nf"></script>
+<script src="./exam_bank.js?v=0.28.3-mxdmd5nf"></script>
+<script src="./member_db_guides.js?v=0.28.3-mxdmd5nf"></script>
+<script src="./code_previews.js?v=0.28.3-mxdmd5nf"></script>
+<script src="./changelog_data.js?v=0.28.3-mxdmd5nf"></script>
+<script src="./world_map_ui.js?v=0.28.3-mxdmd5nf"></script>
+<script src="./locate_files.js?v=0.28.3-mxdmd5nf"></script>
+<script src="./cloze_bank.js?v=0.28.3-mxdmd5nf"></script>
 <script>
 // =========================================================================
 // TECHZONE QUEST — GLOBAL 16-BIT PIXEL ART ICON ENGINE (DOM + HTML5 CANVAS)
@@ -38521,20 +38521,11 @@ function updateHomeDockBar(force = false) {
   dock.style.display = 'flex';
   dock.classList.toggle('home-dock-collapsed', _homeDockCollapsed);
 
-  const floorBtnsHtml = (z.isHomeInterior && maxF > 1)
-    ? Array.from({ length: maxF }, (_, idx) => {
-        const fn = idx + 1;
-        const lbl = (typeof getHomeFloorLabel === 'function') ? getHomeFloorLabel(fn, true) : (fn === 1 ? 'Trệt' : ('T' + (fn - 1)));
-        return `<button type="button" class="arc-px-btn ${curF === fn ? 'start' : 'lb'} sm" onclick="setActiveHomeFloor(${fn})">${lbl}</button>`;
-      }).join('')
-    : '';
-
   if (!own) {
     if (_homeDockCollapsed) {
       dock.innerHTML = `
         <div class="hd-row">
           <span class="hd-tag">🏡 ${esc(getActiveHomeOwnerName())}</span>
-          ${floorBtnsHtml}
           <button type="button" class="arc-px-btn start sm" onclick="returnToMyOwnHome()">🏠 Về Nhà</button>
           <button type="button" class="arc-px-btn back sm" onclick="toggleHomeDockCollapsed()" title="Mở thanh công cụ">▴ Mở</button>
         </div>
@@ -38544,9 +38535,6 @@ function updateHomeDockBar(force = false) {
     dock.innerHTML = `
       <div class="hd-row">
         <span class="hd-tag">🏡 Nhà <strong>${esc(getActiveHomeOwnerName())}</strong></span>
-        ${floorBtnsHtml}
-        ${z.isHomeInterior ? `<button type="button" class="arc-px-btn lb sm" onclick="if(typeof openHomeWindowPov==='function')openHomeWindowPov()">🪟 Ngắm Cửa Sổ</button>` : ''}
-        <button type="button" class="arc-px-btn mint sm" onclick="if(typeof setActiveHomeFloor==='function'&&!${z.isHomeGarden})window._activeHomeFloor=1;warpToZone(${z.isHomeGarden ? '91,7,9' : '90,11,6'},'${z.isHomeGarden ? 'up' : 'down'}')">${z.isHomeGarden ? '🚪 Vào Nhà' : '🌳 Ra Vườn'}</button>
         <button type="button" class="arc-px-btn start sm" onclick="returnToMyOwnHome()">🏠 Về Nhà Tôi</button>
         <button type="button" class="arc-px-btn back sm" onclick="toggleHomeDockCollapsed()" title="Thu gọn thanh công cụ">▾</button>
       </div>
@@ -38563,7 +38551,6 @@ function updateHomeDockBar(force = false) {
     water: '💧 Tưới',
     decor: '🪑 Decor',
     move: '✋ Di Chuyển',
-    move_farm: '🚜 Dời Ruộng',
     pickup: '📦 Cất Đồ'
   };
 
@@ -38571,8 +38558,7 @@ function updateHomeDockBar(force = false) {
     dock.innerHTML = `
       <div class="hd-row">
         <button type="button" class="arc-px-btn start sm" onclick="toggleHomeDockCollapsed()">🧰 Công Cụ (${modeLabelMap[_homeMode] || '🚶 Đi'}) ▴</button>
-        ${floorBtnsHtml}
-        <span class="hd-tag">🌾 <strong>${myHd.crops.rice}</strong></span>
+        ${z.isHomeGarden ? `<span class="hd-tag">🌾 <strong>${myHd.crops.rice}</strong></span>` : ''}
       </div>
     `;
     return;
@@ -38654,9 +38640,7 @@ function updateHomeDockBar(force = false) {
       <button type="button" class="arc-px-btn ${_homeMode === 'decor' ? 'start' : 'purple'} sm" data-home-tool="decor" onclick="setHomeMode('decor')">🪑 Decor</button>
       <button type="button" class="arc-px-btn ${_homeMode === 'move' ? 'start' : 'lb'} sm" data-home-tool="move" onclick="setHomeMode('move')" title="${z.isHomeGarden ? 'Di chuyển Nhà, Ruộng 7x7, Gara, Nhà Pet, Cây Lớn & đồ ngoại thất' : 'Di chuyển đồ nội thất'}">✋ Di Chuyển</button>
       <button type="button" class="arc-px-btn ${_homeMode === 'pickup' ? 'coral' : 'back'} sm" data-home-tool="pickup" onclick="setHomeMode('pickup')">📦 Cất</button>
-      ${floorBtnsHtml}
-      ${z.isHomeInterior ? `<button type="button" class="arc-px-btn mint sm" onclick="if(typeof openHomeWindowPov==='function')openHomeWindowPov()" title="Ngắm cảnh ngoài nhà góc nhìn thứ nhất">🪟 Cửa Sổ 1P</button>` : ''}
-      <span class="hd-tag">🌾 <strong>${myHd.crops.rice}</strong></span>
+      ${z.isHomeGarden ? `<span class="hd-tag">🌾 <strong>${myHd.crops.rice}</strong></span>` : ''}
       <button type="button" class="arc-px-btn back sm" onclick="toggleHomeDockCollapsed()" title="Thu gọn thanh công cụ">▾</button>
     </div>
     ${decorRow}
@@ -42681,15 +42665,7 @@ window.drawGardenBalconyPlayers = function (ctx, z, ox, oy, tickNow, TILE = 32) 
     const tEl = document.getElementById('home-pov-title');
     if (tEl) tEl.textContent = `${_pov.fromBalcony ? '🌿 BAN CÔNG 1P' : '🪟 CỬA SỔ 1P'} • ${tDef.icon} ${tDef.name} — ${fLbl}`;
     const fBar = document.getElementById('home-pov-floor-bar');
-    if (fBar) {
-      fBar.innerHTML = maxF > 1
-        ? Array.from({ length: maxF }, (_, i) => {
-            const fn = i + 1;
-            const sLbl = (typeof getHomeFloorLabel === 'function') ? getHomeFloorLabel(fn, true) : ('T' + fn);
-            return `<button type="button" class="arc-px-btn ${fn === curF ? 'start' : 'lb'} sm" style="min-height:42px;padding:4px 10px;touch-action:none;" onclick="switchHomeWindowPovFloor(${fn})">${sLbl}</button>`;
-          }).join('')
-        : '';
-    }
+    if (fBar) fBar.innerHTML = '';
     ['live', 'day', 'sunset', 'night', 'rain'].forEach(a => {
       const b = document.getElementById('pov-amb-' + a);
       if (b) b.className = `arc-px-btn ${_pov.ambiance === a ? 'start' : 'back'} sm`;
