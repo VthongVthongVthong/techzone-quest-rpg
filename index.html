@@ -12,15 +12,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TechZone Quest" />
-  <link rel="manifest" href="./manifest.json?v=0.16.6-mxd7brux" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.16.6-mxd7brux" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.16.6-mxd7brux" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.16.6-mxd7brux" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.16.6-mxd7brux" />
-  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.16.6-mxd7brux" />
-  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.16.6-mxd7brux" />
+  <link rel="manifest" href="./manifest.json?v=0.16.7-mxdcf5h2" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.16.7-mxdcf5h2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=0.16.7-mxdcf5h2" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=0.16.7-mxdcf5h2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=0.16.7-mxdcf5h2" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167x167.png?v=0.16.7-mxdcf5h2" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152x152.png?v=0.16.7-mxdcf5h2" />
   <script>
-    window.APP_BUILD_ID = "0.16.6-mxd7brux";
+    window.APP_BUILD_ID = "0.16.7-mxdcf5h2";
     // Clean ?v= / ?launch= cache-buster params from address bar & auto-refresh once if a newer build is live!
     (function () {
       try {
@@ -3649,7 +3649,7 @@
     </div>
 
     <div style="display:grid;grid-template-columns:1.5fr 1fr auto auto;gap:6px;margin-bottom:8px;">
-      <input class="lb-inp" id="wp-url-inp" placeholder="Dán link YouTube, MP4/WebM, HLS (.m3u8), Google Drive..." style="background:#0f172a;color:#fff;border-color:#38bdf8;font-size:0.78rem;" />
+      <input class="lb-inp" id="wp-url-inp" placeholder="Dán link YouTube (youtu.be / watch?v= / shorts), MP4, HLS, Drive..." style="background:#0f172a;color:#fff;border-color:#38bdf8;font-size:0.78rem;" onkeydown="if(event.key==='Enter'){event.preventDefault();loadCinemaVideoNow(this.value, document.getElementById('wp-title-inp').value);this.value='';document.getElementById('wp-title-inp').value='';}" />
       <input class="lb-inp" id="wp-title-inp" placeholder="Tên phim (tuỳ chọn)..." style="background:#0f172a;color:#fff;border-color:#475569;font-size:0.78rem;" />
       <button type="button" class="arc-px-btn start sm" onclick="loadCinemaVideoNow(document.getElementById('wp-url-inp').value, document.getElementById('wp-title-inp').value);document.getElementById('wp-url-inp').value='';document.getElementById('wp-title-inp').value='';">▶ CHIẾU NGAY</button>
       <button type="button" class="arc-px-btn purple sm" onclick="addCinemaUrlToQueue()">➕ HÀNG CHỜ</button>
@@ -3749,17 +3749,17 @@
   </div>
 </div>
 
-<!-- External Scripts (auto cache-busted with ?v=0.16.6-mxd7brux so no Ctrl+F5 needed!) -->
+<!-- External Scripts (auto cache-busted with ?v=0.16.7-mxdcf5h2 so no Ctrl+F5 needed!) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s);})()"></script>
-<script src="./config.js?v=0.16.6-mxd7brux"></script>
-<script src="./courses_data.js?v=0.16.6-mxd7brux"></script>
-<script src="./exam_bank.js?v=0.16.6-mxd7brux"></script>
-<script src="./member_db_guides.js?v=0.16.6-mxd7brux"></script>
-<script src="./code_previews.js?v=0.16.6-mxd7brux"></script>
-<script src="./changelog_data.js?v=0.16.6-mxd7brux"></script>
-<script src="./world_map_ui.js?v=0.16.6-mxd7brux"></script>
-<script src="./locate_files.js?v=0.16.6-mxd7brux"></script>
-<script src="./cloze_bank.js?v=0.16.6-mxd7brux"></script>
+<script src="./config.js?v=0.16.7-mxdcf5h2"></script>
+<script src="./courses_data.js?v=0.16.7-mxdcf5h2"></script>
+<script src="./exam_bank.js?v=0.16.7-mxdcf5h2"></script>
+<script src="./member_db_guides.js?v=0.16.7-mxdcf5h2"></script>
+<script src="./code_previews.js?v=0.16.7-mxdcf5h2"></script>
+<script src="./changelog_data.js?v=0.16.7-mxdcf5h2"></script>
+<script src="./world_map_ui.js?v=0.16.7-mxdcf5h2"></script>
+<script src="./locate_files.js?v=0.16.7-mxdcf5h2"></script>
+<script src="./cloze_bank.js?v=0.16.7-mxdcf5h2"></script>
 <script>
 // =========================================================================
 // 1. 16-BIT CHIPTUNE WEB AUDIO SFX + ADAPTIVE BGM ENGINE (POKÉMON GEN 5 STYLE)
@@ -12748,7 +12748,7 @@ async function commitBranchSelection() {
 // =========================================================================
 // FIRST-TIME & ANYTIME INTERACTIVE NEWBIE GAME GUIDE (5 TABS + PIXEL SPOTLIGHT TOUR)
 // =========================================================================
-const NEWBIE_GUIDE_VERSION = 'v2';
+const NEWBIE_GUIDE_VERSION = 'v3';
 let _ngTabIdx = 0;
 let _ngIsAutoFirst = false;
 let _ngSkipChangelogAfter = false;
@@ -12862,53 +12862,70 @@ function _getPixelCoachSteps() {
   return [
     {
       id: 'move',
-      title: 'BƯỚC 1/7 • DI CHUYỂN',
+      title: 'BƯỚC 1/8 • DI CHUYỂN',
       circle: true,
       waitFor: 'move',
       mobileSel: '#mobile-joystick',
       desktopTarget: 'hero_canvas',
       desc: mob
-        ? 'Kéo vòng <strong>Joystick 16-bit</strong> đang khoanh tròn góc dưới trái để điều khiển nhân vật! Bấm nút đỏ <strong>A (SPACE)</strong> bên phải để tương tác NPC, trò chơi &amp; câu cá.'
-        : 'Dùng phím <span class="ng-kbd">W</span><span class="ng-kbd">A</span><span class="ng-kbd">S</span><span class="ng-kbd">D</span> (hoặc <strong>Click thẳng lên mặt đất</strong>) để đi lại! Đứng cạnh NPC, máy trò chơi hoặc bờ hồ bấm <span class="ng-kbd">Space</span> để tương tác.',
+        ? 'Kéo vòng <strong>Joystick 16-bit</strong> đang khoanh tròn góc dưới trái để điều khiển nhân vật! Bấm nút đỏ <strong>A (SPACE)</strong> bên phải để tương tác NPC, trồng cây &amp; chơi trò chơi.'
+        : 'Dùng phím <span class="ng-kbd">W</span><span class="ng-kbd">A</span><span class="ng-kbd">S</span><span class="ng-kbd">D</span> (hoặc <strong>Click thẳng lên mặt đất</strong>) để đi lại! Đứng gần NPC, máy trò chơi hoặc bờ hồ bấm <span class="ng-kbd">Space</span> để tương tác.',
       task: mob ? '🎯 THỬ NGAY: Kéo Joystick di chuyển 1 bước!' : '🎯 THỬ NGAY: Bấm WASD hoặc Click quanh nhân vật để đi 1 bước!'
     },
     {
-      id: 'avatar',
-      title: 'BƯỚC 2/7 • ĐỔI SKIN 16-BIT',
-      circle: true,
-      waitFor: 'click',
-      opensModal: true,
-      mobileSel: '.ig-avatar-btn',
-      desktopSel: '.ig-avatar-btn',
-      desc: 'Khung <strong>Ảnh Nhân Vật</strong> góc trên trái giúp bạn mở <strong>Tủ Đồ Skin 16-bit</strong> miễn phí (đổi tóc, mũ, kính, áo giáp, cánh...) bất cứ lúc nào!',
-      task: '🎯 THỬ NGAY: Bấm vào ảnh nhân vật đang khoanh tròn (hoặc bấm Tiếp ▶)!'
-    },
-    {
-      id: 'map',
-      title: 'BƯỚC 3/7 • BẢN ĐỒ & DỊCH CHUYỂN',
-      circle: false,
-      waitFor: 'click',
-      opensModal: true,
-      mobileSel: '#mh-btn-map',
-      desktopSel: '#btn-questmap',
-      desc: 'Bấm <strong>🗺️ Bản Đồ Pixel</strong> để bay 1-click tới mọi nơi: <strong>🏡 Nhà Của Tôi</strong>, <strong>🎡 Công Viên SGU Land</strong> (14 trò chơi 1P &amp; Arcade), <strong>🎬 Rạp Phim</strong>, <strong>🐾 Shop Pet / Xe</strong>!',
-      task: '🎯 THỬ NGAY: Bấm vào nút 🗺️ Map đang khoanh tròn để xem bản đồ!'
-    },
-    {
-      id: 'home_dock',
-      title: 'BƯỚC 4/7 • NHÀ CỦA TÔI & NÔNG TRẠI',
+      id: 'home_hoe',
+      title: 'BƯỚC 2/8 • TRỒNG CÂY TẠI NHÀ (1/2)',
       circle: false,
       ensureHome: true,
       waitFor: 'click',
       opensModal: false,
-      mobileSel: '#home-dock-mobile-host',
-      desktopSel: '#home-dock-bar',
-      desc: 'Chào mừng tới <strong>🏡 Nhà Của Tôi</strong>! Trên thanh khoanh tròn: chọn <strong>⛏️ Cuốc</strong> đào đất → <strong>🌱 Lúa</strong> gieo hạt → <strong>💧 Tưới</strong> kiếm Xu. Đi qua cửa vào trong nhà chọn <strong>🪑 Decor</strong> để đặt Giường, Sofa, PC Gaming, Piano!',
-      task: '🎯 THỬ NGAY: Bấm chọn thử 1 công cụ trên thanh Nhà Của Tôi đang khoanh tròn!'
+      delayAfterClick: 650,
+      mobileSel: '[data-home-tool="hoe"]',
+      desktopSel: '[data-home-tool="hoe"]',
+      fallbackSel: '#home-dock-bar',
+      desc: 'Chào mừng về <strong>🏡 Sân Vườn Nhà Của Tôi</strong>! Để trồng lúa kiếm Xu: bước đầu chọn nút <strong>⛏️ Cuốc</strong> đang khoanh tròn, sau đó chạm/click lên bãi đất nâu trong vườn để xới ô trồng!',
+      task: '🎯 THỬ NGAY: Bấm vào nút ⛏️ Cuốc đang khoanh tròn!'
+    },
+    {
+      id: 'home_seed',
+      title: 'BƯỚC 3/8 • GIEO HẠT & TRANG TRÍ NHÀ (2/2)',
+      circle: false,
+      ensureHome: true,
+      waitFor: 'click',
+      opensModal: false,
+      delayAfterClick: 650,
+      mobileSel: '[data-home-tool="seed"]',
+      desktopSel: '[data-home-tool="seed"]',
+      fallbackSel: '#home-dock-bar',
+      desc: 'Sau khi xới đất, bấm <strong>🌱 Lúa</strong> để gieo hạt (mua thêm Bình Tưới/Hạt Giống &amp; bán lúa ở <strong>🏙️ Thành Phố SGU</strong>)! Đi qua cửa vào phòng riêng chọn <strong>🪑 Decor</strong> để đặt Giường, Sofa, PC Gaming, Piano!',
+      task: '🎯 THỬ NGAY: Bấm vào nút 🌱 Lúa đang khoanh tròn!'
+    },
+    {
+      id: 'open_map',
+      title: 'BƯỚC 4/8 • MỞ BẢN ĐỒ THẾ GIỚI',
+      circle: false,
+      waitFor: 'click',
+      opensModal: false,
+      delayAfterClick: 320,
+      mobileSel: '#mh-btn-map',
+      desktopSel: '#btn-questmap',
+      desc: 'Giờ hãy thử dịch chuyển nhanh bằng <strong>🗺️ Bản Đồ Pixel</strong> để đi sang <strong>🎡 Khu Vui Chơi SGU Land</strong> chơi trò chơi kiếm Xu &amp; XP nhé!',
+      task: '🎯 THỬ NGAY: Bấm vào nút 🗺️ Map đang khoanh tròn!'
+    },
+    {
+      id: 'map_pick_park',
+      title: 'BƯỚC 5/8 • CHỌN KHU VUI CHƠI SGU LAND',
+      circle: true,
+      ensureWorldMap: true,
+      waitFor: 'zone',
+      targetZoneId: 95,
+      mapNode: { x: 264, y: 262, r: 30 },
+      desc: 'Trên Bản Đồ Thế Giới, bấm thẳng vào điểm <strong>🎡 SGU LAND</strong> đang khoanh tròn để bay ngay tới <strong>Khu Vui Chơi Giải Trí</strong> (6 trò cảm giác mạnh 1P, 7 máy Arcade, Rạp Phim Watch Party &amp; Hồ Câu Cá — chơi đều được <strong>+XP</strong>)!',
+      task: '🎯 THỬ NGAY: Bấm vào ô tròn 🎡 SGU LAND trên bản đồ!'
     },
     {
       id: 'emote_play',
-      title: 'BƯỚC 5/7 • BIỂU CẢM & CHƠI TRÒ CHƠI',
+      title: 'BƯỚC 6/8 • BIỂU CẢM & CHƠI TRÒ CHƠI',
       circle: mob ? false : true,
       waitFor: 'click',
       opensModal: false,
@@ -12916,31 +12933,31 @@ function _getPixelCoachSteps() {
       mobileSel: '.mh-pill-row',
       desktopSel: '#btn-emote-toggle',
       desc: mob
-        ? 'Thả <strong>😊 Biểu Cảm</strong>, đổi <strong>🧘 Tư Thế</strong>, hoặc <strong>📍 Ping gọi bạn bè</strong> ngay ở cụm nút khoanh tròn! Khi ở <strong>🎡 SGU Land</strong>, <strong>🎬 Rạp Phim</strong> hay <strong>🎣 bờ hồ câu cá</strong>, đứng gần rồi bấm nút đỏ <strong>A</strong> để chơi!'
-        : 'Bấm <strong>😊 Biểu Cảm</strong> (phím <span class="ng-kbd">G</span>) hoặc <span class="ng-kbd">V</span> đổi tư thế! Khi ở <strong>🎡 SGU Land</strong> (Tàu lượn 1P, 7 máy Arcade), <strong>🎬 Rạp Phim Watch Party</strong> hay <strong>🎣 bờ hồ câu cá</strong>, đứng gần rồi bấm <span class="ng-kbd">Space</span> là chơi!',
+        ? 'Bạn đã tới <strong>🎡 SGU Land</strong>! Tới gần trò chơi / Rạp Phim / bờ hồ rồi bấm nút đỏ <strong>A</strong> để chơi nhận <strong>+XP</strong>! Ngoài ra hãy thử cụm <strong>😊 Biểu Cảm / 🧘 Tư Thế / 📍 Ping</strong> đang khoanh tròn!'
+        : 'Bạn đã tới <strong>🎡 SGU Land</strong>! Tới gần trò chơi / Rạp Phim / bờ hồ rồi bấm <span class="ng-kbd">Space</span> để chơi nhận <strong>+XP</strong>! Bấm thử nút <strong>😊 Biểu Cảm</strong> (<span class="ng-kbd">G</span>) đang khoanh tròn nhé!',
       task: '🎯 THỬ NGAY: Bấm thử nút 😊 Biểu Cảm đang khoanh tròn!'
     },
     {
       id: 'friends',
-      title: 'BƯỚC 6/7 • BẠN BÈ & THĂM NHÀ',
+      title: 'BƯỚC 7/8 • BẠN BÈ & THĂM NHÀ',
       circle: false,
       waitFor: 'click',
       opensModal: true,
       mobileSel: '#mh-btn-friends',
       desktopSel: '#btn-friends',
-      desc: 'Mở <strong>🤝 Bạn Bè</strong> để kết bạn với người đang Online và bấm <strong>🏡 Thăm Nhà</strong> sang sân vườn / phòng riêng của nhau chơi! Ngoài ra dùng <strong>💬 Chat</strong> để nhắn tin hiện bong bóng trên đầu nhân vật.',
+      desc: 'Mở <strong>🤝 Bạn Bè</strong> để kết bạn Online và bấm <strong>🏡 Thăm Nhà</strong> qua sân vườn / phòng riêng của nhau chơi! Dùng <strong>💬 Chat</strong> để nhắn tin hiện bong bóng trên đầu nhân vật.',
       task: '🎯 THỬ NGAY: Bấm vào nút 🤝 Bạn Bè đang khoanh tròn!'
     },
     {
       id: 'settings_done',
-      title: 'BƯỚC 7/7 • CÀI ĐẶT & KHÁM PHÁ',
+      title: 'BƯỚC 8/8 • ĐỔI SKIN & CÀI ĐẶT',
       circle: false,
       waitFor: 'click',
       opensModal: true,
       mobileSel: '#mh-btn-settings',
       desktopSel: '#btn-settings',
-      desc: 'Mọi tiện ích khác (<strong>🎡 SGU Land</strong>, <strong>🏙️ Thành Phố</strong>, <strong>🌐 Đổi Nhánh / Nhập mã</strong>, <strong>🎵 Nhạc &amp; Thời Tiết</strong>, <strong>📸 Chụp Ảnh</strong>) đều nằm ở đây! Cần xem lại hướng dẫn cứ bấm nút <strong>📖 Hướng Dẫn</strong> góc dưới nhé!',
-      task: '🎉 Đã nắm hết cách chơi! Bấm ⚙️ Cài Đặt hoặc "🎉 Hoàn Thành" để tự do khám phá!'
+      desc: 'Mọi tiện ích (<strong>🎨 Đổi Skin 16-Bit</strong>, <strong>🏡 Về Nhà Tôi</strong>, <strong>🎒 Túi Đồ Pet/Xe</strong>, <strong>🌐 Đổi Nhánh / Nhập mã</strong>, <strong>🎵 Nhạc &amp; Thời Tiết</strong>) đều nằm ở đây! Cần xem lại cứ bấm <strong>📖 Hướng Dẫn</strong> góc dưới nhé!',
+      task: '🎉 Đã nắm trọn cách chơi! Bấm ⚙️ Cài Đặt hoặc "🎉 Hoàn Thành" để tự do khám phá!'
     }
   ];
 }
@@ -12955,6 +12972,21 @@ function _unbindCoachTarget() {
 
 function _resolveCoachTarget(step) {
   const mob = _isMobileCoachUi();
+  if (step.mapNode) {
+    const cv = document.getElementById('worldMapCanvas');
+    if (cv && _isVisibleEl(cv)) {
+      const r = cv.getBoundingClientRect();
+      const sx = r.width / (cv.width || 680);
+      const sy = r.height / (cv.height || 350);
+      const cx = r.left + step.mapNode.x * sx;
+      const cy = r.top + step.mapNode.y * sy;
+      const rad = Math.max(24, Math.round((step.mapNode.r || 28) * Math.min(sx, sy)));
+      return {
+        el: cv,
+        rect: { left: cx - rad, top: cy - rad, right: cx + rad, bottom: cy + rad, width: rad * 2, height: rad * 2 }
+      };
+    }
+  }
   if (!mob && step.desktopTarget === 'hero_canvas') {
     const cv = document.getElementById('gameCanvas');
     if (cv) {
@@ -12984,8 +13016,8 @@ function _resolveCoachTarget(step) {
   }
 
   const sels = mob
-    ? [step.mobileSel, step.desktopSel]
-    : [step.desktopSel, step.mobileSel];
+    ? [step.mobileSel, step.desktopSel, step.fallbackSel]
+    : [step.desktopSel, step.mobileSel, step.fallbackSel];
   for (const s of sels) {
     if (!s) continue;
     const el = document.querySelector(s);
@@ -13128,8 +13160,9 @@ function _renderPixelCoachStep() {
   if (_coachAdvanceTimer) { clearTimeout(_coachAdvanceTimer); _coachAdvanceTimer = null; }
   _unbindCoachTarget();
 
-  // Auto-warp into My Home Garden (Zone 90) & expand Home Dock when demonstrating Home tools!
+  // Auto-warp into My Home Garden (Zone 90) & expand Home Dock when demonstrating Home farming tools!
   if (step.ensureHome) {
+    closeModal('modal-questmap');
     const curZ = typeof getZone === 'function' ? getZone() : null;
     if (!curZ || (curZ.id !== 90 && curZ.id !== 91)) {
       if (typeof returnToMyOwnHome === 'function') returnToMyOwnHome();
@@ -13140,6 +13173,19 @@ function _renderPixelCoachStep() {
       }
       if (typeof renderHomeDockBar === 'function') renderHomeDockBar(true);
     } catch {}
+  } else if (step.ensureWorldMap) {
+    const wm = document.getElementById('modal-questmap');
+    if (!wm || !wm.classList.contains('open')) {
+      if (typeof openPixelWorldMap === 'function') openPixelWorldMap();
+    }
+    setTimeout(() => {
+      try {
+        const cv = document.getElementById('worldMapCanvas');
+        if (cv && cv.scrollIntoView) cv.scrollIntoView({ block: 'center', behavior: 'instant' });
+      } catch {}
+    }, 60);
+  } else {
+    closeModal('modal-questmap');
   }
 
   const layer = document.getElementById('px-coach-layer');
@@ -13248,6 +13294,14 @@ window.startPixelCoachTour = function (isAutoFirst = false, skipChangelogAfter =
           if (_coachActive) window.stepPixelCoachTour(1);
         }, 680);
       }
+    } else if (step.waitFor === 'zone' && !_coachStepDone && save && save.zoneId === step.targetZoneId) {
+      _coachStepDone = true;
+      if (typeof SFX !== 'undefined') SFX.win();
+      const tEl = document.getElementById('px-coach-task');
+      if (tEl) { tEl.classList.add('done'); tEl.textContent = '✅ Tuyệt vời! Đã tới Khu Vui Chơi SGU Land!'; }
+      _coachAdvanceTimer = setTimeout(() => {
+        if (_coachActive) window.stepPixelCoachTour(1);
+      }, 720);
     }
     _positionCoachOverlay(step);
   }, 110);
@@ -20565,23 +20619,40 @@ function pruneAndTickParkRideSessions(nowMs = Date.now()) {
   });
 }
 
+window.awardParkXp = function (amount, label = '', suppressToast = false) {
+  const gain = Math.max(0, Math.round(Number(amount) || 0));
+  if (!gain || typeof save === 'undefined' || !save) return 0;
+  const oldXp = Number(save.xp || 0);
+  const oldLv = Math.min(7, Math.floor(oldXp / 160) + 1);
+  save.xp = oldXp + gain;
+  const newLv = Math.min(7, Math.floor(save.xp / 160) + 1);
+  if (typeof updateHUD === 'function') updateHUD();
+  if (typeof persistSave === 'function') persistSave(true);
+  if (newLv > oldLv) {
+    if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
+    if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 30);
+    if (typeof showZoneToast === 'function') showZoneToast(`🎉 LÊN CẤP Lv.${newLv}!! (+${gain} XP${label ? ' • ' + label : ''})`);
+  } else if (!suppressToast && typeof showZoneToast === 'function') {
+    showZoneToast(`⭐ +${gain} XP${label ? ' • ' + label : ''}`);
+  }
+  return gain;
+};
+
 function finishMyParkRideWithReward(k) {
   // Suppress broadcasting idle/empty wipe on natural completion so other riders finish smoothly on their own timer!
   stopParkRide(true, true);
-  if (typeof save !== 'undefined' && save) {
-    save.xp = (save.xp || 0) + (k === 'coaster_station' ? 25 : 20);
-    if (typeof persistSave === 'function') persistSave();
-  }
+  const xpGain = k === 'coaster_station' ? 30 : 25;
+  window.awardParkXp(xpGain, '', true);
   if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
   const finishMsgs = {
-    coaster_station: '🎢 WOOOHOOO!! Vừa hoàn thành trọn 1 vòng Tàu Lượn quanh SGU Land! (+25 XP)',
-    ferris_wheel: '🎡 Kết thúc vòng Đu Quay ngắm toàn cảnh SGU Land! (+20 XP)',
-    carousel: '🎠 Kết thúc điệu nhạc Ngựa Gỗ Hoàng Gia! (+20 XP)',
-    pirate_ship: '🏴‍☠️ Quá đã!! Vừa lắc lư cực phê trên Tàu Cướp Biển! (+20 XP)',
-    drop_tower: '🗼 TIM ĐẬP THÌNH THỊCH!! Đã chinh phục Tháp Rơi Tự Do 65m! (+20 XP)',
-    swan_dock: '🦢 Chuyến dạo hồ Đạp Vịt Thiên Nga thật chill! (+20 XP)'
+    coaster_station: `🎢 WOOOHOOO!! Vừa hoàn thành trọn 1 vòng Tàu Lượn quanh SGU Land! (+${xpGain} XP)`,
+    ferris_wheel: `🎡 Kết thúc vòng Đu Quay ngắm toàn cảnh SGU Land! (+${xpGain} XP)`,
+    carousel: `🎠 Kết thúc điệu nhạc Ngựa Gỗ Hoàng Gia! (+${xpGain} XP)`,
+    pirate_ship: `🏴‍☠️ Quá đã!! Vừa lắc lư cực phê trên Tàu Cướp Biển! (+${xpGain} XP)`,
+    drop_tower: `🗼 TIM ĐẬP THÌNH THỊCH!! Đã chinh phục Tháp Rơi Tự Do 65m! (+${xpGain} XP)`,
+    swan_dock: `🦢 Chuyến dạo hồ Đạp Vịt Thiên Nga thật chill! (+${xpGain} XP)`
   };
-  if (typeof showZoneToast === 'function') showZoneToast(finishMsgs[k] || '🎡 Kết thúc trò chơi! (+20 XP)');
+  if (typeof showZoneToast === 'function') showZoneToast(finishMsgs[k] || `🎡 Kết thúc trò chơi! (+${xpGain} XP)`);
 }
 
 function getRidersOnParkRide(kind) {
@@ -21755,15 +21826,15 @@ function startWhackABugGame() {
       const isNewRec = score > (save.parkRecords.mole || 0);
       if (isNewRec) save.parkRecords.mole = score;
       if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('mole', score);
-      save.xp = (save.xp || 0) + 15;
-      if (typeof persistSave === 'function') persistSave();
+      const moleXp = 15 + Math.min(20, Math.floor(score / 15));
+      window.awardParkXp(moleXp, 'Đập Bug 16-Bit');
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
       if (isNewRec && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
       const res = document.getElementById('mole-result');
       if (res) {
         res.className = 'arc-result-box';
         res.innerHTML = `<div style="color:#4ade80;font-size:0.95rem;margin-bottom:4px;">🏁 TIME UP • GAME OVER!</div>
-          <div>SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> ${isNewRec ? '🏆 NEW HI-SCORE!' : `(HI: ${save.parkRecords.mole}đ)`} • +15 XP</div>
+          <div>SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> ${isNewRec ? '🏆 NEW HI-SCORE!' : `(HI: ${save.parkRecords.mole}đ)`} • <strong style="color:#38bdf8;">+${moleXp} XP</strong></div>
           <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
             <button type="button" class="arc-px-btn start sm" onclick="_launchParkMiniGameDirect('mole')">▶ CHƠI LẠI</button>
             <button type="button" class="arc-px-btn lb sm" onclick="renderArcadeCabinetStartScreen('mole', true)">🏆 BXH</button>
@@ -21886,16 +21957,16 @@ function startClawMachineGame() {
           const isNew = !save.plushies.includes(caught.id);
           if (isNew) save.plushies.push(caught.id);
           if (caught.item && save.items) save.items[caught.item] = (save.items[caught.item] || 0) + 1;
-          save.xp = (save.xp || 0) + 20;
           if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('claw', save.plushies.length);
-          if (typeof persistSave === 'function') persistSave();
+          window.awardParkXp(25, `Gắp trúng ${caught.name}`);
           renderShelf();
           if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
           if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 22);
-          if (msg) msg.innerHTML = `<span style="color:#4ade80;">🎉 GẮP TRÚNG ${caught.icon} <strong>${caught.name}</strong>! ${isNew ? '✨ MỚI VÀO TỦ!' : '(+20 XP)'}</span>`;
+          if (msg) msg.innerHTML = `<span style="color:#4ade80;">🎉 GẮP TRÚNG ${caught.icon} <strong>${caught.name}</strong>! ${isNew ? '✨ MỚI VÀO TỦ!' : ''} (+25 XP)</span>`;
         } else {
+          window.awardParkXp(8, 'Thử Gắp Thú Bông', true);
           if (typeof SFX !== 'undefined' && SFX.wrong) SFX.wrong();
-          if (msg) msg.innerHTML = `<span style="color:#fb7185;">😅 TUỘT TAY RỒI! CANH LẠI THỬ XEM!</span>`;
+          if (msg) msg.innerHTML = `<span style="color:#fb7185;">😅 TUỘT TAY RỒI! (+8 XP cố gắng) CANH LẠI THỬ XEM!</span>`;
         }
         caught = null;
       }
@@ -22016,18 +22087,18 @@ function startLuckyWheelGame() {
           save.coins = (save.coins || 0) + win.coins;
           if (typeof serverEconClaimReward === 'function') serverEconClaimReward('park_win', null, Math.max(1, Math.min(4, Math.round(win.coins / 15))));
         }
-        if (win.xp) save.xp = (save.xp || 0) + win.xp;
+        const wheelXp = 15 + Number(win.xp || 0);
         if (win.item && save.items) save.items[win.item] = (save.items[win.item] || 0) + (win.qty || 1);
         if (win.firework && typeof launchMapFireworkShow === 'function') {
           launchMapFireworkShow(save.px * 32 + 16, save.py * 32, save.zoneId, true);
         }
         save.parkRecords.wheel = (save.parkRecords.wheel || 0) + 1;
         if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('wheel', save.parkRecords.wheel);
-        if (typeof persistSave === 'function') persistSave();
+        window.awardParkXp(wheelXp, 'Vòng Quay May Mắn');
         document.getElementById('wheel-coins').textContent = `${save.coins} XU`;
         if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
         if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 22);
-        document.getElementById('wheel-msg').innerHTML = `<span style="color:#4ade80;">🎉 JACKPOT! TRÚNG THƯỞNG: <strong>${win.label}</strong>!</span>`;
+        document.getElementById('wheel-msg').innerHTML = `<span style="color:#4ade80;">🎉 JACKPOT! TRÚNG THƯỞNG: <strong>${win.label}</strong> • <strong style="color:#38bdf8;">+${wheelXp} XP</strong>!</span>`;
       }
     }
 
@@ -22151,15 +22222,15 @@ function startBalloonPopGame() {
       const isNewRec = score > (save.parkRecords.shoot || 0);
       if (isNewRec) save.parkRecords.shoot = score;
       if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('shoot', score);
-      save.xp = (save.xp || 0) + 15;
-      if (typeof persistSave === 'function') persistSave();
+      const shootXp = 15 + Math.min(20, Math.floor(score / 15));
+      window.awardParkXp(shootXp, 'Bắn Bóng Bay');
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
       if (isNewRec && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
       const rEl = document.getElementById('pop-res');
       if (rEl) {
         rEl.className = 'arc-result-box';
         rEl.innerHTML = `<div style="color:#4ade80;font-size:0.95rem;margin-bottom:4px;">🏁 STAGE CLEAR • TIME UP!</div>
-          <div>SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> ${isNewRec ? '🏆 NEW HI-SCORE!' : `(HI: ${save.parkRecords.shoot}đ)`} • +15 XP</div>
+          <div>SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> ${isNewRec ? '🏆 NEW HI-SCORE!' : `(HI: ${save.parkRecords.shoot}đ)`} • <strong style="color:#38bdf8;">+${shootXp} XP</strong></div>
           <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
             <button type="button" class="arc-px-btn start sm" onclick="_launchParkMiniGameDirect('shoot')">▶ BẮN TIẾP</button>
             <button type="button" class="arc-px-btn lb sm" onclick="renderArcadeCabinetStartScreen('shoot', true)">🏆 BXH</button>
@@ -22568,15 +22639,16 @@ function startDiscoDanceGame() {
       const isRec = score > (save.parkRecords.dance || 0);
       if (isRec) save.parkRecords.dance = score;
       if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('dance', score);
-      save.xp = (save.xp || 0) + 20;
-      if (typeof persistSave === 'function') persistSave();
+      const danceXp = 20 + Math.min(20, Math.floor(score / 40));
+      if (typeof window.awardParkXp === 'function') window.awardParkXp(danceXp, 'Audition 16-Bit');
+      else { save.xp = (save.xp || 0) + danceXp; if (typeof persistSave === 'function') persistSave(); }
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
       if (isRec && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
       const resEl = document.getElementById('dn-res');
       if (resEl) {
         resEl.className = 'arc-result-box';
         resEl.innerHTML = `<div style="color:#4ade80;font-size:0.95rem;margin-bottom:4px;">💃 STAGE CLEAR • KẾT THÚC BÀI NHẢY!</div>
-          <div>SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> • MAX COMBO: <span style="color:#f472b6;">${maxCombo}x</span> ${isRec ? '🏆 NEW HI!' : ''} • +20 XP</div>
+          <div>SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> • MAX COMBO: <span style="color:#f472b6;">${maxCombo}x</span> ${isRec ? '🏆 NEW HI!' : ''} • <strong style="color:#38bdf8;">+${danceXp} XP</strong></div>
           <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
             <button type="button" class="arc-px-btn start sm" onclick="_launchParkMiniGameDirect('dance')">▶ NHẢY LẠI</button>
             <button type="button" class="arc-px-btn lb sm" onclick="renderArcadeCabinetStartScreen('dance', true)">🏆 BXH</button>
@@ -22682,14 +22754,15 @@ function startBasketballGame() {
       const isRec = score > (save.parkRecords.hoops || 0);
       if (isRec) save.parkRecords.hoops = score;
       if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('hoops', score);
-      save.xp = (save.xp || 0) + 15;
-      if (typeof persistSave === 'function') persistSave();
+      const hoopsXp = 15 + Math.min(20, Math.floor(score / 4));
+      if (typeof window.awardParkXp === 'function') window.awardParkXp(hoopsXp, 'Ném Bóng Rổ');
+      else { save.xp = (save.xp || 0) + hoopsXp; if (typeof persistSave === 'function') persistSave(); }
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
       const resEl = document.getElementById('hp-res');
       if (resEl) {
         resEl.className = 'arc-result-box';
         resEl.innerHTML = `<div style="color:#4ade80;font-size:0.95rem;margin-bottom:4px;">🏀 BUZZER BEATER • TIME UP!</div>
-          <div>TOTAL SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> ${isRec ? '🏆 NEW HI-SCORE!' : `(HI: ${save.parkRecords.hoops}đ)`} • +15 XP</div>
+          <div>TOTAL SCORE: <span style="color:#facc15;font-size:1.05rem;">${score}đ</span> ${isRec ? '🏆 NEW HI-SCORE!' : `(HI: ${save.parkRecords.hoops}đ)`} • <strong style="color:#38bdf8;">+${hoopsXp} XP</strong></div>
           <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
             <button type="button" class="arc-px-btn start sm" onclick="_launchParkMiniGameDirect('hoops')">▶ NÉM TIẾP</button>
             <button type="button" class="arc-px-btn lb sm" onclick="renderArcadeCabinetStartScreen('hoops', true)">🏆 BXH</button>
@@ -22798,7 +22871,7 @@ function startPunchMachineGame() {
           <div style="text-align:center;">
             <div id="pn-bag" style="font-size:4.0rem;transition:transform 0.08s;display:inline-block;">🥊</div>
             <div id="pn-kg" class="arc-led-box">${String(powerKg).padStart(3, '0')} KG</div>
-            <div style="font-size:0.75rem;font-weight:900;color:#fef08a;margin-top:6px;">${powerKg >= 850 ? '🔥 CÚ ĐẤM HUYỀN THOẠI 999!!' : (powerKg >= 600 ? '💪 SIÊU MẠNH • PHÁ ĐẢO!' : 'BẤM NÚT HOẶC [SPACE] NHẸ NHÀNG 5.5 GIÂY!')}</div>
+            <div style="font-size:0.75rem;font-weight:900;color:#fef08a;margin-top:6px;">${phase === 'done' ? `⭐ ĐÃ NHẬN +${15 + Math.floor(powerKg / 100)} XP • ` : ''}${powerKg >= 850 ? '🔥 CÚ ĐẤM HUYỀN THOẠI 999!!' : (powerKg >= 600 ? '💪 SIÊU MẠNH • PHÁ ĐẢO!' : 'BẤM NÚT HOẶC [SPACE] NHẸ NHÀNG 5.5 GIÂY!')}</div>
           </div>
         </div>
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
@@ -22826,8 +22899,9 @@ function startPunchMachineGame() {
             const isRec = powerKg > (save.parkRecords.punch || 0);
             if (isRec) save.parkRecords.punch = powerKg;
             if (typeof submitParkLeaderboardScore === 'function') submitParkLeaderboardScore('punch', powerKg);
-            save.xp = (save.xp || 0) + 15;
-            if (typeof persistSave === 'function') persistSave();
+            const punchXp = 15 + Math.floor(powerKg / 100);
+            if (typeof window.awardParkXp === 'function') window.awardParkXp(punchXp, `Đấm Đo Lực ${powerKg} KG`);
+            else { save.xp = (save.xp || 0) + punchXp; if (typeof persistSave === 'function') persistSave(); }
             if (typeof tone === 'function') tone(1320, 0.18, 'triangle', 0.22, 0, 3200);
             if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
             if (powerKg >= 750 && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
@@ -23337,12 +23411,15 @@ function executeChessMove(from, to, isRemote = false) {
       arcadeState.chessWinner = winCol;
       arcadeState.chessWinnerName = winCol === arcadeState.chessMyColor ? profile.displayName : arcadeState.oppName;
       arcadeState.chessStatus = `🏆 CHIẾU BÍ!! ${winCol === 'w' ? 'QUÂN TRẮNG' : 'QUÂN ĐEN'} CHIẾN THẮNG!`;
+      const wonChess = winCol === arcadeState.chessMyColor;
+      if (typeof window.awardParkXp === 'function') window.awardParkXp(wonChess ? 30 : 15, wonChess ? 'Thắng Cờ Vua 2P' : 'Hoàn thành Cờ Vua');
       if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
-      if (winCol === arcadeState.chessMyColor && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
+      if (wonChess && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
     } else {
       arcadeState.chessWinner = 'DRAW';
       arcadeState.chessWinnerName = 'Hòa Pat (Hết nước đi)';
       arcadeState.chessStatus = '🤝 HÒA CỜ (PAT)!';
+      if (typeof window.awardParkXp === 'function') window.awardParkXp(15, 'Hòa Cờ Vua');
       if (typeof SFX !== 'undefined' && SFX.blip) SFX.blip(520);
     }
   } else if (inCheck) {
@@ -23520,8 +23597,10 @@ function clickCaroCell(idx) {
     arcadeState.winner = res.winner;
     arcadeState.winCells = res.cells;
     arcadeState.winnerName = res.winner === 'DRAW' ? 'Hòa Cờ' : (res.winner === arcadeState.myMark ? profile.displayName : arcadeState.oppName);
+    const wonCaro = res.winner === arcadeState.myMark;
+    if (typeof window.awardParkXp === 'function') window.awardParkXp(wonCaro ? 30 : 15, wonCaro ? 'Thắng Cờ Caro' : 'Hoàn thành Cờ Caro');
     if (typeof SFX !== 'undefined' && SFX.win) SFX.win();
-    if (res.winner === arcadeState.myMark && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
+    if (wonCaro && typeof burstConfetti === 'function') burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 24);
   } else {
     arcadeState.turn = arcadeState.turn === 'X' ? 'O' : 'X';
   }
@@ -23559,6 +23638,7 @@ function clickCaroCell(idx) {
           arcadeState.winner = r2.winner;
           arcadeState.winCells = r2.cells;
           arcadeState.winnerName = r2.winner === 'DRAW' ? 'Hòa Cờ' : 'Bot SGU';
+          if (typeof window.awardParkXp === 'function') window.awardParkXp(15, 'Hoàn thành Cờ Caro');
         } else arcadeState.turn = 'X';
         renderArcade2PModal();
       }
@@ -23650,8 +23730,10 @@ function resolveRpsRound() {
   // BO5 Match End Check (First to 3 wins!)
   if (arcadeState.rpsMe >= arcadeState.rpsTarget || arcadeState.rpsOpp >= arcadeState.rpsTarget) {
     arcadeState.rpsFinished = true;
-    arcadeState.rpsWinnerName = arcadeState.rpsMe >= arcadeState.rpsTarget ? profile.displayName : arcadeState.oppName;
-    if (arcadeState.rpsMe >= arcadeState.rpsTarget && typeof burstConfetti === 'function') {
+    const wonRps = arcadeState.rpsMe >= arcadeState.rpsTarget;
+    arcadeState.rpsWinnerName = wonRps ? profile.displayName : arcadeState.oppName;
+    if (typeof window.awardParkXp === 'function') window.awardParkXp(wonRps ? 25 : 12, wonRps ? 'Thắng Oẳn Tù Tì BO5' : 'Hoàn thành Oẳn Tù Tì');
+    if (wonRps && typeof burstConfetti === 'function') {
       burstConfetti(window.innerWidth / 2, window.innerHeight / 3, 28);
     }
   }
@@ -24429,7 +24511,7 @@ function enterFreeSwanMode() {
   if (typeof stopParkRide === 'function') stopParkRide(true);
   if (typeof exitFreeBumperMode === 'function') exitFreeBumperMode(true);
   if (typeof clearAutoPath === 'function') clearAutoPath();
-  window.myFreeSwan = { rx: 11.5, ry: 23.7, vx: 0, vy: 0, yaw: Math.PI * 0.5, dir: 'down', returning: false, lastSyncAt: 0 };
+  window.myFreeSwan = { rx: 11.5, ry: 23.7, vx: 0, vy: 0, yaw: Math.PI * 0.5, dir: 'down', returning: false, lastSyncAt: 0, startedAt: Date.now() };
   if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
   if (typeof recordMapPropInteraction === 'function') recordMapPropInteraction();
   if (typeof broadcastMyState === 'function') broadcastMyState();
@@ -24439,12 +24521,14 @@ function enterFreeSwanMode() {
 
 function exitFreeSwanToShore(instant = false) {
   if (!window.myFreeSwan) return;
+  const elapsedMs = Date.now() - (window.myFreeSwan.startedAt || 0);
   if (instant) {
     window.myFreeSwan = null;
     if (typeof resetParkFirstPersonMode === 'function') resetParkFirstPersonMode();
     if (typeof save !== 'undefined' && save) { save.px = 11; save.py = 20; save.dir = 'up'; }
     if (typeof broadcastMyState === 'function') broadcastMyState();
     updateFreeVehicleControlsUi();
+    if (elapsedMs >= 4000 && typeof window.awardParkXp === 'function') window.awardParkXp(20, 'Đạp Vịt Thiên Nga');
     return;
   }
   window.myFreeSwan.returning = true;
@@ -24492,13 +24576,15 @@ function tickFreeSwanMovement(dt60, tickNow) {
     const vx = tx - sw.rx, vy = ty - sw.ry;
     const dist = Math.hypot(vx, vy);
     if (dist < 0.25) {
+      const elapsedMs = Date.now() - (sw.startedAt || 0);
       window.myFreeSwan = null;
       if (typeof resetParkFirstPersonMode === 'function') resetParkFirstPersonMode();
       if (typeof save !== 'undefined' && save) { save.px = 11; save.py = 20; save.dir = 'up'; }
       if (typeof moveAnim !== 'undefined') moveAnim = { active: false, fromX: 11, fromY: 20, toX: 11, toY: 20, t: 0, dur: 140, stepIdx: 0 };
       if (typeof SFX !== 'undefined' && SFX.click) SFX.click();
       if (typeof broadcastMyState === 'function') broadcastMyState();
-      if (typeof showZoneToast === 'function') showZoneToast('🦢 Đã cập bến lên bờ an toàn!');
+      if (elapsedMs >= 4000 && typeof window.awardParkXp === 'function') window.awardParkXp(20, 'Đạp Vịt Thiên Nga');
+      else if (typeof showZoneToast === 'function') showZoneToast('🦢 Đã cập bến lên bờ an toàn!');
       updateFreeVehicleControlsUi();
       return null;
     }
@@ -24692,7 +24778,7 @@ function enterFreeBumperMode(wantCarIdx = -1) {
     if (typeof showZoneToast === 'function') showZoneToast('🚫 Cả 4 chiếc xe điện trong bãi đều đang có người lái! Đợi chút nhé!');
     return;
   }
-  window.myFreeBumper = { carIdx: car.id, rx: car.rx, ry: car.ry, vx: 0, vy: 0, yaw: _vehDirToYaw(car.dir || 'right'), dir: car.dir || 'right', lastSyncAt: 0, bumpCd: 0 };
+  window.myFreeBumper = { carIdx: car.id, rx: car.rx, ry: car.ry, vx: 0, vy: 0, yaw: _vehDirToYaw(car.dir || 'right'), dir: car.dir || 'right', lastSyncAt: 0, bumpCd: 0, startedAt: Date.now() };
   if (typeof SFX !== 'undefined' && SFX.coin) SFX.coin();
   if (typeof recordMapPropInteraction === 'function') recordMapPropInteraction();
   if (typeof broadcastMyState === 'function') broadcastMyState();
@@ -24702,6 +24788,7 @@ function enterFreeBumperMode(wantCarIdx = -1) {
 
 function exitFreeBumperMode(silent = false) {
   if (!window.myFreeBumper) return;
+  const elapsedMs = Date.now() - (window.myFreeBumper.startedAt || 0);
   const car = BUMPER_FLEET[window.myFreeBumper.carIdx];
   if (car) { car.rx = window.myFreeBumper.rx; car.ry = window.myFreeBumper.ry; }
   window.myFreeBumper = null;
@@ -24710,7 +24797,11 @@ function exitFreeBumperMode(silent = false) {
   if (typeof moveAnim !== 'undefined') moveAnim = { active: false, fromX: 8, fromY: 19, toX: 8, toY: 19, t: 0, dur: 140, stepIdx: 0 };
   if (typeof broadcastMyState === 'function') broadcastMyState();
   updateFreeVehicleControlsUi();
-  if (!silent && typeof showZoneToast === 'function') showZoneToast('🚗 Đã đỗ xe trả lại bãi và bước ra ngoài!');
+  if (!silent && elapsedMs >= 4000 && typeof window.awardParkXp === 'function') {
+    window.awardParkXp(20, 'Lái Xe Điện Đụng');
+  } else if (!silent && typeof showZoneToast === 'function') {
+    showZoneToast('🚗 Đã đỗ xe trả lại bãi và bước ra ngoài!');
+  }
 }
 
 function tickFreeBumperMovement(dt60) {
@@ -27466,21 +27557,62 @@ let _wpDriftTimer = null;
 let _wpChatLog = [];
 let _wpWasBgmPlaying = false;
 
-function parseWatchPartyUrl(rawUrl) {
-  const url = String(rawUrl || '').trim();
-  if (!url) return { kind: 'none', mediaId: '', url: '', title: '' };
+function _parseYtTimestampSec(rawT) {
+  if (!rawT) return 0;
+  const s = String(rawT).trim().toLowerCase();
+  if (/^\d+$/.test(s)) return Math.max(0, parseInt(s, 10));
+  const m = s.match(/(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/);
+  if (!m) return 0;
+  return (parseInt(m[1] || '0', 10) * 3600) + (parseInt(m[2] || '0', 10) * 60) + parseInt(m[3] || '0', 10);
+}
 
-  // 1. YouTube (watch?v=, youtu.be/, shorts/, live/, embed/)
-  const ytPatterns = [
-    /(?:youtube\.com\/watch\?.*v=)([a-zA-Z0-9_-]{11})/,
-    /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
-    /(?:youtube\.com\/(?:embed|shorts|live)\/)([a-zA-Z0-9_-]{11})/
-  ];
-  for (const re of ytPatterns) {
-    const m = url.match(re);
-    if (m && m[1]) {
-      return { kind: 'youtube', mediaId: m[1], url, title: `YouTube (${m[1]})` };
+function parseWatchPartyUrl(rawUrl) {
+  let url = String(rawUrl || '').trim();
+  if (!url) return { kind: 'none', mediaId: '', url: '', title: '', startSec: 0 };
+
+  // Extract first URL if user pasted mobile YouTube share text (e.g. "Title https://youtu.be/...")
+  const embedded = url.match(/https?:\/\/[^\s"'<>]+/i);
+  if (embedded) url = embedded[0];
+  else if (/^(?:www\.|m\.|music\.)?(?:youtu\.be|youtube\.com|youtube-nocookie\.com)\//i.test(url)) {
+    url = 'https://' + url;
+  }
+
+  // 1. YouTube (youtu.be/<id>?si=..., watch?v=<id>, shorts/, live/, embed/, v/, m./music.youtube.com)
+  let ytId = '';
+  let startSec = 0;
+  try {
+    const u = new URL(url);
+    const host = u.hostname.replace(/^www\./i, '').toLowerCase();
+    startSec = _parseYtTimestampSec(u.searchParams.get('t') || u.searchParams.get('start'));
+    if (host === 'youtu.be') {
+      const seg = u.pathname.replace(/^\/+/, '').split('/')[0] || '';
+      if (/^[a-zA-Z0-9_-]{11}$/.test(seg)) ytId = seg;
+    } else if (host === 'youtube.com' || host.endsWith('.youtube.com') || host === 'youtube-nocookie.com') {
+      const vParam = u.searchParams.get('v') || '';
+      if (/^[a-zA-Z0-9_-]{11}$/.test(vParam)) {
+        ytId = vParam;
+      } else {
+        const pm = u.pathname.match(/^\/(?:embed|shorts|live|v)\/([a-zA-Z0-9_-]{11})/i);
+        if (pm && pm[1]) ytId = pm[1];
+      }
     }
+  } catch {}
+
+  if (!ytId) {
+    const ytPatterns = [
+      /(?:youtube\.com\/watch\?(?:[^#]*&)?v=)([a-zA-Z0-9_-]{11})/i,
+      /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/i,
+      /(?:youtube(?:-nocookie)?\.com\/(?:embed|shorts|live|v)\/)([a-zA-Z0-9_-]{11})/i
+    ];
+    for (const re of ytPatterns) {
+      const m = url.match(re);
+      if (m && m[1]) { ytId = m[1]; break; }
+    }
+  }
+
+  if (ytId) {
+    const canonical = `https://www.youtube.com/watch?v=${ytId}`;
+    return { kind: 'youtube', mediaId: ytId, url: canonical, title: `YouTube (${ytId})`, startSec };
   }
 
   // 2. HLS Stream (.m3u8)
@@ -27739,19 +27871,47 @@ function _mountWpPlayerIfNeeded() {
 
   if (wp.kind === 'youtube') {
     host.innerHTML = '<div id="wp-yt-slot" style="width:100%;height:100%;"></div>';
+    const mountDirectYtIframe = () => {
+      if (!_wpModalOpen || window.cinemaWpState.url !== wp.url) return;
+      const startSec = Math.floor(getCinemaExpectedTime());
+      const params = new URLSearchParams({
+        autoplay: wp.playing ? '1' : '0',
+        start: String(startSec),
+        rel: '0',
+        playsinline: '1',
+        enablejsapi: '1'
+      });
+      if (/^https?:/i.test(window.location.protocol)) params.set('origin', window.location.origin);
+      host.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(wp.mediaId)}?${params.toString()}" style="width:100%;height:100%;border:0;" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    };
+    const apiFallbackTimer = setTimeout(() => {
+      if (!window.YT || !window.YT.Player) mountDirectYtIframe();
+    }, 3500);
     _ensureYouTubeIframeApi(() => {
+      clearTimeout(apiFallbackTimer);
       if (!_wpModalOpen || window.cinemaWpState.url !== wp.url) return;
       const startSec = Math.floor(getCinemaExpectedTime());
       _wpSuppressEventsUntil = Date.now() + 1400;
+      const pVars = { autoplay: wp.playing ? 1 : 0, start: startSec, rel: 0, modestbranding: 1, playsinline: 1, enablejsapi: 1 };
+      if (/^https?:/i.test(window.location.protocol)) pVars.origin = window.location.origin;
       _wpYtPlayer = new window.YT.Player('wp-yt-slot', {
         width: '100%',
         height: '100%',
         videoId: wp.mediaId,
-        playerVars: { autoplay: wp.playing ? 1 : 0, start: startSec, rel: 0, modestbranding: 1, playsinline: 1 },
+        playerVars: pVars,
         events: {
           onReady: (ev) => {
             _applyStateToActivePlayer(true);
             try { if (wp.playing) ev.target.playVideo(); } catch {}
+          },
+          onError: (ev) => {
+            const code = ev && ev.data;
+            if (code === 101 || code === 150) {
+              appendCinemaChat('', '⚠️ Chủ video YouTube này đã tắt cho phép nhúng (Error ' + code + '). Hãy thử link YouTube khác nhé!', true);
+            } else {
+              appendCinemaChat('', '⚠️ Không phát được video YouTube (mã lỗi ' + code + '). Đang thử trình phát dự phòng...', true);
+              mountDirectYtIframe();
+            }
           },
           onStateChange: (ev) => {
             if (Date.now() < _wpSuppressEventsUntil) return;
@@ -27879,7 +28039,7 @@ window.loadCinemaVideoNow = function (rawUrl, customTitle = '') {
   wp.mediaId = parsed.mediaId;
   wp.title = (customTitle || '').trim() || parsed.title;
   wp.playing = true;
-  wp.time = 0;
+  wp.time = Number(parsed.startSec || 0);
   wp.rate = 1;
   wp.localUpdatedAt = Date.now();
   if (!wp.hostHandle) { wp.hostHandle = myH; wp.hostName = myN; }
@@ -29932,14 +30092,14 @@ function updateHomeDockBar(force = false) {
 
   dock.innerHTML = `
     <div class="hd-row">
-      <button type="button" class="arc-px-btn ${_homeMode === 'walk' ? 'start' : 'back'} sm" onclick="setHomeMode('walk')">🚶 Đi</button>
+      <button type="button" class="arc-px-btn ${_homeMode === 'walk' ? 'start' : 'back'} sm" data-home-tool="walk" onclick="setHomeMode('walk')">🚶 Đi</button>
       ${z.isHomeGarden ? `
-        <button type="button" class="arc-px-btn ${_homeMode === 'hoe' ? 'start' : 'lb'} sm" onclick="setHomeMode('hoe')">${hoe.icon} Cuốc</button>
-        <button type="button" class="arc-px-btn ${_homeMode === 'seed' ? 'start' : 'mint'} sm" onclick="setHomeMode('seed')">🌱 Lúa (${myHd.seeds.rice})</button>
-        ${hasWater ? `<button type="button" class="arc-px-btn ${_homeMode === 'water' ? 'start' : 'lb'} sm" onclick="setHomeMode('water')">💧 Tưới</button>` : ''}
+        <button type="button" class="arc-px-btn ${_homeMode === 'hoe' ? 'start' : 'lb'} sm" data-home-tool="hoe" onclick="setHomeMode('hoe')">${hoe.icon} Cuốc</button>
+        <button type="button" class="arc-px-btn ${_homeMode === 'seed' ? 'start' : 'mint'} sm" data-home-tool="seed" onclick="setHomeMode('seed')">🌱 Lúa (${myHd.seeds.rice})</button>
+        ${hasWater ? `<button type="button" class="arc-px-btn ${_homeMode === 'water' ? 'start' : 'lb'} sm" data-home-tool="water" onclick="setHomeMode('water')">💧 Tưới</button>` : ''}
       ` : ''}
-      <button type="button" class="arc-px-btn ${_homeMode === 'decor' ? 'start' : 'purple'} sm" onclick="setHomeMode('decor')">🪑 Decor</button>
-      <button type="button" class="arc-px-btn ${_homeMode === 'pickup' ? 'coral' : 'back'} sm" onclick="setHomeMode('pickup')">📦 Cất</button>
+      <button type="button" class="arc-px-btn ${_homeMode === 'decor' ? 'start' : 'purple'} sm" data-home-tool="decor" onclick="setHomeMode('decor')">🪑 Decor</button>
+      <button type="button" class="arc-px-btn ${_homeMode === 'pickup' ? 'coral' : 'back'} sm" data-home-tool="pickup" onclick="setHomeMode('pickup')">📦 Cất</button>
       <span class="hd-tag">🌾 <strong>${myHd.crops.rice}</strong></span>
       <button type="button" class="arc-px-btn back sm" onclick="toggleHomeDockCollapsed()" title="Thu gọn thanh công cụ">▾</button>
     </div>

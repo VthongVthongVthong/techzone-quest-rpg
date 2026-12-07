@@ -5,14 +5,24 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.16.6';
+  const APP_VERSION = '0.16.7';
 
   const APP_CHANGELOG = [
+    {
+      version: '0.16.7',
+      date: '07/12/2026',
+      title: '🏡 Hướng Dẫn Trồng Cây Tại Nhà + Khoanh Tròn Khu Vui Chơi Trên Bản Đồ • ⭐ +XP Mọi Trò Công Viên • 🎬 Fix Link YouTube youtu.be/?si=!',
+      badge: 'MỚI NHẤT',
+      items: [
+        { tag: 'TOUR 8 BƯỚC', text: '🏡 Nâng cấp Tour Hướng Dẫn Pixel 16-bit: đưa bạn về **Sân Vườn Nhà Của Tôi** khoanh tròn từng nút **⛏️ Cuốc → 🌱 Lúa** để hướng dẫn trồng cây & trang trí nhà, sau đó mở **🗺️ Bản Đồ Pixel** và **khoanh tròn thẳng vào 🎡 SGU LAND** trên bản đồ để bạn bấm bay ngay sang Khu Vui Chơi!' },
+        { tag: 'SGU LAND XP', text: '⭐ Bổ sung & hiển thị rõ **+XP + tự cập nhật thanh kinh nghiệm & chúc mừng lên cấp** cho **toàn bộ trò chơi ở Công Viên SGU Land**: 6 trò cảm giác mạnh (+25–30 XP), 7 máy Arcade (Đập Bug, Bắn Bóng, Bóng Rổ, Đấm Đo Lực 999, Audition, Gắp Thú Bông, Vòng Quay), Đạp Vịt & Xe Điện Đụng (+20 XP), và đấu 2P Caro / Cờ Vua / Oẳn Tù Tì (+12–30 XP)!' },
+        { tag: 'RẠP PHIM', text: '🎬 Nâng cấp bộ đọc link YouTube của **Rạp Chiếu Phim Watch Party**: hỗ trợ chuẩn mọi link chia sẻ kiểu `https://youtu.be/...?...si=...` (kèm mốc thời gian `t=`, link `m.youtube.com`, `music.youtube.com`, `shorts/`, `live/`), báo lỗi rõ nếu video tắt nhúng và tự có trình phát iframe dự phòng!' }
+      ]
+    },
     {
       version: '0.16.6',
       date: '07/12/2026',
       title: '📱 Sửa Lỗi Che Joystick & Không Di Chuyển Được Khi Mở Tour Hướng Dẫn Trên Điện Thoại!',
-      badge: 'MỚI NHẤT',
       items: [
         { tag: 'MOBILE FIX', text: '🕹️ Bước 1 (Di Chuyển) nay tắt chặn cảm ứng trên lớp nền tối (`allow-free-touch`), tự thu gọn hộp thoại pixel và tự đặt ở **đỉnh màn hình** (dọc) hoặc **bên phải Joystick** (ngang) — tuyệt đối không che Joystick và kéo di chuyển mượt 100% ngay lập tức!' },
         { tag: '4 HƯỚNG', text: '🎯 Nâng cấp thuật toán định vị hộp thoại hướng dẫn 4 hướng (Trên / Dưới / Phải / Trái) kèm mũi tên pixel 4 chiều để không bao giờ đè lên nút đang khoanh tròn trên mọi cỡ màn hình điện thoại.' }
